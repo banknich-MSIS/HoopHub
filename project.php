@@ -18,8 +18,8 @@
     <main>
         <section>
             <h2>Project Overview</h2>
-            <p>Our project addresses ....</p>
-            <p>Goals: .....</p>
+            <p>Our project addresses the difficulties of finding basketball courts and connecting with other players.</p>
+            <p>Goals: ...</p>
             <p>Intended Audience: .....</p>
         </section>
         <section>

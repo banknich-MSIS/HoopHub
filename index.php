@@ -8,7 +8,7 @@
 </head>
 <body>
     <header>
-        <h1>Welcome to Our Project</h1>
+        <h1>Welcome to Our Project!</h1>
         <nav>
             <ul>
                 <li><a href="index.php">Home</a></li>

@@ -27,8 +27,8 @@
                 </div>
                 <div class="profile">
                     <img src="profile2.jpg" alt="Team Member 2">
-                    <h3>Team Member 2</h3>
-                    <p>Bio: [Brief bio]</p>
+                    <h3>Josh Evans</h3>
+                    <p>Bio: I am passionate about solving problems.</p>
                 </div>
                 <div class="profile">
                     <img src="profile3.jpg" alt="Team Member 3">
