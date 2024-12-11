@@ -39,8 +39,8 @@ Driven by a belief in the transformative power of sports to unite people, Reece 
                     <p>Bio: I'm a senior at Indiana University majoring in informatics.</p>
                 </div>
                 <div class="profile">
-                    <img src="profile4.jpg" alt="Team Member 4">
-                    <h3>Team Member 4</h3>
+                    <img src="Images\LinkedIn_Profile_Picture test.jpg" alt="Team Member 4">
+                    <h3>Banks Nicholson</h3>
                     <p>Bio: [Brief bio]</p>
                 </div>
             </div>
