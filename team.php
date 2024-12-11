@@ -32,8 +32,8 @@
                 </div>
                 <div class="profile">
                     <img src="profile3.jpg" alt="Team Member 3">
-                    <h3>Team Member 3</h3>
-                    <p>Bio: [Brief bio]</p>
+                    <h3>Ethan Butler</h3>
+                    <p>Bio: I'm a senior at Indiana University majoring in informatics.</p>
                 </div>
                 <div class="profile">
                     <img src="profile4.jpg" alt="Team Member 4">
