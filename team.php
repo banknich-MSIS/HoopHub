@@ -22,9 +22,11 @@
             <h2>Meet the Team</h2>
             <div class="team-profiles">
                 <div class="profile">
-                    <img src="profile1.jpg" alt="Team Member 1">
+                    <img src="reecepfp.jpg" alt="Team Member 1">
                     <h3>Reece Denning</h3>
-                    <p>Bio: I'm a senior at Indiana University studying informatics.</p>
+                    <p>Bio: Reece is a senior at Indiana University studying informatics with a cognate in business. Reece has played the role of UX designer and data analyst in the Hoop Hub project. With a background in playing basketball and a passion for using technology to foster community connections, he has been instrumental in shaping Hoop Hub's user-friendly interface and data-driven features.
+Reece's contributions include conducting in-depth user research through surveys and interviews, analyzing patterns in basketball community behavior, and translating insights into actionable design elements. He is committed to creating a platform that empowers players to connect, compete, and thrive on and off the court.
+Driven by a belief in the transformative power of sports to unite people, Reece is passionate about enhancing the basketball experience for everyone. He is dedicated to ensuring Hoop Hub becomes the go-to hub for players of all levels, promoting inclusivity, accessibility, and engagement within the basketball community. </p>
                 </div>
                 <div class="profile">
                     <img src="profile2.jpg" alt="Team Member 2">
