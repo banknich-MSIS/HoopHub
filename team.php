@@ -22,26 +22,22 @@
             <div class="team-profiles">
                 <div class="profile">
                     <img src="profile1.jpg" alt="Team Member 1">
-                    <h3>Team Member 1</h3>
-                    <p>Role: [Role]</p>
-                    <p>Bio: [Brief bio]</p>
+                    <h3>Reece Denning</h3>
+                    <p>Bio: I'm a senior at Indiana University studying informatics.</p>
                 </div>
                 <div class="profile">
                     <img src="profile2.jpg" alt="Team Member 2">
                     <h3>Team Member 2</h3>
-                    <p>Role: [Role]</p>
                     <p>Bio: [Brief bio]</p>
                 </div>
                 <div class="profile">
                     <img src="profile3.jpg" alt="Team Member 3">
                     <h3>Team Member 3</h3>
-                    <p>Role: [Role]</p>
                     <p>Bio: [Brief bio]</p>
                 </div>
                 <div class="profile">
                     <img src="profile4.jpg" alt="Team Member 4">
                     <h3>Team Member 4</h3>
-                    <p>Role: [Role]</p>
                     <p>Bio: [Brief bio]</p>
                 </div>
             </div>

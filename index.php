@@ -18,7 +18,7 @@
     <main>
         <section>
             <h2>About Our Project</h2>
-            <p>Our project aims to solve .... We are dedicated to ....</p>
+            <p>Our project aims to solve the dilemma of finding a suitable basketball court to play on with others. We are dedicated to ....</p>
             <a href="project.php" class="cta-button">Learn More</a>
         </section>
     </main>

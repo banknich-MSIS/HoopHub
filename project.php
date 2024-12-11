@@ -25,7 +25,7 @@
         <section>
             <h2>Features and Benefits</h2>
             <ul>
-                <li>Feature 1: ....</li>
+                <li>Feature 1: Court Map </li>
                 <li>Feature 2: .....</li>
             </ul>
         </section>
