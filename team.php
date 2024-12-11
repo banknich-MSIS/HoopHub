@@ -13,7 +13,7 @@
             <ul>
                 <li><a href="index.php">Home</a></li>
                 <li><a href="team.php">About Us</a></li>
-		<li><a href="project.php">About The Project</a></li>
+                <li><a href="project.php">About The Project</a></li>
             </ul>
         </nav>
     </header>
@@ -39,7 +39,7 @@ Driven by a belief in the transformative power of sports to unite people, Reece 
                     <p>Bio: I'm a senior at Indiana University majoring in informatics.</p>
                 </div>
                 <div class="profile">
-                    <img src="Images\Square linked in photo.jpg" alt="Team Member 4" width="300" height="300">
+                    <img src="Images/Square linked in photo.jpg" alt="Team Member 4" width="300" height="300">
                     <h3>Banks Nicholson</h3>
                     <p>Bio: Big ah</p>
                 </div>
