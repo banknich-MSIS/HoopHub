@@ -29,7 +29,7 @@ Reece's contributions include conducting in-depth user research through surveys 
 Driven by a belief in the transformative power of sports to unite people, Reece is passionate about enhancing the basketball experience for everyone. He is dedicated to ensuring Hoop Hub becomes the go-to hub for players of all levels, promoting inclusivity, accessibility, and engagement within the basketball community. </p>
                 </div>
                 <div class="profile">
-                    <img src="Josh_Photo.jpg" alt="Team Member 2">
+                    <img src="Images/Josh_Photo.jpg" alt="Team Member 2">
                     <h3>Josh Evans</h3>
                     <p>Bio: Josh is a senior at Indiana University studying informatics. Passionate about basketball and technology,
 Josh focuses on his user-focused design skills and technical coding skills to ensure the platform is intuitive and user-friendly. 
