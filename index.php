@@ -19,10 +19,16 @@
     </header>
     <main>
         <section>
-            <h2>About Our Project</h2>
-            <p>Our project aims to solve the dilemma of finding a suitable basketball court to play on with others. We are dedicated to ....</p>
+            <h2>Welcome to Hoop Hub!</h2>
+            <p>Our project aims to solve the challenge of finding a sutable basketball court to play on with others. 
+Hoop Hub connects basketball players with the resources they need to play the game they love. 
+From discovering nearby courts to organizing pick-up games and building connections with other players, 
+our platform makes it easier to enjoy basketball and strengthen community bonds.</p>
             <a href="project.php" class="cta-button">Learn More</a>
         </section>
+	<section>
+
+	</section>
     </main>
     <footer>
         <p>© 2024 Hoop Hub</p>
