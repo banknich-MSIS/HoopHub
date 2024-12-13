@@ -23,7 +23,8 @@
             <p>Our project aims to solve the challenge of finding a sutable basketball court to play on with others. 
 Hoop Hub connects basketball players with the resources they need to play the game they love. 
 From discovering nearby courts to organizing pick-up games and building connections with other players, 
-our platform makes it easier to enjoy basketball and strengthen community bonds.</p>
+our platform makes it easier to enjoy basketball and strengthen community bonds. 
+Whether you're a casual player or a seasoned athlete, Hoop Hub ensures everyone has a place to play and belong.</p>
             <a href="project.php" class="cta-button">Learn More</a>
         </section>
 	<section>

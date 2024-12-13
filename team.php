@@ -37,9 +37,11 @@ With a commitment to solving real-world challenges, Josh brings a creative and c
 This project represents an opportunity for him to help enhance the basketball experience while strengthening connections within the community.</p>
                 </div>
                 <div class="profile">
-                    <img src="profile3.jpg" alt="Team Member 3">
+                    <img src="Images/ethan_photo.jpg" alt="Team Member 3">
                     <h3>Ethan Butler</h3>
-                    <p>I'm a senior at Indiana University majoring in informatics.</p>
+                    <p>Ethan Butler is a senior at Indiana University majoring in Informatics. Ethan has many passions, one of them being the sport of basketball because it instills competitiveness and helps build social ocnnections through it's players. 
+    Along with this, he's passionate about technology and its potential to transform lives. Ethan focuses on blending his creative design skills with high-functioning coding to create a platform that is both intuitive and impactful for the basketball community. Ethan's strengths include creativity, collaboration, and a deep understanding of user needs.
+    This project represents an opportunity for him to address a real-world challenge for basketball players everywhere, while fostering stronger connections within the community.</p>
                 </div>
                 <div class="profile">
                     <img src="Images/Square linked in photo.jpg" alt="Team Member 4" width="300" height="300">
