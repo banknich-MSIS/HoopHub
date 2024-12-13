@@ -15,7 +15,7 @@
                 <li><a href="team.php">About Us</a></li>
                 <li><a href="project.php">About The Project</a></li>
             </ul>
-        </nav>
+        </nav> 
     </header>
     <main>
         <section>

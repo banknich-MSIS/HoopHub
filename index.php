@@ -30,7 +30,7 @@ our platform makes it easier to enjoy basketball and strengthen community bonds.
 
 	</section>
     </main>
-    <footer>
+    <footer> 
         <p>© 2024 Hoop Hub</p>
     </footer>
 </body>
