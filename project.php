@@ -30,10 +30,16 @@ Whether it’s pick-up games, local leagues, or simply shooting hoops, basketbal
         </section>
         <section>
             <h2>Features and Benefits</h2>
-            <ul>
-                <li>Feature 1: Court Map </li>
-                <li>Feature 2: .....</li>
-            </ul>
+                <p>Hoop Hub is designed to revolutionize the way basketball enthusiasts coordinate and participate in games. 
+                    Our platform offers a range of features that make organizing and joining basketball activities seamless and enjoyable. 
+                    With game coordination, users can easily schedule and manage games, ensuring everyone is on the same page. 
+                    The player and coach connection feature allows users to find and connect with local players and coaches, fostering a 
+                    strong community and providing opportunities for skill development and mentorship. Hoop Hub also helps users find courts 
+                    and facilities, making it simple to locate the best places to play, whether you’re looking for a casual pickup game or a 
+                    competitive match. Additionally, our platform includes communication tools that streamline the logistics of organizing games, 
+                    from sending invites to updating game details. The benefits of using Hoop Hub are clear: it saves time, enhances community 
+                    engagement, and provides a comprehensive solution for all your basketball coordination needs. Join Hoop Hub today and 
+                    experience the convenience and excitement of a well-organized basketball community.</p>
         </section>
     </main>
     <footer>

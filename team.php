@@ -44,13 +44,25 @@ This project represents an opportunity for him to help enhance the basketball ex
                 <div class="profile">
                     <img src="Images/Square linked in photo.jpg" alt="Team Member 4" width="300" height="300">
                     <h3>Banks Nicholson</h3>
-                    <p>Bio: Big ah</p>
+                    <p>Bio: Banks is a Senior at the Luddy school studying Informatics with a Business minor. When given the oppourtunity to develop and create apps, sites, or other
+                         projects Banks enjoys the entire process and excels at the design and organizational process. Leadership and communication are two strengths that come naturally 
+                         and are strengths which Banks has developed and made great use of during his years here at IU. Outside of classes Banks loves to cook all kinds of food and prioritizes
+                         a healthy diet and lifestyle. A very important part of that is having a balance. Life is too short to be too absorbed in one channel of your life, enjoy each moment! Besides 
+                         cooking, activities like weightlifting, basketball, DJing, and cosmology are all hobbies Banks enjoys. Due to the exemplary work stadards Banks holds, Banks's unique background
+                         in basketball, visionary design, and coding experience at Luddy, he makes an excellent addition to this dedicated team focused on enhacing the basketball experience. 
+
+                    </p>
                 </div>
             </div>
         </section>
         <section>
             <h2>Our Values</h2>
-            <p>We believe in ....</p>
+            <p>At Hoop Hub, we believe in the power of basketball to bring people together, foster community, and promote a healthy, active lifestyle. Our mission is to enhance the entire process of 
+                coordinating basketball games, making it easier for players, coaches, and enthusiasts to connect and engage in the sport they love. We value community, striving to create a platform 
+                where everyone, from beginners to seasoned players, can find and join games, connect with local talent, and discover the best courts and facilities. We are committed to inclusivity,
+                 ensuring that our platform is accessible and welcoming to all, regardless of skill level or background. Innovation drives us to continuously improve our features, providing seamless 
+                 coordination and communication tools that simplify the logistics of organizing games. At Hoop Hub, we are passionate about empowerment, giving our users the resources and opportunities 
+                 to grow, compete, and enjoy the game of basketball to its fullest. Join us in building a vibrant, connected basketball community where every game is just a click away.</p>
         </section>
     </main>
     <footer>
