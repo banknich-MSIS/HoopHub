@@ -26,7 +26,10 @@ infomration system which aims to combine player and community reviews, qualities
 and most importantly, loacting courts to play at.</p>
             <p>Course Theme Connections: Basketball perfectly embodies the theme of connection by bringing people together through shared goals, teamwork, and competition.
 Whether it’s pick-up games, local leagues, or simply shooting hoops, basketball creates opportunities for building relationships and fostering a sense of community.</p>
-            <p>Intended Audience: .....</p>
+            <p>The target audience for Hoop Hub includes basketball enthusiasts of all ages and skill levels who are passionate about the sport and looking for a 
+                convenient way to coordinate games and connect with others. This includes casual players seeking pickup games, competitive players looking for organized matches, 
+                coaches wanting to find and mentor local talent, and anyone interested in discovering the best courts and facilities in their area. Hoop Hub is designed to cater
+                 to both individuals and groups, fostering a vibrant community where everyone can enjoy and engage in basketball activities.</p>
         </section>
         <section>
             <h2>Features and Benefits</h2>

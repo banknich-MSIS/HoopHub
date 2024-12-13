@@ -24,14 +24,14 @@
                 <div class="profile">
                     <img src="reecepfp.jpg" alt="Team Member 1">
                     <h3>Reece Denning</h3>
-                    <p>Bio: Reece is a senior at Indiana University studying informatics with a cognate in business. Reece has played the role of UX designer and data analyst in the Hoop Hub project. With a background in playing basketball and a passion for using technology to foster community connections, he has been instrumental in shaping Hoop Hub's user-friendly interface and data-driven features.
+                    <p>Reece is a senior at Indiana University studying informatics with a cognate in business. Reece has played the role of UX designer and data analyst in the Hoop Hub project. With a background in playing basketball and a passion for using technology to foster community connections, he has been instrumental in shaping Hoop Hub's user-friendly interface and data-driven features.
 Reece's contributions include conducting in-depth user research through surveys and interviews, analyzing patterns in basketball community behavior, and translating insights into actionable design elements. He is committed to creating a platform that empowers players to connect, compete, and thrive on and off the court.
 Driven by a belief in the transformative power of sports to unite people, Reece is passionate about enhancing the basketball experience for everyone. He is dedicated to ensuring Hoop Hub becomes the go-to hub for players of all levels, promoting inclusivity, accessibility, and engagement within the basketball community. </p>
                 </div>
                 <div class="profile">
                     <img src="Images/Josh_Photo.jpg" alt="Team Member 2">
                     <h3>Josh Evans</h3>
-                    <p>Bio: Josh is a senior at Indiana University studying informatics. Passionate about basketball and technology,
+                    <p>Josh is a senior at Indiana University studying informatics. Passionate about basketball and technology,
 Josh focuses on his user-focused design skills and technical coding skills to ensure the platform is intuitive and user-friendly. 
 With a commitment to solving real-world challenges, Josh brings a creative and collaborative mindset to the team. 
 This project represents an opportunity for him to help enhance the basketball experience while strengthening connections within the community.</p>
@@ -39,12 +39,12 @@ This project represents an opportunity for him to help enhance the basketball ex
                 <div class="profile">
                     <img src="profile3.jpg" alt="Team Member 3">
                     <h3>Ethan Butler</h3>
-                    <p>Bio: I'm a senior at Indiana University majoring in informatics.</p>
+                    <p>I'm a senior at Indiana University majoring in informatics.</p>
                 </div>
                 <div class="profile">
                     <img src="Images/Square linked in photo.jpg" alt="Team Member 4" width="300" height="300">
                     <h3>Banks Nicholson</h3>
-                    <p>Bio: Banks is a Senior at the Luddy school studying Informatics with a Business minor. When given the oppourtunity to develop and create apps, sites, or other
+                    <p>Banks is a Senior at the Luddy school studying Informatics with a Business minor. When given the oppourtunity to develop and create apps, sites, or other
                          projects Banks enjoys the entire process and excels at the design and organizational process. Leadership and communication are two strengths that come naturally 
                          and are strengths which Banks has developed and made great use of during his years here at IU. Outside of classes Banks loves to cook all kinds of food and prioritizes
                          a healthy diet and lifestyle. A very important part of that is having a balance. Life is too short to be too absorbed in one channel of your life, enjoy each moment! Besides 
