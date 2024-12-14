@@ -12,24 +12,27 @@
         <nav>
             <ul>
                 <li><a href="index.php">Home</a></li>
-		<li><a href="team.php">About Us</a></li>
-		<li><a href="project.php">About The Project</a></li>
+                <li><a href="team.php">About Us</a></li>
+                <li><a href="project.php">About The Project</a></li>
             </ul>
         </nav>
     </header>
     <main>
         <section>
             <h2>Welcome to Hoop Hub!</h2>
-            <p>Our project aims to solve the challenge of finding a sutable basketball court to play on with others. 
-Hoop Hub connects basketball players with the resources they need to play the game they love. 
-From discovering nearby courts to organizing pick-up games and building connections with other players, 
-our platform makes it easier to enjoy basketball and strengthen community bonds. 
-Whether you're a casual player or a seasoned athlete, Hoop Hub ensures everyone has a place to play and belong.</p>
+            <p>Our project aims to solve the challenge of finding a suitable basketball court to play on with others. 
+                Hoop Hub connects basketball players with the resources they need to play the game they love. 
+                From discovering nearby courts to organizing pick-up games and building connections with other players, 
+                our platform makes it easier to enjoy basketball and strengthen community bonds. 
+                Whether you're a casual player or a seasoned athlete, Hoop Hub ensures everyone has a place to play and belong.</p>
+        </section>
+        
+        <section class="cta">
+            <h2>Join the Hoop Hub Community Today!</h2>
+            <p>Basketball is more than just a game—it's a way to connect, build relationships, and stay active. But finding the right court, meeting other players, and organizing games shouldn’t be a challenge. That’s where Hoop Hub comes in.</p>
+            <p>Whether you're looking for a casual pick-up game, a competitive match, or a coach to help you improve your skills, Hoop Hub connects you with the resources you need. From discovering nearby courts to organizing games, we’re making basketball more accessible and helping players like you connect.</p>
             <a href="project.php" class="cta-button">Learn More</a>
         </section>
-	<section>
-
-	</section>
     </main>
     <footer> 
         <p>© 2024 Hoop Hub</p>
