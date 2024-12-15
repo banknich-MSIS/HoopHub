@@ -12,6 +12,13 @@ header {
     text-align: center;
 }
 
+.center-logo {
+    display: block;
+    margin: 0 auto; /* Centers the image horizontally */
+    max-width: 150px; /* Adjusts the size of the logo */
+    height: auto; /* Maintains aspect ratio */
+}
+
 nav ul {
     list-style: none;
     padding: 0;
