@@ -19,8 +19,9 @@
     </header>
     <main>
         <section>
-        <img src="Images/hhlogo.png" alt="Hoop Hub Logo" class="center-logo">
-        
+        <img src="Images/hhlogo.png" alt="Hoop Hub Logo" style="display: block; margin: 0 auto; max-width: 150px; height: auto;">
+
+
             <h2>Project Overview</h2>
             <p>Problem: Basketball is more than just a sport, its a way to connect, build relationships, and promote physical and mental well being. 
 But, many players face challenges in finding suitable courts, meeting other players, and organizing games. Therefore, we are looking to build a 
