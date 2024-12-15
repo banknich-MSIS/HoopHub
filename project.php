@@ -26,7 +26,7 @@
             <p>Problem: Basketball is more than just a sport, its a way to connect, build relationships, and promote physical and mental well being. 
 But, many players face challenges in finding suitable courts, meeting other players, and organizing games. Therefore, we are looking to build a 
 infomration system which aims to combine player and community reviews, qualities of basketball courts and facilities, coordinating games with others, 
-and most importantly, loacting courts to play at.</p>
+and most importantly, loacting courts to play at. This system will not only simplify the process of finding games and courts but also foster a sense of community among basketball enthusiasts.</p>
             <p>Course Theme Connections: Basketball perfectly embodies the theme of connection by bringing people together through shared goals, teamwork, and competition.
 Whether it’s pick-up games, local leagues, or simply shooting hoops, basketball creates opportunities for building relationships and fostering a sense of community.</p>
             <p>The target audience for Hoop Hub includes basketball enthusiasts of all ages and skill levels who are passionate about the sport and looking for a 
