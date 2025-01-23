@@ -26,7 +26,7 @@ session_start();
     <!-- Navigation Bar -->
     <nav class="navbar">
         <a class="navbar-brand" href="#">
-            <img src="Images\IconOnly_Transparent.png" alt="Logo">
+            <img src="Images\IconOnly_Transparent.png" alt="Logo" style="width: 50px; height: auto; position: absolute; top: 10px; left: 10px;">
         </a>
         <ul class="navbar-nav">
             <li class="nav-item">
