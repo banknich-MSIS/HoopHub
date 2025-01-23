@@ -14,10 +14,11 @@ session_start();
         </style>
 </head>
 <body>
+    <header>
         <nav>
             <ul>
             <li>
-            <img src="Images\HoopHubLogo.PNG" alt="Logo" style="width: 50px; height: auto; position: absolute; top: 10px; left: 10px;">
+            <img src="Images\HoopHubLogo.PNG" alt="Logo" style="width: 50px; height: auto; position: absolute; top: 30px; left: 30px;">
                 </li>
                 <li><a href="index.php">Find Courts</a></li>
                 <li><a href="team.php">Community</a></li>
