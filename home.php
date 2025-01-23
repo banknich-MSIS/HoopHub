@@ -17,7 +17,7 @@ session_start();
         <nav>
             <ul>
             <li>
-            <img src="Images\IconOnly_Transparent.png" alt="Logo" style="width: 50px; height: auto; position: absolute; top: 10px; left: 10px;">
+            <img src="Images\IconOnly_Transparent.png" alt="Logo" style="width: 350px; height: auto; position: absolute; top: 10px; left: 10px;">
                 </li>
                 <li><a href="index.php">Find Courts</a></li>
                 <li><a href="team.php">Community</a></li>
