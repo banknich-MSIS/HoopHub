@@ -26,6 +26,7 @@ CREATE TABLE UserType (
 
 CREATE TABLE Address (
     addressID int PRIMARY KEY,
+    addressType varchar(20), --"Court" or "Home"
     state varchar(50),
     zip varchar(10),
     city varchar(50),
