@@ -16,12 +16,16 @@ session_start();
 <body>
         <nav>
             <ul>
+            <li>
+            <img src="Images\IconOnly_Transparent.png" alt="Logo" style="width: 50px; height: auto; position: absolute; top: 10px; left: 10px;">
+                </li>
                 <li><a href="index.php">Find Courts</a></li>
                 <li><a href="team.php">Community</a></li>
                 <li><a href="project.php">Statistics</a></li>
             </ul>
         </nav>
     </header>
+
 </body>
 <footer> 
         <p>© 2024 Hoop Hub</p>
