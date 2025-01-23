@@ -10,74 +10,23 @@ session_start();
     <title>Home</title>
     <link href="styles.css" rel="stylesheet">
     <style>
-        /* Basic styling for the navbar */
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background-color: #f8f9fa;
-            padding: 10px;
-            flex-wrap: wrap;
-        }
-        .navbar-brand img {
-            height: 30px;
-        }
-        .navbar-nav {
-            display: flex;
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            flex-wrap: wrap;
-        }
-        .nav-item {
-            position: relative;
-            margin-right: 20px;
-        }
-        .nav-link {
-            text-decoration: none;
-            color: #000;
-            padding: 5px 10px;
-        }
-        .nav-link:hover {
-            background-color: #e2e6ea;
-        }
-        .dropdown-menu {
-            display: none;
-            position: absolute;
-            top: 100%;
-            left: 0;
-            background-color: #fff;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            z-index: 1000;
-        }
-        .dropdown-item {
-            padding: 10px;
-            text-decoration: none;
-            color: #000;
-            display: block;
-        }
-        .dropdown-item:hover {
-            background-color: #e2e6ea;
-        }
-        .nav-item:hover .dropdown-menu {
-            display: block;
-        }
-        @media (max-width: 768px) {
-            .nav-item {
-                margin-right: 10px;
-            }
-            .nav-link {
-                padding: 5px;
-            }
-        }
-    </style>
+
+        </style>
 </head>
 <body>
+        <nav>
+            <ul>
+                <li><a href="index.php">Find Courts</a></li>
+                <li><a href="team.php">Community</a></li>
+                <li><a href="project.php">Statistics</a></li>
+            </ul>
+        </nav>
+    </header>
+
     <!-- Navigation Bar -->
     <nav class="navbar">
         <a class="navbar-brand" href="#">
-            <img src="path/to/your/logo.png" alt="Logo">
-            Navbar
+            <img src="Images\IconOnly_Transparent.png" alt="Logo">
         </a>
         <ul class="navbar-nav">
             <li class="nav-item">
@@ -113,4 +62,7 @@ session_start();
     <!-- Your existing content -->
     <!-- ...existing code... -->
 </body>
+<footer> 
+        <p>© 2024 Hoop Hub</p>
+    </footer>
 </html>
