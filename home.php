@@ -12,14 +12,13 @@ session_start();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
 </head>
 <body>
     <!-- Navigation Bar -->
     <nav class="navbar navbar-expand-lg navbar-light bg-light">
         <a class="navbar-brand" href="#">
-        <img src="path/to/your/logo.png" width="30" height="30" class="d-inline-block align-top" alt="Logo">
+        <img src="Images\IconOnly_Transparent.png.png" width="30" height="30" class="d-inline-block align-top" alt="Logo">
         Navbar
         </a>
         <div class="navbar-nav">
