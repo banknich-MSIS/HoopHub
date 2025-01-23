@@ -13,11 +13,13 @@ session_start();
         /* Basic styling for the navbar */
         .navbar {
             display: flex;
+            justify-content: space-between;
+            align-items: center;
             background-color: #f8f9fa;
             padding: 10px;
+            flex-wrap: wrap;
         }
         .navbar-brand img {
-            width: 30px;
             height: 30px;
         }
         .navbar-nav {
@@ -25,6 +27,7 @@ session_start();
             list-style: none;
             padding: 0;
             margin: 0;
+            flex-wrap: wrap;
         }
         .nav-item {
             position: relative;
@@ -58,6 +61,14 @@ session_start();
         }
         .nav-item:hover .dropdown-menu {
             display: block;
+        }
+        @media (max-width: 768px) {
+            .nav-item {
+                margin-right: 10px;
+            }
+            .nav-link {
+                padding: 5px;
+            }
         }
     </style>
 </head>
