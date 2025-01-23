@@ -18,7 +18,10 @@ session_start();
 <body>
     <!-- Navigation Bar -->
     <nav class="navbar navbar-expand-lg navbar-light bg-light">
-        <a class="navbar-brand" href="#">Navbar</a>
+        <a class="navbar-brand" href="#">
+        <img src="path/to/your/logo.png" width="30" height="30" class="d-inline-block align-top" alt="Logo">
+        Navbar
+        </a>
         <div class="navbar-nav">
             <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle" href="#" id="findCourtsDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
