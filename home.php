@@ -18,7 +18,7 @@ session_start();
         <nav>
             <ul>
             <li>
-            <img src="Images\HoopHubLogo.PNG" alt="Logo" style="width: 75px; height: auto; position: absolute; top: 15px; left: 15px;">
+            <img src="Images\HoopHubLogo.PNG" alt="Logo" style="width: 50px; height: auto; position: absolute; top: 15px; left: 15px;">
                 </li>
                 <li><a href="index.php">Find Courts</a></li>
                 <li><a href="team.php">Community</a></li>
