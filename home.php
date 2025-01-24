@@ -27,7 +27,7 @@ session_start();
             </ul>
         </nav>
     </header>
-    <img src="hhlogo.png" alt="Basketball Court" style="width: 100%; height: auto;">
+    <img src="hhlogo.png" alt="logo with text" style="width: 100%; height: auto;">
 <h2>
     Find local courts, connect with players, and take your basketball experience to the next level!
 </h2>
