@@ -18,20 +18,15 @@ session_start();
         <nav>
             <ul>
             <li>
-            <img src="Images\HoopHubLogo.PNG" alt="Logo" style="width: 50px; height: auto; position: absolute; top: 10px; left: 10px;">
+            <img src="Images\HoopHubLogo.PNG" alt="Logo" style="width: 75px; height: auto; position: absolute; top: 15px; left: 15px;">
                 </li>
                 <li><a href="index.php">Find Courts</a></li>
                 <li><a href="team.php">Community</a></li>
                 <li><a href="project.php">Statistics</a></li>
+                <li style="float: right;"><a href="login.php">Login</a></li>
             </ul>
         </nav>
-        <button>
-        <a href="login.php">Login</a>
-    </button>
     </header>
-    <button>
-        <a href="login.php">Login</a>
-    </button>
 
 </body>
 <footer> 
