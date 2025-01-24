@@ -27,7 +27,10 @@ session_start();
             </ul>
         </nav>
     </header>
-
+    <img src="hhlogo.png" alt="Basketball Court" style="width: 100%; height: auto;">
+<h2>
+    Find local courts, connect with players, and take your basketball experience to the next level!
+</h2>
 </body>
 <footer> 
         <p>© 2024 Hoop Hub</p>

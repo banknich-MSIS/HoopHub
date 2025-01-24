@@ -26,7 +26,7 @@ CREATE TABLE UserType (
 
 CREATE TABLE Address (
     addressID int PRIMARY KEY,
-    addressType varchar(20), --"Court" or "Home"
+    addressType ENUM('Court', 'Home'), -- Changed to ENUM for addressType
     state varchar(50),
     zip varchar(10),
     city varchar(50),
@@ -36,7 +36,7 @@ CREATE TABLE Address (
 CREATE TABLE Location (
     locationID int PRIMARY KEY,
     addressID int,
-    accessible varchar(20), -- "Private" or "Public"
+    accessible ENUM('Private', 'Public'), -- Changed to ENUM for accessible
     latitude decimal(9,6),
     longitude decimal(9,6),
     FOREIGN KEY (addressID) REFERENCES Address(addressID)
@@ -45,7 +45,7 @@ CREATE TABLE Location (
 CREATE TABLE HoursOfOperation (
     hoursID int PRIMARY KEY,
     locationID int,
-    dayOfWeek varchar(10),
+    dayOfWeek ENUM('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'), -- Changed to ENUM for dayOfWeek
     openTime time,
     closeTime time,
     period int,
@@ -56,15 +56,13 @@ CREATE TABLE Event (
     eventID int PRIMARY KEY,
     eventName varchar(50),  -- Whatever the user wishes to name the event
     eventDate date,
-    eventType varchar(25), -- "Game", "Practice", "Tournament"
+    eventType ENUM('Game', 'Practice', 'Tournament'), -- Changed to ENUM for eventType
     eventDescription TEXT
 );
 
-
-
 CREATE TABLE Friendship (
     friendshipID int PRIMARY KEY,
-    status varchar(10) NOT NULL,
+    status ENUM('accepted', 'declined', 'pending') NOT NULL, -- Changed to ENUM for status
     creationDate date
 );
 
@@ -80,40 +78,40 @@ CREATE TABLE Members (
     teamID int NOT NULL,
     role varchar(25) NOT NULL,
     joinedAt date,
-    FOREIGN KEY (userID) REFERENCES User(userID)
-    FOREIGN KEY (teamID) REFERENCES Team(teamID)
+    FOREIGN KEY (userID) REFERENCES User(userID),
+    FOREIGN KEY (teamID) REFERENCES Team(teamID),
+    PRIMARY KEY (userID, teamID) -- Added PRIMARY KEY for composite key
 );
 
 CREATE TABLE Court (
     courtID INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     locationID INT,
-    surface_type VARCHAR(50),
-    indoor_outdoor ENUM('indoor', 'outdoor'),
-    rim_size ENUM('standard', 'non-standard'),
-    court_size ENUM('full', 'half', 'other'),
-    lighting_available ENUM('none', 'some', 'full'),
-    court_condition VARCHAR(20),
-    court_description TEXT,
-    rating_average DECIMAL(3, 2),
-    total_reviews INT,
+    surfaceType VARCHAR(50),
+    indoorOutdoor ENUM('indoor', 'outdoor'), -- Changed to ENUM for indoorOutdoor
+    rimSize ENUM('standard', 'non-standard'), -- Changed to ENUM for rimSize
+    courtSize ENUM('full', 'half', 'other'), -- Changed to ENUM for courtSize
+    lightingAvailable ENUM('none', 'some', 'full'), -- Changed to ENUM for lightingAvailable
+    courtCondition VARCHAR(20),
+    courtDescription TEXT,
+    ratingAverage DECIMAL(3, 2),
+    totalReviews INT,
     FOREIGN KEY (locationID) REFERENCES Location(locationID)
 );
 
 CREATE TABLE FavoriteCourt (
+    favoriteCourtID int PRIMARY KEY AUTO_INCREMENT, -- Added PRIMARY KEY
     added timestamp, 
     courtID int,
     FOREIGN KEY (courtID) REFERENCES Court(courtID)
 );
-
-
 
 CREATE TABLE GameInvite (
     inviteID int PRIMARY KEY AUTO_INCREMENT,
     senderID int,
     receiverID int,
     sent timestamp,
-    status ENUM('accepted', 'declined', 'pending'),
+    status ENUM('accepted', 'declined', 'pending'), -- Changed to ENUM for status
     note TEXT,
     FOREIGN KEY (senderID) REFERENCES User(userID),
     FOREIGN KEY (receiverID) REFERENCES User(userID)
@@ -122,7 +120,7 @@ CREATE TABLE GameInvite (
 CREATE TABLE GameStat (
     gameID int PRIMARY KEY AUTO_INCREMENT,
     date date,
-    gameType ENUM('1v1', '2v2', '21', 'other'),
+    gameType ENUM('1v1', '2v2', '3v3', '4v4', '5v5', '21', 'king of the court', 'pig', 'horse', 'other'), -- Added new game types
     createdAt timestamp,
     updatedAt timestamp
 );
@@ -156,7 +154,7 @@ CREATE TABLE Review (
 CREATE TABLE Notification (
     notificationID int PRIMARY KEY AUTO_INCREMENT,
     userID int,
-    type ENUM('friend request', 'game invite', 'other'),
+    type ENUM('friend request', 'game invite', 'other'), -- Changed to ENUM for type
     content TEXT,
     sent timestamp,
     FOREIGN KEY (userID) REFERENCES User(userID)
