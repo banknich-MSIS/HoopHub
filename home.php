@@ -39,11 +39,14 @@ session_start();
         </ul>
     </nav>
     </header>
-    <img src="Images\hhlogo.png" alt="logo with text" style="width: 40%; height: auto; padding-top: 150px; padding-left: 150px;">
-<div class="home_text_container">
-    <h2 class="home_text" style="width:200px; margin:auto;">
-        Find local courts, connect with players, and take your basketball experience to the next level!
-    </h2>
+    <div style="display: flex; align-items: center; padding-top: 150px; padding-left: 150px;">
+        <img src="Images\hhlogo.png" alt="logo with text" style="width: 40%; height: auto; margin-right: 20px;">
+        <div class="home_text_container">
+            <h2 class="home_text" style="width:250px; margin:0;">
+                Find local courts, connect with players, and take your basketball experience to the next level!
+            </h2>
+        </div>
+    </div>
 </div>
 <footer> 
         <p>© 2024 Hoop Hub</p>
