@@ -43,30 +43,36 @@ h2.home {
     display: inline-block;
     margin-left: 5px;
     transition: transform 0.3s;
+    border: solid black;
+    border-width: 0 3px 3px 0;
+    display: inline-block;
+    padding: 5px;
+    transform: rotate(45deg);
 }
 
 nav ul {
-    .home-page {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 2rem;
-    }
-
-    .home-page img {
-        max-width: 45%;
-        border-radius: 10px;
-    }
-
-    .home-page h2 {
-        max-width: 45%;
-        margin-left: 2rem;
-    }
     list-style: none;
     padding: 0;
     display: flex;
     justify-content: center;
     background-color: #F0D57D; /* Updated background color */
+}
+
+.home-page {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem;
+}
+
+.home-page img {
+    max-width: 45%;
+    border-radius: 10px;
+}
+
+.home-page h2 {
+    max-width: 45%;
+    margin-left: 2rem;
 }
 
 nav ul li {
