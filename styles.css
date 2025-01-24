@@ -12,7 +12,27 @@ header {
     text-align: center;
 }
 
+h2.home {
+    color: #551144; /* Updated text color */
+    text-align: left; /* Left aligned text */
+}
 nav ul {
+    .home-page {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 2rem;
+    }
+
+    .home-page img {
+        max-width: 45%;
+        border-radius: 10px;
+    }
+
+    .home-page h2 {
+        max-width: 45%;
+        margin-left: 2rem;
+    }
     list-style: none;
     padding: 0;
     display: flex;
