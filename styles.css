@@ -36,7 +36,7 @@ h2.home {
 }
 
 .dropdown:hover .arrow {
-    transform: rotate(180deg);
+    transform: rotate(225deg);
 }
 
 .arrow {
