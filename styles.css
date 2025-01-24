@@ -33,6 +33,15 @@ nav ul li a {
     transition: background-color 0.3s;
 }
 
+button {
+    color: #FFF0BF; /* Updated text color */
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    background-color: #AA3509; /* Updated background color */
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
 nav ul li a:hover {
     background-color: #FFB481; /* Updated hover background color */
     color: #551144; /* Updated hover text color */

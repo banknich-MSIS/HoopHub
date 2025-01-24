@@ -25,6 +25,9 @@ session_start();
                 <li><a href="project.php">Statistics</a></li>
             </ul>
         </nav>
+        <button>
+        <a href="login.php">Login</a>
+    </button>
     </header>
     <button>
         <a href="login.php">Login</a>
