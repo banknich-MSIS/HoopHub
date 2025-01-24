@@ -25,20 +25,20 @@ nav ul li {
 }
 
 nav ul li a {
-    color: #FFF0BF; /* Updated text color */
+    color: #000000; /* Updated text color */
     text-decoration: none;
     padding: 0.5rem 1rem;
     background-color: #F0D57D; /* Updated background color */
-    border-radius: 5px;
+    border-radius: 0px;
     transition: background-color 0.3s;
 }
 
 button {
-    color: #FFF0BF; /* Updated text color */
+    color: #000000; /* Updated text color */
     text-decoration: none;
     padding: 0.5rem 1rem;
     background-color: #F0D57D; /* Updated background color */
-    border-radius: 5px;
+    border-radius: 0px;
     transition: background-color 0.3s;
 }
 
