@@ -41,7 +41,7 @@ session_start();
     </header>
     <img src="Images\hhlogo.png" alt="logo with text" style="width: 40%; height: auto; padding-top: 150px; padding-left: 150px;">
 <div class="home_text_container">
-    <h2 class="home_text">
+    <h2 class="home_text" style="width:200px; margin:auto;">
         Find local courts, connect with players, and take your basketball experience to the next level!
     </h2>
 </div>
