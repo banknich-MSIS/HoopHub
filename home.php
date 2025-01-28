@@ -18,16 +18,17 @@ session_start();
                 <img src="Images\HoopHubLogo.PNG" alt="Logo" style="width: 50px; height: auto; position: absolute; top: 15px; left: 15px;">
             </li>
             <li class="dropdown">
-                <a href="index.php">Find Courts <span class="arrow"></span></a>
+                <a href="courtSearch.php">Find Courts <span class="arrow"></span></a>
                 <div class="dropdown-content">
                     <!-- Add dropdown items here -->
                 </div>
             </li>
             <li class="dropdown">
-                <a href="team.php">Community <span class="arrow"></span></a>
-                <div class="dropdown-content">
-                    <!-- Add dropdown items here -->
-                </div>
+                <a href="#" class="dropdown-toggle">Community <span class="arrow">&#9662;</span></a>
+                <ul class="dropdown-menu">
+                    <li><a href="userSearch.php">User Search</a></li>
+                    <li><a href="team.php">About Us</a></li>
+                </ul>
             </li>
             <li class="dropdown">
                 <a href="project.php">Statistics <span class="arrow"></span></a>
