@@ -155,8 +155,213 @@ footer {
     background-color: #551144; /* Updated background color */
     color: #FFF0BF; /* Updated text color */
     text-align: center;
+    margin-top: 5rem;
     padding: 1rem 0;
     position: fixed;
     width: 100%;
     bottom: 0;
+}
+
+
+/*////////////////////////////////// USER SEARCH PAGE /////////////////////////////////////////*/
+
+.search-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 200px; /* Gap between search results and the filters*/
+    margin-top: 20px;
+    padding: 1rem;
+    background-color: #F0D57D; 
+    border: 1.5px solid #AA3509; 
+    border-radius: 10px; 
+}
+
+.filters {
+    width: 25%;
+    background-color: #551144; 
+    color: #FFF0BF;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: left;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    border: 1.5px solid #AA3509; 
+}
+
+.distance-filter {
+    display: flex;
+    justify-content: space-between;
+    border: 1.5px solid #AA3509;
+    border-radius: 8px;
+    background-color: #F0D57D;
+    overflow: hidden;
+}
+
+.distance-filter label {
+    flex: 1;
+    background-color: #F0D57D;
+    color: black;
+    padding: 6px 10px; 
+    text-align: center;
+    cursor: pointer;
+    border-right: 1.5px solid #AA3509;
+}
+
+.distance-filter label:last-child {
+    border-right: none;
+}
+
+.distance-filter label:hover, .distance-filter input:checked + label {
+    background-color: #AA3509;
+    color: white;
+}
+
+.distance-filter input {
+    display: none;
+}
+
+.results {
+    width: 65%;
+    background-color: #551144; 
+    color: #F0D57D; 
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    border: 1.5px solid #AA3509; 
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto;
+    width: 50%;
+    background-color: #F0D57D; 
+    padding: 5px;
+    border-radius: 20px;
+    border: 2px solid #AA3509;
+}
+
+.search-container input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 10px;
+    font-size: 1rem;
+    border-radius: 20px;
+    background-color: #F0D57D;
+    color: black;
+}
+
+.search-container button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 10px;
+    color: #AA3509;
+    margin-right: 20px; /* Moved icon slightly more left so it actually sits in the searchbar normally */
+}
+
+/*///////////////////////////////////// VIEW PROFILE PAGE /////////////////////////////////////////*/
+
+.profile-container {
+    width: 60%;
+    margin: 40px auto;
+    background-color: #F0D57D;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1.5px solid #AA3509;
+}
+
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.profile-image {
+    width: 80px;
+    height: 80px;
+    background-color: #AAA;
+    border-radius: 50%;
+    margin-right: 20px;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex-grow: 1;
+    align-items: flex-start; /* Aligning to the left so it fits the layout */
+}
+
+.profile-info h2, .profile-info h3 {
+    margin: 0;
+    color: black; 
+}
+
+.profile-info h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0; /* Removes extra space below the username so it is closre to player */
+}
+
+.profile-info h3 {
+    font-size: 1.2rem;
+    color: black; 
+    margin-top: 0; /* Removes extra space above the player text so it is closer to username */
+}
+
+.profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-end; /* Aligns buttons to the right because they wanted to align left */
+}
+
+.follow-btn, .stats-btn {
+    background-color: #551144;
+    color: white;
+    padding: 10px;
+    border: 1.5px solid #AA3509;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 150px;
+    text-align: center;
+    transition: background-color 0.3s;
+}
+
+.follow-btn:hover, .stats-btn:hover {
+    background-color: #FFF0BF;
+    color: #551144;
+}
+
+.profile-details {
+    display: flex;
+    gap: 20px;
+}
+
+.bio-section, .info-section {
+    width: 50%;
+    background-color: #FFF0BF;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1.5px solid #AA3509;
+}
+
+.bio-section h2 {
+    text-align: left; 
+    color: black; 
+    text-decoration: none; 
+}
+
+.bio-section p {
+    text-align: left; /* making sure the bio section aligns left cause it wants to be centered */
+    color: black; 
+}
+
+.info-section p {
+    text-decoration: underline; /* this is to underline the text in the info section*/
 }
