@@ -72,13 +72,14 @@ CREATE TABLE GameStat (
 
 -- Create Location table next since it is referenced by HoursOfOperation and Court
 CREATE TABLE Location (
-    locationID int PRIMARY KEY,
-    addressID int,
+    locationID INT PRIMARY KEY,
+    addressID INT,
     `accessible` ENUM('Private', 'Public') NOT NULL,
-    latitude decimal(9,6),
-    longitude decimal(9,6),
+    latitude DECIMAL(9,6),
+    longitude DECIMAL(9,6),
     FOREIGN KEY (addressID) REFERENCES Address(addressID)
 );
+
 
 
 -- Create HoursOfOperation table next, referencing Location
@@ -265,6 +266,11 @@ INSERT INTO Address (addressID, addressType, state, zip, city, street) VALUES
 (28, 'Court', 'Kentucky', '40201', 'Louisville', '707 Derby City Rd'),
 (29, 'Court', 'Texas', '77001', 'Houston', '808 Space City Blvd'),
 (30, 'Home', 'Utah', '84101', 'Salt Lake City', '909 Temple Square');
+(31, 'Court', 'California', '90001', 'Los Angeles', '123 Hollywood Blvd'),
+(32, 'Home', 'Texas', '75201', 'Dallas', '456 Park Ave'),
+(33, 'Court', 'Florida', '33101', 'Miami', '789 Ocean Drive'),
+(34, 'Home', 'New York', '10001', 'New York', '101 Fifth Ave'),
+(35, 'Court', 'Illinois', '60601', 'Chicago', '123 State St');
 
 INSERT INTO Event (eventID, eventName, eventDate, eventType, eventDescription) VALUES
 (1, 'Summer Basketball Game', '2025-06-15', 'Game', 'Friendly summer game'),
@@ -440,41 +446,41 @@ INSERT INTO User (userID, userTypeID, userName, userPassword, email, firstName, 
 (29, 1, 'olivia_thompson', 'hashed_password29', 'olivia.thompson@example.com', 'Olivia', 'C', 'Thompson', '555-0129', 29, '1992-06-01', 'Love playing in competitive games', '2025-01-29', 'http://example.com/profile29.jpg'),
 (30, 2, 'joshua_miller', 'hashed_password30', 'joshua.miller@example.com', 'Joshua', 'D', 'Miller', '555-0130', 30, '1993-10-18', 'College basketball player turned trainer', '2025-01-30', 'http://example.com/profile30.jpg');
 
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (1, 1, 'Public', 52.098941, 58.016502);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (2, 2, 'Public', -32.115991, 1.679699);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (3, 3, 'Public', -56.878522, -33.382222);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (4, 4, 'Private', 33.257345, -60.497422);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (5, 5, 'Public', -66.078722, -174.732866);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (6, 6, 'Private', 16.682285, -66.651323);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (7, 7, 'Private', 37.83909, 31.034153);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (8, 8, 'Private', 60.758141, -110.945477);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (9, 9, 'Private', 38.225508, -160.66359);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (10, 10, 'Public', -24.321127, -124.429612);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (11, 11, 'Private', -56.055915, -98.002327);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (12, 12, 'Public', -53.84651, -70.94565);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (13, 13, 'Private', 23.333373, -144.401729);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (14, 14, 'Public', -31.434121, -98.705561);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (15, 15, 'Private', 4.348863, 61.521894);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (16, 16, 'Public', 23.471122, -48.174214);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (17, 17, 'Public', 70.940422, -134.309423);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (18, 18, 'Public', -65.553172, -138.476212);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (19, 19, 'Private', 85.473932, 14.67579);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (20, 20, 'Private', 56.742301, -35.363812);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (21, 21, 'Private', -30.874937, 103.470542);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (22, 22, 'Public', -9.056554, -153.439138);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (23, 23, 'Private', 29.159533, -100.765523);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (24, 24, 'Public', -17.957451, 107.852667);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (25, 25, 'Public', 47.328807, -11.241454);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (26, 26, 'Private', -53.934128, 175.810596);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (27, 27, 'Private', 51.420348, 2.179976);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (28, 28, 'Private', 35.523226, 42.104689);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (29, 29, 'Private', 10.422526, 46.762845);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (30, 30, 'Private', -43.992032, 16.639214);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (31, 31, 'Private', -23.137061, 107.473056);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (32, 32, 'Public', -41.761508, 173.457691);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (33, 33, 'Private', -19.653259, -51.594921);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (34, 34, 'Private', -10.793226, -142.073398);
-insert into Location (locationID, addressID, accessible, latitude, longitude) values (35, 35, 'Private', 14.474907, 132.901864);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (1, 1, 'Public', 52.098941, 58.016502);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (2, 2, 'Public', -32.115991, 1.679699);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (3, 3, 'Public', -56.878522, -33.382222);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (4, 4, 'Private', 33.257345, -60.497422);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (5, 5, 'Public', -66.078722, -174.732866);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (6, 6, 'Private', 16.682285, -66.651323);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (7, 7, 'Private', 37.83909, 31.034153);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (8, 8, 'Private', 60.758141, -110.945477);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (9, 9, 'Private', 38.225508, -160.66359);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (10, 10, 'Public', -24.321127, -124.429612);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (11, 11, 'Private', -56.055915, -98.002327);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (12, 12, 'Public', -53.84651, -70.94565);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (13, 13, 'Private', 23.333373, -144.401729);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (14, 14, 'Public', -31.434121, -98.705561);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (15, 15, 'Private', 4.348863, 61.521894);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (16, 16, 'Public', 23.471122, -48.174214);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (17, 17, 'Public', 70.940422, -134.309423);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (18, 18, 'Public', -65.553172, -138.476212);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (19, 19, 'Private', 85.473932, 14.67579);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (20, 20, 'Private', 56.742301, -35.363812);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (21, 21, 'Private', -30.874937, 103.470542);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (22, 22, 'Public', -9.056554, -153.439138);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (23, 23, 'Private', 29.159533, -100.765523);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (24, 24, 'Public', -17.957451, 107.852667);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (25, 25, 'Public', 47.328807, -11.241454);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (26, 26, 'Private', -53.934128, 175.810596);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (27, 27, 'Private', 51.420348, 2.179976);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (28, 28, 'Private', 35.523226, 42.104689);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (29, 29, 'Private', 10.422526, 46.762845);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (30, 30, 'Private', -43.992032, 16.639214);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (31, 31, 'Private', -23.137061, 107.473056);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (32, 32, 'Public', -41.761508, 173.457691);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (33, 33, 'Private', -19.653259, -51.594921);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (34, 34, 'Private', -10.793226, -142.073398);
+insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (35, 35, 'Private', 14.474907, 132.901864);
 
 INSERT INTO HoursOfOperation (hoursID, locationID, dayOfWeek, openTime, closeTime, period) VALUES
 (1, 1, 'Monday', '08:00:00', '18:00:00', 1),
