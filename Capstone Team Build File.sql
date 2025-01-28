@@ -119,7 +119,7 @@ CREATE TABLE Court (
 
 CREATE TABLE FavoriteCourt (
     favoriteCourtID int PRIMARY KEY AUTO_INCREMENT, -- Added PRIMARY KEY
-    added timestamp, 
+    added timestamp DEFAULT CURRENT_TIMESTAMP, 
     courtID int,
     FOREIGN KEY (courtID) REFERENCES Court(courtID)
 ); -- add foreign key for user
