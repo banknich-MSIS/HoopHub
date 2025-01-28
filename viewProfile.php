@@ -19,7 +19,7 @@
             </li>
 
             <li class="dropdown">
-                <a href="#" class="dropdown-toggle">Community <span class="arrow">&#9662;</span></a>
+                <a href="#" class="dropdown-toggle">Community <span class="arrow"></span></a>
                 <ul class="dropdown-menu">
                     <li><a href="userSearch.php">User Search</a></li>
                     <li><a href="team.php">About Us</a></li>
