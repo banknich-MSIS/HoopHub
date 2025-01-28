@@ -17,7 +17,7 @@ DROP TABLE IF EXISTS PlayerStat;
 DROP TABLE IF EXISTS Review;
 DROP TABLE IF EXISTS Notification;
 
--- Create tables in proper order
+-- Create tables without foreign keys first
 
 -- Create UserType table first since it is referenced by User
 CREATE TABLE UserType (
@@ -35,15 +35,51 @@ CREATE TABLE Address (
     street varchar(50)
 );
 
+-- Create Team table
+CREATE TABLE Team (
+    teamID int PRIMARY KEY,
+    teamName varchar(50) NOT NULL,
+    createdAt date,
+    updatedAt date
+);
+
+-- Create Friendship table (no foreign keys yet)
+CREATE TABLE Friendship (
+    friendshipID int PRIMARY KEY,
+    status ENUM('accepted', 'declined', 'pending') NOT NULL,
+    creationDate date
+);
+
+-- Create Event table (no foreign keys yet)
+CREATE TABLE Event (
+    eventID int PRIMARY KEY,
+    eventName varchar(50),
+    eventDate date,
+    eventType ENUM('Game', 'Practice', 'Tournament'),
+    eventDescription TEXT
+);
+
+-- Create GameStat table (no foreign keys yet)
+CREATE TABLE GameStat (
+    gameID int PRIMARY KEY AUTO_INCREMENT,
+    date date,
+    gameType ENUM('1v1', '2v2', '3v3', '4v4', '5v5', '21', 'king of the court', 'pig', 'horse', 'other'),
+    createdAt timestamp,
+    updatedAt timestamp
+);
+
+-- Create tables with foreign keys next
+
 -- Create Location table next since it is referenced by HoursOfOperation and Court
 CREATE TABLE Location (
     locationID int PRIMARY KEY,
     addressID int,
-    accessible ENUM('Private', 'Public'),
+    `accessible` ENUM('Private', 'Public') NOT NULL,
     latitude decimal(9,6),
     longitude decimal(9,6),
     FOREIGN KEY (addressID) REFERENCES Address(addressID)
 );
+
 
 -- Create HoursOfOperation table next, referencing Location
 CREATE TABLE HoursOfOperation (
@@ -76,21 +112,6 @@ CREATE TABLE User (
     FOREIGN KEY (addressID) REFERENCES Address(addressID)
 );
 
--- Create Team table
-CREATE TABLE Team (
-    teamID int PRIMARY KEY,
-    teamName varchar(50) NOT NULL,
-    createdAt date,
-    updatedAt date
-);
-
--- Create Friendship table (no foreign keys yet)
-CREATE TABLE Friendship (
-    friendshipID int PRIMARY KEY,
-    status ENUM('accepted', 'declined', 'pending') NOT NULL,
-    creationDate date
-);
-
 -- Create Members table next, referencing User and Team
 CREATE TABLE Members (
     userID int NOT NULL,
@@ -100,15 +121,6 @@ CREATE TABLE Members (
     FOREIGN KEY (userID) REFERENCES User(userID),
     FOREIGN KEY (teamID) REFERENCES Team(teamID),
     PRIMARY KEY (userID, teamID)
-);
-
--- Create Event table (no foreign keys yet)
-CREATE TABLE Event (
-    eventID int PRIMARY KEY,
-    eventName varchar(50),
-    eventDate date,
-    eventType ENUM('Game', 'Practice', 'Tournament'),
-    eventDescription TEXT
 );
 
 -- Create Court table, referencing Location
@@ -146,15 +158,6 @@ CREATE TABLE GameInvite (
     note TEXT,
     FOREIGN KEY (senderID) REFERENCES User(userID),
     FOREIGN KEY (receiverID) REFERENCES User(userID)
-);
-
--- Create GameStat table (no foreign keys yet)
-CREATE TABLE GameStat (
-    gameID int PRIMARY KEY AUTO_INCREMENT,
-    date date,
-    gameType ENUM('1v1', '2v2', '3v3', '4v4', '5v5', '21', 'king of the court', 'pig', 'horse', 'other'),
-    createdAt timestamp,
-    updatedAt timestamp
 );
 
 -- Create PlayerStat table, referencing GameStat and User
