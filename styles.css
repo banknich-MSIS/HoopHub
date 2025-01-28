@@ -169,7 +169,7 @@ footer {
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    gap: 200px; /* Gap between search results and the filters*/
+    gap: 200px; /* Gap between search results and the filters */
     margin-top: 20px;
     padding: 1rem;
     background-color: #F0D57D; 
@@ -305,7 +305,7 @@ footer {
 
 .profile-info h2 {
     font-size: 1.5rem;
-    margin-bottom: 0; /* Removes extra space below the username so it is closre to player */
+    margin-bottom: 0; /* Removes extra space below the username so it is closer to player */
 }
 
 .profile-info h3 {
@@ -364,4 +364,4 @@ footer {
 
 .info-section p {
     text-decoration: underline; /* this is to underline the text in the info section*/
-}
+} 

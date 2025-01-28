@@ -8,7 +8,7 @@
 </head>
 <body>
 
-<header>
+<header id="main-header">
     <nav>
         <ul>
             <li>
@@ -28,18 +28,15 @@
     </nav>
 </header>
 
-<main>
+<main id="main-content">
     <h1>Connect with players and trainers!</h1>
     
-    <!-- Search Bar -->
-    <div class="search-container">
+    <div class="search-container" id="search-container">
         <input type="text" id="searchInput" placeholder="Search For Other Users">
         <button id="searchBtn">🔍</button>
     </div>
 
-    <!-- Filters and Search Results Container -->
     <div class="search-wrapper">
-        <!-- Filters Section -->
         <div class="filters">
             <h3>Filters</h3>
             <div>
@@ -54,7 +51,6 @@
             </div>
         </div>
 
-        <!-- Search Results Section -->
         <div class="results">
             <h3>Search Results Will Appear Here</h3>
             <div id="resultsContainer"></div>

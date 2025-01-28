@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hoop Hub - Profile</title>
+    <title>Hoop Hub - View Profile</title>
     <link href="styles.css" rel="stylesheet">
 </head>
 <body>
-<header>
+
+<header id="main-header">
     <nav>
         <ul>
             <li>
@@ -27,7 +28,7 @@
     </nav>
 </header>
     
-<div class="profile-container">
+<div class="profile-container" id="profile-container">
     <div class="profile-header">
         <div class="profile-image"></div>
         <div class="profile-info">
@@ -53,5 +54,6 @@
         </div>
     </div>
 </div>
+
 </body>
 </html>
