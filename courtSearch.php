@@ -8,6 +8,7 @@ session_start();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hoop Hub - Court Search</title>
+    <link rel="icon" type="image/x-icon" href="Images\HoopHubLogo.PNG">
     <link href="styles.css" rel="stylesheet">
 </head>
 <body>
