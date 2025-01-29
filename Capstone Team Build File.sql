@@ -17,15 +17,13 @@ DROP TABLE IF EXISTS PlayerStat;
 DROP TABLE IF EXISTS Review;
 DROP TABLE IF EXISTS Notification;
 
--- Create tables without foreign keys first
+-- Tables without FK's
 
--- Create UserType table first since it is referenced by User
 CREATE TABLE UserType (
     userTypeID int PRIMARY KEY,
     typeName varchar(25)
 );
 
--- Create Address table first since it is referenced by Location and User
 CREATE TABLE Address (
     addressID int PRIMARY KEY,
     addressType ENUM('Court', 'Home'),
@@ -35,54 +33,30 @@ CREATE TABLE Address (
     street varchar(50)
 );
 
--- Create Team table
-CREATE TABLE Team (
-    teamID int PRIMARY KEY,
-    teamName varchar(50) NOT NULL,
-    createdAt date,
-    updatedAt date
-);
+-- Tables with FK's
 
--- Create Friendship table (no foreign keys yet)
-CREATE TABLE Friendship (
-    friendshipID int PRIMARY KEY,
-    status ENUM('accepted', 'declined', 'pending') NOT NULL,
-    creationDate date
-);
-
--- Create Event table (no foreign keys yet)
-CREATE TABLE Event (
-    eventID int PRIMARY KEY,
-    eventName varchar(50),
-    eventDate date,
-    eventType ENUM('Game', 'Practice', 'Tournament'),
-    eventDescription TEXT
-);
-
--- Create GameStat table (no foreign keys yet)
-CREATE TABLE GameStat (
-    gameID int PRIMARY KEY AUTO_INCREMENT,
-    date date,
-    gameType ENUM('1v1', '2v2', '3v3', '4v4', '5v5', '21', 'king of the court', 'pig', 'horse', 'other'),
-    createdAt timestamp,
-    updatedAt timestamp
-);
-
--- Create tables with foreign keys next
-
--- Create Location table next since it is referenced by HoursOfOperation and Court
+-- Changed accesible name to avoid backticks.
 CREATE TABLE Location (
     locationID INT PRIMARY KEY,
     addressID INT,
-    `accessible` ENUM('Private', 'Public') NOT NULL,
+    accessType ENUM('Private', 'Public') NOT NULL,
     latitude DECIMAL(9,6),
     longitude DECIMAL(9,6),
     FOREIGN KEY (addressID) REFERENCES Address(addressID)
 );
 
+-- added FK, eventTime, & locationID
+CREATE TABLE Event (
+    eventID int PRIMARY KEY,
+    eventName varchar(50),
+    eventDate date,
+    eventTime time,
+    locationID int NOT NULL,
+    eventType ENUM('Game', 'Practice', 'Tournament'),
+    eventDescription TEXT,
+    FOREIGN KEY (locationID) REFERENCES Location (LocationID)
+);
 
-
--- Create HoursOfOperation table next, referencing Location
 CREATE TABLE HoursOfOperation (
     hoursID int PRIMARY KEY,
     locationID int,
@@ -93,7 +67,6 @@ CREATE TABLE HoursOfOperation (
     FOREIGN KEY (locationID) REFERENCES Location(locationID)
 );
 
--- Create User table next, referencing UserType and Address
 CREATE TABLE User (
     userID int PRIMARY KEY,
     userTypeID int,
@@ -113,7 +86,18 @@ CREATE TABLE User (
     FOREIGN KEY (addressID) REFERENCES Address(addressID)
 );
 
--- Create Members table next, referencing User and Team
+-- added two FK's, user1 & user2, and unique key
+CREATE TABLE Friendship (
+    friendshipID int PRIMARY KEY AUTO_INCREMENT,
+    userID1 int NOT NULL,
+    userID2 int NOT NULL,
+    status ENUM('accepted', 'declined', 'pending') NOT NULL,
+    creationDate date,
+    FOREIGN KEY (userID1) REFERENCES User(userID),
+    FOREIGN KEY (userID2) REFERENCES User(userID),
+    UNIQUE KEY unique_friendship (userID1, userID2)
+);
+
 CREATE TABLE Members (
     userID int NOT NULL,
     teamID int NOT NULL,
@@ -124,7 +108,6 @@ CREATE TABLE Members (
     PRIMARY KEY (userID, teamID)
 );
 
--- Create Court table, referencing Location
 CREATE TABLE Court (
     courtID INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -141,7 +124,6 @@ CREATE TABLE Court (
     FOREIGN KEY (locationID) REFERENCES Location(locationID)
 );
 
--- Create FavoriteCourt table, referencing Court
 CREATE TABLE FavoriteCourt (
     favoriteCourtID int PRIMARY KEY AUTO_INCREMENT,
     added timestamp DEFAULT CURRENT_TIMESTAMP,
@@ -149,7 +131,6 @@ CREATE TABLE FavoriteCourt (
     FOREIGN KEY (courtID) REFERENCES Court(courtID)
 );
 
--- Create GameInvite table, referencing User
 CREATE TABLE GameInvite (
     inviteID int PRIMARY KEY AUTO_INCREMENT,
     senderID int,
@@ -161,7 +142,6 @@ CREATE TABLE GameInvite (
     FOREIGN KEY (receiverID) REFERENCES User(userID)
 );
 
--- Create PlayerStat table, referencing GameStat and User
 CREATE TABLE PlayerStat (
     playerStatID int PRIMARY KEY AUTO_INCREMENT,
     gameID int,
@@ -177,7 +157,6 @@ CREATE TABLE PlayerStat (
     FOREIGN KEY (userID) REFERENCES User(userID)
 );
 
--- Create Review table, referencing Court and User
 CREATE TABLE Review (
     reviewID int PRIMARY KEY AUTO_INCREMENT,
     courtID int,
@@ -189,7 +168,6 @@ CREATE TABLE Review (
     FOREIGN KEY (userID) REFERENCES User(userID)
 );
 
--- Create Notification table, referencing User
 CREATE TABLE Notification (
     notificationID int PRIMARY KEY AUTO_INCREMENT,
     userID int,
@@ -198,6 +176,35 @@ CREATE TABLE Notification (
     sent timestamp,
     FOREIGN KEY (userID) REFERENCES User(userID)
 );
+
+
+-- added captainID and changed up date logic.
+CREATE TABLE Team (
+    teamID INT PRIMARY KEY AUTO_INCREMENT,
+    teamName VARCHAR(100) NOT NULL,
+    creationDate DATE,
+    captainID INT,
+    FOREIGN KEY (captainID) REFERENCES User(userID)
+);
+
+-- added Team1, Team2, Duration, FK's, and locationID
+CREATE TABLE GameStat (
+    gameID INT PRIMARY KEY AUTO_INCREMENT,
+    date DATE,
+    gameType ENUM('1v1', '2v2', '3v3', '4v4', '5v5', '21', 'king of the court', 'pig', 'horse', 'other'),
+    createdAt TIMESTAMP,
+    updatedAt TIMESTAMP,
+    locationID INT,
+    team1ID INT,
+    team2ID INT,
+    team1Score INT,
+    team2Score INT,
+    duration TIME,
+    FOREIGN KEY (locationID) REFERENCES Location(locationID),
+    FOREIGN KEY (team1ID) REFERENCES Team(teamID),
+    FOREIGN KEY (team2ID) REFERENCES Team(teamID)
+);
+
 
 
 
