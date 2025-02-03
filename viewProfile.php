@@ -5,10 +5,9 @@ if (!$con) { die("Couldn't connect to database: " . mysqli_connect_error()); }
 
 // Get the userID from the URL
 $userID = isset($_GET["userID"]) ? intval($_GET["userID"]) : 0;
-$user = null; //this is to stoe the user's profile info
+$user = null; // This is to store the user's profile info
 
-
-//query to fetch the users data for the page 
+// Query to fetch the user's data for the page
 if ($userID > 0) {
     $sql = "SELECT userName, firstName, lastName, userTypeID, userBio, profilePicture, dateOfBirth FROM User WHERE userID = ?";
     $stmt = mysqli_prepare($con, $sql);
@@ -32,7 +31,8 @@ mysqli_close($con);
     <link href="styles.css" rel="stylesheet">
 </head>
 <body>
-<!-- header contains navbar with website links -->
+
+<!-- Header contains navbar with website links -->
 <header id="main-header">
     <nav>
         <ul>
@@ -53,35 +53,38 @@ mysqli_close($con);
     </nav>
 </header>
 
-<!-- this section displays all the users information -->
+<!-- Profile container with user details -->
 <div class="profile-container" id="profile-container">
     <div class="profile-header">
-        <!-- Displays the users profile picture-->
+        <!-- Displays the user's profile picture -->
         <img src="<?php echo htmlspecialchars($user["profilePicture"]); ?>" alt="Profile" class="profile-image">
 
-            <!-- Display username -->
+        <!-- Username and player type -->
+        <div class="profile-info">
             <h2><?php echo htmlspecialchars($user["userName"] ?? "Unknown User"); ?></h2>
-            <!-- Display player type (Player or Trainer) -->
             <h3><?php echo ($user["userTypeID"] == 1) ? "Player" : "Trainer"; ?></h3>
         </div>
+
+        <!-- Follow & Stats buttons (aligned to the right) -->
         <div class="profile-actions">
             <button class="follow-btn">Follow</button>
             <button class="stats-btn">View Detailed Stats</button>
         </div>
     </div>
 
-    <!-- Profile details section -->
+    <!-- Profile details section (Bio on the left, Info on the right) -->
     <div class="profile-details">
+        <!-- User bio section -->
         <div class="bio-section">
-            <!-- User bio section -->
             <h2>Bio</h2>
             <p><?php echo htmlspecialchars($user["userBio"] ?? "No bio available."); ?></p>
         </div>
-        <!-- Other user information is displayed in this section... -->
+
+        <!-- Other user information section -->
         <div class="info-section">
-            <p><strong>First Name:</strong> <?php echo htmlspecialchars($user["firstName"] ?? "N/A"); ?></p>
-            <p><strong>Last Name:</strong> <?php echo htmlspecialchars($user["lastName"] ?? "N/A"); ?></p>
-            <p><strong>Date of Birth:</strong> <?php echo htmlspecialchars($user["dateOfBirth"] ?? "N/A"); ?></p>
+            <p><strong>First Name:</strong> <span><?php echo htmlspecialchars($user["firstName"] ?? "N/A"); ?></span></p>
+            <p><strong>Last Name:</strong> <span><?php echo htmlspecialchars($user["lastName"] ?? "N/A"); ?></span></p>
+            <p><strong>Date of Birth:</strong> <span><?php echo htmlspecialchars($user["dateOfBirth"] ?? "N/A"); ?></span></p>
         </div>
     </div>
 </div>

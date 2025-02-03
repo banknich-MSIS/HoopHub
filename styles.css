@@ -363,43 +363,45 @@ footer {
     margin-bottom: 20px;
 }
 
+/* Profile image (on the left) */
 .profile-image {
     width: 80px;
     height: 80px;
-    background-color: #AAA;
     border-radius: 50%;
     margin-right: 20px;
 }
 
+/* Username and player type (aligned left next to image) */
 .profile-info {
     display: flex;
     flex-direction: column;
     gap: 5px;
     flex-grow: 1;
-    align-items: flex-start; /* Aligning to the left so it fits the layout */
+    align-items: flex-start;
 }
 
+/* Ensure username and player type have the same color */
 .profile-info h2, .profile-info h3 {
     margin: 0;
-    color: black; 
+    color: black;
 }
 
 .profile-info h2 {
     font-size: 1.5rem;
-    margin-bottom: 0; /* Removes extra space below the username so it is closer to player */
+    margin-bottom: 0;
 }
 
 .profile-info h3 {
     font-size: 1.2rem;
-    color: black; 
-    margin-top: 0; /* Removes extra space above the player text so it is closer to username */
+    margin-top: 0;
 }
 
+/* Follow & Stats buttons (stacked on the right) */
 .profile-actions {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    align-items: flex-end; /* Aligns buttons to the right because they wanted to align left */
+    align-items: flex-end;
 }
 
 .follow-btn, .stats-btn {
@@ -419,11 +421,13 @@ footer {
     color: #551144;
 }
 
+/* Bio & Info section layout (Bio on the left, Info on the right) */
 .profile-details {
     display: flex;
     gap: 20px;
 }
 
+/* Bio and Info section styling */
 .bio-section, .info-section {
     width: 50%;
     background-color: #FFF0BF;
@@ -432,17 +436,12 @@ footer {
     border: 1.5px solid #AA3509;
 }
 
-.bio-section h2 {
-    text-align: left; 
-    color: black; 
-    text-decoration: none; 
-}
-
-.bio-section p {
-    text-align: left; /* making sure the bio section aligns left cause it wants to be centered */
-    color: black; 
-}
-
+/* Info section text (underline labels, normal text for values) */
 .info-section p {
-    text-decoration: underline; /* this is to underline the text in the info section*/
+    text-decoration: underline;
+}
+
+.info-section span {
+    text-decoration: none;
+    font-weight: normal;
 }
