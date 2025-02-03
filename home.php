@@ -42,21 +42,21 @@ session_start();
             </li>
             <li class="dropdown">
                 <a href="courtSearch.php">Find Courts <span class="arrow"></span></a>
-                <div class="dropdown-content">
-                    <!-- Add dropdown items here -->
-                </div>
             </li>
             <li class="dropdown">
                 <a href="#" class="dropdown-toggle">Community <span class="arrow"></span></a>
                 <ul class="dropdown-menu">
                     <li><a href="userSearch.php">User Search</a></li>
                     <li><a href="team.php">About Us</a></li>
+                    <li><a href="team.php">Programs & Events Near You</a></li>
                 </ul>
             </li>
             <li class="dropdown">
                 <a href="project.php">Statistics <span class="arrow"></span></a>
                 <div class="dropdown-content">
-                    <!-- Add dropdown items here -->
+                <li><a href="team.php">My Stats</a></li>
+                <li><a href="team.php">Team Stats</a></li>
+                <li><a href="team.php">Record New Game</a></li>
                 </div>
             </li>
             <!-- Updated login link to trigger Google Sign-In popup -->
