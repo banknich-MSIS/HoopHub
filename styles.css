@@ -200,6 +200,7 @@ footer {
 
 /*////////////////////////////////// USER SEARCH PAGE /////////////////////////////////////////*/
 
+/* Main wrapper that contains both the filters and search results */
 .search-wrapper {
     display: flex;
     justify-content: center;
@@ -209,9 +210,10 @@ footer {
     padding: 1rem;
     background-color: #F0D57D; 
     border: 1.5px solid #AA3509; 
-    border-radius: 10px; 
+    border-radius: 10px;
 }
 
+/* Styling for the filters section */
 .filters {
     width: 25%;
     background-color: #551144; 
@@ -223,6 +225,7 @@ footer {
     border: 1.5px solid #AA3509; 
 }
 
+/* Styling for the distance filter (currently not functional but styled properly) */
 .distance-filter {
     display: flex;
     justify-content: space-between;
@@ -246,6 +249,7 @@ footer {
     border-right: none;
 }
 
+/* Highlighting the selected distance filter */
 .distance-filter label:hover, .distance-filter input:checked + label {
     background-color: #AA3509;
     color: white;
@@ -255,6 +259,7 @@ footer {
     display: none;
 }
 
+/* Styling for the results section */
 .results {
     width: 65%;
     background-color: #551144; 
@@ -266,6 +271,7 @@ footer {
     border: 1.5px solid #AA3509; 
 }
 
+/* Styling for the search bar */
 .search-container {
     display: flex;
     align-items: center;
@@ -278,6 +284,7 @@ footer {
     border: 2px solid #AA3509;
 }
 
+/* Input field inside the search bar */
 .search-container input {
     flex: 1;
     border: none;
@@ -289,6 +296,7 @@ footer {
     color: black;
 }
 
+/* Search button inside the search bar */
 .search-container button {
     background: none;
     border: none;
@@ -296,8 +304,46 @@ footer {
     font-size: 1.2rem;
     padding: 10px;
     color: #AA3509;
-    margin-right: 20px; /* Moved icon slightly more left so it actually sits in the searchbar normally */
+    margin-right: 20px; /* Moved icon slightly more left so it actually sits in the search bar normally */
 }
+
+/* Styling for each individual user result */
+.user-result {
+    display: flex;
+    align-items: center;
+    background-color: #F0D57D;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #AA3509;
+    margin-bottom: 10px;
+}
+
+/* User profile picture */
+.profile-pic {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+/* Container for username and user type */
+.user-info {
+    text-align: left;
+}
+
+/* Username text */
+.username {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #551144;
+}
+
+/* User type text (Player or Trainer) */
+.user-type {
+    font-size: 0.9rem;
+    color: #AA3509;
+}
+
 
 /*///////////////////////////////////// VIEW PROFILE PAGE /////////////////////////////////////////*/
 
