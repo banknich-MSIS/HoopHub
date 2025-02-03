@@ -1,35 +1,36 @@
 <?php
-// Connecting to the Team 44 database 
+// Connecting to the Team 44 database
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
 if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
 
-// Creating some initial variables 
-$searchQuery = ""; // This is to store the search input from the user 
-$userType = "player"; // Default filter is going to be "player"
-$results = []; // Array to store the search results
+// Creating some initial variables
+$searchQuery = ""; // Stores the search input from the user
+$userType = "player"; // Default filter is "player"
+$results = []; // This array will store the search results
 
-// Form submission handling
+// Checking if the form has been submitted
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // Getting the search query and filters from the form
     $searchQuery = isset($_POST["searchQuery"]) ? trim($_POST["searchQuery"]) : "";
     $userType = isset($_POST["role"]) ? trim($_POST["role"]) : "player";
-    $distance = isset($_POST["distance"]) ? trim($_POST["distance"]) : "5"; // Default distance 5 miles (currently does nothing)
+    $distance = isset($_POST["distance"]) ? trim($_POST["distance"]) : "5"; // Distance filter (does nothing for now)
 
     // Convert user type to ID (1 = player, 2 = trainer)
     $userTypeID = ($userType == "trainer") ? 2 : 1;
 
-    // Query to match the username and filter criteria for results (distance filter not used yet)
-    $sql = "SELECT userName, profilePicture, userTypeID FROM User 
+    // Query to fetch users based on the search input and selected filters
+    $sql = "SELECT userID, userName, profilePicture, userTypeID FROM User 
             WHERE userTypeID = ? AND userName LIKE ?";
     
     $stmt = mysqli_prepare($con, $sql);
-    $searchPattern = "%" . $searchQuery . "%"; // Allows results that have partial matches
+    $searchPattern = "%" . $searchQuery . "%"; // Enables partial matching of usernames
     mysqli_stmt_bind_param($stmt, "is", $userTypeID, $searchPattern);
     mysqli_stmt_execute($stmt);
     $result = mysqli_stmt_get_result($stmt);
 
-    // Store search results in an array
+    // Storing search results in an array
     while ($row = mysqli_fetch_assoc($result)) {
         $results[] = $row;
     }
@@ -37,7 +38,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     mysqli_stmt_close($stmt);
 }
 
-// Closing the database connection 
+// Closing the database connection
 mysqli_close($con);
 ?>
 
@@ -47,7 +48,6 @@ mysqli_close($con);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hoop Hub - Search</title>
-    <link rel="icon" type="image/x-icon" href="Images/HoopHubLogo.PNG">
     <link href="styles.css" rel="stylesheet">
 </head>
 <body>
@@ -72,19 +72,19 @@ mysqli_close($con);
     </nav>
 </header>
 
-<!-- Form for searching and displaying the search results --> 
+<!-- Form for searching users and applying filters -->
 <main id="main-content">
     <h1>Connect with players and trainers!</h1>
     
     <form method="POST">
-        <!-- Search bar --> 
+        <!-- Search bar for entering usernames -->
         <div class="search-container">
             <input type="text" name="searchQuery" id="searchInput" placeholder="Search For Other Users" value="<?php echo htmlspecialchars($searchQuery); ?>">
             <button type="submit">🔍</button>
         </div>
 
         <div class="search-wrapper">
-            <!-- Filter section --> 
+            <!-- Filter section -->
             <div class="filters">
                 <h3>Filters</h3>
                 <!-- Role filter (Players or Trainers) -->
@@ -100,26 +100,29 @@ mysqli_close($con);
                 </div>
             </div>
 
+            <!-- Search results section -->
             <div class="results">
                 <h3>Search Results</h3>
-                <!-- Search results section --> 
                 <div id="resultsContainer">
                     <?php if (!empty($results)): ?>
-                        <!-- Looping through each search result and displaying it -->
+                        <!-- Loop through each search result and display the user -->
                         <?php foreach ($results as $user): ?>
                             <div class='user-result'>
                                 <!-- Display user's profile picture -->
                                 <img src='<?php echo htmlspecialchars($user["profilePicture"]); ?>' alt='Profile' class='profile-pic'>
                                 <div class='user-info'>
-                                    <!-- Display username -->
-                                    <p class='username'><?php echo htmlspecialchars($user["userName"]); ?></p>
+                                    <!-- Makes the username clickable so it goes to their profile! (viewProfile.php)-->
+                                    <p class='username'>
+                                        <a href='viewProfile.php?userID=<?php echo $user["userID"]; ?>'>
+                                            <?php echo htmlspecialchars($user["userName"]); ?>
+                                        </a>
+                                    </p>
                                     <!-- Display user type (Player or Trainer) -->
                                     <p class='user-type'><?php echo ($user["userTypeID"] == 1) ? "Player" : "Trainer"; ?></p>
                                 </div>
                             </div>
                         <?php endforeach; ?>
                     <?php else: ?>
-                        <!-- Show this message if no users are found -->
                         <p>No users found.</p>
                     <?php endif; ?>
                 </div>
@@ -127,10 +130,6 @@ mysqli_close($con);
         </div>
     </form>
 </main>
-
-<footer> 
-    <p>© 2024 Hoop Hub</p>
-</footer>
 
 </body>
 </html>
