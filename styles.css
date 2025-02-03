@@ -71,7 +71,7 @@ li.dropdown:hover ul.dropdown-menu {
 
 /* Dropdown menu links */
 ul.dropdown-menu li {
-    padding: 10px;
+    width: 50px;
 }
 
 ul.dropdown-menu li a {
