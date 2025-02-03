@@ -41,7 +41,7 @@ session_start();
                 <img src="Images\HoopHubLogo.PNG" alt="Logo" style="width: 50px; height: auto; position: absolute; top: 15px; left: 15px;">
             </li>
             <li class="dropdown">
-                <a href="courtSearch.php">Find Courts <span class="arrow"></span></a>
+                <a href="courtSearch.php">Find Courts</a>
             </li>
             <li class="dropdown">
                 <a href="#" class="dropdown-toggle">Community <span class="arrow"></span></a>
