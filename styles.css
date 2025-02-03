@@ -136,6 +136,7 @@ button {
 }
 
 nav ul li a:hover {
+    padding: 20px;
     background-color: #FFB481; /* Updated hover background color */
     color: #551144; /* Updated hover text color */
 }
