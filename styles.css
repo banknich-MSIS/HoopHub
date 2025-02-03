@@ -69,9 +69,11 @@ li.dropdown:hover ul.dropdown-menu {
     display: block; /* Show the dropdown on hover */
 }
 
-/* Dropdown menu links */
 ul.dropdown-menu li {
-    width: 50px;
+    padding: 20px;
+    border:0px;
+    margin:0px;
+    background-color:black;
 }
 
 ul.dropdown-menu li a {
@@ -81,13 +83,13 @@ ul.dropdown-menu li a {
 }
 
 ul.dropdown-menu li a:hover {
-    background-color: #f0f0f0; /* Add hover effect */
+    background-color: #FFF0BF; /* Add hover effect */
 }
 
 nav ul {
     list-style: none;
-    padding: 0;
-    display: flex;
+    padding: 5px;
+    display: flow;
     justify-content: center;
     background-color: #F0D57D; /* Updated background color */
 }
