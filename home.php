@@ -53,11 +53,11 @@ session_start();
             </li>
             <li class="dropdown">
                 <a href="project.php">Statistics <span class="arrow"></span></a>
-                <div class="dropdown-content">
+                <ul class="dropdown-menu">
                 <li><a href="team.php">My Stats</a></li>
                 <li><a href="team.php">Team Stats</a></li>
                 <li><a href="team.php">Record New Game</a></li>
-                </div>
+    </ul>
             </li>
             <!-- Updated login link to trigger Google Sign-In popup -->
             <li style="float: right;"><a href="#" onclick="gapi.auth2.getAuthInstance().signIn();">Login</a></li>
