@@ -37,9 +37,10 @@ session_start();
    <header>
     <nav>
         <ul>
-            <li><img src="Images\HoopHubLogo.PNG" alt="Logo" style="width: 50px; height: auto; position: absolute; top: 15px; left: 15px;"></li>
+            <li><a href="home.php"><img src="Images\HoopHubLogo.PNG" alt="Logo" 
+            style="width: 50px; height: auto; position: absolute; top: 15px; left: 15px;"></li></a>
             <li><a href="courtSearch.php">Find Courts</a></li>
-            <li><a href="#" class="dropdown-toggle">Community</a></li>
+            <li><a href="community.php">Community</a></li>
             <li><a href="userSearch.php">User Search</a></li>
             <li><a href="team.php">About Us</a></li>
             <li><a href="team.php">Programs & Events Near You</a></li>
