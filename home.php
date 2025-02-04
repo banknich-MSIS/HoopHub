@@ -37,7 +37,7 @@ session_start();
    <header>
     <nav>
         <ul>
-            <li>
+            <li> <!-- Test -->
                 <img src="Images\HoopHubLogo.PNG" alt="Logo" style="width: 50px; height: auto; position: absolute; top: 15px; left: 15px;">
             </li>
             <li class="dropdown">
