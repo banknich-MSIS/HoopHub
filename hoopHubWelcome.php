@@ -13,7 +13,7 @@
         <nav>
             <ul>
                 <li><a href="index.php">Project Intro Page</a></li>
-                <li><a href="team.php">About Us</a></li>
+                <li><a href="aboutUs.php">About Us</a></li>
                 <li><a href="project.php">About The Project</a></li>
                 <li><a href="home.php">Hoop Hub Home</a></li>
                 <li><a href="findCourts.php">Find Courts</a></li>
