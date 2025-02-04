@@ -49,7 +49,16 @@ mysqli_close($con);
             </li>
             <li class="dropdown"><a href="project.php">Statistics</a></li>
             <li style="float: right;"><a href="login.php">Login</a></li>
+<!--
+            <li class="dropdown">
+                <a href="project.php">Statistics <span class="arrow"></span></a>
+                <ul class="dropdown-menu">
+                <li><a href="team.php">My Stats</a></li>
+                <li><a href="team.php">Team Stats</a></li>
+                <li><a href="team.php">Record New Game</a></li>
+    </ul>
         </ul>
+-->
     </nav>
 </header>
 
