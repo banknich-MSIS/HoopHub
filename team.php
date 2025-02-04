@@ -9,7 +9,6 @@
 </head>
 <body>
     <header>
-        <h1>About Us</h1>
         <nav>
         <ul>
             <li><a href="home.php"><img src="Images\HoopHubLogo.PNG" alt="Logo" 
