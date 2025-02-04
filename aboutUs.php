@@ -24,6 +24,11 @@
     </header>
     <main>
         <section>
+
+        <ul>
+            <li><a href="hoopHubWelcome.php"></a>Check Out the Project</li>
+            <li><a href="projectInfo.php">Hoop Hub Info</a></li>
+        <ul>
             <h2>Meet the Team</h2>
             <div class="team-profiles">
                 <div class="profile">
