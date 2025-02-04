@@ -9,16 +9,16 @@
 </head>
 <body>
     <header>
-        <h1>About the Project</h1>
         <nav>
             <ul>
                 <li><a href="index.php">Home</a></li>
-		<li><a href="team.php">About Us</a></li>
-		<li><a href="project.php">About The Project</a></li>
+		        <li><a href="aboutUs.php">About Us</a></li>
+		        <li><a href="project.php">About The Project</a></li>
             </ul>
         </nav>
     </header>
     <main>
+    <h1>About the Project</h1>
         <section>
         <img src="Images/hhlogo.png" alt="Hoop Hub Logo" style="display: block; margin: 0 auto; max-width: 150px; height: auto;">
 
