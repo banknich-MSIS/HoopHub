@@ -25,7 +25,7 @@ nav ul {
     background-color: #F0D57D; /* Updated background color */
 }
 
-nav ul:hover{
+nav ul li:hover{
     background-color:#FFF0BF;
 }
 
