@@ -17,79 +17,10 @@ h2.home {
     text-align: left; /* Left aligned text */
 }
 
-/* Existing dropdown styles */
-.dropdown {
-    position: relative;
-    display: inline-block;
-}
-
-.dropdown-content {
-    display: none;
-    position: absolute;
-    background-color: #f9f9f9;
-    width: 240px;
-    height: 100px;
-    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-    z-index: 1;
-}
-
-.dropdown:hover .dropdown-content {
-    display: block;
-}
-
-.dropdown:hover .arrow {
-    transform: rotate(225deg);
-}
-
-.arrow {
-    display: inline-block;
-    margin-left: 5px;
-    transition: transform 0.3s;
-    border: solid black;
-    border-width: 0 2px 2px 0;
-    display: inline-block;
-    padding: 5px;
-    transform: rotate(45deg);
-}
-
-/* New dropdown menu styles */
-ul.dropdown-menu {
-    display: none; /* Hide dropdown menu by default */
-    position: absolute; /* Position it relative to the parent */
-    background-color: white; /* Add a background for visibility */
-    list-style-type: none; /* Remove bullets */
-    padding: 0;
-    margin: 0;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Add some shadow for a dropdown look */
-    z-index: 10; /* Ensure it appears above other elements */
-}
-
-/* Show the dropdown menu when hovering over the parent */
-li.dropdown:hover ul.dropdown-menu {
-    display: block; /* Show the dropdown on hover */
-}
-
-ul.dropdown-menu li {
-    padding: 20px;
-    border:0px;
-    margin:0px;
-    background-color:black;
-}
-
-ul.dropdown-menu li a {
-    text-decoration: none;
-    color: black;
-    display: block;
-}
-
-ul.dropdown-menu li a:hover {
-    background-color: #FFF0BF; /* Add hover effect */
-}
-
 nav ul {
     list-style: none;
     padding: 5px;
-    display: flow;
+    display: flex;
     justify-content: center;
     background-color: #F0D57D; /* Updated background color */
 }
