@@ -1,23 +1,48 @@
+/* General styles */
 body {
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
-    background-color: #FFF0BF; /* Updated background color */
+    background-color: #FFF0BF;
 }
 
-header {
-    background-color: #F0D57D; /* Updated background color */
-    color: #FFF0BF; /* Updated text color */
-    padding: 1rem 0;
-    text-align: center;
+/* Navbar styles */
+nav {
+    width: 100%;
+    background-color: #F0D57D;
+    padding: 10px 0;
 }
 
-h2.home {
-    color: #551144; /* Updated text color */
-    text-align: left; /* Left aligned text */
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    margin: 0;
 }
 
-/* Existing dropdown styles */
+nav ul li {
+    position: relative;
+    margin: 0 15px;
+    padding: 10px 15px;
+}
+
+nav ul li a {
+    color: #000000;
+    text-decoration: none;
+    font-size: 18px;
+    padding: 10px 15px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Navbar hover effect */
+nav ul li:hover {
+    background-color: #FFF0BF;
+    border-radius: 5px;
+}
+
+/* Dropdown menu */
 .dropdown {
     position: relative;
     display: inline-block;
@@ -26,120 +51,63 @@ h2.home {
 .dropdown-content {
     display: none;
     position: absolute;
-    background-color: #f9f9f9;
-    width: 240px;
-    height: 100px;
-    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-    z-index: 1;
+    top: 100%;
+    left: 0;
+    background-color: white;
+    width: 200px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+    border-radius: 5px;
+    overflow: hidden;
 }
 
 .dropdown:hover .dropdown-content {
     display: block;
 }
 
-.dropdown:hover .arrow {
-    transform: rotate(225deg);
+/* Dropdown menu items */
+.dropdown-content li {
+    padding: 12px 15px;
+    background-color: black;
+    transition: background-color 0.3s;
 }
 
+.dropdown-content li a {
+    color: white;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown-content li:hover {
+    background-color: #FFF0BF;
+}
+
+/* Arrow rotation */
 .arrow {
     display: inline-block;
     margin-left: 5px;
-    transition: transform 0.3s;
+    transition: transform 0.3s ease-in-out;
     border: solid black;
     border-width: 0 2px 2px 0;
-    display: inline-block;
     padding: 5px;
     transform: rotate(45deg);
 }
 
-/* New dropdown menu styles */
-ul.dropdown-menu {
-    display: none; /* Hide dropdown menu by default */
-    position: absolute; /* Position it relative to the parent */
-    background-color: white; /* Add a background for visibility */
-    list-style-type: none; /* Remove bullets */
-    padding: 0;
-    margin: 0;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Add some shadow for a dropdown look */
-    z-index: 10; /* Ensure it appears above other elements */
+.dropdown:hover .arrow {
+    transform: rotate(225deg);
 }
 
-/* Show the dropdown menu when hovering over the parent */
-li.dropdown:hover ul.dropdown-menu {
-    display: block; /* Show the dropdown on hover */
+/* Responsive design */
+@media screen and (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+    }
+    
+    .dropdown-content {
+        position: relative;
+        width: 100%;
+    }
 }
 
-ul.dropdown-menu li {
-    padding: 20px;
-    border:0px;
-    margin:0px;
-    background-color:black;
-}
-
-ul.dropdown-menu li a {
-    text-decoration: none;
-    color: black;
-    display: block;
-}
-
-ul.dropdown-menu li a:hover {
-    background-color: #FFF0BF; /* Add hover effect */
-}
-
-nav ul {
-    list-style: none;
-    padding: 5px;
-    display: flow;
-    justify-content: center;
-    background-color: #F0D57D; /* Updated background color */
-}
-
-nav ul:hover{
-    background-color:#FFF0BF;
-}
-
-.home-page {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 2rem;
-}
-
-.home-page img {
-    max-width: 45%;
-    border-radius: 10px;
-}
-
-.home-page h2 {
-    max-width: 45%;
-    margin-left: 2rem;
-}
-
-nav ul li {
-    margin: 0 1rem;
-}
-
-nav ul li a {
-    color: #000000; /* Updated text color */
-    text-decoration: none;
-    padding: 0.5rem 1rem;
-    background-color: #F0D57D; /* Updated background color */
-    border-radius: 0px;
-    width: 4%;
-    height: auto;
-    transition: background-color 0.3s;
-}
-
-button {
-    color: #000000; /* Updated text color */
-    text-decoration: none;
-    padding: 0.5rem 1rem;
-    background-color: #F0D57D; /* Updated background color */
-    border-radius: 0px;
-    width: 4%;
-    height: auto;
-    transition: background-color 0.3s;
-}
 
 main {
     padding: 2rem;
