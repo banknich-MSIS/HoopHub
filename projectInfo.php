@@ -11,9 +11,9 @@
     <header>
         <nav>
             <ul>
-                <li><a href="index.php">Home</a></li>
+                <li><a href="home.php">Home</a></li>
 		        <li><a href="aboutUs.php">About Us</a></li>
-		        <li><a href="project.php">About The Project</a></li>
+		        <li><a href="projectInfo.php">About The Project</a></li>
             </ul>
         </nav>
     </header>
