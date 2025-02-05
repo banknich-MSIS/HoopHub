@@ -37,6 +37,13 @@ session_start();
         <button id="searchBtn">🔍</button>
     </div>
 
+    <div class="button-container">
+        <button class="add-court-btn" onclick="location.href='addCourt.php'">Add Court</button>
+        <p class="add-court-text">Can't find the court you're looking for? Add it here!</p>
+    </div>
+
+
+
     <!-- Filters and Search Results Container -->
     <div class="search-wrapper">
         <!-- Filters Section -->
