@@ -51,12 +51,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <link href="styles.css" rel="stylesheet">
 </head>
 <body>
-<!-- header contains navbar with website links -->
+
+<!-- Header contains navbar with website links -->
 <header id="main-header">
-<nav>
+    <nav>
         <ul>
-        <li><a href="home.php"><img src="Images\HoopHubLogo.PNG" alt="Logo" 
-        style="width: 50px; height: auto; position: absolute; top: 15px; left: 15px;"></li></a>
+            <li><a href="home.php"><img src="Images/HoopHubLogo.PNG" alt="Logo" 
+            style="width: 50px; height: auto; position: absolute; top: 15px; left: 15px;"></a></li>
             <li><a href="courtSearch.php">Find Courts</a></li>
             <li><a href="community.php">Community</a></li>
             <li><a href="userSearch.php">User Search</a></li>
@@ -67,24 +68,53 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </nav>
 </header>
 
-<body>
-
-    <h2>Add a Basketball Court</h2>
-        <div class="search-wrapper">
-        <form method="post" action="AddCourt.php">
-            Court Name: <input type="text" name="courtName" required><br>
-            Street Address: <input type="text" name="street"><br>
-            City: <input type="text" name="city" required><br>
-            State: <input type="text" name="state"><br>
-            ZIP Code: <input type="text" name="zip"><br>
-            Indoor Court?: <input type="checkbox" name="indoor"><br>
-            Number of Hoops: <input type="number" name="numHoops" min="1"><br>
-            <input type="submit" value="Add Court">
-        </form>
+<!-- Main content area for the form -->
+<main>
+    <section class="form-section">
+        <h2>Add a Basketball Court</h2>
+        <div class="form-wrapper">
+            <form method="post" action="AddCourt.php">
+                <div class="form-field">
+                    <label for="courtName">Court Name:</label>
+                    <input type="text" name="courtName" id="courtName" required><br>
+                </div>
+                <div class="form-field">
+                    <label for="street">Street Address:</label>
+                    <input type="text" name="street" id="street"><br>
+                </div>
+                <div class="form-field">
+                    <label for="city">City:</label>
+                    <input type="text" name="city" id="city" required><br>
+                </div>
+                <div class="form-field">
+                    <label for="state">State:</label>
+                    <input type="text" name="state" id="state"><br>
+                </div>
+                <div class="form-field">
+                    <label for="zip">ZIP Code:</label>
+                    <input type="text" name="zip" id="zip"><br>
+                </div>
+                <div class="form-field">
+                    <label for="indoor">Indoor Court?:</label>
+                    <input type="checkbox" name="indoor" id="indoor"><br>
+                </div>
+                <div class="form-field">
+                    <label for="numHoops">Number of Hoops:</label>
+                    <input type="number" name="numHoops" id="numHoops" min="1"><br>
+                </div>
+                <div class="form-field">
+                    <input type="submit" value="Add Court" class="cta-button">
+                </div>
+            </form>
         </div>
+    </section>
+</main>
+
+<!-- Footer section -->
 <footer>
     <p>© 2024 Hoop Hub</p>
 </footer>
 
 </body>
 </html>
+
