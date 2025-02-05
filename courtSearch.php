@@ -38,8 +38,7 @@ session_start();
     </div>
 
     <div class="button-container">
-        <button class="add-court-btn" onclick="location.href='addCourt.php'">Add Court</button>
-        <p class="add-court-text">Can't find the court you're looking for? Add it here!</p>
+        <p class="add-court-text">Can't find the court you're looking for? <button class="add-court-btn" onclick="location.href='addCourt.php'">Add it Here!</button></p>
     </div>
 
 
