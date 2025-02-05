@@ -111,17 +111,16 @@ CREATE TABLE Members (
 CREATE TABLE Court (
     courtID INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
-    locationID INT,
-    surfaceType VARCHAR(50),
+    addressID INT,
+    surfaceType ENUM('wooden','blacktop','other'),
     indoorOutdoor ENUM('indoor', 'outdoor'),
     rimSize ENUM('standard', 'non-standard'),
     courtSize ENUM('full', 'half', 'other'),
     lightingAvailable ENUM('none', 'some', 'full'),
     courtCondition VARCHAR(20),
-    courtDescription TEXT,
-    ratingAverage DECIMAL(3, 2),
-    totalReviews INT,
-    FOREIGN KEY (locationID) REFERENCES Location(locationID)
+    -- ratingAverage DECIMAL(3, 2),    FK to Reviews
+    -- totalReviews INT,
+    FOREIGN KEY (addressID) REFERENCES Address(addressID)
 );
 
 CREATE TABLE FavoriteCourt (
