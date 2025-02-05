@@ -544,17 +544,17 @@ INSERT INTO Members (userID, teamID, role, joinedAt) VALUES
 (29, 8, 'Captain', '2022-01-23'),
 (30, 8, 'Player', '2022-02-26');
 
-INSERT INTO Court (courtID, name, locationID, surfaceType, indoorOutdoor, rimSize, courtSize, lightingAvailable, courtCondition, courtDescription, ratingAverage, totalReviews) VALUES
-(1, 'Twin Lakes Recreation Center', 1, 'Wood', 'indoor', 'standard', 'full', 'full', 'Good', 'Well-maintained indoor court with multiple hoops.', 4.8, 120),
-(2, 'Bryan Park Basketball Court', 2, 'Asphalt', 'outdoor', 'standard', 'full', 'some', 'Fair', 'Popular outdoor court with decent rims and occasional cracks.', 4.2, 85),
-(3, 'Sherwood Oaks Park Court', 3, 'Concrete', 'outdoor', 'standard', 'half', 'none', 'Fair', 'Half-court with one hoop, slightly uneven surface.', 3.9, 40),
-(4, 'Peoples Park Court', 4, 'Asphalt', 'outdoor', 'non-standard', 'half', 'none', 'Poor', 'Small urban court with worn-down asphalt and faded lines.', 3.5, 30),
-(5, 'Crestmont Park Basketball Court', 5, 'Concrete', 'outdoor', 'standard', 'full', 'some', 'Fair', 'A neighborhood full-court with metal nets and occasional debris.', 4.1, 55),
-(6, 'Winslow Sports Complex', 6, 'Wood', 'indoor', 'standard', 'full', 'full', 'Good', 'High-quality indoor gym with polished wood flooring.', 4.7, 95),
-(7, 'Rev. Ernest Butler Park Court', 7, 'Asphalt', 'outdoor', 'standard', 'half', 'none', 'Good', 'Quiet, well-kept half-court in a local park.', 4.3, 50),
-(8, 'Switchyard Park Basketball Court', 8, 'Concrete', 'outdoor', 'standard', 'full', 'full', 'Good', 'Brand-new outdoor court with professional-grade hoops.', 4.6, 110),
-(9, 'Leonard Springs Park Court', 9, 'Asphalt', 'outdoor', 'non-standard', 'other', 'none', 'Fair', 'Secluded court with a unique layout and decent conditions.', 3.8, 20),
-(10, 'Karst Farm Park Basketball Court', 10, 'Concrete', 'outdoor', 'standard', 'full', 'some', 'Good', 'Community favorite with good rims and a smooth surface.', 4.4, 75);
+INSERT INTO Court (name, addressID, surfaceType, indoorOutdoor, rimSize, courtSize, lightingAvailable, courtCondition) VALUES
+('Twin Lakes Recreation Center', 1, 'wooden', 'indoor', 'standard', 'full', 'full', 'Good'),
+('Bryan Park Basketball Court', 2, 'blacktop', 'outdoor', 'standard', 'full', 'some', 'Fair'),
+('Sherwood Oaks Park Court', 3, 'other', 'outdoor', 'standard', 'half', 'none', 'Fair'),
+('Peoples Park Court', 4, 'blacktop', 'outdoor', 'non-standard', 'half', 'none', 'Poor'),
+('Crestmont Park Basketball Court', 5, 'other', 'outdoor', 'standard', 'full', 'some', 'Fair'),
+('Winslow Sports Complex', 6, 'wooden', 'indoor', 'standard', 'full', 'full', 'Good'),
+('Rev. Ernest Butler Park Court', 7, 'blacktop', 'outdoor', 'standard', 'half', 'none', 'Good'),
+('Switchyard Park Basketball Court', 8, 'other', 'outdoor', 'standard', 'full', 'full', 'Good'),
+('Leonard Springs Park Court', 9, 'blacktop', 'outdoor', 'non-standard', 'other', 'none', 'Fair'),
+('Karst Farm Park Basketball Court', 10, 'other', 'outdoor', 'standard', 'full', 'some', 'Good');
 
 -- since favoriteCourtID is auto incremented it does not need to be included in insert statement
 INSERT INTO FavoriteCourt (added, courtID) VALUES
