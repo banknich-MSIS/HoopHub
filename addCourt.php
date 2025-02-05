@@ -68,18 +68,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 </header>
 
 <body>
-    <h2>Add a Basketball Court</h2>
-    <form method="post" action="AddCourt.php">
-        Court Name: <input type="text" name="courtName" required><br>
-        Street Address: <input type="text" name="street"><br>
-        City: <input type="text" name="city" required><br>
-        State: <input type="text" name="state"><br>
-        ZIP Code: <input type="text" name="zip"><br>
-        Indoor Court?: <input type="checkbox" name="indoor"><br>
-        Number of Hoops: <input type="number" name="numHoops" min="1"><br>
-        <input type="submit" value="Add Court">
-    </form>
 
+    <h2>Add a Basketball Court</h2>
+        <div class="search-wrapper">
+        <form method="post" action="AddCourt.php">
+            Court Name: <input type="text" name="courtName" required><br>
+            Street Address: <input type="text" name="street"><br>
+            City: <input type="text" name="city" required><br>
+            State: <input type="text" name="state"><br>
+            ZIP Code: <input type="text" name="zip"><br>
+            Indoor Court?: <input type="checkbox" name="indoor"><br>
+            Number of Hoops: <input type="number" name="numHoops" min="1"><br>
+            <input type="submit" value="Add Court">
+        </form>
+        </div>
 <footer>
     <p>© 2024 Hoop Hub</p>
 </footer>
