@@ -24,14 +24,16 @@ CREATE TABLE UserType (
     typeName varchar(25)
 );
 
+
 CREATE TABLE Address (
-    addressID int PRIMARY KEY,
-    addressType ENUM('Court', 'Home'),
-    state varchar(50),
-    zip varchar(10),
-    city varchar(50),
-    street varchar(50)
+    addressID INT AUTO_INCREMENT PRIMARY KEY,
+    addressType ENUM('Court', 'Home') NOT NULL DEFAULT 'Court',
+    state VARCHAR(50),
+    zip VARCHAR(10),
+    city VARCHAR(50),
+    street VARCHAR(50)
 );
+
 
 -- Tables with FK's
 
