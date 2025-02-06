@@ -10,28 +10,6 @@ session_start();
     <title>Home</title>
     <link rel="icon" type="image/x-icon" href="Images\HoopHubLogo.PNG">
     <link href="styles.css" rel="stylesheet">
-    <!-- Google Platform Library -->
-    <script src="https://apis.google.com/js/platform.js" async defer></script>
-    <script>
-      function onSignIn(googleUser) {
-        var profile = googleUser.getBasicProfile();
-        console.log('ID: ' + profile.getId()); // Do not send to your backend! Use an ID token instead.
-        console.log('Name: ' + profile.getName());
-        console.log('Image URL: ' + profile.getImageUrl());
-        console.log('Email: ' + profile.getEmail()); // This is null if the 'email' scope is not present.
-        
-        // You can also send the ID token to your server for further processing
-        var id_token = googleUser.getAuthResponse().id_token;
-        console.log('ID Token: ' + id_token);
-      }
-
-      function signOut() {
-        var auth2 = gapi.auth2.getAuthInstance();
-        auth2.signOut().then(function () {
-          console.log('User signed out.');
-        });
-      }
-    </script>
 </head>
 <body>
    <header>
@@ -43,8 +21,7 @@ session_start();
             <li><a href="community.php">Community</a></li>
             <li><a href="userSearch.php">User Search</a></li>
             <li><a href="team.php">About Us</a></li>
-            <!-- Updated login link to trigger Google Sign-In popup -->
-            <li style="float: right;"><a href="#" onclick="gapi.auth2.getAuthInstance().signIn();">Login</a></li>
+            <li style="float: right;"><a href="login.php">Login</a></li>
         </ul>
     </nav>
     </header>
@@ -55,9 +32,6 @@ session_start();
                 Find local courts, connect with players, and take your basketball experience to the next level!
             </h2>
         </div>
-    </div>
-    <!-- Google Sign-In button -->
-    <div class="g-signin2" data-onsuccess="onSignIn"></div>
 </div>
 <footer> 
         <p>© 2024 Hoop Hub</p>
