@@ -158,6 +158,10 @@ footer {
 /*////////////////////////////////// SIGN UP PAGE /////////////////////////////////////////*/
 
 /* General body styling for the sign-up page */
+
+p.signup-page{
+    color:#551144;
+}
 body.signup-page {
     font-family: Arial, sans-serif;
     background-color: #FFF0BF; /* Background color */

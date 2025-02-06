@@ -24,7 +24,7 @@ session_start();
             <input type="text" name="firstName" placeholder="First Name" required>
             <input type="text" name="lastName" placeholder="Last Name" required>
             <input type="text" name="phoneNumber" placeholder="Phone Number" required>
-            <p>Date of Birth</p>
+            <p class="signup-page">Date of Birth</p>
             <input type="date" name="dateOfBirth" placeholder="Date of Birth" required>
             <textarea name="userBio" placeholder="Bio (Optional)" rows="3"></textarea>
             <button type="submit">Sign Up</button>
