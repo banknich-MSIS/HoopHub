@@ -9,17 +9,26 @@
 </head>
 <body>
     <header>
-        <h1>About Us</h1>
         <nav>
-            <ul>
-                <li><a href="index.php">Home</a></li>
-                <li><a href="team.php">About Us</a></li>
-                <li><a href="project.php">About The Project</a></li>
-            </ul>
-        </nav> 
+        <ul>
+            <li><a href="home.php"><img src="Images\HoopHubLogo.PNG" alt="Logo" 
+            style="width: 50px; height: auto; position: absolute; top: 15px; left: 15px;"></li></a>
+            <li><a href="courtSearch.php">Find Courts</a></li>
+            <li><a href="community.php">Community</a></li>
+            <li><a href="userSearch.php">User Search</a></li>
+            <li><a href="aboutUs.php">About Us</a></li>
+            <!-- Updated login link to trigger Google Sign-In popup -->
+            <li style="float: right;"><a href="#" onclick="gapi.auth2.getAuthInstance().signIn();">Login</a></li>
+        </ul>
+    </nav>
     </header>
     <main>
         <section>
+
+        <ul>
+            <li><a href="hoopHubWelcome.php">Check Out the Project</a></li>
+            <li><a href="projectInfo.php">Hoop Hub Info</a></li>
+        <ul>
             <h2>Meet the Team</h2>
             <div class="team-profiles">
                 <div class="profile">

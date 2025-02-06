@@ -12,13 +12,9 @@
         <h1>Welcome to Our Project!</h1>
         <nav>
             <ul>
-                <li><a href="index.php">Project Intro Page</a></li>
-                <li><a href="team.php">About Us</a></li>
-                <li><a href="project.php">About The Project</a></li>
+                <li><a href="aboutUs.php">About Us</a></li>
+                <li><a href="projectInfo.php">About The Project</a></li>
                 <li><a href="home.php">Hoop Hub Home</a></li>
-                <li><a href="findCourts.php">Find Courts</a></li>
-                <li><a href="userSearch.php">User Search</a></li>
-                <li><a href="viewProfile.php">View Profile</a></li>
             </ul>
         </nav>
     </header>
@@ -36,7 +32,6 @@
             <h2>Join the Hoop Hub Community Today!</h2>
             <p>Basketball is more than just a game—it's a way to connect, build relationships, and stay active. But finding the right court, meeting other players, and organizing games shouldn’t be a challenge. That’s where Hoop Hub comes in.</p>
             <p>Whether you're looking for a casual pick-up game, a competitive match, or a coach to help you improve your skills, Hoop Hub connects you with the resources you need. From discovering nearby courts to organizing games, we’re making basketball more accessible and helping players like you connect.</p>
-            <a href="project.php" class="cta-button">Learn More</a>
         </section>
     </main>
     <footer> 

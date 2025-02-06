@@ -27,8 +27,9 @@ session_start();
 <body>
 
 <header>
-    <nav>
+        <nav>
         <ul>
+<<<<<<< HEAD
             <li>
                 <img src="Images/HoopHubLogo.PNG" alt="Logo" style="width: 50px; height: auto; position: absolute; top: 15px; left: 15px;">
             </li>
@@ -42,6 +43,16 @@ session_start();
                 <a href="project.php">Statistics <span class="arrow"></span></a>
             </li>
             <li style="float: right;"><a href="login.php">Login</a></li>
+=======
+            <li><a href="home.php"><img src="Images\HoopHubLogo.PNG" alt="Logo" 
+            style="width: 50px; height: auto; position: absolute; top: 15px; left: 15px;"></li></a>
+            <li><a href="courtSearch.php">Find Courts</a></li>
+            <li><a href="community.php">Community</a></li>
+            <li><a href="userSearch.php">User Search</a></li>
+            <li><a href="aboutUs.php">About Us</a></li>
+            <!-- Updated login link to trigger Google Sign-In popup -->
+            <li style="float: right;"><a href="#" onclick="gapi.auth2.getAuthInstance().signIn();">Login</a></li>
+>>>>>>> dfa3458cf48b172a0ac8f0b2099780a2be74381f
         </ul>
     </nav>
 </header>
@@ -54,6 +65,12 @@ session_start();
         <input type="text" id="searchInput" placeholder="Search For Courts">
         <button id="searchBtn">🔍</button>
     </div>
+
+    <div class="button-container">
+        <p class="add-court-text">Can't find the court you're looking for? <button class="add-court-btn" onclick="location.href='addCourt.php'">Add it Here!</button></p>
+    </div>
+
+
 
     <!-- Filters and Search Results Container -->
     <div class="search-wrapper">

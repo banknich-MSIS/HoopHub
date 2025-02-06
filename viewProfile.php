@@ -34,23 +34,26 @@ mysqli_close($con);
 
 <!-- Header contains navbar with website links -->
 <header id="main-header">
-    <nav>
+<nav>
         <ul>
-            <li>
-                <img src="Images/HoopHubLogo.PNG" alt="Logo" style="width: 50px; height: auto; position: absolute; top: 15px; left: 15px;">
-            </li>
-            <li class="dropdown"><a href="courtSearch.php">Find Courts</a></li>
-            <li class="dropdown">
-                <a href="#">Community</a>
-                <ul class="dropdown-menu">
-                    <li><a href="userSearch.php">User Search</a></li>
-                    <li><a href="team.php">About Us</a></li>
-                </ul>
-            </li>
-            <li class="dropdown"><a href="project.php">Statistics</a></li>
-            <li style="float: right;"><a href="login.php">Login</a></li>
+        <li><a href="home.php"><img src="Images\HoopHubLogo.PNG" alt="Logo" 
+        style="width: 50px; height: auto; position: absolute; top: 15px; left: 15px;"></li></a>
+            <li><a href="courtSearch.php">Find Courts</a></li>
+            <li><a href="community.php">Community</a></li>
+            <li><a href="userSearch.php">User Search</a></li>
+            <li><a href="aboutUs.php">About Us</a></li>
+            <!-- Updated login link to trigger Google Sign-In popup -->
+            <li style="float: right;"><a href="#" onclick="gapi.auth2.getAuthInstance().signIn();">Login</a></li>
         </ul>
     </nav>
+<!--
+            <li class="dropdown">
+                <a href="project.php">Statistics <span class="arrow"></span></a>
+                <ul class="dropdown-menu">
+                <li><a href="team.php">My Stats</a></li>
+                <li><a href="team.php">Team Stats</a></li>
+                <li><a href="team.php">Record New Game</a></li>
+-->
 </header>
 
 <!-- Profile container with user details -->

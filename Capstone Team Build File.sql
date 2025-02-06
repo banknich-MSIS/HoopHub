@@ -24,14 +24,16 @@ CREATE TABLE UserType (
     typeName varchar(25)
 );
 
+
 CREATE TABLE Address (
-    addressID int PRIMARY KEY,
-    addressType ENUM('Court', 'Home'),
-    state varchar(50),
-    zip varchar(10),
-    city varchar(50),
-    street varchar(50)
+    addressID INT AUTO_INCREMENT PRIMARY KEY,
+    addressType ENUM('Court', 'Home') NOT NULL DEFAULT 'Court',
+    state VARCHAR(50),
+    zip VARCHAR(10),
+    city VARCHAR(50),
+    street VARCHAR(50)
 );
+
 
 -- Tables with FK's
 
@@ -111,17 +113,16 @@ CREATE TABLE Members (
 CREATE TABLE Court (
     courtID INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
-    locationID INT,
-    surfaceType VARCHAR(50),
+    addressID INT,
+    surfaceType ENUM('wooden','blacktop','other'),
     indoorOutdoor ENUM('indoor', 'outdoor'),
     rimSize ENUM('standard', 'non-standard'),
     courtSize ENUM('full', 'half', 'other'),
     lightingAvailable ENUM('none', 'some', 'full'),
     courtCondition VARCHAR(20),
-    courtDescription TEXT,
-    ratingAverage DECIMAL(3, 2),
-    totalReviews INT,
-    FOREIGN KEY (locationID) REFERENCES Location(locationID)
+    -- ratingAverage DECIMAL(3, 2),    FK to Reviews
+    -- totalReviews INT,
+    FOREIGN KEY (addressID) REFERENCES Address(addressID)
 );
 
 CREATE TABLE FavoriteCourt (
@@ -182,7 +183,8 @@ CREATE TABLE Notification (
 CREATE TABLE Team (
     teamID INT PRIMARY KEY AUTO_INCREMENT,
     teamName VARCHAR(100) NOT NULL,
-    creationDate DATE,
+    createdAt DATE,
+    UpdatedAt DATE,
     captainID INT,
     FOREIGN KEY (captainID) REFERENCES User(userID)
 );
@@ -208,7 +210,7 @@ CREATE TABLE GameStat (
 
 
 
-BEGIN TRANSACTION;
+START TRANSACTION;
 
 INSERT INTO UserType (userTypeID, typeName) VALUES (1, 'Member');
 INSERT INTO UserType (userTypeID, typeName) VALUES (2, 'Member');
@@ -242,106 +244,93 @@ INSERT INTO UserType (userTypeID, typeName) VALUES (29, 'Member');
 INSERT INTO UserType (userTypeID, typeName) VALUES (30, 'Member');
 
 
-INSERT INTO Address (addressID, addressType, state, zip, city, street) VALUES 
-(1, 'Court', 'California', '90210', 'Beverly Hills', '123 Sunset Blvd'),
-(2, 'Home', 'New York', '10001', 'New York', '456 Broadway Ave'),
-(3, 'Court', 'Texas', '73301', 'Austin', '789 Lone Star Dr'),
-(4, 'Court', 'Florida', '33101', 'Miami', '101 Ocean Dr'),
-(5, 'Home', 'Illinois', '60601', 'Chicago', '102 Michigan Ave'),
-(6, 'Court', 'California', '94102', 'San Francisco', '303 Golden Gate St'),
-(7, 'Court', 'Nevada', '89109', 'Las Vegas', '404 Vegas Strip'),
-(8, 'Home', 'Arizona', '85001', 'Phoenix', '505 Desert Blvd'),
-(9, 'Court', 'Ohio', '44101', 'Cleveland', '606 Rock and Roll Dr'),
-(10, 'Court', 'Georgia', '30301', 'Atlanta', '707 Peachtree St'),
-(11, 'Home', 'North Carolina', '27501', 'Apex', '808 Sweetwater Ln'),
-(12, 'Court', 'Washington', '98101', 'Seattle', '909 Pike St'),
-(13, 'Court', 'Massachusetts', '02108', 'Boston', '101 Beacon Hill Rd'),
-(14, 'Home', 'Pennsylvania', '19101', 'Philadelphia', '202 Liberty Ln'),
-(15, 'Court', 'Michigan', '48201', 'Detroit', '303 Motor City Blvd'),
-(16, 'Court', 'Tennessee', '37201', 'Nashville', '404 Music Row'),
-(17, 'Home', 'Colorado', '80201', 'Denver', '505 Rocky Mountain St'),
-(18, 'Court', 'Oregon', '97201', 'Portland', '606 Rose City Rd'),
-(19, 'Court', 'Indiana', '46201', 'Indianapolis', '707 Circle Center Ave'),
-(20, 'Home', 'Wisconsin', '53701', 'Madison', '808 Badger Dr'),
-(21, 'Court', 'Minnesota', '55401', 'Minneapolis', '909 Twin City Rd'),
-(22, 'Home', 'Missouri', '63101', 'St. Louis', '101 Gateway Blvd'),
-(23, 'Court', 'Kansas', '67201', 'Wichita', '202 Sunflower Ln'),
-(24, 'Home', 'Nevada', '89501', 'Reno', '303 Silver State St'),
-(25, 'Court', 'Alabama', '35201', 'Birmingham', '404 Iron City Blvd'),
-(26, 'Court', 'Virginia', '23218', 'Richmond', '505 Monument Ave'),
-(27, 'Home', 'South Carolina', '29401', 'Charleston', '606 Rainbow Row'),
-(28, 'Court', 'Kentucky', '40201', 'Louisville', '707 Derby City Rd'),
-(29, 'Court', 'Texas', '77001', 'Houston', '808 Space City Blvd'),
-(30, 'Home', 'Utah', '84101', 'Salt Lake City', '909 Temple Square');
-(31, 'Court', 'California', '90001', 'Los Angeles', '123 Hollywood Blvd'),
-(32, 'Home', 'Texas', '75201', 'Dallas', '456 Park Ave'),
-(33, 'Court', 'Florida', '33101', 'Miami', '789 Ocean Drive'),
-(34, 'Home', 'New York', '10001', 'New York', '101 Fifth Ave'),
-(35, 'Court', 'Illinois', '60601', 'Chicago', '123 State St');
+INSERT INTO Address (addressID, addressType, state, zip, city, street) VALUES
+(1, 'Court', 'IN', '47401', 'Bloomington', '1600 S Henderson St'),
+(2, 'Court', 'IN', '47401', 'Bloomington', '1001 S Henderson St'),
+(3, 'Court', 'IN', '47403', 'Bloomington', '1700 W Bloomfield Rd'),
+(4, 'Court', 'IN', '47403', 'Bloomington', '1529 S Rogers St'),
+(5, 'Court', 'IN', '47404', 'Bloomington', '1101 N Monroe St'),
+(6, 'Court', 'IN', '47401', 'Bloomington', '2125 S Highland Ave'),
+(7, 'Court', 'IN', '47401', 'Bloomington', '1900 S Highland Ave'),
+(8, 'Court', 'IN', '47403', 'Bloomington', '754 W Graham Dr'),
+(9, 'Court', 'IN', '47404', 'Bloomington', '2050 N Kinser Pike'),
+(10, 'Court', 'IN', '47403', 'Bloomington', '2450 S Endwright Rd'),
+(11, 'Home', 'IN', '47401', 'Bloomington', '123 Maple St'),
+(12, 'Home', 'IN', '47403', 'Bloomington', '456 Oak Ave'),
+(13, 'Home', 'IN', '47404', 'Bloomington', '789 Pine Ln'),
+(14, 'Home', 'IN', '47401', 'Bloomington', '321 Cedar Ct'),
+(15, 'Home', 'IN', '47403', 'Bloomington', '654 Birch Dr'),
+(16, 'Home', 'IN', '47404', 'Bloomington', '987 Walnut St'),
+(17, 'Home', 'IN', '47401', 'Bloomington', '159 Cherry Rd'),
+(18, 'Home', 'IN', '47403', 'Bloomington', '753 Elm St'),
+(19, 'Home', 'IN', '47404', 'Bloomington', '852 W 9th St'),
+(20, 'Home', 'IN', '47401', 'Bloomington', '1620 Sycamore Ct'),
+(21, 'Home', 'IN', '47401', 'Bloomington', '111 Spruce St'),
+(22, 'Home', 'IN', '47403', 'Bloomington', '222 Fir Ave'),
+(23, 'Home', 'IN', '47404', 'Bloomington', '333 Poplar Ln'),
+(24, 'Home', 'IN', '47401', 'Bloomington', '444 Hickory Ct'),
+(25, 'Home', 'IN', '47403', 'Bloomington', '555 Willow Dr'),
+(26, 'Home', 'IN', '47404', 'Bloomington', '666 Aspen St'),
+(27, 'Home', 'IN', '47401', 'Bloomington', '777 Magnolia Rd'),
+(28, 'Home', 'IN', '47403', 'Bloomington', '888 Cypress Ave'),
+(29, 'Home', 'IN', '47404', 'Bloomington', '999 Dogwood Ln'),
+(30, 'Home', 'IN', '47401', 'Bloomington', '1010 Redbud Ct'),
+(31, 'Home', 'IN', '47403', 'Bloomington', '1111 Maple St'),
+(32, 'Home', 'IN', '47404', 'Bloomington', '1212 Oak Ave'),
+(33, 'Home', 'IN', '47401', 'Bloomington', '1313 Pine Ln'),
+(34, 'Home', 'IN', '47403', 'Bloomington', '1414 Cedar Ct'),
+(35, 'Home', 'IN', '47404', 'Bloomington', '1515 Birch Dr');
 
-INSERT INTO Event (eventID, eventName, eventDate, eventType, eventDescription) VALUES
-(1, 'Summer Basketball Game', '2025-06-15', 'Game', 'Friendly summer game'),
-(2, 'Weekly Practice', '2025-01-30', 'Practice', 'Regular practice session'),
-(3, 'Annual Tournament', '2025-04-22', 'Tournament', 'Annual charity tournament'),
-(4, 'Night Game Special', '2025-03-12', 'Game', 'Late-night competitive game'),
-(5, 'Holiday Basketball Tournament', '2025-12-25', 'Tournament', 'Christmas basketball tournament'),
-(6, 'Outdoor Scrimmage', '2025-05-01', 'Game', 'Scrimmage at the park'),
-(7, 'Pre-Season Practice', '2025-08-10', 'Practice', 'First practice before the season starts'),
-(8, 'Spring Showcase', '2025-04-05', 'Game', 'Spring showcase game'),
-(9, 'End of Year Tournament', '2025-06-18', 'Tournament', 'End of year basketball tournament'),
-(10, 'High School Game Night', '2025-02-15', 'Game', 'Game with local high school teams'),
-(11, 'All-Star Game', '2025-07-20', 'Game', 'Special all-star basketball game'),
-(12, 'Summer Basketball Skills Camp', '2025-06-07', 'Practice', 'Skills camp for summer training'),
-(13, 'Youth League Tournament', '2025-09-25', 'Tournament', 'Youth basketball league tournament'),
-(14, 'Morning Practice', '2025-01-27', 'Practice', 'Early morning practice session'),
-(15, 'Team Training', '2025-10-01', 'Practice', 'Training for team strategies'),
-(16, 'City Championship', '2025-05-22', 'Tournament', 'City-wide basketball championship'),
-(17, 'Inter-Squad Game', '2025-03-28', 'Game', 'Friendly game between team members'),
-(18, 'Holiday Practice', '2025-12-05', 'Practice', 'Holiday-themed practice session'),
-(19, 'Spring Invitational', '2025-04-28', 'Tournament', 'Spring invitation basketball event'),
-(20, 'Open Court Session', '2025-02-07', 'Game', 'Open court game for all skill levels'),
-(21, 'Fundraiser Tournament', '2025-07-10', 'Tournament', 'Tournament to raise funds for charity'),
-(22, 'Night League Game', '2025-03-30', 'Game', 'Evening game for local league'),
-(23, 'Winter Practice', '2025-12-12', 'Practice', 'Indoor practice during winter season'),
-(24, 'Battle of the Rivals', '2025-05-15', 'Game', 'Rivalry game against a local team'),
-(25, 'Team Meet-Up', '2025-04-15', 'Practice', 'Team meeting and strategy practice'),
-(26, 'Weekend Tournament', '2025-06-21', 'Tournament', 'Weekend basketball tournament'),
-(27, 'Challenge Game', '2025-02-11', 'Game', 'Challenge game against top team'),
-(28, 'Skills Development Camp', '2025-08-18', 'Practice', 'Camp for improving basketball skills'),
-(29, 'Annual Spring Classic', '2025-04-10', 'Tournament', 'Annual spring basketball classic'),
-(30, 'Basketball Carnival', '2025-10-10', 'Tournament', 'Carnival-themed basketball tournament');
 
-INSERT INTO Friendship (friendshipID, status, creationDate) VALUES
-(1, 'accepted', '2025-01-15'),
-(2, 'pending', '2025-01-18'),
-(3, 'declined', '2025-01-20'),
-(4, 'accepted', '2025-01-22'),
-(5, 'pending', '2025-01-23'),
-(6, 'accepted', '2025-01-24'),
-(7, 'declined', '2025-01-25'),
-(8, 'accepted', '2025-01-26'),
-(9, 'pending', '2025-01-27'),
-(10, 'declined', '2025-01-28'),
-(11, 'accepted', '2025-01-30'),
-(12, 'pending', '2025-02-01'),
-(13, 'declined', '2025-02-02'),
-(14, 'accepted', '2025-02-03'),
-(15, 'pending', '2025-02-04'),
-(16, 'declined', '2025-02-05'),
-(17, 'accepted', '2025-02-06'),
-(18, 'pending', '2025-02-08'),
-(19, 'declined', '2025-02-09'),
-(20, 'accepted', '2025-02-10'),
-(21, 'pending', '2025-02-12'),
-(22, 'declined', '2025-02-13'),
-(23, 'accepted', '2025-02-14'),
-(24, 'pending', '2025-02-15'),
-(25, 'declined', '2025-02-16'),
-(26, 'accepted', '2025-02-17'),
-(27, 'pending', '2025-02-19'),
-(28, 'declined', '2025-02-20'),
-(29, 'accepted', '2025-02-21'),
-(30, 'pending', '2025-02-22');
+INSERT INTO Event (eventID, eventName, eventDate, eventTime, locationID, eventType, eventDescription) VALUES
+(1, 'Summer Basketball Game', '2025-06-15', '18:00:00', 1, 'Game', 'Friendly summer game'),
+(2, 'Weekly Practice', '2025-01-30', '16:30:00', 2, 'Practice', 'Regular practice session'),
+(3, 'Annual Tournament', '2025-04-22', '10:00:00', 3, 'Tournament', 'Annual charity tournament'),
+(4, 'Night Game Special', '2025-03-12', '21:00:00', 4, 'Game', 'Late-night competitive game'),
+(5, 'Holiday Basketball Tournament', '2025-12-25', '14:00:00', 5, 'Tournament', 'Christmas basketball tournament'),
+(6, 'Outdoor Scrimmage', '2025-05-01', '17:00:00', 1, 'Game', 'Scrimmage at the park'),
+(7, 'Pre-Season Practice', '2025-08-10', '09:30:00', 2, 'Practice', 'First practice before the season starts'),
+(8, 'Spring Showcase', '2025-04-05', '15:00:00', 3, 'Game', 'Spring showcase game'),
+(9, 'End of Year Tournament', '2025-06-18', '11:00:00', 4, 'Tournament', 'End of year basketball tournament'),
+(10, 'High School Game Night', '2025-02-15', '19:00:00', 5, 'Game', 'Game with local high school teams'),
+(11, 'All-Star Game', '2025-07-20', '20:00:00', 1, 'Game', 'Special all-star basketball game'),
+(12, 'Summer Basketball Skills Camp', '2025-06-07', '08:30:00', 2, 'Practice', 'Skills camp for summer training'),
+(13, 'Youth League Tournament', '2025-09-25', '12:00:00', 3, 'Tournament', 'Youth basketball league tournament'),
+(14, 'Morning Practice', '2025-01-27', '07:00:00', 4, 'Practice', 'Early morning practice session'),
+(15, 'Team Training', '2025-10-01', '18:30:00', 5, 'Practice', 'Training for team strategies'),
+(16, 'City Championship', '2025-05-22', '13:00:00', 1, 'Tournament', 'City-wide basketball championship'),
+(17, 'Inter-Squad Game', '2025-03-28', '17:30:00', 2, 'Game', 'Friendly game between team members'),
+(18, 'Holiday Practice', '2025-12-05', '09:00:00', 3, 'Practice', 'Holiday-themed practice session'),
+(19, 'Spring Invitational', '2025-04-28', '14:30:00', 4, 'Tournament', 'Spring invitation basketball event'),
+(20, 'Open Court Session', '2025-02-07', '16:00:00', 5, 'Game', 'Open court game for all skill levels'),
+(21, 'Fundraiser Tournament', '2025-07-10', '10:30:00', 1, 'Tournament', 'Tournament to raise funds for charity'),
+(22, 'Night League Game', '2025-03-30', '20:30:00', 2, 'Game', 'Evening game for local league'),
+(23, 'Winter Practice', '2025-12-12', '08:00:00', 3, 'Practice', 'Indoor practice during winter season'),
+(24, 'Battle of the Rivals', '2025-05-15', '18:45:00', 4, 'Game', 'Rivalry game against a local team'),
+(25, 'Team Meet-Up', '2025-04-15', '15:15:00', 5, 'Practice', 'Team meeting and strategy practice'),
+(26, 'Weekend Tournament', '2025-06-21', '09:45:00', 1, 'Tournament', 'Weekend basketball tournament'),
+(27, 'Challenge Game', '2025-02-11', '19:15:00', 2, 'Game', 'Challenge game against top team'),
+(28, 'Skills Development Camp', '2025-08-18', '07:45:00', 3, 'Practice', 'Camp for improving basketball skills'),
+(29, 'Annual Spring Classic', '2025-04-10', '11:30:00', 4, 'Tournament', 'Annual spring basketball classic'),
+(30, 'Basketball Carnival', '2025-10-10', '16:45:00', 5, 'Tournament', 'Carnival-themed basketball tournament');
+
+
+INSERT INTO Friendship (userID1, userID2, status, creationDate) VALUES
+(1, 2, 'accepted', '2025-01-15'),
+(3, 4, 'pending', '2025-01-18'),
+(5, 6, 'declined', '2025-01-20'),
+(7, 8, 'accepted', '2025-01-22'),
+(9, 10, 'pending', '2025-01-23'),
+(11, 12, 'accepted', '2025-01-24'),
+(13, 14, 'declined', '2025-01-25'),
+(15, 16, 'accepted', '2025-01-26'),
+(17, 18, 'pending', '2025-01-27'),
+(19, 20, 'declined', '2025-01-28'),
+(21, 22, 'accepted', '2025-01-30'),
+(23, 24, 'pending', '2025-02-01'),
+(25, 26, 'declined', '2025-02-02'),
+(27, 28, 'accepted', '2025-02-03'),
+(29, 30, 'pending', '2025-02-04');
 
 INSERT INTO Team (teamID, teamName, createdAt, updatedAt) VALUES
 (1, 'Wildcats', '2025-01-10', '2025-01-10'),
@@ -441,7 +430,7 @@ INSERT INTO User (userID, userTypeID, userName, userPassword, email, firstName, 
 (17, 1, 'william_lee', 'hashed_password17', 'william.lee@example.com', 'William', 'Q', 'Lee', '555-0117', 17, '1993-05-25', 'I love to practice basketball daily', '2025-01-17', 'http://example.com/profile17.jpg'),
 (18, 3, 'sofia_kim', 'hashed_password18', 'sofia.kim@example.com', 'Sofia', 'R', 'Kim', '555-0118', 18, '1985-01-29', 'Experienced trainer, excited to help players improve', '2025-01-18', 'http://example.com/profile18.jpg'),
 (19, 1, 'mason_garcia', 'hashed_password19', 'mason.garcia@example.com', 'Mason', 'S', 'Garcia', '555-0119', 19, '1996-11-13', 'Love sports, especially basketball', '2025-01-19', 'http://example.com/profile19.jpg'),
-(20, 2, 'charlotte_hernandez', 'hashed_password20', 'charlotte.hernandez@example.com', 'Charlotte', 'T', 'Hernandez', '555-0120', 20, '1991-09-08', 'Passionate about basketball, looking for new teammates', '2025-01-20', 'http://example.com/profile20.jpg');
+(20, 2, 'charlotte_hernandez', 'hashed_password20', 'charlotte.hernandez@example.com', 'Charlotte', 'T', 'Hernandez', '555-0120', 20, '1991-09-08', 'Passionate about basketball, looking for new teammates', '2025-01-20', 'http://example.com/profile20.jpg'),
 (21, 1, 'logan_evans', 'hashed_password21', 'logan.evans@example.com', 'Logan', 'U', 'Evans', '555-0121', 21, '1992-04-10', 'Love playing pickup games', '2025-01-21', 'http://example.com/profile21.jpg'),
 (22, 2, 'michael_torres', 'hashed_password22', 'michael.torres@example.com', 'Michael', 'V', 'Torres', '555-0122', 22, '1988-01-22', 'Basketball coach, former college player', '2025-01-22', 'http://example.com/profile22.jpg'),
 (23, 3, 'zara_jackson', 'hashed_password23', 'zara.jackson@example.com', 'Zara', 'W', 'Jackson', '555-0123', 23, '1995-07-30', 'Experienced coach, focused on skill development', '2025-01-23', 'http://example.com/profile23.jpg'),
@@ -453,41 +442,43 @@ INSERT INTO User (userID, userTypeID, userName, userPassword, email, firstName, 
 (29, 1, 'olivia_thompson', 'hashed_password29', 'olivia.thompson@example.com', 'Olivia', 'C', 'Thompson', '555-0129', 29, '1992-06-01', 'Love playing in competitive games', '2025-01-29', 'http://example.com/profile29.jpg'),
 (30, 2, 'joshua_miller', 'hashed_password30', 'joshua.miller@example.com', 'Joshua', 'D', 'Miller', '555-0130', 30, '1993-10-18', 'College basketball player turned trainer', '2025-01-30', 'http://example.com/profile30.jpg');
 
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (1, 1, 'Public', 52.098941, 58.016502);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (2, 2, 'Public', -32.115991, 1.679699);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (3, 3, 'Public', -56.878522, -33.382222);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (4, 4, 'Private', 33.257345, -60.497422);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (5, 5, 'Public', -66.078722, -174.732866);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (6, 6, 'Private', 16.682285, -66.651323);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (7, 7, 'Private', 37.83909, 31.034153);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (8, 8, 'Private', 60.758141, -110.945477);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (9, 9, 'Private', 38.225508, -160.66359);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (10, 10, 'Public', -24.321127, -124.429612);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (11, 11, 'Private', -56.055915, -98.002327);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (12, 12, 'Public', -53.84651, -70.94565);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (13, 13, 'Private', 23.333373, -144.401729);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (14, 14, 'Public', -31.434121, -98.705561);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (15, 15, 'Private', 4.348863, 61.521894);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (16, 16, 'Public', 23.471122, -48.174214);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (17, 17, 'Public', 70.940422, -134.309423);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (18, 18, 'Public', -65.553172, -138.476212);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (19, 19, 'Private', 85.473932, 14.67579);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (20, 20, 'Private', 56.742301, -35.363812);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (21, 21, 'Private', -30.874937, 103.470542);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (22, 22, 'Public', -9.056554, -153.439138);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (23, 23, 'Private', 29.159533, -100.765523);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (24, 24, 'Public', -17.957451, 107.852667);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (25, 25, 'Public', 47.328807, -11.241454);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (26, 26, 'Private', -53.934128, 175.810596);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (27, 27, 'Private', 51.420348, 2.179976);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (28, 28, 'Private', 35.523226, 42.104689);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (29, 29, 'Private', 10.422526, 46.762845);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (30, 30, 'Private', -43.992032, 16.639214);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (31, 31, 'Private', -23.137061, 107.473056);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (32, 32, 'Public', -41.761508, 173.457691);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (33, 33, 'Private', -19.653259, -51.594921);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (34, 34, 'Private', -10.793226, -142.073398);
-insert into Location (locationID, addressID, `accessible`, latitude, longitude) values (35, 35, 'Private', 14.474907, 132.901864);
+INSERT INTO Location (locationID, addressID, accessType, latitude, longitude) VALUES
+(1, 1, 'Public', 39.1486, -86.5236),
+(2, 2, 'Public', 39.1560, -86.5236),
+(3, 3, 'Public', 39.1653, -86.5535),
+(4, 4, 'Public', 39.1530, -86.5375),
+(5, 5, 'Public', 39.1770, -86.5450),
+(6, 6, 'Public', 39.1400, -86.5230),
+(7, 7, 'Public', 39.1400, -86.5230),
+(8, 8, 'Public', 39.1500, -86.5400),
+(9, 9, 'Public', 39.1900, -86.5400),
+(10, 10, 'Public', 39.1400, -86.6000),
+(11, 11, 'Private', 39.1600, -86.5200),
+(12, 12, 'Private', 39.1700, -86.5300),
+(13, 13, 'Private', 39.1800, -86.5400),
+(14, 14, 'Private', 39.1900, -86.5500),
+(15, 15, 'Private', 39.2000, -86.5600),
+(16, 16, 'Private', 39.2100, -86.5700),
+(17, 17, 'Private', 39.2200, -86.5800),
+(18, 18, 'Private', 39.2300, -86.5900),
+(19, 19, 'Private', 39.1700, -86.5400),
+(20, 20, 'Private', 39.1600, -86.5200),
+(21, 21, 'Private', 39.1500, -86.5100),
+(22, 22, 'Private', 39.1400, -86.5000),
+(23, 23, 'Private', 39.1300, -86.4900),
+(24, 24, 'Private', 39.1200, -86.4800),
+(25, 25, 'Private', 39.1100, -86.4700),
+(26, 26, 'Private', 39.1000, -86.4600),
+(27, 27, 'Private', 39.0900, -86.4500),
+(28, 28, 'Private', 39.0800, -86.4400),
+(29, 29, 'Private', 39.0700, -86.4300),
+(30, 30, 'Private', 39.0600, -86.4200),
+(31, 31, 'Private', 39.0500, -86.4100),
+(32, 32, 'Private', 39.0400, -86.4000),
+(33, 33, 'Private', 39.0300, -86.3900),
+(34, 34, 'Private', 39.0200, -86.3800),
+(35, 35, 'Private', 39.1452, -86.5123);
+
 
 INSERT INTO HoursOfOperation (hoursID, locationID, dayOfWeek, openTime, closeTime, period) VALUES
 (1, 1, 'Monday', '08:00:00', '18:00:00', 1),
@@ -553,37 +544,17 @@ INSERT INTO Members (userID, teamID, role, joinedAt) VALUES
 (29, 8, 'Captain', '2022-01-23'),
 (30, 8, 'Player', '2022-02-26');
 
-INSERT INTO Court (courtID, name, locationID, surfaceType, indoorOutdoor, rimSize, courtSize, lightingAvailable, courtCondition, courtDescription, ratingAverage, totalReviews) VALUES
-(1, 'Main Street Park', 1, 'Concrete', 'outdoor', 'standard', 'full', 'full', 'Good', 'A spacious court with a full-size basketball court for all levels of play.', 4.5, 10),
-(2, 'Monroe County Rec Center', 2, 'Wood', 'indoor', 'standard', 'full', 'some', 'Excellent', 'An indoor court with smooth wooden floors and a well-maintained environment.', 4.7, 15),
-(3, 'Riverbend Basketball Park', 3, 'Asphalt', 'outdoor', 'standard', 'half', 'none', 'Fair', 'Half court with no lighting, but good for a quick game.', 3.8, 8),
-(4, 'Hilltop Gymnasium', 4, 'Rubber', 'indoor', 'non-standard', 'full', 'some', 'Good', 'Indoor court with rubber flooring, a bit slippery but good for casual play.', 4.2, 12),
-(5, 'Sunset Basketball Court', 5, 'Concrete', 'outdoor', 'non-standard', 'full', 'full', 'Excellent', 'A beautiful outdoor court with standard rims and good lighting for evening games.', 4.8, 20),
-(6, 'Lakeside Community Court', 6, 'Wood', 'indoor', 'non-standard', 'half', 'none', 'Poor', 'Indoor court with wooden floors but not maintained well, half-court for small games.', 2.5, 5),
-(7, 'Pine Valley Outdoor Court', 7, 'Asphalt', 'outdoor', 'standard', 'full', 'none', 'Fair', 'Outdoor court, no lights but a large full-court setup.', 3.0, 6),
-(8, 'Golden Fields Arena', 8, 'Rubber', 'indoor', 'standard', 'full', 'full', 'Good', 'A large indoor court with rubber floors, lighting available for nighttime play.', 4.3, 14),
-(9, 'Greenbelt Park Court', 9, 'Concrete', 'outdoor', 'standard', 'half', 'none', 'Fair', 'A half-court setup with no lighting, good for casual play during the day.', 3.6, 7),
-(10, 'Springfield Sports Complex', 10, 'Wood', 'indoor', 'non-standard', 'full', 'some', 'Good', 'Indoor court with non-standard rims, good condition but limited lighting.', 4.0, 11),
-(11, 'Parkside Recreation Center', 11, 'Asphalt', 'outdoor', 'standard', 'full', 'some', 'Excellent', 'Large outdoor court with good lighting and a full-court setup.', 4.9, 18),
-(12, 'Bayshore Playgrounds', 12, 'Wood', 'indoor', 'non-standard', 'half', 'none', 'Poor', 'A small indoor half-court with minimal upkeep and no lighting.', 2.0, 3),
-(13, 'Sunrise Community Court', 13, 'Concrete', 'outdoor', 'standard', 'half', 'none', 'Fair', 'Half-court setup with some wear and tear, but still playable for casual games.', 3.2, 6),
-(14, 'Woodland Rec Center', 14, 'Rubber', 'indoor', 'standard', 'full', 'full', 'Good', 'Indoor court with rubber flooring, suitable for competitive and casual play.', 4.4, 16),
-(15, 'Eastside Sports Complex', 15, 'Asphalt', 'outdoor', 'non-standard', 'half', 'none', 'Fair', 'Outdoor half-court with minimal lighting but good for day games.', 3.3, 9),
-(16, 'Mountain View Gymnasium', 16, 'Wood', 'indoor', 'standard', 'full', 'some', 'Excellent', 'A newly renovated indoor court with hardwood floors, great for competitive games.', 4.8, 22),
-(17, 'West End Community Court', 17, 'Asphalt', 'outdoor', 'standard', 'full', 'full', 'Good', 'Outdoor court with lighting and a full-court setup for evening play.', 4.1, 13),
-(18, 'City Park Court', 18, 'Rubber', 'indoor', 'non-standard', 'half', 'none', 'Poor', 'A half-court indoor setup with non-standard rims and limited upkeep.', 2.7, 5),
-(19, 'Broadway Athletic Center', 19, 'Concrete', 'outdoor', 'standard', 'full', 'full', 'Good', 'Large outdoor court with good lighting and a full-court setup.', 4.6, 12),
-(20, 'Rock Creek Park Court', 20, 'Wood', 'indoor', 'standard', 'half', 'some', 'Fair', 'Indoor court with wooden flooring and half-court setup, not ideal for full games.', 3.5, 8),
-(21, 'Forest Hills Recreation Center', 21, 'Asphalt', 'outdoor', 'non-standard', 'half', 'none', 'Fair', 'Outdoor half-court setup with no lighting, great for informal games.', 3.2, 6),
-(22, 'Twin Rivers Basketball Court', 22, 'Rubber', 'indoor', 'standard', 'full', 'full', 'Good', 'Indoor court with rubber flooring, full-court setup, suitable for competitive play.', 4.0, 10),
-(23, 'Oceanview Court', 23, 'Concrete', 'outdoor', 'standard', 'half', 'none', 'Fair', 'Half-court setup, located near the beach, good for a quick pickup game.', 3.4, 7),
-(24, 'Valley Forge Sports Complex', 24, 'Wood', 'indoor', 'standard', 'full', 'some', 'Good', 'Indoor court with well-maintained hardwood floors, great for training and casual play.', 4.3, 9),
-(25, 'City Lights Court', 25, 'Asphalt', 'outdoor', 'non-standard', 'half', 'none', 'Fair', 'Outdoor court with a unique setup and no lighting, best for daytime games.', 3.1, 5),
-(26, 'Maple Grove Rec Center', 26, 'Rubber', 'indoor', 'standard', 'full', 'some', 'Good', 'A well-maintained indoor court, great for both casual and competitive play.', 4.6, 17),
-(27, 'Golden Gate Court', 27, 'Concrete', 'outdoor', 'standard', 'full', 'full', 'Excellent', 'Large full-court outdoor setup with great lighting for nighttime games.', 4.9, 20),
-(28, 'Lakeside Fitness Center', 28, 'Wood', 'indoor', 'standard', 'half', 'none', 'Good', 'Indoor half-court setup, good for small groups or shooting practice.', 3.8, 8),
-(29, 'Parkview Rec Court', 29, 'Asphalt', 'outdoor', 'standard', 'half', 'none', 'Fair', 'Outdoor court with limited lighting and half-court setup, usable during the day.', 3.4, 6),
-(30, 'Brookstone Court', 30, 'Rubber', 'indoor', 'non-standard', 'full', 'full', 'Good', 'An indoor court with rubber floors, full-court setup, good for competitive play.', 4.0, 10);
+INSERT INTO Court (name, addressID, surfaceType, indoorOutdoor, rimSize, courtSize, lightingAvailable, courtCondition) VALUES
+('Twin Lakes Recreation Center', 1, 'wooden', 'indoor', 'standard', 'full', 'full', 'Good'),
+('Bryan Park Basketball Court', 2, 'blacktop', 'outdoor', 'standard', 'full', 'some', 'Fair'),
+('Sherwood Oaks Park Court', 3, 'other', 'outdoor', 'standard', 'half', 'none', 'Fair'),
+('Peoples Park Court', 4, 'blacktop', 'outdoor', 'non-standard', 'half', 'none', 'Poor'),
+('Crestmont Park Basketball Court', 5, 'other', 'outdoor', 'standard', 'full', 'some', 'Fair'),
+('Winslow Sports Complex', 6, 'wooden', 'indoor', 'standard', 'full', 'full', 'Good'),
+('Rev. Ernest Butler Park Court', 7, 'blacktop', 'outdoor', 'standard', 'half', 'none', 'Good'),
+('Switchyard Park Basketball Court', 8, 'other', 'outdoor', 'standard', 'full', 'full', 'Good'),
+('Leonard Springs Park Court', 9, 'blacktop', 'outdoor', 'non-standard', 'other', 'none', 'Fair'),
+('Karst Farm Park Basketball Court', 10, 'other', 'outdoor', 'standard', 'full', 'some', 'Good');
 
 -- since favoriteCourtID is auto incremented it does not need to be included in insert statement
 INSERT INTO FavoriteCourt (added, courtID) VALUES
