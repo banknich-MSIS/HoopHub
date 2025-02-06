@@ -14,6 +14,7 @@ session_start();
 <header>
     <h1>Sign Up for Hoop Hub</h1>
 </header>
+
 <body class="signup-page">
     <div class="signup-container">
         <form action="signup_process.php" method="POST">
