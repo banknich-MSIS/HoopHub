@@ -14,9 +14,11 @@ session_start();
         
     </style>
 </head>
+<header>
+<h1>Hoop Hub Login</h1>
+</header>
 <body>
     <div class="login-container">
-        <h2>Login to Hoop Hub</h2>
         <form action="login_process.php" method="POST">
             <input type="text" name="username" placeholder="Username" required>
             <input type="password" name="password" placeholder="Password" required>
@@ -25,4 +27,7 @@ session_start();
         <a href="signUp.php">Don't have an account? Sign Up</a>
     </div>
 </body>
+<footer> 
+        <p>© 2024 Hoop Hub</p>
+    </footer>
 </html>
