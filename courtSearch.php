@@ -29,21 +29,6 @@ session_start();
 <header>
         <nav>
         <ul>
-<<<<<<< HEAD
-            <li>
-                <img src="Images/HoopHubLogo.PNG" alt="Logo" style="width: 50px; height: auto; position: absolute; top: 15px; left: 15px;">
-            </li>
-            <li class="dropdown">
-                <a href="courtSearch.php">Find Courts <span class="arrow"></span></a>
-            </li>
-            <li class="dropdown">
-                <a href="team.php">Community <span class="arrow"></span></a>
-            </li>
-            <li class="dropdown">
-                <a href="project.php">Statistics <span class="arrow"></span></a>
-            </li>
-            <li style="float: right;"><a href="login.php">Login</a></li>
-=======
             <li><a href="home.php"><img src="Images\HoopHubLogo.PNG" alt="Logo" 
             style="width: 50px; height: auto; position: absolute; top: 15px; left: 15px;"></li></a>
             <li><a href="courtSearch.php">Find Courts</a></li>
@@ -52,7 +37,6 @@ session_start();
             <li><a href="aboutUs.php">About Us</a></li>
             <!-- Updated login link to trigger Google Sign-In popup -->
             <li style="float: right;"><a href="#" onclick="gapi.auth2.getAuthInstance().signIn();">Login</a></li>
->>>>>>> dfa3458cf48b172a0ac8f0b2099780a2be74381f
         </ul>
     </nav>
 </header>
