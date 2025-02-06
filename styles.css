@@ -10,6 +10,7 @@ header {
     color: #FFF0BF; /* Updated text color */
     padding: 1rem 0;
     text-align: center;
+    width: 100%;
 }
 
 h2.home {
