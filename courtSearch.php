@@ -8,9 +8,22 @@ session_start();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hoop Hub - Court Search</title>
-    <link rel="icon" type="image/x-icon" href="Images\HoopHubLogo.PNG">
     <link href="styles.css" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <style>
+        /* Style for the map container */
+        #map {
+            height: 500px; /* Adjust height as needed */
+            width: 100%;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+    </style>
 </head>
+
 <body>
 
 <header>
@@ -23,11 +36,7 @@ session_start();
                 <a href="courtSearch.php">Find Courts <span class="arrow"></span></a>
             </li>
             <li class="dropdown">
-                <a href="#" class="dropdown-toggle">Community <span class="arrow"></span></a>
-                <ul class="dropdown-menu">
-                    <li><a href="userSearch.php">User Search</a></li>
-                    <li><a href="team.php">About Us</a></li>
-                </ul>
+                <a href="team.php">Community <span class="arrow"></span></a>
             </li>
             <li class="dropdown">
                 <a href="project.php">Statistics <span class="arrow"></span></a>
@@ -75,7 +84,8 @@ session_start();
         <!-- Search Results Section -->
         <div class="results">
             <h3>Available Courts</h3>
-            <div id="resultsContainer">
+        <!-- Map Container -->
+            <div id="map"></div>
                 <p>Search results will appear here after applying filters or searching.</p>
             </div>
         </div>
@@ -86,5 +96,25 @@ session_start();
     <p>© 2024 Hoop Hub</p>
 </footer>
 
+<!-- Leaflet JS (Must be after the map container) -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Initialize the map and set view to a default location (U.S. center)
+        var map = L.map('map').setView([39.8283, -98.5795], 5); 
+
+        // Load OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        // Example: Add a marker (replace with dynamic data)
+        var marker = L.marker([40.7128, -74.0060]).addTo(map)  
+            .bindPopup("<b>Example Court</b><br>New York City.")
+            .openPopup();
+    });
+</script>
+
 </body>
 </html>
+
