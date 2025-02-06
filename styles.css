@@ -160,7 +160,7 @@ footer {
 /* General body styling for the sign-up page */
 body.signup-page {
     font-family: Arial, sans-serif;
-    background-color: #FFF0BF; /* Updated background color */
+    background-color: #FFF0BF; /* Background color */
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -176,37 +176,42 @@ header.signup-header {
 }
 
 header.signup-header h1 {
-    color: #551144; /* Updated text color */
+    color: #551144; /* Text color */
     font-size: 2em;
 }
 
 /* Sign-up container styling */
 .signup-container {
-    background-color: #fff;
+    background-color: #F0D57D; /* Updated background color */
     padding: 20px;
     border-radius: 8px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     width: 300px;
     text-align: center;
+    border: 4px solid #AA3509; /* Added trim around the box */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Ensures content is centered */
 }
 
 /* Form input styling */
-.signup-container input {
+.signup-container input, 
+.signup-container textarea {
     width: 100%;
     padding: 10px;
     margin: 10px 0;
-    border: 1px solid #ccc;
+    border: 2px solid #AA3509; /* Border color */
     border-radius: 4px;
-    box-sizing: border-box; /* Ensures padding doesn't affect width */
+    box-sizing: border-box;
     font-size: 1em;
     color: #551144; /* Text color */
-    background-color: #F0D57D; /* Background color for input fields */
-    border: 2px solid #AA3509; /* Border color */
+    background-color: #F0D57D; /* Input background color */
 }
 
-.signup-container input::placeholder {
+.signup-container input::placeholder, 
+.signup-container textarea::placeholder {
     color: #551144; /* Placeholder text color */
-    opacity: 0.7; /* Slightly transparent */
+    opacity: 0.7;
 }
 
 /* Button styling */

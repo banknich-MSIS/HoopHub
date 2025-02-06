@@ -10,13 +10,11 @@ session_start();
     <title>Sign Up - Hoop Hub</title>
     <link rel="icon" type="image/x-icon" href="Images/HoopHubLogo.PNG">
     <link href="styles.css" rel="stylesheet">
-    <style>
-    </style>
 </head>
-<header>
-<h1>Sign Up for Hoop Hub</h1>
+<header class="signup-header">
+    <h1>Sign Up for Hoop Hub</h1>
 </header>
-<body>
+<body class="signup-page">
     <div class="signup-container">
         <form action="signup_process.php" method="POST">
             <input type="text" name="username" placeholder="Username" required>
@@ -37,7 +35,7 @@ session_start();
         <a href="login.php">Already have an account? Login</a>
     </div>
 </body>
-<footer> 
-        <p>© 2024 Hoop Hub</p>
-    </footer>
+<footer class="signup-footer"> 
+    <p>© 2024 Hoop Hub</p>
+</footer>
 </html>
