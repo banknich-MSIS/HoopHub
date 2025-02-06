@@ -12,7 +12,9 @@ session_start();
     <link href="styles.css" rel="stylesheet">
 </head>
 <header>
+    <nav>
     <h1>Sign Up for Hoop Hub</h1>
+</nav>
 </header>
 
 <body class="signup-page">
