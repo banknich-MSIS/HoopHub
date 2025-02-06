@@ -169,17 +169,6 @@ body.signup-page {
     margin: 0;
 }
 
-/* Header styling for the sign-up page */
-header.signup-header {
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-header.signup-header h1 {
-    color: #551144; /* Text color */
-    font-size: 2em;
-}
-
 /* Sign-up container styling */
 .signup-container {
     background-color: #F0D57D; /* Updated background color */
@@ -242,14 +231,6 @@ header.signup-header h1 {
 
 .signup-container a:hover {
     text-decoration: underline;
-}
-
-/* Footer styling for the sign-up page */
-footer.signup-footer {
-    text-align: center;
-    margin-top: 20px;
-    color: #666;
-    font-size: 0.9em;
 }
 
 /*////////////////////////////////// USER SEARCH PAGE /////////////////////////////////////////*/

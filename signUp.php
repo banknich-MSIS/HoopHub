@@ -11,7 +11,7 @@ session_start();
     <link rel="icon" type="image/x-icon" href="Images/HoopHubLogo.PNG">
     <link href="styles.css" rel="stylesheet">
 </head>
-<header class="signup-header">
+<header>
     <h1>Sign Up for Hoop Hub</h1>
 </header>
 <body class="signup-page">
@@ -35,7 +35,7 @@ session_start();
         <a href="login.php">Already have an account? Login</a>
     </div>
 </body>
-<footer class="signup-footer"> 
+<footer> 
     <p>© 2024 Hoop Hub</p>
 </footer>
 </html>
