@@ -1,5 +1,17 @@
 <?php
-session_start();
+// Include the Google API client library
+require_once 'vendor/autoload.php';
+
+// Create a Google client instance
+$client = new Google_Client();
+$client->setClientId('YOUR_GOOGLE_CLIENT_ID');  // Replace with your Google Client ID
+$client->setClientSecret('YOUR_GOOGLE_CLIENT_SECRET');  // Replace with your Google Client Secret
+$client->setRedirectUri('http://yourdomain.com/callback.php');  // Replace with your redirect URI
+$client->addScope("email");  // Request email scope for user data
+
+// Generate the Google login URL
+$loginUrl = $client->createAuthUrl();
+
 ?>
 
 <!DOCTYPE html>
@@ -18,6 +30,7 @@ session_start();
 <h1>Hoop Hub Login</h1>
 </header>
 <body>
+<a href="<?= $loginUrl ?>"><button>Login with Google</button></a>
     <div class="login-container">
         <form action="login_process.php" method="POST">
             <input type="text" name="username" placeholder="Username" required>
