@@ -6,7 +6,7 @@ require_once 'vendor/autoload.php';
 $client = new Google_Client();
 $client->setClientId('59582422321-nlhsjstn1eec24m76ktkj80voac1slis.apps.googleusercontent.com');  // Replace with your Google Client ID
 $client->setClientSecret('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');  // Replace with your Google Client Secret
-$client->setRedirectUri('http://yourdomain.com/callback.php');  // Replace with your redirect URI
+$client->setRedirectUri('https://cgi.luddy.indiana.edu/~team44/callback.php');  // Replace with your redirect URI
 
 // Get the authorization code from the URL parameter
 $code = $_GET['code'];
