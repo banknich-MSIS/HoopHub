@@ -10,6 +10,7 @@ header {
     color: #FFF0BF; /* Updated text color */
     padding: 1rem 0;
     text-align: center;
+    width: 100%;
 }
 
 h2.home {
@@ -158,6 +159,10 @@ footer {
 /*////////////////////////////////// SIGN UP PAGE /////////////////////////////////////////*/
 
 /* General body styling for the sign-up page */
+
+p.signup-page{
+    color:#551144;
+}
 body.signup-page {
     font-family: Arial, sans-serif;
     background-color: #FFF0BF; /* Background color */
@@ -166,7 +171,7 @@ body.signup-page {
     justify-content: center;
     align-items: center;
     height: 100vh;
-    margin: 0;
+    margin: 50px;
 }
 
 /* Sign-up container styling */

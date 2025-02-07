@@ -22,15 +22,11 @@ session_start();
             <input type="password" name="password" placeholder="Password" required>
             <input type="email" name="email" placeholder="Email" required>
             <input type="text" name="firstName" placeholder="First Name" required>
-            <input type="text" name="middleName" placeholder="Middle Name">
             <input type="text" name="lastName" placeholder="Last Name" required>
             <input type="text" name="phoneNumber" placeholder="Phone Number" required>
+            <p class="signup-page">Date of Birth</p>
             <input type="date" name="dateOfBirth" placeholder="Date of Birth" required>
             <textarea name="userBio" placeholder="Bio (Optional)" rows="3"></textarea>
-            <input type="text" name="state" placeholder="State" required>
-            <input type="text" name="city" placeholder="City" required>
-            <input type="text" name="street" placeholder="Street" required>
-            <input type="text" name="zip" placeholder="ZIP Code" required>
             <button type="submit">Sign Up</button>
         </form>
         <a href="login.php">Already have an account? Login</a>
