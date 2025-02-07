@@ -4,8 +4,8 @@ require_once 'vendor/autoload.php';
 
 // Create a Google client instance
 $client = new Google_Client();
-$client->setClientId('YOUR_GOOGLE_CLIENT_ID');  // Replace with your Google Client ID
-$client->setClientSecret('YOUR_GOOGLE_CLIENT_SECRET');  // Replace with your Google Client Secret
+$client->setClientId('59582422321-nlhsjstn1eec24m76ktkj80voac1slis.apps.googleusercontent.com');  // Replace with your Google Client ID
+$client->setClientSecret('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');  // Replace with your Google Client Secret
 $client->setRedirectUri('http://yourdomain.com/callback.php');  // Replace with your redirect URI
 $client->addScope("email");  // Request email scope for user data
 
