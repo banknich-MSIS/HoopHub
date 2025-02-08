@@ -3,6 +3,11 @@ session_start();
 // Include the Google API client library
 require_once 'vendor/autoload.php';
 
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
+
 // Create a Google client instance
 $client = new Google_Client();
 $client->setClientId('59582422321-nlhsjstn1eec24m76ktkj80voac1slis.apps.googleusercontent.com');  // Replace with your Google Client ID
