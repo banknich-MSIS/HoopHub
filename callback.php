@@ -1,5 +1,5 @@
 <?php
-session_start()
+session_start();
 // Include the Google API client library
 require_once 'vendor/autoload.php';
 
