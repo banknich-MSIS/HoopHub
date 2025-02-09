@@ -1,5 +1,26 @@
 <?php
 session_start();
+
+// Database connection
+$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+if (!$con) {
+    die("Couldn't connect to database: " . mysqli_connect_error());
+}
+
+// Fetch court names and full addresses from the database
+$sql = "
+    SELECT c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address
+    FROM courts c
+    JOIN Address a ON c.addressID = a.addressID
+    WHERE a.addressType = 'Court';
+";
+$result = mysqli_query($con, $sql);
+$courts = [];
+
+while ($row = mysqli_fetch_assoc($result)) {
+    $courts[] = $row;
+}
+mysqli_close($con);
 ?>
 
 <!DOCTYPE html>
@@ -27,7 +48,7 @@ session_start();
 <body>
 
 <header>
-        <nav>
+    <nav>
         <ul>
             <li><a href="home.php"><img src="Images\HoopHubLogo.PNG" alt="Logo" 
             style="width: 50px; height: auto; position: absolute; top: 15px; left: 15px;"></li></a>
@@ -54,43 +75,9 @@ session_start();
         <p class="add-court-text">Can't find the court you're looking for? <button class="add-court-btn" onclick="location.href='addCourt.php'">Add it Here!</button></p>
     </div>
 
+    <!-- Map Container -->
+    <div id="map"></div>
 
-
-    <!-- Filters and Search Results Container -->
-    <div class="search-wrapper">
-        <!-- Filters Section -->
-        <div class="filters">
-            <h3>Filters</h3>
-            <h4>Distance</h4>
-            <div class="distance-filter">
-                <label><input type="radio" name="distance" value="5" checked> 5 Miles</label>
-                <label><input type="radio" name="distance" value="10"> 10 Miles</label>
-                <label><input type="radio" name="distance" value="25"> 25 Miles</label>
-            </div>
-
-            <h4>Court Type</h4>
-            <div>
-                <label><input type="radio" name="courtType" value="indoor" checked> Indoor</label>
-                <label><input type="radio" name="courtType" value="outdoor"> Outdoor</label>
-            </div>
-
-            <h4>Features</h4>
-            <div>
-                <label><input type="checkbox" name="features" value="lights"> Lights</label>
-                <label><input type="checkbox" name="features" value="restrooms"> Restrooms</label>
-                <label><input type="checkbox" name="features" value="parking"> Parking</label>
-            </div>
-        </div>
-
-        <!-- Search Results Section -->
-        <div class="results">
-            <h3>Available Courts</h3>
-        <!-- Map Container -->
-            <div id="map"></div>
-                <p>Search results will appear here after applying filters or searching.</p>
-            </div>
-        </div>
-    </div>
 </main>
 
 <footer>
@@ -101,18 +88,46 @@ session_start();
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
     document.addEventListener("DOMContentLoaded", function () {
-        // Initialize the map and set view to a default location (U.S. center)
-        var map = L.map('map').setView([39.8283, -98.5795], 5); 
+        // Initialize the map and set view to a default location (Bloomington)
+        var map = L.map('map').setView([39.1658, -86.5260], 13);
 
         // Load OpenStreetMap tiles
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         }).addTo(map);
 
-        // Example: Add a marker (replace with dynamic data)
-        var marker = L.marker([40.7128, -74.0060]).addTo(map)  
-            .bindPopup("<b>Example Court</b><br>New York City.")
-            .openPopup();
+        // Function to get coordinates from Nominatim API
+        function getCoordinates(address, callback) {
+            var url = "https://nominatim.openstreetmap.org/search?format=json&q=" + encodeURIComponent(address);
+
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    if (data && data[0]) {
+                        var lat = data[0].lat;
+                        var lon = data[0].lon;
+                        callback(lat, lon);
+                    } else {
+                        console.error("No results found for address: " + address);
+                    }
+                })
+                .catch(error => console.error("Error fetching data from Nominatim:", error));
+        }
+
+        // Loop through all courts and add markers to the map
+        var courts = <?php echo json_encode($courts); ?>;
+        
+        courts.forEach(function(court) {
+            var address = court.full_address;
+            var name = court.name;
+            
+            // Get coordinates for each court address
+            getCoordinates(address, function(lat, lon) {
+                L.marker([lat, lon]).addTo(map)
+                    .bindPopup("<b>" + name + "</b><br>" + address)
+                    .openPopup();
+            });
+        });
     });
 </script>
 
