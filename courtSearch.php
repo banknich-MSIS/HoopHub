@@ -1,5 +1,6 @@
 <?php
-session_start();
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
 
 // Database connection
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
@@ -10,17 +11,22 @@ if (!$con) {
 // Fetch court names and full addresses from the database
 $sql = "
     SELECT c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address
-    FROM courts c
+    FROM Court c
     JOIN Address a ON c.addressID = a.addressID
     WHERE a.addressType = 'Court';
 ";
 $result = mysqli_query($con, $sql);
-$courts = [];
 
+if (!$result) {
+    die("Error with SQL query: " . mysqli_error($con));
+}
+
+$courts = [];
 while ($row = mysqli_fetch_assoc($result)) {
     $courts[] = $row;
 }
 mysqli_close($con);
+
 ?>
 
 <!DOCTYPE html>
