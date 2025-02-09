@@ -45,6 +45,8 @@ mysqli_close($con);
             height: 400px; /* Adjust height as needed */
             width: 75%;
             margin-top: 20px;
+            margin-left: auto;
+            margin-right: auto;
             border-radius: 10px;
             z-index: 1; /* Ensure map is below footer */
         }
