@@ -1,30 +1,148 @@
 <?php
-// Get the courtID from the URL query parameter
-$courtID = $_GET['courtID'];
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
 
-// Connect to the database
+// Database connection
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
 if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
 
-// Fetch court details from the database
-$sql = "SELECT Court.*, Address.* FROM Court 
-        JOIN Address ON Court.addressID = Address.addressID
-        WHERE Court.courtID = $courtID";
+// Get the courtID from the URL
+$courtID = isset($_GET['courtID']) ? $_GET['courtID'] : 0;
+
+// Fetch court details based on courtID
+$sql = "
+    SELECT c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address, a.street, a.city, a.state, a.zip, a.zip 
+    FROM Court c
+    JOIN Address a ON c.addressID = a.addressID
+    WHERE c.courtID = $courtID;
+";
 $result = mysqli_query($con, $sql);
 
-if ($row = mysqli_fetch_assoc($result)) {
-    // Display court details
-    echo "<h1>" . $row['name'] . "</h1>";
-    echo "<p>Address: " . $row['street'] . ", " . $row['city'] . ", " . $row['state'] . " " . $row['zip'] . "</p>";
-    echo "<p>Surface Type: " . $row['surfaceType'] . "</p>";
-    echo "<p>Indoor/Outdoor: " . $row['indoorOutdoor'] . "</p>";
-    echo "<p>Rim Size: " . $row['rimSize'] . "</p>";
-    echo "<p>Court Size: " . $row['courtSize'] . "</p>";
-    echo "<p>Lighting: " . $row['lightingAvailable'] . "</p>";
-    echo "<p>Condition: " . $row['courtCondition'] . "</p>";
-} else {
-    echo "<p>No court found with that ID.</p>";
+if (!$result) {
+    die("Error with SQL query: " . mysqli_error($con));
+}
+
+$court = mysqli_fetch_assoc($result);
+mysqli_close($con);
+
+// If court data is not found
+if (!$court) {
+    die("Court not found.");
 }
 ?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoop Hub - Court Details</title>
+    <link href="styles.css" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <style>
+        /* Style for the map container */
+        #map {
+            height: 400px; /* Adjust height as needed */
+            width: 100%;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+        /* Additional styling for court details */
+        .court-details-container {
+            margin-top: 20px;
+        }
+        .court-details-container h1 {
+            font-size: 2em;
+        }
+        .court-details-container p {
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <ul>
+            <li><a href="home.php"><img src="Images\HoopHubLogo.PNG" alt="Logo" 
+            style="width: 50px; height: auto; position: absolute; top: 15px; left: 15px;"></li></a>
+            <li><a href="courtSearch.php">Find Courts</a></li>
+            <li><a href="community.php">Community</a></li>
+            <li><a href="userSearch.php">User Search</a></li>
+            <li><a href="aboutUs.php">About Us</a></li>
+            <!-- Updated login link to trigger Google Sign-In popup -->
+            <li style="float: right;"><a href="#" onclick="gapi.auth2.getAuthInstance().signIn();">Login</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <div class="court-details-container">
+        <h1><?php echo htmlspecialchars($court['name']); ?></h1>
+        <p><strong>Address:</strong> <?php echo htmlspecialchars($court['full_address']); ?></p>
+        <p><strong>Street:</strong> <?php echo htmlspecialchars($court['street']); ?></p>
+        <p><strong>City:</strong> <?php echo htmlspecialchars($court['city']); ?></p>
+        <p><strong>State:</strong> <?php echo htmlspecialchars($court['state']); ?></p>
+        <p><strong>ZIP:</strong> <?php echo htmlspecialchars($court['zip']); ?></p>
+        
+        <!-- Map Container -->
+        <div id="map"></div>
+    </div>
+</main>
+
+<footer>
+    <p>© 2024 Hoop Hub</p>
+</footer>
+
+<!-- Leaflet JS (Must be after the map container) -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Initialize the map and set view to the court's coordinates (default: Bloomington)
+        var map = L.map('map').setView([39.1658, -86.5260], 13);
+
+        // Load OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        // Function to get coordinates for the court
+        function getCoordinates(address, callback) {
+            var url = "https://nominatim.openstreetmap.org/search?format=json&q=" + encodeURIComponent(address);
+
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    if (data && data[0]) {
+                        var lat = data[0].lat;
+                        var lon = data[0].lon;
+                        callback(lat, lon);
+                    } else {
+                        console.error("No results found for address: " + address);
+                    }
+                })
+                .catch(error => console.error("Error fetching data from Nominatim:", error));
+        }
+
+        // Get court full address for coordinates
+        var address = "<?php echo htmlspecialchars($court['full_address']); ?>";
+
+        // Get coordinates for the court address
+        getCoordinates(address, function(lat, lon) {
+            // Add marker to map
+            L.marker([lat, lon]).addTo(map)
+                .bindPopup("<b><?php echo htmlspecialchars($court['name']); ?></b><br>" + address)
+                .openPopup();
+        });
+    });
+</script>
+
+</body>
+</html>
+
