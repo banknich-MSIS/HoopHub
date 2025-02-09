@@ -42,8 +42,8 @@ mysqli_close($con);
     <style>
         /* Style for the map container */
         #map {
-            height: 450px; /* Adjust height as needed */
-            width: 100%;
+            height: 400px; /* Adjust height as needed */
+            width: 75%;
             margin-top: 20px;
             border-radius: 10px;
             z-index: 1; /* Ensure map is below footer */
