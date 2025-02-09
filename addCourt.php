@@ -5,12 +5,28 @@ if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
 
+$errors = array();
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // Collect Address fields (note: city is required)
-    $street = !empty($_POST['street']) ? mysqli_real_escape_string($con, $_POST['street']) : NULL;
+    // Collect Address fields (all are required here)
+    $street = mysqli_real_escape_string($con, $_POST['street']);
     $city   = mysqli_real_escape_string($con, $_POST['city']);
-    $state  = !empty($_POST['state']) ? mysqli_real_escape_string($con, $_POST['state']) : NULL;
-    $zip    = !empty($_POST['zip']) ? mysqli_real_escape_string($con, $_POST['zip']) : NULL;
+    $state  = mysqli_real_escape_string($con, $_POST['state']);
+    $zip    = mysqli_real_escape_string($con, $_POST['zip']);
+
+    // Validate Address fields
+    if (!preg_match('/^[A-Za-z0-9\s\.\-#]+$/', $street)) {
+        $errors[] = "Please enter a valid street address.";
+    }
+    if (!preg_match('/^[A-Za-z\s]+$/', $city)) {
+        $errors[] = "City must contain only letters and spaces.";
+    }
+    if (!preg_match('/^[A-Za-z\s]+$/', $state)) {
+        $errors[] = "State must contain only letters and spaces.";
+    }
+    if (!preg_match('/^\d{5}(-\d{4})?$/', $zip)) {
+        $errors[] = "ZIP code must be 5 digits or 5+4 digits (e.g., 12345 or 12345-6789).";
+    }
 
     // Collect Court fields
     $courtName         = mysqli_real_escape_string($con, $_POST['courtName']);
@@ -19,32 +35,68 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $rimSize           = mysqli_real_escape_string($con, $_POST['rimSize']);           // Allowed: 'standard', 'non-standard'
     $courtSize         = mysqli_real_escape_string($con, $_POST['courtSize']);         // Allowed: 'full', 'half', 'other'
     $lightingAvailable = mysqli_real_escape_string($con, $_POST['lightingAvailable']); // Allowed: 'none', 'some', 'full'
-    $courtCondition    = mysqli_real_escape_string($con, $_POST['courtCondition']);    // Free text (e.g., Good, Fair, Poor)
+    $courtCondition    = mysqli_real_escape_string($con, $_POST['courtCondition']);    // Expected: Good, Fair, or Poor
 
-    // --- Insert into Address table ---
-    // addressType will default to 'Court' per the table definition.
-    $addressQuery = "INSERT INTO Address (street, city, state, zip) VALUES (?, ?, ?, ?)";
-    $stmt = mysqli_prepare($con, $addressQuery);
-    if (!$stmt) {
-        die("Prepare failed (Address): " . mysqli_error($con));
+    // Validate Court fields
+    if (empty($courtName)) {
+        $errors[] = "Court name is required.";
     }
-    mysqli_stmt_bind_param($stmt, "ssss", $street, $city, $state, $zip);
-    mysqli_stmt_execute($stmt);
-    $addressID = mysqli_insert_id($con); // Retrieve the auto-generated addressID
-    mysqli_stmt_close($stmt);
-
-    // --- Insert into Court table ---
-    $courtQuery = "INSERT INTO Court (name, addressID, surfaceType, indoorOutdoor, rimSize, courtSize, lightingAvailable, courtCondition) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-    $stmt = mysqli_prepare($con, $courtQuery);
-    if (!$stmt) {
-        die("Prepare failed (Court): " . mysqli_error($con));
+    $allowedSurfaceTypes = ['wooden', 'blacktop', 'other'];
+    if (!in_array($surfaceType, $allowedSurfaceTypes)) {
+        $errors[] = "Invalid surface type.";
     }
-    // The binding order is: string, integer, then strings for the ENUM values and condition.
-    mysqli_stmt_bind_param($stmt, "sissssss", $courtName, $addressID, $surfaceType, $indoorOutdoor, $rimSize, $courtSize, $lightingAvailable, $courtCondition);
-    mysqli_stmt_execute($stmt);
-    mysqli_stmt_close($stmt);
+    $allowedIndoorOutdoor = ['indoor', 'outdoor'];
+    if (!in_array($indoorOutdoor, $allowedIndoorOutdoor)) {
+        $errors[] = "Invalid indoor/outdoor value.";
+    }
+    $allowedRimSizes = ['standard', 'non-standard'];
+    if (!in_array($rimSize, $allowedRimSizes)) {
+        $errors[] = "Invalid rim size.";
+    }
+    $allowedCourtSizes = ['full', 'half', 'other'];
+    if (!in_array($courtSize, $allowedCourtSizes)) {
+        $errors[] = "Invalid court size.";
+    }
+    $allowedLighting = ['none', 'some', 'full'];
+    if (!in_array($lightingAvailable, $allowedLighting)) {
+        $errors[] = "Invalid lighting available.";
+    }
+    // Enforce that courtCondition must be either Good, Fair, or Poor (case-insensitive)
+    if (!preg_match('/^(Good|Fair|Poor)$/i', $courtCondition)) {
+        $errors[] = "Court condition must be 'Good', 'Fair', or 'Poor'.";
+    }
 
-    echo "Court successfully added!";
+    // If no errors, proceed with inserting into the database.
+    if (empty($errors)) {
+        // --- Insert into Address table ---
+        // addressType will default to 'Court' per the table definition.
+        $addressQuery = "INSERT INTO Address (street, city, state, zip) VALUES (?, ?, ?, ?)";
+        $stmt = mysqli_prepare($con, $addressQuery);
+        if (!$stmt) {
+            die("Prepare failed (Address): " . mysqli_error($con));
+        }
+        mysqli_stmt_bind_param($stmt, "ssss", $street, $city, $state, $zip);
+        mysqli_stmt_execute($stmt);
+        $addressID = mysqli_insert_id($con); // Retrieve the auto-generated addressID
+        mysqli_stmt_close($stmt);
+
+        // --- Insert into Court table ---
+        $courtQuery = "INSERT INTO Court (name, addressID, surfaceType, indoorOutdoor, rimSize, courtSize, lightingAvailable, courtCondition) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        $stmt = mysqli_prepare($con, $courtQuery);
+        if (!$stmt) {
+            die("Prepare failed (Court): " . mysqli_error($con));
+        }
+        mysqli_stmt_bind_param($stmt, "sissssss", $courtName, $addressID, $surfaceType, $indoorOutdoor, $rimSize, $courtSize, $lightingAvailable, $courtCondition);
+        mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
+
+        echo "<p style='color:green;'>Court successfully added!</p>";
+    } else {
+        // Display errors if any validations failed.
+        foreach ($errors as $error) {
+            echo "<p style='color:red;'>$error</p>";
+        }
+    }
 }
 ?>
 
@@ -81,33 +133,42 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <section class="form-section">
         <h2>Add a Basketball Court</h2>
         <div class="form-wrapper">
-            <!-- Ensure the action matches your file name exactly (e.g., addCourt.php) -->
             <form method="post" action="addCourt.php">
                 <!-- Address Fields -->
                 <div class="form-field">
-                    <label for="street">Street Address:</label>
-                    <input type="text" name="street" id="street">
+                    <label for="street">Street Address: <span style="color:red">*</span></label>
+                    <input type="text" name="street" id="street" required 
+                           pattern="[A-Za-z0-9\s\.\-#]+" 
+                           title="Enter a valid street address.">
                 </div>
                 <div class="form-field">
                     <label for="city">City: <span style="color:red">*</span></label>
-                    <input type="text" name="city" id="city" required>
+                    <input type="text" name="city" id="city" required 
+                           pattern="[A-Za-z\s]+" 
+                           title="Enter only letters and spaces.">
                 </div>
                 <div class="form-field">
-                    <label for="state">State:</label>
-                    <input type="text" name="state" id="state">
+                    <label for="state">State: <span style="color:red">*</span></label>
+                    <input type="text" name="state" id="state" required 
+                           pattern="[A-Za-z\s]+" 
+                           title="Enter only letters and spaces.">
                 </div>
                 <div class="form-field">
-                    <label for="zip">ZIP Code:</label>
-                    <input type="text" name="zip" id="zip">
+                    <label for="zip">ZIP Code: <span style="color:red">*</span></label>
+                    <input type="text" name="zip" id="zip" required 
+                           pattern="\d{5}(-\d{4})?" 
+                           title="Enter a 5-digit ZIP or 5+4 digits (e.g., 12345 or 12345-6789).">
                 </div>
                 
                 <!-- Court Fields -->
                 <div class="form-field">
                     <label for="courtName">Court Name: <span style="color:red">*</span></label>
-                    <input type="text" name="courtName" id="courtName" required>
+                    <input type="text" name="courtName" id="courtName" required 
+                           pattern="[A-Za-z0-9\s\.\-&,]+" 
+                           title="Enter a valid court name.">
                 </div>
                 <div class="form-field">
-                    <label for="surfaceType">Surface Type:</label>
+                    <label for="surfaceType">Surface Type: <span style="color:red">*</span></label>
                     <select name="surfaceType" id="surfaceType" required>
                         <option value="wooden">Wooden</option>
                         <option value="blacktop">Blacktop</option>
@@ -115,21 +176,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     </select>
                 </div>
                 <div class="form-field">
-                    <label for="indoorOutdoor">Indoor/Outdoor:</label>
+                    <label for="indoorOutdoor">Indoor/Outdoor: <span style="color:red">*</span></label>
                     <select name="indoorOutdoor" id="indoorOutdoor" required>
                         <option value="indoor">Indoor</option>
                         <option value="outdoor">Outdoor</option>
                     </select>
                 </div>
                 <div class="form-field">
-                    <label for="rimSize">Rim Size:</label>
+                    <label for="rimSize">Rim Size: <span style="color:red">*</span></label>
                     <select name="rimSize" id="rimSize" required>
                         <option value="standard">Standard</option>
                         <option value="non-standard">Non-standard</option>
                     </select>
                 </div>
                 <div class="form-field">
-                    <label for="courtSize">Court Size:</label>
+                    <label for="courtSize">Court Size: <span style="color:red">*</span></label>
                     <select name="courtSize" id="courtSize" required>
                         <option value="full">Full</option>
                         <option value="half">Half</option>
@@ -137,7 +198,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     </select>
                 </div>
                 <div class="form-field">
-                    <label for="lightingAvailable">Lighting Available:</label>
+                    <label for="lightingAvailable">Lighting Available: <span style="color:red">*</span></label>
                     <select name="lightingAvailable" id="lightingAvailable" required>
                         <option value="none">None</option>
                         <option value="some">Some</option>
