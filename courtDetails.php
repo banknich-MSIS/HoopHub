@@ -45,21 +45,31 @@ if (!$court) {
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
     <style>
-        /* Style for the map container */
-        #map {
-            height: 400px; /* Adjust height as needed */
-            width: 100%;
+        /* Flex container for court details and map */
+        .court-details-container {
+            display: flex;
+            justify-content: space-between;
             margin-top: 20px;
+        }
+
+        /* Court details style */
+        .court-info {
+            width: 60%; /* Take up 60% of the space */
+            padding-right: 20px; /* Add space between details and map */
+        }
+
+        /* Map container style */
+        #map {
+            width: 35%; /* Map takes up 35% of the space */
+            height: 400px; /* Set height for the map */
             border-radius: 10px;
         }
+
         /* Additional styling for court details */
-        .court-details-container {
-            margin-top: 20px;
-        }
-        .court-details-container h1 {
+        .court-info h1 {
             font-size: 2em;
         }
-        .court-details-container p {
+        .court-info p {
             font-size: 1.2em;
         }
     </style>
@@ -84,13 +94,16 @@ if (!$court) {
 
 <main>
     <div class="court-details-container">
-        <h1><?php echo htmlspecialchars($court['name']); ?></h1>
-        <p><strong>Address:</strong> <?php echo htmlspecialchars($court['full_address']); ?></p>
-        <p><strong>Street:</strong> <?php echo htmlspecialchars($court['street']); ?></p>
-        <p><strong>City:</strong> <?php echo htmlspecialchars($court['city']); ?></p>
-        <p><strong>State:</strong> <?php echo htmlspecialchars($court['state']); ?></p>
-        <p><strong>ZIP:</strong> <?php echo htmlspecialchars($court['zip']); ?></p>
-        
+        <!-- Court Details Section -->
+        <div class="court-info">
+            <h1><?php echo htmlspecialchars($court['name']); ?></h1>
+            <p><strong>Address:</strong> <?php echo htmlspecialchars($court['full_address']); ?></p>
+            <p><strong>Street:</strong> <?php echo htmlspecialchars($court['street']); ?></p>
+            <p><strong>City:</strong> <?php echo htmlspecialchars($court['city']); ?></p>
+            <p><strong>State:</strong> <?php echo htmlspecialchars($court['state']); ?></p>
+            <p><strong>ZIP:</strong> <?php echo htmlspecialchars($court['zip']); ?></p>
+        </div>
+
         <!-- Map Container -->
         <div id="map"></div>
     </div>
@@ -145,4 +158,3 @@ if (!$court) {
 
 </body>
 </html>
-
