@@ -10,7 +10,7 @@ if (!$con) {
 
 // Fetch court names and full addresses from the database
 $sql = "
-    SELECT c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address
+    SELECT c.courtID, c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address
     FROM Court c
     JOIN Address a ON c.addressID = a.addressID
     WHERE a.addressType = 'Court';
@@ -26,7 +26,6 @@ while ($row = mysqli_fetch_assoc($result)) {
     $courts[] = $row;
 }
 mysqli_close($con);
-
 ?>
 
 <!DOCTYPE html>
@@ -126,11 +125,13 @@ mysqli_close($con);
         courts.forEach(function(court) {
             var address = court.full_address;
             var name = court.name;
+            var courtID = court.courtID;  // Get court ID
             
             // Get coordinates for each court address
             getCoordinates(address, function(lat, lon) {
+                // Add marker to map with a clickable link
                 L.marker([lat, lon]).addTo(map)
-                    .bindPopup("<b>" + name + "</b><br>" + address)
+                    .bindPopup("<b>" + name + "</b><br>" + address + "<br><a href='courtDetails.php?courtID=" + courtID + "'>View Details</a>")
                     .openPopup();
             });
         });
@@ -139,4 +140,3 @@ mysqli_close($con);
 
 </body>
 </html>
-
