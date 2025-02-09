@@ -90,7 +90,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         mysqli_stmt_execute($stmt);
         mysqli_stmt_close($stmt);
 
-        echo "<p style='color:green;'>Court successfully added!</p>";
+        echo '<div id="success-message">Court Successfully Added!</div>';
+        echo '<script>
+                setTimeout(function() {
+                    window.location.href = "courtSearch.php";
+                }, 1000);
+              </script>';
+        
     } else {
         // Display errors if any validations failed.
         foreach ($errors as $error) {
