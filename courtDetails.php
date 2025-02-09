@@ -11,9 +11,11 @@ if (!$con) {
 // Get the courtID from the URL
 $courtID = isset($_GET['courtID']) ? $_GET['courtID'] : 0;
 
-// Fetch court details based on courtID
+// Fetch court details based on courtID, including the new fields
 $sql = "
-    SELECT c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address, a.street, a.city, a.state, a.zip, a.zip 
+    SELECT c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address,
+           a.street, a.city, a.state, a.zip, 
+           c.surfaceType, c.indoorOutdoor, c.rimSize, c.courtSize, c.lightingAvailable, c.courtCondition
     FROM Court c
     JOIN Address a ON c.addressID = a.addressID
     WHERE c.courtID = $courtID;
@@ -72,6 +74,12 @@ if (!$court) {
         .court-info p {
             font-size: 1.2em;
         }
+        .court-info .details-list {
+            margin-top: 20px;
+        }
+        .court-info .details-list p {
+            margin: 8px 0;
+        }
     </style>
 </head>
 
@@ -102,6 +110,16 @@ if (!$court) {
             <p><strong>City:</strong> <?php echo htmlspecialchars($court['city']); ?></p>
             <p><strong>State:</strong> <?php echo htmlspecialchars($court['state']); ?></p>
             <p><strong>ZIP:</strong> <?php echo htmlspecialchars($court['zip']); ?></p>
+
+            <!-- Additional Court Details -->
+            <div class="details-list">
+                <p><strong>Surface Type:</strong> <?php echo htmlspecialchars($court['surfaceType']); ?></p>
+                <p><strong>Indoor/Outdoor:</strong> <?php echo htmlspecialchars($court['indoorOutdoor']); ?></p>
+                <p><strong>Rim Size:</strong> <?php echo htmlspecialchars($court['rimSize']); ?> inches</p>
+                <p><strong>Court Size:</strong> <?php echo htmlspecialchars($court['courtSize']); ?> sq ft</p>
+                <p><strong>Lighting Available:</strong> <?php echo htmlspecialchars($court['lightingAvailable']); ?></p>
+                <p><strong>Court Condition:</strong> <?php echo htmlspecialchars($court['courtCondition']); ?></p>
+            </div>
         </div>
 
         <!-- Map Container -->
