@@ -76,7 +76,7 @@ CREATE TABLE User (
     userPassword varchar(255),
     email varchar(45),
     firstName varchar(25),
-    middleName varchar(25),
+    middleInitial varchar(25),
     lastName varchar(25),
     phoneNumber varchar(20),
     addressID int,
