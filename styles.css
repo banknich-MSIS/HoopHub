@@ -488,8 +488,6 @@ body.signup-page {
 
 /* Add Court Page */
 
-/* Make sure you add these styles to your existing styles.css */
-
 /* Form Section Styles for AddCourt page */
 .form-section {
     background-color: #fff; /* White background */
@@ -538,4 +536,19 @@ body.signup-page {
 
 .cta-button:hover {
     background-color: #218838; /* Slightly darker green on hover */
+}
+
+#success-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+    font-weight: bold;
+    color: green;
+    background: white;
+    padding: 20px;
+    border: 2px solid green;
+    border-radius: 10px;
+    text-align: center;
 }
