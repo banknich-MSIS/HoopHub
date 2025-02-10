@@ -18,7 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
 
     if ($result->num_rows > 0) {
         $user = $result->fetch_assoc();
-        if (password_verify($userPassword, $user['password'])) {
+        if (password_verify($userPassword, $user['userPassword'])) {  // Ensure correct field name here
             $_SESSION['user'] = $email;
             header("Location: home.php"); // Redirect to home page
             exit();

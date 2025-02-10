@@ -17,6 +17,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register'])) {
     $dateOfBirth = trim(htmlspecialchars($_POST['dateOfBirth']));
     $userBio = trim(htmlspecialchars($_POST['userBio']));
 
+    // Default values
+    $userTypeID = 1; // Default user type, can be changed as per your schema
+    $userName = $email; // Assuming username is same as email, can be modified
+    $addressID = NULL; // Assuming you don't have address info yet
+    $accountCreatedDate = date("Y-m-d"); // Current date for account creation
+
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = "Invalid email format.";
     } else {
@@ -28,6 +34,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register'])) {
         if ($result->num_rows > 0) {
             $error = "Email already exists.";
         } else {
+            // Insert user information into the database
             $stmt = $conn->prepare("INSERT INTO User (userTypeID, userName, userPassword, email, firstName, middleInitial, lastName, phoneNumber, addressID, dateOfBirth, userBio, accountCreatedDate) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
             $stmt->bind_param("issssssssss", $userTypeID, $userName, $userPassword, $email, $firstName, $middleName, $lastName, $phoneNumber, $addressID, $dateOfBirth, $userBio, $accountCreatedDate);
             
