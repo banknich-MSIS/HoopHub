@@ -2,7 +2,7 @@
 session_start();
 error_reporting(E_ALL);
 ini_set('display_errors', 1)
-include 'db_connect.php'; // Use a separate file for database connection
+include 'databaseConnect.php'; // Use a separate file for database connection
 
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
     $email = htmlspecialchars($_POST['email']);

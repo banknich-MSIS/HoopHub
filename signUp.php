@@ -1,6 +1,6 @@
 <?php
 session_start();
-include 'db_connect.php'; // Create a separate file for database connection
+include 'databaseConnect.php'; // Create a separate file for database connection
 
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register'])) {
     $fname = htmlspecialchars($_POST['firstName']);
