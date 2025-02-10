@@ -28,6 +28,15 @@ if (!isset($_SESSION['user'])) {
     </nav>
     </header>
     <main>
+    <section>
+            <h2>Our Values</h2>
+            <p>At Hoop Hub, we believe in the power of basketball to bring people together, foster community, and promote a healthy, active lifestyle. Our mission is to enhance the entire process of 
+                coordinating basketball games, making it easier for players, coaches, and enthusiasts to connect and engage in the sport they love. We value community, striving to create a platform 
+                where everyone, from beginners to seasoned players, can find and join games, connect with local talent, and discover the best courts and facilities. We are committed to inclusivity,
+                 ensuring that our platform is accessible and welcoming to all, regardless of skill level or background. Innovation drives us to continuously improve our features, providing seamless 
+                 coordination and communication tools that simplify the logistics of organizing games. At Hoop Hub, we are passionate about empowerment, giving our users the resources and opportunities 
+                 to grow, compete, and enjoy the game of basketball to its fullest. Join us in building a vibrant, connected basketball community where every game is just a click away.</p>
+        </section>
         <section>
 
         <ul>
@@ -75,15 +84,6 @@ This project represents an opportunity for him to help enhance the basketball ex
                     </p>
                 </div>
             </div>
-        </section>
-        <section>
-            <h2>Our Values</h2>
-            <p>At Hoop Hub, we believe in the power of basketball to bring people together, foster community, and promote a healthy, active lifestyle. Our mission is to enhance the entire process of 
-                coordinating basketball games, making it easier for players, coaches, and enthusiasts to connect and engage in the sport they love. We value community, striving to create a platform 
-                where everyone, from beginners to seasoned players, can find and join games, connect with local talent, and discover the best courts and facilities. We are committed to inclusivity,
-                 ensuring that our platform is accessible and welcoming to all, regardless of skill level or background. Innovation drives us to continuously improve our features, providing seamless 
-                 coordination and communication tools that simplify the logistics of organizing games. At Hoop Hub, we are passionate about empowerment, giving our users the resources and opportunities 
-                 to grow, compete, and enjoy the game of basketball to its fullest. Join us in building a vibrant, connected basketball community where every game is just a click away.</p>
         </section>
     </main>
     <footer>
