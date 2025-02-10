@@ -1,3 +1,11 @@
+<?php
+session_start();
+if (!isset($_SESSION['user'])) {
+    header("Location: login.php"); // Redirect to login if not logged in
+    exit();
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,7 +20,7 @@
         <nav>
             <ul>
                 <li><a href="home.php">Home</a></li>
-		        <li><a href="aboutUs.php">About Us</a></li>
+		        <li><a href="team.php">About Us</a></li>
 		        <li><a href="projectInfo.php">About The Project</a></li>
             </ul>
         </nav>

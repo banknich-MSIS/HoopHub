@@ -6,9 +6,6 @@ if (!isset($_SESSION['user'])) {
 }
 ?>
 
-<!-- Your home page content goes here -->
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,7 +25,6 @@ if (!isset($_SESSION['user'])) {
             <li><a href="community.php">Community</a></li>
             <li><a href="userSearch.php">User Search</a></li>
             <li><a href="team.php">About Us</a></li>
-            <li style="float: right;"><a href="login.php">Login</a></li>
         </ul>
     </nav>
     </header>

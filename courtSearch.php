@@ -1,4 +1,11 @@
 <?php
+
+session_start();
+if (!isset($_SESSION['user'])) {
+    header("Location: login.php"); // Redirect to login if not logged in
+    exit();
+}
+
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
 
@@ -63,9 +70,7 @@ mysqli_close($con);
             <li><a href="courtSearch.php">Find Courts</a></li>
             <li><a href="community.php">Community</a></li>
             <li><a href="userSearch.php">User Search</a></li>
-            <li><a href="aboutUs.php">About Us</a></li>
-            <!-- Updated login link to trigger Google Sign-In popup -->
-            <li style="float: right;"><a href="#" onclick="gapi.auth2.getAuthInstance().signIn();">Login</a></li>
+            <li><a href="team.php">About Us</a></li>
         </ul>
     </nav>
 </header>
