@@ -9,7 +9,7 @@ $error = ""; // Store error messages
 
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
     $email = trim(htmlspecialchars($_POST['email']));
-    $password = $_POST['password'];
+    $userPassword = $_POST['password'];
 
     $stmt = $conn->prepare("SELECT * FROM User WHERE email = ?");
     $stmt->bind_param("s", $email);

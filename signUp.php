@@ -8,14 +8,14 @@ include 'databaseConnect.php';
 $error = ""; // Store error messages
 
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register'])) {
-    $fname = trim(htmlspecialchars($_POST['firstName']));
-    $mInitial = trim(htmlspecialchars($_POST['middleInitial']));
-    $lname = trim(htmlspecialchars($_POST['lastName']));
+    $firstName = trim(htmlspecialchars($_POST['firstName']));
+    $middleName = trim(htmlspecialchars($_POST['middleInitial']));
+    $lastName = trim(htmlspecialchars($_POST['lastName']));
     $email = trim(htmlspecialchars($_POST['email']));
-    $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
-    $phone = trim(htmlspecialchars($_POST['phoneNumber']));
-    $dob = trim(htmlspecialchars($_POST['dateOfBirth']));
-    $bio = trim(htmlspecialchars($_POST['userBio']));
+    $userPassword = password_hash($_POST['password'], PASSWORD_DEFAULT);
+    $phoneNumber = trim(htmlspecialchars($_POST['phoneNumber']));
+    $dateOfBirth = trim(htmlspecialchars($_POST['dateOfBirth']));
+    $userBio = trim(htmlspecialchars($_POST['userBio']));
 
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = "Invalid email format.";
