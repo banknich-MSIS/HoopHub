@@ -1,11 +1,14 @@
 <?php
 session_start();
 error_reporting(E_ALL);
-ini_set('display_errors', 1)
-include 'databaseConnect.php'; // Use a separate file for database connection
+ini_set('display_errors', 1);
+
+include 'databaseConnect.php'; // Database connection
+
+$error = ""; // Store error messages
 
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
-    $email = htmlspecialchars($_POST['email']);
+    $email = trim(htmlspecialchars($_POST['email']));
     $password = $_POST['password'];
 
     $stmt = $conn->prepare("SELECT * FROM users WHERE email = ?");
@@ -17,19 +20,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
         $user = $result->fetch_assoc();
         if (password_verify($password, $user['password'])) {
             $_SESSION['user'] = $email;
-            header("Location: home.php"); // Redirect to dashboard
+            header("Location: home.php"); // Redirect to home page
             exit();
         } else {
-            die("Incorrect password");
+            $error = "Incorrect password.";
         }
     } else {
-        die("No account found with that email");
+        $error = "No account found with that email.";
     }
 }
 
-mysqli_close($conn);
+$conn->close();
 ?>
-
 
 <!DOCTYPE html>
 <html lang="en">
@@ -40,12 +42,12 @@ mysqli_close($conn);
     <link rel="icon" type="image/x-icon" href="Images/HoopHubLogo.PNG">
     <link href="styles.css" rel="stylesheet">
 </head>
-<header>
-    <h1>Hoop Hub Login</h1>
-</header>
 <body>
-    <!-- Regular Login Form -->
+    <header>
+        <h1>Hoop Hub Login</h1>
+    </header>
     <div class="login-container">
+        <?php if (!empty($error)) echo "<p style='color:red;'>$error</p>"; ?>
         <form action="login.php" method="POST">
             <input type="email" name="email" placeholder="Email" required>
             <input type="password" name="password" placeholder="Password" required>
@@ -53,8 +55,8 @@ mysqli_close($conn);
         </form>
         <a href="signUp.php">Don't have an account? Sign Up</a>
     </div>
+    <footer>
+        <p>© 2024 Hoop Hub</p>
+    </footer>
 </body>
-<footer> 
-    <p>© 2024 Hoop Hub</p>
-</footer>
 </html>

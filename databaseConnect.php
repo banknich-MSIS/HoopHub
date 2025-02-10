@@ -4,8 +4,8 @@ $username = "i494f24_team44";
 $password = "snack0817burds";
 $dbname = "i494f24_team44";
 
-$conn = mysqli_connect($hostname, $username, $password, $dbname);
-if (!$conn) {
-    die("Connection failed: " . mysqli_connect_error());
+$conn = new mysqli($hostname, $username, $password, $dbname);
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
 }
 ?>

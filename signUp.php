@@ -1,44 +1,49 @@
 <?php
 session_start();
-include 'databaseConnect.php'; // Create a separate file for database connection
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
+include 'databaseConnect.php';
+
+$error = ""; // Store error messages
 
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register'])) {
-    $fname = htmlspecialchars($_POST['firstName']);
-    $mInitial = htmlspecialchars($_POST['middleInitial']);
-    $lname = htmlspecialchars($_POST['lastName']);
-    $email = htmlspecialchars($_POST['email']);
+    $fname = trim(htmlspecialchars($_POST['firstName']));
+    $mInitial = trim(htmlspecialchars($_POST['middleInitial']));
+    $lname = trim(htmlspecialchars($_POST['lastName']));
+    $email = trim(htmlspecialchars($_POST['email']));
     $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
-    $phone = htmlspecialchars($_POST['phoneNumber']);
-    $dob = htmlspecialchars($_POST['dateOfBirth']);
-    $bio = htmlspecialchars($_POST['userBio']);
+    $phone = trim(htmlspecialchars($_POST['phoneNumber']));
+    $dob = trim(htmlspecialchars($_POST['dateOfBirth']));
+    $bio = trim(htmlspecialchars($_POST['userBio']));
 
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        die("Invalid email format");
-    }
-
-    $stmt = $conn->prepare("SELECT * FROM users WHERE email = ?");
-    $stmt->bind_param("s", $email);
-    $stmt->execute();
-    $result = $stmt->get_result();
-
-    if ($result->num_rows > 0) {
-        die("Email already exists");
+        $error = "Invalid email format.";
     } else {
-        $stmt = $conn->prepare("INSERT INTO users (fname, mInitial, lname, email, password, phone, dob, bio) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
-        $stmt->bind_param("ssssssss", $fname, $mInitial, $lname, $email, $password, $phone, $dob, $bio);
-        if ($stmt->execute()) {
-            $_SESSION['user'] = $email;
-            header("Location: home.php"); // Redirect to dashboard
-            exit();
+        $stmt = $conn->prepare("SELECT * FROM users WHERE email = ?");
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        if ($result->num_rows > 0) {
+            $error = "Email already exists.";
         } else {
-            die("Error: Could not complete registration");
+            $stmt = $conn->prepare("INSERT INTO users (fname, mInitial, lname, email, password, phone, dob, bio) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+            $stmt->bind_param("ssssssss", $fname, $mInitial, $lname, $email, $password, $phone, $dob, $bio);
+
+            if ($stmt->execute()) {
+                $_SESSION['user'] = $email;
+                header("Location: home.php"); // Redirect after successful registration
+                exit();
+            } else {
+                $error = "Error: Could not complete registration.";
+            }
         }
     }
 }
 
-mysqli_close($conn);
+$conn->close();
 ?>
-
 
 <!DOCTYPE html>
 <html lang="en">
@@ -49,12 +54,12 @@ mysqli_close($conn);
     <link rel="icon" type="image/x-icon" href="Images/HoopHubLogo.PNG">
     <link href="styles.css" rel="stylesheet">
 </head>
-<header>
-    <h1>Sign Up for Hoop Hub</h1>
-</header>
-
 <body class="signup-page">
+    <header>
+        <h1>Sign Up for Hoop Hub</h1>
+    </header>
     <div class="signup-container">
+        <?php if (!empty($error)) echo "<p style='color:red;'>$error</p>"; ?>
         <form action="signUp.php" method="POST">
             <input type="text" name="firstName" placeholder="First Name" required>
             <input type="text" name="middleInitial" placeholder="Middle Initial" required>
@@ -63,14 +68,14 @@ mysqli_close($conn);
             <input type="password" name="password" placeholder="Password" required>
             <input type="text" name="phoneNumber" placeholder="Phone Number" required>
             <p class="signup-page">Date of Birth</p>
-            <input type="date" name="dateOfBirth" placeholder="Date of Birth" required>
+            <input type="date" name="dateOfBirth" required>
             <textarea name="userBio" placeholder="Bio (Optional)" rows="3"></textarea>
-            <button type="submit">Sign Up</button>
+            <button type="submit" name="register">Sign Up</button>
         </form>
         <a href="login.php">Already have an account? Login</a>
     </div>
+    <footer>
+        <p>© 2024 Hoop Hub</p>
+    </footer>
 </body>
-<footer> 
-    <p>© 2024 Hoop Hub</p>
-</footer>
 </html>
