@@ -70,7 +70,7 @@ CREATE TABLE HoursOfOperation (
 );
 
 CREATE TABLE User (
-    userID int PRIMARY KEY,
+    userID int PRIMARY KEY AUTO_INCREMENT,
     userTypeID int,
     userName varchar(30),
     userPassword varchar(255),
