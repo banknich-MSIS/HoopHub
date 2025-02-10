@@ -1,11 +1,44 @@
 <?php
 session_start();
+include 'db_connect.php'; // Create a separate file for database connection
 
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register'])) {
+    $fname = htmlspecialchars($_POST['firstName']);
+    $mInitial = htmlspecialchars($_POST['middleInitial']);
+    $lname = htmlspecialchars($_POST['lastName']);
+    $email = htmlspecialchars($_POST['email']);
+    $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+    $phone = htmlspecialchars($_POST['phoneNumber']);
+    $dob = htmlspecialchars($_POST['dateOfBirth']);
+    $bio = htmlspecialchars($_POST['userBio']);
 
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        die("Invalid email format");
+    }
+
+    $stmt = $conn->prepare("SELECT * FROM users WHERE email = ?");
+    $stmt->bind_param("s", $email);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    if ($result->num_rows > 0) {
+        die("Email already exists");
+    } else {
+        $stmt = $conn->prepare("INSERT INTO users (fname, mInitial, lname, email, password, phone, dob, bio) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+        $stmt->bind_param("ssssssss", $fname, $mInitial, $lname, $email, $password, $phone, $dob, $bio);
+        if ($stmt->execute()) {
+            $_SESSION['user'] = $email;
+            header("Location: private.php"); // Redirect to dashboard
+            exit();
+        } else {
+            die("Error: Could not complete registration");
+        }
+    }
+}
+
+mysqli_close($conn);
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -22,14 +55,12 @@ error_reporting(E_ALL);
 
 <body class="signup-page">
     <div class="signup-container">
-        <form action="signup_process.php" method="POST">
-            <input type="text" name="username" placeholder="Username" required>
-            <input type="password" name="password" placeholder="Password" required>
-            <input type="email" name="email" placeholder="Email" required>
-            <input type="phone" name="phone" placeholder="(111) 222-3333" required>
+        <form action="signUp.php" method="POST">
             <input type="text" name="firstName" placeholder="First Name" required>
             <input type="text" name="middleInitial" placeholder="Middle Initial" required>
             <input type="text" name="lastName" placeholder="Last Name" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
             <input type="text" name="phoneNumber" placeholder="Phone Number" required>
             <p class="signup-page">Date of Birth</p>
             <input type="date" name="dateOfBirth" placeholder="Date of Birth" required>
