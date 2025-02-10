@@ -38,8 +38,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register'])) {
             $stmt = $conn->prepare("INSERT INTO User (userTypeID, userName, userPassword, email, firstName, middleInitial, lastName, phoneNumber, addressID, dateOfBirth, userBio, accountCreatedDate) 
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
             
-            // Match the number of types in bind_param with the values being passed
-            $stmt->bind_param("isssssssssss", $userTypeID, $userName, $userPassword, $email, $firstName, $middleInitial, $lastName, $phoneNumber, $addressID, $dateOfBirth, $userBio, $accountCreatedDate);
+            // Adjust the data types
+            $stmt->bind_param("isssssssssss", 
+                $userTypeID, 
+                $userName, 
+                $userPassword, 
+                $email, 
+                $firstName, 
+                $middleInitial, 
+                $lastName, 
+                $phoneNumber, 
+                $addressID, 
+                $dateOfBirth, 
+                $userBio, 
+                $accountCreatedDate
+            );
             
             if ($stmt->execute()) {
                 $_SESSION['user'] = $email;
@@ -53,7 +66,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register'])) {
 }
 
 $conn->close();
-
 ?>
 
 <!DOCTYPE html>
