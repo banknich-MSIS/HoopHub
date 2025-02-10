@@ -48,8 +48,6 @@ if (!isset($_SESSION['user'])) {
             <li><a href="community.php">Community</a></li>
             <li><a href="userSearch.php">User Search</a></li>
             <li><a href="aboutUs.php">About Us</a></li>
-            <!-- Updated login link to trigger Google Sign-In popup -->
-            <li style="float: right;"><a href="#" onclick="gapi.auth2.getAuthInstance().signIn();">Login</a></li>
         </ul>
     </nav>
     </header>
