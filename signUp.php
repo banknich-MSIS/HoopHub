@@ -28,8 +28,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register'])) {
         if ($result->num_rows > 0) {
             $error = "Email already exists.";
         } else {
-            $stmt = $conn->prepare("INSERT INTO User (fname, mInitial, lname, email, password, phone, dob, bio) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
-            $stmt->bind_param("ssssssss", $fname, $mInitial, $lname, $email, $password, $phone, $dob, $bio);
+            $stmt = $conn->prepare("INSERT INTO User (firstName, middleName, lastName, email, userPassword, phoneNumber, dateOfBirth, userBio) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+            $stmt->bind_param("ssssssss", $firstName, $middleName, $lastName, $email, $userPassword, $phoneNumber, $dateOfBirth, $userBio);
 
             if ($stmt->execute()) {
                 $_SESSION['user'] = $email;
