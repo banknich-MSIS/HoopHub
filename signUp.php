@@ -35,8 +35,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register'])) {
             $error = "Email already exists.";
         } else {
             // Insert user information into the database
-            $stmt = $conn->prepare("INSERT INTO User (userTypeID, userName, userPassword, email, firstName, middleInitial, lastName, phoneNumber, addressID, dateOfBirth, userBio, accountCreatedDate) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-            $stmt->bind_param("issssssssss", $userTypeID, $userName, $userPassword, $email, $firstName, $middleInitial, $lastName, $phoneNumber, $addressID, $dateOfBirth, $userBio, $accountCreatedDate);
+            $stmt = $conn->prepare("INSERT INTO User (userTypeID, userName, userPassword, email, firstName, middleInitial, lastName, phoneNumber, addressID, dateOfBirth, userBio, accountCreatedDate) 
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+            
+            // Match the number of types in bind_param with the values being passed
+            $stmt->bind_param("isssssssssss", $userTypeID, $userName, $userPassword, $email, $firstName, $middleInitial, $lastName, $phoneNumber, $addressID, $dateOfBirth, $userBio, $accountCreatedDate);
             
             if ($stmt->execute()) {
                 $_SESSION['user'] = $email;
@@ -50,6 +53,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register'])) {
 }
 
 $conn->close();
+
 ?>
 
 <!DOCTYPE html>
