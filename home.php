@@ -1,12 +1,13 @@
 <?php
 session_start();
-
-if (!isset($_SESSION['user_id'])) {
-    // If not logged in, redirect to login page
-    header("Location: login.php");
-    exit(); // Ensure no further code is executed after redirect
+if (!isset($_SESSION['user'])) {
+    header("Location: login.php"); // Redirect to login if not logged in
+    exit();
 }
 ?>
+
+<!-- Your home page content goes here -->
+
 
 <!DOCTYPE html>
 <html lang="en">
