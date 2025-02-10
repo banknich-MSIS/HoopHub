@@ -28,9 +28,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register'])) {
         if ($result->num_rows > 0) {
             $error = "Email already exists.";
         } else {
-            $stmt = $conn->prepare("INSERT INTO User (firstName, middleName, lastName, email, userPassword, phoneNumber, dateOfBirth, userBio) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
-            $stmt->bind_param("ssssssss", $firstName, $middleName, $lastName, $email, $userPassword, $phoneNumber, $dateOfBirth, $userBio);
-
+            $stmt = $conn->prepare("INSERT INTO User (userTypeID, userName, userPassword, email, firstName, middleInitial, lastName, phoneNumber, addressID, dateOfBirth, userBio, accountCreatedDate) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+            $stmt->bind_param("issssssssss", $userTypeID, $userName, $userPassword, $email, $firstName, $middleName, $lastName, $phoneNumber, $addressID, $dateOfBirth, $userBio, $accountCreatedDate);
+            
             if ($stmt->execute()) {
                 $_SESSION['user'] = $email;
                 header("Location: home.php"); // Redirect after successful registration
