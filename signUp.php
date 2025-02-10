@@ -9,7 +9,7 @@ $error = ""; // Store error messages
 
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register'])) {
     $firstName = trim(htmlspecialchars($_POST['firstName']));
-    $middleName = trim(htmlspecialchars($_POST['middleInitial']));
+    $middleInitial = trim(htmlspecialchars($_POST['middleInitial']));
     $lastName = trim(htmlspecialchars($_POST['lastName']));
     $email = trim(htmlspecialchars($_POST['email']));
     $userPassword = password_hash($_POST['password'], PASSWORD_DEFAULT);
@@ -36,7 +36,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register'])) {
         } else {
             // Insert user information into the database
             $stmt = $conn->prepare("INSERT INTO User (userTypeID, userName, userPassword, email, firstName, middleInitial, lastName, phoneNumber, addressID, dateOfBirth, userBio, accountCreatedDate) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-            $stmt->bind_param("issssssssss", $userTypeID, $userName, $userPassword, $email, $firstName, $middleName, $lastName, $phoneNumber, $addressID, $dateOfBirth, $userBio, $accountCreatedDate);
+            $stmt->bind_param("issssssssss", $userTypeID, $userName, $userPassword, $email, $firstName, $middleInitial, $lastName, $phoneNumber, $addressID, $dateOfBirth, $userBio, $accountCreatedDate);
             
             if ($stmt->execute()) {
                 $_SESSION['user'] = $email;
