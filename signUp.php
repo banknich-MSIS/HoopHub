@@ -28,7 +28,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register'])) {
         $stmt->bind_param("ssssssss", $fname, $mInitial, $lname, $email, $password, $phone, $dob, $bio);
         if ($stmt->execute()) {
             $_SESSION['user'] = $email;
-            header("Location: private.php"); // Redirect to dashboard
+            header("Location: home.php"); // Redirect to dashboard
             exit();
         } else {
             die("Error: Could not complete registration");
