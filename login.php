@@ -1,21 +1,68 @@
 <?php
-session_start(); // Start the session to store the Google login data
-// Include the Google API client library
-require_once 'vendor/autoload.php';
+session_start();
+// tracks sessions
 
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
+$hostname = "db.luddy.indiana.edu";
+$username = "i494f24_team44";
+$password = "snack0817burds";
+$dbname = "i494f24_team44";
 
-// Create a Google client instance
-$client = new Google_Client();
-$client->setClientId('59582422321-nlhsjstn1eec24m76ktkj80voac1slis.apps.googleusercontent.com');  
-$client->setClientSecret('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');  
-$client->setRedirectUri('https://cgi.luddy.indiana.edu/~team44/callback.php'); // Your redirect URI
-$client->addScope("email");  // Request email scope for user data
+$conn = mysqli_connect($hostname, $username, $password, $dbname);
+if (!$conn) {
+    die("Connection failed: " . mysqli_connect_error());
+}
 
-// Generate the Google login URL
-$loginUrl = $client->createAuthUrl();
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    if (isset($_POST['register'])) {
+        $fname = htmlspecialchars($_POST['fname']);
+        $lname = htmlspecialchars($_POST['lname']);
+        $email = htmlspecialchars($_POST['email']);
+        $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            echo "Invalid email format";
+        } else {
+            $stmt = $conn->prepare("SELECT * FROM users WHERE email = ?");
+            $stmt->bind_param("s", $email);
+            $stmt->execute();
+            $result = $stmt->get_result();
+
+            if ($result->num_rows > 0) {
+                echo "Email already exists";
+            } else {
+                $stmt = $conn->prepare("INSERT INTO users (fname, lname, email, password) VALUES (?, ?, ?, ?)");
+                $stmt->bind_param("ssss", $fname, $lname, $email, $password);
+                $stmt->execute();
+                echo "Registration successful";
+            }
+        }
+    } elseif (isset($_POST['login'])) {
+        $email = htmlspecialchars($_POST['email']);
+        $password = $_POST['password'];
+
+        $stmt = $conn->prepare("SELECT * FROM users WHERE email = ?");
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        if ($result->num_rows > 0) {
+            $user = $result->fetch_assoc();
+            if (password_verify($password, $user['password'])) {
+                $_SESSION['user'] = $email;
+                header("Location: private.php");
+            } else {
+                echo "Incorrect password";
+            }
+        } else {
+            echo "No account found with that email";
+        }
+    } elseif (isset($_POST['logout'])) {
+        session_destroy();
+        header("Location: home.php");
+    }
+}
+
+mysqli_close($conn);
 ?>
 
 <!DOCTYPE html>
@@ -31,9 +78,6 @@ $loginUrl = $client->createAuthUrl();
     <h1>Hoop Hub Login</h1>
 </header>
 <body>
-    <!-- Button for Google Login -->
-    <a href="<?= htmlspecialchars($loginUrl) ?>"><button>Login with Google</button></a>
-
     <!-- Regular Login Form -->
     <div class="login-container">
         <form action="login_process.php" method="POST">
