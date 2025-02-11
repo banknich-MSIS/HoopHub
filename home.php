@@ -19,12 +19,14 @@ if (!isset($_SESSION['user'])) {
    <header>
     <nav>
         <ul>
-            <li><a href="home.php"><img src="Images\HoopHubLogo.PNG" alt="Logo" 
+            <li><a href="home.php"><img src="Images\HoopHubLogo.PNG" alt="HoopHubLogo" 
             style="width: 50px; height: auto; position: absolute; top: 15px; left: 15px;"></li></a>
             <li><a href="courtSearch.php">Find Courts</a></li>
             <li><a href="community.php">Community</a></li>
             <li><a href="userSearch.php">User Search</a></li>
             <li><a href="aboutUs.php">About Us</a></li>
+            <li><a href="home.php"><img src="Images\profileIcon.svg" alt="ProfileIcon" 
+            style="width: 50px; height: auto; position: absolute; top: 15px; right: 15px;"></li></a>
         </ul>
     </nav>
     </header>
