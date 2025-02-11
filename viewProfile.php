@@ -13,10 +13,9 @@ if (!isset($_SESSION['user'])) {
 
 // Fix: Ensure session contains valid user data
 if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
-    $loggedInUserID = $_SESSION['user']['userID']; // Correct user ID
+    $loggedInUserID = intval($_SESSION['user']['userID']); // Ensure valid integer
 } elseif (is_string($_SESSION['user'])) {
-    // If session is just a string (email or userID), assume it's the userID
-    $loggedInUserID = intval($_SESSION['user']);
+    $loggedInUserID = intval($_SESSION['user']); // Convert string userID
 } else {
     die("Session error: Invalid session format."); // Debugging fallback
 }
@@ -62,36 +61,46 @@ if ($userID > 0 && $userID != $loggedInUserID) {
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
     $action = $_POST["action"];
 
-    // Make sure both users exist before inserting into Friendship
-    $userExistsQuery = "SELECT userID FROM User WHERE userID = ? LIMIT 1";
-    $stmt = mysqli_prepare($con, $userExistsQuery);
-    mysqli_stmt_bind_param($stmt, "i", $userID);
+    // Ensure both users exist before inserting friendship
+    $userCheckQuery = "SELECT userID FROM User WHERE userID IN (?, ?) LIMIT 2";
+    $stmt = mysqli_prepare($con, $userCheckQuery);
+    mysqli_stmt_bind_param($stmt, "ii", $loggedInUserID, $userID);
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
-    $receiverExists = mysqli_stmt_num_rows($stmt) > 0;
+    $validUsers = mysqli_stmt_num_rows($stmt) == 2; // Ensure both users exist
     mysqli_stmt_close($stmt);
 
-    if ($receiverExists) {
+    if ($validUsers) {
         if ($action == "send") {
-            // Send a friend request
-            $sql = "INSERT INTO Friendship (userID1, userID2, status, creationDate) VALUES (?, ?, 'pending', CURDATE())";
+            // Prevent duplicate friend requests
+            $sql = "INSERT INTO Friendship (userID1, userID2, status, creationDate)
+                    SELECT ?, ?, 'pending', CURDATE()
+                    FROM DUAL
+                    WHERE NOT EXISTS (
+                        SELECT 1 FROM Friendship 
+                        WHERE (userID1 = ? AND userID2 = ?) 
+                        OR (userID1 = ? AND userID2 = ?)
+                    )";
+            $stmt = mysqli_prepare($con, $sql);
+            mysqli_stmt_bind_param($stmt, "iiiiii", $loggedInUserID, $userID, $loggedInUserID, $userID, $userID, $loggedInUserID);
         } elseif ($action == "cancel") {
-            // Cancel a pending request
             $sql = "DELETE FROM Friendship WHERE userID1 = ? AND userID2 = ? AND status = 'pending'";
+            $stmt = mysqli_prepare($con, $sql);
+            mysqli_stmt_bind_param($stmt, "ii", $loggedInUserID, $userID);
         } elseif ($action == "accept") {
-            // Accept a friend request
             $sql = "UPDATE Friendship SET status = 'accepted' WHERE userID1 = ? AND userID2 = ? AND status = 'pending'";
+            $stmt = mysqli_prepare($con, $sql);
+            mysqli_stmt_bind_param($stmt, "ii", $userID, $loggedInUserID);
         } elseif ($action == "decline") {
-            // Decline a friend request
             $sql = "DELETE FROM Friendship WHERE userID1 = ? AND userID2 = ? AND status = 'pending'";
+            $stmt = mysqli_prepare($con, $sql);
+            mysqli_stmt_bind_param($stmt, "ii", $userID, $loggedInUserID);
         }
 
-        $stmt = mysqli_prepare($con, $sql);
-        mysqli_stmt_bind_param($stmt, "ii", $loggedInUserID, $userID);
         mysqli_stmt_execute($stmt);
         mysqli_stmt_close($stmt);
 
-        // this should help with the redirect issue when backing out
+        // Redirect to avoid form resubmission issues
         header("Location: viewProfile.php?userID=$userID");
         exit();
     }
@@ -115,7 +124,7 @@ mysqli_close($con);
 <header id="main-header">
     <nav>
         <ul>
-            <li><a href="home.php"><img src="Images\HoopHubLogo.PNG" alt="Logo"></a></li>
+            <li><a href="home.php"><img src="Images/HoopHubLogo.PNG" alt="Logo"></a></li>
             <li><a href="courtSearch.php">Find Courts</a></li>
             <li><a href="community.php">Community</a></li>
             <li><a href="userSearch.php">User Search</a></li>
@@ -127,28 +136,20 @@ mysqli_close($con);
 <!-- Profile container with user details -->
 <div class="profile-container">
     <div class="profile-header">
-        <!-- Displays the user's profile picture -->
         <img src="<?php echo htmlspecialchars($user["profilePicture"] ?? 'Images/default-profile.png'); ?>" alt="Profile" class="profile-image">
-
-        <!-- Username and player type -->
         <div class="profile-info">
             <h2><?php echo htmlspecialchars($user["userName"] ?? "Unknown User"); ?></h2>
             <h3><?php echo ($user["userTypeID"] == 1) ? "Player" : "Trainer"; ?></h3>
         </div>
 
-        <!-- Follow & Stats buttons (aligned to the right) -->
         <div class="profile-actions">
             <?php if ($userID != $loggedInUserID): ?>
                 <form method="POST">
                     <input type="hidden" name="profileUserID" value="<?php echo $userID; ?>">
-                    <!-- Depending on relationship, different buttons appear --> 
                     <?php if (!$friendshipStatus): ?>
                         <button type="submit" name="action" value="send" class="follow-btn">Request Friend</button>
-                    <?php elseif ($friendshipStatus == 'pending' && $loggedInUserID < $userID): ?>
-                        <button type="submit" name="action" value="cancel" class="follow-btn">Pending (Cancel Request)</button>
-                    <?php elseif ($friendshipStatus == 'pending' && $loggedInUserID > $userID): ?>
-                        <button type="submit" name="action" value="accept" class="follow-btn">Accept</button>
-                        <button type="submit" name="action" value="decline" class="follow-btn">Decline</button>
+                    <?php elseif ($friendshipStatus == 'pending'): ?>
+                        <button type="submit" name="action" value="cancel" class="follow-btn">Cancel Request</button>
                     <?php elseif ($friendshipStatus == 'accepted'): ?>
                         <button class="follow-btn" disabled>Friends</button>
                     <?php endif; ?>
@@ -157,7 +158,6 @@ mysqli_close($con);
         </div>
     </div>
 
-    <!-- Profile details section -->
     <div class="profile-details">
         <div class="bio-section">
             <h2>Bio</h2>
