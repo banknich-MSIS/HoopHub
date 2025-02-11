@@ -21,7 +21,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Getting the search query and filters from the form
     $searchQuery = isset($_POST["searchQuery"]) ? trim($_POST["searchQuery"]) : "";
     $userType = isset($_POST["role"]) ? trim($_POST["role"]) : "player";
-    $distance = isset($_POST["distance"]) ? trim($_POST["distance"]) : "5"; // Distance filter (does nothing for now)
 
     // Convert user type to ID (1 = player, 2 = trainer)
     $userTypeID = ($userType == "trainer") ? 2 : 1;
@@ -57,7 +56,7 @@ mysqli_close($con);
     <link href="styles.css" rel="stylesheet">
 </head>
 <body>
-<!-- header contains navbar with website links -->
+<!-- Header contains navbar with website links -->
 <header id="main-header">
 <nav>
         <ul>
@@ -89,14 +88,6 @@ mysqli_close($con);
                 <!-- Role filter (Players or Trainers) -->
                 <label><input type="radio" name="role" value="player" <?php echo ($userType == "player") ? "checked" : ""; ?>> Players</label>
                 <label><input type="radio" name="role" value="trainer" <?php echo ($userType == "trainer") ? "checked" : ""; ?>> Trainers</label>
-
-                <!-- Distance filter (currently does nothing) -->
-                <h4>Within</h4>
-                <div class="distance-filter">
-                    <label><input type="radio" name="distance" value="5" <?php echo ($distance == "5") ? "checked" : ""; ?>> 5 Miles</label>
-                    <label><input type="radio" name="distance" value="10" <?php echo ($distance == "10") ? "checked" : ""; ?>> 10 Miles</label>
-                    <label><input type="radio" name="distance" value="25" <?php echo ($distance == "25") ? "checked" : ""; ?>> 25 Miles</label>
-                </div>
             </div>
 
             <!-- Search results section -->
@@ -110,7 +101,7 @@ mysqli_close($con);
                                 <!-- Display user's profile picture -->
                                 <img src='<?php echo htmlspecialchars($user["profilePicture"]); ?>' alt='Profile' class='profile-pic'>
                                 <div class='user-info'>
-                                    <!-- Makes the username clickable so it goes to their profile! (viewProfile.php)-->
+                                    <!-- Makes the username clickable so it goes to their profile! (viewProfile.php) -->
                                     <p class='username'>
                                         <a href='viewProfile.php?userID=<?php echo $user["userID"]; ?>'>
                                             <?php echo htmlspecialchars($user["userName"]); ?>

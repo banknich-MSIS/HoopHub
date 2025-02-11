@@ -265,40 +265,6 @@ body.signup-page {
     border: 1.5px solid #AA3509; 
 }
 
-/* Styling for the distance filter (currently not functional but styled properly) */
-.distance-filter {
-    display: flex;
-    justify-content: space-between;
-    border: 1.5px solid #AA3509;
-    border-radius: 8px;
-    background-color: #F0D57D;
-    overflow: hidden;
-}
-
-.distance-filter label {
-    flex: 1;
-    background-color: #F0D57D;
-    color: black;
-    padding: 6px 10px; 
-    text-align: center;
-    cursor: pointer;
-    border-right: 1.5px solid #AA3509;
-}
-
-.distance-filter label:last-child {
-    border-right: none;
-}
-
-/* Highlighting the selected distance filter */
-.distance-filter label:hover, .distance-filter input:checked + label {
-    background-color: #AA3509;
-    color: white;
-}
-
-.distance-filter input {
-    display: none;
-}
-
 /* Styling for the results section */
 .results {
     width: 65%;
@@ -344,7 +310,7 @@ body.signup-page {
     font-size: 1.2rem;
     padding: 10px;
     color: #AA3509;
-    margin-right: 20px; /* Moved icon slightly more left so it actually sits in the search bar normally */
+    margin-right: 20px;
 }
 
 /* Styling for each individual user result */
@@ -382,6 +348,267 @@ body.signup-page {
 .user-type {
     font-size: 0.9rem;
     color: #AA3509;
+}
+
+/*////////////////////////////////// GAME INVITE PAGE /////////////////////////////////////////*/
+
+/* Main layout for the Game Invite page */
+#game-invite-page {
+    width: 70%;
+    margin: 40px auto;
+    background-color: #F0D57D;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1.5px solid #AA3509;
+}
+
+/* Section titles */
+#game-invite-page h1, #game-invite-page h2 {
+    text-align: center;
+    color: #551144;
+}
+
+/* Success and error message styles */
+.success {
+    text-align: center;
+    color: green;
+    font-weight: bold;
+}
+
+.error {
+    text-align: center;
+    color: red;
+    font-weight: bold;
+}
+
+/* Form container for game invites */
+.invite-form {
+    background-color: #FFF0BF;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1.5px solid #AA3509;
+    margin-bottom: 20px;
+}
+
+/* Label styles */
+.invite-form label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* Friend selection grid */
+.friend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+/* Friend selection option */
+.friend-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #F0D57D;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #AA3509;
+    cursor: pointer;
+    text-align: center;
+}
+
+/* Friend profile image */
+.friend-option img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-bottom: 5px;
+}
+
+/* Friend selection radio button (hidden, but still works) */
+.friend-option input[type="radio"] {
+    display: none;
+}
+
+/* Highlight selected friend */
+.friend-option input[type="radio"]:checked + img {
+    border: 3px solid #AA3509;
+}
+
+/* Game details text area */
+.invite-form textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #AA3509;
+    resize: none;
+}
+
+/* Form button */
+.invite-form button {
+    background-color: #551144;
+    color: white;
+    padding: 10px;
+    border: 1.5px solid #AA3509;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.invite-form button:hover {
+    background-color: #FFF0BF;
+    color: #551144;
+}
+
+/* Invite list container */
+.invite-list {
+    background-color: #FFF0BF;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1.5px solid #AA3509;
+}
+
+/* Individual invite card */
+.invite-card {
+    display: flex;
+    align-items: center;
+    background-color: #F0D57D;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #AA3509;
+    margin-bottom: 10px;
+}
+
+/* Invite sender's profile picture */
+.invite-card img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+/* Invite button container */
+.invite-card form {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+}
+
+/* Accept & Decline buttons for the game invite */
+.invite-card button {
+    background-color: #551144;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    border: 1.5px solid #AA3509;
+    cursor: pointer;
+}
+
+.invite-card button:hover {
+    background-color: #FFF0BF;
+    color: #551144;
+}
+
+
+/*////////////////////////////////// FRIENDS LIST PAGE /////////////////////////////////////////*/
+
+/* Main container for friends list */
+.results {
+    width: 65%;
+    background-color: #551144;
+    color: #F0D57D;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    border: 1.5px solid #AA3509;
+}
+
+/* Each friend result */
+.user-result {
+    display: flex;
+    align-items: center;
+    background-color: #F0D57D;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #AA3509;
+    margin-bottom: 10px;
+}
+
+/* Profile picture on card  */
+.profile-pic {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+/* Username and status */
+.user-info {
+    text-align: left;
+}
+
+/* Username of user on card */
+.username {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #551144;
+}
+
+/* Status indicator (title and circle with correct color)*/
+.user-status {
+    font-size: 0.9rem;
+    color: green;
+}
+
+.status-circle {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.online {
+    background-color: green;
+}
+
+/* This is the remvoe friend button*/
+.remove-friend-btn {
+    background-color: #AA3509;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 15px;
+}
+
+.remove-friend-btn:hover {
+    background-color: #FFF0BF;
+    color: #AA3509;
+}
+
+/* Styling for the remvoe friend confirmation popup */
+.popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid #AA3509;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.popup-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
 }
 
 
@@ -486,7 +713,7 @@ body.signup-page {
     font-weight: normal;
 }
 
-/* Add Court Page */
+/*///////////////////// Add Court Page//////////////////////////////////////// */
 
 /* Form Section Styles for AddCourt page */
 .form-section {

@@ -12,6 +12,9 @@ if (!$con) { die("Couldn't connect to database: " . mysqli_connect_error()); }
 // Get the userID from the URL
 $userID = isset($_GET["userID"]) ? intval($_GET["userID"]) : 0;
 $user = null; // This is to store the user's profile info
+$friendshipStatus = null; // This will store the friendship status
+
+$loggedInUserID = $_SESSION['user']['userID']; // Logged-in user ID
 
 // Query to fetch the user's data for the page
 if ($userID > 0) {
@@ -22,6 +25,54 @@ if ($userID > 0) {
     $result = mysqli_stmt_get_result($stmt);
     $user = mysqli_fetch_assoc($result);
     mysqli_stmt_close($stmt);
+}
+
+// Check friendship status between logged-in user and profile user
+if ($userID > 0 && $userID != $loggedInUserID) {
+    $sql = "SELECT status FROM Friendship 
+            WHERE (userID1 = ? AND userID2 = ?) 
+            OR (userID1 = ? AND userID2 = ?)";
+    $stmt = mysqli_prepare($con, $sql);
+    mysqli_stmt_bind_param($stmt, "iiii", $loggedInUserID, $userID, $userID, $loggedInUserID);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    $friendship = mysqli_fetch_assoc($result);
+    $friendshipStatus = $friendship['status'] ?? null;
+    mysqli_stmt_close($stmt);
+}
+
+// Handle friend request actions when form is submitted
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
+    $action = $_POST["action"];
+
+    if ($action == "send") {
+        // Send a friend request
+        $sql = "INSERT INTO Friendship (userID1, userID2, status, creationDate) VALUES (?, ?, 'pending', CURDATE())";
+        $stmt = mysqli_prepare($con, $sql);
+        mysqli_stmt_bind_param($stmt, "ii", $loggedInUserID, $userID);
+    } elseif ($action == "cancel") {
+        // Cancel a pending request
+        $sql = "DELETE FROM Friendship WHERE userID1 = ? AND userID2 = ? AND status = 'pending'";
+        $stmt = mysqli_prepare($con, $sql);
+        mysqli_stmt_bind_param($stmt, "ii", $loggedInUserID, $userID);
+    } elseif ($action == "accept") {
+        // Accept a friend request
+        $sql = "UPDATE Friendship SET status = 'accepted' WHERE userID1 = ? AND userID2 = ? AND status = 'pending'";
+        $stmt = mysqli_prepare($con, $sql);
+        mysqli_stmt_bind_param($stmt, "ii", $userID, $loggedInUserID);
+    } elseif ($action == "decline") {
+        // Decline a friend request
+        $sql = "DELETE FROM Friendship WHERE userID1 = ? AND userID2 = ? AND status = 'pending'";
+        $stmt = mysqli_prepare($con, $sql);
+        mysqli_stmt_bind_param($stmt, "ii", $userID, $loggedInUserID);
+    }
+
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_close($stmt);
+
+    // Refresh the page after performing an action
+    header("Location: viewProfile.php?userID=$userID");
+    exit();
 }
 
 // Closing the database connection
@@ -40,28 +91,22 @@ mysqli_close($con);
 
 <!-- Header contains navbar with website links -->
 <header id="main-header">
-<nav>
+    <nav>
         <ul>
-        <li><a href="home.php"><img src="Images\HoopHubLogo.PNG" alt="Logo" 
-        style="width: 50px; height: auto; position: absolute; top: 15px; left: 15px;"></li></a>
+            <li><a href="home.php"><img src="Images\HoopHubLogo.PNG" alt="Logo"></li></a>
             <li><a href="courtSearch.php">Find Courts</a></li>
             <li><a href="community.php">Community</a></li>
             <li><a href="userSearch.php">User Search</a></li>
             <li><a href="aboutUs.php">About Us</a></li>
+            <!-- Temporary links just for testing --> 
+            <li><a href="userSearch.php">Game Invite</a></li>
+            <li><a href="aboutUs.php">About Us</a></li>
         </ul>
     </nav>
-<!--
-            <li class="dropdown">
-                <a href="project.php">Statistics <span class="arrow"></span></a>
-                <ul class="dropdown-menu">
-                <li><a href="team.php">My Stats</a></li>
-                <li><a href="team.php">Team Stats</a></li>
-                <li><a href="team.php">Record New Game</a></li>
--->
 </header>
 
 <!-- Profile container with user details -->
-<div class="profile-container" id="profile-container">
+<div class="profile-container">
     <div class="profile-header">
         <!-- Displays the user's profile picture -->
         <img src="<?php echo htmlspecialchars($user["profilePicture"]); ?>" alt="Profile" class="profile-image">
@@ -74,24 +119,37 @@ mysqli_close($con);
 
         <!-- Follow & Stats buttons (aligned to the right) -->
         <div class="profile-actions">
-            <button class="follow-btn">Follow</button>
-            <button class="stats-btn">View Detailed Stats</button>
+            <?php if ($userID != $loggedInUserID): ?>
+                <form method="POST">
+                    <input type="hidden" name="profileUserID" value="<?php echo $userID; ?>">
+                    <!-- depending on the relationship between the two users, the different buttons will appear --> 
+                    <!-- The buttons include send, cancel, accept, decline --> 
+                    <?php if (!$friendshipStatus): ?>
+                        <button type="submit" name="action" value="send" class="follow-btn">Request Friend</button>
+                    <?php elseif ($friendshipStatus == 'pending' && $loggedInUserID < $userID): ?>
+                        <button type="submit" name="action" value="cancel" class="follow-btn">Pending (Cancel Request)</button>
+                    <?php elseif ($friendshipStatus == 'pending' && $loggedInUserID > $userID): ?>
+                        <button type="submit" name="action" value="accept" class="follow-btn">Accept</button>
+                        <button type="submit" name="action" value="decline" class="follow-btn">Decline</button>
+                    <?php elseif ($friendshipStatus == 'accepted'): ?>
+                        <button class="follow-btn" disabled>Friends</button>
+                    <?php endif; ?>
+                </form>
+            <?php endif; ?>
         </div>
     </div>
 
-    <!-- Profile details section (Bio on the left, Info on the right) -->
+    <!-- Profile details section -->
     <div class="profile-details">
-        <!-- User bio section -->
         <div class="bio-section">
             <h2>Bio</h2>
             <p><?php echo htmlspecialchars($user["userBio"] ?? "No bio available."); ?></p>
         </div>
 
-        <!-- Other user information section -->
         <div class="info-section">
-            <p><strong>First Name:</strong> <span><?php echo htmlspecialchars($user["firstName"] ?? "N/A"); ?></span></p>
-            <p><strong>Last Name:</strong> <span><?php echo htmlspecialchars($user["lastName"] ?? "N/A"); ?></span></p>
-            <p><strong>Date of Birth:</strong> <span><?php echo htmlspecialchars($user["dateOfBirth"] ?? "N/A"); ?></span></p>
+            <p><strong>First Name:</strong> <?php echo htmlspecialchars($user["firstName"] ?? "N/A"); ?></p>
+            <p><strong>Last Name:</strong> <?php echo htmlspecialchars($user["lastName"] ?? "N/A"); ?></p>
+            <p><strong>Date of Birth:</strong> <?php echo htmlspecialchars($user["dateOfBirth"] ?? "N/A"); ?></p>
         </div>
     </div>
 </div>
