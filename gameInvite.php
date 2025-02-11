@@ -34,7 +34,7 @@ if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
 
     if ($userData) {
         $senderID = intval($userData['userID']);
-        $_SESSION['user'] = ['userID' => $senderID]; // Store it properly
+        $_SESSION['user'] = ['userID' => $senderID]; // Store it properly this time
     } else {
         die("Error: No user found with this email.");
     }
@@ -104,7 +104,7 @@ while ($row = mysqli_fetch_assoc($result)) { $invites[] = $row; }
 mysqli_stmt_close($stmt);
 
 // this section handles the interactions with game invites you recevies and whether you accept or reject them. 
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['respondInvite'])) {
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action'], $_POST['inviteID'])) {
     $inviteID = intval($_POST['inviteID']);
     $action = $_POST['action'];
 
