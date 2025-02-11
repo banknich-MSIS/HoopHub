@@ -98,14 +98,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
         $sql = "DELETE FROM Friendship WHERE userID1 = ? AND userID2 = ? AND status = 'pending'";
     }
 
-    if (isset($sql)) {
+    if ($sql) {
         $stmt = mysqli_prepare($con, $sql);
-        mysqli_stmt_bind_param($stmt, "ii", ($action == "accept" || $action == "decline") ? $userID : $loggedInUserID, 
-                                        ($action == "accept" || $action == "decline") ? $loggedInUserID : $userID);
+    
+        // Define the correct parameter values
+        $param1 = $loggedInUserID;
+        $param2 = $userID;
+    
+        if ($action == "accept" || $action == "decline") {
+            $param1 = $userID;
+            $param2 = $loggedInUserID;
+        }
+    
+        mysqli_stmt_bind_param($stmt, "ii", $param1, $param2);
         mysqli_stmt_execute($stmt);
         mysqli_stmt_close($stmt);
     }
-
+    
     header("Location: viewProfile.php?userID=$userID");
     exit();
 }
