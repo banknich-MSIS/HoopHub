@@ -34,7 +34,8 @@ $friendshipStatus = null; // Store friendship status
 
 // Query to fetch the user's profile data
 if ($userID > 0) {
-    $sql = "SELECT userName, firstName, lastName, userTypeID, userBio, profilePicture, dateOfBirth FROM User WHERE userID = ?";
+    $sql = "SELECT userID, userName, firstName, lastName, userTypeID, userBio, profilePicture, dateOfBirth 
+            FROM User WHERE userID = ?";
     $stmt = mysqli_prepare($con, $sql);
     mysqli_stmt_bind_param($stmt, "i", $userID);
     mysqli_stmt_execute($stmt);
@@ -61,34 +62,39 @@ if ($userID > 0 && $userID != $loggedInUserID) {
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
     $action = $_POST["action"];
 
-    if ($action == "send") {
-        // Send a friend request
-        $sql = "INSERT INTO Friendship (userID1, userID2, status, creationDate) VALUES (?, ?, 'pending', CURDATE())";
-        $stmt = mysqli_prepare($con, $sql);
-        mysqli_stmt_bind_param($stmt, "ii", $loggedInUserID, $userID);
-    } elseif ($action == "cancel") {
-        // Cancel a pending request
-        $sql = "DELETE FROM Friendship WHERE userID1 = ? AND userID2 = ? AND status = 'pending'";
-        $stmt = mysqli_prepare($con, $sql);
-        mysqli_stmt_bind_param($stmt, "ii", $loggedInUserID, $userID);
-    } elseif ($action == "accept") {
-        // Accept a friend request
-        $sql = "UPDATE Friendship SET status = 'accepted' WHERE userID1 = ? AND userID2 = ? AND status = 'pending'";
-        $stmt = mysqli_prepare($con, $sql);
-        mysqli_stmt_bind_param($stmt, "ii", $userID, $loggedInUserID);
-    } elseif ($action == "decline") {
-        // Decline a friend request
-        $sql = "DELETE FROM Friendship WHERE userID1 = ? AND userID2 = ? AND status = 'pending'";
-        $stmt = mysqli_prepare($con, $sql);
-        mysqli_stmt_bind_param($stmt, "ii", $userID, $loggedInUserID);
-    }
-
+    // Make sure both users exist before inserting into Friendship
+    $userExistsQuery = "SELECT userID FROM User WHERE userID = ? LIMIT 1";
+    $stmt = mysqli_prepare($con, $userExistsQuery);
+    mysqli_stmt_bind_param($stmt, "i", $userID);
     mysqli_stmt_execute($stmt);
+    mysqli_stmt_store_result($stmt);
+    $receiverExists = mysqli_stmt_num_rows($stmt) > 0;
     mysqli_stmt_close($stmt);
 
-    // Refresh the page after performing an action
-    header("Location: viewProfile.php?userID=$userID");
-    exit();
+    if ($receiverExists) {
+        if ($action == "send") {
+            // Send a friend request
+            $sql = "INSERT INTO Friendship (userID1, userID2, status, creationDate) VALUES (?, ?, 'pending', CURDATE())";
+        } elseif ($action == "cancel") {
+            // Cancel a pending request
+            $sql = "DELETE FROM Friendship WHERE userID1 = ? AND userID2 = ? AND status = 'pending'";
+        } elseif ($action == "accept") {
+            // Accept a friend request
+            $sql = "UPDATE Friendship SET status = 'accepted' WHERE userID1 = ? AND userID2 = ? AND status = 'pending'";
+        } elseif ($action == "decline") {
+            // Decline a friend request
+            $sql = "DELETE FROM Friendship WHERE userID1 = ? AND userID2 = ? AND status = 'pending'";
+        }
+
+        $stmt = mysqli_prepare($con, $sql);
+        mysqli_stmt_bind_param($stmt, "ii", $loggedInUserID, $userID);
+        mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
+
+        // this should help with the redirect issue when backing out
+        header("Location: viewProfile.php?userID=$userID");
+        exit();
+    }
 }
 
 // Closing the database connection
@@ -156,12 +162,6 @@ mysqli_close($con);
         <div class="bio-section">
             <h2>Bio</h2>
             <p><?php echo htmlspecialchars($user["userBio"] ?? "No bio available."); ?></p>
-        </div>
-
-        <div class="info-section">
-            <p><strong>First Name:</strong> <?php echo htmlspecialchars($user["firstName"] ?? "N/A"); ?></p>
-            <p><strong>Last Name:</strong> <?php echo htmlspecialchars($user["lastName"] ?? "N/A"); ?></p>
-            <p><strong>Date of Birth:</strong> <?php echo htmlspecialchars($user["dateOfBirth"] ?? "N/A"); ?></p>
         </div>
     </div>
 </div>
