@@ -7,23 +7,27 @@ session_start(); // Start session (only once)
 
 // Check if user is logged in
 if (!isset($_SESSION['user'])) {
-    die("Error: User session is not set. Please log in."); // Debugging message
+    die("Error: User session is not set. Please log in.");
+}
+
+// Check if the session contains an email instead of user data
+if (is_string($_SESSION['user']) && filter_var($_SESSION['user'], FILTER_VALIDATE_EMAIL)) {
+    die("Error: Session contains an email instead of user data. Fix login system.");
 }
 
 // Fix: Ensure session contains valid user data
 if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
     $loggedInUserID = intval($_SESSION['user']['userID']); // Ensure valid integer
-} elseif (is_numeric($_SESSION['user'])) { // Handle if session stores just a userID
+} elseif (is_numeric($_SESSION['user'])) { // If stored as just an ID
     $loggedInUserID = intval($_SESSION['user']);
 } else {
-    die("Session error: Invalid session format. Debug: " . print_r($_SESSION, true)); // Debugging message
+    die("Session error: Invalid session format. Debug: " . print_r($_SESSION, true));
 }
 
 // Debugging: Check if session userID is correctly set
 if ($loggedInUserID <= 0) {
     die("Error: Invalid logged-in user ID. Debug: " . print_r($_SESSION, true));
 }
-
 
 // Connecting to the Team 44 database
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
@@ -126,6 +130,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
 // Closing the database connection
 mysqli_close($con);
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
