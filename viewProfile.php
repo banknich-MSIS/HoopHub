@@ -1,27 +1,35 @@
 <?php
-//check for errors... 
+// Enable error reporting for debugging
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
-session_start();
 
-session_start();
+session_start(); // Start session (only once)
+
+// Check if user is logged in
 if (!isset($_SESSION['user'])) {
-    header("Location: login.php"); // Redirect to login if not logged in
+    header("Location: login.php"); // Redirect to the login page if not logged in
     exit();
+}
+
+// Ensure session contains userID
+if (is_array($_SESSION['user'])) {
+    $loggedInUserID = $_SESSION['user']['userID']; // Get userID
+} else {
+    die("Session error: Invalid session format."); // Debugging fallback in case of errors 
 }
 
 // Connecting to the Team 44 database
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
-if (!$con) { die("Couldn't connect to database: " . mysqli_connect_error()); }
+if (!$con) {
+    die("Couldn't connect to database: " . mysqli_connect_error());
+}
 
 // Get the userID from the URL
 $userID = isset($_GET["userID"]) ? intval($_GET["userID"]) : 0;
-$user = null; // This is to store the user's profile info
-$friendshipStatus = null; // This will store the friendship status
+$user = null; // Store profile info
+$friendshipStatus = null; // Store friendship status
 
-$loggedInUserID = $_SESSION['user']['userID']; // Logged-in user ID
-
-// Query to fetch the user's data for the page
+// Query to fetch the user's profile data
 if ($userID > 0) {
     $sql = "SELECT userName, firstName, lastName, userTypeID, userBio, profilePicture, dateOfBirth FROM User WHERE userID = ?";
     $stmt = mysqli_prepare($con, $sql);
@@ -98,7 +106,7 @@ mysqli_close($con);
 <header id="main-header">
     <nav>
         <ul>
-            <li><a href="home.php"><img src="Images\HoopHubLogo.PNG" alt="Logo"></li></a>
+            <li><a href="home.php"><img src="Images\HoopHubLogo.PNG" alt="Logo"></a></li>
             <li><a href="courtSearch.php">Find Courts</a></li>
             <li><a href="community.php">Community</a></li>
             <li><a href="userSearch.php">User Search</a></li>
@@ -114,7 +122,7 @@ mysqli_close($con);
 <div class="profile-container">
     <div class="profile-header">
         <!-- Displays the user's profile picture -->
-        <img src="<?php echo htmlspecialchars($user["profilePicture"]); ?>" alt="Profile" class="profile-image">
+        <img src="<?php echo htmlspecialchars($user["profilePicture"] ?? 'Images/default-profile.png'); ?>" alt="Profile" class="profile-image">
 
         <!-- Username and player type -->
         <div class="profile-info">
