@@ -82,7 +82,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
 
     if ($validUsers) {
         if ($action == "send") {
-            // Prevent duplicate friend requests
             $sql = "INSERT INTO Friendship (userID1, userID2, status, creationDate)
                     SELECT ?, ?, 'pending', CURDATE()
                     FROM DUAL
@@ -107,7 +106,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
             mysqli_stmt_bind_param($stmt, "ii", $userID, $loggedInUserID);
         }
 
-        // Execute statement and check for errors
         if (!mysqli_stmt_execute($stmt)) {
             die("Database Error: " . mysqli_error($con)); // Debugging message
         }
@@ -123,7 +121,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
 // Closing the database connection
 mysqli_close($con);
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -155,15 +152,35 @@ mysqli_close($con);
             <h2><?php echo htmlspecialchars($user["userName"] ?? "Unknown User"); ?></h2>
             <h3><?php echo ($user["userTypeID"] == 1) ? "Player" : "Trainer"; ?></h3>
         </div>
+
+        <!-- Friend Request Button Section -->
+        <div class="profile-actions">
+            <?php if ($userID != $loggedInUserID): ?>
+                <form method="POST">
+                    <input type="hidden" name="profileUserID" value="<?php echo $userID; ?>">
+                    <?php if (!$friendshipStatus): ?>
+                        <button type="submit" name="action" value="send" class="follow-btn">Request Friend</button>
+                    <?php elseif ($friendshipStatus == 'pending'): ?>
+                        <button type="submit" name="action" value="cancel" class="follow-btn">Cancel Request</button>
+                    <?php elseif ($friendshipStatus == 'accepted'): ?>
+                        <button class="follow-btn" disabled>Friends</button>
+                    <?php endif; ?>
+                </form>
+            <?php endif; ?>
+        </div>
     </div>
 
+    <!-- Profile Details Section -->
     <div class="profile-details">
+        <!-- Bio Section -->
         <div class="bio-section">
             <h2>Bio</h2>
             <p><?php echo htmlspecialchars($user["userBio"] ?? "No bio available."); ?></p>
         </div>
 
+        <!-- User Info Section -->
         <div class="info-section">
+            <h2>Info</h2>
             <p><strong>First Name:</strong> <?php echo htmlspecialchars($user["firstName"] ?? "N/A"); ?></p>
             <p><strong>Last Name:</strong> <?php echo htmlspecialchars($user["lastName"] ?? "N/A"); ?></p>
             <p><strong>Date of Birth:</strong> <?php echo htmlspecialchars($user["dateOfBirth"] ?? "N/A"); ?></p>
