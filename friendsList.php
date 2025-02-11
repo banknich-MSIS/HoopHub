@@ -5,21 +5,45 @@ ini_set('display_errors', 1);
 
 session_start();
 if (!isset($_SESSION['user'])) {
-    header("Location: login.php"); // Redirect to login if not logged in
-    exit();
+    die("Error: User session is not set. Please log in.");
 }
 
+// Ensure user session contains userID
 $loggedInUserID = null;
 
 if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
     $loggedInUserID = intval($_SESSION['user']['userID']);
 } elseif (is_numeric($_SESSION['user'])) {
     $loggedInUserID = intval($_SESSION['user']);
+} elseif (is_string($_SESSION['user']) && filter_var($_SESSION['user'], FILTER_VALIDATE_EMAIL)) {
+    // Fetch userID using email if only email is stored
+    $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+    if (!$con) {
+        die("Database Connection Error: " . mysqli_connect_error());
+    }
+
+    $sql = "SELECT userID FROM User WHERE email = ?";
+    $stmt = mysqli_prepare($con, $sql);
+    mysqli_stmt_bind_param($stmt, "s", $_SESSION['user']);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    $userData = mysqli_fetch_assoc($result);
+    mysqli_stmt_close($stmt);
+
+    if ($userData) {
+        $loggedInUserID = intval($userData['userID']);
+        $_SESSION['user'] = ['userID' => $loggedInUserID]; // Store it properly
+    } else {
+        die("Error: No user found with this email.");
+    }
+} else {
+    die("Session error: Invalid session format.");
 }
 
 if (!$loggedInUserID) {
     die("Error: Invalid user session.");
 }
+
 
 // Connecting to the Team 44 database
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
