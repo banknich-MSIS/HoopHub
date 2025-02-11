@@ -67,8 +67,8 @@ mysqli_close($con);
             <li><a href="userSearch.php">User Search</a></li>
             <li><a href="aboutUs.php">About Us</a></li>
             <!-- testing pages -->
-            <li><a href="gameInvite.php">game invite</a></li>
-            <li><a href="friendsList.php">friendsList</a></li>
+            <li><a href="gameInvite.php">Game Invite</a></li>
+            <li><a href="friendsList.php">Friends List</a></li>
         </ul>
     </nav>
 </header>

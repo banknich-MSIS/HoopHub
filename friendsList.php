@@ -82,10 +82,11 @@ mysqli_close($con);
 <body>
 
 <!-- Header contains navbar with website links -->
-<header id="main-header">
+<header>
     <nav>
         <ul>
-            <li><a href="home.php"><img src="Images/HoopHubLogo.PNG" alt="Logo"></a></li>
+            <li><a href="home.php"><img src="Images/HoopHubLogo.PNG" alt="Logo"
+            style="width: 50px; height: auto; position: absolute; top: 15px; left: 15px;"></li></a>
             <li><a href="courtSearch.php">Find Courts</a></li>
             <li><a href="community.php">Community</a></li>
             <li><a href="userSearch.php">User Search</a></li>
