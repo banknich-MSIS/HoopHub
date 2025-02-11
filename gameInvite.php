@@ -135,8 +135,7 @@ mysqli_close($con);
     <link href="styles.css" rel="stylesheet">
 </head>
 <body>
-<!-- header with nav links -->
-<header id="main-header">
+<header>
     <nav>
         <ul>
             <li><a href="home.php"><img src="Images/HoopHubLogo.PNG" alt="Logo"></a></li>
