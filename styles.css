@@ -397,43 +397,31 @@ body.signup-page {
     margin-bottom: 5px;
 }
 
-/* Friend selection grid */
-.friend-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    gap: 10px;
+/* Updated Friend List Styling */
+.friend-list {
+    background-color: white; /* Set the background to white */
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #AA3509;
     margin-bottom: 15px;
 }
 
-/* Friend selection option */
-.friend-option {
+.friend-row {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    background-color: #F0D57D;
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid #AA3509;
+    gap: 10px;
+    padding: 8px;
+    border-bottom: 1px solid #AA3509;
     cursor: pointer;
-    text-align: center;
 }
 
-/* Friend profile image */
-.friend-option img {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    margin-bottom: 5px;
+.friend-row input[type="radio"] {
+    cursor: pointer;
 }
 
-/* Friend selection radio button (hidden, but still works) */
-.friend-option input[type="radio"] {
-    display: none;
-}
-
-/* Highlight selected friend */
-.friend-option input[type="radio"]:checked + img {
-    border: 3px solid #AA3509;
+.friend-row span {
+    font-weight: bold;
+    color: #551144;
 }
 
 /* Game details text area */

@@ -157,12 +157,11 @@ mysqli_close($con);
         <h2>Create a Game Invite</h2>
         <form method="POST">
             <label for="receiverID">Select a Friend:</label>
-            <div class="friend-grid">
+            <div class="friend-list">
                 <?php if (!empty($friends)): ?>
                     <?php foreach ($friends as $friend): ?>
-                        <label class="friend-option">
+                        <label class="friend-row">
                             <input type="radio" name="receiverID" value="<?php echo $friend['userID']; ?>" required>
-                            <img src="<?php echo htmlspecialchars($friend['profilePicture']); ?>" alt="Profile">
                             <span><?php echo htmlspecialchars($friend['userName']); ?></span>
                         </label>
                     <?php endforeach; ?>
