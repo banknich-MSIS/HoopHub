@@ -3,51 +3,116 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
-session_start(); // Start session (only once)
+session_start();
 
 // Check if user is logged in
 if (!isset($_SESSION['user'])) {
     die("Error: User session is not set. Please log in.");
 }
 
-// Check if the session contains an email instead of user data
-if (is_string($_SESSION['user']) && filter_var($_SESSION['user'], FILTER_VALIDATE_EMAIL)) {
-    // User session only contains an email, so we need to fetch their userID from the database
-    $userEmail = $_SESSION['user'];
+// Ensure user session contains userID
+$loggedInUserID = null;
 
-    // Connect to the database
+if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
+    $loggedInUserID = intval($_SESSION['user']['userID']);
+} elseif (is_numeric($_SESSION['user'])) {
+    $loggedInUserID = intval($_SESSION['user']);
+} elseif (is_string($_SESSION['user']) && filter_var($_SESSION['user'], FILTER_VALIDATE_EMAIL)) {
+    // Fetch userID using email if only email is stored
     $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
     if (!$con) {
-        die("Couldn't connect to database: " . mysqli_connect_error());
+        die("Database Connection Error: " . mysqli_connect_error());
     }
-
-    // Query to get userID based on email
+    
     $sql = "SELECT userID FROM User WHERE email = ?";
     $stmt = mysqli_prepare($con, $sql);
-    mysqli_stmt_bind_param($stmt, "s", $userEmail);
+    mysqli_stmt_bind_param($stmt, "s", $_SESSION['user']);
     mysqli_stmt_execute($stmt);
     $result = mysqli_stmt_get_result($stmt);
     $userData = mysqli_fetch_assoc($result);
     mysqli_stmt_close($stmt);
-
+    
     if ($userData) {
-        $loggedInUserID = intval($userData['userID']); // Now we have the correct userID
+        $loggedInUserID = intval($userData['userID']);
+        $_SESSION['user'] = ['userID' => $loggedInUserID]; // Store properly in session
     } else {
-        die("Error: No user found with this email. Please check your login system.");
+        die("Error: No user found with this email.");
     }
-} elseif (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
-    $loggedInUserID = intval($_SESSION['user']['userID']); // Ensure valid integer
-} elseif (is_numeric($_SESSION['user'])) {
-    $loggedInUserID = intval($_SESSION['user']); // If stored as just an ID
 } else {
-    die("Session error: Invalid session format. Debug: " . print_r($_SESSION, true));
+    die("Session error: Invalid session format.");
 }
 
-// Debugging: Check if session userID is correctly set
-if ($loggedInUserID <= 0) {
-    die("Error: Invalid logged-in user ID. Debug: " . print_r($_SESSION, true));
+// Check if the logged-in user ID is valid
+if (!$loggedInUserID) {
+    die("Error: Invalid logged-in user ID.");
 }
+
+// Get the userID from the URL
+$userID = isset($_GET["userID"]) ? intval($_GET["userID"]) : 0;
+
+if ($userID <= 0) {
+    die("Error: Invalid or missing user ID in the URL.");
+}
+
+// Connect to the database
+$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+if (!$con) {
+    die("Couldn't connect to database: " . mysqli_connect_error());
+}
+
+// Fetch user details
+$sql = "SELECT userName, firstName, lastName, userTypeID, userBio, profilePicture, dateOfBirth FROM User WHERE userID = ?";
+$stmt = mysqli_prepare($con, $sql);
+mysqli_stmt_bind_param($stmt, "i", $userID);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
+$user = mysqli_fetch_assoc($result);
+mysqli_stmt_close($stmt);
+
+if (!$user) {
+    die("Error: User not found.");
+}
+
+// Check friendship status
+$friendshipStatus = null;
+$sql = "SELECT status FROM Friendship WHERE (userID1 = ? AND userID2 = ?) OR (userID1 = ? AND userID2 = ?)";
+$stmt = mysqli_prepare($con, $sql);
+mysqli_stmt_bind_param($stmt, "iiii", $loggedInUserID, $userID, $userID, $loggedInUserID);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
+$friendship = mysqli_fetch_assoc($result);
+$friendshipStatus = $friendship['status'] ?? null;
+mysqli_stmt_close($stmt);
+
+// Handle friend request actions
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
+    $action = $_POST["action"];
+
+    if ($action == "send") {
+        $sql = "INSERT INTO Friendship (userID1, userID2, status, creationDate) VALUES (?, ?, 'pending', CURDATE())";
+    } elseif ($action == "cancel") {
+        $sql = "DELETE FROM Friendship WHERE userID1 = ? AND userID2 = ? AND status = 'pending'";
+    } elseif ($action == "accept") {
+        $sql = "UPDATE Friendship SET status = 'accepted' WHERE userID1 = ? AND userID2 = ? AND status = 'pending'";
+    } elseif ($action == "decline") {
+        $sql = "DELETE FROM Friendship WHERE userID1 = ? AND userID2 = ? AND status = 'pending'";
+    }
+
+    if (isset($sql)) {
+        $stmt = mysqli_prepare($con, $sql);
+        mysqli_stmt_bind_param($stmt, "ii", ($action == "accept" || $action == "decline") ? $userID : $loggedInUserID, 
+                                        ($action == "accept" || $action == "decline") ? $loggedInUserID : $userID);
+        mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
+    }
+
+    header("Location: viewProfile.php?userID=$userID");
+    exit();
+}
+
+mysqli_close($con);
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -58,7 +123,6 @@ if ($loggedInUserID <= 0) {
 </head>
 <body>
 
-<!-- Header contains navbar with website links -->
 <header id="main-header">
     <nav>
         <ul>
@@ -71,7 +135,6 @@ if ($loggedInUserID <= 0) {
     </nav>
 </header>
 
-<!-- Profile container with user details -->
 <div class="profile-container">
     <div class="profile-header">
         <img src="<?php echo htmlspecialchars($user["profilePicture"] ?? 'Images/default-profile.png'); ?>" alt="Profile" class="profile-image">
@@ -80,32 +143,31 @@ if ($loggedInUserID <= 0) {
             <h3><?php echo ($user["userTypeID"] == 1) ? "Player" : "Trainer"; ?></h3>
         </div>
 
-        <!-- Friend Request Button Section -->
         <div class="profile-actions">
             <?php if ($userID != $loggedInUserID): ?>
                 <form method="POST">
                     <input type="hidden" name="profileUserID" value="<?php echo $userID; ?>">
                     <?php if (!$friendshipStatus): ?>
-                        <button type="submit" name="action" value="send" class="follow-btn">Request Friend</button>
-                    <?php elseif ($friendshipStatus == 'pending'): ?>
-                        <button type="submit" name="action" value="cancel" class="follow-btn">Cancel Request</button>
+                        <button type="submit" name="action" value="send">Request Friend</button>
+                    <?php elseif ($friendshipStatus == 'pending' && $loggedInUserID < $userID): ?>
+                        <button type="submit" name="action" value="cancel">Cancel Request</button>
+                    <?php elseif ($friendshipStatus == 'pending' && $loggedInUserID > $userID): ?>
+                        <button type="submit" name="action" value="accept">Accept</button>
+                        <button type="submit" name="action" value="decline">Decline</button>
                     <?php elseif ($friendshipStatus == 'accepted'): ?>
-                        <button class="follow-btn" disabled>Friends</button>
+                        <button disabled>Friends</button>
                     <?php endif; ?>
                 </form>
             <?php endif; ?>
         </div>
     </div>
 
-    <!-- Profile Details Section -->
     <div class="profile-details">
-        <!-- Bio Section -->
         <div class="bio-section">
             <h2>Bio</h2>
             <p><?php echo htmlspecialchars($user["userBio"] ?? "No bio available."); ?></p>
         </div>
 
-        <!-- User Info Section -->
         <div class="info-section">
             <h2>Info</h2>
             <p><strong>First Name:</strong> <?php echo htmlspecialchars($user["firstName"] ?? "N/A"); ?></p>
