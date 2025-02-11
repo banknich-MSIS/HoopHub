@@ -102,7 +102,6 @@ mysqli_close($con);
         <h3>Your Friends</h3>
         <div id="resultsContainer">
             <?php if (!empty($friends)): ?>
-                <!-- Loop through each friend and display them -->
                 <?php foreach ($friends as $friend): ?>
                     <div class="user-result">
                         <!-- Profile picture -->
@@ -120,14 +119,13 @@ mysqli_close($con);
                             </p>
                         </div>
 
-                        <!-- Remove Friend button all the way to the right -->
+                        <!-- Remove Friend button (aligned all the way to the right) -->
                         <div class="user-actions">
                             <button class="remove-friend-btn" onclick="confirmRemove(<?php echo $friend['userID']; ?>)">Remove Friend</button>
                         </div>
                     </div>
                 <?php endforeach; ?>
             <?php else: ?>
-                <!-- No friends message -->
                 <p>You have no friends added yet.</p>
             <?php endif; ?>
         </div>

@@ -148,12 +148,11 @@ mysqli_close($con);
     </nav>
 </header>
 
-<!-- Main content of the Game Invite page -->
 <main id="game-invite-page">
     <h1>Game Invites</h1>
     <?php echo $message; ?>
 
-    <!-- Form to create a game invite -->
+    <!-- Game Invite Form -->
     <div class="invite-form">
         <h2>Create a Game Invite</h2>
         <form method="POST">
@@ -178,19 +177,19 @@ mysqli_close($con);
         </form>
     </div>
 
-    <!-- List of received game invites -->
+    <!-- Received Invites -->
     <div class="invite-list">
         <h2>Received Invites</h2>
         <?php if (!empty($invites)): ?>
             <?php foreach ($invites as $invite): ?>
-                <div class="invite-card">
-                    <!-- Invite info on the left -->
+                <div class="invite-ribbon">
+                    <!-- Invite Details -->
                     <div class="invite-info">
                         <p><strong>Invite from:</strong> <?php echo htmlspecialchars($invite['userName']); ?></p>
                         <p><strong>Description:</strong> <?php echo htmlspecialchars($invite['note']); ?></p>
                     </div>
 
-                    <!-- Accept & Decline buttons (All the way to the right) -->
+                    <!-- Accept & Decline Buttons -->
                     <div class="invite-actions">
                         <form method="POST">
                             <input type="hidden" name="inviteID" value="<?php echo $invite['inviteID']; ?>">
@@ -205,6 +204,7 @@ mysqli_close($con);
         <?php endif; ?>
     </div>
 </main>
+
 
 </body>
 </html>
