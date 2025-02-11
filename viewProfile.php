@@ -140,40 +140,52 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
     </nav>
 </header>
 
+<!-- Profile Container -->
 <div class="profile-container">
     <div class="profile-header">
+        <!-- Profile Image -->
         <img src="<?php echo htmlspecialchars($user["profilePicture"] ?? 'Images/default-profile.png'); ?>" alt="Profile" class="profile-image">
+        
+        <!-- Profile Info -->
         <div class="profile-info">
             <h2><?php echo htmlspecialchars($user["userName"] ?? "Unknown User"); ?></h2>
             <h3><?php echo ($user["userTypeID"] == 1) ? "Player" : "Trainer"; ?></h3>
         </div>
 
+        <!-- Friend Request Actions -->
         <div class="profile-actions">
             <?php if ($userID != $loggedInUserID): ?>
                 <form method="POST">
                     <?php if (!$friendshipStatus): ?>
-                        <button type="submit" name="action" value="send">Request Friend</button>
+                        <button type="submit" name="action" value="send" class="follow-btn">Request Friend</button>
                     <?php elseif ($friendshipStatus == 'pending' && $requestSender == $loggedInUserID): ?>
-                        <button type="submit" name="action" value="cancel">Pending (Cancel Request)</button>
+                        <button type="submit" name="action" value="cancel" class="follow-btn">Pending (Cancel Request)</button>
                     <?php elseif ($friendshipStatus == 'pending' && $requestSender != $loggedInUserID): ?>
-                        <button type="submit" name="action" value="accept">Accept</button>
-                        <button type="submit" name="action" value="decline">Decline</button>
+                        <button type="submit" name="action" value="accept" class="follow-btn">Accept</button>
+                        <button type="submit" name="action" value="decline" class="follow-btn">Decline</button>
                     <?php elseif ($friendshipStatus == 'accepted'): ?>
-                        <button disabled>Friends</button>
+                        <button class="follow-btn" disabled>Friends</button>
                     <?php endif; ?>
                 </form>
             <?php endif; ?>
         </div>
     </div>
 
+    <!-- Profile Details (Bio & Info Section) -->
     <div class="profile-details">
-        <h2>Bio</h2>
-        <p><?php echo htmlspecialchars($user["userBio"] ?? "No bio available."); ?></p>
+        <!-- Bio Section -->
+        <div class="bio-section">
+            <h2>Bio</h2>
+            <p><?php echo htmlspecialchars($user["userBio"] ?? "No bio available."); ?></p>
+        </div>
 
-        <h2>Info</h2>
-        <p><strong>First Name:</strong> <?php echo htmlspecialchars($user["firstName"]); ?></p>
-        <p><strong>Last Name:</strong> <?php echo htmlspecialchars($user["lastName"]); ?></p>
-        <p><strong>Date of Birth:</strong> <?php echo htmlspecialchars($user["dateOfBirth"]); ?></p>
+        <!-- Info Section -->
+        <div class="info-section">
+            <h2>Info</h2>
+            <p><strong>First Name:</strong> <span><?php echo htmlspecialchars($user["firstName"] ?? "N/A"); ?></span></p>
+            <p><strong>Last Name:</strong> <span><?php echo htmlspecialchars($user["lastName"] ?? "N/A"); ?></span></p>
+            <p><strong>Date of Birth:</strong> <span><?php echo htmlspecialchars($user["dateOfBirth"] ?? "N/A"); ?></span></p>
+        </div>
     </div>
 </div>
 
