@@ -193,8 +193,8 @@ mysqli_close($con);
                     <div class="invite-actions">
                         <form method="POST">
                             <input type="hidden" name="inviteID" value="<?php echo $invite['inviteID']; ?>">
-                            <button type="submit" name="respondInvite" value="accept" class="accept-btn">Accept</button>
-                            <button type="submit" name="respondInvite" value="decline" class="decline-btn">Decline</button>
+                            <button type="submit" name="action" value="accept" class="accept-btn">Accept</button>
+                            <button type="submit" name="action" value="decline" class="decline-btn">Decline</button>
                         </form>
                     </div>
                 </div>
@@ -204,7 +204,5 @@ mysqli_close($con);
         <?php endif; ?>
     </div>
 </main>
-
-
 </body>
 </html>
