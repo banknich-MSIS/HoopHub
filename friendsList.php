@@ -9,15 +9,23 @@ if (!isset($_SESSION['user'])) {
     exit();
 }
 
+$loggedInUserID = null;
+
+if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
+    $loggedInUserID = intval($_SESSION['user']['userID']);
+} elseif (is_numeric($_SESSION['user'])) {
+    $loggedInUserID = intval($_SESSION['user']);
+}
+
+if (!$loggedInUserID) {
+    die("Error: Invalid user session.");
+}
+
 // Connecting to the Team 44 database
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
 if (!$con) { 
     die("Couldn't connect to database: " . mysqli_connect_error()); 
 }
-
-// Get logged-in user ID
-$loggedInUserID = $_SESSION['user']['userID'];
-
 // Array to store friends
 $friends = [];
 

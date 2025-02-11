@@ -11,11 +11,21 @@ if (!isset($_SESSION['user'])) {
     exit();
 }
 
+$senderID = null;
+
+if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
+    $senderID = intval($_SESSION['user']['userID']);
+} elseif (is_numeric($_SESSION['user'])) {
+    $senderID = intval($_SESSION['user']);
+}
+
+if (!$senderID) {
+    die("Error: Invalid user session.");
+}
+
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
 if (!$con) { die("Couldn't connect to database: " . mysqli_connect_error()); }
 
-// Get the logged-in user’s ID (sender of the invites)
-$senderID = $_SESSION['user']['userID'];
 
 // Initialize message variable to display success or error based on what the user does
 $message = "";
