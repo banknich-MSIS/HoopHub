@@ -139,7 +139,7 @@ mysqli_close($con);
 <header id="main-header">
     <nav>
         <ul>
-            <li><a href="home.php"><img src="Images/HoopHubLogo.PNG" alt="Logo" class="logo"></a></li>
+            <li><a href="home.php"><img src="Images/HoopHubLogo.PNG" alt="Logo"></a></li>
             <li><a href="courtSearch.php">Find Courts</a></li>
             <li><a href="community.php">Community</a></li>
             <li><a href="userSearch.php">User Search</a></li>
@@ -148,11 +148,12 @@ mysqli_close($con);
     </nav>
 </header>
 
+<!-- Main content of the Game Invite page -->
 <main id="game-invite-page">
     <h1>Game Invites</h1>
     <?php echo $message; ?>
 
-    <!-- This section deals with the form to create a new game to invite a friend to -->
+    <!-- Form to create a game invite -->
     <div class="invite-form">
         <h2>Create a Game Invite</h2>
         <form method="POST">
@@ -177,28 +178,32 @@ mysqli_close($con);
         </form>
     </div>
 
-    <!-- This section deals with the game invites you have recevied from others -->
+    <!-- List of received game invites -->
     <div class="invite-list">
         <h2>Received Invites</h2>
         <?php if (!empty($invites)): ?>
             <?php foreach ($invites as $invite): ?>
-                <div class="invite-ribbon">
+                <div class="invite-card">
+                    <!-- Invite info on the left -->
                     <div class="invite-info">
                         <p><strong>Invite from:</strong> <?php echo htmlspecialchars($invite['userName']); ?></p>
                         <p><strong>Description:</strong> <?php echo htmlspecialchars($invite['note']); ?></p>
                     </div>
-                    <form method="POST" class="invite-actions">
-                        <input type="hidden" name="inviteID" value="<?php echo $invite['inviteID']; ?>">
-                        <button type="submit" name="respondInvite" value="accept" class="accept-btn">Accept</button>
-                        <button type="submit" name="respondInvite" value="decline" class="decline-btn">Decline</button>
-                    </form>
+
+                    <!-- Accept & Decline buttons (All the way to the right) -->
+                    <div class="invite-actions">
+                        <form method="POST">
+                            <input type="hidden" name="inviteID" value="<?php echo $invite['inviteID']; ?>">
+                            <button type="submit" name="respondInvite" value="accept" class="accept-btn">Accept</button>
+                            <button type="submit" name="respondInvite" value="decline" class="decline-btn">Decline</button>
+                        </form>
+                    </div>
                 </div>
             <?php endforeach; ?>
         <?php else: ?>
             <p>No pending invites.</p>
         <?php endif; ?>
     </div>
-
 </main>
 
 </body>

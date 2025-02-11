@@ -94,7 +94,7 @@ mysqli_close($con);
     </nav>
 </header>
 
-<!-- Main content for the page with the friends list -->
+<!-- Main content for the Friends List -->
 <main id="main-content">
     <h1>Friends List</h1>
 
@@ -120,7 +120,7 @@ mysqli_close($con);
                             </p>
                         </div>
 
-                        <!-- Remove Friend button on the right -->
+                        <!-- Remove Friend button all the way to the right -->
                         <div class="user-actions">
                             <button class="remove-friend-btn" onclick="confirmRemove(<?php echo $friend['userID']; ?>)">Remove Friend</button>
                         </div>

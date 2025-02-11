@@ -399,7 +399,7 @@ body.signup-page {
 
 /* Updated Friend List Styling */
 .friend-list {
-    background-color: white; /* Set the background to white */
+    background-color: white; 
     padding: 10px;
     border-radius: 5px;
     border: 1px solid #AA3509;
@@ -463,11 +463,12 @@ body.signup-page {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #F0D57D; /* Darker yellow */
+    background-color: #F0D57D; 
     padding: 12px 20px;
     border-radius: 10px;
     border: 1.5px solid #AA3509;
     margin-bottom: 10px;
+    width: 100%;
 }
 
 /* Invite Info (Left Side) */
@@ -475,16 +476,19 @@ body.signup-page {
     flex: 1;
 }
 
+/* Description text */
 .invite-info p {
     margin: 5px 0;
     font-size: 16px;
     color: #551144;
 }
 
-/* Invite Actions (Right Side) */
+/* Invite Actions (Right Side - Aligned) */
 .invite-actions {
     display: flex;
+    justify-content: flex-end;
     gap: 10px;
+    width: 200px;
 }
 
 /* Accept & Decline Buttons */
@@ -492,11 +496,13 @@ body.signup-page {
 .decline-btn {
     background-color: #551144;
     color: white;
-    padding: 8px 15px;
+    padding: 10px;
     border: 1.5px solid #AA3509;
     border-radius: 5px;
     cursor: pointer;
-    font-size: 14px;
+    width: 100px;
+    text-align: center;
+    transition: background-color 0.3s;
 }
 
 .accept-btn:hover {
@@ -509,10 +515,6 @@ body.signup-page {
     color: white;
 }
 
-.invite-card button:hover {
-    background-color: #FFF0BF;
-    color: #551144;
-}
 
 
 /*////////////////////////////////// FRIENDS LIST PAGE /////////////////////////////////////////*/
@@ -527,7 +529,10 @@ body.signup-page {
     text-align: center;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
     border: 1.5px solid #AA3509;
-    margin: 0 auto; 
+    margin: 0 auto; /* Center the container */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 /* Each friend row (styled as a ribbon) */
@@ -540,6 +545,7 @@ body.signup-page {
     border-radius: 8px;
     border: 1px solid #AA3509;
     margin-bottom: 10px;
+    width: 100%;
 }
 
 /* Profile picture */
@@ -553,48 +559,35 @@ body.signup-page {
 /* User info section */
 .user-info {
     text-align: left;
-    flex: 1;
+    flex: 1; 
 }
 
-/* Username */
-.username {
-    font-weight: bold;
-    font-size: 1.2rem;
-    color: #551144;
-}
-
-/* Online status */
-.user-status {
-    font-size: 0.9rem;
-    color: green;
-    margin-top: 3px;
-}
-
-/* Align button to the right side */
+/* Align button all the way to the right */
 .user-actions {
     display: flex;
     justify-content: flex-end;
+    width: 150px; 
 }
 
-/* Remove friend button */
+/* Remove friend button - styled like follow button */
 .remove-friend-btn {
-    background-color: #AA3509;
+    background-color: #551144;
     color: white;
-    border: none;
-    padding: 10px 16px; 
+    padding: 10px;
+    border: 1.5px solid #AA3509;
     border-radius: 5px;
     cursor: pointer;
-    white-space: nowrap; 
-    font-size: 14px; 
+    width: 150px;
+    text-align: center;
+    transition: background-color 0.3s;
 }
 
 .remove-friend-btn:hover {
     background-color: #FFF0BF;
-    color: #AA3509;
+    color: #551144;
 }
 
-
-/* Styling for the remvoe friend confirmation popup */
+/* Popup styling (confirm remove friend) */
 .popup {
     display: none;
     position: fixed;
@@ -614,6 +607,20 @@ body.signup-page {
     margin-top: 10px;
 }
 
+.popup-buttons button {
+    background-color: #AA3509;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 45%;
+    text-align: center;
+}
+
+.popup-buttons button:hover {
+    background-color: #FFF0BF;
+    color: #AA3509;
+}
 
 /*///////////////////////////////////// VIEW PROFILE PAGE /////////////////////////////////////////*/
 
