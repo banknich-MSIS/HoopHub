@@ -62,13 +62,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
     $action = $_POST["action"];
 
     // Ensure both users exist before inserting friendship
-    $userCheckQuery = "SELECT userID FROM User WHERE userID IN (?, ?) LIMIT 2";
+    $userCheckQuery = "SELECT userID FROM User WHERE userID IN (?, ?)";
     $stmt = mysqli_prepare($con, $userCheckQuery);
     mysqli_stmt_bind_param($stmt, "ii", $loggedInUserID, $userID);
     mysqli_stmt_execute($stmt);
     mysqli_stmt_store_result($stmt);
     $validUsers = mysqli_stmt_num_rows($stmt) == 2; // Ensure both users exist
     mysqli_stmt_close($stmt);
+
+    // Debugging: Check if users exist
+    if (!$validUsers) {
+        die("Error: One or both users do not exist. loggedInUserID: $loggedInUserID, userID: $userID");
+    }
+
+    // Ensure valid user IDs
+    if ($loggedInUserID <= 0 || $userID <= 0) {
+        die("Error: Invalid user IDs.");
+    }
 
     if ($validUsers) {
         if ($action == "send") {
@@ -97,7 +107,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
             mysqli_stmt_bind_param($stmt, "ii", $userID, $loggedInUserID);
         }
 
-        mysqli_stmt_execute($stmt);
+        // Execute statement and check for errors
+        if (!mysqli_stmt_execute($stmt)) {
+            die("Database Error: " . mysqli_error($con)); // Debugging message
+        }
+
         mysqli_stmt_close($stmt);
 
         // Redirect to avoid form resubmission issues
@@ -141,27 +155,18 @@ mysqli_close($con);
             <h2><?php echo htmlspecialchars($user["userName"] ?? "Unknown User"); ?></h2>
             <h3><?php echo ($user["userTypeID"] == 1) ? "Player" : "Trainer"; ?></h3>
         </div>
-
-        <div class="profile-actions">
-            <?php if ($userID != $loggedInUserID): ?>
-                <form method="POST">
-                    <input type="hidden" name="profileUserID" value="<?php echo $userID; ?>">
-                    <?php if (!$friendshipStatus): ?>
-                        <button type="submit" name="action" value="send" class="follow-btn">Request Friend</button>
-                    <?php elseif ($friendshipStatus == 'pending'): ?>
-                        <button type="submit" name="action" value="cancel" class="follow-btn">Cancel Request</button>
-                    <?php elseif ($friendshipStatus == 'accepted'): ?>
-                        <button class="follow-btn" disabled>Friends</button>
-                    <?php endif; ?>
-                </form>
-            <?php endif; ?>
-        </div>
     </div>
 
     <div class="profile-details">
         <div class="bio-section">
             <h2>Bio</h2>
             <p><?php echo htmlspecialchars($user["userBio"] ?? "No bio available."); ?></p>
+        </div>
+
+        <div class="info-section">
+            <p><strong>First Name:</strong> <?php echo htmlspecialchars($user["firstName"] ?? "N/A"); ?></p>
+            <p><strong>Last Name:</strong> <?php echo htmlspecialchars($user["lastName"] ?? "N/A"); ?></p>
+            <p><strong>Date of Birth:</strong> <?php echo htmlspecialchars($user["dateOfBirth"] ?? "N/A"); ?></p>
         </div>
     </div>
 </div>
