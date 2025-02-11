@@ -41,6 +41,7 @@ if (!$court) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hoop Hub - Court Details</title>
+    <link rel="icon" type="image/x-icon" href="Images\HoopHubLogo.PNG">
     <link href="styles.css" rel="stylesheet">
     
     <!-- Leaflet CSS -->
