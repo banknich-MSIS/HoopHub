@@ -156,20 +156,43 @@ mysqli_close($con);
             <?php if ($userID != $loggedInUserID): ?>
                 <form method="POST">
                     <input type="hidden" name="profileUserID" value="<?php echo $userID; ?>">
+
                     <?php if (!$friendshipStatus): ?>
+                        <!-- No friendship exists, show "Request Friend" -->
                         <button type="submit" name="action" value="send">Request Friend</button>
-                    <?php elseif ($friendshipStatus == 'pending' && $loggedInUserID < $userID): ?>
-                        <button type="submit" name="action" value="cancel">Cancel Request</button>
-                    <?php elseif ($friendshipStatus == 'pending' && $loggedInUserID > $userID): ?>
-                        <button type="submit" name="action" value="accept">Accept</button>
-                        <button type="submit" name="action" value="decline">Decline</button>
+
+                    <?php elseif ($friendshipStatus == 'pending'): ?>
+                        <?php
+                        // Check who sent the request
+                        $sql = "SELECT userID1 FROM Friendship WHERE (userID1 = ? AND userID2 = ?) OR (userID1 = ? AND userID2 = ?)";
+                        $stmt = mysqli_prepare($con, $sql);
+                        mysqli_stmt_bind_param($stmt, "iiii", $loggedInUserID, $userID, $userID, $loggedInUserID);
+                        mysqli_stmt_execute($stmt);
+                        $result = mysqli_stmt_get_result($stmt);
+                        $friendshipData = mysqli_fetch_assoc($result);
+                        mysqli_stmt_close($stmt);
+
+                        $requestSender = $friendshipData['userID1'];
+
+                        if ($requestSender == $loggedInUserID): ?>
+                            <!-- If YOU sent the request, show "Pending (Cancel Request)" -->
+                            <button type="submit" name="action" value="cancel">Pending (Cancel Request)</button>
+                        <?php else: ?>
+                            <!-- If THEY sent the request, show "Accept / Decline" -->
+                            <button type="submit" name="action" value="accept">Accept</button>
+                            <button type="submit" name="action" value="decline">Decline</button>
+                        <?php endif; ?>
+
                     <?php elseif ($friendshipStatus == 'accepted'): ?>
+                        <!-- Already friends -->
                         <button disabled>Friends</button>
+
                     <?php endif; ?>
                 </form>
             <?php endif; ?>
         </div>
     </div>
+
 
     <div class="profile-details">
         <div class="bio-section">
