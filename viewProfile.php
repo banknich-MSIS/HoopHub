@@ -23,7 +23,7 @@ if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
     if (!$con) {
         die("Database Connection Error: " . mysqli_connect_error());
     }
-    
+
     $sql = "SELECT userID FROM User WHERE email = ?";
     $stmt = mysqli_prepare($con, $sql);
     mysqli_stmt_bind_param($stmt, "s", $_SESSION['user']);
@@ -31,10 +31,10 @@ if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
     $result = mysqli_stmt_get_result($stmt);
     $userData = mysqli_fetch_assoc($result);
     mysqli_stmt_close($stmt);
-    
+
     if ($userData) {
         $loggedInUserID = intval($userData['userID']);
-        $_SESSION['user'] = ['userID' => $loggedInUserID]; // Store properly in session
+        $_SESSION['user'] = ['userID' => $loggedInUserID];
     } else {
         die("Error: No user found with this email.");
     }
@@ -42,7 +42,6 @@ if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
     die("Session error: Invalid session format.");
 }
 
-// Check if the logged-in user ID is valid
 if (!$loggedInUserID) {
     die("Error: Invalid logged-in user ID.");
 }
@@ -75,13 +74,14 @@ if (!$user) {
 
 // Check friendship status
 $friendshipStatus = null;
-$sql = "SELECT status FROM Friendship WHERE (userID1 = ? AND userID2 = ?) OR (userID1 = ? AND userID2 = ?)";
+$sql = "SELECT status, userID1 FROM Friendship WHERE (userID1 = ? AND userID2 = ?) OR (userID1 = ? AND userID2 = ?)";
 $stmt = mysqli_prepare($con, $sql);
 mysqli_stmt_bind_param($stmt, "iiii", $loggedInUserID, $userID, $userID, $loggedInUserID);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 $friendship = mysqli_fetch_assoc($result);
 $friendshipStatus = $friendship['status'] ?? null;
+$requestSender = $friendship['userID1'] ?? null;
 mysqli_stmt_close($stmt);
 
 // Handle friend request actions
@@ -100,26 +100,22 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
 
     if ($sql) {
         $stmt = mysqli_prepare($con, $sql);
-    
-        // Define the correct parameter values
         $param1 = $loggedInUserID;
         $param2 = $userID;
-    
+
         if ($action == "accept" || $action == "decline") {
             $param1 = $userID;
             $param2 = $loggedInUserID;
         }
-    
+
         mysqli_stmt_bind_param($stmt, "ii", $param1, $param2);
         mysqli_stmt_execute($stmt);
         mysqli_stmt_close($stmt);
     }
-    
+
     header("Location: viewProfile.php?userID=$userID");
     exit();
 }
-
-mysqli_close($con);
 ?>
 
 <!DOCTYPE html>
@@ -155,59 +151,33 @@ mysqli_close($con);
         <div class="profile-actions">
             <?php if ($userID != $loggedInUserID): ?>
                 <form method="POST">
-                    <input type="hidden" name="profileUserID" value="<?php echo $userID; ?>">
-
                     <?php if (!$friendshipStatus): ?>
-                        <!-- No friendship exists, show "Request Friend" -->
                         <button type="submit" name="action" value="send">Request Friend</button>
-
-                    <?php elseif ($friendshipStatus == 'pending'): ?>
-                        <?php
-                        // Check who sent the request
-                        $sql = "SELECT userID1 FROM Friendship WHERE (userID1 = ? AND userID2 = ?) OR (userID1 = ? AND userID2 = ?)";
-                        $stmt = mysqli_prepare($con, $sql);
-                        mysqli_stmt_bind_param($stmt, "iiii", $loggedInUserID, $userID, $userID, $loggedInUserID);
-                        mysqli_stmt_execute($stmt);
-                        $result = mysqli_stmt_get_result($stmt);
-                        $friendshipData = mysqli_fetch_assoc($result);
-                        mysqli_stmt_close($stmt);
-
-                        $requestSender = $friendshipData['userID1'];
-
-                        if ($requestSender == $loggedInUserID): ?>
-                            <!-- If YOU sent the request, show "Pending (Cancel Request)" -->
-                            <button type="submit" name="action" value="cancel">Pending (Cancel Request)</button>
-                        <?php else: ?>
-                            <!-- If THEY sent the request, show "Accept / Decline" -->
-                            <button type="submit" name="action" value="accept">Accept</button>
-                            <button type="submit" name="action" value="decline">Decline</button>
-                        <?php endif; ?>
-
+                    <?php elseif ($friendshipStatus == 'pending' && $requestSender == $loggedInUserID): ?>
+                        <button type="submit" name="action" value="cancel">Pending (Cancel Request)</button>
+                    <?php elseif ($friendshipStatus == 'pending' && $requestSender != $loggedInUserID): ?>
+                        <button type="submit" name="action" value="accept">Accept</button>
+                        <button type="submit" name="action" value="decline">Decline</button>
                     <?php elseif ($friendshipStatus == 'accepted'): ?>
-                        <!-- Already friends -->
                         <button disabled>Friends</button>
-
                     <?php endif; ?>
                 </form>
             <?php endif; ?>
         </div>
     </div>
 
-
     <div class="profile-details">
-        <div class="bio-section">
-            <h2>Bio</h2>
-            <p><?php echo htmlspecialchars($user["userBio"] ?? "No bio available."); ?></p>
-        </div>
+        <h2>Bio</h2>
+        <p><?php echo htmlspecialchars($user["userBio"] ?? "No bio available."); ?></p>
 
-        <div class="info-section">
-            <h2>Info</h2>
-            <p><strong>First Name:</strong> <?php echo htmlspecialchars($user["firstName"] ?? "N/A"); ?></p>
-            <p><strong>Last Name:</strong> <?php echo htmlspecialchars($user["lastName"] ?? "N/A"); ?></p>
-            <p><strong>Date of Birth:</strong> <?php echo htmlspecialchars($user["dateOfBirth"] ?? "N/A"); ?></p>
-        </div>
+        <h2>Info</h2>
+        <p><strong>First Name:</strong> <?php echo htmlspecialchars($user["firstName"]); ?></p>
+        <p><strong>Last Name:</strong> <?php echo htmlspecialchars($user["lastName"]); ?></p>
+        <p><strong>Date of Birth:</strong> <?php echo htmlspecialchars($user["dateOfBirth"]); ?></p>
     </div>
 </div>
 
 </body>
 </html>
+
+<?php mysqli_close($con); ?>
