@@ -1,4 +1,3 @@
-<?php
 // Enable error reporting for debugging
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
@@ -7,15 +6,21 @@ session_start(); // Start session (only once)
 
 // Check if user is logged in
 if (!isset($_SESSION['user'])) {
-    header("Location: login.php"); // Redirect to the login page if not logged in
+    header("Location: login.php"); // Redirect to login if not logged in
     exit();
 }
 
-// Ensure session contains userID
-if (is_array($_SESSION['user'])) {
-    $loggedInUserID = $_SESSION['user']['userID']; // Get userID
+// Ensure session contains valid user data
+if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
+    $loggedInUserID = $_SESSION['user']['userID']; // Correct way to get userID
+} elseif (is_string($_SESSION['user'])) {
+    // If session is just a string (email or userID), assume it's the userID
+    $loggedInUserID = intval($_SESSION['user']);
 } else {
-    die("Session error: Invalid session format."); // Debugging fallback in case of errors 
+    // If session is completely invalid, destroy it and force login
+    session_destroy();
+    header("Location: login.php");
+    exit();
 }
 
 // Connecting to the Team 44 database
@@ -54,40 +59,6 @@ if ($userID > 0 && $userID != $loggedInUserID) {
     mysqli_stmt_close($stmt);
 }
 
-// Handle friend request actions when form is submitted
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
-    $action = $_POST["action"];
-
-    if ($action == "send") {
-        // Send a friend request
-        $sql = "INSERT INTO Friendship (userID1, userID2, status, creationDate) VALUES (?, ?, 'pending', CURDATE())";
-        $stmt = mysqli_prepare($con, $sql);
-        mysqli_stmt_bind_param($stmt, "ii", $loggedInUserID, $userID);
-    } elseif ($action == "cancel") {
-        // Cancel a pending request
-        $sql = "DELETE FROM Friendship WHERE userID1 = ? AND userID2 = ? AND status = 'pending'";
-        $stmt = mysqli_prepare($con, $sql);
-        mysqli_stmt_bind_param($stmt, "ii", $loggedInUserID, $userID);
-    } elseif ($action == "accept") {
-        // Accept a friend request
-        $sql = "UPDATE Friendship SET status = 'accepted' WHERE userID1 = ? AND userID2 = ? AND status = 'pending'";
-        $stmt = mysqli_prepare($con, $sql);
-        mysqli_stmt_bind_param($stmt, "ii", $userID, $loggedInUserID);
-    } elseif ($action == "decline") {
-        // Decline a friend request
-        $sql = "DELETE FROM Friendship WHERE userID1 = ? AND userID2 = ? AND status = 'pending'";
-        $stmt = mysqli_prepare($con, $sql);
-        mysqli_stmt_bind_param($stmt, "ii", $userID, $loggedInUserID);
-    }
-
-    mysqli_stmt_execute($stmt);
-    mysqli_stmt_close($stmt);
-
-    // Refresh the page after performing an action
-    header("Location: viewProfile.php?userID=$userID");
-    exit();
-}
-
 // Closing the database connection
 mysqli_close($con);
 ?>
@@ -106,13 +77,10 @@ mysqli_close($con);
 <header id="main-header">
     <nav>
         <ul>
-            <li><a href="home.php"><img src="Images\HoopHubLogo.PNG" alt="Logo"></a></li>
+            <li><a href="home.php"><img src="Images/HoopHubLogo.PNG" alt="Logo"></a></li>
             <li><a href="courtSearch.php">Find Courts</a></li>
             <li><a href="community.php">Community</a></li>
             <li><a href="userSearch.php">User Search</a></li>
-            <li><a href="aboutUs.php">About Us</a></li>
-            <!-- Temporary links just for testing --> 
-            <li><a href="userSearch.php">Game Invite</a></li>
             <li><a href="aboutUs.php">About Us</a></li>
         </ul>
     </nav>
@@ -135,8 +103,6 @@ mysqli_close($con);
             <?php if ($userID != $loggedInUserID): ?>
                 <form method="POST">
                     <input type="hidden" name="profileUserID" value="<?php echo $userID; ?>">
-                    <!-- depending on the relationship between the two users, the different buttons will appear --> 
-                    <!-- The buttons include send, cancel, accept, decline --> 
                     <?php if (!$friendshipStatus): ?>
                         <button type="submit" name="action" value="send" class="follow-btn">Request Friend</button>
                     <?php elseif ($friendshipStatus == 'pending' && $loggedInUserID < $userID): ?>
