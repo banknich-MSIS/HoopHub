@@ -1,0 +1,166 @@
+<?php
+session_start();
+if (!isset($_SESSION['user'])) {
+    header("Location: login.php"); // Redirect to login if not logged in
+    exit();
+}
+
+$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+if (!$con) { die("Couldn't connect to database: " . mysqli_connect_error()); }
+
+// Get the logged-in user’s ID (sender of the invites)
+$senderID = $_SESSION['user']['userID'];
+
+// Initialize message variable to display success or error based on what the user does
+$message = "";
+
+// game invite form submission 
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['sendInvite'])) {
+    $receiverID = isset($_POST['receiverID']) ? intval($_POST['receiverID']) : 0;
+    $note = isset($_POST['note']) ? trim($_POST['note']) : "";
+
+    // Validate input (ensure a friend is selected & note isn't empty when submitted)
+    if ($receiverID == 0 || empty($note)) {
+        $message = "<p class='error'>Please select a friend and enter game details.</p>";
+    } else {
+        // this puts the new game invite into the table. 
+        $sql = "INSERT INTO GameInvite (senderID, receiverID, sent, status, note) 
+                VALUES (?, ?, NOW(), 'pending', ?)";
+        $stmt = mysqli_prepare($con, $sql);
+        mysqli_stmt_bind_param($stmt, "iis", $senderID, $receiverID, $note);
+        if (mysqli_stmt_execute($stmt)) {
+            $message = "<p class='success'>Game invite sent successfully!</p>";
+        } else {
+            $message = "<p class='error'>Error sending invite. Try again.</p>";
+        }
+        mysqli_stmt_close($stmt);
+    }
+}
+
+// this query gets the friends list for the form when you try to click and invite people. 
+$friends = [];
+$friendQuery = "SELECT u.userID, u.userName, u.profilePicture 
+                FROM User u
+                JOIN Friendship f ON (f.userID1 = u.userID OR f.userID2 = u.userID)
+                WHERE (f.userID1 = ? OR f.userID2 = ?) AND f.status = 'accepted' AND u.userID != ?";
+$stmt = mysqli_prepare($con, $friendQuery);
+mysqli_stmt_bind_param($stmt, "iii", $senderID, $senderID, $senderID);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
+while ($row = mysqli_fetch_assoc($result)) { $friends[] = $row; }
+mysqli_stmt_close($stmt);
+
+// this query grabs the pending game invites that you have 
+$invites = [];
+$inviteQuery = "SELECT gi.inviteID, u.userName, u.profilePicture, gi.note 
+                FROM GameInvite gi
+                JOIN User u ON gi.senderID = u.userID
+                WHERE gi.receiverID = ? AND gi.status = 'pending'";
+$stmt = mysqli_prepare($con, $inviteQuery);
+mysqli_stmt_bind_param($stmt, "i", $senderID);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
+while ($row = mysqli_fetch_assoc($result)) { $invites[] = $row; }
+mysqli_stmt_close($stmt);
+
+// this section handles the interactions with game invites you recevies and whether you accept or reject them. 
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['respondInvite'])) {
+    $inviteID = intval($_POST['inviteID']);
+    $action = $_POST['action'];
+
+    if ($action === "accept") {
+        $updateQuery = "UPDATE GameInvite SET status = 'accepted' WHERE inviteID = ?";
+    } else {
+        $updateQuery = "DELETE FROM GameInvite WHERE inviteID = ?";
+    }
+    
+    $stmt = mysqli_prepare($con, $updateQuery);
+    mysqli_stmt_bind_param($stmt, "i", $inviteID);
+    if (mysqli_stmt_execute($stmt)) {
+        $message = "<p class='success'>Invite " . ($action === "accept" ? "accepted!" : "declined.") . "</p>";
+    }
+    mysqli_stmt_close($stmt);
+}
+
+// closing the databse connection 
+mysqli_close($con);
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoop Hub - Game Invite</title>
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+<!-- header with nav links -->
+<header id="main-header">
+    <nav>
+        <ul>
+            <li><a href="home.php"><img src="Images/HoopHubLogo.PNG" alt="Logo" class="logo"></a></li>
+            <li><a href="courtSearch.php">Find Courts</a></li>
+            <li><a href="community.php">Community</a></li>
+            <li><a href="userSearch.php">User Search</a></li>
+            <li><a href="aboutUs.php">About Us</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main id="game-invite-page">
+    <h1>Game Invites</h1>
+    <?php echo $message; ?>
+
+    <!-- This section deals with the form to create a new game to invite a friend to -->
+    <div class="invite-form">
+        <h2>Create a Game Invite</h2>
+        <form method="POST">
+            <label for="receiverID">Select a Friend:</label>
+            <div class="friend-grid">
+                <?php if (!empty($friends)): ?>
+                    <?php foreach ($friends as $friend): ?>
+                        <label class="friend-option">
+                            <input type="radio" name="receiverID" value="<?php echo $friend['userID']; ?>" required>
+                            <img src="<?php echo htmlspecialchars($friend['profilePicture']); ?>" alt="Profile">
+                            <span><?php echo htmlspecialchars($friend['userName']); ?></span>
+                        </label>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <p>No friends available.</p>
+                <?php endif; ?>
+            </div>
+
+            <label for="note">Game Details:</label>
+            <textarea name="note" required></textarea>
+
+            <button type="submit" name="sendInvite">Send Invite</button>
+        </form>
+    </div>
+
+    <!-- This section deals with the game invites you have recevied from others -->
+    <div class="invite-list">
+        <h2>Received Invites</h2>
+        <?php if (!empty($invites)): ?>
+            <?php foreach ($invites as $invite): ?>
+                <div class="invite-card">
+                    <img src="<?php echo htmlspecialchars($invite['profilePicture']); ?>" alt="Profile">
+                    <div>
+                        <p><strong><?php echo htmlspecialchars($invite['userName']); ?></strong> invited you to a game.</p>
+                        <p><?php echo htmlspecialchars($invite['note']); ?></p>
+                        <form method="POST">
+                            <input type="hidden" name="inviteID" value="<?php echo $invite['inviteID']; ?>">
+                            <button type="submit" name="respondInvite" value="accept">Accept</button>
+                            <button type="submit" name="respondInvite" value="decline">Decline</button>
+                        </form>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p>No pending invites.</p>
+        <?php endif; ?>
+    </div>
+</main>
+
+</body>
+</html>

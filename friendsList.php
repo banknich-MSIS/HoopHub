@@ -1,0 +1,152 @@
+<?php
+session_start();
+if (!isset($_SESSION['user'])) {
+    header("Location: login.php"); // Redirect to login if not logged in
+    exit();
+}
+
+// Connecting to the Team 44 database
+$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+if (!$con) { 
+    die("Couldn't connect to database: " . mysqli_connect_error()); 
+}
+
+// Get logged-in user ID
+$loggedInUserID = $_SESSION['user']['userID'];
+
+// Array to store friends
+$friends = [];
+
+// Query to get all friends of the logged-in user
+$sql = "SELECT u.userID, u.userName, u.profilePicture 
+        FROM Friendship f
+        JOIN User u ON (u.userID = f.userID1 OR u.userID = f.userID2)
+        WHERE (f.userID1 = ? OR f.userID2 = ?) AND f.status = 'accepted' AND u.userID != ?";
+$stmt = mysqli_prepare($con, $sql);
+mysqli_stmt_bind_param($stmt, "iii", $loggedInUserID, $loggedInUserID, $loggedInUserID);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
+
+// Store results in an array
+while ($row = mysqli_fetch_assoc($result)) {
+    $friends[] = $row;
+}
+
+mysqli_stmt_close($stmt);
+mysqli_close($con);
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoop Hub - Friends List</title>
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- Header contains navbar with website links -->
+<header id="main-header">
+    <nav>
+        <ul>
+            <li><a href="home.php"><img src="Images\HoopHubLogo.PNG" alt="Logo"></a></li>
+            <li><a href="courtSearch.php">Find Courts</a></li>
+            <li><a href="community.php">Community</a></li>
+            <li><a href="userSearch.php">User Search</a></li>
+            <li><a href="aboutUs.php">About Us</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- THis is the main content of the page with the actual list of friends -->
+<main id="main-content">
+    <h1>Friends List</h1>
+
+    <div class="results">
+        <h3>Your Friends</h3>
+        <div id="resultsContainer">
+            <?php if (!empty($friends)): ?>
+                <!-- this will loop through each friend and display them on the screen -->
+                <?php foreach ($friends as $friend): ?>
+                    <div class="user-result">
+                        <!-- Remove Friend button, when clicked, a popup will appear to either confirm or cancel -->
+                        <button class="remove-friend-btn" onclick="confirmRemove(<?php echo $friend['userID']; ?>)">Remove Friend</button>
+
+                        <!-- THis is the profile picture on the little display card -->
+                        <img src="<?php echo htmlspecialchars($friend['profilePicture']); ?>" alt="Profile" class="profile-pic">
+
+                        <!-- this section shows the users uername and then the online status-->
+                        <div class="user-info">
+                            <p class="username">
+                                <a href="viewProfile.php?userID=<?php echo $friend['userID']; ?>">
+                                    <?php echo htmlspecialchars($friend['userName']); ?>
+                                </a>
+                            </p>
+                            <p class="user-status">
+                                <span class="status-circle online"></span> Online
+                            </p>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <!-- No friends message :( -->
+                <p>You have no friends added yet.</p>
+            <?php endif; ?>
+        </div>
+    </div>
+</main>
+
+<!-- This is the popup if you try to remove a friend -->
+<div id="removeFriendPopup" class="popup">
+    <div class="popup-content">
+        <p>Are you sure you want to remove this user as a friend?</p>
+        <div class="popup-buttons">
+            <button id="confirmRemoveBtn">Yes</button>
+            <button onclick="closePopup()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript for popup functionality  -->
+<script>
+    let userIDToRemove = 0;
+
+    function confirmRemove(userID) {
+        userIDToRemove = userID;
+        document.getElementById("removeFriendPopup").style.display = "block";
+    }
+
+    function closePopup() {
+        document.getElementById("removeFriendPopup").style.display = "none";
+    }
+
+    document.getElementById("confirmRemoveBtn").addEventListener("click", function() {
+        window.location.href = "friendsList.php?removeFriend=" + userIDToRemove;
+    });
+</script>
+
+</body>
+</html>
+
+<?php
+// Ok so this php code is to remove a friend
+if (isset($_GET['removeFriend'])) {
+    $friendID = intval($_GET['removeFriend']);
+
+    // If you click confirm than it will remove the friendship between you and the other person from the database
+    $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+    if ($con) {
+        $sql = "DELETE FROM Friendship WHERE (userID1 = ? AND userID2 = ?) OR (userID1 = ? AND userID2 = ?)";
+        $stmt = mysqli_prepare($con, $sql);
+        mysqli_stmt_bind_param($stmt, "iiii", $loggedInUserID, $friendID, $friendID, $loggedInUserID);
+        mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
+        mysqli_close($con);
+    }
+    
+    // After you remove a friend, you are taken right back to the friendslist page updated without that person
+    header("Location: friendsList.php");
+    exit();
+}
+?>
