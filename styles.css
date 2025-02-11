@@ -458,40 +458,55 @@ body.signup-page {
     border: 1.5px solid #AA3509;
 }
 
-/* Individual invite card */
-.invite-card {
+/* Invite Ribbon */
+.invite-ribbon {
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    background-color: #F0D57D;
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid #AA3509;
+    background-color: #F0D57D; /* Darker yellow */
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: 1.5px solid #AA3509;
     margin-bottom: 10px;
 }
 
-/* Invite sender's profile picture */
-.invite-card img {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    margin-right: 10px;
+/* Invite Info (Left Side) */
+.invite-info {
+    flex: 1;
 }
 
-/* Invite button container */
-.invite-card form {
+.invite-info p {
+    margin: 5px 0;
+    font-size: 16px;
+    color: #551144;
+}
+
+/* Invite Actions (Right Side) */
+.invite-actions {
     display: flex;
     gap: 10px;
-    margin-left: auto;
 }
 
-/* Accept & Decline buttons for the game invite */
-.invite-card button {
+/* Accept & Decline Buttons */
+.accept-btn,
+.decline-btn {
     background-color: #551144;
     color: white;
-    padding: 5px 10px;
-    border-radius: 5px;
+    padding: 8px 15px;
     border: 1.5px solid #AA3509;
+    border-radius: 5px;
     cursor: pointer;
+    font-size: 14px;
+}
+
+.accept-btn:hover {
+    background-color: #FFF0BF;
+    color: #551144;
+}
+
+.decline-btn:hover {
+    background-color: #AA3509;
+    color: white;
 }
 
 .invite-card button:hover {
@@ -502,7 +517,7 @@ body.signup-page {
 
 /*////////////////////////////////// FRIENDS LIST PAGE /////////////////////////////////////////*/
 
-/* Main container for friends list */
+/* Center the entire friends list container */
 .results {
     width: 65%;
     background-color: #551144;
@@ -512,72 +527,72 @@ body.signup-page {
     text-align: center;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
     border: 1.5px solid #AA3509;
+    margin: 0 auto; 
 }
 
-/* Each friend result */
+/* Each friend row (styled as a ribbon) */
 .user-result {
     display: flex;
     align-items: center;
+    justify-content: space-between; 
     background-color: #F0D57D;
-    padding: 10px;
+    padding: 12px 20px;
     border-radius: 8px;
     border: 1px solid #AA3509;
     margin-bottom: 10px;
 }
 
-/* Profile picture on card  */
+/* Profile picture */
 .profile-pic {
     width: 50px;
     height: 50px;
     border-radius: 50%;
-    margin-right: 10px;
+    margin-right: 15px;
 }
 
-/* Username and status */
+/* User info section */
 .user-info {
     text-align: left;
+    flex: 1;
 }
 
-/* Username of user on card */
+/* Username */
 .username {
     font-weight: bold;
     font-size: 1.2rem;
     color: #551144;
 }
 
-/* Status indicator (title and circle with correct color)*/
+/* Online status */
 .user-status {
     font-size: 0.9rem;
     color: green;
+    margin-top: 3px;
 }
 
-.status-circle {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    margin-right: 5px;
+/* Align button to the right side */
+.user-actions {
+    display: flex;
+    justify-content: flex-end;
 }
 
-.online {
-    background-color: green;
-}
-
-/* This is the remvoe friend button*/
+/* Remove friend button */
 .remove-friend-btn {
     background-color: #AA3509;
     color: white;
     border: none;
-    padding: 10px;
+    padding: 10px 16px; 
     border-radius: 5px;
     cursor: pointer;
-    margin-right: 15px;
+    white-space: nowrap; 
+    font-size: 14px; 
 }
 
 .remove-friend-btn:hover {
     background-color: #FFF0BF;
     color: #AA3509;
 }
+
 
 /* Styling for the remvoe friend confirmation popup */
 .popup {

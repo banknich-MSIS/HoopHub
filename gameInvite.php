@@ -182,23 +182,23 @@ mysqli_close($con);
         <h2>Received Invites</h2>
         <?php if (!empty($invites)): ?>
             <?php foreach ($invites as $invite): ?>
-                <div class="invite-card">
-                    <img src="<?php echo htmlspecialchars($invite['profilePicture']); ?>" alt="Profile">
-                    <div>
-                        <p><strong><?php echo htmlspecialchars($invite['userName']); ?></strong> invited you to a game.</p>
-                        <p><?php echo htmlspecialchars($invite['note']); ?></p>
-                        <form method="POST">
-                            <input type="hidden" name="inviteID" value="<?php echo $invite['inviteID']; ?>">
-                            <button type="submit" name="respondInvite" value="accept">Accept</button>
-                            <button type="submit" name="respondInvite" value="decline">Decline</button>
-                        </form>
+                <div class="invite-ribbon">
+                    <div class="invite-info">
+                        <p><strong>Invite from:</strong> <?php echo htmlspecialchars($invite['userName']); ?></p>
+                        <p><strong>Description:</strong> <?php echo htmlspecialchars($invite['note']); ?></p>
                     </div>
+                    <form method="POST" class="invite-actions">
+                        <input type="hidden" name="inviteID" value="<?php echo $invite['inviteID']; ?>">
+                        <button type="submit" name="respondInvite" value="accept" class="accept-btn">Accept</button>
+                        <button type="submit" name="respondInvite" value="decline" class="decline-btn">Decline</button>
+                    </form>
                 </div>
             <?php endforeach; ?>
         <?php else: ?>
             <p>No pending invites.</p>
         <?php endif; ?>
     </div>
+
 </main>
 
 </body>
