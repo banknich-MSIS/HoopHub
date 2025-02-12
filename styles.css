@@ -52,8 +52,9 @@ nav ul li {
 }
 
 nav ul li a {
-    color: #000000; /* Updated text color */
-
+    color: #AA3509; /* Updated text color */
+    font-size: 24px;
+    font-weight:bold;
     text-decoration: none;
     padding: 0.5rem 1rem;
     background-color: #F0D57D; /* Updated background color */
@@ -64,9 +65,7 @@ nav ul li a {
 }
 
 button {
-    color: #AA3509; /* Updated text color */
-    font-size: 24px;
-    font-weight:bold;
+    color: #000000;
     text-decoration: none;
     padding: 0.5rem 1rem;
     background-color: #F0D57D; /* Updated background color */
