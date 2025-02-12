@@ -9,11 +9,8 @@ header {
     background-color: #F0D57D; /* Updated background color */
     color: #FFF0BF; /* Updated text color */
     padding: 1rem 0;
-    display:flex;
-    justify-content: space-between;
-    align-items: center;
+    text-align: center;
     width: 100%;
-    flex-wrap: wrap;
 }
 
 h2.home {
@@ -23,11 +20,14 @@ h2.home {
 
 nav ul {
     list-style: none;
+    padding: 5px;
     display: flex;
     justify-content: center;
     background-color: #F0D57D; /* Updated background color */
-    margin:0;
-    padding:0;
+}
+
+nav ul li:hover{
+    background-color:#FFF0BF;
 }
 
 .home-page {
@@ -59,13 +59,9 @@ nav ul li a {
     padding: 0.5rem 1rem;
     background-color: #F0D57D; /* Updated background color */
     border-radius: 0px;
-}
-
-header .account-icon {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 4%;
+    height: auto;
+    transition: background-color 0.3s;
 }
 
 button {
