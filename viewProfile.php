@@ -137,6 +137,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
             <li><a href="community.php">Community</a></li>
             <li><a href="userSearch.php">User Search</a></li>
             <li><a href="aboutUs.php">About Us</a></li>
+            <li><a href="home.php"><img src="Images\profileIcon.svg" alt="ProfileIcon" 
+            style="width: 50px; height: auto; position: absolute; top: 23px; right: 20px;"></a><li>
         </ul>
     </nav>
 </header>

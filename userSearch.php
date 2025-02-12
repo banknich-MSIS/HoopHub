@@ -70,6 +70,8 @@ mysqli_close($con);
             <!-- testing pages -->
             <li><a href="gameInvite.php">Game Invite</a></li>
             <li><a href="friendsList.php">Friends List</a></li>
+            <li><a href="home.php"><img src="Images\profileIcon.svg" alt="ProfileIcon" 
+            style="width: 50px; height: auto; position: absolute; top: 23px; right: 20px;"></a><li>
         </ul>
     </nav>
 </header>
