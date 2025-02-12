@@ -13,11 +13,6 @@ header {
     width: 100%;
 }
 
-h2.home {
-    color: #551144; /* Updated text color */
-    text-align: left; /* Left aligned text */
-}
-
 nav ul {
     list-style: none;
     padding: 5px;
