@@ -20,14 +20,15 @@
 
 /* Styling for the icons */
 .task-icon {
-    width: 80px; /* Sets the size of the icons */
-    height: 80px; /* Ensures the icons have a uniform height */
+    width: 300px; /* Sets the size of the icons */
+    height: 300px; /* Ensures the icons have a uniform height */
     margin-bottom: 10px; /* Adds space between the icon and the button */
 }
 
 /* Styling for the buttons */
 .taskSuggBtn {
     background-color: #551144; /* Set button background color */
+    font-size: 24px;
     color: #FFF0BF; /* Set button text color */
     padding: 10px 20px;
     border: none;
