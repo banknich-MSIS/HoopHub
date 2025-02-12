@@ -1,5 +1,4 @@
-o<?php
-
+<?php
 session_start();
 if (!isset($_SESSION['user'])) {
     header("Location: login.php"); // Redirect to login if not logged in
@@ -48,33 +47,43 @@ mysqli_close($con);
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
     <style>
-        /* Style for the map container */
         #map {
-            height: 600px; /* Adjust height as needed */
+            height: 600px;
             width: 75%;
             margin-top: 20px;
             margin-left: auto;
             margin-right: auto;
             border-radius: 10px;
             border: 2px solid #AA3509;
-            z-index: -1; /* Ensure map is below footer */
+            position: relative;
+        }
+        .add-court-btn {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background-color: #AA3509;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            z-index: 1000;
         }
     </style>
 </head>
-
 <body>
 
 <header>
     <nav>
         <ul>
             <li><a href="home.php"><img src="Images/HoopHubLogo.PNG" alt="Logo" 
-            style="width: 50px; height: auto; position: absolute; top: 15px; left: 15px;"></li></a>
+            style="width: 50px; height: auto; position: absolute; top: 15px; left: 15px;"></a></li>
             <li><a href="courtSearch.php">Find Courts</a></li>
             <li><a href="community.php">Community</a></li>
             <li><a href="userSearch.php">User Search</a></li>
             <li><a href="aboutUs.php">About Us</a></li>
             <li><a href="home.php"><img src="Images/profileIcon.svg" alt="ProfileIcon" 
-            style="width: 50px; height: auto; position: absolute; top: 23px; right: 20px;"></a><li>
+            style="width: 50px; height: auto; position: absolute; top: 23px; right: 20px;"></a></li>
         </ul>
     </nav>
 </header>
@@ -89,40 +98,32 @@ mysqli_close($con);
     </div>
 
     <!-- Map Container -->
-    <div id="map"></div>
-
-    <div class="button-container">
-        <p class="add-court-text">Can't find the court you're looking for? <button class="add-court-btn" onclick="location.href='addCourt.php'">Add Court</button></p>
+    <div id="map">
+        <button class="add-court-btn" onclick="location.href='addCourt.php'">Add a Court</button>
     </div>
 </main>
 
 <footer>
-    <p>&copy; 2024 Hoop Hub</p>
+    <p>© 2024 Hoop Hub</p>
 </footer>
 
 <!-- Leaflet JS (Must be after the map container) -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
     document.addEventListener("DOMContentLoaded", function () {
-        // Initialize the map and set view to a default location (Bloomington)
         var map = L.map('map').setView([39.1658, -86.5260], 13);
 
-        // Load OpenStreetMap tiles
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         }).addTo(map);
 
-        // Function to get coordinates from Nominatim API
         function getCoordinates(address, callback) {
             var url = "https://nominatim.openstreetmap.org/search?format=json&q=" + encodeURIComponent(address);
-
             fetch(url)
                 .then(response => response.json())
                 .then(data => {
                     if (data && data[0]) {
-                        var lat = data[0].lat;
-                        var lon = data[0].lon;
-                        callback(lat, lon);
+                        callback(data[0].lat, data[0].lon);
                     } else {
                         console.error("No results found for address: " + address);
                     }
@@ -130,27 +131,19 @@ mysqli_close($con);
                 .catch(error => console.error("Error fetching data from Nominatim:", error));
         }
 
-        // Define the custom icon for the court markers
         var customIcon = L.icon({
-            iconUrl: 'Images/basketballPingIcon.svg',  // Path to your custom pin image
-            iconSize: [32, 32],  // Size of the icon (adjust as needed)
-            iconAnchor: [16, 32],  // Point of the icon which will correspond to the marker's location
-            popupAnchor: [0, -32]  // Popup anchor point relative to the icon
+            iconUrl: 'Images/basketballPingIcon.svg',
+            iconSize: [32, 32],
+            iconAnchor: [16, 32],
+            popupAnchor: [0, -32]
         });
 
-        // Loop through all courts and add markers to the map
         var courts = <?php echo json_encode($courts); ?>;
         
         courts.forEach(function(court) {
-            var address = court.full_address;
-            var name = court.name;
-            var courtID = court.courtID;  // Get court ID
-            
-            // Get coordinates for each court address
-            getCoordinates(address, function(lat, lon) {
-                // Add marker to map with the custom pin
+            getCoordinates(court.full_address, function(lat, lon) {
                 L.marker([lat, lon], { icon: customIcon }).addTo(map)
-                    .bindPopup("<b>" + name + "</b><br>" + address + "<br><a href='courtDetails.php?courtID=" + courtID + "'>View Details</a>")
+                    .bindPopup("<b>" + court.name + "</b><br>" + court.full_address + "<br><a href='courtDetails.php?courtID=" + court.courtID + "'>View Details</a>")
                     .openPopup();
             });
         });
