@@ -48,7 +48,7 @@ mysqli_close($con);
 
     <style>
         #map {
-            height: 600px;
+            height: 650px;
             width: 75%;
             margin-top: 20px;
             margin-left: auto;
