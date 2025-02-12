@@ -50,7 +50,7 @@ mysqli_close($con);
     <style>
         /* Style for the map container */
         #map {
-            height: 400px; /* Adjust height as needed */
+            height: 600px; /* Adjust height as needed */
             width: 75%;
             margin-top: 20px;
             margin-left: auto;
@@ -88,13 +88,12 @@ mysqli_close($con);
         <button id="searchBtn"><img src="Images\search.png" alt="searchIcon" style="width: 20px; height 20px"></button>
     </div>
 
-    <div class="button-container">
-        <p class="add-court-text">Can't find the court you're looking for? <button class="add-court-btn" onclick="location.href='addCourt.php'">Add it Here!</button></p>
-    </div>
-
     <!-- Map Container -->
     <div id="map"></div>
 
+    <div class="button-container">
+        <p class="add-court-text">Can't find the court you're looking for? <button class="add-court-btn" onclick="location.href='addCourt.php'">Add it Here!</button></p>
+    </div>
 </main>
 
 <footer>
