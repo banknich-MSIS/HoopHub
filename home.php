@@ -38,7 +38,8 @@ if (!isset($_SESSION['user'])) {
     </header>
 
     <main>
-        <section class="home-intro" id="section1" style="display: flex; align-items: center; padding-top: 150px; padding-left: 150px;">
+        <section class="home-intro" id="section1" style="display: flex; align-items: center; padding-top: 75px; 
+        padding-left: 75px; padding-right:75px; padding-bottom:200px;">
             <img src="Images/hhlogo.png" alt="Logo with text" style="width: 40%; height: auto; margin-right: 20px;">
             <div class="home_text_container">
                 <h2 class="home_text" style="font-size: 40px; width: 600px; padding-left: 100px;">
@@ -54,7 +55,7 @@ if (!isset($_SESSION['user'])) {
         <button class="taskSuggBtn" onclick="location.href='courtSearch.php'">Find Courts Near You</button>
     </div>
     <div class="task-item">
-        <img src="Images/connectionIcon.svg" class="task-icon">
+        <img src="Images/connectIcon.svg" class="task-icon">
         <button class="taskSuggBtn" onclick="location.href='userSearch.php'">Connect With Others</button>
     </div>
     <div class="task-item">
