@@ -38,7 +38,7 @@ if (!isset($_SESSION['user'])) {
     </header>
 
     <main>
-        <section class="home-intro" style="display: flex; align-items: center; padding-top: 150px; padding-left: 150px;">
+        <section class="home-intro" id="section1" style="display: flex; align-items: center; padding-top: 150px; padding-left: 150px;">
             <img src="Images/hhlogo.png" alt="Logo with text" style="width: 40%; height: auto; margin-right: 20px;">
             <div class="home_text_container">
                 <h2 class="home_text" style="font-size: 40px; width: 600px; padding-left: 100px;">
@@ -48,9 +48,9 @@ if (!isset($_SESSION['user'])) {
         </section>
 
         <!-- Additional sections for future pages -->
-        <section class="blank-section" id="section1"></section>
-        <section class="blank-section" id="section2"></section>
+        <section class="taskSuggestions" id="section2"></section>
         <section class="blank-section" id="section3"></section>
+        <section class="blank-section" id="section4"></section>
     </main>
 
     <footer>
