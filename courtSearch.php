@@ -130,6 +130,14 @@ mysqli_close($con);
                 .catch(error => console.error("Error fetching data from Nominatim:", error));
         }
 
+        // Define the custom icon for the court markers
+        var customIcon = L.icon({
+            iconUrl: 'Images/basketballPingIcon.svg',  // Path to your custom pin image
+            iconSize: [32, 32],  // Size of the icon (adjust as needed)
+            iconAnchor: [16, 32],  // Point of the icon which will correspond to the marker's location
+            popupAnchor: [0, -32]  // Popup anchor point relative to the icon
+        });
+
         // Loop through all courts and add markers to the map
         var courts = <?php echo json_encode($courts); ?>;
         
@@ -140,8 +148,8 @@ mysqli_close($con);
             
             // Get coordinates for each court address
             getCoordinates(address, function(lat, lon) {
-                // Add marker to map with a clickable link
-                L.marker([lat, lon]).addTo(map)
+                // Add marker to map with the custom pin
+                L.marker([lat, lon], { icon: customIcon }).addTo(map)
                     .bindPopup("<b>" + name + "</b><br>" + address + "<br><a href='courtDetails.php?courtID=" + courtID + "'>View Details</a>")
                     .openPopup();
             });
