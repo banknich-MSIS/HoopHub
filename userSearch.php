@@ -58,7 +58,7 @@ mysqli_close($con);
 </head>
 <body>
 <!-- Header contains navbar with website links -->
-<header id="main-header">
+<header>
 <nav>
         <ul>
         <li><a href="home.php"><img src="Images\HoopHubLogo.PNG" alt="Logo" 

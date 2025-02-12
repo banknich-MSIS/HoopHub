@@ -129,7 +129,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
 </head>
 <body>
 
-<header id="main-header">
+<header>
     <nav>
         <ul>
             <li><a href="home.php"><img src="Images/HoopHubLogo.PNG" alt="Logo"></a></li>
