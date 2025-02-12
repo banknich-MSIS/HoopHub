@@ -59,7 +59,7 @@ nav ul li a {
     padding: 0.5rem 1rem;
     background-color: #F0D57D; /* Updated background color */
     border-radius: 0px;
-    width: 4%;
+    width: auto;
     height: auto;
     transition: background-color 0.3s;
 }
