@@ -12,38 +12,49 @@ if (!isset($_SESSION['user'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
-    <link rel="icon" type="image/x-icon" href="Images\HoopHubLogo.PNG">
+    <link rel="icon" type="image/x-icon" href="Images/HoopHubLogo.PNG">
     <link href="styles.css" rel="stylesheet">
 </head>
 <body>
     <header>
-    <nav>
-        <ul>
-            <li><a href="home.php"><img src="Images\HoopHubLogo.PNG" alt="HoopHubLogo" 
-            style="position: absolute; top: 20px; left: 20px;"></a></li>
-            <li><a href="courtSearch.php">Find Courts</a></li>
-            <li><a href="community.php">Community</a></li>
-            <li><a href="userSearch.php">User Search</a></li>
-            <li><a href="aboutUs.php">About Us</a></li>
-            <li><a href="home.php"><img src="Images\profileIcon.svg" alt="ProfileIcon" 
-            style="position: absolute; top: 23px; right: 20px;"></a><li>
-        </ul>
-    </nav>
-</header>
-
-
-
+        <nav>
+            <ul>
+                <li>
+                    <a href="home.php">
+                        <img src="Images/HoopHubLogo.PNG" alt="HoopHub Logo" style="position: absolute; top: 20px; left: 20px;">
+                    </a>
+                </li>
+                <li><a href="courtSearch.php">Find Courts</a></li>
+                <li><a href="community.php">Community</a></li>
+                <li><a href="userSearch.php">User Search</a></li>
+                <li><a href="aboutUs.php">About Us</a></li>
+                <li>
+                    <a href="home.php">
+                        <img src="Images/profileIcon.svg" alt="Profile Icon" style="position: absolute; top: 23px; right: 20px;">
+                    </a>
+                </li>
+            </ul>
+        </nav>
     </header>
-    <div style="display: flex; align-items: center; padding-top: 150px; padding-left: 150px;">
-        <img src="Images\hhlogo.png" alt="logo with text" style="width: 40%; height: auto; margin-right: 20px;">
-        <div class="home_text_container">
-            <h2 class="home_text" style="font-size: 40px; width: 600px; padding-left:100px;">
-                Find local courts, connect with players, and take your basketball experience to the next level!
-            </h2>
-        </div>
-</div>
-<footer> 
-        <p>© 2024 Hoop Hub</p>
+
+    <main>
+        <section class="home-intro" style="display: flex; align-items: center; padding-top: 150px; padding-left: 150px;">
+            <img src="Images/hhlogo.png" alt="Logo with text" style="width: 40%; height: auto; margin-right: 20px;">
+            <div class="home_text_container">
+                <h2 class="home_text" style="font-size: 40px; width: 600px; padding-left: 100px;">
+                    Find local courts, connect with players, and take your basketball experience to the next level!
+                </h2>
+            </div>
+        </section>
+
+        <!-- Additional sections for future pages -->
+        <section class="blank-section" id="section1"></section>
+        <section class="blank-section" id="section2"></section>
+        <section class="blank-section" id="section3"></section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Hoop Hub</p>
     </footer>
 </body>
 </html>
