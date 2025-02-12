@@ -29,7 +29,7 @@ if (!isset($_SESSION['user'])) {
                 <li><a href="userSearch.php">User Search</a></li>
                 <li><a href="aboutUs.php">About Us</a></li>
                 <li>
-                    <a href="home.php">
+                    <a href="viewProfile.php">
                         <img src="Images/profileIcon.svg" alt="Profile Icon" style="position: absolute; top: 20px; right: 20px;">
                     </a>
                 </li>

@@ -22,7 +22,7 @@ if (!isset($_SESSION['user'])) {
                 <li><a href="home.php">Home</a></li>
 		        <li><a href="aboutUs.php">About Us</a></li>
 		        <li><a href="projectInfo.php">About The Project</a></li>
-                <li><a href="home.php"><img src="Images\profileIcon.svg" alt="ProfileIcon" 
+                <li><a href="viewProfile.phps"><img src="Images\profileIcon.svg" alt="ProfileIcon" 
             style="width: 50px; height: auto; position: absolute; top: 23px; right: 20px;"></a><li>
             </ul>
         </nav>
