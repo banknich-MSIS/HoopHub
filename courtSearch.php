@@ -84,7 +84,7 @@ mysqli_close($con);
     <!-- Search Bar -->
     <div class="search-container">
         <input type="text" id="searchInput" placeholder="Search For Courts">
-        <button id="searchBtn"><img src="Images\search.png" alt="searchIcon"></button>
+        <button id="searchBtn"><img src="Images\search.png" alt="searchIcon" style="width: 5px; height 5px"></button>
     </div>
 
     <div class="button-container">
