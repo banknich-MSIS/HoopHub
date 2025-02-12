@@ -303,7 +303,7 @@ body.signup-page {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 10px;
+    margin: 10px auto;
     width: 50%;
     background-color: #F0D57D; 
     border-radius: 20px;
