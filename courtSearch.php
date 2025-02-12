@@ -80,7 +80,7 @@ mysqli_close($con);
 </header>
 
 <main>
-    <h1>Find the perfect court for your game!</h1>
+    <h1 style="margin-top:0px;">Find the perfect court for your game!</h1>
     
     <!-- Search Bar -->
     <div class="search-container">
