@@ -16,19 +16,25 @@ if (!isset($_SESSION['user'])) {
     <link href="styles.css" rel="stylesheet">
 </head>
 <body>
-   <header>
+    <header>
+    <a href="home.php"><img src="Images\HoopHubLogo.PNG" alt="HoopHubLogo" 
+    style="width: 50px; height: auto; position: absolute; top: 20px; left: 20px;"></a>
     <nav>
         <ul>
-            <li><a href="home.php"><img src="Images\HoopHubLogo.PNG" alt="HoopHubLogo" 
-            style="width: 50px; height: auto; position: absolute; top: 20px; left: 20px;"></li></a>
             <li><a href="courtSearch.php">Find Courts</a></li>
             <li><a href="community.php">Community</a></li>
             <li><a href="userSearch.php">User Search</a></li>
             <li><a href="aboutUs.php">About Us</a></li>
-            <li><a href="home.php"><img src="Images\profileIcon.svg" alt="ProfileIcon" 
-            style="width: 50px; height: auto; position: absolute; top: 23px; right: 20px;"></li></a>
         </ul>
     </nav>
+    <div class="account-icon">
+    <a href="home.php"><img src="Images\profileIcon.svg" alt="ProfileIcon" 
+    style="width: 50px; height: auto; position: absolute; top: 23px; right: 20px;"></a>
+    </div>
+</header>
+
+
+
     </header>
     <div style="display: flex; align-items: center; padding-top: 150px; padding-left: 150px;">
         <img src="Images\hhlogo.png" alt="logo with text" style="width: 40%; height: auto; margin-right: 20px;">
