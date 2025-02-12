@@ -56,6 +56,8 @@ mysqli_close($con);
             margin-left: auto;
             margin-right: auto;
             border-radius: 10px;
+            border-color: #AA3509;
+            border-width:2px;
             z-index: 1; /* Ensure map is below footer */
         }
     </style>
