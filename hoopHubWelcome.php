@@ -16,18 +16,29 @@ if (!isset($_SESSION['user'])) {
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>
-        <h1>Welcome to Our Project!</h1>
+
+<header>
         <nav>
             <ul>
+                <li>
+                    <a href="home.php">
+                        <img src="Images/HoopHubLogo.PNG" alt="HoopHub Logo" style="position: absolute; top: 20px; left: 20px;">
+                    </a>
+                </li>
                 <li><a href="aboutUs.php">About Us</a></li>
                 <li><a href="projectInfo.php">About The Project</a></li>
                 <li><a href="home.php">Hoop Hub Home</a></li>
-                <li><a href="home.php"><img src="Images\profileIcon.svg" alt="ProfileIcon" 
-            style="width: 50px; height: auto; position: absolute; top: 23px; right: 20px;"></li></a>
+                <li>
+                    <a href="home.php">
+                        <img src="Images/profileIcon.svg" alt="Profile Icon" style="position: absolute; top: 20px; right: 20px;">
+                    </a>
+                </li>
             </ul>
         </nav>
     </header>
+
+    <h1>Welcome to Our Project!</h1>
+    
     <main>
         <section>
             <h2>Welcome to Hoop Hub!</h2>

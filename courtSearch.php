@@ -74,19 +74,25 @@ mysqli_close($con);
 <body>
 
 <header>
-    <nav>
-        <ul>
-            <li><a href="home.php"><img src="Images/HoopHubLogo.PNG" alt="Logo" 
-            style="width: 50px; height: auto; position: absolute; top: 15px; left: 15px;"></a></li>
-            <li><a href="courtSearch.php">Find Courts</a></li>
-            <li><a href="community.php">Community</a></li>
-            <li><a href="userSearch.php">User Search</a></li>
-            <li><a href="aboutUs.php">About Us</a></li>
-            <li><a href="home.php"><img src="Images/profileIcon.svg" alt="ProfileIcon" 
-            style="width: 50px; height: auto; position: absolute; top: 23px; right: 20px;"></a></li>
-        </ul>
-    </nav>
-</header>
+        <nav>
+            <ul>
+                <li>
+                    <a href="home.php">
+                        <img src="Images/HoopHubLogo.PNG" alt="HoopHub Logo" style="position: absolute; top: 20px; left: 20px;">
+                    </a>
+                </li>
+                <li><a href="courtSearch.php">Find Courts</a></li>
+                <li><a href="community.php">Community</a></li>
+                <li><a href="userSearch.php">User Search</a></li>
+                <li><a href="aboutUs.php">About Us</a></li>
+                <li>
+                    <a href="home.php">
+                        <img src="Images/profileIcon.svg" alt="Profile Icon" style="position: absolute; top: 20px; right: 20px;">
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
 
 <main>
     <h1 style="margin-top:0px;">Find the perfect court for your game!</h1>

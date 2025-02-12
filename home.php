@@ -30,7 +30,7 @@ if (!isset($_SESSION['user'])) {
                 <li><a href="aboutUs.php">About Us</a></li>
                 <li>
                     <a href="home.php">
-                        <img src="Images/profileIcon.svg" alt="Profile Icon" style="position: absolute; top: 23px; right: 20px;">
+                        <img src="Images/profileIcon.svg" alt="Profile Icon" style="position: absolute; top: 20px; right: 20px;">
                     </a>
                 </li>
             </ul>

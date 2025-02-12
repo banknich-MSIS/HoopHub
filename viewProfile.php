@@ -1,13 +1,9 @@
 <?php
 // Enable error reporting for debugging
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
-
 session_start();
-
-// Check if user is logged in
 if (!isset($_SESSION['user'])) {
-    die("Error: User session is not set. Please log in.");
+    header("Location: login.php"); // Redirect to login if not logged in
+    exit();
 }
 
 // Ensure user session contains userID
