@@ -64,6 +64,19 @@ nav ul li a {
     transition: background-color 0.3s;
 }
 
+/* Media query to adjust the font size on narrower screens */
+@media (max-width: 768px) {
+    nav ul li a {
+        font-size: 18px; /* Reduce text size for smaller screens */
+    }
+}
+
+@media (max-width: 480px) {
+    nav ul li a {
+        font-size: 16px; /* Further reduce text size for very narrow screens */
+    }
+}
+
 button {
     color: #000000;
     text-decoration: none;
