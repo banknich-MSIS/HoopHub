@@ -6,7 +6,7 @@
     display: flex;
     justify-content: space-between; /* Distributes items evenly across the container */
     align-items: center;
-    padding: 20px;
+    padding: 80px;
     margin-top: 20px;
     background-color: #FFB481; /* Set background color of the section */
     border-radius: 10px; /* Optional: to add rounded corners to the section */
@@ -20,8 +20,8 @@
 
 /* Styling for the icons */
 .task-icon {
-    width: 300px; /* Sets the size of the icons */
-    height: 300px; /* Ensures the icons have a uniform height */
+    width: 250px; /* Sets the size of the icons */
+    height: 250px; /* Ensures the icons have a uniform height */
     margin-bottom: 10px; /* Adds space between the icon and the button */
 }
 
