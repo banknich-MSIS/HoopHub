@@ -69,11 +69,17 @@ nav ul li a {
     nav ul li a {
         font-size: 16px; /* Reduce text size for smaller screens */
     }
+    nav img{
+        width: 40px;
+    }
 }
 
 @media (max-width: 600px) {
     nav ul li a {
         font-size: 12px; /* Further reduce text size for very narrow screens */
+    }
+    nav img{
+        width: 30px;
     }
 }
 
