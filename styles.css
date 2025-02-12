@@ -122,7 +122,7 @@ button {
 
 
 main {
-    padding: 2rem;
+    padding: 1rem;
 }
 
 h1, h2 {
@@ -303,10 +303,9 @@ body.signup-page {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 20px auto;
+    margin: 10px;
     width: 50%;
     background-color: #F0D57D; 
-    padding: 5px;
     border-radius: 20px;
     border: 2px solid #AA3509;
 }
