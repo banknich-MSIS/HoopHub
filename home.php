@@ -38,7 +38,7 @@ if (!isset($_SESSION['user'])) {
     </header>
 
     <main>
-        <section class="home-intro" id="section1" style="display: flex; align-items: center; padding-top: 75px; 
+        <section class="home-intro" id="section1" style="display: flex; align-items: center; padding-top: 200px; 
         padding-left: 75px; padding-right:75px; padding-bottom:200px;">
             <img src="Images/hhlogo.png" alt="Logo with text" style="width: 40%; height: auto; margin-right: 20px;">
             <div class="home_text_container">
