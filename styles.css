@@ -52,7 +52,6 @@ body {
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
-    padding-bottom:250px;
     background-color: #FFF0BF; /* Updated background color */
 }
 
@@ -216,7 +215,7 @@ footer {
     background-color: #551144; /* Updated background color */
     color: #FFF0BF; /* Updated text color */
     text-align: center;
-    margin-top: 5rem;
+    margin-top: 300px;
     padding: 1rem 0;
     width: 100%;
     bottom: 0;

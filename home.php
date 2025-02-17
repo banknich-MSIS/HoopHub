@@ -40,7 +40,7 @@ if (!isset($_SESSION['user'])) {
     <main>
         <section class="home-intro" id="section1" style="display: flex; align-items: center; padding-top: 200px; 
         padding-left: 75px; padding-right:75px; padding-bottom:200px;">
-            <img src="Images/hhlogo.png" alt="Logo with text" style="width: 40%; height: auto; margin-right: 20px; padding-left:40px;">
+            <img src="Images/hhlogo.png" alt="Logo with text" style="width: 40%; height: auto; margin-right: 20px; padding-left:100px;">
             <div class="home_text_container">
                 <h2 class="home_text" style="font-size: 40px; width: 600px; padding-left: 100px;">
                     Find local courts, connect with players, and take your basketball experience to the next level!
