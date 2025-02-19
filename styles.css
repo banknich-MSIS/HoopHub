@@ -740,23 +740,120 @@ body.signup-page {
 
 /*///////////////////////////////////// VIEW PROFILE PAGE /////////////////////////////////////////*/
 
-/* Trainer Section */
-.trainer-section {
-    background-color: #F0D57D;
-    padding: 15px;
-    margin-top: 20px;
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #FFF8E1;
+    margin: 0;
+    padding: 0;
+}
+
+/* Profile Container */
+.profile-container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: white;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Profile Header */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 2px solid #AA3509;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.profile-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid #AA3509;
+    object-fit: cover;
+}
+
+.profile-info h2 {
+    color: #551144;
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.profile-info h3 {
+    color: #AA3509;
+    margin-top: 5px;
+    font-size: 1.2rem;
+}
+
+/* Friend Request Actions */
+.profile-actions {
+    margin-left: auto;
+}
+
+.follow-btn {
+    background-color: #AA3509;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.follow-btn:hover {
+    background-color: #891E08;
+}
+
+/* Profile Details */
+.profile-details {
+    display: flex;
+    gap: 30px;
+}
+
+.bio-section,
+.info-section {
+    flex: 1;
+    background: #FFF0BF;
+    padding: 20px;
     border-radius: 10px;
     border: 1.5px solid #AA3509;
 }
 
-/* Grid layout for Trainer Details */
+.bio-section h2,
+.info-section h2 {
+    color: #551144;
+    border-bottom: 2px solid #AA3509;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+}
+
+/* Trainer Section */
+.trainer-section {
+    background-color: #F0D57D;
+    padding: 20px;
+    margin-top: 30px;
+    border-radius: 10px;
+    border: 1.5px solid #AA3509;
+}
+
+.trainer-section h2 {
+    color: #551144;
+    border-bottom: 2px solid #AA3509;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+/* Trainer Grid */
 .trainer-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 20px;
 }
 
-/* Individual trainer info blocks */
 .trainer-item {
     background-color: #FFF0BF;
     padding: 15px;
@@ -764,20 +861,14 @@ body.signup-page {
     border: 1.5px solid #AA3509;
 }
 
-/* Trainer section headers */
-.trainer-section h2 {
-    color: #551144;
-    margin-bottom: 10px;
-}
-
-/* Trainer text */
+/* Trainer Text */
 .trainer-item p {
     color: #551144;
     font-size: 1rem;
     margin-bottom: 8px;
 }
 
-/* Social Media & Sign-Up Links */
+/* Links */
 .trainer-item a {
     color: #AA3509;
     font-weight: bold;
