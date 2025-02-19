@@ -36,8 +36,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $placeholders = implode(',', array_fill(0, $specialtyCount, '?'));
 
         // Use EXISTS instead of IN
-        $whereClauses[] = "EXISTS (
-            SELECT 1 FROM Trainer T2 WHERE T2.userID = U.userID AND T2.specialty IN ($placeholders)
+        $whereClauses[] = "U.userID IN (
+            SELECT userID FROM Trainer WHERE specialty IN ($placeholders)
         )";
 
         $params[0] .= str_repeat("s", $specialtyCount);
@@ -48,7 +48,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Final SQL Query
     $sql = "SELECT U.userID, U.userName, U.profilePicture, U.userTypeID, 
-            GROUP_CONCAT(DISTINCT T.specialty SEPARATOR ', ') AS specialty
+            COALESCE(GROUP_CONCAT(DISTINCT T.specialty SEPARATOR ', '), 'No Specialty') AS specialty
             FROM User U
             LEFT JOIN Trainer T ON U.userID = T.userID 
             WHERE " . implode(" AND ", $whereClauses) . " 
