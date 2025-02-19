@@ -29,7 +29,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($userTypeID == 2 && !empty($_POST['specialty'])) {
         $specialtyCount = count($_POST['specialty']);
         $placeholders = implode(',', array_fill(0, $specialtyCount, '?'));
-        $whereClauses[] = "T.specialty IN ($placeholders)";
+        $whereClauses[] = "EXISTS (
+            SELECT 1 FROM Trainer T2 WHERE T2.userID = U.userID AND T2.specialty IN ($placeholders)
+        )";
 
         $params[0] .= str_repeat("s", $specialtyCount);
         foreach ($_POST['specialty'] as $specialty) {
@@ -37,19 +39,29 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     }
 
-    // SQL Query
-    $sql = "SELECT U.userID, U.userName, U.profilePicture, U.userTypeID, T.specialty 
+    // SQL Query with GROUP_CONCAT for Multiple Specialties
+    $sql = "SELECT U.userID, U.userName, U.profilePicture, U.userTypeID, 
+            GROUP_CONCAT(T.specialty SEPARATOR ', ') AS specialty 
             FROM User U
             LEFT JOIN Trainer T ON U.userID = T.userID 
-            WHERE " . implode(" AND ", $whereClauses) . " AND U.userName LIKE ?";
+            WHERE " . implode(" AND ", $whereClauses) . " 
+            AND U.userName LIKE ?
+            GROUP BY U.userID";
 
     // Prepare & Execute Query
     if ($stmt = mysqli_prepare($con, $sql)) {
         $params[0] .= "s";  // Add search query type
         $searchPattern = "%" . $searchQuery . "%";
-        $params[] = $searchPattern;
+        $params[] = &$searchPattern; // Use reference for binding
 
-        mysqli_stmt_bind_param($stmt, ...$params);
+        // Use call_user_func_array() to dynamically bind parameters
+        $bindParams = [];
+        foreach ($params as $key => $value) {
+            $bindParams[$key] = &$params[$key];
+        }
+
+        call_user_func_array([$stmt, 'bind_param'], $bindParams);
+
         mysqli_stmt_execute($stmt);
         $result = mysqli_stmt_get_result($stmt);
 
