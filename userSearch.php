@@ -28,11 +28,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Join Trainer table to get specialty information
     $joinTrainer = "LEFT JOIN Trainer T ON U.userID = T.userID";
 
-    // Specialty Filter: If user selects a specialty
+    // Specialty Filter: If user selects multiple specialties, use IN (...)
     if ($userTypeID == 2 && !empty($_POST['specialty'])) {
-        $whereClauses[] = "T.specialty = ?";
-        $params[0] .= "s";
-        $params[] = $_POST['specialty'][0];
+        $specialtyPlaceholders = implode(',', array_fill(0, count($_POST['specialty']), '?'));
+        $whereClauses[] = "T.specialty IN ($specialtyPlaceholders)";
+
+        // Bind each selected specialty dynamically
+        $params[0] .= str_repeat("s", count($_POST['specialty']));
+        foreach ($_POST['specialty'] as $specialty) {
+            $params[] = $specialty;
+        }
     }
 
     // Name search: Match any name containing the search query (loose search)
