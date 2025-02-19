@@ -51,7 +51,10 @@ $conn->close();
             <input type="password" name="password" placeholder="Password" required>
             <button type="submit" name="login">Login</button>
         </form>
-        <a href="signUp.php">Don't have an account? Sign Up</a>
+        <div class="separator">
+            <span>Don't have an account?</span>
+        </div>
+        <a href="signUp.php">Sign Up</a>
     </div>
     <footer>
         <p>© 2024 Hoop Hub</p>
