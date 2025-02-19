@@ -739,12 +739,10 @@ body.signup-page {
 }
 
 /*///////////////////////////////////// VIEW PROFILE PAGE /////////////////////////////////////////*/
-
-/* Profile Container */
 .profile-container {
     max-width: 900px;
     margin: 40px auto;
-    background: #FFF0BF; /* Changed from white to soft gold */
+    background: #551144; 
     border-radius: 10px;
     padding: 30px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
@@ -759,7 +757,7 @@ body.signup-page {
     border-bottom: 2px solid #AA3509;
     padding-bottom: 20px;
     margin-bottom: 20px;
-    background: #F0D57D; /* Matches trainer section for consistency */
+    background: #F0D57D; 
     padding: 20px;
     border-radius: 10px;
 }
@@ -775,13 +773,13 @@ body.signup-page {
 
 /* Profile Info */
 .profile-info h2 {
-    color: #F0D57D; /* Gold for contrast */
+    color: #F0D57D;
     margin: 0;
     font-size: 1.8rem;
 }
 
 .profile-info h3 {
-    color: #FFF0BF; /* Light cream */
+    color: #FFF0BF;
     margin-top: 5px;
     font-size: 1.2rem;
 }
@@ -794,13 +792,13 @@ body.signup-page {
 .follow-btn {
     background-color: #AA3509;
     color: white;
-    padding: 14px 22px; /* Adjusted size to fit text */
+    padding: 14px 22px;
     border: none;
     border-radius: 8px;
     cursor: pointer;
     font-weight: bold;
     font-size: 1rem;
-    width: 200px; /* Slightly larger for better fit */
+    width: 200px;
     text-align: center;
     transition: background-color 0.3s ease, transform 0.2s ease;
 }
@@ -826,7 +824,7 @@ body.signup-page {
 .bio-section,
 .info-section {
     flex: 1;
-    background: #6B2A67; /* Slightly lighter purple for contrast */
+    background: #FFF0BF; 
     padding: 20px;
     border-radius: 10px;
     border: 1.5px solid #AA3509;
@@ -834,7 +832,7 @@ body.signup-page {
 
 .bio-section h2,
 .info-section h2 {
-    color: #F0D57D;
+    color: #551144;
     border-bottom: 2px solid #AA3509;
     padding-bottom: 5px;
     margin-bottom: 10px;
@@ -856,9 +854,9 @@ body.signup-page {
     gap: 20px;
 }
 
-/* Individual Trainer Cards */
+/* Individual Trainer Items */
 .trainer-item {
-    background-color: #FFF0BF; /* Changed from white to match soft gold theme */
+    background-color: #FFF0BF;
     padding: 15px;
     border-radius: 10px;
     border: 1.5px solid #AA3509;
