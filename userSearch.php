@@ -21,11 +21,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $userType = isset($_POST["role"]) ? trim($_POST["role"]) : "player";
     $userTypeID = ($userType == "trainer") ? 2 : 1;
 
-    // Debugging: Print POST data
-    echo "<pre>POST Data: ";
-    print_r($_POST);
-    echo "</pre>";
-
     // Initialize conditions for SQL query
     $whereClauses = ["U.userTypeID = ?"];
     $params = ["i", $userTypeID];
@@ -33,11 +28,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Join Trainer table to get specialty information
     $joinTrainer = "LEFT JOIN Trainer T ON U.userID = T.userID";
 
-    // Specialty Filter: If user selects a specialty, use "=" instead of "IN"
+    // Specialty Filter: If user selects a specialty
     if ($userTypeID == 2 && !empty($_POST['specialty'])) {
-        $whereClauses[] = "T.specialty = ?"; 
-        $params[0] .= "s"; 
-        $params[] = $_POST['specialty'][0]; 
+        $whereClauses[] = "T.specialty = ?";
+        $params[0] .= "s";
+        $params[] = $_POST['specialty'][0];
     }
 
     // Name search: Match any name containing the search query (loose search)
@@ -51,14 +46,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             FROM User U
             $joinTrainer
             WHERE " . implode(" AND ", $whereClauses);
-
-    // Debugging: Print SQL query before execution
-    echo "<pre>SQL Query: $sql</pre>";
-
-    // Debugging: Print parameters
-    echo "<pre>Parameters: ";
-    print_r($params);
-    echo "</pre>";
 
     // Prepare & Execute Query
     if ($stmt = mysqli_prepare($con, $sql)) {
@@ -76,14 +63,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $results[] = $row;
         }
         mysqli_stmt_close($stmt);
-    } else {
-        die("SQL Error: " . mysqli_error($con));
     }
-
-    // Debugging: Print query results
-    echo "<pre>Query Results: ";
-    print_r($results);
-    echo "</pre>";
 }
 
 // Close DB Connection

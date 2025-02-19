@@ -465,15 +465,18 @@ INSERT INTO User (userID, userTypeID, userName, userPassword, email, firstName, 
 (29, 1, 'olivia_thompson', 'hashed_password29', 'olivia.thompson@example.com', 'Olivia', 'C', 'Thompson', '555-0129', 29, '1992-06-01', 'Love playing in competitive games', '2025-01-29', 'http://example.com/profile29.jpg'),
 (30, 2, 'joshua_miller', 'hashed_password30', 'joshua.miller@example.com', 'Joshua', 'D', 'Miller', '555-0130', 30, '1993-10-18', 'College basketball player turned trainer', '2025-01-30', 'http://example.com/profile30.jpg');
 
-INSERT INTO Trainer (userID, specialty, experienceYears, background, availability, hourlyRate, socialMediaLinks) VALUES
-(5, 'Strength and Conditioning', 6, 'Certified Personal Trainer with 6 years experience', 'Weekdays 9 AM - 6 PM', 50.00, 'https://www.instagram.com/'),
-(6, 'Shooting Coaching', 8, 'Former College Player at University of Texas', 'Weekends 10 AM - 4 PM', 60.00, 'https://www.instagram.com/'),
-(9, 'Skill Development', 10, 'Professional Coach, trained high school championship team', 'Weekdays 7 AM - 5 PM', 55.00, 'https://www.instagram.com/'),
-(11, 'Position-Specific Training', 7, 'Coaching License, specializes in guard and forward training', 'Flexible Schedule', 40.00, 'https://www.instagram.com/'),
-(14, 'Youth Development', 9, 'Former Pro Player, AAU Youth Coach', 'Weekends 8 AM - 3 PM', 45.00, 'https://www.instagram.com/'),
-(18, 'Rehabilitation and Injury Prevention', 12, 'Sports Science Degree, worked with injured athletes', 'Weekdays 6 AM - 8 PM', 70.00, 'https://www.instagram.com/'),
-(23, 'Skill Development', 5, 'College Basketball Coach, specializes in player development', 'Weekends 10 AM - 6 PM', 50.00, 'https://www.instagram.com/'),
-(28, 'Shooting Coaching', 11, 'Former Pro Player, 3-point specialist', 'Weekdays 9 AM - 5 PM', 80.00, 'https://www.instagram.com/');
+INSERT INTO Trainer (userID, specialty, experienceYears, background, availability, hourlyRate, socialMediaLinks) VALUES 
+(3, 'Skill Development', 5, 'Basketball Coach', 'Weekdays', 50.00, 'https://instagram.com'),
+(4, 'Strength and Conditioning', 6, 'Certified Trainer', 'Weekdays', 55.00, 'https://instagram.com'),
+(8, 'Shooting Coaching', 7, 'Former College Player', 'Weekends', 60.00, 'https://instagram.com'),
+(10, 'Position-Specific Training', 8, 'Coaching License', 'Flexible', 45.00, 'https://instagram.com'),
+(13, 'Youth Development', 5, 'AAU Coach', 'Weekends', 40.00, 'https://instagram.com'),
+(16, 'Rehabilitation and Injury Prevention', 10, 'Sports Therapist', 'Weekdays', 70.00, 'https://instagram.com'),
+(20, 'Skill Development', 4, 'Player Development Specialist', 'Weekends', 50.00, 'https://instagram.com'),
+(22, 'Strength and Conditioning', 6, 'Fitness Trainer', 'Weekdays', 55.00, 'https://instagram.com'),
+(25, 'Shooting Coaching', 9, '3-Point Specialist', 'Weekdays', 65.00, 'https://instagram.com'),
+(27, 'Youth Development', 7, 'Youth Basketball Coach', 'Flexible', 45.00, 'https://instagram.com'),
+(30, 'Skill Development', 5, 'Basketball Trainer', 'Weekdays', 50.00, 'https://instagram.com');
 
 INSERT INTO Location (locationID, addressID, accessType, latitude, longitude) VALUES
 (1, 1, 'Public', 39.1486, -86.5236),
