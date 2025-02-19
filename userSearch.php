@@ -21,8 +21,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $userType = isset($_POST["role"]) ? trim($_POST["role"]) : "player";
     $userTypeID = ($userType == "trainer") ? 2 : 1;
 
-    // Debugging: Check POST Data
-    echo "<pre>";
+    // Debugging: Print POST data
+    echo "<pre>POST Data: ";
     print_r($_POST);
     echo "</pre>";
 
@@ -57,6 +57,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $joinTrainer
             WHERE " . implode(" AND ", $whereClauses);
 
+    // Debugging: Print SQL query before execution
+    echo "<pre>SQL Query: $sql</pre>";
+
+    // Debugging: Print parameters
+    echo "<pre>Parameters: ";
+    print_r($params);
+    echo "</pre>";
+
     // Prepare & Execute Query
     if ($stmt = mysqli_prepare($con, $sql)) {
         // Use call_user_func_array to dynamically bind parameters
@@ -66,7 +74,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
 
         call_user_func_array([$stmt, 'bind_param'], $bindParams);
-
         mysqli_stmt_execute($stmt);
         $result = mysqli_stmt_get_result($stmt);
 
@@ -77,12 +84,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     } else {
         die("SQL Error: " . mysqli_error($con));
     }
+
+    // Debugging: Print query results
+    echo "<pre>Query Results: ";
+    print_r($results);
+    echo "</pre>";
 }
 
 // Close DB Connection
 mysqli_close($con);
 ?>
-
 
 <!DOCTYPE html>
 <html lang="en">
