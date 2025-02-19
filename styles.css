@@ -743,22 +743,21 @@ body.signup-page {
 /* General Styles */
 body {
     font-family: Arial, sans-serif;
-    background-color: #FFF8E1;
+    background-color: #551144;
     margin: 0;
     padding: 0;
 }
 
-/* Profile Container */
 .profile-container {
     max-width: 900px;
     margin: 40px auto;
-    background: white;
+    background: #551144;
     border-radius: 10px;
     padding: 30px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    border: 1.5px solid #AA3509;
 }
 
-/* Profile Header */
 .profile-header {
     display: flex;
     align-items: center;
@@ -777,38 +776,46 @@ body {
 }
 
 .profile-info h2 {
-    color: #551144;
+    color: #F0D57D;
     margin: 0;
     font-size: 1.8rem;
 }
 
 .profile-info h3 {
-    color: #AA3509;
+    color: #FFF0BF;
     margin-top: 5px;
     font-size: 1.2rem;
 }
 
-/* Friend Request Actions */
 .profile-actions {
     margin-left: auto;
 }
 
 .follow-btn {
-    background-color: #AA3509;
+    background-color: #AA3509; 
     color: white;
-    padding: 10px 15px;
+    padding: 12px 18px;
     border: none;
     border-radius: 8px;
     cursor: pointer;
     font-weight: bold;
-    transition: 0.3s;
+    font-size: 1rem;
+    width: 180px;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.2s ease; 
 }
 
 .follow-btn:hover {
-    background-color: #891E08;
+    background-color: #F0D57D; 
+    color: #551144; 
+    transform: scale(1.05);
 }
 
-/* Profile Details */
+.profile-actions form {
+    display: flex;
+    gap: 10px;
+}
+
 .profile-details {
     display: flex;
     gap: 30px;
@@ -817,7 +824,7 @@ body {
 .bio-section,
 .info-section {
     flex: 1;
-    background: #FFF0BF;
+    background: #6B2A67;
     padding: 20px;
     border-radius: 10px;
     border: 1.5px solid #AA3509;
@@ -825,13 +832,12 @@ body {
 
 .bio-section h2,
 .info-section h2 {
-    color: #551144;
+    color: #F0D57D;
     border-bottom: 2px solid #AA3509;
     padding-bottom: 5px;
     margin-bottom: 10px;
 }
 
-/* Trainer Section */
 .trainer-section {
     background-color: #F0D57D;
     padding: 20px;
@@ -847,7 +853,6 @@ body {
     margin-bottom: 15px;
 }
 
-/* Trainer Grid */
 .trainer-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -861,14 +866,12 @@ body {
     border: 1.5px solid #AA3509;
 }
 
-/* Trainer Text */
 .trainer-item p {
     color: #551144;
     font-size: 1rem;
     margin-bottom: 8px;
 }
 
-/* Links */
 .trainer-item a {
     color: #AA3509;
     font-weight: bold;
