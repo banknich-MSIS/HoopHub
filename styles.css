@@ -267,8 +267,8 @@ footer {
 .separator::after {
     content: "";
     flex: 1;
-    height: 1px;
-    background-color: #F0D57D;
+    height: 2px;
+    background-color: #AA3509;
 }
 
 .separator span {
