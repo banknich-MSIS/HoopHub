@@ -30,23 +30,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $whereClauses = ["U.userTypeID = ?"];
     $params = ["i", $userTypeID];
 
-    // Specialty Filter for Trainers
-    $joinTrainer = ""; // This will hold the JOIN condition if needed
+    // Use LEFT JOIN (not INNER JOIN) to keep all trainers and then filter in WHERE
+    $joinTrainer = "LEFT JOIN Trainer T ON U.userID = T.userID";
 
+    // Specialty Filter for Trainers
     if ($userTypeID == 2 && !empty($_POST['specialty'])) {
         $specialtyCount = count($_POST['specialty']);
         $placeholders = implode(',', array_fill(0, $specialtyCount, '?'));
 
-        // Instead of WHERE EXISTS, use INNER JOIN to ensure specialties are matched
-        $joinTrainer = "INNER JOIN Trainer T ON U.userID = T.userID AND T.specialty IN ($placeholders)";
+        // Add specialty filter to WHERE instead of INNER JOIN to prevent missing trainers
+        $whereClauses[] = "T.specialty IN ($placeholders)";
 
         $params[0] .= str_repeat("s", $specialtyCount);
         foreach ($_POST['specialty'] as $specialty) {
             $params[] = $specialty;
         }
-    } else {
-        // Use LEFT JOIN to include trainers even if they don't have a specialty
-        $joinTrainer = "LEFT JOIN Trainer T ON U.userID = T.userID";
     }
 
     // Final SQL Query
