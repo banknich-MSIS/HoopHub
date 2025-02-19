@@ -40,22 +40,25 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             FROM User U
             LEFT JOIN Trainer T ON U.userID = T.userID 
             WHERE " . implode(" AND ", $whereClauses) . " AND U.userName LIKE ?";
-    
+
     $stmt = mysqli_prepare($con, $sql);
-    $searchPattern = "%" . $searchQuery . "%"; 
-    array_push($params, $searchPattern); 
-    
-    $params[0] .= "s"; 
-    
-    mysqli_stmt_bind_param($stmt, ...$params);
+
+
+    $params[0] .= "s";  
+    $searchPattern = "%" . $searchQuery . "%";
+    array_push($params, $searchPattern);
+
+
+    mysqli_stmt_bind_param($stmt, $params[0], ...array_slice($params, 1));
     mysqli_stmt_execute($stmt);
     $result = mysqli_stmt_get_result($stmt);
-    
-    $results = []; 
+
+
+    $results = [];
     while ($row = mysqli_fetch_assoc($result)) {
         $results[] = $row;
     }
-    mysqli_stmt_close($stmt);    
+    mysqli_stmt_close($stmt);   
 }
 
 // Closing the database connection
