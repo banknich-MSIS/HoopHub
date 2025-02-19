@@ -740,22 +740,15 @@ body.signup-page {
 
 /*///////////////////////////////////// VIEW PROFILE PAGE /////////////////////////////////////////*/
 
-/* General Styles */
-body {
-    font-family: Arial, sans-serif;
-    background-color: #FFF8E1;
-    margin: 0;
-    padding: 0;
-}
-
 /* Profile Container */
 .profile-container {
     max-width: 900px;
     margin: 40px auto;
-    background: white;
+    background: #FFF0BF; /* Changed from white to soft gold */
     border-radius: 10px;
     padding: 30px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    border: 1.5px solid #AA3509;
 }
 
 /* Profile Header */
@@ -766,8 +759,12 @@ body {
     border-bottom: 2px solid #AA3509;
     padding-bottom: 20px;
     margin-bottom: 20px;
+    background: #F0D57D; /* Matches trainer section for consistency */
+    padding: 20px;
+    border-radius: 10px;
 }
 
+/* Profile Image */
 .profile-image {
     width: 120px;
     height: 120px;
@@ -776,14 +773,15 @@ body {
     object-fit: cover;
 }
 
+/* Profile Info */
 .profile-info h2 {
-    color: #551144;
+    color: #F0D57D; /* Gold for contrast */
     margin: 0;
     font-size: 1.8rem;
 }
 
 .profile-info h3 {
-    color: #AA3509;
+    color: #FFF0BF; /* Light cream */
     margin-top: 5px;
     font-size: 1.2rem;
 }
@@ -796,16 +794,26 @@ body {
 .follow-btn {
     background-color: #AA3509;
     color: white;
-    padding: 10px 15px;
+    padding: 14px 22px; /* Adjusted size to fit text */
     border: none;
     border-radius: 8px;
     cursor: pointer;
     font-weight: bold;
-    transition: 0.3s;
+    font-size: 1rem;
+    width: 200px; /* Slightly larger for better fit */
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .follow-btn:hover {
-    background-color: #891E08;
+    background-color: #F0D57D;
+    color: #551144;
+    transform: scale(1.05);
+}
+
+.profile-actions form {
+    display: flex;
+    gap: 10px;
 }
 
 /* Profile Details */
@@ -814,10 +822,11 @@ body {
     gap: 30px;
 }
 
+/* Bio & Info Sections */
 .bio-section,
 .info-section {
     flex: 1;
-    background: #FFF0BF;
+    background: #6B2A67; /* Slightly lighter purple for contrast */
     padding: 20px;
     border-radius: 10px;
     border: 1.5px solid #AA3509;
@@ -825,7 +834,7 @@ body {
 
 .bio-section h2,
 .info-section h2 {
-    color: #551144;
+    color: #F0D57D;
     border-bottom: 2px solid #AA3509;
     padding-bottom: 5px;
     margin-bottom: 10px;
@@ -840,22 +849,16 @@ body {
     border: 1.5px solid #AA3509;
 }
 
-.trainer-section h2 {
-    color: #551144;
-    border-bottom: 2px solid #AA3509;
-    padding-bottom: 5px;
-    margin-bottom: 15px;
-}
-
-/* Trainer Grid */
+/* Trainer Details Grid */
 .trainer-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 20px;
 }
 
+/* Individual Trainer Cards */
 .trainer-item {
-    background-color: #FFF0BF;
+    background-color: #FFF0BF; /* Changed from white to match soft gold theme */
     padding: 15px;
     border-radius: 10px;
     border: 1.5px solid #AA3509;
@@ -868,7 +871,7 @@ body {
     margin-bottom: 8px;
 }
 
-/* Links */
+/* Trainer Links */
 .trainer-item a {
     color: #AA3509;
     font-weight: bold;
