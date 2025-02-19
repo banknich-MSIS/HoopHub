@@ -28,14 +28,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Query to fetch users based on the search input and selected filters
     $whereClauses = ["U.userTypeID = ?"];
     $params = ["i", $userTypeID];
-    
+
     if ($userTypeID == 2 && !empty($_POST['specialty'])) {
         $placeholders = implode(',', array_fill(0, count($_POST['specialty']), '?'));
         $whereClauses[] = "T.specialty IN ($placeholders)";
-        $params[0] .= str_repeat("s", count($_POST['specialty'])); 
+        $params[0] .= str_repeat("s", count($_POST['specialty']));
         $params = array_merge($params, $_POST['specialty']);
     }
-    
+
+    // SQL Query with filters
     $sql = "SELECT U.userID, U.userName, U.profilePicture, U.userTypeID, T.specialty 
             FROM User U
             LEFT JOIN Trainer T ON U.userID = T.userID 
@@ -43,27 +44,30 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $stmt = mysqli_prepare($con, $sql);
 
+    if ($stmt) {
+        $params[0] .= "s";
+        $searchPattern = "%" . $searchQuery . "%";
+        array_push($params, $searchPattern);
 
-    $params[0] .= "s";  
-    $searchPattern = "%" . $searchQuery . "%";
-    array_push($params, $searchPattern);
+        // Bind parameters safely
+        mysqli_stmt_bind_param($stmt, ...$params);
+        mysqli_stmt_execute($stmt);
+        $result = mysqli_stmt_get_result($stmt);
 
-
-    mysqli_stmt_bind_param($stmt, $params[0], ...array_slice($params, 1));
-    mysqli_stmt_execute($stmt);
-    $result = mysqli_stmt_get_result($stmt);
-
-
-    $results = [];
-    while ($row = mysqli_fetch_assoc($result)) {
-        $results[] = $row;
+        // Fetch results
+        while ($row = mysqli_fetch_assoc($result)) {
+            $results[] = $row;
+        }
+        mysqli_stmt_close($stmt);
+    } else {
+        die("SQL error: " . mysqli_error($con));
     }
-    mysqli_stmt_close($stmt);   
 }
 
 // Closing the database connection
 mysqli_close($con);
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
