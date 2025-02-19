@@ -441,6 +441,33 @@ body.signup-page {
     color: #AA3509;
 }
 
+/* Trainer Specialty Filters Section */
+.specialty-checkboxes {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #6B2A67;
+    border-radius: 8px;
+    border: 1.5px solid #AA3509;
+}
+
+/* Trainer Specialty Title */
+.trainer-only-label {
+    color: #FFDD57;
+    font-weight: bold;
+    font-size: 16px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+/* Trainer Specialty Checkbox Labels */
+.specialty-checkboxes label {
+    display: block;
+    color: #FFF0BF;
+    font-size: 14px;
+    margin-left: 10px;
+}
+
 /*////////////////////////////////// GAME INVITE PAGE /////////////////////////////////////////*/
 
 /* Main layout for the Game Invite page */
@@ -713,103 +740,52 @@ body.signup-page {
 
 /*///////////////////////////////////// VIEW PROFILE PAGE /////////////////////////////////////////*/
 
-.profile-container {
-    width: 60%;
-    margin: 40px auto;
+/* Trainer Section */
+.trainer-section {
     background-color: #F0D57D;
-    padding: 20px;
+    padding: 15px;
+    margin-top: 20px;
     border-radius: 10px;
     border: 1.5px solid #AA3509;
 }
 
-.profile-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-}
-
-/* Profile image (on the left) */
-.profile-image {
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    margin-right: 20px;
-}
-
-/* Username and player type (aligned left next to image) */
-.profile-info {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    flex-grow: 1;
-    align-items: flex-start;
-}
-
-/* Ensure username and player type have the same color */
-.profile-info h2, .profile-info h3 {
-    margin: 0;
-    color: black;
-}
-
-.profile-info h2 {
-    font-size: 1.5rem;
-    margin-bottom: 0;
-}
-
-.profile-info h3 {
-    font-size: 1.2rem;
-    margin-top: 0;
-}
-
-/* Follow & Stats buttons (stacked on the right) */
-.profile-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    align-items: flex-end;
-}
-
-.follow-btn, .stats-btn {
-    background-color: #551144;
-    color: white;
-    padding: 10px;
-    border: 1.5px solid #AA3509;
-    border-radius: 5px;
-    cursor: pointer;
-    width: 150px;
-    text-align: center;
-    transition: background-color 0.3s;
-}
-
-.follow-btn:hover, .stats-btn:hover {
-    background-color: #FFF0BF;
-    color: #551144;
-}
-
-/* Bio & Info section layout (Bio on the left, Info on the right) */
-.profile-details {
-    display: flex;
+/* Grid layout for Trainer Details */
+.trainer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 20px;
 }
 
-/* Bio and Info section styling */
-.bio-section, .info-section {
-    width: 50%;
+/* Individual trainer info blocks */
+.trainer-item {
     background-color: #FFF0BF;
     padding: 15px;
     border-radius: 10px;
     border: 1.5px solid #AA3509;
 }
 
-/* Info section text (underline labels, normal text for values) */
-.info-section p {
-    text-decoration: underline;
+/* Trainer section headers */
+.trainer-section h2 {
+    color: #551144;
+    margin-bottom: 10px;
 }
 
-.info-section span {
+/* Trainer text */
+.trainer-item p {
+    color: #551144;
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+
+/* Social Media & Sign-Up Links */
+.trainer-item a {
+    color: #AA3509;
+    font-weight: bold;
     text-decoration: none;
-    font-weight: normal;
+}
+
+.trainer-item a:hover {
+    text-decoration: underline;
 }
 
 /*///////////////////// Add Court Page//////////////////////////////////////// */

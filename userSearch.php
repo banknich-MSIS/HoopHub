@@ -26,21 +26,36 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $userTypeID = ($userType == "trainer") ? 2 : 1;
 
     // Query to fetch users based on the search input and selected filters
-    $sql = "SELECT userID, userName, profilePicture, userTypeID FROM User 
-            WHERE userTypeID = ? AND userName LIKE ?";
+    $whereClauses = ["U.userTypeID = ?"];
+    $params = ["i", $userTypeID];
+    
+    if ($userTypeID == 2 && !empty($_POST['specialty'])) {
+        $placeholders = implode(',', array_fill(0, count($_POST['specialty']), '?'));
+        $whereClauses[] = "T.specialty IN ($placeholders)";
+        $params[0] .= str_repeat("s", count($_POST['specialty'])); 
+        $params = array_merge($params, $_POST['specialty']);
+    }
+    
+    $sql = "SELECT U.userID, U.userName, U.profilePicture, U.userTypeID, T.specialty 
+            FROM User U
+            LEFT JOIN Trainer T ON U.userID = T.userID 
+            WHERE " . implode(" AND ", $whereClauses) . " AND U.userName LIKE ?";
     
     $stmt = mysqli_prepare($con, $sql);
-    $searchPattern = "%" . $searchQuery . "%"; // Enables partial matching of usernames
-    mysqli_stmt_bind_param($stmt, "is", $userTypeID, $searchPattern);
+    $searchPattern = "%" . $searchQuery . "%"; 
+    array_push($params, $searchPattern); 
+    
+    $params[0] .= "s"; 
+    
+    mysqli_stmt_bind_param($stmt, ...$params);
     mysqli_stmt_execute($stmt);
     $result = mysqli_stmt_get_result($stmt);
-
-    // Storing search results in an array
+    
+    $results = []; 
     while ($row = mysqli_fetch_assoc($result)) {
         $results[] = $row;
     }
-
-    mysqli_stmt_close($stmt);
+    mysqli_stmt_close($stmt);    
 }
 
 // Closing the database connection
@@ -71,7 +86,7 @@ mysqli_close($con);
             <li><a href="gameInvite.php">Game Invite</a></li>
             <li><a href="friendsList.php">Friends List</a></li>
             <li><a href="viewProfile.php"><img src="Images\profileIcon.svg" alt="ProfileIcon" 
-            style="width: 50px; height: auto; position: absolute; top: 23px; right: 20px;"></a><li>
+            style="width: 50px; height: auto; position: absolute; top: 23px; right: 20px;"></a></li>
         </ul>
     </nav>
 </header>
@@ -91,9 +106,21 @@ mysqli_close($con);
             <!-- Filter section -->
             <div class="filters">
                 <h3>Filters</h3>
+
                 <!-- Role filter (Players or Trainers) -->
                 <label><input type="radio" name="role" value="player" <?php echo ($userType == "player") ? "checked" : ""; ?>> Players</label>
                 <label><input type="radio" name="role" value="trainer" <?php echo ($userType == "trainer") ? "checked" : ""; ?>> Trainers</label>
+
+                <!-- Trainer Specialty Filters (Always Visible) -->
+                <div class="specialty-checkboxes">
+                    <h4 class="trainer-only-label">Trainer Specialty (Only Applies to Trainers)</h4>
+                    <label><input type="checkbox" name="specialty[]" value="Skill Development" <?php echo (isset($_POST['specialty']) && in_array('Skill Development', $_POST['specialty'])) ? "checked" : ""; ?>> Skill Development</label>
+                    <label><input type="checkbox" name="specialty[]" value="Strength and Conditioning" <?php echo (isset($_POST['specialty']) && in_array('Strength and Conditioning', $_POST['specialty'])) ? "checked" : ""; ?>> Strength and Conditioning</label>
+                    <label><input type="checkbox" name="specialty[]" value="Position-Specific Training" <?php echo (isset($_POST['specialty']) && in_array('Position-Specific Training', $_POST['specialty'])) ? "checked" : ""; ?>> Position-Specific Training</label>
+                    <label><input type="checkbox" name="specialty[]" value="Rehabilitation and Injury Prevention" <?php echo (isset($_POST['specialty']) && in_array('Rehabilitation and Injury Prevention', $_POST['specialty'])) ? "checked" : ""; ?>> Rehabilitation and Injury Prevention</label>
+                    <label><input type="checkbox" name="specialty[]" value="Youth Development" <?php echo (isset($_POST['specialty']) && in_array('Youth Development', $_POST['specialty'])) ? "checked" : ""; ?>> Youth Development</label>
+                    <label><input type="checkbox" name="specialty[]" value="Shooting Coaching" <?php echo (isset($_POST['specialty']) && in_array('Shooting Coaching', $_POST['specialty'])) ? "checked" : ""; ?>> Shooting Coaching</label>
+                </div>
             </div>
 
             <!-- Search results section -->
@@ -114,7 +141,17 @@ mysqli_close($con);
                                         </a>
                                     </p>
                                     <!-- Display user type (Player or Trainer) -->
-                                    <p class='user-type'><?php echo ($user["userTypeID"] == 1) ? "Player" : "Trainer"; ?></p>
+                                    <p class='user-type'>
+                                        <?php 
+                                             if ($user["userTypeID"] == 1) {
+                                                echo "Player";
+                                            } elseif ($user["userTypeID"] == 2) {
+                                                echo "Trainer - " . htmlspecialchars($user["specialty"]);
+                                            } else {
+                                                echo "Trainer";
+                                            }
+                                        ?>
+                                    </p>
                                 </div>
                             </div>
                         <?php endforeach; ?>

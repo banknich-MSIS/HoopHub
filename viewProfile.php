@@ -56,13 +56,21 @@ if (!$con) {
 }
 
 // Fetch user details
-$sql = "SELECT userName, firstName, lastName, userTypeID, userBio, profilePicture, dateOfBirth FROM User WHERE userID = ?";
+$sql = "SELECT U.userName, U.firstName, U.lastName, U.userTypeID, 
+               U.userBio, U.profilePicture, U.dateOfBirth, 
+               T.specialty, T.experienceYears, T.background, T.availability, 
+               T.hourlyRate, T.socialMediaLinks
+        FROM User U
+        LEFT JOIN Trainer T ON U.userID = T.userID
+        WHERE U.userID = ?";
+
 $stmt = mysqli_prepare($con, $sql);
 mysqli_stmt_bind_param($stmt, "i", $userID);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 $user = mysqli_fetch_assoc($result);
 mysqli_stmt_close($stmt);
+
 
 if (!$user) {
     die("Error: User not found.");
@@ -186,7 +194,41 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
             <p><strong>Date of Birth:</strong> <span><?php echo htmlspecialchars($user["dateOfBirth"] ?? "N/A"); ?></span></p>
         </div>
     </div>
+
+    <!-- Trainer Section (Only Visible If User is a Trainer) -->
+    <?php if ($user["userTypeID"] == 2): ?>
+        <div class="trainer-section">
+            <h2>Trainer Details</h2>
+            <div class="trainer-grid">
+                <div class="trainer-item">
+                    <p><strong>Specialty:</strong> <span><?php echo htmlspecialchars($user["specialty"] ?? "N/A"); ?></span></p>
+                    <p><strong>Experience:</strong> <span><?php echo htmlspecialchars($user["experienceYears"] ?? "N/A"); ?> years</span></p>
+                    <p><strong>Hourly Rate:</strong> <span>$<?php echo htmlspecialchars($user["hourlyRate"] ?? "N/A"); ?>/hour</span></p>
+                </div>
+                <div class="trainer-item">
+                    <p><strong>Background:</strong></p>
+                    <p><?php echo nl2br(htmlspecialchars($user["background"] ?? "N/A")); ?></p>
+                </div>
+                <div class="trainer-item">
+                    <p><strong>Availability:</strong></p>
+                    <p><?php echo nl2br(htmlspecialchars($user["availability"] ?? "N/A")); ?></p>
+                </div>
+                <div class="trainer-item">
+                    <?php if (!empty($user["socialMediaLinks"])): ?>
+                        <p><strong>Social Media:</strong></p>
+                        <p><a href="<?php echo htmlspecialchars($user["socialMediaLinks"]); ?>" target="_blank">
+                            <?php echo htmlspecialchars($user["socialMediaLinks"]); ?>
+                        </a></p>
+                    <?php endif; ?>
+                    <p><strong>Book a Session:</strong></p>
+                    <p><a href="sessionSignup.php?trainerID=<?php echo $userID; ?>" class="signup-link">Sign Up Here</a></p>
+                </div>
+            </div>
+        </div>
+    <?php endif; ?>
+
 </div>
+
 
 </body>
 </html>
