@@ -5,7 +5,7 @@ if (!isset($_SESSION['user'])) {
     exit();
 }
 
-// Connecting to the Team 44 database
+// Connecting to the database
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
 if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
@@ -21,6 +21,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $userType = isset($_POST["role"]) ? trim($_POST["role"]) : "player";
     $userTypeID = ($userType == "trainer") ? 2 : 1;
 
+    // Debugging: Check POST Data
+    echo "<pre>";
+    print_r($_POST);
+    echo "</pre>";
+
     // Query setup
     $whereClauses = ["U.userTypeID = ?"];
     $params = ["i", $userTypeID];
@@ -29,6 +34,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($userTypeID == 2 && !empty($_POST['specialty'])) {
         $specialtyCount = count($_POST['specialty']);
         $placeholders = implode(',', array_fill(0, $specialtyCount, '?'));
+
+        // Use EXISTS instead of IN
         $whereClauses[] = "EXISTS (
             SELECT 1 FROM Trainer T2 WHERE T2.userID = U.userID AND T2.specialty IN ($placeholders)
         )";
@@ -39,9 +46,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     }
 
-    // SQL Query with GROUP_CONCAT for Multiple Specialties
+    // Final SQL Query
     $sql = "SELECT U.userID, U.userName, U.profilePicture, U.userTypeID, 
-            GROUP_CONCAT(T.specialty SEPARATOR ', ') AS specialty 
+            GROUP_CONCAT(DISTINCT T.specialty SEPARATOR ', ') AS specialty
             FROM User U
             LEFT JOIN Trainer T ON U.userID = T.userID 
             WHERE " . implode(" AND ", $whereClauses) . " 
@@ -52,7 +59,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($stmt = mysqli_prepare($con, $sql)) {
         $params[0] .= "s";  // Add search query type
         $searchPattern = "%" . $searchQuery . "%";
-        $params[] = &$searchPattern; // Use reference for binding
+        $params[] = &$searchPattern;
 
         // Use call_user_func_array() to dynamically bind parameters
         $bindParams = [];
