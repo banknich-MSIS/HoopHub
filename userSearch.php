@@ -11,63 +11,60 @@ if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
 
-// Creating some initial variables
-$searchQuery = ""; // Stores the search input from the user
-$userType = "player"; // Default filter is "player"
-$results = []; // This array will store the search results
+// Initial variables
+$searchQuery = "";
+$userType = "player";
+$results = [];
 
-// Checking if the form has been submitted
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // Getting the search query and filters from the form
     $searchQuery = isset($_POST["searchQuery"]) ? trim($_POST["searchQuery"]) : "";
     $userType = isset($_POST["role"]) ? trim($_POST["role"]) : "player";
-
-    // Convert user type to ID (1 = player, 2 = trainer)
     $userTypeID = ($userType == "trainer") ? 2 : 1;
 
-    // Query to fetch users based on the search input and selected filters
+    // Query setup
     $whereClauses = ["U.userTypeID = ?"];
     $params = ["i", $userTypeID];
 
+    // Specialty Filter for Trainers
     if ($userTypeID == 2 && !empty($_POST['specialty'])) {
-        $placeholders = implode(',', array_fill(0, count($_POST['specialty']), '?'));
+        $specialtyCount = count($_POST['specialty']);
+        $placeholders = implode(',', array_fill(0, $specialtyCount, '?'));
         $whereClauses[] = "T.specialty IN ($placeholders)";
-        $params[0] .= str_repeat("s", count($_POST['specialty']));
-        $params = array_merge($params, $_POST['specialty']);
+
+        $params[0] .= str_repeat("s", $specialtyCount);
+        foreach ($_POST['specialty'] as $specialty) {
+            $params[] = $specialty;
+        }
     }
 
-    // SQL Query with filters
+    // SQL Query
     $sql = "SELECT U.userID, U.userName, U.profilePicture, U.userTypeID, T.specialty 
             FROM User U
             LEFT JOIN Trainer T ON U.userID = T.userID 
             WHERE " . implode(" AND ", $whereClauses) . " AND U.userName LIKE ?";
 
-    $stmt = mysqli_prepare($con, $sql);
-
-    if ($stmt) {
-        $params[0] .= "s";
+    // Prepare & Execute Query
+    if ($stmt = mysqli_prepare($con, $sql)) {
+        $params[0] .= "s";  // Add search query type
         $searchPattern = "%" . $searchQuery . "%";
-        array_push($params, $searchPattern);
+        $params[] = $searchPattern;
 
-        // Bind parameters safely
         mysqli_stmt_bind_param($stmt, ...$params);
         mysqli_stmt_execute($stmt);
         $result = mysqli_stmt_get_result($stmt);
 
-        // Fetch results
         while ($row = mysqli_fetch_assoc($result)) {
             $results[] = $row;
         }
         mysqli_stmt_close($stmt);
     } else {
-        die("SQL error: " . mysqli_error($con));
+        die("SQL Error: " . mysqli_error($con));
     }
 }
 
-// Closing the database connection
+// Close DB Connection
 mysqli_close($con);
 ?>
-
 
 <!DOCTYPE html>
 <html lang="en">
