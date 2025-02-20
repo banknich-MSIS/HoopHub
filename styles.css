@@ -46,13 +46,16 @@
 }
 
 
-/*////////////////////////////////// NAVBAR STYLING /////////////////////////////////////////*/
+/*////////////////////////////////// NAVBAR & PAGE STYLING /////////////////////////////////////////*/
 
-body {
-    font-family: Arial, sans-serif;
+
+html, body {
+    height: 100%;
     margin: 0;
-    padding: 0;
-    background-color: #FFF0BF; /* Updated background color */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #FFF0BF; /* Set your page background */
 }
 
 header {
@@ -212,6 +215,8 @@ h1, h2 {
 }
 
 footer {
+    position:absolute;
+    bottom:0;
     background-color: #551144; /* Updated background color */
     color: #FFF0BF; /* Updated text color */
     text-align: center;
@@ -241,7 +246,7 @@ footer {
 }
 
 .login-container button {
-    width: 100%;
+    width: 95%;
     padding: 10px;
     background-color: #F0D57D;
     color: #AA3509;
