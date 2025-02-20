@@ -46,16 +46,13 @@
 }
 
 
-/*////////////////////////////////// NAVBAR & PAGE STYLING /////////////////////////////////////////*/
+/*////////////////////////////////// NAVBAR STYLING /////////////////////////////////////////*/
 
-
-html, body {
-    height: 100%;
+body {
+    font-family: Arial, sans-serif;
     margin: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #FFF0BF; /* Set your page background */
+    padding: 0;
+    background-color: #FFF0BF; /* Updated background color */
 }
 
 header {
