@@ -109,37 +109,37 @@ mysqli_close($con);
     <h1>Friends List</h1>
 
     <div class="results">
-        <h3>Your Friends</h3>
-        <div id="resultsContainer">
-            <?php if (!empty($friends)): ?>
-                <?php foreach ($friends as $friend): ?>
-                    <div class="user-result">
-                        <!-- Profile picture -->
-                        <img src="<?php echo htmlspecialchars($friend['profilePicture']); ?>" alt="Profile" class="profile-pic">
+    <h3>Your Friends</h3>
+    <div id="resultsContainer">
+        <?php if (!empty($friends)): ?>
+            <?php foreach ($friends as $friend): ?>
+                <div class="user-result">
+                    <!-- Profile picture (replace with preset user icon) -->
+                    <img src="Images/profileIcon.svg" alt="Profile" class="profile-pic">
 
-                        <!-- User info section -->
-                        <div class="user-info">
-                            <p class="username">
-                                <a href="viewProfile.php?userID=<?php echo $friend['userID']; ?>">
-                                    <?php echo htmlspecialchars($friend['userName']); ?>
-                                </a>
-                            </p>
-                            <p class="user-status">
-                                <span class="status-circle online"></span> Online
-                            </p>
-                        </div>
-
-                        <!-- Remove Friend button (aligned all the way to the right) -->
-                        <div class="user-actions">
-                            <button class="remove-friend-btn" onclick="confirmRemove(<?php echo $friend['userID']; ?>)">Remove Friend</button>
-                        </div>
+                    <!-- User info section -->
+                    <div class="user-info">
+                        <p class="username">
+                            <a href="viewProfile.php?userID=<?php echo $friend['userID']; ?>">
+                                <?php echo htmlspecialchars($friend['userName']); ?>
+                            </a>
+                        </p>
+                        <p class="user-status">
+                            <span class="status-circle online"></span> Online
+                        </p>
                     </div>
-                <?php endforeach; ?>
-            <?php else: ?>
-                <p>You have no friends added yet.</p>
-            <?php endif; ?>
-        </div>
+
+                    <!-- Remove Friend button (aligned all the way to the right) -->
+                    <div class="user-actions">
+                        <button class="remove-friend-btn" onclick="confirmRemove(<?php echo $friend['userID']; ?>)">Remove Friend</button>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p>You have no friends added yet.</p>
+        <?php endif; ?>
     </div>
+</div>
 </main>
 
 <!-- This is the popup if you try to remove a friend -->
