@@ -255,8 +255,8 @@ footer {
     padding: 10px;
     font-weight: bold;
     margin:10px auto;
-    background-color: #F0D57D;
-    color: #AA3509;
+    background-color: #551144;
+    color: #FFF0BF;
     border: solid 1px;
     border-radius: 4px;
     cursor: pointer;
@@ -264,7 +264,7 @@ footer {
 }
 
 .login-container button:hover {
-    background-color: #F0D57D;
+    background-color: #6a1e4b;
 }
 
 .separator {
