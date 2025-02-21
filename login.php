@@ -75,6 +75,8 @@ $conn->close();
     <header>
         <h1>Hoop Hub Login</h1>
     </header>
+    <h2>Thank you for choosing Hoop Hub!</h2>
+    <h3>Please Login or Sign Up to Continue</h3>
     <div class="login-container">
         <?php if (!empty($error)) echo "<p style='color:red;'>$error</p>"; ?>
         <form action="login.php" method="POST">
