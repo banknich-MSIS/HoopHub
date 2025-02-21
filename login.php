@@ -53,11 +53,22 @@ $conn->close();
             height: 100vh;
         }
 
+        header {
+            text-align: center;
+            padding: 20px;
+            background-color: #F0D57D;
+            color: white;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
         /* Login Container */
         .login-container {
             background: white;
             padding: 30px;
-            border-radius: 10px;
+            border: 1px solid #AA3509;
             box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
             text-align: center;
             width: 300px;
