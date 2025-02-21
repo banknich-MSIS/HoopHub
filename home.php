@@ -52,15 +52,15 @@ if (!isset($_SESSION['user'])) {
         <section class="taskSuggestions" id="section2">
     <div class="task-item">
         <img src="Images/pingIcon.svg" class="task-icon">
-        <button class="taskSuggBtn" onclick="location.href='courtSearch.php'">Find Courts Near You <span class="arrow"></span></button>
+        <button class="taskSuggBtn" onclick="location.href='courtSearch.php'">Find Courts Near You &rarr;</button>
     </div>
     <div class="task-item">
         <img src="Images/connectIcon.svg" class="task-icon">
-        <button class="taskSuggBtn" onclick="location.href='userSearch.php'">Connect With Others <span class="arrow"></span></button>
+        <button class="taskSuggBtn" onclick="location.href='userSearch.php'">Connect With Others &rarr;</button>
     </div>
     <div class="task-item">
         <img src="Images/statsIcon.svg" class="task-icon">
-        <button class="taskSuggBtn" onclick="location.href='newStat.php'">Record Game Stats <span class="arrow"></span></button>
+        <button class="taskSuggBtn" onclick="location.href='newStat.php'">Record Game Stats &rarr;</button>
     </div>
 </section>
 

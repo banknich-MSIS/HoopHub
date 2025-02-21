@@ -41,25 +41,6 @@
     background-color: #6a1e4b;
 }
 
-.arrow {
-    display: inline-block;
-    width: 20px; /* Width of the arrow's tail */
-    height: 4px; /* Height of the arrow's shaft */
-    background-color: #FFF0BF;
-    position: relative;
-    margin-left: 10px;
-    transform: rotate(45deg);
-}
-
-.arrow::before {
-    position: absolute;
-    width: 20px;
-    height: 4px;
-    margin-left: 10px;
-    position: relative;
-    background-color: #FFF0BF;
-    transform:rotate(-45deg);
-}
 
 /*////////////////////////////////// NAVBAR STYLING /////////////////////////////////////////*/
 
