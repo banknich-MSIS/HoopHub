@@ -60,6 +60,8 @@ header {
     color: #FFF0BF; /* Updated text color */
     padding: 1rem 0;
     text-align: center;
+    position: absolute;
+    top: 0;
     width: 100%;
 }
 
@@ -231,7 +233,7 @@ footer {
     padding: 20px;
     border: 2px solid #AA3509;
     border-radius:10px;
-    margin-bottom:250px;
+    margin-bottom:450px;
     text-align: center;
     width: 400px;
 }
@@ -322,35 +324,24 @@ body.signup-page {
     justify-content: center;
     align-items: center;
     height: 100vh;
-    margin: 50px;
 }
 
-/* Sign-up container styling */
 .signup-container {
-    background-color: #F0D57D; /* Updated background color */
+    background: #FFF0BF;
     padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    width: 300px;
+    border: 2px solid #AA3509;
+    border-radius:10px;
+    margin-bottom:450px;
     text-align: center;
-    border: 4px solid #AA3509; /* Added trim around the box */
-    display: flex;
-    flex-direction: column;
-    align-items: center; /* Ensures content is centered */
+    width: 400px;
 }
 
-/* Form input styling */
-.signup-container input, 
-.signup-container textarea {
-    width: 100%;
+.signup-container input {
+    width: 85%;
+    margin:10px auto;
     padding: 10px;
-    margin: 10px 0;
-    border: 2px solid #AA3509; /* Border color */
+    border: 1px solid #AA3509;
     border-radius: 4px;
-    box-sizing: border-box;
-    font-size: 1em;
-    color: #551144; /* Text color */
-    background-color: #F0D57D; /* Input background color */
 }
 
 .signup-container input::placeholder, 
@@ -360,28 +351,29 @@ body.signup-page {
 }
 
 /* Button styling */
+
 .signup-container button {
-    width: 100%;
+    width: 95%;
     padding: 10px;
-    background-color: #AA3509; /* Button background color */
-    color: #fff; /* Button text color */
-    border: none;
+    font-weight: bold;
+    margin:10px auto;
+    background-color: #551144;
+    color: #FFF0BF;
+    border: solid 1px;
     border-radius: 4px;
     cursor: pointer;
-    font-size: 1em;
-    margin-top: 20px; /* Space above the button */
-    transition: background-color 0.3s;
-}
+    font-size: 16px;
+} 
 
 .signup-container button:hover {
-    background-color: #882B07; /* Darker shade on hover */
+    background-color: #6a1e4b;
 }
 
 /* Link styling */
 .signup-container a {
     display: block;
     margin-top: 10px;
-    color: #007bff;
+    color: #AA3509;
     text-decoration: none;
 }
 
