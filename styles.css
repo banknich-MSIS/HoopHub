@@ -4,14 +4,6 @@
     position: absolute;
     top: 20px;
     left: 20px;
-    background-color: none;
-}
-
-.userAccountBtn{
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    background-color: none;
 }
 
 .taskSuggestions {
@@ -299,7 +291,6 @@ footer {
 
 a {
     display: inline-block;
-    margin-top: 10px;
     color: #AA3509;
     text-decoration: none;
     font-weight: bold;
