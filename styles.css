@@ -66,6 +66,12 @@ header {
     left: 20px;
 }
 
+.userAccountBtn{
+    position:absolute;
+    top:20px;
+    right:20px;
+}
+
 nav ul {
     list-style: none;
     padding: 5px;

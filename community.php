@@ -15,8 +15,6 @@ if (!isset($_SESSION['user'])) {
     <title>Community</title>
     <link rel="icon" type="image/x-icon" href="Images\HoopHubLogo.PNG">
     <link href="styles.css" rel="stylesheet">
-    <!-- Google Platform Library -->
-    <script src="https://apis.google.com/js/platform.js" async defer></script>
     <script>
       function onSignIn(googleUser) {
         var profile = googleUser.getBasicProfile();
@@ -72,9 +70,6 @@ if (!isset($_SESSION['user'])) {
                 Find local courts, connect with players, and take your basketball experience to the next level!
             </h2>
         </div>
-    </div>
-    <!-- Google Sign-In button -->
-    <div class="g-signin2" data-onsuccess="onSignIn"></div>
 </div>
 <footer> 
         <p>© 2024 Hoop Hub</p>
