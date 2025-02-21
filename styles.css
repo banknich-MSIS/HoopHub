@@ -391,6 +391,26 @@ body.signup-page {
     text-decoration: underline;
 }
 
+.dob-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin: 10px auto;
+}
+
+.dob-container p.signup-page {
+    margin-right: 10px;
+    font-weight: bold;
+    color: #551144; /* Same as existing color */
+}
+
+.dob-container input[type="date"] {
+    width: 85%;
+    padding: 10px;
+    border: 1px solid #AA3509;
+    border-radius: 4px;
+}
+
 
 /*////////////////////////////////// COURT SEARCH PAGE /////////////////////////////////////////*/
 

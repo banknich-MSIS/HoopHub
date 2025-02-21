@@ -90,8 +90,12 @@ $conn->close();
             <input type="email" name="email" placeholder="Email" required>
             <input type="password" name="password" placeholder="Password" required>
             <input type="text" name="phoneNumber" placeholder="Phone Number" required>
-            <p class="signup-page">Date of Birth</p>
-            <input type="date" name="dateOfBirth" required>
+            
+            <div class="dob-container">
+                <p class="signup-page">Date of Birth</p>
+                <input type="date" name="dateOfBirth" required>
+            </div>
+            
             <textarea name="userBio" placeholder="Bio (Optional)" rows="3"></textarea>
             <button type="submit" name="register">Sign Up</button>
         </form>
