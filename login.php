@@ -83,10 +83,10 @@ $conn->close();
 
         input {
             padding: 10px;
-            border: 1px solid #ccc;
+            border: 1px solid;
             border-radius: 5px;
             font-size: 16px;
-            width: 100%;
+            width: 90%;
         }
 
         .separator {
