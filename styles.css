@@ -2,8 +2,14 @@
 
 .hoopHubBtn{
     position: absolute;
-    padding-top: 20px;
-    padding-left: 20px;
+    top: 20px;
+    left: 20px;
+}
+
+.userAccountBtn{
+    position: absolute;
+    top: 20px;
+    right: 20px;
 }
 
 .taskSuggestions {
