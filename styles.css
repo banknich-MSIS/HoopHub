@@ -430,6 +430,7 @@ body.signup-page {
     border: 2px solid #AA3509;
     position: relative;
 }
+
 .add-court-btn {
     position: absolute;
     bottom: 20px;
@@ -484,14 +485,14 @@ body.signup-page {
 }
 
 /* Styling for the search bar */
-.search-container {
+.search-container {       /* also used for court search */
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 10px auto;
     width: 50%;
     background-color: #F0D57D; 
-    border-radius: 20px;
+    border-radius: 10px;
     border: 2px solid #AA3509;
 }
 

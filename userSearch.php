@@ -121,7 +121,7 @@ mysqli_close($con);
         <div class="search-container">
             <input type="text" name="searchQuery" id="searchInput" placeholder="Search For Other Users" 
                 value="<?php echo htmlspecialchars($searchQuery); ?>">
-            <button type="submit">🔍</button>
+            <button type="submit"><img src="Images/search.png" alt="searchIcon" style="width: 20px; height: 20px"></button>
         </div>
 
         <div class="search-wrapper">
