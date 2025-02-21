@@ -66,12 +66,12 @@ $conn->close();
 
         /* Login Container */
         .login-container {
-            background: white;
+            background: #FFF0BF;
             padding: 30px;
             border: 1px solid #AA3509;
-            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            box-shadow: 0px 0px 10px #AA3509;
             text-align: center;
-            width: 300px;
+            width: 400px;
         }
 
         /* Form Styling */
