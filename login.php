@@ -81,14 +81,6 @@ $conn->close();
             gap: 10px;
         }
 
-        input {
-            padding: 10px;
-            border: 1px solid;
-            border-radius: 5px;
-            font-size: 16px;
-            width: 90%;
-        }
-
         .separator {
             margin: 15px 0;
             font-size: 14px;
