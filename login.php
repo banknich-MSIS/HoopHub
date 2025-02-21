@@ -55,7 +55,6 @@ $conn->close();
 
         header {
             text-align: center;
-            padding: 20px;
             background-color: #F0D57D;
             color: white;
             width: 100%;
@@ -73,11 +72,10 @@ $conn->close();
 </head>
 <body>
     <header>
-        <h1>Hoop Hub Login</h1>
+        <h1>Thank You for Choosing Hoop Hub!</h1>
     </header>
     <div class=login-welcome-text>
-    <h2>Thank you for choosing Hoop Hub!</h2>
-    <h3>Please Login or Sign Up to Continue</h3>
+    <h2>Please Login or Sign Up to Continue.</h2>
     </div>
     <div class="login-container">
         <?php if (!empty($error)) echo "<p style='color:red;'>$error</p>"; ?>
