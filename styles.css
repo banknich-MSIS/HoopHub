@@ -4,12 +4,14 @@
     position: absolute;
     top: 20px;
     left: 20px;
+    background-color: none;
 }
 
 .userAccountBtn{
     position: absolute;
     top: 20px;
     right: 20px;
+    background-color: none;
 }
 
 .taskSuggestions {
@@ -98,25 +100,20 @@ nav ul {
 }
 
 nav ul li {
-    margin: 0 1rem;
+    margin-right: 70px;
 }
 
 nav ul li a {
     color: #AA3509; /* Updated text color */
     font-size: 22px;
     font-weight:bold;
-    text-decoration: none;
-    padding: 0.5rem 1rem;
-    background-color: #F0D57D; /* Updated background color */
-    border-radius: 0px;
     width: auto;
     height: auto;
-    transition: background-color 0.3s;
 }
 
 nav ul li a img {
     width: 50px;
-    height: auto;
+    height: 50px;
 }
 
 /* Media query to adjust the font size on narrower screens */
