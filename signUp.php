@@ -96,8 +96,9 @@ $conn->close();
             <button type="submit" name="register">Sign Up</button>
         </form>
         <div class="separator">
-        <a href="login.php">Already have an account? Login</a>
+            <span>Already have an account?</span>
         </div>
+        <a href="login.php">Login</a>
     </div>
     <footer>
         <p>© 2024 Hoop Hub</p>
