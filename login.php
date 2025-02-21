@@ -88,25 +88,13 @@ $conn->close();
             font-size: 16px;
             width: 100%;
         }
-        button {
-            background-color: #007BFF;
-            color: white;
-            border: 1px solid #AA3509;
-            padding: 10px;
-            font-size: 16px;
-            cursor: pointer;
-            border-radius: 5px;
-        }
-        button:hover {
-            background-color: #0056b3;
-        }
 
         .separator {
             margin: 15px 0;
             font-size: 14px;
         }
         a {
-            color: #007BFF;
+            color: #AA3509;
             text-decoration: none;
         }
 
