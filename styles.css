@@ -343,6 +343,14 @@ body.signup-page {
     border-radius: 4px;
 }
 
+.signup-container textarea {
+    width: 85%;
+    margin:10px auto;
+    padding: 10px;
+    border: 1px solid #AA3509;
+    border-radius: 4px;
+}
+
 .signup-container button {
     width: 95%;
     padding: 10px;
@@ -371,6 +379,12 @@ body.signup-page {
     margin: 0 10px;
     font-size: 16px;
     color: #AA3509;
+}
+
+.signup-container a{
+    color: #AA3509;
+    text-decoration: none;
+    margin:0;
 }
 
 .signup-container a:hover {
