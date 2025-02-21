@@ -22,7 +22,7 @@ if (!isset($_SESSION['user'])) {
             <ul>
                 <li>
                     <a href="home.php">
-                        <img src="Images/HoopHubLogo.PNG" alt="HoopHub Logo" style="position: absolute; top: 20px; left: 20px;">
+                        <img src="Images/HoopHubLogo.PNG" alt="HoopHub Logo">
                     </a>
                 </li>
                 <li><a href="aboutUs.php">About Us</a></li>
@@ -30,7 +30,7 @@ if (!isset($_SESSION['user'])) {
                 <li><a href="home.php">Hoop Hub Home</a></li>
                 <li>
                     <a href="viewProfile.php">
-                        <img src="Images/profileIcon.svg" alt="Profile Icon" style="position: absolute; top: 20px; right: 20px;">
+                        <img src="Images/profileIcon.svg" alt="Profile Icon">
                     </a>
                 </li>
             </ul>

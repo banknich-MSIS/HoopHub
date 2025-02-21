@@ -35,7 +35,7 @@ if (!isset($_SESSION['user'])) {
             <div class="userAccountBtn">
                 <li>
                     <a href="viewProfile.php">
-                        <img src="Images/profileIcon.svg" alt="Profile Icon" style="position: absolute; top: 20px; right: 20px;">
+                        <img src="Images/profileIcon.svg" alt="Profile Icon">
                     </a>
                 </li>
             </div>

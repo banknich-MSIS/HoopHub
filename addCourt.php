@@ -142,7 +142,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <div class="userAccountBtn">
                 <li>
                     <a href="viewProfile.php">
-                        <img src="Images/profileIcon.svg" alt="Profile Icon" style="position: absolute; top: 20px; right: 20px;">
+                    <img src="Images/profileIcon.svg" alt="Profile Icon">
                     </a>
                 </li>
             </div>
