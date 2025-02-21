@@ -136,23 +136,29 @@ mysqli_close($con);
     <link href="styles.css" rel="stylesheet">
 </head>
 <body>
-<header>
+    <header>
         <nav>
             <ul>
+            <div class="hoopHubBtn">
                 <li>
                     <a href="home.php">
-                        <img src="Images/HoopHubLogo.PNG" alt="HoopHub Logo" style="position: absolute; top: 20px; left: 20px;">
+                        <img src="Images/HoopHubLogo.PNG" alt="HoopHub Logo">
                     </a>
                 </li>
+            </div>
                 <li><a href="courtSearch.php">Find Courts</a></li>
                 <li><a href="community.php">Community</a></li>
                 <li><a href="userSearch.php">User Search</a></li>
                 <li><a href="aboutUs.php">About Us</a></li>
+                <li><a href="gameInvite.php">Game Invite</a></li>
+                <li><a href="friendsList.php">Friends List</a></li>
+            <div class="userAccountBtn">
                 <li>
                     <a href="viewProfile.php">
                         <img src="Images/profileIcon.svg" alt="Profile Icon" style="position: absolute; top: 20px; right: 20px;">
                     </a>
                 </li>
+            </div>
             </ul>
         </nav>
     </header>

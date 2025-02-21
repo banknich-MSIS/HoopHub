@@ -123,24 +123,32 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 </head>
 <body>
 
-<!-- Header with navbar -->
-<header id="main-header">
-    <nav>
-        <ul>
-            <li>
-                <a href="home.php">
-                    <img src="Images/HoopHubLogo.PNG" alt="Logo" style="width: 50px; height: auto; position: absolute; top: 15px; left: 15px;">
-                </a>
-            </li>
-            <li><a href="courtSearch.php">Find Courts</a></li>
-            <li><a href="community.php">Community</a></li>
-            <li><a href="userSearch.php">User Search</a></li>
-            <li><a href="aboutUs.php">About Us</a></li>
-            <li><a href="viewProfile.php"><img src="Images\profileIcon.svg" alt="ProfileIcon" 
-            style="width: 50px; height: auto; position: absolute; top: 23px; right: 20px;"></a><li>
-        </ul>
-    </nav>
-</header>
+    <header>
+        <nav>
+            <ul>
+            <div class="hoopHubBtn">
+                <li>
+                    <a href="home.php">
+                        <img src="Images/HoopHubLogo.PNG" alt="HoopHub Logo">
+                    </a>
+                </li>
+            </div>
+                <li><a href="courtSearch.php">Find Courts</a></li>
+                <li><a href="community.php">Community</a></li>
+                <li><a href="userSearch.php">User Search</a></li>
+                <li><a href="aboutUs.php">About Us</a></li>
+                <li><a href="gameInvite.php">Game Invite</a></li>
+                <li><a href="friendsList.php">Friends List</a></li>
+            <div class="userAccountBtn">
+                <li>
+                    <a href="viewProfile.php">
+                        <img src="Images/profileIcon.svg" alt="Profile Icon" style="position: absolute; top: 20px; right: 20px;">
+                    </a>
+                </li>
+            </div>
+            </ul>
+        </nav>
+    </header>
 
 <!-- Main content area: Form for adding a court -->
 <main>

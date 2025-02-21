@@ -17,7 +17,7 @@ if (!isset($_SESSION['user'])) {
 </head>
 <body>
 
-<header>
+    <header>
         <nav>
             <ul>
                 <li>
