@@ -63,17 +63,6 @@ $conn->close();
             top: 0;
             left: 0;
         }
-
-        /* Login Container */
-        .login-container {
-            background: #FFF0BF;
-            padding: 30px;
-            border: 1px solid #AA3509;
-            box-shadow: 0px 0px 10px #AA3509;
-            text-align: center;
-            width: 400px;
-        }
-
         /* Form Styling */
         form {
             display: flex;
