@@ -1,48 +1,43 @@
-
 /*////////////////////////////////// HOME PAGE - TASK SUGGESTION SECTION /////////////////////////////////////////*/
 
-/* General styling for the section */
 .taskSuggestions {
     display: flex;
-    justify-content: space-between; /* Distributes items evenly across the container */
+    justify-content: space-between;
     align-items: center;
     padding: 80px;
-    padding-bottom:125px;
-    padding-top:125px;
+    padding-bottom: 200px;
+    padding-top: 200px;
     margin-top: 20px;
-    background-color: #FFB481; /* Set background color of the section */
-    border-radius: 10px; /* Optional: to add rounded corners to the section */
+    margin-bottom: 20px;
+    background-color: #FFB481;
+    border-radius: 10px;
 }
 
-/* Styling for each task item */
 .task-item {
-    text-align: center; /* Centers the icon and button within each item */
-    width: 30%; /* Each item will take up 30% of the available width */
+    text-align: center;
+    width: 30%;
 }
 
-/* Styling for the icons */
 .task-icon {
-    width: 250px; /* Sets the size of the icons */
-    height: 250px; /* Ensures the icons have a uniform height */
-    margin-bottom: 10px; /* Adds space between the icon and the button */
+    width: 250px;
+    height: 250px;
+    margin-bottom: 10px;
 }
 
-/* Styling for the buttons */
 .taskSuggBtn {
-    background-color: #551144; /* Set button background color */
+    background-color: #551144;
     font-size: 24px;
-    color: #FFF0BF; /* Set button text color */
+    color: #FFF0BF;
     padding: 10px 20px;
     border: none;
     border-radius: 5px;
     cursor: pointer;
-    width: 100%; /* Makes buttons fill the width of their container */
-    box-sizing: border-box; /* Ensures padding is included in width */
+    width: 100%;
+    box-sizing: border-box;
 }
 
-/* Optional: Change button hover state for better UX */
 .taskSuggBtn:hover {
-    background-color: #6a1e4b; /* Slightly lighter shade of the button color on hover */
+    background-color: #6a1e4b;
 }
 
 
@@ -211,13 +206,11 @@ h1, h2 {
 
 footer {
     position:absolute;
-    bottom:0;
     background-color: #551144; /* Updated background color */
     color: #FFF0BF; /* Updated text color */
     text-align: center;
     padding: 1rem 0;
     width: 100%;
-    bottom: 0;
 }
 
 
