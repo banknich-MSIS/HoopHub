@@ -1,5 +1,11 @@
 /*////////////////////////////////// HOME PAGE - TASK SUGGESTION SECTION /////////////////////////////////////////*/
 
+.hoopHubBtn{
+    position: absolute;
+    padding-top: 20px;
+    padding-left: 20px;
+}
+
 .taskSuggestions {
     display: flex;
     justify-content: space-between;
