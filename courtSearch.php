@@ -108,7 +108,6 @@ mysqli_close($con);
         <button class="add-court-btn" onclick="location.href='addCourt.php'">Add a Court</button>
     </div>
 </main>
-
 <footer>
     <p>© 2024 Hoop Hub</p>
 </footer>
