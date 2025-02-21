@@ -221,6 +221,10 @@ footer {
 
 
 /*////////////////////////////////// LOGIN PAGE /////////////////////////////////////////*/
+.login-welcome-text{
+    color: #AA3509;
+}
+
 .login-container {
     background: #FFF0BF;
     padding: 20px;
