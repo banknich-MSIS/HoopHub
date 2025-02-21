@@ -79,7 +79,7 @@ $conn->close();
 </head>
 <body class="signup-page">
     <header>
-        <h1>Sign Up for Hoop Hub</h1>
+        <h1>Hoop Hub Sign Up</h1>
     </header>
     <div class="signup-container">
         <?php if (!empty($error)) echo "<p style='color:red;'>$error</p>"; ?>
@@ -95,7 +95,9 @@ $conn->close();
             <textarea name="userBio" placeholder="Bio (Optional)" rows="3"></textarea>
             <button type="submit" name="register">Sign Up</button>
         </form>
+        <div class="separator">
         <a href="login.php">Already have an account? Login</a>
+        </div>
     </div>
     <footer>
         <p>© 2024 Hoop Hub</p>
