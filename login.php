@@ -43,7 +43,7 @@ $conn->close();
         /* General Page Styling */
         body {
             font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
+            background-color: #FFF0BF;
             margin: 0;
             padding: 0;
             display: flex;
@@ -51,30 +51,6 @@ $conn->close();
             align-items: center;
             justify-content: center;
             height: 100vh;
-        }
-
-        /* Header */
-        header {
-            text-align: center;
-            padding: 20px;
-            background-color: #333;
-            color: white;
-            width: 100%;
-            position: absolute;
-            top: 0;
-            left: 0;
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 10px;
-            background-color: #333;
-            color: white;
-            width: 100%;
-            position: absolute;
-            bottom: 0;
-            left: 0;
         }
 
         /* Login Container */
@@ -104,7 +80,7 @@ $conn->close();
         button {
             background-color: #007BFF;
             color: white;
-            border: none;
+            border: 1px solid #AA3509;
             padding: 10px;
             font-size: 16px;
             cursor: pointer;
