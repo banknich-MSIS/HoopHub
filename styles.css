@@ -400,13 +400,14 @@ body.signup-page {
 
 .dob-container p.signup-page {
     margin-right:10px;
+    margin-left: 20px;
     font-size: 14px;
     color: #551144; /* Same as existing color */
 }
 
 .dob-container input[type="date"] {
     width: 60%;
-    margin-left:0px;
+    margin-left:10px;
     margin-right: 20px;
     padding: 10px;
     border: 1px solid #AA3509;
