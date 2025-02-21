@@ -69,19 +69,6 @@ $conn->close();
             flex-direction: column;
             gap: 10px;
         }
-
-        .separator {
-            margin: 15px 0;
-            font-size: 14px;
-        }
-        a {
-            color: #AA3509;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
     </style>
 </head>
 <body>
