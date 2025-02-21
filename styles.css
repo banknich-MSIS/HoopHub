@@ -27,6 +27,7 @@
 .taskSuggBtn {
     background-color: #551144;
     font-size: 24px;
+    margin-top:45px;
     color: #FFF0BF;
     padding: 10px 20px;
     border: none;
@@ -40,6 +41,25 @@
     background-color: #6a1e4b;
 }
 
+.arrow {
+    display: inline-block;
+    width: 12px; /* Width of the arrow's tail */
+    height: 12px; /* Height of the arrow's shaft */
+    background-color: #FFF0BF;
+    position: relative;
+    margin-left: 10px;
+}
+
+.arrow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 10px; /* Length of the arrow's tail */
+    height: 10px;
+    background-color: #FFF0BF;
+    transform: translateX(-50%) rotate(45deg); /* Create the diagonal part of the arrow */
+}
 
 /*////////////////////////////////// NAVBAR STYLING /////////////////////////////////////////*/
 
@@ -51,9 +71,8 @@ body {
 }
 
 header {
-    background-color: #F0D57D; /* Updated background color */
-    color: #FFF0BF; /* Updated text color */
-    padding: 1rem 0;
+    background-color: #F0D57D; 
+    color: #FFF0BF;
     text-align: center;
     position: absolute;
     top: 0;
