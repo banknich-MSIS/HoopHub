@@ -43,22 +43,22 @@
 
 .arrow {
     display: inline-block;
-    width: 12px; /* Width of the arrow's tail */
-    height: 12px; /* Height of the arrow's shaft */
+    width: 20px; /* Width of the arrow's tail */
+    height: 4px; /* Height of the arrow's shaft */
     background-color: #FFF0BF;
     position: relative;
     margin-left: 10px;
+    transform: rotate(45deg);
 }
 
 .arrow::before {
-    content: '';
     position: absolute;
-    top: 0;
-    left: 50%;
-    width: 10px; /* Length of the arrow's tail */
-    height: 10px;
+    width: 20px;
+    height: 4px;
+    margin-left: 10px;
+    position: relative;
     background-color: #FFF0BF;
-    transform: translateX(-50%) rotate(45deg); /* Create the diagonal part of the arrow */
+    transform:rotate(-45deg);
 }
 
 /*////////////////////////////////// NAVBAR STYLING /////////////////////////////////////////*/
