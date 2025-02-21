@@ -223,9 +223,10 @@ footer {
 /*////////////////////////////////// LOGIN PAGE /////////////////////////////////////////*/
 .login-container {
     background: #FFF0BF;
-    padding: 30px;
+    padding: 20px;
     border: 2px solid #AA3509;
     border-radius:10px;
+    margin-bottom:250px;
     text-align: center;
     width: 400px;
 }
@@ -241,6 +242,7 @@ footer {
 .login-container a{
     color: #AA3509;
     text-decoration: none;
+    margin:0;
 }
 
 .login-container a:hover {
@@ -251,6 +253,7 @@ footer {
 .login-container button {
     width: 95%;
     padding: 10px;
+    font-weight: bold;
     margin:10px auto;
     background-color: #F0D57D;
     color: #AA3509;
@@ -282,7 +285,7 @@ footer {
 
 .separator span {
     margin: 0 10px;
-    font-size: 14px;
+    font-size: 16px;
     color: #AA3509;
 }
 
