@@ -45,10 +45,38 @@ mysqli_close($con);
 <head>
     <meta charset="UTF-8">
     <title>Hoop Hub - Court Search</title>
+    <link rel="icon" type="image/x-icon" href="Images\HoopHubLogo.PNG">
+    <link href="styles.css" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
+<header>
+        <nav>
+            <ul>
+            <div class="hoopHubBtn">
+                <li>
+                    <a href="home.php">
+                        <img src="Images/HoopHubLogo.PNG" alt="HoopHub Logo">
+                    </a>
+                </li>
+            </div>
+                <li><a href="courtSearch.php">Find Courts</a></li>
+                <li><a href="community.php">Community</a></li>
+                <li><a href="userSearch.php">User Search</a></li>
+                <li><a href="aboutUs.php">About Us</a></li>
+                <li><a href="gameInvite.php">Game Invite</a></li>
+                <li><a href="friendsList.php">Friends List</a></li>
+            <div class="userAccountBtn">
+                <li>
+                    <a href="viewProfile.php">
+                        <img src="Images/profileIcon.svg" alt="Profile Icon">
+                    </a>
+                </li>
+            </div>
+            </ul>
+        </nav>
+    </header>
     <div id="map" style="height: 650px; width: 75%; margin: auto; border-radius: 10px; border: 2px solid #AA3509;"></div>
 
     <script>
