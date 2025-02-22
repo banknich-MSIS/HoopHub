@@ -44,11 +44,38 @@ mysqli_close($con);
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hoop Hub - Court Search</title>
     <link rel="icon" type="image/x-icon" href="Images/HoopHubLogo.PNG">
     <link href="styles.css" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <style>
+        #map {
+            height: 650px;
+            width: 75%;
+            margin-top: 20px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 10px;
+            border: 2px solid #AA3509;
+            position: relative;
+        }
+        .add-court-btn {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background-color: #AA3509;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            z-index: 1000;
+        }
+    </style>
 </head>
 <body>
 <header>
@@ -78,63 +105,84 @@ mysqli_close($con);
     </nav>
 </header>
 
-<!-- Search Bar -->
-<div class="search-container">
-    <form action="courtSearch.php" method="GET">
-        <input type="text" name="query" placeholder="Search for a court..." value="<?php echo isset($_GET['query']) ? htmlspecialchars($_GET['query']) : ''; ?>">
-        <button type="submit">Search</button>
-    </form>
-    <button class="add-court-btn" onclick="location.href='addCourt.php'">+ Add Court</button>
-</div>
+<main>
+    <h1 style="margin-top:0px;">Find the perfect court for your game!</h1>
+    
+    <!-- Search Bar -->
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search For Courts">
+        <button id="searchBtn"><img src="Images/search.png" alt="searchIcon" style="width: 20px; height: 20px"></button>
+    </div>
 
-<!-- Map Container -->
-<div id="map"></div>
+    <!-- Map Container -->
+    <div id="map">
+        <button class="add-court-btn" onclick="location.href='addCourt.php'">+ Add a Court</button>
+    </div>
+</main>
+<footer>
+    <p>© 2024 Hoop Hub</p>
+</footer>
 
+<!-- Leaflet JS (Must be after the map container) -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-    var map = L.map('map').setView([39.1658, -86.5260], 13);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    }).addTo(map);
+    document.addEventListener("DOMContentLoaded", function () {
+        var map = L.map('map').setView([39.1658, -86.5260], 13);
 
-    var courts = <?php echo json_encode($courts); ?>;
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
 
-    function getCoordinates(court) {
-        var url = "https://nominatim.openstreetmap.org/search?format=json&q=" + encodeURIComponent(court.full_address);
-        fetch(url)
-            .then(response => response.json())
-            .then(data => {
-                if (data && data[0]) {
-                    var lat = data[0].lat;
-                    var lon = data[0].lon;
-                    saveCoordinates(court.courtID, lat, lon);
-                    addMarker(court.name, lat, lon, court.courtID);
-                }
-            })
-            .catch(error => console.error("Geocoding failed: ", error));
-    }
-
-    function saveCoordinates(courtID, lat, lon) {
-        fetch("save_coordinates.php", {
-            method: "POST",
-            headers: { "Content-Type": "application/x-www-form-urlencoded" },
-            body: `courtID=${courtID}&latitude=${lat}&longitude=${lon}`
-        });
-    }
-
-    function addMarker(name, lat, lon, courtID) {
-        L.marker([lat, lon]).addTo(map)
-            .bindPopup(`<b>${name}</b><br><a href='courtDetails.php?courtID=${courtID}'>View Details</a>`);
-    }
-
-    courts.forEach(function(court) {
-        if (court.needs_geocoding) {
-            getCoordinates(court);
-        } else {
-            addMarker(court.name, court.latitude, court.longitude, court.courtID);
+        // Function to geocode address and get coordinates
+        function getCoordinates(address, callback) {
+            var url = "https://nominatim.openstreetmap.org/search?format=json&q=" + encodeURIComponent(address);
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    if (data && data[0]) {
+                        callback(data[0].lat, data[0].lon);
+                    } else {
+                        console.error("No results found for address: " + address);
+                    }
+                })
+                .catch(error => console.error("Error fetching data from Nominatim:", error));
         }
+
+        // Function to save coordinates to the database
+        function saveCoordinates(courtID, lat, lon) {
+            fetch("save_coordinates.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: `courtID=${courtID}&latitude=${lat}&longitude=${lon}`
+            });
+        }
+
+        var customIcon = L.icon({
+            iconUrl: 'Images/basketballPingIcon.svg',
+            iconSize: [32, 32],
+            iconAnchor: [16, 32],
+            popupAnchor: [0, -32]
+        });
+
+        var courts = <?php echo json_encode($courts); ?>;
+        
+        courts.forEach(function(court) {
+            // If court doesn't have lat/lng, geocode the address
+            if (court.needs_geocoding) {
+                getCoordinates(court.full_address, function(lat, lon) {
+                    // Save the coordinates to the database
+                    saveCoordinates(court.courtID, lat, lon);
+                    // Add marker with custom pin
+                    L.marker([lat, lon], { icon: customIcon }).addTo(map)
+                        .bindPopup("<b>" + court.name + "</b><br>" + court.full_address + "<br><a href='courtDetails.php?courtID=" + court.courtID + "'>View Details</a>");
+                });
+            } else {
+                // Add marker with existing coordinates
+                L.marker([court.latitude, court.longitude], { icon: customIcon }).addTo(map)
+                    .bindPopup("<b>" + court.name + "</b><br>" + court.full_address + "<br><a href='courtDetails.php?courtID=" + court.courtID + "'>View Details</a>");
+            }
+        });
     });
-});
 </script>
 
 </body>
