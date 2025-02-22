@@ -137,59 +137,5 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
-<style>
-/* Style for Search Bar */
-.search-container {
-    text-align: center;
-    margin: 20px auto;
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-}
-
-.search-container input {
-    padding: 10px;
-    width: 300px;
-    border: 2px solid #AA3509;
-    border-radius: 5px;
-}
-
-.search-container button {
-    padding: 10px 15px;
-    background-color: #AA3509;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-.search-container button:hover {
-    background-color: #881F06;
-}
-
-/* Add Court Button */
-.add-court-btn {
-    padding: 10px 15px;
-    background-color: #198754;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-.add-court-btn:hover {
-    background-color: #146C43;
-}
-
-/* Style for Map */
-#map {
-    height: 650px;
-    width: 75%;
-    margin: auto;
-    border-radius: 10px;
-    border: 2px solid #AA3509;
-}
-</style>
-
 </body>
 </html>
