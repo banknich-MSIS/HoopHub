@@ -448,35 +448,54 @@ body.signup-page {
 
 /*////////////////////////////////// COURT DETAILS PAGE /////////////////////////////////////////*/
 
-.court-details-container{
+.court-details-container {
+    margin-top: 150px;
     display: flex;
-    flex-direction:row;
-    gap:20px;
-    align-items:flex-start;
+    flex-direction: row; /* Ensures side-by-side layout */
+    gap: 20px;
+    align-items: flex-start;
 }
 
-.court-details-column-left{
-    flex:1;
+.court-details-column-left {
+    flex: 1;
+    margin-left: 50px;
     padding: 10px;
     border: 1px solid #AA3509;
-    border-radius:5px;
+    border-radius: 5px;
 }
 
-.court-details-column-left p{
-    font-weight:bold;
+.court-details-column-left h1 {
+    text-align: left; /* Ensure the court name is left-aligned */
+    margin-bottom: 5px;
+}
+
+.court-details-column-left .court-address {
+    font-size: 18px; /* Make the full address larger */
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.court-details-column-left p {
+    font-weight: bold;
     font-size: 16px;
 }
 
-.court-details-column-right{
-    flex:1;
+/* Right Column - Map */
+.court-details-column-right {
+    flex: 1;
     min-width: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
+
 .court-details-column-right #map {
-    width: 60%;
+    width: 60%; /* Adjusted width */
     height: 300px;
-    background: #ddd; 
+    background: #ddd; /* Placeholder */
     border-radius: 5px;
 }
+
 
 
 /*////////////////////////////////// USER SEARCH PAGE /////////////////////////////////////////*/
