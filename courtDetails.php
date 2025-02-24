@@ -187,6 +187,13 @@ if (!$court) {
                 .catch(error => console.error("Error fetching data from Nominatim:", error));
         }
 
+        var customIcon = L.icon({
+            iconUrl: 'Images/basketballPingIcon.svg',
+            iconSize: [32, 32],
+            iconAnchor: [16, 32],
+            popupAnchor: [0, -32]
+        });
+
         // Get court full address for coordinates
         var address = "<?php echo htmlspecialchars($court['full_address']); ?>";
 
