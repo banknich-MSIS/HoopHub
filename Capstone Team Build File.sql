@@ -11,7 +11,7 @@ DROP TABLE IF EXISTS Team;
 DROP TABLE IF EXISTS Members;
 DROP TABLE IF EXISTS Court;
 DROP TABLE IF EXISTS FavoriteCourt;
-DROP TABLE IF EXISTS GameInvite;
+DROP TABLE IF EXISTS Invite;
 DROP TABLE IF EXISTS GameStat;
 DROP TABLE IF EXISTS PlayerStat;
 DROP TABLE IF EXISTS Review;
@@ -665,17 +665,17 @@ INSERT INTO Invite (senderID, receiverID, type, inviteDate, inviteTime, sent, st
 (18, 32, 'Game', '2025-02-16', '17:30:00', '2025-02-15 12:45:00', 'pending', 'Josh, let’s get some shots up tomorrow!');
 
 -- Some inserts for training requests
-(1, 3, 'Training', '2025-02-01', '14:00:00', '2025-02-01 10:00:00', 'pending', 'I need help with shooting mechanics.'),
-(2, 4, 'Training', '2025-02-02', '15:30:00', '2025-02-02 11:30:00', 'pending', 'Can we work on defensive footwork?'),
-(7, 8, 'Training', '2025-02-03', '16:00:00', '2025-02-03 12:00:00', 'pending', 'I need guidance on fast breaks.'),
-(12, 10, 'Training', '2025-02-04', '13:00:00', '2025-02-04 09:30:00', 'pending', 'Would like to train for ball handling skills.'),
-(15, 13, 'Training', '2025-02-05', '17:00:00', '2025-02-05 14:00:00', 'pending', 'Interested in improving my layups.'),
-(17, 16, 'Training', '2025-02-06', '18:30:00', '2025-02-06 15:30:00', 'pending', 'Looking to enhance my endurance training.'),
-(19, 20, 'Training', '2025-02-07', '14:30:00', '2025-02-07 10:30:00', 'pending', 'Can you teach me better pivot moves?'),
-(21, 22, 'Training', '2025-02-08', '12:00:00', '2025-02-08 08:30:00', 'pending', 'Want to improve my shot accuracy.'),
-(24, 25, 'Training', '2025-02-09', '10:00:00', '2025-02-09 07:00:00', 'pending', 'Need help with post moves and positioning.'),
-(26, 27, 'Training', '2025-02-10', '09:30:00', '2025-02-10 06:00:00', 'pending', 'Interested in strength and conditioning for basketball.'),
-(29, 30, 'Training', '2025-02-11', '11:00:00', '2025-02-11 08:00:00', 'pending', 'Looking to improve on speed and agility.');
+(1, 1, 'Training', '2025-02-01', '14:00:00', '2025-02-01 10:00:00', 'pending', 'I need help with shooting mechanics.'),
+(2, 2, 'Training', '2025-02-02', '15:30:00', '2025-02-02 11:30:00', 'pending', 'Can we work on defensive footwork?'),
+(7, 3, 'Training', '2025-02-03', '16:00:00', '2025-02-03 12:00:00', 'pending', 'I need guidance on fast breaks.'),
+(12, 4, 'Training', '2025-02-04', '13:00:00', '2025-02-04 09:30:00', 'pending', 'Would like to train for ball handling skills.'),
+(15, 5, 'Training', '2025-02-05', '17:00:00', '2025-02-05 14:00:00', 'pending', 'Interested in improving my layups.'),
+(17, 6, 'Training', '2025-02-06', '18:30:00', '2025-02-06 15:30:00', 'pending', 'Looking to enhance my endurance training.'),
+(19, 7, 'Training', '2025-02-07', '14:30:00', '2025-02-07 10:30:00', 'pending', 'Can you teach me better pivot moves?'),
+(21, 8, 'Training', '2025-02-08', '12:00:00', '2025-02-08 08:30:00', 'pending', 'Want to improve my shot accuracy.'),
+(24, 9, 'Training', '2025-02-09', '10:00:00', '2025-02-09 07:00:00', 'pending', 'Need help with post moves and positioning.'),
+(26, 10, 'Training', '2025-02-10', '09:30:00', '2025-02-10 06:00:00', 'pending', 'Interested in strength and conditioning for basketball.'),
+(29, 11, 'Training', '2025-02-11', '11:00:00', '2025-02-11 08:00:00', 'pending', 'Looking to improve on speed and agility.');
 
 
 INSERT INTO PlayerStat (gameID, userID, points, rebounds, assists, steals, blocks, turnovers, minutesPlayed) VALUES
@@ -763,17 +763,17 @@ INSERT INTO Review (userID, courtID, trainerID, description, rating, time) VALUE
 (20, 10, NULL, 'A bit too expensive but otherwise good.', 3.6, '2025-01-20 12:00:00'),
 
 -- Trainer Reviews (trainerID populated, courtID NULL;)
-(1, NULL, 3, 'Great skill training, improved my shooting mechanics a lot.', 4.9, '2025-02-01 09:00:00'),
-(2, NULL, 4, 'The best strength workouts I have ever done.', 4.7, '2025-02-02 10:30:00'),
-(7, NULL, 8, 'Fantastic shooting drills, my accuracy went up.', 4.8, '2025-02-03 12:00:00'),
-(12, NULL, 10, 'Really good insight into positioning and defensive play.', 4.6, '2025-02-04 14:15:00'),
-(15, NULL, 13, 'Super engaging training for young athletes, learned a lot.', 5.0, '2025-02-05 16:40:00'),
-(17, NULL, 16, 'Helped me recover from an ankle injury, very professional.', 4.9, '2025-02-06 18:20:00'),
-(19, NULL, 20, 'Explained the fundamentals very well, super patient coach.', 4.5, '2025-02-07 11:10:00'),
-(21, NULL, 22, 'Strength training is top-tier, best conditioning workouts.', 4.4, '2025-02-08 13:50:00'),
-(24, NULL, 25, 'Taught me how to properly set up and shoot 3-pointers.', 4.7, '2025-02-09 15:30:00'),
-(26, NULL, 27, 'Very interactive and helpful for young players.', 5.0, '2025-02-10 17:00:00'),
-(29, NULL, 30, 'Really structured training, improved my overall game.', 4.8, '2025-02-11 19:00:00');
+(1, NULL, 1, 'Great skill training, improved my shooting mechanics a lot.', 4.9, '2025-02-01 09:00:00'),
+(2, NULL, 2, 'The best strength workouts I have ever done.', 4.7, '2025-02-02 10:30:00'),
+(7, NULL, 3, 'Fantastic shooting drills, my accuracy went up.', 4.8, '2025-02-03 12:00:00'),
+(12, NULL, 4, 'Really good insight into positioning and defensive play.', 4.6, '2025-02-04 14:15:00'),
+(15, NULL, 5, 'Super engaging training for young athletes, learned a lot.', 5.0, '2025-02-05 16:40:00'),
+(17, NULL, 6, 'Helped me recover from an ankle injury, very professional.', 4.9, '2025-02-06 18:20:00'),
+(19, NULL, 7, 'Explained the fundamentals very well, super patient coach.', 4.5, '2025-02-07 11:10:00'),
+(21, NULL, 8, 'Strength training is top-tier, best conditioning workouts.', 4.4, '2025-02-08 13:50:00'),
+(24, NULL, 9, 'Taught me how to properly set up and shoot 3-pointers.', 4.7, '2025-02-09 15:30:00'),
+(26, NULL, 10, 'Very interactive and helpful for young players.', 5.0, '2025-02-10 17:00:00'),
+(29, NULL, 11, 'Really structured training, improved my overall game.', 4.8, '2025-02-11 19:00:00');
 
 INSERT INTO Notification (userID, type, content, sent) VALUES
 (1, 'friend request', 'User 2 sent you a friend request.', '2025-01-26 08:00:00'),
