@@ -116,37 +116,41 @@ if (!$court) {
     <main>
     <div class="court-details-container">
         <div class="court-details-column-left">
-            <h1 class="court-name"><?php echo htmlspecialchars($court['name']); ?></h1>
-            <p class="court-address"><?php echo htmlspecialchars($court['full_address']); ?></p>
-            
-            <p><strong>Details:</strong> 
-                <?php 
-                    $details = [];
+            <div class="court-info">
+                <h1 class="court-name"><?php echo htmlspecialchars($court['name']); ?></h1>
+                <p class="court-address"><?php echo htmlspecialchars($court['full_address']); ?></p>
+                
+                <p><strong>Details:</strong> 
+                    <?php 
+                        $details = [];
 
-                    // Indoor/Outdoor
-                    $details[] = ($court['indoorOutdoor'] === 'indoor') ? 'Indoor Court' : 'Outdoor Court';
+                        // Indoor/Outdoor
+                        $details[] = ($court['indoorOutdoor'] === 'indoor') ? 'Indoor Court' : 'Outdoor Court';
 
-                    // Court Size & Surface Type
-                    $courtSize = ($court['courtSize'] === 'full') ? 'Full Court' : (($court['courtSize'] === 'half') ? 'Half Court' : $court['courtSize']);
-                    $surfaceType = ($court['surfaceType'] === 'wooden') ? 'Wood Floors' : $court['courtCondition'];
-                    $details[] = $courtSize . " - " . $surfaceType;
+                        // Court Size & Surface Type
+                        $courtSize = ($court['courtSize'] === 'full') ? 'Full Court' : (($court['courtSize'] === 'half') ? 'Half Court' : $court['courtSize']);
+                        $surfaceType = ($court['surfaceType'] === 'wooden') ? 'Wood Floors' : $court['courtCondition'];
+                        $details[] = $courtSize . " - " . $surfaceType;
 
-                    // Lighting Available (only if outdoor)
-                    if ($court['indoorOutdoor'] === 'outdoor' && !empty($court['lightingAvailable'])) {
-                        $details[] = "Lighting Available";
-                    }
+                        // Lighting Available (only if outdoor)
+                        if ($court['indoorOutdoor'] === 'outdoor' && !empty($court['lightingAvailable'])) {
+                            $details[] = "Lighting Available";
+                        }
 
-                    // Output the details as a comma-separated list
-                    echo htmlspecialchars(implode(", ", $details));
-                ?>
-            </p>
+                        // Output the details as a comma-separated list
+                        echo htmlspecialchars(implode(", ", $details));
+                    ?>
+                </p>
+            </div>
+            <div id="map"></div> <!-- Map moved inside left column -->
         </div>    
 
-        <div class="court-details-column-right"> <!-- Map Container -->
-            <div id="map"></div>
+        <div class="court-details-column-right"> <!-- Court Image -->
+            <img src="standardCourtImage.png" alt="Court Image" class="court-image">
         </div>
     </div>
 </main>
+
 
 
 <footer>
