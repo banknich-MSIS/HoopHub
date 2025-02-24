@@ -446,6 +446,26 @@ body.signup-page {
 }
 
 
+/*////////////////////////////////// COURT DETAILS PAGE /////////////////////////////////////////*/
+
+.court-details-container{
+    border: 1px solid #AA3509;
+    border-radius:5px;
+}
+
+.court-header p{
+    font-weight:bold;
+    font-size: 16px;
+}
+
+.details-list{
+    
+}
+
+
+
+
+
 /*////////////////////////////////// USER SEARCH PAGE /////////////////////////////////////////*/
 
 /* Main wrapper that contains both the filters and search results */
