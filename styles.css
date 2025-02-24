@@ -470,6 +470,7 @@ body.signup-page {
 }
 
 .court-name {
+    margin-top:0;
     text-align: left;
     margin-bottom: 5px;
 }
@@ -481,7 +482,6 @@ body.signup-page {
 }
 
 .court-details-column-left p {
-    font-weight: bold;
     font-size: 16px;
 }
 
