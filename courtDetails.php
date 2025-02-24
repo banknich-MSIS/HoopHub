@@ -180,8 +180,15 @@ document.addEventListener("DOMContentLoaded", function () {
             });
     }
 
+    var customIcon = L.icon({
+            iconUrl: 'Images/basketballPingIcon.svg',
+            iconSize: [32, 32],
+            iconAnchor: [16, 32],
+            popupAnchor: [0, -32]
+        });
+
     getCoordinates("<?php echo htmlspecialchars($court['full_address']); ?>", function(lat, lon) {
-        L.marker([lat, lon]).addTo(map).bindPopup("<b><?php echo htmlspecialchars($court['name']); ?></b>").openPopup();
+        L.marker([court.latitude, court.longitude], { icon: customIcon }).addTo(map).bindPopup("<b><?php echo htmlspecialchars($court['name']); ?></b>").openPopup();
         map.setView([lat, lon], 16);
     });
 });
