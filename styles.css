@@ -471,6 +471,13 @@ body.signup-page {
     flex:1;
     min-width: 300px;
 }
+.court-details-column-right #map {
+    width: 60%;
+    height: 300px;
+    background: #ddd; 
+    border-radius: 5px;
+}
+
 
 /*////////////////////////////////// USER SEARCH PAGE /////////////////////////////////////////*/
 
