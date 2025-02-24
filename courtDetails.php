@@ -130,8 +130,6 @@ mysqli_close($con);
 
 <!-- Reviews Section -->
 <section class="reviews-section">
-    <h2>Reviews</h2>
-    
     <!-- Button to view all reviews -->
     <div class="review-buttons">
         <a href="allReviews.php?courtID=<?php echo $courtID; ?>" class="review-btn">View All Reviews</a>
