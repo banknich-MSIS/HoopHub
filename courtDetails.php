@@ -33,19 +33,36 @@ if (!$court) {
     die("Court not found.");
 }
 
-/* ****************** ADDED: Fetch Average Rating & Review Count ****************** */
+// Fetch all reviews for this court
 $reviewQuery = "
+    SELECT u.firstName, u.lastName, r.rating, r.reviewText
+    FROM Review r
+    JOIN User u ON r.userID = u.userID
+    WHERE r.courtID = $courtID;
+";
+$reviewResult = mysqli_query($con, $reviewQuery);
+
+if (!$reviewResult) {
+    die("Error with review query: " . mysqli_error($con));
+}
+
+// Store reviews in an array
+$reviews = [];
+while ($review = mysqli_fetch_assoc($reviewResult)) {
+    $reviews[] = $review;
+}
+
+// Fetch average rating and review count separately
+$avgReviewQuery = "
     SELECT AVG(r.rating) AS avgRating, COUNT(r.reviewID) AS reviewCount
     FROM Review r
     WHERE r.courtID = $courtID;
 ";
+$avgReviewResult = mysqli_query($con, $avgReviewQuery);
+$avgReviewData = mysqli_fetch_assoc($avgReviewResult);
 
-$reviewResult = mysqli_query($con, $reviewQuery);
-$reviewData = mysqli_fetch_assoc($reviewResult);
-
-$avgRating = $reviewData['avgRating'] ? number_format($reviewData['avgRating'], 1) : "No reviews";
-$reviewCount = $reviewData['reviewCount'];
-/* ****************************************************************************** */
+$avgRating = $avgReviewData['avgRating'] ? number_format($avgReviewData['avgRating'], 1) : "No reviews";
+$reviewCount = $avgReviewData['reviewCount'];
 
 mysqli_close($con);
 ?>
@@ -56,12 +73,11 @@ mysqli_close($con);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hoop Hub - Court Details</title>
-    <link rel="icon" type="image/x-icon" href="Images\HoopHubLogo.PNG">
+    <link rel="icon" type="image/x-icon" href="Images/HoopHubLogo.PNG">
     <link href="styles.css" rel="stylesheet">
     
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-
 </head>
 
 <body>
@@ -69,26 +85,26 @@ mysqli_close($con);
 <header>
     <nav>
         <ul>
-        <div class="hoopHubBtn">
-            <li>
-                <a href="home.php">
-                    <img src="Images/HoopHubLogo.PNG" alt="HoopHub Logo">
-                </a>
-            </li>
-        </div>
+            <div class="hoopHubBtn">
+                <li>
+                    <a href="home.php">
+                        <img src="Images/HoopHubLogo.PNG" alt="HoopHub Logo">
+                    </a>
+                </li>
+            </div>
             <li><a href="courtSearch.php">Find Courts</a></li>
             <li><a href="home.php">Community</a></li>
             <li><a href="userSearch.php">User Search</a></li>
             <li><a href="aboutUs.php">About Us</a></li>
             <li><a href="gameInvite.php">Game Invite</a></li>
             <li><a href="friendsList.php">Friends List</a></li>
-        <div class="userAccountBtn">
-            <li>
-                <a href="viewProfile.php">
-                    <img src="Images/profileIcon.svg" alt="Profile Icon">
-                </a>
-            </li>
-        </div>
+            <div class="userAccountBtn">
+                <li>
+                    <a href="viewProfile.php">
+                        <img src="Images/profileIcon.svg" alt="Profile Icon">
+                    </a>
+                </li>
+            </div>
         </ul>
     </nav>
 </header>
@@ -100,12 +116,11 @@ mysqli_close($con);
             <h1 class="court-name"><?php echo htmlspecialchars($court['name']); ?></h1>
             <p class="court-address"><?php echo htmlspecialchars($court['full_address']); ?></p>
 
-            <!-- ************* UPDATED: Display Average Rating & Review Count ************* -->
+            <!-- Average Rating & Review Count -->
             <p class="avgReview">
                 <strong>Average Rating:</strong> <?php echo $avgRating; ?> 
                 <?php if ($reviewCount > 0) { echo "({$reviewCount} Reviews)"; } ?>
             </p>
-            <!-- ************************************************************************ -->
 
             <p><strong>Details:</strong> 
                 <?php 
@@ -129,29 +144,40 @@ mysqli_close($con);
                 ?>
             </p>
         </div>
-        <div id="map"></div> <!-- Map moved inside left column -->
+        <div id="map"></div>
     </div>    
 
-    <div class="court-details-column-right"> <!-- Court Image -->
+    <div class="court-details-column-right"> 
         <img src="Images/standardCourtImage.png" alt="Court Image" class="court-image">
     </div>
 </div>
 
+<!-- Reviews Section -->
 <section class="reviews-section">
-    <div class="review-box">Review 1 Content</div>
-    <div class="review-box">Review 2 Content</div>
-    <div class="review-box">Review 3 Content</div>
+    <h2>Reviews</h2>
+    <?php if (count($reviews) > 0): ?>
+        <?php foreach ($reviews as $review): ?>
+            <div class="review-box">
+                <p><strong><?php echo htmlspecialchars($review['firstName']) . ' ' . htmlspecialchars($review['lastName']); ?></strong> - 
+                   <?php echo htmlspecialchars($review['rating']); ?>/5</p>
+                <p><?php echo nl2br(htmlspecialchars($review['reviewText'])); ?></p>
+            </div>
+        <?php endforeach; ?>
+    <?php else: ?>
+        <p>No reviews yet. Be the first to leave one!</p>
+    <?php endif; ?>
 </section>
+
 </main>
 
 <footer>
     <p>© 2024 Hoop Hub</p>
 </footer>
 
-<!-- Leaflet JS (Must be after the map container) -->
+<!-- Leaflet JS -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-    document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", function () {
     var map = L.map('map');
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -165,35 +191,16 @@ mysqli_close($con);
             .then(response => response.json())
             .then(data => {
                 if (data && data[0]) {
-                    var lat = data[0].lat;
-                    var lon = data[0].lon;
-                    callback(lat, lon);
-                } else {
-                    console.error("No results found for address: " + address);
+                    callback(data[0].lat, data[0].lon);
                 }
-            })
-            .catch(error => console.error("Error fetching data from Nominatim:", error));
+            });
     }
 
-    var customIcon = L.icon({
-        iconUrl: 'Images/basketballPingIcon.svg',
-        iconSize: [32, 32],
-        iconAnchor: [16, 32],
-        popupAnchor: [0, -32]
-    });
-
-    var address = "<?php echo htmlspecialchars($court['full_address']); ?>";
-
-    getCoordinates(address, function(lat, lon) {
-        var marker = L.marker([lat, lon], { icon: customIcon }).addTo(map)
-            .bindPopup("<b><?php echo htmlspecialchars($court['name']); ?></b><br>" + address)
-            .openPopup();
-        
-        // Center the map on the marker after it's added
-        map.setView([lat, lon], 16); // Adjust the zoom level (16) if necessary
+    getCoordinates("<?php echo htmlspecialchars($court['full_address']); ?>", function(lat, lon) {
+        L.marker([lat, lon]).addTo(map).bindPopup("<b><?php echo htmlspecialchars($court['name']); ?></b>").openPopup();
+        map.setView([lat, lon], 16);
     });
 });
-
 </script>
 
 </body>
