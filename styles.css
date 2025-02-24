@@ -449,11 +449,16 @@ body.signup-page {
 /*////////////////////////////////// COURT DETAILS PAGE /////////////////////////////////////////*/
 
 .court-details-container{
+    display: flex;
+    gap:20px;
+}
+
+.court-details-column-left{
     border: 1px solid #AA3509;
     border-radius:5px;
 }
 
-.court-header p{
+.court-details-column-left p{
     font-weight:bold;
     font-size: 16px;
 }

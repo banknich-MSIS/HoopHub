@@ -115,7 +115,7 @@ if (!$court) {
 
 <main>
     <div class="court-details-container">
-        <div class="court-header">
+        <div class="court-details-column-left">
             <h1><?php echo htmlspecialchars($court['name']); ?></h1>
             <p><strong></strong> <?php echo htmlspecialchars($court['full_address']); ?></p>
             <p><strong>Indoor/Outdoor:</strong> <?php echo htmlspecialchars($court['indoorOutdoor'] === 'indoor' ? 'Indoor Court' : $court['indoorOutdoor']); ?></p>
@@ -123,7 +123,7 @@ if (!$court) {
             <p><strong>Court Size:</strong> <?php echo htmlspecialchars($court['courtSize'] === 'full' ? 'Full Court' : ($court['courtSize'] === 'half' ? 'Half Court' : $court['courtSize'])); ?></p><?php if (!empty($court['indoorOutdoor'])): ?><p>
             <strong>Lighting Available:</strong> <?php echo htmlspecialchars($court['lightingAvailable']); ?></p><?php endif; ?>
         </div>    
-        </div><!-- Map Container --><div id="map"></div>
+        </div class="court-details-column-right"><!-- Map Container --><div id="map"></div>
     </div>
 </main>
 
