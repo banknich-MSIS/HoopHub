@@ -132,29 +132,23 @@ mysqli_close($con);
 <section class="reviews-section">
     <h2>Reviews</h2>
     
-    <!-- Buttons for leaving a review and expanding reviews -->
+    <!-- Button to view all reviews -->
     <div class="review-buttons">
-        <a href="leaveReview.php?courtID=<?php echo $courtID; ?>" class="review-btn">Leave a Review</a>
-        <?php if (count($reviews) > 3): ?>
-            <button id="showMoreReviews" class="review-btn">See All Reviews</button>
-        <?php endif; ?>
+        <a href="allReviews.php?courtID=<?php echo $courtID; ?>" class="review-btn">View All Reviews</a>
     </div>
 
     <div id="reviews-container">
-        <?php 
-        $displayedReviews = 0;
-        foreach ($reviews as $review): 
-            $displayClass = ($displayedReviews < 3) ? "review-box" : "review-box hidden-review";
-        ?>
-            <div class="<?php echo $displayClass; ?>">
-                <p><strong><?php echo htmlspecialchars($review['firstName']) . ' ' . htmlspecialchars($review['lastName']); ?></strong> - 
-                   <?php echo htmlspecialchars($review['rating']); ?>/5</p>
-                <p><?php echo nl2br(htmlspecialchars($review['description'])); ?></p>
-            </div>
-        <?php 
-            $displayedReviews++;
-        endforeach; 
-        ?>
+        <?php if (count($reviews) > 0): ?>
+            <?php foreach ($reviews as $review): ?>
+                <div class="review-box">
+                    <p><strong><?php echo htmlspecialchars($review['firstName']) . ' ' . htmlspecialchars($review['lastName']); ?></strong> - 
+                       <?php echo htmlspecialchars($review['rating']); ?>/5</p>
+                    <p><?php echo nl2br(htmlspecialchars($review['description'])); ?></p>
+                </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <h2 class="no-reviews">No reviews currently</h2>
+        <?php endif; ?>
     </div>
 </section>
 
