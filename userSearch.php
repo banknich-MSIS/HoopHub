@@ -195,6 +195,8 @@ mysqli_close($con);
         </div>
     </form>
 </main>
-
+<footer>
+        <p>&copy; 2024 Hoop Hub</p>
+    </footer>
 </body>
 </html>

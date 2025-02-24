@@ -118,21 +118,17 @@ if (!$court) {
         <!-- Court Details Section -->
         <div class="court-info">
             <h1><?php echo htmlspecialchars($court['name']); ?></h1>
-            <p><strong>Address:</strong> <?php echo htmlspecialchars($court['full_address']); ?></p>
-            <p><strong>Street:</strong> <?php echo htmlspecialchars($court['street']); ?></p>
-            <p><strong>City:</strong> <?php echo htmlspecialchars($court['city']); ?></p>
-            <p><strong>State:</strong> <?php echo htmlspecialchars($court['state']); ?></p>
-            <p><strong>ZIP:</strong> <?php echo htmlspecialchars($court['zip']); ?></p>
-
+            <p><strong></strong> <?php echo htmlspecialchars($court['full_address']); ?></p>
             <!-- Additional Court Details -->
             <div class="details-list">
-                <p><strong>Surface Type:</strong> <?php echo htmlspecialchars($court['surfaceType']); ?></p>
-                <p><strong>Indoor/Outdoor:</strong> <?php echo htmlspecialchars($court['indoorOutdoor']); ?></p>
-                <p><strong>Rim Size:</strong> <?php echo htmlspecialchars($court['rimSize']); ?> inches</p>
-                <p><strong>Court Size:</strong> <?php echo htmlspecialchars($court['courtSize']); ?> sq ft</p>
-                <p><strong>Lighting Available:</strong> <?php echo htmlspecialchars($court['lightingAvailable']); ?></p>
-                <p><strong>Court Condition:</strong> <?php echo htmlspecialchars($court['courtCondition']); ?></p>
-            </div>
+    <p><strong>Surface Type:</strong> <?php echo htmlspecialchars($court['surfaceType']); ?></p>
+    <p><strong>Indoor/Outdoor:</strong> <?php echo htmlspecialchars($court['indoorOutdoor'] === 'indoor' ? 'Indoor Court' : $court['indoorOutdoor']); ?></p>
+    <p><strong>Rim Size:</strong> <?php echo htmlspecialchars($court['rimSize']); ?> inches</p>
+    <p><strong>Court Size:</strong> <?php echo htmlspecialchars($court['courtSize'] === 'full' ? 'Full Court' : ($court['courtSize'] === 'half' ? 'Half Court' : $court['courtSize'])); ?></p><?php if (!empty($court['indoorOutdoor'])): ?><p>
+    <strong>Lighting Available:</strong> <?php echo htmlspecialchars($court['lightingAvailable']); ?></p><?php endif; ?>
+    <p><strong>Court Condition:</strong> <?php echo htmlspecialchars($court['courtCondition'] === 'wooden' ? 'Wood Floors' : $court['courtCondition']); ?></p>
+</div>
+
         </div>
 
         <!-- Map Container -->
