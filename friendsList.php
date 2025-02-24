@@ -175,6 +175,9 @@ mysqli_close($con);
     });
 </script>
 
+<footer>
+        <p>&copy; 2024 Hoop Hub</p>
+    </footer>
 </body>
 </html>
 

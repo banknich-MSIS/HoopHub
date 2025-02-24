@@ -219,5 +219,8 @@ mysqli_close($con);
         <?php endif; ?>
     </div>
 </main>
+<footer>
+        <p>&copy; 2024 Hoop Hub</p>
+    </footer>
 </body>
 </html>
