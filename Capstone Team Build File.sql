@@ -143,6 +143,8 @@ CREATE TABLE Court (
     courtSize ENUM('full', 'half', 'other'),
     lightingAvailable ENUM('none', 'some', 'full'),
     courtCondition VARCHAR(20),
+    latitude DECIMAL(9,6),  -- Added latitude
+    longitude DECIMAL(9,6), -- Added longitude
     -- ratingAverage DECIMAL(3, 2),    FK to Reviews
     -- totalReviews INT,
     FOREIGN KEY (addressID) REFERENCES Address(addressID)
