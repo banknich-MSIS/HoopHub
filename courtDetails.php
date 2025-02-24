@@ -200,7 +200,7 @@ if (!$court) {
         // Get coordinates for the court address
         getCoordinates(address, function(lat, lon) {
             // Add marker to map
-            L.marker([lat, lon]), { icon:customIcon}.addTo(map)
+            L.marker([lat, lon], { icon:customIcon}).addTo(map)
                 .bindPopup("<b><?php echo htmlspecialchars($court['name']); ?></b><br>" + address)
                 .openPopup();
         });
