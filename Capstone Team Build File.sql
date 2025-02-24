@@ -157,16 +157,21 @@ CREATE TABLE FavoriteCourt (
     FOREIGN KEY (courtID) REFERENCES Court(courtID)
 );
 
-CREATE TABLE GameInvite (
-    inviteID int PRIMARY KEY AUTO_INCREMENT,
-    senderID int,
-    receiverID int,
-    sent timestamp,
-    status ENUM('accepted', 'declined', 'pending'),
+-- updated to differentiate between game and training invites instead of two tables
+CREATE TABLE Invite (
+    inviteID INT PRIMARY KEY AUTO_INCREMENT,
+    senderID INT, 
+    receiverID INT, 
+    type ENUM('Game', 'Training') NOT NULL,
+    inviteDate DATE NULL, 
+    inviteTime TIME NULL, 
+    sent TIMESTAMP DEFAULT CURRENT_TIMESTAMP, 
+    status ENUM('pending', 'accepted', 'declined', 'confirmed', 'rejected') DEFAULT 'pending',
     note TEXT,
     FOREIGN KEY (senderID) REFERENCES User(userID),
     FOREIGN KEY (receiverID) REFERENCES User(userID)
 );
+
 
 CREATE TABLE PlayerStat (
     playerStatID int PRIMARY KEY AUTO_INCREMENT,
@@ -183,15 +188,22 @@ CREATE TABLE PlayerStat (
     FOREIGN KEY (userID) REFERENCES User(userID)
 );
 
+-- updated for both trainer and court reviews to avoid two tables
 CREATE TABLE Review (
-    reviewID int PRIMARY KEY AUTO_INCREMENT,
-    courtID int,
-    userID int,
-    description TEXT,
-    rating DECIMAL(2, 1),
-    time timestamp,
+    reviewID INT PRIMARY KEY AUTO_INCREMENT,
+    userID INT NOT NULL,
+    courtID INT NULL,
+    trainerID INT NULL,
+    description TEXT NOT NULL,
+    rating DECIMAL(2,1) NOT NULL CHECK (rating >= 0.0 AND rating <= 5.0),
+    time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (userID) REFERENCES User(userID),
     FOREIGN KEY (courtID) REFERENCES Court(courtID),
-    FOREIGN KEY (userID) REFERENCES User(userID)
+    FOREIGN KEY (trainerID) REFERENCES Trainer(trainerID),
+    CHECK (
+        (courtID IS NOT NULL AND trainerID IS NULL) OR
+        (courtID IS NULL AND trainerID IS NOT NULL)
+    )
 );
 
 CREATE TABLE Notification (
@@ -627,49 +639,44 @@ INSERT INTO FavoriteCourt (added, courtID) VALUES
 ('2025-01-29 13:40:00', 29),
 ('2025-01-30 14:50:00', 30);
 
-INSERT INTO GameInvite (senderID, receiverID, sent, status, note) VALUES
-(1, 2, '2025-01-01 08:00:00', 'accepted', 'Looking forward to playing!'),
-(1, 3, '2025-01-01 08:05:00', 'pending', 'Are you available for a game?'),
-(2, 1, '2025-01-01 09:00:00', 'declined', 'Sorry, I have other plans.'),
-(2, 4, '2025-01-01 09:30:00', 'accepted', 'Sounds good, see you soon!'),
-(3, 5, '2025-01-02 10:00:00', 'pending', 'Do you want to play this afternoon?'),
-(4, 6, '2025-01-02 10:10:00', 'accepted', 'Let’s do it!'),
-(5, 7, '2025-01-02 11:00:00', 'declined', 'Can’t make it today.'),
-(6, 8, '2025-01-02 11:15:00', 'pending', 'How about tomorrow morning?'),
-(7, 9, '2025-01-03 12:00:00', 'accepted', 'Yes, I’m in!'),
-(8, 10, '2025-01-03 12:30:00', 'pending', 'Are you free this evening?'),
-(9, 1, '2025-01-03 13:00:00', 'declined', 'Sorry, I have a prior commitment.'),
-(10, 2, '2025-01-03 13:15:00', 'pending', 'Let’s play after lunch.'),
-(1, 11, '2025-01-04 14:00:00', 'accepted', 'I’m ready to play!'),
-(2, 12, '2025-01-04 14:30:00', 'declined', 'Not today, maybe next time.'),
-(3, 13, '2025-01-04 15:00:00', 'pending', 'Are you available for a game this evening?'),
-(4, 14, '2025-01-04 15:30:00', 'accepted', 'Sounds good!'),
-(5, 15, '2025-01-04 16:00:00', 'pending', 'Can you make it tomorrow?'),
-(6, 16, '2025-01-05 09:00:00', 'declined', 'I’m busy this weekend.'),
-(7, 17, '2025-01-05 09:30:00', 'accepted', 'Let’s play at noon!'),
-(8, 18, '2025-01-05 10:00:00', 'pending', 'Do you want to play after lunch?'),
-(9, 19, '2025-01-05 10:30:00', 'accepted', 'Sure, I’m in!'),
-(10, 20, '2025-01-05 11:00:00', 'pending', 'How about 3pm?'),
-(11, 12, '2025-01-04 14:00:00', 'accepted', 'I’m ready to play!'),
-(12, 13, '2025-01-04 14:30:00', 'declined', 'Not today, maybe next time.'),
-(13, 14, '2025-01-04 15:00:00', 'pending', 'Are you available for a game this evening?'),
-(14, 15, '2025-01-04 15:30:00', 'accepted', 'Sounds good!'),
-(15, 16, '2025-01-04 16:00:00', 'pending', 'Can you make it tomorrow?'),
-(16, 17, '2025-01-05 09:00:00', 'declined', 'I’m busy this weekend.'),
-(17, 18, '2025-01-05 09:30:00', 'accepted', 'Let’s play at noon!'),
-(18, 19, '2025-01-05 10:00:00', 'pending', 'Do you want to play after lunch?'),
-(19, 20, '2025-01-05 10:30:00', 'accepted', 'Sure, I’m in!'),
-(20, 21, '2025-01-05 11:00:00', 'pending', 'How about 3pm?'),
-(21, 22, '2025-01-06 12:00:00', 'accepted', 'I’ll be there!'),
-(22, 23, '2025-01-06 12:30:00', 'pending', 'Are you free later this week?'),
-(23, 24, '2025-01-06 13:00:00', 'accepted', 'Let’s do it!'),
-(24, 25, '2025-01-06 13:30:00', 'declined', 'Can’t make it, sorry!'),
-(25, 26, '2025-01-06 14:00:00', 'pending', 'How about tomorrow afternoon?'),
-(26, 27, '2025-01-06 14:30:00', 'accepted', 'That works for me!'),
-(27, 28, '2025-01-06 15:00:00', 'pending', 'Let me know if you’re free to play this weekend.'),
-(28, 29, '2025-01-06 15:30:00', 'accepted', 'Sounds great!'),
-(29, 30, '2025-01-07 09:00:00', 'pending', 'Can you make it at noon tomorrow?'),
-(30, 31, '2025-01-07 09:30:00', 'accepted', 'I’ll be ready!');
+INSERT INTO Invite (senderID, receiverID, type, inviteDate, inviteTime, sent, status, note) VALUES
+-- some inserts for game requests
+(1, 2, 'Game', '2025-01-01', '08:00:00', '2025-01-01 08:00:00', 'accepted', 'Looking forward to playing!'),
+(1, 3, 'Game', '2025-01-01', '08:05:00', '2025-01-01 08:05:00', 'pending', 'Are you available for a game?'),
+(2, 1, 'Game', '2025-01-01', '09:00:00', '2025-01-01 09:00:00', 'declined', 'Sorry, I have other plans.'),
+(2, 4, 'Game', '2025-01-01', '09:30:00', '2025-01-01 09:30:00', 'accepted', 'Sounds good, see you soon!'),
+(3, 5, 'Game', '2025-01-02', '10:00:00', '2025-01-02 10:00:00', 'pending', 'Do you want to play this afternoon?'),
+(4, 6, 'Game', '2025-01-02', '10:10:00', '2025-01-02 10:10:00', 'accepted', 'Let’s do it!'),
+(5, 7, 'Game', '2025-01-02', '11:00:00', '2025-01-02 11:00:00', 'declined', 'Can’t make it today.'),
+(6, 8, 'Game', '2025-01-02', '11:15:00', '2025-01-02 11:15:00', 'pending', 'How about tomorrow morning?'),
+(7, 9, 'Game', '2025-01-03', '12:00:00', '2025-01-03 12:00:00', 'accepted', 'Yes, I’m in!'),
+(8, 10, 'Game', '2025-01-03', '12:30:00', '2025-01-03 12:30:00', 'pending', 'Are you free this evening?'),
+(9, 1, 'Game', '2025-01-03', '13:00:00', '2025-01-03 13:00:00', 'declined', 'Sorry, I have a prior commitment.'),
+(10, 2, 'Game', '2025-01-03', '13:15:00', '2025-01-03 13:15:00', 'pending', 'Let’s play after lunch.'),
+(1, 11, 'Game', '2025-01-04', '14:00:00', '2025-01-04 14:00:00', 'accepted', 'I’m ready to play!'),
+(2, 12, 'Game', '2025-01-04', '14:30:00', '2025-01-04 14:30:00', 'declined', 'Not today, maybe next time.'),
+(3, 13, 'Game', '2025-01-04', '15:00:00', '2025-01-04 15:00:00', 'pending', 'Are you available for a game this evening?'),
+(4, 14, 'Game', '2025-01-04', '15:30:00', '2025-01-04 15:30:00', 'accepted', 'Sounds good!'),
+(5, 15, 'Game', '2025-01-04', '16:00:00', '2025-01-04 16:00:00', 'pending', 'Can you make it tomorrow?'),
+(6, 16, 'Game', '2025-01-05', '09:00:00', '2025-01-05 09:00:00', 'declined', 'I’m busy this weekend.'),
+(7, 17, 'Game', '2025-01-05', '09:30:00', '2025-01-05 09:30:00', 'accepted', 'Let’s play at noon!'),
+(8, 18, 'Game', '2025-01-05', '10:00:00', '2025-01-05 10:00:00', 'pending', 'Do you want to play after lunch?'),
+(5, 32, 'Game', '2025-02-15', '14:00:00', '2025-02-14 16:30:00', 'pending', 'Hey Josh, want to play at the rec center?'),
+(18, 32, 'Game', '2025-02-16', '17:30:00', '2025-02-15 12:45:00', 'pending', 'Josh, let’s get some shots up tomorrow!');
+
+-- Some inserts for training requests
+(1, 3, 'Training', '2025-02-01', '14:00:00', '2025-02-01 10:00:00', 'pending', 'I need help with shooting mechanics.'),
+(2, 4, 'Training', '2025-02-02', '15:30:00', '2025-02-02 11:30:00', 'pending', 'Can we work on defensive footwork?'),
+(7, 8, 'Training', '2025-02-03', '16:00:00', '2025-02-03 12:00:00', 'pending', 'I need guidance on fast breaks.'),
+(12, 10, 'Training', '2025-02-04', '13:00:00', '2025-02-04 09:30:00', 'pending', 'Would like to train for ball handling skills.'),
+(15, 13, 'Training', '2025-02-05', '17:00:00', '2025-02-05 14:00:00', 'pending', 'Interested in improving my layups.'),
+(17, 16, 'Training', '2025-02-06', '18:30:00', '2025-02-06 15:30:00', 'pending', 'Looking to enhance my endurance training.'),
+(19, 20, 'Training', '2025-02-07', '14:30:00', '2025-02-07 10:30:00', 'pending', 'Can you teach me better pivot moves?'),
+(21, 22, 'Training', '2025-02-08', '12:00:00', '2025-02-08 08:30:00', 'pending', 'Want to improve my shot accuracy.'),
+(24, 25, 'Training', '2025-02-09', '10:00:00', '2025-02-09 07:00:00', 'pending', 'Need help with post moves and positioning.'),
+(26, 27, 'Training', '2025-02-10', '09:30:00', '2025-02-10 06:00:00', 'pending', 'Interested in strength and conditioning for basketball.'),
+(29, 30, 'Training', '2025-02-11', '11:00:00', '2025-02-11 08:00:00', 'pending', 'Looking to improve on speed and agility.');
+
 
 INSERT INTO PlayerStat (gameID, userID, points, rebounds, assists, steals, blocks, turnovers, minutesPlayed) VALUES
 (1, 1, 15, 5, 3, 2, 1, 1, 30),
@@ -732,67 +739,41 @@ INSERT INTO PlayerStat (gameID, userID, points, rebounds, assists, steals, block
 (29, 58, 12, 4, 3, 1, 0, 1, 31),
 (30, 59, 19, 8, 4, 3, 1, 2, 35);
 
-INSERT INTO Review (courtID, userID, description, rating, time) VALUES
-(1, 1, 'Great court, lots of space and good lighting!', 4.5, '2025-01-01 10:00:00'),
-(1, 2, 'Nice court but can get crowded at peak hours.', 3.8, '2025-01-02 11:30:00'),
-(2, 3, 'A bit worn out, needs some repairs.', 2.5, '2025-01-03 14:00:00'),
-(2, 4, 'Love playing here! Friendly atmosphere and always someone to play with.', 5.0, '2025-01-04 16:00:00'),
-(3, 5, 'Court is in good condition, but sometimes noisy with nearby traffic.', 3.2, '2025-01-05 17:30:00'),
-(3, 6, 'Decent court but not well maintained.', 3.0, '2025-01-06 08:00:00'),
-(4, 7, 'Very clean and well lit, best court in town.', 4.9, '2025-01-07 18:00:00'),
-(4, 8, 'Overall good, but could use more seating for spectators.', 3.7, '2025-01-08 13:00:00'),
-(5, 9, 'Perfect for morning games, lots of space.', 4.3, '2025-01-09 07:00:00'),
-(5, 10, 'Not enough courts available during weekends.', 2.8, '2025-01-10 12:00:00'),
-(6, 11, 'Love the hardwood floor, but lighting could be improved.', 3.6, '2025-01-11 19:00:00'),
-(6, 12, 'Nice court, but the lines need repainting.', 3.3, '2025-01-12 15:00:00'),
-(7, 13, 'Clean court with great amenities. Worth visiting.', 4.8, '2025-01-13 20:00:00'),
-(7, 14, 'Decent, but they need to fix the nets.', 3.5, '2025-01-14 10:00:00'),
-(8, 15, 'Good spot for pick-up games, but often overcrowded.', 3.9, '2025-01-15 11:00:00'),
-(8, 16, 'Nice court but not enough parking.', 3.0, '2025-01-16 14:00:00'),
-(9, 17, 'Nice courts but too many people play here, especially weekends.', 2.9, '2025-01-17 16:30:00'),
-(9, 18, 'Great location but needs better air circulation inside.', 3.4, '2025-01-18 13:00:00'),
-(10, 19, 'Amazing facility, very well maintained.', 5.0, '2025-01-19 10:00:00'),
-(10, 20, 'A bit too expensive but otherwise good.', 3.6, '2025-01-20 12:00:00'),
-(11, 21, 'Good court for beginner level, not too difficult.', 4.1, '2025-01-21 09:00:00'),
-(11, 22, 'Nice environment but needs more court options.', 3.2, '2025-01-22 11:30:00'),
-(12, 23, 'One of the best courts in the area, highly recommend.', 5.0, '2025-01-23 14:00:00'),
-(12, 24, 'Good but could use some seating for spectators.', 3.7, '2025-01-24 16:00:00'),
-(13, 25, 'Hard to find parking, but the court itself is nice.', 3.1, '2025-01-25 17:00:00'),
-(13, 26, 'Great place to play but it can get too hot during summer.', 3.8, '2025-01-26 10:00:00'),
-(14, 27, 'Very good location for casual play with friends.', 4.5, '2025-01-27 08:00:00'),
-(14, 28, 'Court needs maintenance, some cracks in the flooring.', 2.6, '2025-01-28 12:30:00'),
-(15, 29, 'The court is great, but the neighborhood is a bit unsafe.', 3.4, '2025-01-29 14:00:00'),
-(15, 30, 'Great court, but overcrowded during evenings.', 3.9, '2025-01-30 16:00:00'),
-(16, 31, 'Fantastic atmosphere and high-quality court.', 5.0, '2025-01-31 17:00:00'),
-(16, 32, 'Well-maintained but it can be expensive for frequent visits.', 3.5, '2025-02-01 10:00:00'),
-(17, 33, 'Nice court but some of the nets were broken.', 3.0, '2025-02-02 11:00:00'),
-(17, 34, 'Very clean and spacious, definitely would come back!', 4.8, '2025-02-03 13:00:00'),
-(18, 35, 'Good location but the courts are often reserved for events.', 3.2, '2025-02-04 14:00:00'),
-(18, 36, 'Great place, but the lighting could be improved.', 3.7, '2025-02-05 09:00:00'),
-(19, 37, 'Good court overall but parking is an issue.', 3.0, '2025-02-06 12:00:00'),
-(19, 38, 'Love the facility, would highly recommend for organized games.', 4.7, '2025-02-07 17:00:00'),
-(20, 39, 'Great place to play, but needs more frequent maintenance.', 3.4, '2025-02-08 16:30:00'),
-(20, 40, 'Court was in decent shape, but facilities could be improved.', 3.5, '2025-02-09 10:00:00'),
-(21, 41, 'One of the best courts in the city. Highly recommended.', 5.0, '2025-02-10 14:00:00'),
-(21, 42, 'Nice but needs a better seating area for spectators.', 3.9, '2025-02-11 13:00:00'),
-(22, 43, 'This is the best court for serious players.', 5.0, '2025-02-12 15:00:00'),
-(22, 44, 'Court is a bit old, needs renovation.', 2.8, '2025-02-13 18:00:00'),
-(23, 45, 'Great court but the conditions are not always ideal.', 3.3, '2025-02-14 16:30:00'),
-(23, 46, 'Nice court but not enough light at night.', 3.5, '2025-02-15 19:00:00'),
-(24, 47, 'Good spot to play pick-up games, but it gets crowded quickly.', 3.9, '2025-02-16 09:00:00'),
-(24, 48, 'A bit pricey, but great for serious players.', 4.2, '2025-02-17 12:00:00'),
-(25, 49, 'Good court with high-quality flooring but lacks seating.', 3.8, '2025-02-18 15:00:00'),
-(25, 50, 'Great court for beginner-level games. Perfect for learning.', 4.1, '2025-02-19 10:00:00'),
-(26, 51, 'This court is great for competitive play.', 4.6, '2025-02-20 17:30:00'),
-(26, 52, 'Nice court, but it could use more shading in summer.', 3.5, '2025-02-21 18:00:00'),
-(27, 53, 'Overall great experience, will come again!', 4.8, '2025-02-22 09:00:00'),
-(27, 54, 'Court is too small for competitive games.', 2.7, '2025-02-23 13:00:00'),
-(28, 55, 'Amazing view and location for games. Will definitely return.', 4.9, '2025-02-24 16:30:00'),
-(28, 56, 'Could be better maintained, but the location is great.', 3.3, '2025-02-25 12:00:00'),
-(29, 57, 'Love this court! A great place to meet up with friends.', 4.7, '2025-02-26 14:00:00'),
-(29, 58, 'Decent but could be better lit at night.', 3.4, '2025-02-27 18:00:00'),
-(30, 59, 'Great for practice but not for competitive games.', 3.6, '2025-02-28 17:30:00'),
-(30, 60, 'Awesome court, really clean and maintained well.', 4.8, '2025-03-01 10:00:00');
+INSERT INTO Review (userID, courtID, trainerID, description, rating, time) VALUES
+-- Court Reviews (courtID populated, trainerID NULL)
+(1, 1, NULL, 'Great court, lots of space and good lighting!', 4.5, '2025-01-01 10:00:00'),
+(2, 1, NULL, 'Nice court but can get crowded at peak hours.', 3.8, '2025-01-02 11:30:00'),
+(3, 2, NULL, 'A bit worn out, needs some repairs.', 2.5, '2025-01-03 14:00:00'),
+(4, 2, NULL, 'Love playing here! Friendly atmosphere and always someone to play with.', 5.0, '2025-01-04 16:00:00'),
+(5, 3, NULL, 'Court is in good condition, but sometimes noisy with nearby traffic.', 3.2, '2025-01-05 17:30:00'),
+(6, 3, NULL, 'Decent court but not well maintained.', 3.0, '2025-01-06 08:00:00'),
+(7, 4, NULL, 'Very clean and well lit, best court in town.', 4.9, '2025-01-07 18:00:00'),
+(8, 4, NULL, 'Overall good, but could use more seating for spectators.', 3.7, '2025-01-08 13:00:00'),
+(9, 5, NULL, 'Perfect for morning games, lots of space.', 4.3, '2025-01-09 07:00:00'),
+(10, 5, NULL, 'Not enough courts available during weekends.', 2.8, '2025-01-10 12:00:00'),
+(11, 6, NULL, 'Love the hardwood floor, but lighting could be improved.', 3.6, '2025-01-11 19:00:00'),
+(12, 6, NULL, 'Nice court, but the lines need repainting.', 3.3, '2025-01-12 15:00:00'),
+(13, 7, NULL, 'Clean court with great amenities. Worth visiting.', 4.8, '2025-01-13 20:00:00'),
+(14, 7, NULL, 'Decent, but they need to fix the nets.', 3.5, '2025-01-14 10:00:00'),
+(15, 8, NULL, 'Good spot for pick-up games, but often overcrowded.', 3.9, '2025-01-15 11:00:00'),
+(16, 8, NULL, 'Nice court but not enough parking.', 3.0, '2025-01-16 14:00:00'),
+(17, 9, NULL, 'Nice courts but too many people play here, especially weekends.', 2.9, '2025-01-17 16:30:00'),
+(18, 9, NULL, 'Great location but needs better air circulation inside.', 3.4, '2025-01-18 13:00:00'),
+(19, 10, NULL, 'Amazing facility, very well maintained.', 5.0, '2025-01-19 10:00:00'),
+(20, 10, NULL, 'A bit too expensive but otherwise good.', 3.6, '2025-01-20 12:00:00'),
+
+-- Trainer Reviews (trainerID populated, courtID NULL;)
+(1, NULL, 3, 'Great skill training, improved my shooting mechanics a lot.', 4.9, '2025-02-01 09:00:00'),
+(2, NULL, 4, 'The best strength workouts I have ever done.', 4.7, '2025-02-02 10:30:00'),
+(7, NULL, 8, 'Fantastic shooting drills, my accuracy went up.', 4.8, '2025-02-03 12:00:00'),
+(12, NULL, 10, 'Really good insight into positioning and defensive play.', 4.6, '2025-02-04 14:15:00'),
+(15, NULL, 13, 'Super engaging training for young athletes, learned a lot.', 5.0, '2025-02-05 16:40:00'),
+(17, NULL, 16, 'Helped me recover from an ankle injury, very professional.', 4.9, '2025-02-06 18:20:00'),
+(19, NULL, 20, 'Explained the fundamentals very well, super patient coach.', 4.5, '2025-02-07 11:10:00'),
+(21, NULL, 22, 'Strength training is top-tier, best conditioning workouts.', 4.4, '2025-02-08 13:50:00'),
+(24, NULL, 25, 'Taught me how to properly set up and shoot 3-pointers.', 4.7, '2025-02-09 15:30:00'),
+(26, NULL, 27, 'Very interactive and helpful for young players.', 5.0, '2025-02-10 17:00:00'),
+(29, NULL, 30, 'Really structured training, improved my overall game.', 4.8, '2025-02-11 19:00:00');
 
 INSERT INTO Notification (userID, type, content, sent) VALUES
 (1, 'friend request', 'User 2 sent you a friend request.', '2025-01-26 08:00:00'),
