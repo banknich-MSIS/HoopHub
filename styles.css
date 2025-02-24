@@ -505,8 +505,9 @@ body.signup-page {
 
 .court-details-column-right .court-image {
     width: 100%;
-    max-width: 400px; /* Adjust based on preference */
+    max-width: 600px; /* Adjust based on preference */
     height: auto;
+    border: 1px solid #AA3509;
     border-radius: 5px;
 }
 
