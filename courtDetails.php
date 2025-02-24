@@ -152,44 +152,48 @@ mysqli_close($con);
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
     document.addEventListener("DOMContentLoaded", function () {
-        var map = L.map('map').setView([39.1658, -86.5260], 15);
+    var map = L.map('map').setView([39.1658, -86.5260], 13); // Initial zoom level and center
 
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        }).addTo(map);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
 
-        function getCoordinates(address, callback) {
-            var url = "https://nominatim.openstreetmap.org/search?format=json&q=" + encodeURIComponent(address);
+    function getCoordinates(address, callback) {
+        var url = "https://nominatim.openstreetmap.org/search?format=json&q=" + encodeURIComponent(address);
 
-            fetch(url)
-                .then(response => response.json())
-                .then(data => {
-                    if (data && data[0]) {
-                        var lat = data[0].lat;
-                        var lon = data[0].lon;
-                        callback(lat, lon);
-                    } else {
-                        console.error("No results found for address: " + address);
-                    }
-                })
-                .catch(error => console.error("Error fetching data from Nominatim:", error));
-        }
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                if (data && data[0]) {
+                    var lat = data[0].lat;
+                    var lon = data[0].lon;
+                    callback(lat, lon);
+                } else {
+                    console.error("No results found for address: " + address);
+                }
+            })
+            .catch(error => console.error("Error fetching data from Nominatim:", error));
+    }
 
-        var customIcon = L.icon({
-            iconUrl: 'Images/basketballPingIcon.svg',
-            iconSize: [32, 32],
-            iconAnchor: [16, 32],
-            popupAnchor: [0, -32]
-        });
-
-        var address = "<?php echo htmlspecialchars($court['full_address']); ?>";
-
-        getCoordinates(address, function(lat, lon) {
-            L.marker([lat, lon], { icon: customIcon }).addTo(map)
-                .bindPopup("<b><?php echo htmlspecialchars($court['name']); ?></b><br>" + address)
-                .openPopup();
-        });
+    var customIcon = L.icon({
+        iconUrl: 'Images/basketballPingIcon.svg',
+        iconSize: [32, 32],
+        iconAnchor: [16, 32],
+        popupAnchor: [0, -32]
     });
+
+    var address = "<?php echo htmlspecialchars($court['full_address']); ?>";
+
+    getCoordinates(address, function(lat, lon) {
+        var marker = L.marker([lat, lon], { icon: customIcon }).addTo(map)
+            .bindPopup("<b><?php echo htmlspecialchars($court['name']); ?></b><br>" + address)
+            .openPopup();
+        
+        // Center the map on the marker after it's added
+        map.setView([lat, lon], 16); // Adjust the zoom level (16) if necessary
+    });
+});
+
 </script>
 
 </body>
