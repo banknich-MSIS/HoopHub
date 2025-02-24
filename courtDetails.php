@@ -149,6 +149,12 @@ if (!$court) {
             <img src="Images/standardCourtImage.png" alt="Court Image" class="court-image">
         </div>
     </div>
+    
+    <section class="reviews-section">
+        <div class="review-box">Review 1 Content</div>
+        <div class="review-box">Review 2 Content</div>
+        <div class="review-box">Review 3 Content</div>
+    </section>
 </main>
 
 
