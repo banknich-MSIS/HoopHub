@@ -517,27 +517,33 @@ body.signup-page {
     justify-content: space-between;
     gap: 20px;
     height: 250px;
-    width: 100vw; /* Span the full viewport width */
+    width: 100%;
     margin-top: 30px;
-    padding: 20px 0; /* Padding on top and bottom only */
+    padding: 0 20px; 
     background-color: #AA3509;
-    box-sizing: border-box; /* Ensures padding is included in the width calculation */
+    box-sizing: border-box; /* Ensures padding doesn't cause overflow */
 }
 
 .review-box {
     flex: 1;
+    width: calc(33.33% - 20px); /* Adjust width to make room for padding */
     padding: 15px;
     border: 1px solid #FFB481;
     border-radius: 5px;
     background: #FFF0BF;
     box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
     text-align: center;
+    box-sizing: border-box; /* Ensures padding is included in the width */
 }
 
-/* Ensure responsiveness */
 @media (max-width: 768px) {
     .reviews-section {
         flex-direction: column; /* Stack reviews on smaller screens */
+    }
+
+    .review-box {
+        width: 100%; /* Make review boxes full width on small screens */
+        margin-bottom: 10px; /* Adds space between stacked boxes */
     }
 }
 
