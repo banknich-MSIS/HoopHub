@@ -519,7 +519,7 @@ body.signup-page {
     height: 250px;
     width: 100%;
     margin-top: 30px;
-    padding: 0 20px; 
+    padding:20px; 
     background-color: #AA3509;
     box-sizing: border-box; /* Ensures padding doesn't cause overflow */
 }
