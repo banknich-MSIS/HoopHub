@@ -124,8 +124,9 @@ if (!$court) {
             <strong>Lighting Available:</strong> <?php echo htmlspecialchars($court['lightingAvailable']); ?></p><?php endif; ?>
         </div>    
 
-        </div class="court-details-column-right"> <!-- Map Container --><
-        <div id="map"></div>
+        <div class="court-details-column-right"> <!-- Map Container -->
+            <div id="map"></div>
+        </div>
     </div>
 </main>
 
