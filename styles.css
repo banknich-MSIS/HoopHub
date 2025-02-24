@@ -216,14 +216,20 @@ h1, h2 {
 }
 
 footer {
-    position:absolute;
-    bottom:0;
-    background-color: #551144; /* Updated background color */
-    color: #FFF0BF; /* Updated text color */
+    background-color: #551144;
+    color: #FFF0BF;
     text-align: center;
     padding: 1rem 0;
     width: 100%;
+    /* Default footer styles if content is long */
+    position: relative;
 }
+
+footer.sticky {
+    position: absolute;
+    bottom: 0;
+}
+
 
 
 /*////////////////////////////////// LOGIN PAGE /////////////////////////////////////////*/
