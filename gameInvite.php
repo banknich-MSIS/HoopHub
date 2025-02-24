@@ -4,7 +4,6 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
-
 session_start();
 if (!isset($_SESSION['user'])) {
     die("Error: User session is not set. Please log in.");
@@ -18,7 +17,7 @@ if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
 } elseif (is_numeric($_SESSION['user'])) {
     $senderID = intval($_SESSION['user']);
 } elseif (is_string($_SESSION['user']) && filter_var($_SESSION['user'], FILTER_VALIDATE_EMAIL)) {
-    // Fetch userID using email if only email is stored
+    // Getting userID using email if only email is stored
     $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
     if (!$con) {
         die("Database Connection Error: " . mysqli_connect_error());
@@ -34,7 +33,7 @@ if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
 
     if ($userData) {
         $senderID = intval($userData['userID']);
-        $_SESSION['user'] = ['userID' => $senderID]; // Store it properly this time
+        $_SESSION['user'] = ['userID' => $senderID]; 
     } else {
         die("Error: No user found with this email.");
     }
@@ -46,28 +45,29 @@ if (!$senderID) {
     die("Error: Invalid user session.");
 }
 
-
+// Database connection
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
 if (!$con) { die("Couldn't connect to database: " . mysqli_connect_error()); }
 
-
-// Initialize message variable to display success or error based on what the user does
+// Initialize message variable
 $message = "";
 
-// game invite form submission 
+// Handle game invite form submission
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['sendInvite'])) {
     $receiverID = isset($_POST['receiverID']) ? intval($_POST['receiverID']) : 0;
     $note = isset($_POST['note']) ? trim($_POST['note']) : "";
+    $inviteDate = isset($_POST['inviteDate']) ? $_POST['inviteDate'] : null;
+    $inviteTime = isset($_POST['inviteTime']) ? $_POST['inviteTime'] : null;
 
-    // Validate input (ensure a friend is selected & note isn't empty when submitted)
-    if ($receiverID == 0 || empty($note)) {
-        $message = "<p class='error'>Please select a friend and enter game details.</p>";
+    // Validate input (ensure a friend is selected & note isn't empty)
+    if ($receiverID == 0 || empty($note) || empty($inviteDate) || empty($inviteTime)) {
+        $message = "<p class='error'>Please select a friend, enter game details, and choose a date & time.</p>";
     } else {
-        // this puts the new game invite into the table. 
-        $sql = "INSERT INTO GameInvite (senderID, receiverID, sent, status, note) 
-                VALUES (?, ?, NOW(), 'pending', ?)";
+        // Insert the new game invite
+        $sql = "INSERT INTO Invite (senderID, receiverID, type, inviteDate, inviteTime, sent, status, note) 
+                VALUES (?, ?, 'Game', ?, ?, NOW(), 'pending', ?)";
         $stmt = mysqli_prepare($con, $sql);
-        mysqli_stmt_bind_param($stmt, "iis", $senderID, $receiverID, $note);
+        mysqli_stmt_bind_param($stmt, "iisss", $senderID, $receiverID, $inviteDate, $inviteTime, $note);
         if (mysqli_stmt_execute($stmt)) {
             $message = "<p class='success'>Game invite sent successfully!</p>";
         } else {
@@ -77,7 +77,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['sendInvite'])) {
     }
 }
 
-// this query gets the friends list for the form when you try to click and invite people. 
+// Fetch friends list
 $friends = [];
 $friendQuery = "SELECT u.userID, u.userName, u.profilePicture 
                 FROM User u
@@ -90,12 +90,12 @@ $result = mysqli_stmt_get_result($stmt);
 while ($row = mysqli_fetch_assoc($result)) { $friends[] = $row; }
 mysqli_stmt_close($stmt);
 
-// this query grabs the pending game invites that you have 
+// Fetch received invites
 $invites = [];
-$inviteQuery = "SELECT gi.inviteID, u.userName, u.profilePicture, gi.note 
-                FROM GameInvite gi
-                JOIN User u ON gi.senderID = u.userID
-                WHERE gi.receiverID = ? AND gi.status = 'pending'";
+$inviteQuery = "SELECT i.inviteID, u.userName, u.profilePicture, i.note, i.inviteDate, i.inviteTime 
+                FROM Invite i
+                JOIN User u ON i.senderID = u.userID
+                WHERE i.receiverID = ? AND i.status = 'pending' AND i.type = 'Game'";
 $stmt = mysqli_prepare($con, $inviteQuery);
 mysqli_stmt_bind_param($stmt, "i", $senderID);
 mysqli_stmt_execute($stmt);
@@ -103,15 +103,15 @@ $result = mysqli_stmt_get_result($stmt);
 while ($row = mysqli_fetch_assoc($result)) { $invites[] = $row; }
 mysqli_stmt_close($stmt);
 
-// this section handles the interactions with game invites you recevies and whether you accept or reject them. 
+// Handle accept/decline actions
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action'], $_POST['inviteID'])) {
     $inviteID = intval($_POST['inviteID']);
     $action = $_POST['action'];
 
     if ($action === "accept") {
-        $updateQuery = "UPDATE GameInvite SET status = 'accepted' WHERE inviteID = ?";
+        $updateQuery = "UPDATE Invite SET status = 'accepted' WHERE inviteID = ?";
     } else {
-        $updateQuery = "DELETE FROM GameInvite WHERE inviteID = ?";
+        $updateQuery = "DELETE FROM Invite WHERE inviteID = ?";
     }
     
     $stmt = mysqli_prepare($con, $updateQuery);
@@ -122,7 +122,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action'], $_POST['invi
     mysqli_stmt_close($stmt);
 }
 
-// closing the databse connection 
+// Closing the database connection
 mysqli_close($con);
 ?>
 
@@ -185,6 +185,12 @@ mysqli_close($con);
                 <?php endif; ?>
             </div>
 
+            <label for="inviteDate">Game Date:</label>
+            <input type="date" name="inviteDate" required>
+
+            <label for="inviteTime">Game Time:</label>
+            <input type="time" name="inviteTime" required>
+
             <label for="note">Game Details:</label>
             <textarea name="note" required></textarea>
 
@@ -201,6 +207,8 @@ mysqli_close($con);
                     <!-- Invite Details -->
                     <div class="invite-info">
                         <p><strong>Invite from:</strong> <?php echo htmlspecialchars($invite['userName']); ?></p>
+                        <p><strong>Game Date:</strong> <?php echo htmlspecialchars($invite['inviteDate']); ?></p>
+                        <p><strong>Game Time:</strong> <?php echo htmlspecialchars($invite['inviteTime']); ?></p>
                         <p><strong>Description:</strong> <?php echo htmlspecialchars($invite['note']); ?></p>
                     </div>
 
