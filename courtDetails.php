@@ -146,7 +146,7 @@ if (!$court) {
         </div>    
 
         <div class="court-details-column-right"> <!-- Court Image -->
-            <img src="standardCourtImage.png" alt="Court Image" class="court-image">
+            <img src="Images/standardCourtImage.png" alt="Court Image" class="court-image">
         </div>
     </div>
 </main>
