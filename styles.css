@@ -514,13 +514,14 @@ body.signup-page {
 
 .reviews-section {
     display: flex;
-    justify-content: space-between; /* Ensures even spacing */
+    justify-content: space-between;
     gap: 20px;
     height: 250px;
-    width: 100%;
+    width: 100vw; /* Span the full viewport width */
     margin-top: 30px;
-    padding: 20px;
-    background-color: #AA3509; /* Light background */
+    padding: 20px 0; /* Padding on top and bottom only */
+    background-color: #AA3509;
+    box-sizing: border-box; /* Ensures padding is included in the width calculation */
 }
 
 .review-box {
@@ -536,10 +537,9 @@ body.signup-page {
 /* Ensure responsiveness */
 @media (max-width: 768px) {
     .reviews-section {
-        flex-direction: column; /* Stack reviews in smaller screens */
+        flex-direction: column; /* Stack reviews on smaller screens */
     }
 }
-
 
 
 /*////////////////////////////////// USER SEARCH PAGE /////////////////////////////////////////*/
