@@ -115,22 +115,17 @@ if (!$court) {
 
 <main>
     <div class="court-details-container">
-        <!-- Court Details Section -->
         <div class="court-header">
             <h1><?php echo htmlspecialchars($court['name']); ?></h1>
             <p><strong></strong> <?php echo htmlspecialchars($court['full_address']); ?></p>
-            
+        </div>    
     <div class="details-list">
         <p><strong>Indoor/Outdoor:</strong> <?php echo htmlspecialchars($court['indoorOutdoor'] === 'indoor' ? 'Indoor Court' : $court['indoorOutdoor']); ?></p>
         <p><strong>Surface Type:</strong> <?php echo htmlspecialchars($court['surfaceType'] === 'wooden' ? 'Wood Floors' : $court['courtCondition']); ?></p>
         <p><strong>Court Size:</strong> <?php echo htmlspecialchars($court['courtSize'] === 'full' ? 'Full Court' : ($court['courtSize'] === 'half' ? 'Half Court' : $court['courtSize'])); ?></p><?php if (!empty($court['indoorOutdoor'])): ?><p>
         <strong>Lighting Available:</strong> <?php echo htmlspecialchars($court['lightingAvailable']); ?></p><?php endif; ?>
     </div>
-
-        </div>
-
-        <!-- Map Container -->
-        <div id="map"></div>
+        </div><!-- Map Container --><div id="map"></div>
     </div>
 </main>
 
