@@ -217,6 +217,7 @@ h1, h2 {
 
 footer {
     position:absolute;
+    bottom:0;
     background-color: #551144; /* Updated background color */
     color: #FFF0BF; /* Updated text color */
     text-align: center;
