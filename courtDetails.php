@@ -14,21 +14,13 @@ $courtID = isset($_GET['courtID']) ? $_GET['courtID'] : 0;
 // Fetch court details based on courtID
 $sql = "
     SELECT c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address,
-           a.street, a.city, a.state, a.zip, 
            c.surfaceType, c.indoorOutdoor, c.rimSize, c.courtSize, c.lightingAvailable, c.courtCondition
     FROM Court c
     JOIN Address a ON c.addressID = a.addressID
     WHERE c.courtID = $courtID;
 ";
 $result = mysqli_query($con, $sql);
-
-if (!$result) {
-    die("Error with SQL query: " . mysqli_error($con));
-}
-
 $court = mysqli_fetch_assoc($result);
-
-// If court data is not found
 if (!$court) {
     die("Court not found.");
 }
@@ -38,21 +30,16 @@ $reviewQuery = "
     SELECT u.firstName, u.lastName, r.rating, r.description
     FROM Review r
     JOIN User u ON r.userID = u.userID
-    WHERE r.courtID = $courtID;
+    WHERE r.courtID = $courtID
+    ORDER BY r.rating DESC;
 ";
 $reviewResult = mysqli_query($con, $reviewQuery);
-
-if (!$reviewResult) {
-    die("Error with review query: " . mysqli_error($con));
-}
-
-// Store reviews in an array
 $reviews = [];
 while ($review = mysqli_fetch_assoc($reviewResult)) {
     $reviews[] = $review;
 }
 
-// Fetch average rating and review count separately
+// Fetch average rating and review count
 $avgReviewQuery = "
     SELECT AVG(r.rating) AS avgRating, COUNT(r.reviewID) AS reviewCount
     FROM Review r
@@ -75,8 +62,6 @@ mysqli_close($con);
     <title>Hoop Hub - Court Details</title>
     <link rel="icon" type="image/x-icon" href="Images/HoopHubLogo.PNG">
     <link href="styles.css" rel="stylesheet">
-    
-    <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 </head>
 
@@ -116,7 +101,6 @@ mysqli_close($con);
             <h1 class="court-name"><?php echo htmlspecialchars($court['name']); ?></h1>
             <p class="court-address"><?php echo htmlspecialchars($court['full_address']); ?></p>
 
-            <!-- Average Rating & Review Count -->
             <p class="avgReview">
                 <strong>Average Rating:</strong> <?php echo $avgRating; ?> 
                 <?php if ($reviewCount > 0) { echo "({$reviewCount} Reviews)"; } ?>
@@ -125,21 +109,13 @@ mysqli_close($con);
             <p><strong>Details:</strong> 
                 <?php 
                     $details = [];
-
-                    // Indoor/Outdoor
                     $details[] = ($court['indoorOutdoor'] === 'indoor') ? 'Indoors' : 'Outdoors';
-
-                    // Court Size & Surface Type
                     $courtSize = ($court['courtSize'] === 'full') ? 'Full Court' : (($court['courtSize'] === 'half') ? 'Half Court' : $court['courtSize']);
                     $surfaceType = ($court['surfaceType'] === 'wooden') ? 'Wood Floors' : $court['courtCondition'];
                     $details[] = $courtSize . " - " . $surfaceType;
-
-                    // Lighting Available (only if outdoor)
                     if ($court['indoorOutdoor'] === 'outdoor' && !empty($court['lightingAvailable'])) {
                         $details[] = "Lighting Available";
                     }
-
-                    // Output the details as a comma-separated list
                     echo htmlspecialchars(implode(", ", $details));
                 ?>
             </p>
@@ -155,17 +131,31 @@ mysqli_close($con);
 <!-- Reviews Section -->
 <section class="reviews-section">
     <h2>Reviews</h2>
-    <?php if (count($reviews) > 0): ?>
-        <?php foreach ($reviews as $review): ?>
-            <div class="review-box">
+    
+    <!-- Buttons for leaving a review and expanding reviews -->
+    <div class="review-buttons">
+        <a href="leaveReview.php?courtID=<?php echo $courtID; ?>" class="review-btn">Leave a Review</a>
+        <?php if (count($reviews) > 3): ?>
+            <button id="showMoreReviews" class="review-btn">See All Reviews</button>
+        <?php endif; ?>
+    </div>
+
+    <div id="reviews-container">
+        <?php 
+        $displayedReviews = 0;
+        foreach ($reviews as $review): 
+            $displayClass = ($displayedReviews < 3) ? "review-box" : "review-box hidden-review";
+        ?>
+            <div class="<?php echo $displayClass; ?>">
                 <p><strong><?php echo htmlspecialchars($review['firstName']) . ' ' . htmlspecialchars($review['lastName']); ?></strong> - 
                    <?php echo htmlspecialchars($review['rating']); ?>/5</p>
                 <p><?php echo nl2br(htmlspecialchars($review['description'])); ?></p>
             </div>
-        <?php endforeach; ?>
-    <?php else: ?>
-        <p>No reviews yet. Be the first to leave one!</p>
-    <?php endif; ?>
+        <?php 
+            $displayedReviews++;
+        endforeach; 
+        ?>
+    </div>
 </section>
 
 </main>
@@ -174,7 +164,6 @@ mysqli_close($con);
     <p>© 2024 Hoop Hub</p>
 </footer>
 
-<!-- Leaflet JS -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
@@ -186,7 +175,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function getCoordinates(address, callback) {
         var url = "https://nominatim.openstreetmap.org/search?format=json&q=" + encodeURIComponent(address);
-
         fetch(url)
             .then(response => response.json())
             .then(data => {
@@ -200,6 +188,14 @@ document.addEventListener("DOMContentLoaded", function () {
         L.marker([lat, lon]).addTo(map).bindPopup("<b><?php echo htmlspecialchars($court['name']); ?></b>").openPopup();
         map.setView([lat, lon], 16);
     });
+
+    var showMoreBtn = document.getElementById("showMoreReviews");
+    if (showMoreBtn) {
+        showMoreBtn.addEventListener("click", function () {
+            document.querySelectorAll(".hidden-review").forEach(el => el.classList.remove("hidden-review"));
+            showMoreBtn.style.display = "none";
+        });
+    }
 });
 </script>
 
