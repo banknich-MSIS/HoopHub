@@ -513,40 +513,57 @@ body.signup-page {
 /*              /////////////   REVIEWS SECTION - COURT DETAILS    /////////////            */
 
 .reviews-section {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    height: 250px;
-    width: 100%;
     margin-top: 30px;
-    padding:20px; 
+    padding: 20px;
     background-color: #AA3509;
-    box-sizing: border-box; /* Ensures padding doesn't cause overflow */
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.review-buttons {
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+.review-btn {
+    padding: 10px 20px;
+    background-color: #FFB481;
+    border: none;
+    border-radius: 5px;
+    color: #AA3509;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+#reviews-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: flex-start;
 }
 
 .review-box {
-    flex: 1;
-    width: calc(33.33% - 20px); /* Adjust width to make room for padding */
+    flex: 1 1 calc(33.33% - 20px);
     padding: 15px;
     border: 1px solid #FFB481;
     border-radius: 5px;
     background: #FFF0BF;
     box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
     text-align: center;
-    box-sizing: border-box; /* Ensures padding is included in the width */
+    box-sizing: border-box;
+}
+
+.no-reviews {
+    width: 100%;
+    text-align: center;
+    color: #FFF0BF;
 }
 
 @media (max-width: 768px) {
-    .reviews-section {
-        flex-direction: column; /* Stack reviews on smaller screens */
-    }
-
     .review-box {
-        width: 100%; /* Make review boxes full width on small screens */
-        margin-bottom: 10px; /* Adds space between stacked boxes */
+        flex: 1 1 100%;
     }
 }
-
 
 /*////////////////////////////////// USER SEARCH PAGE /////////////////////////////////////////*/
 
