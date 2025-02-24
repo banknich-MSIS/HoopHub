@@ -35,7 +35,7 @@ if (!$court) {
 
 // Fetch all reviews for this court
 $reviewQuery = "
-    SELECT u.firstName, u.lastName, r.rating, r.reviewText
+    SELECT u.firstName, u.lastName, r.rating, r.description
     FROM Review r
     JOIN User u ON r.userID = u.userID
     WHERE r.courtID = $courtID;
@@ -160,7 +160,7 @@ mysqli_close($con);
             <div class="review-box">
                 <p><strong><?php echo htmlspecialchars($review['firstName']) . ' ' . htmlspecialchars($review['lastName']); ?></strong> - 
                    <?php echo htmlspecialchars($review['rating']); ?>/5</p>
-                <p><?php echo nl2br(htmlspecialchars($review['reviewText'])); ?></p>
+                <p><?php echo nl2br(htmlspecialchars($review['description'])); ?></p>
             </div>
         <?php endforeach; ?>
     <?php else: ?>
