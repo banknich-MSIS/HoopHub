@@ -188,7 +188,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     getCoordinates("<?php echo htmlspecialchars($court['full_address']); ?>", function(lat, lon) {
-        L.marker([court.latitude, court.longitude], { icon: customIcon }).addTo(map).bindPopup("<b><?php echo htmlspecialchars($court['name']); ?></b>").openPopup();
+        L.marker([lat, lon], { icon: customIcon }).addTo(map).bindPopup("<b><?php echo htmlspecialchars($court['name']); ?></b>").openPopup();
         map.setView([lat, lon], 16);
     });
 });
