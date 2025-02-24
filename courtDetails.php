@@ -125,7 +125,7 @@ if (!$court) {
                         $details = [];
 
                         // Indoor/Outdoor
-                        $details[] = ($court['indoorOutdoor'] === 'indoor') ? 'Indoor Court' : 'Outdoor Court';
+                        $details[] = ($court['indoorOutdoor'] === 'indoor') ? 'Indoors' : 'Outdoors';
 
                         // Court Size & Surface Type
                         $courtSize = ($court['courtSize'] === 'full') ? 'Full Court' : (($court['courtSize'] === 'half') ? 'Half Court' : $court['courtSize']);
