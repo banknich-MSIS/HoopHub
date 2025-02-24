@@ -450,10 +450,14 @@ body.signup-page {
 
 .court-details-container{
     display: flex;
+    flex-direction:row;
     gap:20px;
+    align-items:flex-start;
 }
 
 .court-details-column-left{
+    flex:1;
+    padding: 10px;
     border: 1px solid #AA3509;
     border-radius:5px;
 }
@@ -461,6 +465,11 @@ body.signup-page {
 .court-details-column-left p{
     font-weight:bold;
     font-size: 16px;
+}
+
+.court-details-column-right{
+    flex:1;
+    min-width: 300px;
 }
 
 /*////////////////////////////////// USER SEARCH PAGE /////////////////////////////////////////*/
