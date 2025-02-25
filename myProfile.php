@@ -94,68 +94,146 @@ mysqli_close($con);
     <header>
         <nav>
             <ul>
-                <div class="hoopHubBtn">
-                    <li>
-                        <a href="home.php">
-                            <img src="Images/HoopHubLogo.PNG" alt="HoopHub Logo">
-                        </a>
-                    </li>
-                </div>
+            <div class="hoopHubBtn">
+                <li>
+                    <a href="home.php">
+                        <img src="Images/HoopHubLogo.PNG" alt="HoopHub Logo">
+                    </a>
+                </li>
+            </div>
                 <li><a href="courtSearch.php">Find Courts</a></li>
                 <li><a href="home.php">Community</a></li>
                 <li><a href="userSearch.php">User Search</a></li>
                 <li><a href="aboutUs.php">About Us</a></li>
                 <li><a href="gameInvite.php">Game Invite</a></li>
                 <li><a href="friendsList.php">Friends List</a></li>
-                <div class="userAccountBtn">
-                    <li>
-                        <a href="myProfile.php">
-                            <img src="Images/profileIcon.svg" alt="Profile Icon">
-                        </a>
-                    </li>
-                </div>
+            <div class="userAccountBtn">
+                <li>
+                    <a href="myProfile.php">
+                        <img src="Images/profileIcon.svg" alt="Profile Icon">
+                    </a>
+                </li>
+            </div>
             </ul>
         </nav>
     </header>
 
-    <!-- Profile Container -->
-    <div class="profile-container">
-        <div class="profile-header">
-            <!-- Profile Image -->
-            <img src="<?php echo htmlspecialchars($user["profilePicture"] ?? 'Images/default-profile.png'); ?>" alt="Profile" class="profile-image">
-            
-            <!-- Profile Info -->
-            <div class="profile-info">
-                <h2><?php echo htmlspecialchars($user["userName"] ?? "Unknown User"); ?></h2>
-                <h3><?php echo ($user["userTypeID"] == 1) ? "Player" : "Trainer"; ?></h3>
+<!-- Profile Container -->
+<div class="profile-container">
+    <div class="profile-header">
+        <!-- Profile Image -->
+        <img src="<?php echo htmlspecialchars($user["profilePicture"] ?? 'Images/default-profile.png'); ?>" alt="Profile" class="profile-image">
+        
+        <!-- Profile Info -->
+        <div class="profile-info">
+            <h2><?php echo htmlspecialchars($user["userName"] ?? "Unknown User"); ?></h2>
+            <h3><?php echo ($user["userTypeID"] == 1) ? "Player" : "Trainer"; ?></h3>
+        </div>
+
+        <!-- Friend Request Actions -->
+        <div class="profile-actions">
+            <?php if ($userID != $loggedInUserID): ?>
+                <form method="POST">
+                    <?php if (!$friendshipStatus): ?>
+                        <button type="submit" name="action" value="send" class="follow-btn">Request Friend</button>
+                    <?php elseif ($friendshipStatus == 'pending' && $requestSender == $loggedInUserID): ?>
+                        <button type="submit" name="action" value="cancel" class="follow-btn">Pending (Cancel Request)</button>
+                    <?php elseif ($friendshipStatus == 'pending' && $requestSender != $loggedInUserID): ?>
+                        <button type="submit" name="action" value="accept" class="follow-btn">Accept</button>
+                        <button type="submit" name="action" value="decline" class="follow-btn">Decline</button>
+                    <?php elseif ($friendshipStatus == 'accepted'): ?>
+                        <button class="follow-btn" disabled>Friends</button>
+                    <?php endif; ?>
+                </form>
+            <?php endif; ?>
+        </div>
+    </div>
+
+    <!-- Profile Details (Bio & Info Section) -->
+    <div class="profile-details">
+        <!-- Bio Section -->
+        <div class="bio-section">
+            <h2>Bio</h2>
+            <p><?php echo htmlspecialchars($user["userBio"] ?? "No bio available."); ?></p>
+        </div>
+
+        <!-- Info Section -->
+        <div class="info-section">
+            <h2>Info</h2>
+            <p><strong>First Name:</strong> <span><?php echo htmlspecialchars($user["firstName"] ?? "N/A"); ?></span></p>
+            <p><strong>Last Name:</strong> <span><?php echo htmlspecialchars($user["lastName"] ?? "N/A"); ?></span></p>
+            <p><strong>Date of Birth:</strong> <span><?php echo htmlspecialchars($user["dateOfBirth"] ?? "N/A"); ?></span></p>
+        </div>
+    </div>
+
+    <!-- Trainer Section (Only Visible If User is a Trainer) -->
+    <?php if ($user["userTypeID"] == 2): ?>
+        <div class="trainer-section">
+            <h2>Trainer Details</h2>
+            <div class="trainer-grid">
+                <div class="trainer-item">
+                    <p><strong>Specialty:</strong> <span><?php echo htmlspecialchars($user["specialty"] ?? "N/A"); ?></span></p>
+                    <p><strong>Experience:</strong> <span><?php echo htmlspecialchars($user["experienceYears"] ?? "N/A"); ?> years</span></p>
+                    <p><strong>Hourly Rate:</strong> <span>$<?php echo htmlspecialchars($user["hourlyRate"] ?? "N/A"); ?>/hour</span></p>
+                </div>
+                <div class="trainer-item">
+                    <p><strong>Background:</strong></p>
+                    <p><?php echo nl2br(htmlspecialchars($user["background"] ?? "N/A")); ?></p>
+                </div>
+                <div class="trainer-item">
+                    <p><strong>Availability:</strong></p>
+                    <p><?php echo nl2br(htmlspecialchars($user["availability"] ?? "N/A")); ?></p>
+                </div>
+                <div class="trainer-item">
+                    <?php if (!empty($user["socialMediaLinks"])): ?>
+                        <p><strong>Social Media:</strong></p>
+                        <p><a href="<?php echo htmlspecialchars($user["socialMediaLinks"]); ?>" target="_blank">
+                            <?php echo htmlspecialchars($user["socialMediaLinks"]); ?>
+                        </a></p>
+                    <?php endif; ?>
+                    <p><strong>Book a Session:</strong></p>
+                    <p><a href="trainingInvite.php?trainerID=<?php echo $userID; ?>" class="signup-link">Schedule Training</a></p>
+                </div>
             </div>
         </div>
 
-        <!-- User Details (Editable by the user) -->
-        <div class="user-details">
-            <h3>About Me</h3>
-            <p><strong>First Name:</strong> <?php echo htmlspecialchars($user["firstName"] ?? 'N/A'); ?></p>
-            <p><strong>Last Name:</strong> <?php echo htmlspecialchars($user["lastName"] ?? 'N/A'); ?></p>
-            <p><strong>Bio:</strong> <?php echo htmlspecialchars($user["userBio"] ?? 'N/A'); ?></p>
-            <p><strong>Date of Birth:</strong> <?php echo htmlspecialchars($user["dateOfBirth"] ?? 'N/A'); ?></p>
-            
-            <?php if ($user["userTypeID"] == 2): ?>
-                <h3>Trainer Details</h3>
-                <p><strong>Specialty:</strong> <?php echo htmlspecialchars($user["specialty"] ?? 'N/A'); ?></p>
-                <p><strong>Experience:</strong> <?php echo htmlspecialchars($user["experienceYears"] ?? 'N/A'); ?> years</p>
-                <p><strong>Background:</strong> <?php echo htmlspecialchars($user["background"] ?? 'N/A'); ?></p>
-                <p><strong>Availability:</strong> <?php echo htmlspecialchars($user["availability"] ?? 'N/A'); ?></p>
-                <p><strong>Hourly Rate:</strong> $<?php echo htmlspecialchars($user["hourlyRate"] ?? 'N/A'); ?></p>
-                <p><strong>Social Media Links:</strong> <?php echo htmlspecialchars($user["socialMediaLinks"] ?? 'N/A'); ?></p>
-            <?php endif; ?>
-        </div>
+        <!-- Trainer Reviews Section -->
+        <div class="trainer-reviews">
+            <h2>Trainer Reviews</h2>
 
-        <!-- Action Buttons -->
-        <div class="action-buttons">
-            <a href="editProfile.php" class="edit-btn">Edit Profile</a>
-            <a href="changePassword.php" class="change-password-btn">Change Password</a>
+            <!-- GET THE AVERAGE RATING BUTTON -->
+            <div class="average-rating">
+                <strong>Average Rating:</strong> <span><?php echo $averageRating; ?>/5</span>
+            </div>
+
+            <!-- BUTTON FOR USE RTO ADD A NEW REVIEW -->
+            <div class="add-review">
+                <a href="addReview.php?trainerID=<?php echo $userID; ?>" class="review-btn">Add Review</a>
+            </div>
+
+            <!-- SPECIFIC REVIEW CARDS -->
+            <div class="review-grid">
+                <?php if (!empty($reviews)): ?>
+                    <?php foreach ($reviews as $review): ?>
+                        <div class="review-card">
+                            <div class="review-header">
+                                <strong><?php echo htmlspecialchars($review["userName"]); ?></strong>
+                                <span class="review-date"><?php echo date("F j, Y", strtotime($review["time"])); ?></span>
+                            </div>
+                            <div class="review-rating">
+                                <strong>Rating:</strong> <?php echo $review["rating"]; ?>/5
+                            </div>
+                            <p class="review-text"><?php echo nl2br(htmlspecialchars($review["description"])); ?></p>
+                        </div>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <p class="no-reviews">No Reviews!</p>
+                <?php endif; ?>
+            </div>
         </div>
-    </div>
+    <?php endif; ?>
+
+</div>
 
 </body>
 </html>
