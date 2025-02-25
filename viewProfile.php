@@ -120,6 +120,30 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
     header("Location: viewProfile.php?userID=$userID");
     exit();
 }
+
+// Pulling each review a trainer got. 
+$sql = "SELECT R.reviewID, R.userID, U.userName, R.description, R.rating, R.time
+        FROM Review R
+        JOIN User U ON R.userID = U.userID
+        WHERE R.trainerID = ?
+        ORDER BY R.time DESC";
+
+$stmt = mysqli_prepare($con, $sql);
+mysqli_stmt_bind_param($stmt, "i", $userID);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
+$reviews = mysqli_fetch_all($result, MYSQLI_ASSOC);
+mysqli_stmt_close($stmt);
+
+// gettign the average rating 
+$sql = "SELECT AVG(rating) as avgRating FROM Review WHERE trainerID = ?";
+$stmt = mysqli_prepare($con, $sql);
+mysqli_stmt_bind_param($stmt, "i", $userID);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
+$ratingData = mysqli_fetch_assoc($result);
+$averageRating = number_format($ratingData["avgRating"] ?? 0, 1);
+mysqli_stmt_close($stmt);
 ?>
 
 <!DOCTYPE html>
@@ -236,6 +260,41 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
                     <p><strong>Book a Session:</strong></p>
                     <p><a href="sessionSignup.php?trainerID=<?php echo $userID; ?>" class="signup-link">Sign Up Here</a></p>
                 </div>
+            </div>
+        </div>
+
+        <!-- Trainer Reviews Section -->
+        <div class="trainer-reviews">
+            <h2>Trainer Reviews</h2>
+
+            <!-- GET THE AVERAGE RATING BUTTON -->
+            <div class="average-rating">
+                <strong>Average Rating:</strong> <span><?php echo $averageRating; ?>/5</span>
+            </div>
+
+            <!-- BUTTON FOR USE RTO ADD A NEW REVIEW -->
+            <div class="add-review">
+                <a href="addReview.php?trainerID=<?php echo $userID; ?>" class="review-btn">Add Review</a>
+            </div>
+
+            <!-- SPECIFIC REVIEW CARDS -->
+            <div class="review-grid">
+                <?php if (!empty($reviews)): ?>
+                    <?php foreach ($reviews as $review): ?>
+                        <div class="review-card">
+                            <div class="review-header">
+                                <strong><?php echo htmlspecialchars($review["userName"]); ?></strong>
+                                <span class="review-date"><?php echo date("F j, Y", strtotime($review["time"])); ?></span>
+                            </div>
+                            <div class="review-rating">
+                                <strong>Rating:</strong> <?php echo $review["rating"]; ?>/5
+                            </div>
+                            <p class="review-text"><?php echo nl2br(htmlspecialchars($review["description"])); ?></p>
+                        </div>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <p class="no-reviews">No Reviews!</p>
+                <?php endif; ?>
             </div>
         </div>
     <?php endif; ?>

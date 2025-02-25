@@ -1098,6 +1098,101 @@ body.signup-page {
     text-decoration: underline;
 }
 
+/* Trainer Reviews Section */
+.trainer-reviews {
+    background: #FFF0BF;
+    padding: 20px;
+    margin-top: 30px;
+    border-radius: 10px;
+    border: 1.5px solid #AA3509;
+}
+
+/* Average Rating */
+.average-rating {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #551144;
+    margin-bottom: 15px;
+}
+
+/* Add Review Button */
+.add-review {
+    text-align: right;
+    margin-bottom: 15px;
+}
+
+.review-btn {
+    display: inline-block;
+    background: #AA3509;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.review-btn:hover {
+    background: #F0D57D;
+    color: #551144;
+    transform: scale(1.05);
+}
+
+/* Review Grid */
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* Individual Review Card */
+.review-card {
+    background: #F0D57D;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1.5px solid #AA3509;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Review Header */
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #551144;
+    margin-bottom: 5px;
+}
+
+/* Review Date */
+.review-date {
+    font-size: 0.9rem;
+    color: #AA3509;
+}
+
+/* Review Rating */
+.review-rating {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #551144;
+    margin-bottom: 10px;
+}
+
+/* Review Text */
+.review-text {
+    font-size: 1rem;
+    color: #551144;
+    line-height: 1.4;
+}
+
+/* No Reviews Message */
+.no-reviews {
+    text-align: center;
+    color: #551144;
+    font-size: 1.2rem;
+    font-style: italic;
+}
+
 /*///////////////////// Add Court Page//////////////////////////////////////// */
 
 /* Form Section Styles for AddCourt page */
