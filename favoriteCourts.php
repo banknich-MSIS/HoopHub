@@ -51,7 +51,7 @@ mysqli_close($con);
         </ul>
     </nav>
 </header>
-
+<main class="main-content">
 <!-- Favorite Courts Section -->
 <div class="favorite-courts-container">
     <h2>Your Favorite Courts</h2>
@@ -69,6 +69,9 @@ mysqli_close($con);
         <p>No favorite courts found.</p>
     <?php endif; ?>
 </div>
+
+    </main>
+
 <div class="banner"></div>
     <footer>
     <div class="footer-content">

@@ -44,7 +44,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["addStats"])) {
 mysqli_close($con);
 ?>
 
-<main>
+<main class="main-content">
     <section class="form-section">
         <h2>Add Game Stats</h2>
         <div class="add-stats-form-container"> <!-- Unique class for this page -->

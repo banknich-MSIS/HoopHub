@@ -200,7 +200,7 @@ mysqli_close($con);
         </nav>
     </header>
 
-    <main id="training-invite-page">
+    <main id="training-invite-page" class="main-content">
         <h1>Training Requests</h1>
         <?php echo $message; ?>
 

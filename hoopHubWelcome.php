@@ -36,10 +36,8 @@ if (!isset($_SESSION['user'])) {
             </ul>
         </nav>
     </header>
-
+    <main class="main-content">
     <h1>Welcome to Our Project!</h1>
-    
-    <main>
         <section>
             <h2>Welcome to Hoop Hub!</h2>
             <p>Our project aims to solve the challenge of finding a suitable basketball court to play on with others. 

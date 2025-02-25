@@ -81,6 +81,7 @@ $conn->close();
     <header>
         <h1>Hoop Hub Sign Up</h1>
     </header>
+    <main class="main-content">
     <div class="signup-container">
         <?php if (!empty($error)) echo "<p style='color:red;'>$error</p>"; ?>
         <form action="signUp.php" method="POST">
@@ -104,6 +105,7 @@ $conn->close();
         </div>
         <a href="login.php">Login</a>
     </div>
+</main>
     <footer>
         <p>© 2024 Hoop Hub</p>
     </footer>

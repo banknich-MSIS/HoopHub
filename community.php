@@ -63,6 +63,8 @@ if (!isset($_SESSION['user'])) {
             </ul>
         </nav>
     </header>
+
+   <main class="main-content"> 
     <div style="display: flex; align-items: center; padding-top: 150px; padding-left: 150px;">
         <img src="Images\hhlogo.png" alt="logo with text" style="width: 40%; height: auto; margin-right: 20px;">
         <div class="home_text_container">
@@ -71,6 +73,8 @@ if (!isset($_SESSION['user'])) {
             </h2>
         </div>
 </div>
+
+    </main>
 <div class="banner"></div>
     <footer>
     <div class="footer-content">

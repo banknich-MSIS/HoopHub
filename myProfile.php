@@ -144,7 +144,7 @@ mysqli_close($con);
             </ul>
         </nav>
     </header>
-
+<main class="main-content">
 <!-- Profile Container -->
 <div class="profile-container">
     <div class="profile-header">
@@ -283,6 +283,7 @@ mysqli_close($con);
     <?php endif; ?>
 
 </div>
+                </main>
 <div class="banner"></div>
     <footer>
     <div class="footer-content">

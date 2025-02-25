@@ -151,7 +151,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </header>
 
 <!-- Main content area: Form for adding a court -->
-<main>
+<main class="main-content">
     <section class="form-section">
         <h2>Add a Basketball Court</h2>
         <div class="form-wrapper">

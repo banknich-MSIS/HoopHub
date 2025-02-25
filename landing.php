@@ -21,7 +21,7 @@ if (!isset($_SESSION['user'])) {
         <h1>Welcome to Hoop Hub!</h1>
     </header>
 
-    <main>
+    <main class="main-content">
         <section class="home-intro" id="section1" style="display: flex; align-items: center; padding-top: 250px; 
         padding-left: 75px; padding-right:75px; padding-bottom:200px;">
             <img src="Images/hhlogo.png" alt="Logo with text" style="width: 40%; height: auto; margin-right: 20px; padding-left:100px;">

@@ -125,7 +125,7 @@ mysqli_close($con);
     </nav>
 </header>
 
-<main>
+<main class="main-content">
 <div class="court-details-container">
     <div class="court-details-column-left">
         <div class="court-info">

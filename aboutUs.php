@@ -41,7 +41,7 @@ if (!isset($_SESSION['user'])) {
             </ul>
         </nav>
     </header>
-    <main>
+    <main class="main-content">
     <section>
             <h2>Our Values</h2>
             <p>At Hoop Hub, we believe in the power of basketball to bring people together, foster community, and promote a healthy, active lifestyle. Our mission is to enhance the entire process of 

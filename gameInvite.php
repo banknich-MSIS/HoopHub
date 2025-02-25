@@ -177,7 +177,7 @@ mysqli_close($con);
         </nav>
     </header>
 
-    <main id="game-invite-page">
+    <main id="game-invite-page" class="main-content">
         <h1>Game Invites</h1>
         <?php echo $message; ?>
         <!-- Game Invite Form -->
