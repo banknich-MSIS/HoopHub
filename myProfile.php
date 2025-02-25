@@ -81,7 +81,7 @@ $sql = "SELECT COUNT(*) AS totalGames,
         WHERE userID = ?";
 
 $stmt = mysqli_prepare($con, $sql);
-mysqli_stmt_bind_param($stmt, "i", $loggedInUserID);
+mysqli_stmt_bind_param($stmt, "i", $userID);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 $stats = mysqli_fetch_assoc($result);
@@ -89,6 +89,15 @@ mysqli_stmt_close($stmt);
 
 // Ensure all stats default to 0 if NULL
 $stats = array_map(fn($value) => $value ?? 0, $stats);
+
+
+// Handle friend request actions (if any)
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
+    $action = $_POST["action"];
+
+    // In this case, there won't be any action for friend requests in the 'myProfile.php'
+    // because it's the logged-in user's profile.
+}
 
 // Close the database connection
 mysqli_close($con);
@@ -100,95 +109,164 @@ mysqli_close($con);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hoop Hub - My Profile</title>
-    <link rel="icon" type="image/x-icon" href="Images/HoopHubLogo.PNG">
+    <link rel="icon" type="image/x-icon" href="Images\HoopHubLogo.PNG">
+    <link href="styles.css" rel="stylesheet">
 </head>
 <body>
 
     <header>
         <nav>
             <ul>
-                <div class="hoopHubBtn">
-                    <li><a href="home.php"><img src="Images/HoopHubLogo.PNG" alt="HoopHub Logo"></a></li>
-                </div>
+            <div class="hoopHubBtn">
+                <li>
+                    <a href="home.php">
+                        <img src="Images/HoopHubLogo.PNG" alt="HoopHub Logo">
+                    </a>
+                </li>
+            </div>
                 <li><a href="courtSearch.php">Find Courts</a></li>
                 <li><a href="home.php">Community</a></li>
                 <li><a href="userSearch.php">User Search</a></li>
                 <li><a href="aboutUs.php">About Us</a></li>
                 <li><a href="gameInvite.php">Game Invite</a></li>
                 <li><a href="friendsList.php">Friends List</a></li>
-                <div class="userAccountBtn">
-                    <li><a href="myProfile.php"><img src="Images/profileIcon.svg" alt="Profile Icon"></a></li>
-                </div>
+            <div class="userAccountBtn">
+                <li>
+                    <a href="myProfile.php">
+                        <img src="Images/profileIcon.svg" alt="Profile Icon">
+                    </a>
+                </li>
+            </div>
             </ul>
         </nav>
     </header>
 
-    <!-- Profile Container -->
-    <div class="profile-container" style="max-width: 1200px; margin: 0 auto; padding: 20px;">
-
-        <!-- Profile Header (Image & Info) -->
-        <div class="profile-header" style="display: flex; gap: 20px; align-items: center; margin-bottom: 20px;">
-            <!-- Profile Image -->
-            <img src="<?php echo htmlspecialchars($user["profilePicture"] ?? 'Images/default-profile.png'); ?>" alt="Profile" class="profile-image" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover;">
-            
-            <!-- Profile Info -->
-            <div class="profile-info">
-                <h2><?php echo htmlspecialchars($user["userName"] ?? "Unknown User"); ?></h2>
-                <h3><?php echo ($user["userTypeID"] == 1) ? "Player" : "Trainer"; ?></h3>
-            </div>
+<!-- Profile Container -->
+<div class="profile-container">
+    <div class="profile-header">
+        <!-- Profile Image -->
+        <img src="<?php echo htmlspecialchars($user["profilePicture"] ?? 'Images/default-profile.png'); ?>" alt="Profile" class="profile-image">
+        
+        <!-- Profile Info -->
+        <div class="profile-info">
+            <h2><?php echo htmlspecialchars($user["userName"] ?? "Unknown User"); ?></h2>
+            <h3><?php echo ($user["userTypeID"] == 1) ? "Player" : "Trainer"; ?></h3>
         </div>
 
-        <!-- Profile Details (Bio & Info Section) -->
-        <div class="profile-details" style="display: flex; gap: 40px;">
-            <div class="bio-section" style="flex: 1; padding: 20px; border: 1px solid #ddd; border-radius: 8px;">
-                <h2>Bio</h2>
-                <p><?php echo htmlspecialchars($user["userBio"] ?? "No bio available."); ?></p>
-            </div>
-
-            <div class="info-section" style="flex: 1; padding: 20px; border: 1px solid #ddd; border-radius: 8px;">
-                <h2>Info</h2>
-                <p><strong>First Name:</strong> <span><?php echo htmlspecialchars($user["firstName"] ?? "N/A"); ?></span></p>
-                <p><strong>Last Name:</strong> <span><?php echo htmlspecialchars($user["lastName"] ?? "N/A"); ?></span></p>
-                <p><strong>Date of Birth:</strong> <span><?php echo htmlspecialchars($user["dateOfBirth"] ?? "N/A"); ?></span></p>
-            </div>
+    <!-- Friend Request Actions -->
+    <div class="profile-actions">
+            <?php if ($userID != $loggedInUserID): ?>
+                <form method="POST">
+                    <?php if (!$friendshipStatus): ?>
+                        <button type="submit" name="action" value="send" class="follow-btn">Request Friend</button>
+                    <?php elseif ($friendshipStatus == 'pending' && $requestSender == $loggedInUserID): ?>
+                        <button type="submit" name="action" value="cancel" class="follow-btn">Pending (Cancel Request)</button>
+                    <?php elseif ($friendshipStatus == 'pending' && $requestSender != $loggedInUserID): ?>
+                        <button type="submit" name="action" value="accept" class="follow-btn">Accept</button>
+                        <button type="submit" name="action" value="decline" class="follow-btn">Decline</button>
+                    <?php elseif ($friendshipStatus == 'accepted'): ?>
+                        <button class="follow-btn" disabled>Friends</button>
+                    <?php endif; ?>
+                </form>
+            <?php endif; ?>
         </div>
-
-        <!-- Player Stats Section (Only for Players) -->
-        <?php if ($user["userTypeID"] == 1): ?>
-        <div class="player-stats" style="margin-top: 20px; padding: 20px; border: 1px solid #ddd; border-radius: 8px;">
-            <h2 style="color: #333;">Player Stats</h2>
-            <p><strong>Total Games Played:</strong> <?php echo $stats['totalGames']; ?></p>
-            <p><strong>Total Points:</strong> <?php echo $stats['totalPoints']; ?> | <strong>Average Points:</strong> <?php echo number_format($stats['avgPoints'], 1); ?></p>
-            <p><strong>Total Rebounds:</strong> <?php echo $stats['totalRebounds']; ?> | <strong>Average Rebounds:</strong> <?php echo number_format($stats['avgRebounds'], 1); ?></p>
-            <p><strong>Total Assists:</strong> <?php echo $stats['totalAssists']; ?> | <strong>Average Assists:</strong> <?php echo number_format($stats['avgAssists'], 1); ?></p>
-            <p><strong>Total Steals:</strong> <?php echo $stats['totalSteals']; ?> | <strong>Average Steals:</strong> <?php echo number_format($stats['avgSteals'], 1); ?></p>
-            <p><strong>Total Blocks:</strong> <?php echo $stats['totalBlocks']; ?> | <strong>Average Blocks:</strong> <?php echo number_format($stats['avgBlocks'], 1); ?></p>
-            <p><strong>Total Turnovers:</strong> <?php echo $stats['totalTurnovers']; ?> | <strong>Average Turnovers:</strong> <?php echo number_format($stats['avgTurnovers'], 1); ?></p>
-            <p><strong>Total Minutes Played:</strong> <?php echo $stats['totalMinutes']; ?> | <strong>Average Minutes Played:</strong> <?php echo number_format($stats['avgMinutes'], 1); ?></p>
-        </div>
-        <?php endif; ?>
-
-        <!-- Add Stats Button -->
-        <div class="profile-actions" style="margin-top: 20px;">
-            <form method="POST">
-                <button type="submit" name="action" value="addStats" class="add-stats-btn" style="padding: 10px 20px; background-color: #007BFF; color: white; border: none; border-radius: 5px; cursor: pointer;">Add Game Stats</button>
-            </form>
-        </div>
-
-        <!-- Trainer Info Section (Only for Trainers) -->
-        <?php if ($user["userTypeID"] == 2): ?>
-        <div class="trainer-info" style="margin-top: 20px; padding: 20px; border: 1px solid #ddd; border-radius: 8px;">
-            <h2>Trainer Information</h2>
-            <p><strong>Specialty:</strong> <?php echo htmlspecialchars($user["specialty"] ?? "Not Specified"); ?></p>
-            <p><strong>Experience:</strong> <?php echo htmlspecialchars($user["experienceYears"] ?? "Not Specified"); ?> years</p>
-            <p><strong>Background:</strong> <?php echo htmlspecialchars($user["background"] ?? "Not Specified"); ?></p>
-            <p><strong>Availability:</strong> <?php echo htmlspecialchars($user["availability"] ?? "Not Specified"); ?></p>
-            <p><strong>Hourly Rate:</strong> $<?php echo htmlspecialchars($user["hourlyRate"] ?? "N/A"); ?></p>
-            <p><strong>Social Media Links:</strong> <?php echo htmlspecialchars($user["socialMediaLinks"] ?? "Not Specified"); ?></p>
-        </div>
-        <?php endif; ?>
-
     </div>
+
+    <!-- Profile Details (Bio & Info Section) -->
+    <div class="profile-details">
+        <!-- Bio Section -->
+        <div class="bio-section">
+            <h2>Bio</h2>
+            <p><?php echo htmlspecialchars($user["userBio"] ?? "No bio available."); ?></p>
+        </div>
+
+        <!-- Info Section -->
+        <div class="info-section">
+            <h2>Info</h2>
+            <p><strong>First Name:</strong> <span><?php echo htmlspecialchars($user["firstName"] ?? "N/A"); ?></span></p>
+            <p><strong>Last Name:</strong> <span><?php echo htmlspecialchars($user["lastName"] ?? "N/A"); ?></span></p>
+            <p><strong>Date of Birth:</strong> <span><?php echo htmlspecialchars($user["dateOfBirth"] ?? "N/A"); ?></span></p>
+        </div>
+    </div>
+
+    <!-- Player Stats Section -->
+    <?php if ($user["userTypeID"] == 1): ?>
+    <div class="player-stats" style="color: white;">
+        <h2 style="color: white;">Player Stats</h2>
+        <p><strong>Total Games Played:</strong> <?php echo $stats['totalGames']; ?></p>
+        <p><strong>Total Points:</strong> <?php echo $stats['totalPoints']; ?> | <strong>Average Points:</strong> <?php echo number_format($stats['avgPoints'], 1); ?></p>
+        <p><strong>Total Rebounds:</strong> <?php echo $stats['totalRebounds']; ?> | <strong>Average Rebounds:</strong> <?php echo number_format($stats['avgRebounds'], 1); ?></p>
+        <p><strong>Total Assists:</strong> <?php echo $stats['totalAssists']; ?> | <strong>Average Assists:</strong> <?php echo number_format($stats['avgAssists'], 1); ?></p>
+        <p><strong>Total Steals:</strong> <?php echo $stats['totalSteals']; ?> | <strong>Average Steals:</strong> <?php echo number_format($stats['avgSteals'], 1); ?></p>
+        <p><strong>Total Blocks:</strong> <?php echo $stats['totalBlocks']; ?> | <strong>Average Blocks:</strong> <?php echo number_format($stats['avgBlocks'], 1); ?></p>
+        <p><strong>Total Turnovers:</strong> <?php echo $stats['totalTurnovers']; ?> | <strong>Average Turnovers:</strong> <?php echo number_format($stats['avgTurnovers'], 1); ?></p>
+        <p><strong>Total Minutes Played:</strong> <?php echo $stats['totalMinutes']; ?> | <strong>Average Minutes Played:</strong> <?php echo number_format($stats['avgMinutes'], 1); ?></p>
+    </div>
+    <?php endif; ?>
+    
+    <!-- Trainer Section (Only Visible If User is a Trainer) -->
+    <?php if ($user["userTypeID"] == 2): ?>
+        <div class="trainer-section">
+            <h2>Trainer Details</h2>
+            <div class="trainer-grid">
+                <div class="trainer-item">
+                    <p><strong>Specialty:</strong> <span><?php echo htmlspecialchars($user["specialty"] ?? "N/A"); ?></span></p>
+                    <p><strong>Experience:</strong> <span><?php echo htmlspecialchars($user["experienceYears"] ?? "N/A"); ?> years</span></p>
+                    <p><strong>Hourly Rate:</strong> <span>$<?php echo htmlspecialchars($user["hourlyRate"] ?? "N/A"); ?>/hour</span></p>
+                </div>
+                <div class="trainer-item">
+                    <p><strong>Background:</strong></p>
+                    <p><?php echo nl2br(htmlspecialchars($user["background"] ?? "N/A")); ?></p>
+                </div>
+                <div class="trainer-item">
+                    <p><strong>Availability:</strong></p>
+                    <p><?php echo nl2br(htmlspecialchars($user["availability"] ?? "N/A")); ?></p>
+                </div>
+                <div class="trainer-item">
+                    <?php if (!empty($user["socialMediaLinks"])): ?>
+                        <p><strong>Social Media:</strong></p>
+                        <p><a href="<?php echo htmlspecialchars($user["socialMediaLinks"]); ?>" target="_blank">
+                            <?php echo htmlspecialchars($user["socialMediaLinks"]); ?>
+                        </a></p>
+                    <?php endif; ?>
+                    <p><strong>Book a Session:</strong></p>
+                    <p><a href="trainingInvite.php?trainerID=<?php echo $userID; ?>" class="signup-link">Schedule Training</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trainer Reviews Section -->
+        <div class="trainer-reviews">
+            <h2>Trainer Reviews</h2>
+
+            <!-- GET THE AVERAGE RATING BUTTON -->
+            <div class="average-rating">
+                <strong>Average Rating:</strong> <span><?php echo $averageRating; ?>/5</span>
+            </div>
+
+            <!-- SPECIFIC REVIEW CARDS -->
+            <div class="review-grid">
+                <?php if (!empty($reviews)): ?>
+                    <?php foreach ($reviews as $review): ?>
+                        <div class="review-card">
+                            <div class="review-header">
+                                <strong><?php echo htmlspecialchars($review["userName"]); ?></strong>
+                                <span class="review-date"><?php echo date("F j, Y", strtotime($review["time"])); ?></span>
+                            </div>
+                            <div class="review-rating">
+                                <strong>Rating:</strong> <?php echo $review["rating"]; ?>/5
+                            </div>
+                            <p class="review-text"><?php echo nl2br(htmlspecialchars($review["description"])); ?></p>
+                        </div>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <p class="no-reviews">No Reviews!</p>
+                <?php endif; ?>
+            </div>
+        </div>
+    <?php endif; ?>
+
+</div>
 
 </body>
 </html>
