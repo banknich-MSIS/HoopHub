@@ -75,7 +75,42 @@ if (!isset($_SESSION['user'])) {
     </main>
 
     <footer>
-        <p>&copy; 2024 Hoop Hub</p>
-    </footer>
+    <div class="footer-content">
+        <div class="footer-column">
+            <h4>Company</h4>
+            <ul>
+                <li><a href="aboutUs.php">About Us</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Partnerships</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h4>Social</h4>
+            <ul>
+                <li><a href="#">Twitter</a></li>
+                <li><a href="#">Facebook</a></li>
+                <li><a href="#">Instagram</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h4>Resources</h4>
+            <ul>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">FAQ's</a></li>
+                <li><a href="#">Support</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h4>Legal</h4>
+            <ul>
+                <li><a href="#">Terms</a></li>
+                <li><a href="#">Privacy</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
+    </div>
+</footer>
 </body>
 </html>
