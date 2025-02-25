@@ -144,16 +144,6 @@ mysqli_close($con);
             <h3><?php echo ($user["userTypeID"] == 1) ? "Player" : "Trainer"; ?></h3>
         </div>
 
-    <!-- Friend Request Actions -->
-    <div class="profile-actions">
-            <?php if ($loggedInUserID != $loggedInUserID): ?>
-                <form method="POST">
-                    <button type="submit" name="action" value="addStats" class="add-stats-btn">Add Stats</button>
-                </form>
-            <?php endif; ?>
-        </div>
-    </div>
-
     <!-- Profile Details (Bio & Info Section) -->
     <div class="profile-details">
         <div class="bio-section">
@@ -183,6 +173,17 @@ mysqli_close($con);
         <p><strong>Total Minutes Played:</strong> <?php echo $stats['totalMinutes']; ?> | <strong>Average Minutes Played:</strong> <?php echo number_format($stats['avgMinutes'], 1); ?></p>
     </div>
     <?php endif; ?>
+
+        
+    <!-- Add Stats Button -->
+    <div class="profile-actions">
+            <?php if ($loggedInUserID != $loggedInUserID): ?>
+                <form method="POST">
+                    <button type="submit" name="action" value="addStats" class="add-stats-btn">Add Game Stats</button>
+                </form>
+            <?php endif; ?>
+        </div>
+    </div>
 
     <!-- Trainer Info Section -->
     <?php if ($user["userTypeID"] == 2): ?>
