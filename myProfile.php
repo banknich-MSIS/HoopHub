@@ -81,7 +81,7 @@ $sql = "SELECT COUNT(*) AS totalGames,
         WHERE userID = ?";
 
 $stmt = mysqli_prepare($con, $sql);
-mysqli_stmt_bind_param($stmt, "i", $userID);
+mysqli_stmt_bind_param($stmt, "i", $loggedInUserID);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 $stats = mysqli_fetch_assoc($result);
@@ -89,15 +89,6 @@ mysqli_stmt_close($stmt);
 
 // Ensure all stats default to 0 if NULL
 $stats = array_map(fn($value) => $value ?? 0, $stats);
-
-
-// Handle friend request actions (if any)
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
-    $action = $_POST["action"];
-
-    // In this case, there won't be any action for friend requests in the 'myProfile.php'
-    // because it's the logged-in user's profile.
-}
 
 // Close the database connection
 mysqli_close($con);
@@ -155,18 +146,9 @@ mysqli_close($con);
 
     <!-- Friend Request Actions -->
     <div class="profile-actions">
-            <?php if ($userID != $loggedInUserID): ?>
+            <?php if ($loggedInUserID != $loggedInUserID): ?>
                 <form method="POST">
-                    <?php if (!$friendshipStatus): ?>
-                        <button type="submit" name="action" value="send" class="follow-btn">Request Friend</button>
-                    <?php elseif ($friendshipStatus == 'pending' && $requestSender == $loggedInUserID): ?>
-                        <button type="submit" name="action" value="cancel" class="follow-btn">Pending (Cancel Request)</button>
-                    <?php elseif ($friendshipStatus == 'pending' && $requestSender != $loggedInUserID): ?>
-                        <button type="submit" name="action" value="accept" class="follow-btn">Accept</button>
-                        <button type="submit" name="action" value="decline" class="follow-btn">Decline</button>
-                    <?php elseif ($friendshipStatus == 'accepted'): ?>
-                        <button class="follow-btn" disabled>Friends</button>
-                    <?php endif; ?>
+                    <button type="submit" name="action" value="addStats" class="add-stats-btn">Add Stats</button>
                 </form>
             <?php endif; ?>
         </div>
@@ -174,13 +156,11 @@ mysqli_close($con);
 
     <!-- Profile Details (Bio & Info Section) -->
     <div class="profile-details">
-        <!-- Bio Section -->
         <div class="bio-section">
             <h2>Bio</h2>
             <p><?php echo htmlspecialchars($user["userBio"] ?? "No bio available."); ?></p>
         </div>
 
-        <!-- Info Section -->
         <div class="info-section">
             <h2>Info</h2>
             <p><strong>First Name:</strong> <span><?php echo htmlspecialchars($user["firstName"] ?? "N/A"); ?></span></p>
@@ -203,73 +183,25 @@ mysqli_close($con);
         <p><strong>Total Minutes Played:</strong> <?php echo $stats['totalMinutes']; ?> | <strong>Average Minutes Played:</strong> <?php echo number_format($stats['avgMinutes'], 1); ?></p>
     </div>
     <?php endif; ?>
-    
-    <!-- Trainer Section (Only Visible If User is a Trainer) -->
+
+    <!-- Trainer Info Section -->
     <?php if ($user["userTypeID"] == 2): ?>
-        <div class="trainer-section">
-            <h2>Trainer Details</h2>
-            <div class="trainer-grid">
-                <div class="trainer-item">
-                    <p><strong>Specialty:</strong> <span><?php echo htmlspecialchars($user["specialty"] ?? "N/A"); ?></span></p>
-                    <p><strong>Experience:</strong> <span><?php echo htmlspecialchars($user["experienceYears"] ?? "N/A"); ?> years</span></p>
-                    <p><strong>Hourly Rate:</strong> <span>$<?php echo htmlspecialchars($user["hourlyRate"] ?? "N/A"); ?>/hour</span></p>
-                </div>
-                <div class="trainer-item">
-                    <p><strong>Background:</strong></p>
-                    <p><?php echo nl2br(htmlspecialchars($user["background"] ?? "N/A")); ?></p>
-                </div>
-                <div class="trainer-item">
-                    <p><strong>Availability:</strong></p>
-                    <p><?php echo nl2br(htmlspecialchars($user["availability"] ?? "N/A")); ?></p>
-                </div>
-                <div class="trainer-item">
-                    <?php if (!empty($user["socialMediaLinks"])): ?>
-                        <p><strong>Social Media:</strong></p>
-                        <p><a href="<?php echo htmlspecialchars($user["socialMediaLinks"]); ?>" target="_blank">
-                            <?php echo htmlspecialchars($user["socialMediaLinks"]); ?>
-                        </a></p>
-                    <?php endif; ?>
-                    <p><strong>Book a Session:</strong></p>
-                    <p><a href="trainingInvite.php?trainerID=<?php echo $userID; ?>" class="signup-link">Schedule Training</a></p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Trainer Reviews Section -->
-        <div class="trainer-reviews">
-            <h2>Trainer Reviews</h2>
-
-            <!-- GET THE AVERAGE RATING BUTTON -->
-            <div class="average-rating">
-                <strong>Average Rating:</strong> <span><?php echo $averageRating; ?>/5</span>
-            </div>
-
-            <!-- SPECIFIC REVIEW CARDS -->
-            <div class="review-grid">
-                <?php if (!empty($reviews)): ?>
-                    <?php foreach ($reviews as $review): ?>
-                        <div class="review-card">
-                            <div class="review-header">
-                                <strong><?php echo htmlspecialchars($review["userName"]); ?></strong>
-                                <span class="review-date"><?php echo date("F j, Y", strtotime($review["time"])); ?></span>
-                            </div>
-                            <div class="review-rating">
-                                <strong>Rating:</strong> <?php echo $review["rating"]; ?>/5
-                            </div>
-                            <p class="review-text"><?php echo nl2br(htmlspecialchars($review["description"])); ?></p>
-                        </div>
-                    <?php endforeach; ?>
-                <?php else: ?>
-                    <p class="no-reviews">No Reviews!</p>
-                <?php endif; ?>
-            </div>
-        </div>
+    <div class="trainer-info">
+        <h2>Trainer Information</h2>
+        <p><strong>Specialty:</strong> <?php echo htmlspecialchars($user["specialty"] ?? "Not Specified"); ?></p>
+        <p><strong>Experience:</strong> <?php echo htmlspecialchars($user["experienceYears"] ?? "Not Specified"); ?> years</p>
+        <p><strong>Background:</strong> <?php echo htmlspecialchars($user["background"] ?? "Not Specified"); ?></p>
+        <p><strong>Availability:</strong> <?php echo htmlspecialchars($user["availability"] ?? "Not Specified"); ?></p>
+        <p><strong>Hourly Rate:</strong> $<?php echo htmlspecialchars($user["hourlyRate"] ?? "N/A"); ?></p>
+        <p><strong>Social Media Links:</strong> <?php echo htmlspecialchars($user["socialMediaLinks"] ?? "Not Specified"); ?></p>
+    </div>
     <?php endif; ?>
 
 </div>
 
 </body>
 </html>
+
 
 <?php
 // Close the database connection
