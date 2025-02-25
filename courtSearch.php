@@ -119,8 +119,44 @@ mysqli_close($con);
         <button class="add-court-btn" onclick="location.href='addCourt.php'">+ Add a Court</button>
     </div>
 </main>
-<footer>
-    <p>© 2024 Hoop Hub</p>
+<div class="banner"></div>
+    <footer>
+    <div class="footer-content">
+        <div class="footer-column">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="aboutUs.php">About Us</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Partnerships</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Social</h3>
+            <ul>
+                <li><a href="#">Twitter</a></li>
+                <li><a href="#">Facebook</a></li>
+                <li><a href="#">Instagram</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Resources</h3>
+            <ul>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">FAQ's</a></li>
+                <li><a href="#">Support</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Legal</h3>
+            <ul>
+                <li><a href="#">Terms</a></li>
+                <li><a href="#">Privacy</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
+    </div>
 </footer>
 
 <!-- Leaflet JS (Must be after the map container) -->
