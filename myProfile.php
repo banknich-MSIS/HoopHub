@@ -204,6 +204,13 @@ mysqli_close($con);
     </div>
     <?php endif; ?>
     
+    <!-- Add Stats Button -->
+    <div class="profile-actions" style="margin-top: 20px;">
+            <form method="POST">
+                <button type="submit" name="action" value="addStats" class="add-stats-btn" style="padding: 10px 20px; background-color:rgb(255, 140, 0); color: white; border: none; border-radius: 5px; cursor: pointer;">Add Game Stats</button>
+            </form>
+        </div>
+
     <!-- Trainer Section (Only Visible If User is a Trainer) -->
     <?php if ($user["userTypeID"] == 2): ?>
         <div class="trainer-section">
