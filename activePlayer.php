@@ -14,10 +14,12 @@ $action = isset($_POST['action']) ? $_POST['action'] : "";
 
 // Ensure courtID and action are provided
 if ($courtID > 0 && !empty($action)) {
+    $stmt = null;  // Initialize stmt to avoid undefined variable issue
     if ($action === "checkin") {
-        // Check if user is already checked in
+        // Check if user is logged in
         if (isset($_SESSION['userID'])) {
             $userID = $_SESSION['userID'];
+            // Check if user is already checked in
             $checkQuery = "SELECT * FROM ActivePlayers WHERE userID = ? AND courtID = ?";
             $stmt = $con->prepare($checkQuery);
             $stmt->bind_param("ii", $userID, $courtID);
@@ -42,8 +44,11 @@ if ($courtID > 0 && !empty($action)) {
             $stmt->execute();
         }
     }
-    
-    $stmt->close();
+
+    // Close the statement if it's initialized
+    if ($stmt) {
+        $stmt->close();
+    }
 }
 
 mysqli_close($con);
