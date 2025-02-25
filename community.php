@@ -14,7 +14,7 @@ if (!isset($_SESSION['user'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Community</title>
     <link rel="icon" type="image/x-icon" href="Images\HoopHubLogo.PNG">
-    <link href="styles.css" rel="stylesheet">
+    <link href="styles2.css" rel="stylesheet">
     <script>
       function onSignIn(googleUser) {
         var profile = googleUser.getBasicProfile();

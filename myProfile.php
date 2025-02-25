@@ -114,7 +114,7 @@ mysqli_close($con);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hoop Hub - My Profile</title>
     <link rel="icon" type="image/x-icon" href="Images\HoopHubLogo.PNG">
-    <link href="styles.css" rel="stylesheet">
+    <link href="styles2.css" rel="stylesheet">
 </head>
 <body>
 

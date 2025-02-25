@@ -75,7 +75,7 @@ $conn->close();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up - Hoop Hub</title>
     <link rel="icon" type="image/x-icon" href="Images/HoopHubLogo.PNG">
-    <link href="styles.css" rel="stylesheet">
+    <link href="styles2.css" rel="stylesheet">
 </head>
 <body class="signup-page">
     <header>
