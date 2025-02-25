@@ -51,6 +51,30 @@ $avgReviewData = mysqli_fetch_assoc($avgReviewResult);
 $avgRating = $avgReviewData['avgRating'] ? number_format($avgReviewData['avgRating'], 1) : "No reviews";
 $reviewCount = $avgReviewData['reviewCount'];
 
+
+// Fetch current player count
+$playerCountQuery = "SELECT COUNT(*) AS playerCount FROM ActivePlayers WHERE courtID = ?";
+$stmt = $con->prepare($playerCountQuery);
+$stmt->bind_param("i", $courtID);
+$stmt->execute();
+$playerCountResult = $stmt->get_result();
+$playerCountData = $playerCountResult->fetch_assoc();
+$playerCount = $playerCountData['playerCount'];
+
+// Check if the user is currently checked in
+$isCheckedIn = false;
+if (isset($_SESSION['userID'])) {
+    $userID = $_SESSION['userID'];
+    $checkQuery = "SELECT * FROM ActivePlayers WHERE userID = ? AND courtID = ?";
+    $stmt = $con->prepare($checkQuery);
+    $stmt->bind_param("ii", $userID, $courtID);
+    $stmt->execute();
+    $checkResult = $stmt->get_result();
+    if ($checkResult->num_rows > 0) {
+        $isCheckedIn = true;
+    }
+}
+
 mysqli_close($con);
 ?>
 
@@ -120,6 +144,20 @@ mysqli_close($con);
                     echo htmlspecialchars(implode(", ", $details));
                 ?>
             </p>
+            <p class="player-count"><strong>Players Currently Here:</strong> <?php echo $playerCount; ?></p>
+
+                        <!-- Check-in / Check-out Button -->
+                        <?php if (isset($_SESSION['userID'])): ?>
+                <form action="activePlayer.php" method="POST">
+                    <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
+                    <button type="submit" name="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>" class="check-btn">
+                        <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
+                    </button>
+                </form>
+            <?php else: ?>
+                <p><a href="login.php">Log in</a> to check in.</p>
+            <?php endif; ?>
+
         </div>
         <div id="map"></div>
     </div>    
