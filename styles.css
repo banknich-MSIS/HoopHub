@@ -820,6 +820,52 @@ body.signup-page {
     border: 1.5px solid #AA3509;
 }
 
+/* Sent Invites Section */
+.sent-invites {
+    background-color: #FFF0BF;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1.5px solid #AA3509;
+    margin-top: 20px;
+}
+
+/* Status Colors */
+.invite-status {
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.invite-status.pending {
+    color: #AA3509;
+}
+
+.invite-status.accepted {
+    color: #228B22;
+}
+
+.invite-status.declined {
+    color: #808080;
+}
+
+/* Delete Button */
+.delete-btn {
+    background-color: #AA3509;
+    color: white;
+    padding: 10px 20px;
+    border: 1.5px solid #AA3509;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    text-align: center;
+    transition: background-color 0.3s;
+}
+
+.delete-btn:hover {
+    background-color: #FFF0BF;
+    color: #551144;
+}
+
 /* Invite Ribbon (Each Individual Invite) */
 .invite-ribbon {
     display: flex;

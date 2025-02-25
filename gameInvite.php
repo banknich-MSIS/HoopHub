@@ -59,11 +59,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['sendInvite'])) {
     $inviteDate = isset($_POST['inviteDate']) ? $_POST['inviteDate'] : null;
     $inviteTime = isset($_POST['inviteTime']) ? $_POST['inviteTime'] : null;
 
-    // Validate input (ensure a friend is selected & note isn't empty)
     if ($receiverID == 0 || empty($note) || empty($inviteDate) || empty($inviteTime)) {
         $message = "<p class='error'>Please select a friend, enter game details, and choose a date & time.</p>";
     } else {
-        // Insert the new game invite
         $sql = "INSERT INTO Invite (senderID, receiverID, type, inviteDate, inviteTime, sent, status, note) 
                 VALUES (?, ?, 'Game', ?, ?, NOW(), 'pending', ?)";
         $stmt = mysqli_prepare($con, $sql);
@@ -103,23 +101,39 @@ $result = mysqli_stmt_get_result($stmt);
 while ($row = mysqli_fetch_assoc($result)) { $invites[] = $row; }
 mysqli_stmt_close($stmt);
 
-// Handle accept/decline actions
+// Fetch sent invites
+$sentInvites = [];
+$sentInviteQuery = "SELECT i.inviteID, u.userName, u.profilePicture, i.note, i.inviteDate, i.inviteTime, i.status 
+                    FROM Invite i
+                    JOIN User u ON i.receiverID = u.userID
+                    WHERE i.senderID = ?";
+$stmt = mysqli_prepare($con, $sentInviteQuery);
+mysqli_stmt_bind_param($stmt, "i", $senderID);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
+while ($row = mysqli_fetch_assoc($result)) { $sentInvites[] = $row; }
+mysqli_stmt_close($stmt);
+
+// Handle accept/decline/delete actions
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action'], $_POST['inviteID'])) {
     $inviteID = intval($_POST['inviteID']);
     $action = $_POST['action'];
 
     if ($action === "accept") {
         $updateQuery = "UPDATE Invite SET status = 'accepted' WHERE inviteID = ?";
-    } else {
+    } elseif ($action === "decline") {
+        $updateQuery = "UPDATE Invite SET status = 'declined' WHERE inviteID = ?";
+    } elseif ($action === "delete") {
         $updateQuery = "DELETE FROM Invite WHERE inviteID = ?";
     }
-    
+
     $stmt = mysqli_prepare($con, $updateQuery);
     mysqli_stmt_bind_param($stmt, "i", $inviteID);
-    if (mysqli_stmt_execute($stmt)) {
-        $message = "<p class='success'>Invite " . ($action === "accept" ? "accepted!" : "declined.") . "</p>";
-    }
+    mysqli_stmt_execute($stmt);
     mysqli_stmt_close($stmt);
+
+    echo "<script>location.reload();</script>"; // Auto-reload page after action
+    exit();
 }
 
 // Closing the database connection
@@ -163,72 +177,115 @@ mysqli_close($con);
         </nav>
     </header>
 
-<main id="game-invite-page">
-    <h1>Game Invites</h1>
-    <?php echo $message; ?>
-
-    <!-- Game Invite Form -->
-    <div class="invite-form">
-        <h2>Create a Game Invite</h2>
-        <form method="POST">
-            <label for="receiverID">Select a Friend:</label>
-            <div class="friend-list">
-                <?php if (!empty($friends)): ?>
-                    <?php foreach ($friends as $friend): ?>
-                        <label class="friend-row">
-                            <input type="radio" name="receiverID" value="<?php echo $friend['userID']; ?>" required>
-                            <span><?php echo htmlspecialchars($friend['userName']); ?></span>
-                        </label>
-                    <?php endforeach; ?>
-                <?php else: ?>
-                    <p>No friends available.</p>
-                <?php endif; ?>
-            </div>
-
-            <label for="inviteDate">Game Date:</label>
-            <input type="date" name="inviteDate" required>
-
-            <label for="inviteTime">Game Time:</label>
-            <input type="time" name="inviteTime" required>
-
-            <label for="note">Game Details:</label>
-            <textarea name="note" required></textarea>
-
-            <button type="submit" name="sendInvite">Send Invite</button>
-        </form>
-    </div>
-
-    <!-- Received Invites -->
-    <div class="invite-list">
-        <h2>Received Invites</h2>
-        <?php if (!empty($invites)): ?>
-            <?php foreach ($invites as $invite): ?>
-                <div class="invite-ribbon">
-                    <!-- Invite Details -->
-                    <div class="invite-info">
-                        <p><strong>Invite from:</strong> <?php echo htmlspecialchars($invite['userName']); ?></p>
-                        <p><strong>Game Date:</strong> <?php echo htmlspecialchars($invite['inviteDate']); ?></p>
-                        <p><strong>Game Time:</strong> <?php echo htmlspecialchars($invite['inviteTime']); ?></p>
-                        <p><strong>Description:</strong> <?php echo htmlspecialchars($invite['note']); ?></p>
-                    </div>
-
-                    <!-- Accept & Decline Buttons -->
-                    <div class="invite-actions">
-                        <form method="POST">
-                            <input type="hidden" name="inviteID" value="<?php echo $invite['inviteID']; ?>">
-                            <button type="submit" name="action" value="accept" class="accept-btn">Accept</button>
-                            <button type="submit" name="action" value="decline" class="decline-btn">Decline</button>
-                        </form>
-                    </div>
+    <main id="game-invite-page">
+        <h1>Game Invites</h1>
+        <?php echo $message; ?>
+        <!-- Game Invite Form -->
+        <div class="invite-form">
+            <h2>Create a Game Invite</h2>
+            <form method="POST">
+                <label for="receiverID">Select a Friend:</label>
+                <div class="friend-list">
+                    <?php if (!empty($friends)): ?>
+                        <?php foreach ($friends as $friend): ?>
+                            <label class="friend-row">
+                                <input type="radio" name="receiverID" value="<?php echo $friend['userID']; ?>" required>
+                                <span><?php echo htmlspecialchars($friend['userName']); ?></span>
+                            </label>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <p>No friends available.</p>
+                    <?php endif; ?>
                 </div>
-            <?php endforeach; ?>
-        <?php else: ?>
-            <p>No pending invites.</p>
-        <?php endif; ?>
-    </div>
-</main>
-<footer>
+
+                <label for="inviteDate">Game Date:</label>
+                <input type="date" name="inviteDate" required>
+
+                <label for="inviteTime">Game Time:</label>
+                <input type="time" name="inviteTime" required>
+
+                <label for="note">Game Details:</label>
+                <textarea name="note" required></textarea>
+
+                <button type="submit" name="sendInvite">Send Invite</button>
+            </form>
+        </div>
+
+        <!-- Received Invites -->
+        <div class="invite-list">
+            <h2>Received Invites</h2>
+            <?php if (!empty($invites)): ?>
+                <?php foreach ($invites as $invite): ?>
+                    <div class="invite-ribbon">
+                        <div class="invite-info">
+                            <p><strong>Invite from:</strong> <?php echo htmlspecialchars($invite['userName']); ?></p>
+                            <p><strong>Game Date:</strong> <?php echo htmlspecialchars($invite['inviteDate']); ?></p>
+                            <p><strong>Game Time:</strong> <?php echo htmlspecialchars($invite['inviteTime']); ?></p>
+                            <p><strong>Description:</strong> <?php echo htmlspecialchars($invite['note']); ?></p>
+                        </div>
+
+                        <div class="invite-actions">
+                            <form method="POST">
+                                <input type="hidden" name="inviteID" value="<?php echo $invite['inviteID']; ?>">
+                                <button type="submit" name="action" value="accept" class="accept-btn">Accept</button>
+                                <button type="submit" name="action" value="decline" class="decline-btn">Decline</button>
+                            </form>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <p>No pending invites.</p>
+            <?php endif; ?>
+        </div>
+
+        <!-- Sent Invites Section -->
+        <div class="invite-list">
+            <h2>Sent Invites</h2>
+            <?php if (!empty($sentInvites)): ?>
+                <?php foreach ($sentInvites as $invite): ?>
+                    <div class="invite-ribbon">
+                        <div class="invite-info">
+                            <p><strong>Invite to:</strong> <?php echo htmlspecialchars($invite['userName']); ?></p>
+                            <p><strong>Game Date:</strong> <?php echo htmlspecialchars($invite['inviteDate']); ?></p>
+                            <p><strong>Game Time:</strong> <?php echo htmlspecialchars($invite['inviteTime']); ?></p>
+                            <p><strong>Description:</strong> <?php echo htmlspecialchars($invite['note']); ?></p>
+                            <p><strong>Status:</strong> 
+                                <span class="invite-status <?php echo strtolower($invite['status']); ?>">
+                                    <?php echo ucfirst($invite['status']); ?>
+                                </span>
+                            </p>
+                        </div>
+
+                        <div class="invite-actions">
+                            <form method="POST">
+                                <input type="hidden" name="inviteID" value="<?php echo $invite['inviteID']; ?>">
+                                <button type="submit" name="action" value="delete" class="delete-btn">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <p>No sent invites.</p>
+            <?php endif; ?>
+        </div>
+    </main>
+
+    <footer>
         <p>&copy; 2024 Hoop Hub</p>
     </footer>
+
+    <script>
+        document.querySelector("form").addEventListener("submit", function(event) {
+            let receiverSelected = document.querySelector("input[name='receiverID']:checked");
+            let inviteDate = document.querySelector("input[name='inviteDate']").value;
+            let inviteTime = document.querySelector("input[name='inviteTime']").value;
+            let note = document.querySelector("textarea[name='note']").value.trim();
+
+            if (!receiverSelected || inviteDate === "" || inviteTime === "" || note === "") {
+                event.preventDefault();
+                alert("Please fill in all fields before sending the invite.");
+            }
+        });
+    </script>    
 </body>
 </html>
