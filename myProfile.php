@@ -68,6 +68,29 @@ if (!$user) {
     die("Error: User not found.");
 }
 
+// Fetch player stats (total games played, averages, and totals for points, rebounds, assists, steals, blocks, turnovers, and minutes)
+$sql = "SELECT COUNT(*) AS totalGames,
+               COALESCE(SUM(points), 0) AS totalPoints, COALESCE(AVG(points), 0) AS avgPoints,
+               COALESCE(SUM(rebounds), 0) AS totalRebounds, COALESCE(AVG(rebounds), 0) AS avgRebounds,
+               COALESCE(SUM(assists), 0) AS totalAssists, COALESCE(AVG(assists), 0) AS avgAssists,
+               COALESCE(SUM(steals), 0) AS totalSteals, COALESCE(AVG(steals), 0) AS avgSteals,
+               COALESCE(SUM(blocks), 0) AS totalBlocks, COALESCE(AVG(blocks), 0) AS avgBlocks,
+               COALESCE(SUM(turnovers), 0) AS totalTurnovers, COALESCE(AVG(turnovers), 0) AS avgTurnovers,
+               COALESCE(SUM(minutesPlayed), 0) AS totalMinutes, COALESCE(AVG(minutesPlayed), 0) AS avgMinutes
+        FROM PlayerStat
+        WHERE userID = ?";
+
+$stmt = mysqli_prepare($con, $sql);
+mysqli_stmt_bind_param($stmt, "i", $userID);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
+$stats = mysqli_fetch_assoc($result);
+mysqli_stmt_close($stmt);
+
+// Ensure all stats default to 0 if NULL
+$stats = array_map(fn($value) => $value ?? 0, $stats);
+
+
 // Handle friend request actions (if any)
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
     $action = $_POST["action"];
@@ -147,6 +170,21 @@ mysqli_close($con);
         </div>
     </div>
 
+    <!-- Player Stats Section -->
+    <?php if ($user["userTypeID"] == 1): ?>
+    <div class="player-stats" style="color: white;">
+        <h2 style="color: white;">Player Stats</h2>
+        <p><strong>Total Games Played:</strong> <?php echo $stats['totalGames']; ?></p>
+        <p><strong>Total Points:</strong> <?php echo $stats['totalPoints']; ?> | <strong>Average Points:</strong> <?php echo number_format($stats['avgPoints'], 1); ?></p>
+        <p><strong>Total Rebounds:</strong> <?php echo $stats['totalRebounds']; ?> | <strong>Average Rebounds:</strong> <?php echo number_format($stats['avgRebounds'], 1); ?></p>
+        <p><strong>Total Assists:</strong> <?php echo $stats['totalAssists']; ?> | <strong>Average Assists:</strong> <?php echo number_format($stats['avgAssists'], 1); ?></p>
+        <p><strong>Total Steals:</strong> <?php echo $stats['totalSteals']; ?> | <strong>Average Steals:</strong> <?php echo number_format($stats['avgSteals'], 1); ?></p>
+        <p><strong>Total Blocks:</strong> <?php echo $stats['totalBlocks']; ?> | <strong>Average Blocks:</strong> <?php echo number_format($stats['avgBlocks'], 1); ?></p>
+        <p><strong>Total Turnovers:</strong> <?php echo $stats['totalTurnovers']; ?> | <strong>Average Turnovers:</strong> <?php echo number_format($stats['avgTurnovers'], 1); ?></p>
+        <p><strong>Total Minutes Played:</strong> <?php echo $stats['totalMinutes']; ?> | <strong>Average Minutes Played:</strong> <?php echo number_format($stats['avgMinutes'], 1); ?></p>
+    </div>
+    <?php endif; ?>
+
     <!-- Trainer Section (Only Visible If User is a Trainer) -->
     <?php if ($user["userTypeID"] == 2): ?>
         <div class="trainer-section">
@@ -185,11 +223,6 @@ mysqli_close($con);
             <!-- GET THE AVERAGE RATING BUTTON -->
             <div class="average-rating">
                 <strong>Average Rating:</strong> <span><?php echo $averageRating; ?>/5</span>
-            </div>
-
-            <!-- BUTTON FOR USE RTO ADD A NEW REVIEW -->
-            <div class="add-review">
-                <a href="addReview.php?trainerID=<?php echo $userID; ?>" class="review-btn">Add Review</a>
             </div>
 
             <!-- SPECIFIC REVIEW CARDS -->
