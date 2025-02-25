@@ -153,6 +153,25 @@ mysqli_close($con);
             <h3><?php echo ($user["userTypeID"] == 1) ? "Player" : "Trainer"; ?></h3>
         </div>
 
+    <!-- Friend Request Actions -->
+    <div class="profile-actions">
+            <?php if ($userID != $loggedInUserID): ?>
+                <form method="POST">
+                    <?php if (!$friendshipStatus): ?>
+                        <button type="submit" name="action" value="send" class="follow-btn">Request Friend</button>
+                    <?php elseif ($friendshipStatus == 'pending' && $requestSender == $loggedInUserID): ?>
+                        <button type="submit" name="action" value="cancel" class="follow-btn">Pending (Cancel Request)</button>
+                    <?php elseif ($friendshipStatus == 'pending' && $requestSender != $loggedInUserID): ?>
+                        <button type="submit" name="action" value="accept" class="follow-btn">Accept</button>
+                        <button type="submit" name="action" value="decline" class="follow-btn">Decline</button>
+                    <?php elseif ($friendshipStatus == 'accepted'): ?>
+                        <button class="follow-btn" disabled>Friends</button>
+                    <?php endif; ?>
+                </form>
+            <?php endif; ?>
+        </div>
+    </div>
+
     <!-- Profile Details (Bio & Info Section) -->
     <div class="profile-details">
         <!-- Bio Section -->
