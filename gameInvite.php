@@ -1,13 +1,12 @@
 <?php
-
+session_start();
+if (!isset($_SESSION['user'])) {
+    header("Location: login.php"); // Redirect to login if not logged in
+    exit();
+}
 // Enable error reporting for debugging
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
-
-session_start();
-if (!isset($_SESSION['user'])) {
-    die("Error: User session is not set. Please log in.");
-}
 
 // Ensure user session contains userID
 $senderID = null;
