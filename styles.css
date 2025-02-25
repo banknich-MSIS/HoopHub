@@ -1,9 +1,32 @@
 
+/*////////////////////////////////// COLOR KEY /////////////////////////////////////////*/
+
+:root {
+    /* Primary Colors */
+    --primary-color: #551144;       /* Dark Purple - Used for footer, buttons, etc. */
+    --secondary-color: #F0D57D;     /* Light Yellow - Used for banners, highlights, etc. */
+    --accent-color: #AA3509;        /* Dark Orange - Used for text, borders, etc. */
+    --accent-color2:#FFB481; 
+    --background-color: #FFF0BF;    /* Light Beige - Used for background, containers, etc. */
+
+    /* Additional Colors */
+    --button-hover-color: #6A1E4B;  /* Darker Purple - Used for button hover states */
+}
+
+
+
 /*////////////////////////////////// FOOTER /////////////////////////////////////////*/
+
+.banner {
+    height: 20px; /* Adjust the height as needed */
+    background-color: var(--secondary-color); 
+    width: 100%;
+}
+
 footer {
     padding: 20px;
-    background-color: #551144;
-    color: #FFF0BF;
+    background-color: var(--primary-color);
+    color: var(--background-color);
 }
 
 .footer-content {
@@ -72,7 +95,7 @@ footer {
     padding-top: 200px;
     margin-top: 20px;
     margin-bottom: 20px;
-    background-color: #FFB481;
+    background-color: var(--accent-color2);
     border-radius: 10px;
 }
 
@@ -88,10 +111,10 @@ footer {
 }
 
 .taskSuggBtn {
-    background-color: #551144;
+    background-color: var(--primary-color);
     font-size: 24px;
     margin-top:45px;
-    color: #FFF0BF;
+    color: var(--background-color);
     padding: 10px 20px;
     border: none;
     border-radius: 5px;
@@ -101,7 +124,7 @@ footer {
 }
 
 .taskSuggBtn:hover {
-    background-color: #6a1e4b;
+    background-color: var(--button-hover-color);
 }
 
 
@@ -111,12 +134,12 @@ body {
     font-family: Arial, sans-serif;
     margin-top: 100px;
     padding: 0;
-    background-color: #FFF0BF; /* Updated background color */
+    background-color: var(--background-color); /* Updated background color */
 }
 
 header {
-    background-color: #F0D57D; 
-    color: #FFF0BF;
+    background-color: var(--secondary-color); 
+    color: var(--background-color);
     text-align: center;
     position: absolute;
     top: 0;
@@ -144,7 +167,7 @@ nav ul {
     padding: 5px;
     display: flex;
     justify-content: center;
-    background-color: #F0D57D; /* Updated background color */
+    background-color: var(--secondary-color); /* Updated background color */
 }
 
 .home-page {
@@ -169,7 +192,7 @@ nav ul li {
 }
 
 nav ul li a {
-    color: #AA3509; /* Updated text color */
+    color: var(--accent-color); /* Updated text color */
     font-size: 22px;
     font-weight:bold;
     width: auto;
@@ -204,7 +227,7 @@ button {
     color: #000000;
     text-decoration: none;
     padding: 0.5rem 1rem;
-    background-color: #F0D57D; /* Updated background color */
+    background-color: var(--secondary-color); /* Updated background color */
     border-radius: 0px;
     width: 4%;
     height: auto;
@@ -238,7 +261,7 @@ button {
 }
 
 h1, h2 {
-    color: #AA3509; /* Updated text color */
+    color: var(--accent-color); /* Updated text color */
     text-align: center; /* Centered headings */
 }
 
@@ -282,13 +305,13 @@ h1, h2 {
 /*////////////////////////////////// LOGIN PAGE /////////////////////////////////////////*/
 .login-welcome-text{
     text-align: center;
-    color: #AA3509;
+    color: var(--accent-color);
 }
 
 .login-container {
-    background: #FFF0BF;
+    background: var(--background-color);
     padding: 20px;
-    border: 2px solid #AA3509;
+    border: 2px solid var(--accent-color);
     border-radius:10px;
     margin-bottom:450px;
     text-align: center;
@@ -299,12 +322,12 @@ h1, h2 {
     width: 85%;
     margin:10px auto;
     padding: 10px;
-    border: 1px solid #AA3509;
+    border: 1px solid var(--accent-color);
     border-radius: 4px;
 }
 
 .login-container a{
-    color: #AA3509;
+    color: var(--accent-color);
     text-decoration: none;
     margin:0;
 }
@@ -319,8 +342,8 @@ h1, h2 {
     padding: 10px;
     font-weight: bold;
     margin:10px auto;
-    background-color: #551144;
-    color: #FFF0BF;
+    background-color: var(--primary-color);
+    color: var(--background-color);
     border: solid 1px;
     border-radius: 4px;
     cursor: pointer;
@@ -328,7 +351,7 @@ h1, h2 {
 }
 
 .login-container button:hover {
-    background-color: #6a1e4b;
+    background-color: var(--button-hover-color);
 }
 
 .separator {
@@ -344,18 +367,18 @@ h1, h2 {
     content: "";
     flex: 1;
     height: 2px;
-    background-color: #AA3509;
+    background-color: var(--accent-color);
 }
 
 .separator span {
     margin: 0 10px;
     font-size: 16px;
-    color: #AA3509;
+    color: var(--accent-color);
 }
 
 a {
     display: inline-block;
-    color: #AA3509;
+    color: var(--accent-color);
     text-decoration: none;
     font-weight: bold;
 }
@@ -370,11 +393,11 @@ a:hover {
 /* General body styling for the sign-up page */
 
 p.signup-page{
-    color:#551144;
+    color:var(--primary-color);
 }
 body.signup-page {
     font-family: Arial, sans-serif;
-    background-color: #FFF0BF; /* Background color */
+    background-color: var(--background-color); /* Background color */
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -382,9 +405,9 @@ body.signup-page {
 }
 
 .signup-container {
-    background: #FFF0BF;
+    background: var(--background-color);
     padding: 20px;
-    border: 2px solid #AA3509;
+    border: 2px solid var(--accent-color);
     border-radius:10px;
     margin: 50px 0;
     text-align: center;
@@ -395,7 +418,7 @@ body.signup-page {
     width: 85%;
     margin:10px auto;
     padding: 10px;
-    border: 1px solid #AA3509;
+    border: 1px solid var(--accent-color);
     border-radius: 4px;
 }
 
@@ -403,7 +426,7 @@ body.signup-page {
     width: 85%;
     margin:10px auto;
     padding: 10px;
-    border: 1px solid #AA3509;
+    border: 1px solid var(--accent-color);
     border-radius: 4px;
 }
 
@@ -412,8 +435,8 @@ body.signup-page {
     padding: 10px;
     font-weight: bold;
     margin:10px auto;
-    background-color: #551144;
-    color: #FFF0BF;
+    background-color: var(--primary-color);
+    color: var(--background-color);
     border: solid 1px;
     border-radius: 4px;
     cursor: pointer;
@@ -421,24 +444,24 @@ body.signup-page {
 } 
 
 .signup-container button:hover {
-    background-color: #6a1e4b;
+    background-color: var(--button-hover-color);
 }
 
 .signup-container a {
     display: block;
     margin-top: 10px;
-    color: #AA3509;
+    color: var(--accent-color);
     text-decoration: none;
 }
 
 .separator span {
     margin: 0 10px;
     font-size: 16px;
-    color: #AA3509;
+    color: var(--accent-color);
 }
 
 .signup-container a{
-    color: #AA3509;
+    color: var(--accent-color);
     text-decoration: none;
     margin:0;
 }
@@ -458,7 +481,7 @@ body.signup-page {
     margin-right:10px;
     margin-left: 20px;
     font-size: 14px;
-    color: #551144; /* Same as existing color */
+    color: var(--primary-color); /* Same as existing color */
 }
 
 .dob-container input[type="date"] {
@@ -466,7 +489,7 @@ body.signup-page {
     margin-left:10px;
     margin-right: 20px;
     padding: 10px;
-    border: 1px solid #AA3509;
+    border: 1px solid var(--accent-color);
     border-radius: 4px;
 }
 
@@ -480,7 +503,7 @@ body.signup-page {
     margin-left: auto;
     margin-right: auto;
     border-radius: 10px;
-    border: 2px solid #AA3509;
+    border: 2px solid var(--accent-color);
     position: relative;
 }
 
@@ -488,7 +511,7 @@ body.signup-page {
     position: absolute;
     bottom: 20px;
     left: 20px;
-    background-color: #AA3509;
+    background-color: var(--accent-color);
     color: white;
     padding: 10px 20px;
     border: none;
@@ -511,7 +534,7 @@ body.signup-page {
     flex: 1;
     margin-left: 50px;
     padding: 10px;
-    border: 1px solid #AA3509;
+    border: 1px solid var(--accent-color);
     border-radius: 5px;
     display: flex;
     flex-direction: column;
@@ -558,7 +581,7 @@ body.signup-page {
     width: 100%;
     max-width: 600px; /* Adjust based on preference */
     height: auto;
-    border: 1px solid #AA3509;
+    border: 1px solid var(--accent-color);
     border-radius: 5px;
 }
 
@@ -567,7 +590,7 @@ body.signup-page {
 .reviews-section {
     margin-top: 30px;
     padding: 20px;
-    background-color: #AA3509;
+    background-color: var(--accent-color);
     box-sizing: border-box;
     text-align: center;
 }
@@ -581,10 +604,10 @@ body.signup-page {
 
 .review-btn {
     padding: 10px 20px;
-    background-color: #FFB481;
+    background-color: var(--accent-color2);
     border: none;
     border-radius: 5px;
-    color: #AA3509;
+    color: var(--accent-color);
     text-decoration: none;
     font-weight: bold;
     display: flex;
@@ -605,9 +628,9 @@ body.signup-page {
 .review-box {
     flex: 1 1 calc(33.33% - 20px);
     padding: 15px;
-    border: 1px solid #FFB481;
+    border: 1px solid var(--accent-color2);
     border-radius: 5px;
-    background: #FFF0BF;
+    background: var(--background-color);
     box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
     text-align: left;
     box-sizing: border-box;
@@ -620,7 +643,7 @@ body.signup-page {
 .no-reviews {
     width: 100%;
     text-align: center;
-    color: #FFF0BF;
+    color: var(--background-color);
 }
 
 @media (max-width: 768px) {
@@ -639,33 +662,33 @@ body.signup-page {
     gap: 200px; /* Gap between search results and the filters */
     margin-top: 20px;
     padding: 1rem;
-    background-color: #F0D57D; 
-    border: 1.5px solid #AA3509; 
+    background-color: var(--secondary-color); 
+    border: 1.5px solid var(--accent-color); 
     border-radius: 10px;
 }
 
 /* Styling for the filters section */
 .filters {
     width: 25%;
-    background-color: #551144; 
-    color: #FFF0BF;
+    background-color: var(--primary-color); 
+    color: var(--background-color);
     padding: 15px;
     border-radius: 10px;
     text-align: left;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-    border: 1.5px solid #AA3509; 
+    border: 1.5px solid var(--accent-color); 
 }
 
 /* Styling for the results section */
 .results {
     width: 65%;
-    background-color: #551144; 
-    color: #F0D57D; 
+    background-color: var(--primary-color); 
+    color: var(--secondary-color); 
     padding: 20px;
     border-radius: 10px;
     text-align: center;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-    border: 1.5px solid #AA3509; 
+    border: 1.5px solid var(--accent-color); 
 }
 
 /* Styling for the search bar */
@@ -675,9 +698,9 @@ body.signup-page {
     justify-content: center;
     margin: 10px auto;
     width: 50%;
-    background-color: #F0D57D; 
+    background-color: var(--secondary-color); 
     border-radius: 10px;
-    border: 2px solid #AA3509;
+    border: 2px solid var(--accent-color);
 }
 
 /* Input field inside the search bar */
@@ -688,7 +711,7 @@ body.signup-page {
     padding: 10px;
     font-size: 1rem;
     border-radius: 20px;
-    background-color: #F0D57D;
+    background-color: var(--secondary-color);
     color: black;
 }
 
@@ -699,7 +722,7 @@ body.signup-page {
     cursor: pointer;
     font-size: 1.2rem;
     padding: 10px;
-    color: #AA3509;
+    color: var(--accent-color);
     margin-right: 20px;
 }
 
@@ -707,10 +730,10 @@ body.signup-page {
 .user-result {
     display: flex;
     align-items: center;
-    background-color: #F0D57D;
+    background-color: var(--secondary-color);
     padding: 10px;
     border-radius: 8px;
-    border: 1px solid #AA3509;
+    border: 1px solid var(--accent-color);
     margin-bottom: 10px;
 }
 
@@ -731,13 +754,13 @@ body.signup-page {
 .username {
     font-weight: bold;
     font-size: 1.2rem;
-    color: #551144;
+    color: var(--primary-color);
 }
 
 /* User type text (Player or Trainer) */
 .user-type {
     font-size: 0.9rem;
-    color: #AA3509;
+    color: var(--accent-color);
 }
 
 /* Trainer Specialty Filters Section */
@@ -746,12 +769,12 @@ body.signup-page {
     padding: 10px;
     background-color: #6B2A67;
     border-radius: 8px;
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
 }
 
 /* Trainer Specialty Title */
 .trainer-only-label {
-    color: #FFF0BF;
+    color: var(--background-color);
     font-weight: bold;
     font-size: 16px;
     text-transform: uppercase;
@@ -762,7 +785,7 @@ body.signup-page {
 /* Trainer Specialty Checkbox Labels */
 .specialty-checkboxes label {
     display: block;
-    color: #FFF0BF;
+    color: var(--background-color);
     font-size: 14px;
     margin-left: 10px;
 }
@@ -773,16 +796,16 @@ body.signup-page {
 #training-invite-page {
     width: 70%;
     margin: 40px auto;
-    background-color: #F0D57D;
+    background-color: var(--secondary-color);
     padding: 20px;
     border-radius: 10px;
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
 }
 
 /* Section titles */
 #training-invite-page h1, #training-invite-page h2 {
     text-align: center;
-    color: #551144;
+    color: var(--primary-color);
 }
 
 /* Success and error message styles */
@@ -800,10 +823,10 @@ body.signup-page {
 
 /* Training invite form */
 .invite-form {
-    background-color: #FFF0BF;
+    background-color: var(--background-color);
     padding: 20px;
     border-radius: 10px;
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
     margin-bottom: 20px;
 }
 
@@ -819,7 +842,7 @@ body.signup-page {
     width: 100%;
     padding: 10px;
     border-radius: 5px;
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
     margin-bottom: 10px;
 }
 
@@ -828,16 +851,16 @@ body.signup-page {
     width: 100%;
     padding: 10px;
     border-radius: 5px;
-    border: 1px solid #AA3509;
+    border: 1px solid var(--accent-color);
     resize: none;
 }
 
 /* Invite Form Button */
 .invite-form button {
-    background-color: #551144;
+    background-color: var(--primary-color);
     color: white;
     padding: 10px;
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
     border-radius: 5px;
     cursor: pointer;
     width: 100%;
@@ -845,24 +868,24 @@ body.signup-page {
 }
 
 .invite-form button:hover {
-    background-color: #FFF0BF;
-    color: #551144;
+    background-color: var(--background-color);
+    color: var(--primary-color);
 }
 
 /* Received Invites Container */
 .invite-list {
-    background-color: #FFF0BF;
+    background-color: var(--background-color);
     padding: 20px;
     border-radius: 10px;
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
 }
 
 /* Sent Invites Section */
 .sent-invites {
-    background-color: #FFF0BF;
+    background-color: var(--background-color);
     padding: 20px;
     border-radius: 10px;
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
     margin-top: 20px;
 }
 
@@ -874,7 +897,7 @@ body.signup-page {
 }
 
 .invite-status.pending {
-    color: #AA3509;
+    color: var(--accent-color);
 }
 
 .invite-status.confirmed {
@@ -887,10 +910,10 @@ body.signup-page {
 
 /* Delete Button */
 .delete-btn {
-    background-color: #551144;
+    background-color: var(--primary-color);
     color: white;
     padding: 10px 20px;
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
     border-radius: 5px;
     cursor: pointer;
     font-size: 14px;
@@ -900,8 +923,8 @@ body.signup-page {
 }
 
 .delete-btn:hover {
-    background-color: #FFF0BF;
-    color: #551144;
+    background-color: var(--background-color);
+    color: var(--primary-color);
 }
 
 /* Invite Ribbon */
@@ -909,10 +932,10 @@ body.signup-page {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #F0D57D; 
+    background-color: var(--secondary-color); 
     padding: 15px 20px;
     border-radius: 10px;
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
     margin-bottom: 10px;
 }
 
@@ -924,7 +947,7 @@ body.signup-page {
 .invite-info p {
     margin: 5px 0;
     font-size: 16px;
-    color: #551144;
+    color: var(--primary-color);
 }
 
 /* Invite Actions (Buttons) */
@@ -937,10 +960,10 @@ body.signup-page {
 .confirm-btn,
 .reject-btn,
 .delete-btn {
-    background-color: #551144;
+    background-color: var(--primary-color);
     color: white;
     padding: 10px 20px;
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
     border-radius: 5px;
     cursor: pointer;
     font-size: 14px;
@@ -952,8 +975,8 @@ body.signup-page {
 .confirm-btn:hover,
 .reject-btn:hover,
 .delete-btn:hover {
-    background-color: #FFF0BF;
-    color: #551144;
+    background-color: var(--background-color);
+    color: var(--primary-color);
 }
 
 /* Popup styling */
@@ -966,7 +989,7 @@ body.signup-page {
     background-color: white;
     padding: 20px;
     border-radius: 10px;
-    border: 2px solid #AA3509;
+    border: 2px solid var(--accent-color);
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
 }
 
@@ -979,7 +1002,7 @@ body.signup-page {
 
 /* Popup confirmation buttons */
 .popup-btn {
-    background-color: #AA3509;
+    background-color: var(--accent-color);
     color: white;
     padding: 10px 20px;
     border: none;
@@ -989,12 +1012,12 @@ body.signup-page {
 }
 
 .popup-btn.cancel-btn {
-    background-color: #551144;
+    background-color: var(--primary-color);
 }
 
 .popup-btn:hover {
-    background-color: #FFF0BF;
-    color: #551144;
+    background-color: var(--background-color);
+    color: var(--primary-color);
 }
 
 /*////////////////////////////////// GAME INVITE PAGE /////////////////////////////////////////*/
@@ -1003,16 +1026,16 @@ body.signup-page {
 #game-invite-page {
     width: 70%;
     margin: 40px auto;
-    background-color: #F0D57D;
+    background-color: var(--secondary-color);
     padding: 20px;
     border-radius: 10px;
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
 }
 
 /* Section titles */
 #game-invite-page h1, #game-invite-page h2 {
     text-align: center;
-    color: #551144;
+    color: var(--primary-color);
 }
 
 /* Success and error message styles */
@@ -1030,10 +1053,10 @@ body.signup-page {
 
 /* Game invite form */
 .invite-form {
-    background-color: #FFF0BF;
+    background-color: var(--background-color);
     padding: 20px;
     border-radius: 10px;
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
     margin-bottom: 20px;
 }
 
@@ -1049,7 +1072,7 @@ body.signup-page {
     background-color: white;
     padding: 10px;
     border-radius: 5px;
-    border: 1px solid #AA3509;
+    border: 1px solid var(--accent-color);
     margin-bottom: 15px;
 }
 
@@ -1064,7 +1087,7 @@ body.signup-page {
 /* Friend name text */
 .friend-row span {
     font-weight: bold;
-    color: #551144;
+    color: var(--primary-color);
 }
 
 /* Game details input */
@@ -1072,16 +1095,16 @@ body.signup-page {
     width: 100%;
     padding: 10px;
     border-radius: 5px;
-    border: 1px solid #AA3509;
+    border: 1px solid var(--accent-color);
     resize: none;
 }
 
 /* Invite Form Button */
 .invite-form button {
-    background-color: #551144;
+    background-color: var(--primary-color);
     color: white;
     padding: 10px;
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
     border-radius: 5px;
     cursor: pointer;
     width: 100%;
@@ -1089,24 +1112,24 @@ body.signup-page {
 }
 
 .invite-form button:hover {
-    background-color: #FFF0BF;
-    color: #551144;
+    background-color: var(--background-color);
+    color: var(--primary-color);
 }
 
 /* Received Invites Container */
 .invite-list {
-    background-color: #FFF0BF;
+    background-color: var(--background-color);
     padding: 20px;
     border-radius: 10px;
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
 }
 
 /* Sent Invites Section */
 .sent-invites {
-    background-color: #FFF0BF;
+    background-color: var(--background-color);
     padding: 20px;
     border-radius: 10px;
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
     margin-top: 20px;
 }
 
@@ -1118,7 +1141,7 @@ body.signup-page {
 }
 
 .invite-status.pending {
-    color: #AA3509;
+    color: var(--accent-color);
 }
 
 .invite-status.accepted {
@@ -1131,10 +1154,10 @@ body.signup-page {
 
 /* Delete Button */
 .delete-btn {
-    background-color: #551144;
+    background-color: var(--primary-color);
     color: white;
     padding: 10px 20px;
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
     border-radius: 5px;
     cursor: pointer;
     font-size: 14px;
@@ -1144,8 +1167,8 @@ body.signup-page {
 }
 
 .delete-btn:hover {
-    background-color: #FFF0BF;
-    color: #551144;
+    background-color: var(--background-color);
+    color: var(--primary-color);
 }
 
 /* Invite Ribbon */
@@ -1153,10 +1176,10 @@ body.signup-page {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #F0D57D; 
+    background-color: var(--secondary-color); 
     padding: 15px 20px;
     border-radius: 10px;
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
     margin-bottom: 10px;
 }
 
@@ -1168,7 +1191,7 @@ body.signup-page {
 .invite-info p {
     margin: 5px 0;
     font-size: 16px;
-    color: #551144;
+    color: var(--primary-color);
 }
 
 /* Invite Actions (Buttons) */
@@ -1181,10 +1204,10 @@ body.signup-page {
 .accept-btn,
 .decline-btn,
 .delete-btn {
-    background-color: #551144;
+    background-color: var(--primary-color);
     color: white;
     padding: 10px 20px;
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
     border-radius: 5px;
     cursor: pointer;
     font-size: 14px;
@@ -1196,8 +1219,8 @@ body.signup-page {
 .accept-btn:hover,
 .decline-btn:hover,
 .delete-btn:hover {
-    background-color: #FFF0BF;
-    color: #551144;
+    background-color: var(--background-color);
+    color: var(--primary-color);
 }
 
 /*////////////////////////////////// FRIENDS LIST PAGE /////////////////////////////////////////*/
@@ -1205,13 +1228,13 @@ body.signup-page {
 /* Center the entire friends list container */
 .results {
     width: 65%;
-    background-color: #551144;
-    color: #F0D57D;
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
     padding: 20px;
     border-radius: 10px;
     text-align: center;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
     margin: 0 auto; 
 }
 
@@ -1220,10 +1243,10 @@ body.signup-page {
     display: flex;
     align-items: center;
     justify-content: space-between; 
-    background-color: #F0D57D;
+    background-color: var(--secondary-color);
     padding: 15px 25px;
     border-radius: 10px;
-    border: 1px solid #AA3509;
+    border: 1px solid var(--accent-color);
     margin-bottom: 10px;
     width: 90%; 
     margin-left: auto;
@@ -1248,7 +1271,7 @@ body.signup-page {
 .username {
     font-weight: bold;
     font-size: 1.2rem;
-    color: #551144;
+    color: var(--primary-color);
 }
 
 /* Online status */
@@ -1276,10 +1299,10 @@ body.signup-page {
 
 /* Remove friend button */
 .remove-friend-btn {
-    background-color: #551144;
+    background-color: var(--primary-color);
     color: white;
     padding: 10px 20px;
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
     border-radius: 5px;
     cursor: pointer;
     font-size: 14px;
@@ -1289,8 +1312,8 @@ body.signup-page {
 }
 
 .remove-friend-btn:hover {
-    background-color: #FFF0BF;
-    color: #551144;
+    background-color: var(--background-color);
+    color: var(--primary-color);
 }
 
 /* Styling for the remove friend confirmation popup */
@@ -1303,7 +1326,7 @@ body.signup-page {
     background-color: white;
     padding: 20px;
     border-radius: 10px;
-    border: 2px solid #AA3509;
+    border: 2px solid var(--accent-color);
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
     width: 300px;
     text-align: center;
@@ -1318,10 +1341,10 @@ body.signup-page {
 
 /* Confirm & Cancel Buttons */
 .popup-btn {
-    background-color: #551144;
+    background-color: var(--primary-color);
     color: white;
     padding: 10px 20px;
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
     border-radius: 5px;
     cursor: pointer;
     font-size: 14px;
@@ -1331,28 +1354,28 @@ body.signup-page {
 }
 
 .popup-btn:hover {
-    background-color: #FFF0BF;
-    color: #551144;
+    background-color: var(--background-color);
+    color: var(--primary-color);
 }
 
 /* Cancel Button */
 .cancel-btn {
-    background-color: #AA3509;
+    background-color: var(--accent-color);
 }
 
 .cancel-btn:hover {
-    background-color: #FFF0BF;
-    color: #551144;
+    background-color: var(--background-color);
+    color: var(--primary-color);
 }
 /*///////////////////////////////////// VIEW PROFILE PAGE /////////////////////////////////////////*/
 .profile-container {
     max-width: 900px;
     margin: 40px auto;
-    background: #551144; 
+    background: var(--primary-color); 
     border-radius: 10px;
     padding: 30px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
 }
 
 /* Profile Header */
@@ -1360,10 +1383,10 @@ body.signup-page {
     display: flex;
     align-items: center;
     gap: 20px;
-    border-bottom: 2px solid #AA3509;
+    border-bottom: 2px solid var(--accent-color);
     padding-bottom: 20px;
     margin-bottom: 20px;
-    background: #F0D57D; 
+    background: var(--secondary-color); 
     padding: 20px;
     border-radius: 10px;
 }
@@ -1373,19 +1396,19 @@ body.signup-page {
     width: 120px;
     height: 120px;
     border-radius: 50%;
-    border: 3px solid #AA3509;
+    border: 3px solid var(--accent-color);
     object-fit: cover;
 }
 
 /* Profile Info */
 .profile-info h2 {
-    color: #AA3509; 
+    color: var(--accent-color); 
     margin: 0;
     font-size: 1.8rem;
 }
 
 .profile-info h3 {
-    color: #AA3509;
+    color: var(--accent-color);
     margin-top: 5px;
     font-size: 1.2rem;
 }
@@ -1396,7 +1419,7 @@ body.signup-page {
 }
 
 .follow-btn {
-    background-color: #AA3509;
+    background-color: var(--accent-color);
     color: white;
     padding: 14px 22px;
     border: none;
@@ -1410,8 +1433,8 @@ body.signup-page {
 }
 
 .follow-btn:hover {
-    background-color: #F0D57D;
-    color: #551144;
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
     transform: scale(1.05);
 }
 
@@ -1430,27 +1453,27 @@ body.signup-page {
 .bio-section,
 .info-section {
     flex: 1;
-    background: #FFF0BF; 
+    background: var(--background-color); 
     padding: 20px;
     border-radius: 10px;
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
 }
 
 .bio-section h2,
 .info-section h2 {
-    color: #551144;
-    border-bottom: 2px solid #AA3509;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--accent-color);
     padding-bottom: 5px;
     margin-bottom: 10px;
 }
 
 /* Trainer Section */
 .trainer-section {
-    background-color: #F0D57D;
+    background-color: var(--secondary-color);
     padding: 20px;
     margin-top: 30px;
     border-radius: 10px;
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
 }
 
 /* Trainer Details Grid */
@@ -1462,15 +1485,15 @@ body.signup-page {
 
 /* Individual Trainer Items */
 .trainer-item {
-    background-color: #FFF0BF;
+    background-color: var(--background-color);
     padding: 15px;
     border-radius: 10px;
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
 }
 
 /* Trainer Text */
 .trainer-item p {
-    color: #551144;
+    color: var(--primary-color);
     font-size: 1rem;
     margin-bottom: 8px;
 }
@@ -1481,7 +1504,7 @@ body.signup-page {
     font-weight: bold;
     text-decoration: none;
     display: inline-block;
-    background: #AA3509;
+    background: var(--accent-color);
     padding: 14px 22px;
     border-radius: 8px;
     transition: background-color 0.3s ease, transform 0.2s ease;
@@ -1489,23 +1512,23 @@ body.signup-page {
 }
 
 .trainer-item a:hover {
-    background: #F0D57D;
-    color: #551144;
+    background: var(--secondary-color);
+    color: var(--primary-color);
     transform: scale(1.05);
 }
 
 /* Trainer Reviews Section */
 .trainer-reviews {
-    background: #F0D57D; 
+    background: var(--secondary-color); 
     padding: 20px;
     margin-top: 30px;
     border-radius: 10px;
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
 }
 
 /* Trainer Reviews Title */
 .trainer-reviews h2 {
-    color: #AA3509;
+    color: var(--accent-color);
     text-align: center;
     font-size: 1.8rem;
     margin-bottom: 15px;
@@ -1515,7 +1538,7 @@ body.signup-page {
 .average-rating {
     font-size: 1.4rem;
     font-weight: bold;
-    color: #551144;
+    color: var(--primary-color);
     text-align: center;
     margin-bottom: 15px;
 }
@@ -1528,7 +1551,7 @@ body.signup-page {
 
 .review-btn {
     display: inline-block;
-    background: #AA3509;
+    background: var(--accent-color);
     color: white;
     padding: 14px 22px;
     border: none;
@@ -1542,8 +1565,8 @@ body.signup-page {
 }
 
 .review-btn:hover {
-    background: #F0D57D;
-    color: #551144;
+    background: var(--secondary-color);
+    color: var(--primary-color);
     transform: scale(1.05);
 }
 
@@ -1557,10 +1580,10 @@ body.signup-page {
 
 /* Individual Review Card */
 .review-card {
-    background: #FFF0BF; 
+    background: var(--background-color); 
     padding: 20px;
     border-radius: 10px;
-    border: 1.5px solid #AA3509;
+    border: 1.5px solid var(--accent-color);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     max-width: 400px;
     width: 100%;
@@ -1573,14 +1596,14 @@ body.signup-page {
     justify-content: space-between;
     font-size: 1.1rem;
     font-weight: bold;
-    color: #551144;
+    color: var(--primary-color);
     margin-bottom: 8px;
 }
 
 /* Review Date */
 .review-date {
     font-size: 0.9rem;
-    color: #AA3509;
+    color: var(--accent-color);
     font-weight: normal;
 }
 
@@ -1588,14 +1611,14 @@ body.signup-page {
 .review-rating {
     font-size: 1rem;
     font-weight: bold;
-    color: #551144;
+    color: var(--primary-color);
     margin-bottom: 8px;
 }
 
 /* Review Text */
 .review-text {
     font-size: 1rem;
-    color: #551144;
+    color: var(--primary-color);
     line-height: 1.4;
     margin-top: 8px;
 }
@@ -1603,7 +1626,7 @@ body.signup-page {
 /* No Reviews Message */
 .no-reviews {
     text-align: center;
-    color: #551144;
+    color: var(--primary-color);
     font-size: 1.2rem;
     font-style: italic;
 }
@@ -1611,7 +1634,7 @@ body.signup-page {
 /* Sign Up & Social Media Buttons */
 .signup-link, .social-link {
     display: inline-block;
-    background: #AA3509;
+    background: var(--accent-color);
     color: white;
     padding: 14px 22px;
     border-radius: 8px;
@@ -1623,8 +1646,8 @@ body.signup-page {
 }
 
 .signup-link:hover, .social-link:hover {
-    background: #F0D57D;
-    color: #551144;
+    background: var(--secondary-color);
+    color: var(--primary-color);
     transform: scale(1.05);
 }
 
