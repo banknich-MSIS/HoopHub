@@ -85,7 +85,7 @@ $sql = "SELECT COUNT(*) AS totalGames,
                COALESCE(SUM(turnovers), 0) AS totalTurnovers, COALESCE(AVG(turnovers), 0) AS avgTurnovers,
                COALESCE(SUM(minutesPlayed), 0) AS totalMinutes, COALESCE(AVG(minutesPlayed), 0) AS avgMinutes
         FROM PlayerStat
-        WHERE playerID = ?";
+        WHERE userID = ?";
 
 $stmt = mysqli_prepare($con, $sql);
 mysqli_stmt_bind_param($stmt, "i", $userID);
