@@ -175,7 +175,7 @@ mysqli_stmt_close($stmt);
                 <li><a href="friendsList.php">Friends List</a></li>
             <div class="userAccountBtn">
                 <li>
-                    <a href="viewProfile.php">
+                    <a href="myProfile.php">
                         <img src="Images/profileIcon.svg" alt="Profile Icon">
                     </a>
                 </li>
