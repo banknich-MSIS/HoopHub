@@ -63,6 +63,7 @@ mysqli_close($con);
     <link rel="icon" type="image/x-icon" href="Images/HoopHubLogo.PNG">
     <link href="styles.css" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 
 <body>
@@ -130,31 +131,26 @@ mysqli_close($con);
 
 <!-- Reviews Section -->
 <section class="reviews-section">
-    <h2>Reviews</h2>
-    
-    <!-- Buttons for leaving a review and expanding reviews -->
+    <!-- Buttons for adding a review and viewing all reviews -->
     <div class="review-buttons">
-        <a href="leaveReview.php?courtID=<?php echo $courtID; ?>" class="review-btn">Leave a Review</a>
-        <?php if (count($reviews) > 3): ?>
-            <button id="showMoreReviews" class="review-btn">See All Reviews</button>
-        <?php endif; ?>
+        <a href="leaveReview.php?courtID=<?php echo $courtID; ?>" class="review-btn">
+            <i class="fas fa-plus"></i> Add a Review
+        </a>
+        <a href="allReviews.php?courtID=<?php echo $courtID; ?>" class="review-btn">View All Reviews</a>
     </div>
 
     <div id="reviews-container">
-        <?php 
-        $displayedReviews = 0;
-        foreach ($reviews as $review): 
-            $displayClass = ($displayedReviews < 3) ? "review-box" : "review-box hidden-review";
-        ?>
-            <div class="<?php echo $displayClass; ?>">
-                <p><strong><?php echo htmlspecialchars($review['firstName']) . ' ' . htmlspecialchars($review['lastName']); ?></strong> - 
-                   <?php echo htmlspecialchars($review['rating']); ?>/5</p>
-                <p><?php echo nl2br(htmlspecialchars($review['description'])); ?></p>
-            </div>
-        <?php 
-            $displayedReviews++;
-        endforeach; 
-        ?>
+        <?php if (count($reviews) > 0): ?>
+            <?php foreach (array_slice($reviews, 0, 3) as $review): ?>
+                <div class="review-box">
+                    <p><strong><?php echo htmlspecialchars($review['firstName']) . ' ' . htmlspecialchars($review['lastName']); ?></strong> - 
+                       <?php echo htmlspecialchars($review['rating']); ?>/5</p>
+                    <p class="review-text"><?php echo nl2br(htmlspecialchars($review['description'])); ?></p>
+                </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <h2 class="no-reviews">No reviews currently</h2>
+        <?php endif; ?>
     </div>
 </section>
 
@@ -184,19 +180,34 @@ document.addEventListener("DOMContentLoaded", function () {
             });
     }
 
+    var customIcon = L.icon({
+            iconUrl: 'Images/basketballPingIcon.svg',
+            iconSize: [32, 32],
+            iconAnchor: [16, 32],
+            popupAnchor: [0, -32]
+        });
+
     getCoordinates("<?php echo htmlspecialchars($court['full_address']); ?>", function(lat, lon) {
-        L.marker([lat, lon]).addTo(map).bindPopup("<b><?php echo htmlspecialchars($court['name']); ?></b>").openPopup();
+        L.marker([lat, lon], { icon: customIcon }).addTo(map).bindPopup("<b><?php echo htmlspecialchars($court['name']); ?></b>").openPopup();
         map.setView([lat, lon], 16);
     });
-
-    var showMoreBtn = document.getElementById("showMoreReviews");
-    if (showMoreBtn) {
-        showMoreBtn.addEventListener("click", function () {
-            document.querySelectorAll(".hidden-review").forEach(el => el.classList.remove("hidden-review"));
-            showMoreBtn.style.display = "none";
-        });
-    }
 });
+</script>
+<script>
+function adjustFooter() {
+    var docHeight = document.documentElement.offsetHeight;
+    var winHeight = window.innerHeight;
+    var footer = document.querySelector('footer');
+    
+    if (docHeight < winHeight) {
+        footer.classList.add('sticky');
+    } else {
+        footer.classList.remove('sticky');
+    }
+}
+
+window.addEventListener('load', adjustFooter);
+window.addEventListener('resize', adjustFooter);
 </script>
 
 </body>

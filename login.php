@@ -92,5 +92,22 @@ $conn->close();
     <footer>
         <p>© 2024 Hoop Hub</p>
     </footer>
+    <script>
+function adjustFooter() {
+    var docHeight = document.documentElement.offsetHeight;
+    var winHeight = window.innerHeight;
+    var footer = document.querySelector('footer');
+    
+    if (docHeight < winHeight) {
+        footer.classList.add('sticky');
+    } else {
+        footer.classList.remove('sticky');
+    }
+}
+
+window.addEventListener('load', adjustFooter);
+window.addEventListener('resize', adjustFooter);
+</script>
+
 </body>
 </html>
