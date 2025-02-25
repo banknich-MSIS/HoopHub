@@ -22,11 +22,13 @@ body, html {
     background-color: var(--background-color);
     display: flex;
     flex-direction: column;
+    border:solid 2px red;
 }
 
 .main-content {
     flex: 1;
     min-height: calc(100vh - 150px);
+    border:solid 2px blue;
 }
 
 
@@ -44,6 +46,7 @@ footer {
     background-size: contain;
     color: #000000;
     flex-shrink: 0;
+    border:solid 2px green;
 }
 
 .footer-content {
