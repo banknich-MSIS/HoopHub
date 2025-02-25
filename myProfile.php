@@ -81,7 +81,7 @@ $sql = "SELECT COUNT(*) AS totalGames,
         WHERE userID = ?";
 
 $stmt = mysqli_prepare($con, $sql);
-mysqli_stmt_bind_param($stmt, "i", $userID);
+mysqli_stmt_bind_param($stmt, "i", $loggedInUserID);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 $stats = mysqli_fetch_assoc($result);
@@ -90,13 +90,28 @@ mysqli_stmt_close($stmt);
 // Ensure all stats default to 0 if NULL
 $stats = array_map(fn($value) => $value ?? 0, $stats);
 
+// Handle adding new game stats
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["addStats"])) {
+    $points = $_POST['points'] ?? 0;
+    $rebounds = $_POST['rebounds'] ?? 0;
+    $assists = $_POST['assists'] ?? 0;
+    $steals = $_POST['steals'] ?? 0;
+    $blocks = $_POST['blocks'] ?? 0;
+    $turnovers = $_POST['turnovers'] ?? 0;
+    $minutesPlayed = $_POST['minutesPlayed'] ?? 0;
 
-// Handle friend request actions (if any)
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
-    $action = $_POST["action"];
+    // Insert the new game stats into the PlayerStat table
+    $insertSql = "INSERT INTO PlayerStat (userID, points, rebounds, assists, steals, blocks, turnovers, minutesPlayed)
+                  VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+    
+    $stmt = mysqli_prepare($con, $insertSql);
+    mysqli_stmt_bind_param($stmt, "iiiiiiii", $loggedInUserID, $points, $rebounds, $assists, $steals, $blocks, $turnovers, $minutesPlayed);
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_close($stmt);
 
-    // In this case, there won't be any action for friend requests in the 'myProfile.php'
-    // because it's the logged-in user's profile.
+    // Refresh stats after inserting new data
+    header("Location: myProfile.php"); // Redirect to refresh the profile page with updated stats
+    exit();
 }
 
 // Close the database connection
@@ -152,47 +167,12 @@ mysqli_close($con);
             <h2><?php echo htmlspecialchars($user["userName"] ?? "Unknown User"); ?></h2>
             <h3><?php echo ($user["userTypeID"] == 1) ? "Player" : "Trainer"; ?></h3>
         </div>
-
-    <!-- Friend Request Actions -->
-    <div class="profile-actions">
-            <?php if ($userID != $loggedInUserID): ?>
-                <form method="POST">
-                    <?php if (!$friendshipStatus): ?>
-                        <button type="submit" name="action" value="send" class="follow-btn">Request Friend</button>
-                    <?php elseif ($friendshipStatus == 'pending' && $requestSender == $loggedInUserID): ?>
-                        <button type="submit" name="action" value="cancel" class="follow-btn">Pending (Cancel Request)</button>
-                    <?php elseif ($friendshipStatus == 'pending' && $requestSender != $loggedInUserID): ?>
-                        <button type="submit" name="action" value="accept" class="follow-btn">Accept</button>
-                        <button type="submit" name="action" value="decline" class="follow-btn">Decline</button>
-                    <?php elseif ($friendshipStatus == 'accepted'): ?>
-                        <button class="follow-btn" disabled>Friends</button>
-                    <?php endif; ?>
-                </form>
-            <?php endif; ?>
-        </div>
-    </div>
-
-    <!-- Profile Details (Bio & Info Section) -->
-    <div class="profile-details">
-        <!-- Bio Section -->
-        <div class="bio-section">
-            <h2>Bio</h2>
-            <p><?php echo htmlspecialchars($user["userBio"] ?? "No bio available."); ?></p>
-        </div>
-
-        <!-- Info Section -->
-        <div class="info-section">
-            <h2>Info</h2>
-            <p><strong>First Name:</strong> <span><?php echo htmlspecialchars($user["firstName"] ?? "N/A"); ?></span></p>
-            <p><strong>Last Name:</strong> <span><?php echo htmlspecialchars($user["lastName"] ?? "N/A"); ?></span></p>
-            <p><strong>Date of Birth:</strong> <span><?php echo htmlspecialchars($user["dateOfBirth"] ?? "N/A"); ?></span></p>
-        </div>
     </div>
 
     <!-- Player Stats Section -->
     <?php if ($user["userTypeID"] == 1): ?>
-    <div class="player-stats" style="color: white;">
-        <h2 style="color: white;">Player Stats</h2>
+    <div class="player-stats">
+        <h2>Player Stats</h2>
         <p><strong>Total Games Played:</strong> <?php echo $stats['totalGames']; ?></p>
         <p><strong>Total Points:</strong> <?php echo $stats['totalPoints']; ?> | <strong>Average Points:</strong> <?php echo number_format($stats['avgPoints'], 1); ?></p>
         <p><strong>Total Rebounds:</strong> <?php echo $stats['totalRebounds']; ?> | <strong>Average Rebounds:</strong> <?php echo number_format($stats['avgRebounds'], 1); ?></p>
@@ -200,76 +180,41 @@ mysqli_close($con);
         <p><strong>Total Steals:</strong> <?php echo $stats['totalSteals']; ?> | <strong>Average Steals:</strong> <?php echo number_format($stats['avgSteals'], 1); ?></p>
         <p><strong>Total Blocks:</strong> <?php echo $stats['totalBlocks']; ?> | <strong>Average Blocks:</strong> <?php echo number_format($stats['avgBlocks'], 1); ?></p>
         <p><strong>Total Turnovers:</strong> <?php echo $stats['totalTurnovers']; ?> | <strong>Average Turnovers:</strong> <?php echo number_format($stats['avgTurnovers'], 1); ?></p>
-        <p><strong>Total Minutes Played:</strong> <?php echo $stats['totalMinutes']; ?> | <strong>Average Minutes Played:</strong> <?php echo number_format($stats['avgMinutes'], 1); ?></p>
+        <p><strong>Total Minutes Played:</strong> <?php echo $stats['totalMinutes']; ?> | <strong>Average Minutes:</strong> <?php echo number_format($stats['avgMinutes'], 1); ?></p>
     </div>
-    <?php endif; ?>
     
-    <!-- Trainer Section (Only Visible If User is a Trainer) -->
-    <?php if ($user["userTypeID"] == 2): ?>
-        <div class="trainer-section">
-            <h2>Trainer Details</h2>
-            <div class="trainer-grid">
-                <div class="trainer-item">
-                    <p><strong>Specialty:</strong> <span><?php echo htmlspecialchars($user["specialty"] ?? "N/A"); ?></span></p>
-                    <p><strong>Experience:</strong> <span><?php echo htmlspecialchars($user["experienceYears"] ?? "N/A"); ?> years</span></p>
-                    <p><strong>Hourly Rate:</strong> <span>$<?php echo htmlspecialchars($user["hourlyRate"] ?? "N/A"); ?>/hour</span></p>
-                </div>
-                <div class="trainer-item">
-                    <p><strong>Background:</strong></p>
-                    <p><?php echo nl2br(htmlspecialchars($user["background"] ?? "N/A")); ?></p>
-                </div>
-                <div class="trainer-item">
-                    <p><strong>Availability:</strong></p>
-                    <p><?php echo nl2br(htmlspecialchars($user["availability"] ?? "N/A")); ?></p>
-                </div>
-                <div class="trainer-item">
-                    <?php if (!empty($user["socialMediaLinks"])): ?>
-                        <p><strong>Social Media:</strong></p>
-                        <p><a href="<?php echo htmlspecialchars($user["socialMediaLinks"]); ?>" target="_blank">
-                            <?php echo htmlspecialchars($user["socialMediaLinks"]); ?>
-                        </a></p>
-                    <?php endif; ?>
-                    <p><strong>Book a Session:</strong></p>
-                    <p><a href="trainingInvite.php?trainerID=<?php echo $userID; ?>" class="signup-link">Schedule Training</a></p>
-                </div>
-            </div>
-        </div>
+    <!-- Form to Add New Stats -->
+    <h3>Add New Game Stats</h3>
+    <form method="POST" action="myProfile.php">
+        <label for="points">Points:</label>
+        <input type="number" name="points" id="points" required><br>
 
-        <!-- Trainer Reviews Section -->
-        <div class="trainer-reviews">
-            <h2>Trainer Reviews</h2>
+        <label for="rebounds">Rebounds:</label>
+        <input type="number" name="rebounds" id="rebounds" required><br>
 
-            <!-- GET THE AVERAGE RATING BUTTON -->
-            <div class="average-rating">
-                <strong>Average Rating:</strong> <span><?php echo $averageRating; ?>/5</span>
-            </div>
+        <label for="assists">Assists:</label>
+        <input type="number" name="assists" id="assists" required><br>
 
-            <!-- SPECIFIC REVIEW CARDS -->
-            <div class="review-grid">
-                <?php if (!empty($reviews)): ?>
-                    <?php foreach ($reviews as $review): ?>
-                        <div class="review-card">
-                            <div class="review-header">
-                                <strong><?php echo htmlspecialchars($review["userName"]); ?></strong>
-                                <span class="review-date"><?php echo date("F j, Y", strtotime($review["time"])); ?></span>
-                            </div>
-                            <div class="review-rating">
-                                <strong>Rating:</strong> <?php echo $review["rating"]; ?>/5
-                            </div>
-                            <p class="review-text"><?php echo nl2br(htmlspecialchars($review["description"])); ?></p>
-                        </div>
-                    <?php endforeach; ?>
-                <?php else: ?>
-                    <p class="no-reviews">No Reviews!</p>
-                <?php endif; ?>
-            </div>
-        </div>
+        <label for="steals">Steals:</label>
+        <input type="number" name="steals" id="steals" required><br>
+
+        <label for="blocks">Blocks:</label>
+        <input type="number" name="blocks" id="blocks" required><br>
+
+        <label for="turnovers">Turnovers:</label>
+        <input type="number" name="turnovers" id="turnovers" required><br>
+
+        <label for="minutesPlayed">Minutes Played:</label>
+        <input type="number" name="minutesPlayed" id="minutesPlayed" required><br>
+
+        <button type="submit" name="addStats">Add Stats</button>
+    </form>
     <?php endif; ?>
-
 </div>
 
 </body>
 </html>
+
 
 
 <?php
