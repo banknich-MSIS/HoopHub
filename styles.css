@@ -1130,7 +1130,7 @@ body.signup-page {
 
 /* Trainer Reviews Section */
 .trainer-reviews {
-    background: #FFF0BF;
+    background: #F0D57D; 
     padding: 20px;
     margin-top: 30px;
     border-radius: 10px;
@@ -1139,7 +1139,7 @@ body.signup-page {
 
 /* Trainer Reviews Title */
 .trainer-reviews h2 {
-    color: #F0D57D; 
+    color: #AA3509; /* Red */
     text-align: center;
     font-size: 1.8rem;
     margin-bottom: 15px;
@@ -1242,11 +1242,11 @@ body.signup-page {
     font-style: italic;
 }
 
-/* Sign Up Button */
-.signup-link {
+/* Sign Up & Social Media Buttons */
+.signup-link, .social-link {
     display: inline-block;
     background: #AA3509;
-    color: white;
+    color: white; /* Changed text color to white */
     padding: 14px 22px;
     border-radius: 8px;
     font-weight: bold;
@@ -1256,7 +1256,7 @@ body.signup-page {
     transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
-.signup-link:hover {
+.signup-link:hover, .social-link:hover {
     background: #F0D57D;
     color: #551144;
     transform: scale(1.05);
