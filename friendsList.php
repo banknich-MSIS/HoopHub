@@ -110,7 +110,7 @@ mysqli_close($con);
     </header>
 
 <!-- Main content for the Friends List -->
-<main id="main-content">
+<main class="main-content">
     <h1>Friends List</h1>
 
     <div class="results">
