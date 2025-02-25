@@ -147,16 +147,12 @@ mysqli_close($con);
             <p class="player-count"><strong>Players Currently Here:</strong> <?php echo $playerCount; ?></p>
 
                         <!-- Check-in / Check-out Button -->
-                        <?php if (isset($_SESSION['userID'])): ?>
                 <form action="activePlayer.php" method="POST">
                     <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
                     <button type="submit" name="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>" class="check-btn">
                         <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
                     </button>
                 </form>
-            <?php else: ?>
-                <p><a href="login.php">Log in</a> to check in.</p>
-            <?php endif; ?>
 
         </div>
         <div id="map"></div>
