@@ -172,6 +172,14 @@ mysqli_close($con);
         </div>
     </div>
 
+    <!-- Add Favorite Courts Button -->
+    <?php if ($userID == $loggedInUserID): ?>
+        <form method="GET" action="viewFavorites.php">
+            <button type="submit" class="follow-btn">View Favorite Courts</button>
+        </form>
+    <?php endif; ?>
+
+
     <!-- Profile Details (Bio & Info Section) -->
     <div class="profile-details">
         <!-- Bio Section -->
