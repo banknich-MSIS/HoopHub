@@ -18,21 +18,25 @@ if (!$con) {
 }
 
 // Handle adding new game stats
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["addStats"])) {
-    $points = $_POST['points'] ?? 0;
-    $rebounds = $_POST['rebounds'] ?? 0;
-    $assists = $_POST['assists'] ?? 0;
-    $steals = $_POST['steals'] ?? 0;
-    $blocks = $_POST['blocks'] ?? 0;
-    $turnovers = $_POST['turnovers'] ?? 0;
-    $minutesPlayed = $_POST['minutesPlayed'] ?? 0;
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $points = filter_var($_POST['points'], FILTER_VALIDATE_INT) ?? 0;
+    $rebounds = filter_var($_POST['rebounds'], FILTER_VALIDATE_INT) ?? 0;
+    $assists = filter_var($_POST['assists'], FILTER_VALIDATE_INT) ?? 0;
+    $steals = filter_var($_POST['steals'], FILTER_VALIDATE_INT) ?? 0;
+    $blocks = filter_var($_POST['blocks'], FILTER_VALIDATE_INT) ?? 0;
+    $turnovers = filter_var($_POST['turnovers'], FILTER_VALIDATE_INT) ?? 0;
+    $minutesPlayed = filter_var($_POST['minutesPlayed'], FILTER_VALIDATE_INT) ?? 0;
 
     // Insert the new game stats into the PlayerStat table
     $insertSql = "INSERT INTO PlayerStat (userID, points, rebounds, assists, steals, blocks, turnovers, minutesPlayed)
                   VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
     $stmt = mysqli_prepare($con, $insertSql);
     mysqli_stmt_bind_param($stmt, "iiiiiiii", $loggedInUserID, $points, $rebounds, $assists, $steals, $blocks, $turnovers, $minutesPlayed);
-    mysqli_stmt_execute($stmt);
+    
+    if (!mysqli_stmt_execute($stmt)) {
+        die('Error executing query: ' . mysqli_error($con));
+    }
+
     mysqli_stmt_close($stmt);
 
     // Redirect back to the profile page after adding stats
@@ -47,13 +51,8 @@ mysqli_close($con);
 <main>
     <section class="form-section">
         <h2>Add Game Stats</h2>
-        <div class="add-stats-form-container"> <!-- Unique class for this page -->
+        <div class="add-stats-form-container">
             <form method="post" action="addStats.php">
-                <!-- Game Stats Fields -->
-                <div class="form-field">
-                    <label for="gameDate">Game Date: <span style="color:red">*</span></label>
-                    <input type="date" name="gameDate" id="gameDate" required>
-                </div>
                 <div class="form-field">
                     <label for="points">Points Scored: <span style="color:red">*</span></label>
                     <input type="number" name="points" id="points" required min="0">
