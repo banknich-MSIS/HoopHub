@@ -78,7 +78,7 @@ if (!isset($_SESSION['user'])) {
     <footer>
     <div class="footer-content">
         <div class="footer-column">
-            <h4>Company</h4>
+            <h3>Company</h3>
             <ul>
                 <li><a href="aboutUs.php">About Us</a></li>
                 <li><a href="#">Careers</a></li>
@@ -86,7 +86,7 @@ if (!isset($_SESSION['user'])) {
             </ul>
         </div>
         <div class="footer-column">
-            <h4>Social</h4>
+            <h3>Social</h3>
             <ul>
                 <li><a href="#">Twitter</a></li>
                 <li><a href="#">Facebook</a></li>
@@ -94,7 +94,7 @@ if (!isset($_SESSION['user'])) {
             </ul>
         </div>
         <div class="footer-column">
-            <h4>Resources</h4>
+            <h3>Resources</h3>
             <ul>
                 <li><a href="#">Blog</a></li>
                 <li><a href="#">FAQ's</a></li>
@@ -102,7 +102,7 @@ if (!isset($_SESSION['user'])) {
             </ul>
         </div>
         <div class="footer-column">
-            <h4>Legal</h4>
+            <h3>Legal</h3>
             <ul>
                 <li><a href="#">Terms</a></li>
                 <li><a href="#">Privacy</a></li>
