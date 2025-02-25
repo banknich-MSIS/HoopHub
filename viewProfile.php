@@ -71,34 +71,79 @@ $result = mysqli_stmt_get_result($stmt);
 $user = mysqli_fetch_assoc($result);
 mysqli_stmt_close($stmt);
 
+
 if (!$user) {
     die("Error: User not found.");
 }
 
-// Fetch player stats (total games played, averages, and totals for points, rebounds, assists, steals, blocks, turnovers, and minutes)
-$sql = "SELECT COUNT(*) AS totalGames,
-               COALESCE(SUM(points), 0) AS totalPoints, COALESCE(AVG(points), 0) AS avgPoints,
-               COALESCE(SUM(rebounds), 0) AS totalRebounds, COALESCE(AVG(rebounds), 0) AS avgRebounds,
-               COALESCE(SUM(assists), 0) AS totalAssists, COALESCE(AVG(assists), 0) AS avgAssists,
-               COALESCE(SUM(steals), 0) AS totalSteals, COALESCE(AVG(steals), 0) AS avgSteals,
-               COALESCE(SUM(blocks), 0) AS totalBlocks, COALESCE(AVG(blocks), 0) AS avgBlocks,
-               COALESCE(SUM(turnovers), 0) AS totalTurnovers, COALESCE(AVG(turnovers), 0) AS avgTurnovers,
-               COALESCE(SUM(minutesPlayed), 0) AS totalMinutes, COALESCE(AVG(minutesPlayed), 0) AS avgMinutes
-        FROM PlayerStat
-        WHERE userID = ?";
+// Check friendship status
+$friendshipStatus = null;
+$sql = "SELECT status, userID1 FROM Friendship WHERE (userID1 = ? AND userID2 = ?) OR (userID1 = ? AND userID2 = ?)";
+$stmt = mysqli_prepare($con, $sql);
+mysqli_stmt_bind_param($stmt, "iiii", $loggedInUserID, $userID, $userID, $loggedInUserID);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
+$friendship = mysqli_fetch_assoc($result);
+$friendshipStatus = $friendship['status'] ?? null;
+$requestSender = $friendship['userID1'] ?? null;
+mysqli_stmt_close($stmt);
+
+// Handle friend request actions
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
+    $action = $_POST["action"];
+
+    if ($action == "send") {
+        $sql = "INSERT INTO Friendship (userID1, userID2, status, creationDate) VALUES (?, ?, 'pending', CURDATE())";
+    } elseif ($action == "cancel") {
+        $sql = "DELETE FROM Friendship WHERE userID1 = ? AND userID2 = ? AND status = 'pending'";
+    } elseif ($action == "accept") {
+        $sql = "UPDATE Friendship SET status = 'accepted' WHERE userID1 = ? AND userID2 = ? AND status = 'pending'";
+    } elseif ($action == "decline") {
+        $sql = "DELETE FROM Friendship WHERE userID1 = ? AND userID2 = ? AND status = 'pending'";
+    }
+
+    if ($sql) {
+        $stmt = mysqli_prepare($con, $sql);
+        $param1 = $loggedInUserID;
+        $param2 = $userID;
+
+        if ($action == "accept" || $action == "decline") {
+            $param1 = $userID;
+            $param2 = $loggedInUserID;
+        }
+
+        mysqli_stmt_bind_param($stmt, "ii", $param1, $param2);
+        mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
+    }
+
+    header("Location: viewProfile.php?userID=$userID");
+    exit();
+}
+
+// Pulling each review a trainer got. 
+$sql = "SELECT R.reviewID, R.userID, U.userName, R.description, R.rating, R.time
+        FROM Review R
+        JOIN User U ON R.userID = U.userID
+        WHERE R.trainerID = ?
+        ORDER BY R.time DESC";
 
 $stmt = mysqli_prepare($con, $sql);
 mysqli_stmt_bind_param($stmt, "i", $userID);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
-$stats = mysqli_fetch_assoc($result);
+$reviews = mysqli_fetch_all($result, MYSQLI_ASSOC);
 mysqli_stmt_close($stmt);
 
-// Ensure all stats default to 0 if NULL
-$stats = array_map(fn($value) => $value ?? 0, $stats);
-
-
-// Display Profile Page
+// gettign the average rating 
+$sql = "SELECT AVG(rating) as avgRating FROM Review WHERE trainerID = ?";
+$stmt = mysqli_prepare($con, $sql);
+mysqli_stmt_bind_param($stmt, "i", $userID);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
+$ratingData = mysqli_fetch_assoc($result);
+$averageRating = number_format($ratingData["avgRating"] ?? 0, 1);
+mysqli_stmt_close($stmt);
 ?>
 
 <!DOCTYPE html>
@@ -107,7 +152,7 @@ $stats = array_map(fn($value) => $value ?? 0, $stats);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hoop Hub - View Profile</title>
-    <link rel="icon" type="image/x-icon" href="Images/HoopHubLogo.PNG">
+    <link rel="icon" type="image/x-icon" href="Images\HoopHubLogo.PNG">
     <link href="styles.css" rel="stylesheet">
 </head>
 <body>
@@ -153,17 +198,32 @@ $stats = array_map(fn($value) => $value ?? 0, $stats);
 
         <!-- Friend Request Actions -->
         <div class="profile-actions">
-            <!-- Friendship actions here -->
+            <?php if ($userID != $loggedInUserID): ?>
+                <form method="POST">
+                    <?php if (!$friendshipStatus): ?>
+                        <button type="submit" name="action" value="send" class="follow-btn">Request Friend</button>
+                    <?php elseif ($friendshipStatus == 'pending' && $requestSender == $loggedInUserID): ?>
+                        <button type="submit" name="action" value="cancel" class="follow-btn">Pending (Cancel Request)</button>
+                    <?php elseif ($friendshipStatus == 'pending' && $requestSender != $loggedInUserID): ?>
+                        <button type="submit" name="action" value="accept" class="follow-btn">Accept</button>
+                        <button type="submit" name="action" value="decline" class="follow-btn">Decline</button>
+                    <?php elseif ($friendshipStatus == 'accepted'): ?>
+                        <button class="follow-btn" disabled>Friends</button>
+                    <?php endif; ?>
+                </form>
+            <?php endif; ?>
         </div>
     </div>
 
     <!-- Profile Details (Bio & Info Section) -->
     <div class="profile-details">
+        <!-- Bio Section -->
         <div class="bio-section">
             <h2>Bio</h2>
             <p><?php echo htmlspecialchars($user["userBio"] ?? "No bio available."); ?></p>
         </div>
 
+        <!-- Info Section -->
         <div class="info-section">
             <h2>Info</h2>
             <p><strong>First Name:</strong> <span><?php echo htmlspecialchars($user["firstName"] ?? "N/A"); ?></span></p>
@@ -172,21 +232,75 @@ $stats = array_map(fn($value) => $value ?? 0, $stats);
         </div>
     </div>
 
-    <!-- Player Stats Section -->
-    <?php if ($user["userTypeID"] == 1): ?>
-    <div class="player-stats" style="color: white;">
-        <h2 style="color: white;">Player Stats</h2>
-        <p><strong>Total Games Played:</strong> <?php echo $stats['totalGames']; ?></p>
-        <p><strong>Total Points:</strong> <?php echo $stats['totalPoints']; ?> | <strong>Average Points:</strong> <?php echo number_format($stats['avgPoints'], 1); ?></p>
-        <p><strong>Total Rebounds:</strong> <?php echo $stats['totalRebounds']; ?> | <strong>Average Rebounds:</strong> <?php echo number_format($stats['avgRebounds'], 1); ?></p>
-        <p><strong>Total Assists:</strong> <?php echo $stats['totalAssists']; ?> | <strong>Average Assists:</strong> <?php echo number_format($stats['avgAssists'], 1); ?></p>
-        <p><strong>Total Steals:</strong> <?php echo $stats['totalSteals']; ?> | <strong>Average Steals:</strong> <?php echo number_format($stats['avgSteals'], 1); ?></p>
-        <p><strong>Total Blocks:</strong> <?php echo $stats['totalBlocks']; ?> | <strong>Average Blocks:</strong> <?php echo number_format($stats['avgBlocks'], 1); ?></p>
-        <p><strong>Total Turnovers:</strong> <?php echo $stats['totalTurnovers']; ?> | <strong>Average Turnovers:</strong> <?php echo number_format($stats['avgTurnovers'], 1); ?></p>
-        <p><strong>Total Minutes Played:</strong> <?php echo $stats['totalMinutes']; ?> | <strong>Average Minutes Played:</strong> <?php echo number_format($stats['avgMinutes'], 1); ?></p>
-    </div>
+    <!-- Trainer Section (Only Visible If User is a Trainer) -->
+    <?php if ($user["userTypeID"] == 2): ?>
+        <div class="trainer-section">
+            <h2>Trainer Details</h2>
+            <div class="trainer-grid">
+                <div class="trainer-item">
+                    <p><strong>Specialty:</strong> <span><?php echo htmlspecialchars($user["specialty"] ?? "N/A"); ?></span></p>
+                    <p><strong>Experience:</strong> <span><?php echo htmlspecialchars($user["experienceYears"] ?? "N/A"); ?> years</span></p>
+                    <p><strong>Hourly Rate:</strong> <span>$<?php echo htmlspecialchars($user["hourlyRate"] ?? "N/A"); ?>/hour</span></p>
+                </div>
+                <div class="trainer-item">
+                    <p><strong>Background:</strong></p>
+                    <p><?php echo nl2br(htmlspecialchars($user["background"] ?? "N/A")); ?></p>
+                </div>
+                <div class="trainer-item">
+                    <p><strong>Availability:</strong></p>
+                    <p><?php echo nl2br(htmlspecialchars($user["availability"] ?? "N/A")); ?></p>
+                </div>
+                <div class="trainer-item">
+                    <?php if (!empty($user["socialMediaLinks"])): ?>
+                        <p><strong>Social Media:</strong></p>
+                        <p><a href="<?php echo htmlspecialchars($user["socialMediaLinks"]); ?>" target="_blank">
+                            <?php echo htmlspecialchars($user["socialMediaLinks"]); ?>
+                        </a></p>
+                    <?php endif; ?>
+                    <p><strong>Book a Session:</strong></p>
+                    <p><a href="trainingInvite.php?trainerID=<?php echo $userID; ?>" class="signup-link">Schedule Training</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trainer Reviews Section -->
+        <div class="trainer-reviews">
+            <h2>Trainer Reviews</h2>
+
+            <!-- GET THE AVERAGE RATING BUTTON -->
+            <div class="average-rating">
+                <strong>Average Rating:</strong> <span><?php echo $averageRating; ?>/5</span>
+            </div>
+
+            <!-- BUTTON FOR USE RTO ADD A NEW REVIEW -->
+            <div class="add-review">
+                <a href="addReview.php?trainerID=<?php echo $userID; ?>" class="review-btn">Add Review</a>
+            </div>
+
+            <!-- SPECIFIC REVIEW CARDS -->
+            <div class="review-grid">
+                <?php if (!empty($reviews)): ?>
+                    <?php foreach ($reviews as $review): ?>
+                        <div class="review-card">
+                            <div class="review-header">
+                                <strong><?php echo htmlspecialchars($review["userName"]); ?></strong>
+                                <span class="review-date"><?php echo date("F j, Y", strtotime($review["time"])); ?></span>
+                            </div>
+                            <div class="review-rating">
+                                <strong>Rating:</strong> <?php echo $review["rating"]; ?>/5
+                            </div>
+                            <p class="review-text"><?php echo nl2br(htmlspecialchars($review["description"])); ?></p>
+                        </div>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <p class="no-reviews">No Reviews!</p>
+                <?php endif; ?>
+            </div>
+        </div>
     <?php endif; ?>
+
 </div>
+
 
 </body>
 </html>
