@@ -31,7 +31,11 @@ if ($courtID > 0 && !empty($action)) {
                 $insertQuery = "INSERT INTO ActivePlayers (userID, courtID) VALUES (?, ?)";
                 $stmt = $con->prepare($insertQuery);
                 $stmt->bind_param("ii", $userID, $courtID);
-                $stmt->execute();
+                if ($stmt->execute()) {
+                    echo "User has been checked in successfully.";
+                } else {
+                    echo "Error checking in user.";
+                }
             }
         }
     } elseif ($action === "checkout") {
@@ -41,7 +45,11 @@ if ($courtID > 0 && !empty($action)) {
             $deleteQuery = "DELETE FROM ActivePlayers WHERE userID = ? AND courtID = ?";
             $stmt = $con->prepare($deleteQuery);
             $stmt->bind_param("ii", $userID, $courtID);
-            $stmt->execute();
+            if ($stmt->execute()) {
+                echo "User has been checked out successfully.";
+            } else {
+                echo "Error checking out user.";
+            }
         }
     }
 
