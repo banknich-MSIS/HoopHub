@@ -221,14 +221,10 @@ footer {
     text-align: center;
     padding: 1rem 0;
     width: 100%;
-    /* Default footer styles if content is long */
-    position: relative;
+    position:absolute;
+    bottom:0;
 }
 
-footer.sticky {
-    position: absolute;
-    bottom: 0;
-}
 
 
 
@@ -1141,25 +1137,17 @@ body.signup-page {
     border: 1.5px solid #AA3509;
 }
 
-.trainer-reviews h2 {
-    color: #F0D57D;
-    text-align: center;
-    font-size: 1.8rem;
-    margin-bottom: 15px;
-}
-
 /* Average Rating */
 .average-rating {
     font-size: 1.4rem;
     font-weight: bold;
     color: #551144;
-    text-align: center;
     margin-bottom: 15px;
 }
 
 /* Add Review Button */
 .add-review {
-    text-align: center;
+    text-align: right;
     margin-bottom: 15px;
 }
 
@@ -1167,14 +1155,10 @@ body.signup-page {
     display: inline-block;
     background: #AA3509;
     color: white;
-    padding: 14px 22px;
-    border: none;
+    padding: 10px 16px;
     border-radius: 8px;
-    cursor: pointer;
     font-weight: bold;
-    font-size: 1rem;
-    width: 200px;
-    text-align: center;
+    text-decoration: none;
     transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
@@ -1186,22 +1170,18 @@ body.signup-page {
 
 /* Review Grid */
 .review-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 20px;
 }
 
 /* Individual Review Card */
 .review-card {
-    background: #FFF0BF;
-    padding: 20px;
+    background: #F0D57D;
+    padding: 15px;
     border-radius: 10px;
     border: 1.5px solid #AA3509;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-    max-width: 400px;
-    width: 100%;
-    text-align: left;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }
 
 /* Review Header */
@@ -1211,14 +1191,13 @@ body.signup-page {
     font-size: 1.1rem;
     font-weight: bold;
     color: #551144;
-    margin-bottom: 8px;
+    margin-bottom: 5px;
 }
 
 /* Review Date */
 .review-date {
     font-size: 0.9rem;
     color: #AA3509;
-    font-weight: normal;
 }
 
 /* Review Rating */
@@ -1226,7 +1205,7 @@ body.signup-page {
     font-size: 1rem;
     font-weight: bold;
     color: #551144;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }
 
 /* Review Text */
@@ -1234,7 +1213,6 @@ body.signup-page {
     font-size: 1rem;
     color: #551144;
     line-height: 1.4;
-    margin-top: 8px;
 }
 
 /* No Reviews Message */
@@ -1243,26 +1221,6 @@ body.signup-page {
     color: #551144;
     font-size: 1.2rem;
     font-style: italic;
-}
-
-/* Sign Up Button */
-.signup-link {
-    display: inline-block;
-    background: #AA3509;
-    color: white;
-    padding: 14px 22px;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 1rem;
-    text-align: center;
-    text-decoration: none;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-}
-
-.signup-link:hover {
-    background: #F0D57D;
-    color: #551144;
-    transform: scale(1.05);
 }
 
 /*///////////////////// Add Court Page//////////////////////////////////////// */
