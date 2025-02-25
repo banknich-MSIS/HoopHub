@@ -77,13 +77,13 @@ if (!$user) {
 
 // Fetch player stats (total games played, averages, and totals for points, rebounds, assists, steals, blocks, turnovers, and minutes)
 $sql = "SELECT COUNT(*) AS totalGames,
-               SUM(points) AS totalPoints, AVG(points) AS avgPoints,
-               SUM(rebounds) AS totalRebounds, AVG(rebounds) AS avgRebounds,
-               SUM(assists) AS totalAssists, AVG(assists) AS avgAssists,
-               SUM(steals) AS totalSteals, AVG(steals) AS avgSteals,
-               SUM(blocks) AS totalBlocks, AVG(blocks) AS avgBlocks,
-               SUM(turnovers) AS totalTurnovers, AVG(turnovers) AS avgTurnovers,
-               SUM(minutesPlayed) AS totalMinutes, AVG(minutesPlayed) AS avgMinutes
+               COALESCE(SUM(points), 0) AS totalPoints, COALESCE(AVG(points), 0) AS avgPoints,
+               COALESCE(SUM(rebounds), 0) AS totalRebounds, COALESCE(AVG(rebounds), 0) AS avgRebounds,
+               COALESCE(SUM(assists), 0) AS totalAssists, COALESCE(AVG(assists), 0) AS avgAssists,
+               COALESCE(SUM(steals), 0) AS totalSteals, COALESCE(AVG(steals), 0) AS avgSteals,
+               COALESCE(SUM(blocks), 0) AS totalBlocks, COALESCE(AVG(blocks), 0) AS avgBlocks,
+               COALESCE(SUM(turnovers), 0) AS totalTurnovers, COALESCE(AVG(turnovers), 0) AS avgTurnovers,
+               COALESCE(SUM(minutesPlayed), 0) AS totalMinutes, COALESCE(AVG(minutesPlayed), 0) AS avgMinutes
         FROM PlayerStat
         WHERE playerID = ?";
 
@@ -94,8 +94,9 @@ $result = mysqli_stmt_get_result($stmt);
 $stats = mysqli_fetch_assoc($result);
 mysqli_stmt_close($stmt);
 
-// Handle friendship actions (same as before)
-// (Your friendship handling code here)
+// Ensure all stats default to 0 if NULL
+$stats = array_map(fn($value) => $value ?? 0, $stats);
+
 
 // Display Profile Page
 ?>
