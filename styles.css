@@ -1,5 +1,10 @@
 /*////////////////////////////////// HOME PAGE - TASK SUGGESTION SECTION /////////////////////////////////////////*/
 
+.landing-logo{
+    position:absolute;
+    left: 0;
+}
+
 .taskSuggestions {
     display: flex;
     justify-content: space-between;

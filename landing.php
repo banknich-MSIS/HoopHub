@@ -17,17 +17,8 @@ if (!isset($_SESSION['user'])) {
 </head>
 <body>
     <header>
-        <nav>
-            <ul>
-            <div class="hoopHubBtn">
-                <li>
-                    <a href="home.php">
-                        <img src="Images/HoopHubLogo.PNG" alt="HoopHub Logo">
-                    </a>
-                </li>
-</ul>
-</nav>
-<h1>Welcome to Hoop Hub!</h1>
+        <a href="home.php" class="landing-logo"><img src="Images/HoopHubLogo.PNG" alt="HoopHub Logo"></a>
+        <h1>Welcome to Hoop Hub!</h1>
     </header>
 
     <main>
