@@ -330,7 +330,6 @@ body.signup-page {
     background-color: #FFF0BF; /* Background color */
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
     height: 100vh;
 }
@@ -340,7 +339,7 @@ body.signup-page {
     padding: 20px;
     border: 2px solid #AA3509;
     border-radius:10px;
-    margin-bottom:150px;
+    margin: 50px 0;
     text-align: center;
     width: 400px;
 }
