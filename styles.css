@@ -26,6 +26,7 @@
 footer {
     padding: 20px;
     background-image: url(Images/hardwoodFooter.png);
+    background-size:contain;
     color: #000000;
 }
 
@@ -66,9 +67,6 @@ footer {
 
 .footer-bottom {
     text-align: center;
-    margin-top: 20px;
-    padding-top: 10px;
-    border-top: 1px solid #ddd;
 }
 
 
@@ -96,7 +94,6 @@ footer {
     margin-top: 20px;
     margin-bottom: 20px;
     background-color: var(--accent-color2);
-    border-radius: 10px;
 }
 
 .task-item {
