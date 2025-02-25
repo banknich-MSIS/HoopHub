@@ -42,20 +42,13 @@ if (!$loggedInUserID) {
     die("Error: Invalid logged-in user ID.");
 }
 
-// Get the userID from the URL
-$userID = isset($_GET["userID"]) ? intval($_GET["userID"]) : 0;
-
-if ($userID <= 0) {
-    die("Error: Invalid or missing user ID in the URL.");
-}
-
 // Connect to the database
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
 if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
 
-// Fetch user details
+// Fetch user details (only for the logged-in user)
 $sql = "SELECT U.userName, U.firstName, U.lastName, U.userTypeID, 
                U.userBio, U.profilePicture, U.dateOfBirth, 
                T.specialty, T.experienceYears, T.background, T.availability, 
@@ -65,7 +58,7 @@ $sql = "SELECT U.userName, U.firstName, U.lastName, U.userTypeID,
         WHERE U.userID = ?";
 
 $stmt = mysqli_prepare($con, $sql);
-mysqli_stmt_bind_param($stmt, "i", $userID);
+mysqli_stmt_bind_param($stmt, "i", $loggedInUserID);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 $user = mysqli_fetch_assoc($result);
@@ -75,74 +68,16 @@ if (!$user) {
     die("Error: User not found.");
 }
 
-// Check friendship status
-$friendshipStatus = null;
-$sql = "SELECT status, userID1 FROM Friendship WHERE (userID1 = ? AND userID2 = ?) OR (userID1 = ? AND userID2 = ?)";
-$stmt = mysqli_prepare($con, $sql);
-mysqli_stmt_bind_param($stmt, "iiii", $loggedInUserID, $userID, $userID, $loggedInUserID);
-mysqli_stmt_execute($stmt);
-$result = mysqli_stmt_get_result($stmt);
-$friendship = mysqli_fetch_assoc($result);
-$friendshipStatus = $friendship['status'] ?? null;
-$requestSender = $friendship['userID1'] ?? null;
-mysqli_stmt_close($stmt);
-
-// Handle friend request actions
+// Handle friend request actions (if any)
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
     $action = $_POST["action"];
 
-    if ($action == "send") {
-        $sql = "INSERT INTO Friendship (userID1, userID2, status, creationDate) VALUES (?, ?, 'pending', CURDATE())";
-    } elseif ($action == "cancel") {
-        $sql = "DELETE FROM Friendship WHERE userID1 = ? AND userID2 = ? AND status = 'pending'";
-    } elseif ($action == "accept") {
-        $sql = "UPDATE Friendship SET status = 'accepted' WHERE userID1 = ? AND userID2 = ? AND status = 'pending'";
-    } elseif ($action == "decline") {
-        $sql = "DELETE FROM Friendship WHERE userID1 = ? AND userID2 = ? AND status = 'pending'";
-    }
-
-    if ($sql) {
-        $stmt = mysqli_prepare($con, $sql);
-        $param1 = $loggedInUserID;
-        $param2 = $userID;
-
-        if ($action == "accept" || $action == "decline") {
-            $param1 = $userID;
-            $param2 = $loggedInUserID;
-        }
-
-        mysqli_stmt_bind_param($stmt, "ii", $param1, $param2);
-        mysqli_stmt_execute($stmt);
-        mysqli_stmt_close($stmt);
-    }
-
-    header("Location: viewProfile.php?userID=$userID");
-    exit();
+    // In this case, there won't be any action for friend requests in the 'myProfile.php'
+    // because it's the logged-in user's profile.
 }
 
-// Pulling each review a trainer got.
-$sql = "SELECT R.reviewID, R.userID, U.userName, R.description, R.rating, R.time
-        FROM Review R
-        JOIN User U ON R.userID = U.userID
-        WHERE R.trainerID = ?
-        ORDER BY R.time DESC";
-
-$stmt = mysqli_prepare($con, $sql);
-mysqli_stmt_bind_param($stmt, "i", $userID);
-mysqli_stmt_execute($stmt);
-$result = mysqli_stmt_get_result($stmt);
-$reviews = mysqli_fetch_all($result, MYSQLI_ASSOC);
-mysqli_stmt_close($stmt);
-
-// Getting the average rating 
-$sql = "SELECT AVG(rating) as avgRating FROM Review WHERE trainerID = ?";
-$stmt = mysqli_prepare($con, $sql);
-mysqli_stmt_bind_param($stmt, "i", $userID);
-mysqli_stmt_execute($stmt);
-$result = mysqli_stmt_get_result($stmt);
-$ratingData = mysqli_fetch_assoc($result);
-$averageRating = number_format($ratingData["avgRating"] ?? 0, 1);
-mysqli_stmt_close($stmt);
+// Close the database connection
+mysqli_close($con);
 ?>
 
 <!DOCTYPE html>
@@ -150,7 +85,7 @@ mysqli_stmt_close($stmt);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hoop Hub - View Profile</title>
+    <title>Hoop Hub - My Profile</title>
     <link rel="icon" type="image/x-icon" href="Images\HoopHubLogo.PNG">
     <link href="styles.css" rel="stylesheet">
 </head>
@@ -159,108 +94,72 @@ mysqli_stmt_close($stmt);
     <header>
         <nav>
             <ul>
-            <div class="hoopHubBtn">
-                <li>
-                    <a href="home.php">
-                        <img src="Images/HoopHubLogo.PNG" alt="HoopHub Logo">
-                    </a>
-                </li>
-            </div>
+                <div class="hoopHubBtn">
+                    <li>
+                        <a href="home.php">
+                            <img src="Images/HoopHubLogo.PNG" alt="HoopHub Logo">
+                        </a>
+                    </li>
+                </div>
                 <li><a href="courtSearch.php">Find Courts</a></li>
                 <li><a href="home.php">Community</a></li>
                 <li><a href="userSearch.php">User Search</a></li>
                 <li><a href="aboutUs.php">About Us</a></li>
                 <li><a href="gameInvite.php">Game Invite</a></li>
                 <li><a href="friendsList.php">Friends List</a></li>
-            <div class="userAccountBtn">
-                <li>
-                    <a href="myProfile.php">
-                        <img src="Images/profileIcon.svg" alt="Profile Icon">
-                    </a>
-                </li>
-            </div>
+                <div class="userAccountBtn">
+                    <li>
+                        <a href="myProfile.php">
+                            <img src="Images/profileIcon.svg" alt="Profile Icon">
+                        </a>
+                    </li>
+                </div>
             </ul>
         </nav>
     </header>
 
-<!-- Profile Container -->
-<div class="profile-container">
-    <div class="profile-header">
-        <!-- Profile Image -->
-        <img src="<?php echo htmlspecialchars($user["profilePicture"] ?? 'Images/default-profile.png'); ?>" alt="Profile" class="profile-image">
-        
-        <!-- Profile Info -->
-        <div class="profile-info">
-            <h2><?php echo htmlspecialchars($user["userName"] ?? "Unknown User"); ?></h2>
-            <h3><?php echo ($user["userTypeID"] == 1) ? "Player" : "Trainer"; ?></h3>
+    <!-- Profile Container -->
+    <div class="profile-container">
+        <div class="profile-header">
+            <!-- Profile Image -->
+            <img src="<?php echo htmlspecialchars($user["profilePicture"] ?? 'Images/default-profile.png'); ?>" alt="Profile" class="profile-image">
+            
+            <!-- Profile Info -->
+            <div class="profile-info">
+                <h2><?php echo htmlspecialchars($user["userName"] ?? "Unknown User"); ?></h2>
+                <h3><?php echo ($user["userTypeID"] == 1) ? "Player" : "Trainer"; ?></h3>
+            </div>
         </div>
 
-        <!-- Friend Request Actions -->
-        <div class="profile-actions">
-            <?php if ($userID != $loggedInUserID): ?>
-                <form method="POST">
-                    <?php if (!$friendshipStatus): ?>
-                        <button type="submit" name="action" value="send" class="follow-btn">Request Friend</button>
-                    <?php elseif ($friendshipStatus == 'pending' && $requestSender == $loggedInUserID): ?>
-                        <button type="submit" name="action" value="cancel" class="follow-btn">Pending (Cancel Request)</button>
-                    <?php elseif ($friendshipStatus == 'pending' && $requestSender != $loggedInUserID): ?>
-                        <button type="submit" name="action" value="accept" class="follow-btn">Accept</button>
-                        <button type="submit" name="action" value="decline" class="follow-btn">Decline</button>
-                    <?php elseif ($friendshipStatus == 'accepted'): ?>
-                        <button class="follow-btn" disabled>Friends</button>
-                    <?php endif; ?>
-                </form>
+        <!-- User Details (Editable by the user) -->
+        <div class="user-details">
+            <h3>About Me</h3>
+            <p><strong>First Name:</strong> <?php echo htmlspecialchars($user["firstName"] ?? 'N/A'); ?></p>
+            <p><strong>Last Name:</strong> <?php echo htmlspecialchars($user["lastName"] ?? 'N/A'); ?></p>
+            <p><strong>Bio:</strong> <?php echo htmlspecialchars($user["userBio"] ?? 'N/A'); ?></p>
+            <p><strong>Date of Birth:</strong> <?php echo htmlspecialchars($user["dateOfBirth"] ?? 'N/A'); ?></p>
+            
+            <?php if ($user["userTypeID"] == 2): ?>
+                <h3>Trainer Details</h3>
+                <p><strong>Specialty:</strong> <?php echo htmlspecialchars($user["specialty"] ?? 'N/A'); ?></p>
+                <p><strong>Experience:</strong> <?php echo htmlspecialchars($user["experienceYears"] ?? 'N/A'); ?> years</p>
+                <p><strong>Background:</strong> <?php echo htmlspecialchars($user["background"] ?? 'N/A'); ?></p>
+                <p><strong>Availability:</strong> <?php echo htmlspecialchars($user["availability"] ?? 'N/A'); ?></p>
+                <p><strong>Hourly Rate:</strong> $<?php echo htmlspecialchars($user["hourlyRate"] ?? 'N/A'); ?></p>
+                <p><strong>Social Media Links:</strong> <?php echo htmlspecialchars($user["socialMediaLinks"] ?? 'N/A'); ?></p>
             <?php endif; ?>
         </div>
-    </div>
 
-    <!-- Trainer Details -->
-    <?php if ($user["userTypeID"] == 2): ?>
-        <div class="trainer-details">
-            <h3>About Me</h3>
-            <p><strong>Specialty:</strong> <?php echo htmlspecialchars($user["specialty"] ?? 'N/A'); ?></p>
-            <p><strong>Experience:</strong> <?php echo htmlspecialchars($user["experienceYears"] ?? 'N/A'); ?> years</p>
-            <p><strong>Background:</strong> <?php echo htmlspecialchars($user["background"] ?? 'N/A'); ?></p>
-            <p><strong>Availability:</strong> <?php echo htmlspecialchars($user["availability"] ?? 'N/A'); ?></p>
-            <p><strong>Hourly Rate:</strong> $<?php echo htmlspecialchars($user["hourlyRate"] ?? 'N/A'); ?></p>
-            <p><strong>Social Media Links:</strong> <?php echo htmlspecialchars($user["socialMediaLinks"] ?? 'N/A'); ?></p>
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <a href="editProfile.php" class="edit-btn">Edit Profile</a>
+            <a href="changePassword.php" class="change-password-btn">Change Password</a>
         </div>
-    <?php endif; ?>
-
-    <!-- Reviews Section -->
-    <div class="reviews-section">
-        <h3>Reviews</h3>
-        <?php if ($reviews): ?>
-            <?php foreach ($reviews as $review): ?>
-                <div class="review">
-                    <div class="review-header">
-                        <span class="review-user"><?php echo htmlspecialchars($review["userName"]); ?></span>
-                        <span class="review-time"><?php echo htmlspecialchars($review["time"]); ?></span>
-                    </div>
-                    <div class="review-content">
-                        <p><?php echo htmlspecialchars($review["description"]); ?></p>
-                        <div class="review-rating">
-                            <strong>Rating:</strong> <?php echo htmlspecialchars($review["rating"]); ?> / 5
-                        </div>
-                    </div>
-                </div>
-            <?php endforeach; ?>
-        <?php else: ?>
-            <p>No reviews yet.</p>
-        <?php endif; ?>
     </div>
-
-    <!-- Average Rating -->
-    <?php if ($user["userTypeID"] == 2): ?>
-        <div class="average-rating">
-            <h3>Average Rating</h3>
-            <p><?php echo $averageRating; ?> / 5</p>
-        </div>
-    <?php endif; ?>
-</div>
 
 </body>
 </html>
+
 
 <?php
 // Close the database connection
