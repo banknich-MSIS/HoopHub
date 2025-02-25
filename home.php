@@ -74,6 +74,7 @@ if (!isset($_SESSION['user'])) {
         <section class="blank-section" id="section4"></section>
     </main>
 
+    <div class="banner"></div>
     <footer>
     <div class="footer-content">
         <div class="footer-column">
