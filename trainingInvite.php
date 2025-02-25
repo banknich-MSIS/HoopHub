@@ -17,13 +17,11 @@ if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
 } elseif (is_numeric($_SESSION['user'])) {
     $senderID = intval($_SESSION['user']);
 } elseif (is_string($_SESSION['user']) && filter_var($_SESSION['user'], FILTER_VALIDATE_EMAIL)) {
-    // Database connection
     $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
     if (!$con) {
         die("Database Connection Error: " . mysqli_connect_error());
     }
 
-    // Get userID using email
     $sql = "SELECT userID FROM User WHERE email = ?";
     $stmt = mysqli_prepare($con, $sql);
     mysqli_stmt_bind_param($stmt, "s", $_SESSION['user']);
@@ -34,7 +32,7 @@ if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
 
     if ($userData) {
         $senderID = intval($userData['userID']);
-        $_SESSION['user'] = ['userID' => $senderID]; 
+        $_SESSION['user'] = ['userID' => $senderID];
     } else {
         die("Error: No user found with this email.");
     }
@@ -48,7 +46,23 @@ if (!$senderID) {
 
 // Database connection
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
-if (!$con) { die("Couldn't connect to database: " . mysqli_connect_error()); }
+if (!$con) {
+    die("Couldn't connect to database: " . mysqli_connect_error());
+}
+
+$isTrainer = false;
+
+$sql = "SELECT userTypeID FROM User WHERE userID = ?";
+$stmt = mysqli_prepare($con, $sql);
+mysqli_stmt_bind_param($stmt, "i", $senderID);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
+$userData = mysqli_fetch_assoc($result);
+mysqli_stmt_close($stmt);
+
+if ($userData && $userData['userTypeID'] == 2) {
+    $isTrainer = true;
+}
 
 // Initialize message variable
 $message = "";
@@ -56,14 +70,13 @@ $message = "";
 // Handle training invite form submission
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['sendInvite'])) {
     $trainerUsername = isset($_POST['trainerUsername']) ? trim($_POST['trainerUsername']) : "";
+    $note = isset($_POST['note']) ? trim($_POST['note']) : "";
     $inviteDate = isset($_POST['inviteDate']) ? $_POST['inviteDate'] : null;
     $inviteTime = isset($_POST['inviteTime']) ? $_POST['inviteTime'] : null;
-    $note = isset($_POST['note']) ? trim($_POST['note']) : "";
 
-    if (empty($trainerUsername) || empty($inviteDate) || empty($inviteTime) || empty($note)) {
-        $message = "<p class='error'>All fields are required.</p>";
+    if (empty($trainerUsername) || empty($note) || empty($inviteDate) || empty($inviteTime)) {
+        $message = "<p class='error'>Please enter a valid trainer username and all required fields.</p>";
     } else {
-        // Check if the username exists and is a trainer (userTypeID = 2)
         $sql = "SELECT userID FROM User WHERE userName = ? AND userTypeID = 2";
         $stmt = mysqli_prepare($con, $sql);
         mysqli_stmt_bind_param($stmt, "s", $trainerUsername);
@@ -73,17 +86,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['sendInvite'])) {
         mysqli_stmt_close($stmt);
 
         if (!$trainerData) {
-            $message = "<p class='error'>Invalid trainer username. Please enter a valid trainer.</p>";
+            $message = "<p class='error'>Error: Trainer not found or user is not a trainer.</p>";
         } else {
             $receiverID = intval($trainerData['userID']);
 
-            // Insert the training invite into the database
             $sql = "INSERT INTO Invite (senderID, receiverID, type, inviteDate, inviteTime, sent, status, note) 
                     VALUES (?, ?, 'Training', ?, ?, NOW(), 'pending', ?)";
             $stmt = mysqli_prepare($con, $sql);
             mysqli_stmt_bind_param($stmt, "iisss", $senderID, $receiverID, $inviteDate, $inviteTime, $note);
             if (mysqli_stmt_execute($stmt)) {
-                $message = "<p class='success'>Training request sent successfully!</p>";
+                $message = "<p class='success'>Training session request sent successfully!</p>";
             } else {
                 $message = "<p class='error'>Error sending request. Try again.</p>";
             }
@@ -92,10 +104,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['sendInvite'])) {
     }
 }
 
-// Fetch received invites (for trainers)
+// Fetch received invites (only for trainers)
 $invites = [];
 if ($isTrainer) {
-    $inviteQuery = "SELECT i.inviteID, u.userName, i.note, i.inviteDate, i.inviteTime, i.status 
+    $inviteQuery = "SELECT i.inviteID, u.userName, u.profilePicture, i.note, i.inviteDate, i.inviteTime, i.status
                     FROM Invite i
                     JOIN User u ON i.senderID = u.userID
                     WHERE i.receiverID = ? AND i.type = 'Training'";
@@ -103,13 +115,15 @@ if ($isTrainer) {
     mysqli_stmt_bind_param($stmt, "i", $senderID);
     mysqli_stmt_execute($stmt);
     $result = mysqli_stmt_get_result($stmt);
-    while ($row = mysqli_fetch_assoc($result)) { $invites[] = $row; }
+    while ($row = mysqli_fetch_assoc($result)) {
+        $invites[] = $row;
+    }
     mysqli_stmt_close($stmt);
 }
 
 // Fetch sent invites (for all users)
 $sentInvites = [];
-$sentInviteQuery = "SELECT i.inviteID, u.userName, i.note, i.inviteDate, i.inviteTime, i.status 
+$sentInviteQuery = "SELECT i.inviteID, u.userName, u.profilePicture, i.note, i.inviteDate, i.inviteTime, i.status 
                     FROM Invite i
                     JOIN User u ON i.receiverID = u.userID
                     WHERE i.senderID = ? AND i.type = 'Training'";
@@ -117,7 +131,9 @@ $stmt = mysqli_prepare($con, $sentInviteQuery);
 mysqli_stmt_bind_param($stmt, "i", $senderID);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
-while ($row = mysqli_fetch_assoc($result)) { $sentInvites[] = $row; }
+while ($row = mysqli_fetch_assoc($result)) {
+    $sentInvites[] = $row;
+}
 mysqli_stmt_close($stmt);
 
 // Handle confirm/reject/delete actions
@@ -138,7 +154,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action'], $_POST['invi
     mysqli_stmt_execute($stmt);
     mysqli_stmt_close($stmt);
 
-    // Redirect to refresh the page instead of using auto-reload
+    // Redirect to refresh the page
     header("Location: trainingInvite.php");
     exit();
 }
