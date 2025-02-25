@@ -716,6 +716,236 @@ body.signup-page {
     margin-left: 10px;
 }
 
+/*////////////////////////////////// TRAINING INVITE PAGE /////////////////////////////////////////*/
+
+/* Main layout for the Training Invite page */
+#training-invite-page {
+    width: 70%;
+    margin: 40px auto;
+    background-color: #F0D57D;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1.5px solid #AA3509;
+}
+
+/* Section titles */
+#training-invite-page h1, #training-invite-page h2 {
+    text-align: center;
+    color: #551144;
+}
+
+/* Success and error message styles */
+.success {
+    text-align: center;
+    color: green;
+    font-weight: bold;
+}
+
+.error {
+    text-align: center;
+    color: red;
+    font-weight: bold;
+}
+
+/* Training invite form */
+.invite-form {
+    background-color: #FFF0BF;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1.5px solid #AA3509;
+    margin-bottom: 20px;
+}
+
+/* Label styles */
+.invite-form label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* Trainer username input */
+.invite-form input[name="trainerUsername"] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1.5px solid #AA3509;
+    margin-bottom: 10px;
+}
+
+/* Game details input */
+.invite-form textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #AA3509;
+    resize: none;
+}
+
+/* Invite Form Button */
+.invite-form button {
+    background-color: #551144;
+    color: white;
+    padding: 10px;
+    border: 1.5px solid #AA3509;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.invite-form button:hover {
+    background-color: #FFF0BF;
+    color: #551144;
+}
+
+/* Received Invites Container */
+.invite-list {
+    background-color: #FFF0BF;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1.5px solid #AA3509;
+}
+
+/* Sent Invites Section */
+.sent-invites {
+    background-color: #FFF0BF;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1.5px solid #AA3509;
+    margin-top: 20px;
+}
+
+/* Status Colors */
+.invite-status {
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.invite-status.pending {
+    color: #AA3509;
+}
+
+.invite-status.confirmed {
+    color: #228B22;
+}
+
+.invite-status.rejected {
+    color: #808080;
+}
+
+/* Delete Button */
+.delete-btn {
+    background-color: #551144;
+    color: white;
+    padding: 10px 20px;
+    border: 1.5px solid #AA3509;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    text-align: center;
+    width: 150px;
+    transition: background-color 0.3s;
+}
+
+.delete-btn:hover {
+    background-color: #FFF0BF;
+    color: #551144;
+}
+
+/* Invite Ribbon */
+.invite-ribbon {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #F0D57D; 
+    padding: 15px 20px;
+    border-radius: 10px;
+    border: 1.5px solid #AA3509;
+    margin-bottom: 10px;
+}
+
+/* Invite Information */
+.invite-info {
+    flex: 1;
+}
+
+.invite-info p {
+    margin: 5px 0;
+    font-size: 16px;
+    color: #551144;
+}
+
+/* Invite Actions (Buttons) */
+.invite-actions {
+    display: flex;
+    gap: 15px; 
+}
+
+/* Confirm, Reject, and Delete */
+.confirm-btn,
+.reject-btn,
+.delete-btn {
+    background-color: #551144;
+    color: white;
+    padding: 10px 20px;
+    border: 1.5px solid #AA3509;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    text-align: center;
+    width: 150px;
+    transition: background-color 0.3s;
+}
+
+.confirm-btn:hover,
+.reject-btn:hover,
+.delete-btn:hover {
+    background-color: #FFF0BF;
+    color: #551144;
+}
+
+/* Popup styling */
+.popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid #AA3509;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Popup buttons */
+.popup-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+/* Popup confirmation buttons */
+.popup-btn {
+    background-color: #AA3509;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.popup-btn.cancel-btn {
+    background-color: #551144;
+}
+
+.popup-btn:hover {
+    background-color: #FFF0BF;
+    color: #551144;
+}
+
 /*////////////////////////////////// GAME INVITE PAGE /////////////////////////////////////////*/
 
 /* Main layout for the Game Invite page */

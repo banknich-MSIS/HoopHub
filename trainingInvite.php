@@ -1,0 +1,306 @@
+<?php
+
+// Enable error reporting for debugging
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
+session_start();
+if (!isset($_SESSION['user'])) {
+    die("Error: User session is not set. Please log in.");
+}
+
+// Ensure user session contains userID
+$senderID = null;
+
+if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
+    $senderID = intval($_SESSION['user']['userID']);
+} elseif (is_numeric($_SESSION['user'])) {
+    $senderID = intval($_SESSION['user']);
+} elseif (is_string($_SESSION['user']) && filter_var($_SESSION['user'], FILTER_VALIDATE_EMAIL)) {
+    // Database connection
+    $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+    if (!$con) {
+        die("Database Connection Error: " . mysqli_connect_error());
+    }
+
+    // Get userID using email
+    $sql = "SELECT userID FROM User WHERE email = ?";
+    $stmt = mysqli_prepare($con, $sql);
+    mysqli_stmt_bind_param($stmt, "s", $_SESSION['user']);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    $userData = mysqli_fetch_assoc($result);
+    mysqli_stmt_close($stmt);
+
+    if ($userData) {
+        $senderID = intval($userData['userID']);
+        $_SESSION['user'] = ['userID' => $senderID]; 
+    } else {
+        die("Error: No user found with this email.");
+    }
+} else {
+    die("Session error: Invalid session format.");
+}
+
+if (!$senderID) {
+    die("Error: Invalid user session.");
+}
+
+// Database connection
+$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+if (!$con) { die("Couldn't connect to database: " . mysqli_connect_error()); }
+
+// Initialize message variable
+$message = "";
+
+// Handle training invite form submission
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['sendInvite'])) {
+    $trainerUsername = isset($_POST['trainerUsername']) ? trim($_POST['trainerUsername']) : "";
+    $inviteDate = isset($_POST['inviteDate']) ? $_POST['inviteDate'] : null;
+    $inviteTime = isset($_POST['inviteTime']) ? $_POST['inviteTime'] : null;
+    $note = isset($_POST['note']) ? trim($_POST['note']) : "";
+
+    if (empty($trainerUsername) || empty($inviteDate) || empty($inviteTime) || empty($note)) {
+        $message = "<p class='error'>All fields are required.</p>";
+    } else {
+        // Check if the username exists and is a trainer (userTypeID = 2)
+        $sql = "SELECT userID FROM User WHERE userName = ? AND userTypeID = 2";
+        $stmt = mysqli_prepare($con, $sql);
+        mysqli_stmt_bind_param($stmt, "s", $trainerUsername);
+        mysqli_stmt_execute($stmt);
+        $result = mysqli_stmt_get_result($stmt);
+        $trainerData = mysqli_fetch_assoc($result);
+        mysqli_stmt_close($stmt);
+
+        if (!$trainerData) {
+            $message = "<p class='error'>Invalid trainer username. Please enter a valid trainer.</p>";
+        } else {
+            $receiverID = intval($trainerData['userID']);
+
+            // Insert the training invite into the database
+            $sql = "INSERT INTO Invite (senderID, receiverID, type, inviteDate, inviteTime, sent, status, note) 
+                    VALUES (?, ?, 'Training', ?, ?, NOW(), 'pending', ?)";
+            $stmt = mysqli_prepare($con, $sql);
+            mysqli_stmt_bind_param($stmt, "iisss", $senderID, $receiverID, $inviteDate, $inviteTime, $note);
+            if (mysqli_stmt_execute($stmt)) {
+                $message = "<p class='success'>Training request sent successfully!</p>";
+            } else {
+                $message = "<p class='error'>Error sending request. Try again.</p>";
+            }
+            mysqli_stmt_close($stmt);
+        }
+    }
+}
+
+// Fetch received invites (for trainers)
+$invites = [];
+if ($isTrainer) {
+    $inviteQuery = "SELECT i.inviteID, u.userName, i.note, i.inviteDate, i.inviteTime, i.status 
+                    FROM Invite i
+                    JOIN User u ON i.senderID = u.userID
+                    WHERE i.receiverID = ? AND i.type = 'Training'";
+    $stmt = mysqli_prepare($con, $inviteQuery);
+    mysqli_stmt_bind_param($stmt, "i", $senderID);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    while ($row = mysqli_fetch_assoc($result)) { $invites[] = $row; }
+    mysqli_stmt_close($stmt);
+}
+
+// Fetch sent invites (for all users)
+$sentInvites = [];
+$sentInviteQuery = "SELECT i.inviteID, u.userName, i.note, i.inviteDate, i.inviteTime, i.status 
+                    FROM Invite i
+                    JOIN User u ON i.receiverID = u.userID
+                    WHERE i.senderID = ? AND i.type = 'Training'";
+$stmt = mysqli_prepare($con, $sentInviteQuery);
+mysqli_stmt_bind_param($stmt, "i", $senderID);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
+while ($row = mysqli_fetch_assoc($result)) { $sentInvites[] = $row; }
+mysqli_stmt_close($stmt);
+
+// Handle confirm/reject/delete actions
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action'], $_POST['inviteID'])) {
+    $inviteID = intval($_POST['inviteID']);
+    $action = $_POST['action'];
+
+    if ($action === "confirm") {
+        $updateQuery = "UPDATE Invite SET status = 'confirmed' WHERE inviteID = ?";
+    } elseif ($action === "reject") {
+        $updateQuery = "UPDATE Invite SET status = 'rejected' WHERE inviteID = ?";
+    } elseif ($action === "delete") {
+        $updateQuery = "DELETE FROM Invite WHERE inviteID = ?";
+    }
+
+    $stmt = mysqli_prepare($con, $updateQuery);
+    mysqli_stmt_bind_param($stmt, "i", $inviteID);
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_close($stmt);
+
+    // Redirect to refresh the page instead of using auto-reload
+    header("Location: trainingInvite.php");
+    exit();
+}
+
+// Closing the database connection
+mysqli_close($con);
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoop Hub - Training Invite</title>
+    <link rel="icon" type="image/x-icon" href="Images/HoopHubLogo.PNG">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+            <div class="hoopHubBtn">
+                <li>
+                    <a href="home.php">
+                        <img src="Images/HoopHubLogo.PNG" alt="HoopHub Logo">
+                    </a>
+                </li>
+            </div>
+                <li><a href="courtSearch.php">Find Courts</a></li>
+                <li><a href="home.php">Community</a></li>
+                <li><a href="userSearch.php">User Search</a></li>
+                <li><a href="aboutUs.php">About Us</a></li>
+                <li><a href="trainingInvite.php">Schedule Training</a></li>
+                <li><a href="friendsList.php">Friends List</a></li>
+            <div class="userAccountBtn">
+                <li>
+                    <a href="viewProfile.php">
+                        <img src="Images/profileIcon.svg" alt="Profile Icon">
+                    </a>
+                </li>
+            </div>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="training-invite-page">
+        <h1>Training Requests</h1>
+        <?php echo $message; ?>
+
+        <!-- Training Invite Form -->
+        <div class="invite-form">
+            <h2>Schedule a Training Session</h2>
+            <form method="POST">
+                <label for="trainerUsername">Trainer's Username:</label>
+                <input type="text" name="trainerUsername" required placeholder="Enter trainer's username">
+                
+                <label for="inviteDate">Training Date:</label>
+                <input type="date" name="inviteDate" required>
+
+                <label for="inviteTime">Training Time:</label>
+                <input type="time" name="inviteTime" required>
+
+                <label for="note">Training Details:</label>
+                <textarea name="note" required></textarea>
+
+                <button type="submit" name="sendInvite">Send Request</button>
+            </form>
+        </div>
+
+        <!-- Received Requests (Only for Trainers) -->
+        <?php if ($isTrainer): ?>
+        <div class="invite-list">
+            <h2>Received Requests</h2>
+            <?php if (!empty($invites)): ?>
+                <?php foreach ($invites as $invite): ?>
+                    <div class="invite-ribbon">
+                        <div class="invite-info">
+                            <p><strong>Request from:</strong> <?php echo htmlspecialchars($invite['userName']); ?></p>
+                            <p><strong>Training Date:</strong> <?php echo htmlspecialchars($invite['inviteDate']); ?></p>
+                            <p><strong>Training Time:</strong> <?php echo htmlspecialchars($invite['inviteTime']); ?></p>
+                            <p><strong>Description:</strong> <?php echo htmlspecialchars($invite['note']); ?></p>
+                        </div>
+
+                        <div class="invite-actions">
+                            <form method="POST">
+                                <input type="hidden" name="inviteID" value="<?php echo $invite['inviteID']; ?>">
+                                <?php if ($invite['status'] === 'pending'): ?>
+                                    <button type="submit" name="action" value="confirm" class="accept-btn">Confirm</button>
+                                    <button type="submit" name="action" value="reject" class="decline-btn">Reject</button>
+                                <?php else: ?>
+                                    <button type="button" onclick="confirmDelete(<?php echo $invite['inviteID']; ?>)" class="delete-btn">Delete</button>
+                                <?php endif; ?>
+                            </form>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <p>No pending requests.</p>
+            <?php endif; ?>
+        </div>
+        <?php endif; ?>
+
+        <!-- Sent Training Requests (For Everyone) -->
+        <div class="invite-list">
+            <h2>Sent Requests</h2>
+            <?php if (!empty($sentInvites)): ?>
+                <?php foreach ($sentInvites as $invite): ?>
+                    <div class="invite-ribbon">
+                        <div class="invite-info">
+                            <p><strong>Request to:</strong> <?php echo htmlspecialchars($invite['userName']); ?></p>
+                            <p><strong>Training Date:</strong> <?php echo htmlspecialchars($invite['inviteDate']); ?></p>
+                            <p><strong>Training Time:</strong> <?php echo htmlspecialchars($invite['inviteTime']); ?></p>
+                            <p><strong>Description:</strong> <?php echo htmlspecialchars($invite['note']); ?></p>
+                            <p><strong>Status:</strong> 
+                                <span class="invite-status <?php echo strtolower($invite['status']); ?>">
+                                    <?php echo ucfirst($invite['status']); ?>
+                                </span>
+                            </p>
+                        </div>
+
+                        <div class="invite-actions">
+                            <form method="POST">
+                                <input type="hidden" name="inviteID" value="<?php echo $invite['inviteID']; ?>">
+                                <button type="button" onclick="confirmDelete(<?php echo $invite['inviteID']; ?>)" class="delete-btn">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <p>No sent requests.</p>
+            <?php endif; ?>
+        </div>
+    </main>
+
+    <!-- Confirmation Popup for Deleting Training Requests -->
+    <div id="deleteInvitePopup" class="popup">
+        <p>Are you sure you want to delete this training request?</p>
+        <div class="popup-buttons">
+            <button id="confirmDeleteBtn" class="popup-btn">Yes, Delete</button>
+            <button onclick="closePopup()" class="popup-btn cancel-btn">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        let inviteIDToDelete = 0;
+
+        function confirmDelete(inviteID) {
+            inviteIDToDelete = inviteID;
+            document.getElementById("deleteInvitePopup").style.display = "block";
+        }
+
+        function closePopup() {
+            document.getElementById("deleteInvitePopup").style.display = "none";
+        }
+
+        document.getElementById("confirmDeleteBtn").addEventListener("click", function() {
+            window.location.href = "trainingInvite.php?deleteInvite=" + inviteIDToDelete;
+        });
+    </script>
+
+    <footer>
+        <p>&copy; 2024 Hoop Hub</p>
+    </footer>
+</body>
+</html>

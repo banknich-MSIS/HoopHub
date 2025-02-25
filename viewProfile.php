@@ -258,7 +258,7 @@ mysqli_stmt_close($stmt);
                         </a></p>
                     <?php endif; ?>
                     <p><strong>Book a Session:</strong></p>
-                    <p><a href="sessionSignup.php?trainerID=<?php echo $userID; ?>" class="signup-link">Sign Up Here</a></p>
+                    <p><a href="trainingInvite.php?trainerID=<?php echo $userID; ?>" class="signup-link">Schedule Training</a></p>
                 </div>
             </div>
         </div>
