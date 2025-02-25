@@ -1643,3 +1643,44 @@ body.signup-page {
     border-radius: 10px;
     text-align: center;
 }
+
+/* Target the specific form container for this page */
+.add-stats-form-container {
+    max-width: 600px;  /* Limit the width of the form */
+    margin: 0 auto;  /* Center the form */
+    padding: 20px;  /* Add some space around the form */
+}
+
+/* Adjust the form field to make it more compact */
+.add-stats-form-container .form-field {
+    margin-bottom: 15px;  /* Reduced space between fields */
+}
+
+/* Reduce padding on inputs to make the form more compact */
+.add-stats-form-container input, 
+.add-stats-form-container select {
+    width: 100%;
+    padding: 8px;  /* Reduced padding */
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+/* CTA button styling */
+.add-stats-form-container .cta-button {
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.add-stats-form-container .cta-button:hover {
+    background-color: #0056b3;
+}
+
+/* Optional: Adjust header size for better fitting */
+.add-stats-form-container h2 {
+    font-size: 24px;  /* Adjusted font size for smaller form */
+}
