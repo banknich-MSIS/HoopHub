@@ -48,6 +48,20 @@ if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
 
+// Fetch favorite courts
+$sql = "SELECT C.courtID, C.courtName, C.location
+        FROM Courts C
+        JOIN UserFavorites UF ON C.courtID = UF.courtID
+        WHERE UF.userID = ?";
+
+$stmt = mysqli_prepare($con, $sql);
+mysqli_stmt_bind_param($stmt, "i", $loggedInUserID);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
+$favorites = mysqli_fetch_all($result, MYSQLI_ASSOC);
+mysqli_stmt_close($stmt);
+
+
 // Fetch user details (only for the logged-in user)
 $sql = "SELECT U.userName, U.firstName, U.lastName, U.userTypeID, 
                U.userBio, U.profilePicture, U.dateOfBirth, 
@@ -173,7 +187,7 @@ mysqli_close($con);
     </div>
 
     <!-- Add Favorite Courts Button -->
-    <?php if ($userID == $loggedInUserID): ?>
+    <?php if ($loggedInUserID == $loggedInUserID): ?>
         <form method="GET" action="viewFavorites.php">
             <button type="submit" class="follow-btn">View Favorite Courts</button>
         </form>
