@@ -65,10 +65,10 @@ if (!isset($_SESSION['user'])) {
     </header>
 
    <main class="main-content"> 
-    <div style="display: flex; align-items: center; padding-top: 150px; padding-left: 150px;">
-        <img src="Images\hhlogo.png" alt="logo with text" style="width: 40%; height: auto; margin-right: 20px;">
+    <div>
+        <img src="Images\hhlogo.png" alt="logo with text">
         <div class="home_text_container">
-            <h2 class="home_text" style="width:250px; margin:0;">
+            <h2 class="home_text">
                 Find local courts, connect with players, and take your basketball experience to the next level!
             </h2>
         </div>
