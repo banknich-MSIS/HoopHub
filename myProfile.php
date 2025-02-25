@@ -206,10 +206,11 @@ mysqli_close($con);
     
     <!-- Add Stats Button -->
     <div class="profile-actions" style="margin-top: 20px;">
-            <form method="POST">
-                <button type="submit" name="action" value="addStats" class="add-stats-btn" style="padding: 10px 20px; background-color:rgb(255, 140, 0); color: white; border: none; border-radius: 5px; cursor: pointer;">Add Game Stats</button>
-            </form>
-        </div>
+        <form method="POST" action="addStats.php">
+            <button type="submit" name="action" value="addStats" class="add-stats-btn" style="padding: 15px 30px; background-color: #007BFF; color: white; border: none; border-radius: 5px; cursor: pointer; width: 200px; text-align: center;">Add Game Stats</button>
+        </form>
+    </div>
+
 
     <!-- Trainer Section (Only Visible If User is a Trainer) -->
     <?php if ($user["userTypeID"] == 2): ?>
