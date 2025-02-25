@@ -187,7 +187,7 @@ mysqli_close($con);
     </div>
 
     <!-- Add Favorite Courts Button -->
-    <?php if ($loggedInUserID == $loggedInUserID): ?>
+    <?php if ($userID == $loggedInUserID): ?>    
         <form method="GET" action="viewFavorites.php">
             <button type="submit" class="follow-btn">View Favorite Courts</button>
         </form>
