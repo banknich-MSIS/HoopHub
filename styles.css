@@ -850,7 +850,7 @@ body.signup-page {
 
 /* Delete Button */
 .delete-btn {
-    background-color: #AA3509;
+    background-color: #551144;
     color: white;
     padding: 10px 20px;
     border: 1.5px solid #AA3509;
@@ -858,6 +858,7 @@ body.signup-page {
     cursor: pointer;
     font-size: 14px;
     text-align: center;
+    width: 150px;
     transition: background-color 0.3s;
 }
 
@@ -866,7 +867,7 @@ body.signup-page {
     color: #551144;
 }
 
-/* Invite Ribbon (Each Individual Invite) */
+/* Invite Ribbon */
 .invite-ribbon {
     display: flex;
     justify-content: space-between;
@@ -895,9 +896,10 @@ body.signup-page {
     gap: 15px; 
 }
 
-/* Accept & Decline Buttons */
+/* Accept, Decline, and Delete */
 .accept-btn,
-.decline-btn {
+.decline-btn,
+.delete-btn {
     background-color: #551144;
     color: white;
     padding: 10px 20px;
@@ -906,18 +908,15 @@ body.signup-page {
     cursor: pointer;
     font-size: 14px;
     text-align: center;
-    width: 150px; 
+    width: 150px;
     transition: background-color 0.3s;
 }
 
-.accept-btn:hover {
+.accept-btn:hover,
+.decline-btn:hover,
+.delete-btn:hover {
     background-color: #FFF0BF;
     color: #551144;
-}
-
-.decline-btn:hover {
-    background-color: #AA3509;
-    color: white;
 }
 
 /*////////////////////////////////// FRIENDS LIST PAGE /////////////////////////////////////////*/
@@ -994,16 +993,17 @@ body.signup-page {
     justify-content: flex-end;
 }
 
-/* Remove friend button (styled like follow-btn) */
+/* Remove friend button */
 .remove-friend-btn {
     background-color: #551144;
     color: white;
-    padding: 10px;
+    padding: 10px 20px;
     border: 1.5px solid #AA3509;
     border-radius: 5px;
     cursor: pointer;
-    width: 150px;
+    font-size: 14px;
     text-align: center;
+    width: 150px;
     transition: background-color 0.3s;
 }
 
@@ -1024,14 +1024,45 @@ body.signup-page {
     border-radius: 10px;
     border: 2px solid #AA3509;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    width: 300px;
+    text-align: center;
 }
 
+/* Popup Buttons */
 .popup-buttons {
     display: flex;
     justify-content: space-between;
     margin-top: 10px;
 }
 
+/* Confirm & Cancel Buttons */
+.popup-btn {
+    background-color: #551144;
+    color: white;
+    padding: 10px 20px;
+    border: 1.5px solid #AA3509;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    text-align: center;
+    width: 140px;
+    transition: background-color 0.3s;
+}
+
+.popup-btn:hover {
+    background-color: #FFF0BF;
+    color: #551144;
+}
+
+/* Cancel Button */
+.cancel-btn {
+    background-color: #AA3509;
+}
+
+.cancel-btn:hover {
+    background-color: #FFF0BF;
+    color: #551144;
+}
 /*///////////////////////////////////// VIEW PROFILE PAGE /////////////////////////////////////////*/
 .profile-container {
     max-width: 900px;

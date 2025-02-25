@@ -90,10 +90,10 @@ mysqli_stmt_close($stmt);
 
 // Fetch received invites
 $invites = [];
-$inviteQuery = "SELECT i.inviteID, u.userName, u.profilePicture, i.note, i.inviteDate, i.inviteTime 
+$inviteQuery = "SELECT i.inviteID, u.userName, u.profilePicture, i.note, i.inviteDate, i.inviteTime, i.status
                 FROM Invite i
                 JOIN User u ON i.senderID = u.userID
-                WHERE i.receiverID = ? AND i.status = 'pending' AND i.type = 'Game'";
+                WHERE i.receiverID = ? AND i.type = 'Game'";
 $stmt = mysqli_prepare($con, $inviteQuery);
 mysqli_stmt_bind_param($stmt, "i", $senderID);
 mysqli_stmt_execute($stmt);
@@ -132,7 +132,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action'], $_POST['invi
     mysqli_stmt_execute($stmt);
     mysqli_stmt_close($stmt);
 
-    echo "<script>location.reload();</script>"; // Auto-reload page after action
+    // Redirect to refresh the page instead of using auto-reload
+    header("Location: gameInvite.php");
     exit();
 }
 
@@ -227,8 +228,12 @@ mysqli_close($con);
                         <div class="invite-actions">
                             <form method="POST">
                                 <input type="hidden" name="inviteID" value="<?php echo $invite['inviteID']; ?>">
-                                <button type="submit" name="action" value="accept" class="accept-btn">Accept</button>
-                                <button type="submit" name="action" value="decline" class="decline-btn">Decline</button>
+                                <?php if ($invite['status'] === 'pending'): ?>
+                                    <button type="submit" name="action" value="accept" class="accept-btn">Accept</button>
+                                    <button type="submit" name="action" value="decline" class="decline-btn">Decline</button>
+                                <?php else: ?>
+                                    <button type="button" onclick="confirmDelete(<?php echo $invite['inviteID']; ?>)" class="delete-btn">Delete</button>
+                                <?php endif; ?>
                             </form>
                         </div>
                     </div>
@@ -238,9 +243,9 @@ mysqli_close($con);
             <?php endif; ?>
         </div>
 
-        <!-- Sent Invites Section -->
+        <!-- Your Game Invites Section -->
         <div class="invite-list">
-            <h2>Sent Invites</h2>
+            <h2>Your Game Invites</h2>
             <?php if (!empty($sentInvites)): ?>
                 <?php foreach ($sentInvites as $invite): ?>
                     <div class="invite-ribbon">
@@ -259,7 +264,7 @@ mysqli_close($con);
                         <div class="invite-actions">
                             <form method="POST">
                                 <input type="hidden" name="inviteID" value="<?php echo $invite['inviteID']; ?>">
-                                <button type="submit" name="action" value="delete" class="delete-btn">Delete</button>
+                                <button type="button" onclick="confirmDelete(<?php echo $invite['inviteID']; ?>)" class="delete-btn">Delete</button>
                             </form>
                         </div>
                     </div>
@@ -270,22 +275,34 @@ mysqli_close($con);
         </div>
     </main>
 
+    <!-- Confirmation Popup for Deleting Game Invites -->
+    <div id="deleteInvitePopup" class="popup">
+        <p>Are you sure you want to delete this game invite?</p>
+        <div class="popup-buttons">
+            <button id="confirmDeleteBtn" class="popup-btn">Yes, Delete</button>
+            <button onclick="closePopup()" class="popup-btn cancel-btn">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        let inviteIDToDelete = 0;
+
+        function confirmDelete(inviteID) {
+            inviteIDToDelete = inviteID;
+            document.getElementById("deleteInvitePopup").style.display = "block";
+        }
+
+        function closePopup() {
+            document.getElementById("deleteInvitePopup").style.display = "none";
+        }
+
+        document.getElementById("confirmDeleteBtn").addEventListener("click", function() {
+            window.location.href = "gameInvite.php?deleteInvite=" + inviteIDToDelete;
+        });
+    </script>
+
     <footer>
         <p>&copy; 2024 Hoop Hub</p>
     </footer>
-
-    <script>
-        document.querySelector("form").addEventListener("submit", function(event) {
-            let receiverSelected = document.querySelector("input[name='receiverID']:checked");
-            let inviteDate = document.querySelector("input[name='inviteDate']").value;
-            let inviteTime = document.querySelector("input[name='inviteTime']").value;
-            let note = document.querySelector("textarea[name='note']").value.trim();
-
-            if (!receiverSelected || inviteDate === "" || inviteTime === "" || note === "") {
-                event.preventDefault();
-                alert("Please fill in all fields before sending the invite.");
-            }
-        });
-    </script>    
 </body>
 </html>
