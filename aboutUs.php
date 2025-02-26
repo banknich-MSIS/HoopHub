@@ -52,11 +52,6 @@ if (!isset($_SESSION['user'])) {
                  to grow, compete, and enjoy the game of basketball to its fullest. Join us in building a vibrant, connected basketball community where every game is just a click away.</p>
         </section>
         <section>
-
-        <ul>
-            <li><a href="hoopHubWelcome.php">Check Out the Project</a></li>
-            <li><a href="projectInfo.php">Hoop Hub Info</a></li>
-        <ul>
             <h2>Meet the Team</h2>
             <div class="team-profiles">
                 <div class="profile">
