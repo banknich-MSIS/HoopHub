@@ -915,7 +915,8 @@ nav ul li a img {
     padding: 20px;
     border-radius: 10px;
     border: 1.5px solid var(--accent-color);
-    margin-bottom: 20px;
+    margin: 2% auto;
+    width: 80%;
 }
 
 /* Label styles */
@@ -980,6 +981,8 @@ nav ul li a img {
     padding: 20px;
     border-radius: 10px;
     border: 1.5px solid var(--accent-color);
+    width: 80%;
+    margin: 2% auto;
 }
 
 /* Sent Invites Section */
