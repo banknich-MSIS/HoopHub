@@ -46,8 +46,8 @@ if (!isset($_SESSION['user'])) {
     <main class="main-content">
         <section class="home-intro" id="section1">
             <img src="Images/hhlogo.png" alt="Logo with text">
-            <div class="home_text_container">
-                <h2 class="home_text">
+            <div class="home-text-container">
+                <h2 class="home-text">
                     Find local courts, connect with players, and take your basketball experience to the next level!
                 </h2>
             </div>

@@ -135,6 +135,60 @@ footer {
     height: 40px;
 }
 
+/*////////////////////////////////// HOME PAGE - WELCOME IMAGE & TEXT /////////////////////////////////////////*/
+
+.home-intro{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5%;
+}
+
+.home-intro img{
+    width: 40%;
+    max-width: 400px;
+    height: auto;
+}
+
+.home-text-container{
+    width: 50%;
+}
+
+.home-text h2{
+    color: var(--accent-color);
+    margin: 0;
+}
+
+/* Media Queries for Home Page */
+@media (max-width: 768px) {
+    .home-intro {
+        flex-direction: column; /* Stack image and text vertically on smaller screens */
+        align-items: center; /* Center-align items */
+        text-align: center; /* Center-align text */
+    }
+
+    .home-intro img {
+        width: 60%; /* Increase image width for better visibility */
+        max-width: 150px; /* Adjust max-width for smaller screens */
+        margin-bottom: 20px; /* Add space between image and text */
+    }
+
+    .home-text-container {
+        width: 100%; /* Full width for text on smaller screens */
+    }
+}
+
+@media (max-width: 480px) {
+    .home-intro img {
+        width: 80%; /* Further increase image width for very small screens */
+        max-width: 120px; /* Adjust max-width for very small screens */
+    }
+
+    .home-text h2 {
+        font-size: 1.2rem; /* Reduce font size for very small screens */
+    }
+}
+
 /*////////////////////////////////// HOME PAGE - TASK SUGGESTION SECTION /////////////////////////////////////////*/
 
 .taskSuggestions {
