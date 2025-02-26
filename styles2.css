@@ -173,12 +173,12 @@ footer {
         flex-direction: column; /* Stack image and text vertically on smaller screens */
         align-items: center; /* Center-align items */
         text-align: center; /* Center-align text */
+        margin: 0;
     }
 
     .home-intro img {
-        width: 60%; /* Increase image width for better visibility */
-        max-width: 150px; /* Adjust max-width for smaller screens */
-        margin-bottom: 20px; /* Add space between image and text */
+        width: 70%; 
+        margin: 5%;
     }
 
     .home-text-container {
@@ -186,16 +186,6 @@ footer {
     }
 }
 
-@media (max-width: 480px) {
-    .home-intro img {
-        width: 80%; /* Further increase image width for very small screens */
-        max-width: 120px; /* Adjust max-width for very small screens */
-    }
-
-    .home-text h2 {
-        font-size: 1.2rem; /* Reduce font size for very small screens */
-    }
-}
 
 /*////////////////////////////////// HOME PAGE - TASK SUGGESTION SECTION /////////////////////////////////////////*/
 
@@ -242,12 +232,24 @@ footer {
 @media (max-width: 768px) {
     .taskSuggestions {
         flex-direction: column; /* Stack items vertically on smaller screens */
-        padding: 10%;
+        padding: 5%;
+        gap: 4%;
     }
 
     .task-item {
         width: 100%; /* Take full width on smaller screens */
         margin-bottom: 20px;
+    }
+
+    img.task-icon{
+        width: 60%;
+        margin-bottom: 20%;
+    }
+
+    button.taskSuggBtn{
+        width: 90%;
+        font-size: .7rem;
+        margin: 0;
     }
 }
 
