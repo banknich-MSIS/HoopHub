@@ -347,7 +347,7 @@ nav ul li a img {
     /* Show the hamburger menu */
     .hamburger {
         display: block;
-        align-items: center;
+        left: 5%;
     }
 
     /* Show the navbar links when the "active" class is added */
