@@ -556,6 +556,12 @@ nav ul li a img {
     z-index: 1000;
 }
 
+.find-court-h1{
+    text-align: center;
+    color: var(--accent-color);
+    
+}
+
 /*////////////////////////////////// COURT DETAILS PAGE /////////////////////////////////////////*/
 
 .court-details-container {

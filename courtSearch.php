@@ -56,9 +56,7 @@ mysqli_close($con);
         #map {
             height: 650px;
             width: 75%;
-            margin-top: 20px;
-            margin-left: auto;
-            margin-right: auto;
+            margin: 3% auto;
             border-radius: 10px;
             border: 2px solid #AA3509;
             position: relative;
@@ -106,7 +104,7 @@ mysqli_close($con);
 </header>
 
 <main class="main-content">
-    <h1 style="margin-top:0px;">Find the perfect court for your game!</h1>
+    <h1 class="find-court-h1">Find the perfect court for your game!</h1>
     
     <!-- Search Bar -->
     <div class="search-container">
