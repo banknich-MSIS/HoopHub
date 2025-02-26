@@ -179,7 +179,7 @@ mysqli_close($con);
         <a href="allReviews.php?courtID=<?php echo $courtID; ?>" class="review-btn">View All Reviews</a>
     </div>
 
-    <div id="reviews-container">
+    <div class="reviews-container">
         <?php if (count($reviews) > 0): ?>
             <?php foreach (array_slice($reviews, 0, 3) as $review): ?>
                 <div class="review-box">

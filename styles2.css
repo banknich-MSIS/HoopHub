@@ -652,8 +652,8 @@ nav ul li a img {
 /*              /////////////   REVIEWS SECTION - COURT DETAILS    /////////////            */
 
 .reviews-section {
-    margin-top: 30px;
-    padding: 20px;
+    margin-top: 3%;
+    padding: 2%;
     background-color: var(--accent-color);
     box-sizing: border-box;
     text-align: center;
@@ -662,12 +662,12 @@ nav ul li a img {
 .review-buttons {
     display: flex;
     justify-content: flex-end;
-    gap: 10px;
-    margin-bottom: 20px;
+    gap: 4%;
+    margin-bottom: 2%;
 }
 
 .review-btn {
-    padding: 10px 20px;
+    padding: 1% 2%;
     background-color: var(--accent-color2);
     border: none;
     border-radius: 5px;
@@ -676,22 +676,22 @@ nav ul li a img {
     font-weight: bold;
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 1%;
 }
 
 .review-btn i {
     font-size: 14px;
 }
 
-#reviews-container {
+.reviews-container {
     display: flex;
-    gap: 20px;
+    gap: 2%;
     justify-content: flex-start;
 }
 
 .review-box {
     flex: 1 1 calc(33.33% - 20px);
-    padding: 15px;
+    padding: 3%;
     border: 1px solid var(--accent-color2);
     border-radius: 5px;
     background: var(--background-color);
