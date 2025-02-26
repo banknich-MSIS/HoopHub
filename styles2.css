@@ -253,6 +253,10 @@ footer {
 
 /*////////////////////////////////// NAVBAR STYLING /////////////////////////////////////////*/
 
+.mobile-nav{
+    display: none; /* Hide text labels by default */
+}
+
 header {
     border: solid 2px black;
     background-color: var(--secondary-color); 
