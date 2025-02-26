@@ -189,6 +189,7 @@ footer {
 /*////////////////////////////////// NAVBAR STYLING /////////////////////////////////////////*/
 
 header {
+    border: solid 2px black;
     background-color: var(--secondary-color); 
     color: var(--background-color);
     text-align: center;
