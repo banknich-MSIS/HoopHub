@@ -39,37 +39,7 @@ $conn->close();
     <title>Login - Hoop Hub</title>
     <link rel="icon" type="image/x-icon" href="Images/HoopHubLogo.PNG">
     <link href="styles2.css" rel="stylesheet">
-    <style>
-        /* General Page Styling */
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #FFF0BF;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-        }
-
-        header {
-            text-align: center;
-            background-color: #F0D57D;
-            color: white;
-            width: 100%;
-            position: absolute;
-            top: 0;
-            left: 0;
-        }
-        /* Form Styling */
-        form {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-    </style>
-</head>
+    </head>
 <body>
     <header>
         <h1>Thank You for Choosing Hoop Hub!</h1>
