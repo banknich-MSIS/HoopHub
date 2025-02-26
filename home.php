@@ -16,9 +16,12 @@ if (!isset($_SESSION['user'])) {
     <link href="styles2.css" rel="stylesheet">
 </head>
 <body>
-    <header>
+<header>
         <nav>
-            <ul>
+            <!-- Hamburger Menu Icon -->
+            <div class="hamburger" onclick="toggleNav()">☰</div>
+            <!-- Navbar Links -->
+            <ul id="nav-links">
                 <li><a href="home.php" class="hoop-hub-button"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo"></a></li>
                 <li><a href="courtSearch.php">Find Courts</a></li>
                 <li><a href="home.php">Community</a></li>
@@ -99,5 +102,11 @@ if (!isset($_SESSION['user'])) {
         <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
     </div>
 </footer>
+<script>
+function toggleNav() {
+        const navLinks = document.getElementById("nav-links");
+        navLinks.classList.toggle("active");
+    }
+</script>
 </body>
 </html>
