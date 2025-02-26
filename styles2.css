@@ -268,15 +268,15 @@ header {
     display: none; /* Hide text labels by default */
 }
 
-.hoop-hub-button .icon{
-    display: inline-block; /*show icons by default*/
+.hoop-hub-button .icon {
+    display: inline-block; /* Show icons by default */
     position: absolute;
     top: 22.5%; 
     left: 2.5%; 
 }
 
-.user-account-button .icon{
-    display: inline-block;  /*show icons by default*/
+.user-account-button .icon {
+    display: inline-block;  /* Show icons by default */
     position: absolute;
     top: 22.5%; 
     right: 2.5%; 
@@ -316,7 +316,7 @@ nav ul li a img {
     color: var(--accent-color);
 }
 
-.hamburger img{
+.hamburger img {
     width: 10%;
     height: auto;
 }
@@ -333,6 +333,7 @@ nav ul li a img {
 }
 
 @media (max-width: 768px) {
+    /* Hide the regular navbar links */
     nav ul {
         display: none;
         flex-direction: column;
@@ -347,20 +348,24 @@ nav ul li a img {
     /* Show the hamburger menu */
     .hamburger {
         display: block;
+        position: absolute;
         left: 5%;
+        top: 50%;
+        transform: translateY(-50%);
     }
 
     /* Show the navbar links when the "active" class is added */
     nav ul.active {
         display: flex;
     }
-    /* Hide icons */
+
+    /* Hide icons on mobile */
     .hoop-hub-button .icon,
     .user-account-button .icon {
         display: none;
     }
 
-    /* Show text labels */
+    /* Show text labels on mobile */
     .hoop-hub-button .text,
     .user-account-button .text {
         display: inline-block;
@@ -373,31 +378,35 @@ nav ul li a img {
         font-weight: bold;
         color: var(--accent-color);
     }
-}
-/*  REMOVING FOR NOW
-@media (max-width: 600px) {
-    nav ul li a {
-        font-size: 0.75rem; 
+
+    /* Mobile-Specific Layout for Logo, Text, and User Icon */
+    .mobile-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 0 10px;
     }
-    nav ul li a img {
-        width: 40%;
+
+    .logo img {
+        width: 40px; /* Adjust size as needed */
         height: auto;
     }
-    .hoop-hub-button {
-        position: absolute;
-        top: 1.5%; 
-        left: 1.5%; 
+
+    .hoop-hub-text {
+        font-size: 1.5rem; /* Adjust font size as needed */
+        font-weight: bold;
+        color: var(--accent-color);
+        text-align: center;
+        flex-grow: 1; /* Center the text */
     }
-    
-    .user-account-button {
-        position: absolute;
-        top: 2%; 
-        right: 2%; 
+
+    .user-icon img {
+        width: 40px; /* Adjust size as needed */
+        height: auto;
     }
-    
 }
 
-*/
 /*////////////////////////////////// LOGIN PAGE /////////////////////////////////////////*/
 
 .login-welcome-text {
