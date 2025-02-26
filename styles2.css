@@ -406,6 +406,19 @@ nav ul li a img {
         flex-grow: 1; /* Center the text */
     }
 
+    .hoop-hub-text a{
+        text-decoration: none;
+        color: var(--accent-color);
+    }
+
+    .hoop-hub-text img{
+        width: 7%;
+        height: auto;
+        margin: 0 2%;
+        display: inline-block;
+        vertical-align: -13%;
+    }
+
     .user-icon img {
         width: 40px; /* Adjust size as needed */
         height: auto;

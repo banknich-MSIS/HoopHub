@@ -24,7 +24,7 @@ if (!isset($_SESSION['user'])) {
             <div class="hamburger" onclick="toggleNav()">☰</div>
             
             <!-- HoopHub Text (Centered) -->
-            <div class="hoop-hub-text"><a href="home.php">Hoop Hub</a></div>
+            <div class="hoop-hub-text"><a href="home.php"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo">Hoop Hub</a></div>
             
             <!-- User Icon -->
             <div class="user-icon">
