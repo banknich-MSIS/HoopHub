@@ -264,14 +264,14 @@ header {
 
 .hoop-hub-button {
     position: absolute;
-    top: 2.5%; /* Changed from 20px to percentage for responsiveness */
-    left: 2.5%; /* Changed from 20px to percentage for responsiveness */
+    top: 2.5%; 
+    left: 2.5%; 
 }
 
 .user-account-button {
     position: absolute;
-    top: 2.5%; /* Changed from 20px to percentage for responsiveness */
-    right: 2.5%; /* Changed from 20px to percentage for responsiveness */
+    top: 2.5%; 
+    right: 2.5%; 
 }
 
 .user-account-button li {
@@ -308,6 +308,18 @@ nav ul li a img {
         width: 60%;
         height: auto;
     }
+    .hoop-hub-button {
+        position: absolute;
+        top: 2%; 
+        left: 2%; 
+    }
+    
+    .user-account-button {
+        position: absolute;
+        top: 2%; 
+        right: 2%; 
+    }
+    
 }
 
 @media (max-width: 600px) {
@@ -318,6 +330,18 @@ nav ul li a img {
         width: 40%;
         height: auto;
     }
+    .hoop-hub-button {
+        position: absolute;
+        top: 1.5%; 
+        left: 1.5%; 
+    }
+    
+    .user-account-button {
+        position: absolute;
+        top: 1.5%; 
+        right: 1.5%; 
+    }
+    
 }
 
 /*////////////////////////////////// LOGIN PAGE /////////////////////////////////////////*/
