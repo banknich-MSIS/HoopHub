@@ -25,6 +25,7 @@ body, html {
     display: flex;
     flex-direction: column;
     border:solid 2px red;
+    box-sizing: border-box;
     overflow-x: hidden; /* prevents horizontal scrolling */
 }
 
