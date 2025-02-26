@@ -281,13 +281,10 @@ header {
 nav ul {
     list-style: none;
     padding: 5px;
+    gap: 3%;
     display: flex;
     justify-content: center;
     background-color: var(--secondary-color);
-}
-
-nav ul li {
-    margin-right: 3%; /* Changed from 70px to percentage for responsiveness */
 }
 
 nav ul li a {
