@@ -19,7 +19,7 @@ if (!isset($_SESSION['user'])) {
 <header>
     <nav>
         <!-- Hamburger Menu Icon -->
-        <div class="hamburger" onclick="toggleNav()">☰</div>
+        <div class="hamburger" onclick="toggleNav()">☰ Hoop Hub <img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo"></div>
         <!-- Navbar Links -->
         <ul id="nav-links">
             <li>
