@@ -409,19 +409,25 @@ nav ul li a img {
 }
 
 /*////////////////////////////////// ABOUT US PAGE /////////////////////////////////////////*/
-.values, .values h2, .values p{
+.values h2{
+    color: var(--accent-color);
+}
+
+.values, .values p{
     text-align: center;
 }
 
+.team-display h2{
+    color: var(--accent-color);
+}
 
-.team-display, .team-display h2, .team-display p{
+.team-display, .team-display p{
     text-align: center;
 
 }
 
 .team-profiles{
     display: flex;
-    flex-wrap: wrap;
     gap: 3%;
     justify-content: center;
 }
