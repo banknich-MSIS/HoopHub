@@ -263,19 +263,19 @@ header {
     position: relative;
 }
 
-.hoop-hub-button {
+.hoop-hub-button .icon{
     position: absolute;
     top: 22.5%; 
     left: 2.5%; 
 }
 
-.user-account-button {
+.user-account-button .icon{
     position: absolute;
     top: 22.5%; 
     right: 2.5%; 
 }
 
-.user-account-button li {
+.user-account-button .icon li {
     margin-right: 0;
 }
 
@@ -321,32 +321,24 @@ nav ul li a img {
 }
 
 @media (max-width: 768px) {
-    /* Hide the regular navbar links */
-    nav ul {
+    /* Hide icons */
+    .hoop-hub-button .icon,
+    .user-account-button .icon {
         display: none;
-        flex-direction: column;
-        align-items: center;
-        width: 100%;
-        background-color: var(--secondary-color);
-        position: absolute;
-        top: 60px; /* Adjust based on header height */
-        left: 0;
     }
 
-    /* Show the hamburger menu */
-    .hamburger {
-        display: block;
+    /* Show text labels */
+    .hoop-hub-button .text,
+    .user-account-button .text {
+        display: inline-block;
     }
 
-    /* Show the navbar links when the "active" class is added */
-    nav ul.active {
-        display: flex;
-    }
-
-    /* Adjust logo and profile button positioning */
-    .hoop-hub-button, .user-account-button {
-        position: static;
-        margin: 10px 0;
+    /* Adjust styling for text labels */
+    .hoop-hub-button .text,
+    .user-account-button .text {
+        font-size: 1rem; /* Adjust font size as needed */
+        font-weight: bold;
+        color: var(--accent-color);
     }
 }
 /*  REMOVING FOR NOW
