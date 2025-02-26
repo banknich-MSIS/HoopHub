@@ -354,7 +354,7 @@ nav ul li a img {
     .hamburger {
         display: block;
         position: absolute;
-        left: 5%;
+        left: 2%;
         top: 50%;
         transform: translateY(-50%);
     }
@@ -390,7 +390,6 @@ nav ul li a img {
         align-items: center;
         justify-content: space-between;
         width: 100%;
-        padding: 0 10px;
     }
 
     .logo img {
