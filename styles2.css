@@ -262,19 +262,19 @@ header {
     width: 100%;
 }
 
-.hoopHubBtn {
+.hoop-hub-button {
     position: absolute;
     top: 2%; /* Changed from 20px to percentage for responsiveness */
     left: 2%; /* Changed from 20px to percentage for responsiveness */
 }
 
-.userAccountBtn {
+.user-account-button {
     position: absolute;
     top: 2%; /* Changed from 20px to percentage for responsiveness */
     right: 2%; /* Changed from 20px to percentage for responsiveness */
 }
 
-.userAccountBtn li {
+.user-account-button li {
     margin-right: 0;
 }
 
