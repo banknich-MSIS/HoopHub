@@ -415,6 +415,7 @@ nav ul li a img {
 
 .values, .values p{
     text-align: center;
+    margin: 3%;
 }
 
 .team-display h2{
@@ -423,7 +424,7 @@ nav ul li a img {
 
 .team-display, .team-display p{
     text-align: center;
-    margin: 3% auto;
+    margin: 3%;
 
 }
 
