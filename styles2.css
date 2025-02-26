@@ -52,7 +52,6 @@ img, video, iframe, table, div, section, header, footer {
 }
 
 footer {
-    padding: 10px;
     background-image: url(Images/hardwoodFooter.png);
     background-size: contain;
     color: #000000;

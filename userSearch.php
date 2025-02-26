@@ -113,7 +113,7 @@ mysqli_close($con);
     </header>
 
 <!-- Form for searching users and applying filters -->
-<main id="main-content">
+<main id="main-content" class="main-content">
     <h1>Connect with players and trainers!</h1>
 
     <form method="POST">
