@@ -14,6 +14,7 @@
 
 /*////////////////////////////////// GENERAL STYLES /////////////////////////////////////////*/
 
+
 body, html {
     height: 100%;
     width: 100%;
@@ -140,18 +141,20 @@ footer {
 .home-intro{
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap:8%;
     padding: 5%;
+    margin-left: 5%;
 }
 
 .home-intro img{
-    width: 40%;
-    max-width: 400px;
+    width: 45%;
+    max-width: 500px;
     height: auto;
 }
 
 .home-text-container{
-    width: 50%;
+    width: 45%;
+    max-width: 500px;
 }
 
 .home-text h2{
@@ -208,14 +211,14 @@ footer {
 
 .task-icon {
     width: 100%; /* Changed from 250px to percentage for responsiveness */
-    max-width: 250px; /* Ensure it doesn't get too large */
+    max-width: 200px; /* Ensure it doesn't get too large */
     height: auto; /* Maintain aspect ratio */
     margin-bottom: 10px;
 }
 
 .taskSuggBtn {
     background-color: var(--primary-color);
-    font-size: 1.5rem; /* Changed from 24px to rem for responsiveness */
+    font-size: 1.25rem; /* Changed from 24px to rem for responsiveness */
     margin-top: 45px;
     color: var(--background-color);
     padding: 10px 20px;
