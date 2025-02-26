@@ -12,28 +12,28 @@ if (!isset($_SESSION['user'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Home</title>
-    <link rel="icon" type="image/x-icon" href="Images/HoopHubLogo.PNG">
+    <link rel="icon" type="image/x-icon" href="Images/Icons/hoopHubBallLogo.svg">
     <link href="styles2.css" rel="stylesheet">
 </head>
 <body>
     <header>
         <nav>
             <ul>
-                <li><a href="home.php" class="hoop-hub-button"><img src="Images/HoopHubLogo.PNG" alt="HoopHub Logo"></a></li>
+                <li><a href="home.php" class="hoop-hub-button"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo"></a></li>
                 <li><a href="courtSearch.php">Find Courts</a></li>
                 <li><a href="home.php">Community</a></li>
                 <li><a href="userSearch.php">User Search</a></li>
                 <li><a href="aboutUs.php">About Us</a></li>
                 <li><a href="gameInvite.php">Game Invite</a></li>
                 <li><a href="friendsList.php">Friends List</a></li>
-                <li><a href="myProfile.php" class="user-account-button"><img src="Images/profileIcon.svg" alt="Profile Icon"></a></li>
+                <li><a href="myProfile.php" class="user-account-button"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></a></li>
             </ul>
         </nav>
     </header>
 
     <main class="main-content">
         <section class="home-intro" id="section1">
-            <img src="Images/hhlogo.png" alt="Logo with text">
+            <img src="Images/Icons/hhlogo.png" alt="Logo with text">
             <div class="home-text-container">
                 <h2 class="home-text">
                     Find local courts, connect with players, and take your basketball experience to the next level!
@@ -44,15 +44,15 @@ if (!isset($_SESSION['user'])) {
         <!-- Additional sections for future pages -->
         <section class="taskSuggestions" id="section2">
     <div class="task-item">
-        <img src="Images/pingIcon.svg" class="task-icon">
+        <img src="Images/Icons/pingIcon.svg" class="task-icon">
         <button class="taskSuggBtn" onclick="location.href='courtSearch.php'">Find Courts Near You &rarr;</button>
     </div>
     <div class="task-item">
-        <img src="Images/connectIcon.svg" class="task-icon">
+        <img src="Images/Icons/connectIcon.svg" class="task-icon">
         <button class="taskSuggBtn" onclick="location.href='userSearch.php'">Connect With Others &rarr;</button>
     </div>
     <div class="task-item">
-        <img src="Images/statsIcon.svg" class="task-icon">
+        <img src="Images/Icons/statsIcon.svg" class="task-icon">
         <button class="taskSuggBtn" onclick="location.href='newStat.php'">Record Game Stats &rarr;</button>
     </div>
 </section>
