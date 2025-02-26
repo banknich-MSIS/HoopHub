@@ -72,7 +72,7 @@ With a commitment to solving real-world challenges, Josh brings a creative and c
 This project represents an opportunity for him to help enhance the basketball experience while strengthening connections within the community.</p>
                 </div>
                 <div class="profile">
-                    <img src="Images/ethan_photo.jpg" alt="Team Member 3">
+                    <img src="Images/ethan_photo.png" alt="Team Member 3">
                     <h3>Ethan Butler</h3>
                     <p>Indiana University Informatics Student</p>
                     <p>Ethan Butler is a senior at Indiana University majoring in Informatics. Ethan has many passions, one of them being the sport of basketball because it instills competitiveness and helps build social ocnnections through it's players. 
@@ -80,7 +80,7 @@ This project represents an opportunity for him to help enhance the basketball ex
     This project represents an opportunity for him to address a real-world challenge for basketball players everywhere, while fostering stronger connections within the community.</p>
                 </div>
                 <div class="profile">
-                    <img src="Images/Square linked in photo.jpg" alt="Team Member 4" width="300" height="300">
+                    <img src="Images/Square linked in photo.jpg" alt="Team Member 4">
                     <h3>Banks Nicholson</h3>
                     <p>Indiana University Informatics Student</p>
                     <p>Banks is a Senior at the Luddy school studying Informatics with a Business minor. When given the oppourtunity to develop and create apps, sites, or other
