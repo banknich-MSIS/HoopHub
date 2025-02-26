@@ -65,7 +65,8 @@ footer {
     display: flex;
     justify-content: flex-start;
     flex-wrap: wrap;
-    margin-left: 5%; /* Changed from 80px to percentage for responsiveness */
+    margin-left: 3%; /* Changed from 80px to percentage for responsiveness */
+    max-width: 60%;
 }
 
 .footer-column {
