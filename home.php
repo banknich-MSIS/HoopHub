@@ -23,13 +23,8 @@ if (!isset($_SESSION['user'])) {
             <!-- Hamburger Menu Icon -->
             <div class="hamburger" onclick="toggleNav()">☰</div>
             
-            <!-- HoopHub Logo -->
-            <div class="logo">
-                <img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo">
-            </div>
-            
             <!-- HoopHub Text (Centered) -->
-            <div class="hoop-hub-text">Hoop Hub</div>
+            <div class="hoop-hub-text"><a href="home.php">Hoop Hub</a></div>
             
             <!-- User Icon -->
             <div class="user-icon">
