@@ -264,14 +264,14 @@ header {
 
 .hoop-hub-button {
     position: absolute;
-    top: 2%; /* Changed from 20px to percentage for responsiveness */
-    left: 2%; /* Changed from 20px to percentage for responsiveness */
+    top: 2.5%; /* Changed from 20px to percentage for responsiveness */
+    left: 2.5%; /* Changed from 20px to percentage for responsiveness */
 }
 
 .user-account-button {
     position: absolute;
-    top: 2%; /* Changed from 20px to percentage for responsiveness */
-    right: 2%; /* Changed from 20px to percentage for responsiveness */
+    top: 2.5%; /* Changed from 20px to percentage for responsiveness */
+    right: 2.5%; /* Changed from 20px to percentage for responsiveness */
 }
 
 .user-account-button li {
@@ -295,8 +295,8 @@ nav ul li a {
 }
 
 nav ul li a img {
-    width: 40px;
-    height: 40px;
+    width: 4%;
+    height: auto;
 }
 
 /* Media Queries for Navbar */
