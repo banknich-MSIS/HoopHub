@@ -273,7 +273,6 @@ mysqli_close($con);
                 <p>No sent invites.</p>
             <?php endif; ?>
         </div>
-        <div class="banner"></div>
             </div>
     </main>
 
@@ -304,6 +303,7 @@ mysqli_close($con);
     </script>
 
     <footer>
+    <div class="banner"></div>
     <div class="footer-content">
         <div class="footer-column">
             <h3>Company</h3>

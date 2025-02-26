@@ -50,9 +50,9 @@ if (!isset($_SESSION['user'])) {
 
         <section class="blank-section" id="section3"></section>
         <section class="blank-section" id="section4"></section>
-        <div class="banner"></div>
     </main>
     <footer>
+    <div class="banner"></div>
     <div class="footer-content">
         <div class="footer-column">
             <h3>Company</h3>

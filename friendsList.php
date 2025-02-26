@@ -143,7 +143,6 @@ mysqli_close($con);
             <?php endif; ?>
             </div>
     </div>
-    <div class="banner"></div>
 </main>
 
 <!-- This is the popup if you try to remove a friend -->
@@ -176,6 +175,7 @@ mysqli_close($con);
 </script>
 
     <footer>
+    <div class="banner"></div>
     <div class="footer-content">
         <div class="footer-column">
             <h3>Company</h3>

@@ -93,10 +93,10 @@ This project represents an opportunity for him to help enhance the basketball ex
                     </p>
                 </div>
             </div>
-        </section>
-        <div class="banner"></div>
+</section>
     </main>
     <footer>
+    <div class="banner"></div>
     <div class="footer-content">
         <div class="footer-column">
             <h3>Company</h3>

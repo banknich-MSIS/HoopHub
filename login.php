@@ -60,7 +60,6 @@ $conn->close();
         </div>
         <a href="signUp.php">Sign Up</a>
     </div>
-    <div class="banner"></div>
     </main>
     <footer>
     <div class="banner"></div>

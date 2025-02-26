@@ -116,9 +116,9 @@ mysqli_close($con);
     <div id="map">
         <button class="add-court-btn" onclick="location.href='addCourt.php'">+ Add a Court</button>
     </div>
-    <div class="banner"></div>
 </main>
     <footer>
+    <div class="banner"></div>
     <div class="footer-content">
         <div class="footer-column">
             <h3>Company</h3>

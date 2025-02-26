@@ -287,7 +287,6 @@ mysqli_close($con);
                 <p>No sent requests.</p>
             <?php endif; ?>
         </div>
-        <div class="banner"></div>
     </main>
 
     <!-- Confirmation Popup for Deleting Training Requests -->
@@ -317,6 +316,7 @@ mysqli_close($con);
     </script>
 
 <footer>
+<div class="banner"></div>
     <div class="footer-content">
         <div class="footer-column">
             <h3>Company</h3>

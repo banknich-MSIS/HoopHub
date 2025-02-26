@@ -81,9 +81,9 @@ mysqli_close($con);
             </form>
         </div>
     </section>
-    <div class="banner"></div>
 </main>
 <footer>
+<div class="banner"></div>
     <div class="footer-content">
         <div class="footer-column">
             <h3>Company</h3>

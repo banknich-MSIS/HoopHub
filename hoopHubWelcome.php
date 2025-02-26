@@ -52,9 +52,9 @@ if (!isset($_SESSION['user'])) {
             <p>Basketball is more than just a game—it's a way to connect, build relationships, and stay active. But finding the right court, meeting other players, and organizing games shouldn’t be a challenge. That’s where Hoop Hub comes in.</p>
             <p>Whether you're looking for a casual pick-up game, a competitive match, or a coach to help you improve your skills, Hoop Hub connects you with the resources you need. From discovering nearby courts to organizing games, we’re making basketball more accessible and helping players like you connect.</p>
         </section>
-        <div class="banner"></div>
     </main>
     <footer>
+    <div class="banner"></div>
     <div class="footer-content">
         <div class="footer-column">
             <h3>Company</h3>

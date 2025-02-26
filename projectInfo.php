@@ -59,8 +59,8 @@ Whether it’s pick-up games, local leagues, or simply shooting hoops, basketbal
                     experience the convenience and excitement of a well-organized basketball community.</p>
         </section>
     </main>
-    <div class="banner"></div>
     <footer>
+    <div class="banner"></div>
     <div class="footer-content">
         <div class="footer-column">
             <h3>Company</h3>
