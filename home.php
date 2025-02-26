@@ -48,7 +48,7 @@ if (!isset($_SESSION['user'])) {
             <li><a href="friendsList.php">Friends List</a></li>
             <li>
                 <a href="myProfile.php" class="user-account-button">
-                    <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
+                    <span class="icon"><a href="myProfile.php"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></a></span>
                 </a>
             </li>
         </ul>
