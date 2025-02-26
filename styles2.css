@@ -392,11 +392,6 @@ nav ul li a img {
         width: 100%;
     }
 
-    .logo img {
-        width: 65%;
-        height: auto;
-    }
-
     .hoop-hub-text {
         font-size: 1.5rem; /* Adjust font size as needed */
         font-weight: bold;
@@ -419,7 +414,7 @@ nav ul li a img {
     }
 
     .user-icon img {
-        width: 40px; /* Adjust size as needed */
+        width: 65%;
         height: auto;
     }
 }
