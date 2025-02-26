@@ -238,9 +238,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             </form>
         </div>
     </section>
+    <div class="banner"></div>
 </main>
 
-<div class="banner"></div>
     <footer>
     <div class="footer-content">
         <div class="footer-column">

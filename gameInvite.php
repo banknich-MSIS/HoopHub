@@ -272,6 +272,7 @@ mysqli_close($con);
                 <p>No sent invites.</p>
             <?php endif; ?>
         </div>
+        <div class="banner"></div>
     </main>
 
     <!-- Confirmation Popup for Deleting Game Invites -->
@@ -300,7 +301,6 @@ mysqli_close($con);
         });
     </script>
 
-<div class="banner"></div>
     <footer>
     <div class="footer-content">
         <div class="footer-column">

@@ -99,8 +99,8 @@ This project represents an opportunity for him to help enhance the basketball ex
                 </div>
             </div>
         </section>
+        <div class="banner"></div>
     </main>
-    <div class="banner"></div>
     <footer>
     <div class="footer-content">
         <div class="footer-column">

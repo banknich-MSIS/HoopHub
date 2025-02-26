@@ -73,9 +73,8 @@ if (!isset($_SESSION['user'])) {
             </h2>
         </div>
 </div>
-
-    </main>
 <div class="banner"></div>
+    </main>
     <footer>
     <div class="footer-content">
         <div class="footer-column">

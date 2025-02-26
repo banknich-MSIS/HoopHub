@@ -338,9 +338,9 @@ mysqli_stmt_close($stmt);
     <?php endif; ?>
 
 </div>
-
-                </main>
 <div class="banner"></div>
+                </main>
+
     <footer>
     <div class="footer-content">
         <div class="footer-column">

@@ -52,9 +52,45 @@ if (!isset($_SESSION['user'])) {
             <p>Basketball is more than just a game—it's a way to connect, build relationships, and stay active. But finding the right court, meeting other players, and organizing games shouldn’t be a challenge. That’s where Hoop Hub comes in.</p>
             <p>Whether you're looking for a casual pick-up game, a competitive match, or a coach to help you improve your skills, Hoop Hub connects you with the resources you need. From discovering nearby courts to organizing games, we’re making basketball more accessible and helping players like you connect.</p>
         </section>
+        <div class="banner"></div>
     </main>
-    <footer> 
-        <p>© 2024 Hoop Hub</p>
-    </footer>
+    <footer>
+    <div class="footer-content">
+        <div class="footer-column">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="aboutUs.php">About Us</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Partnerships</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Social</h3>
+            <ul>
+                <li><a href="#">Twitter</a></li>
+                <li><a href="#">Facebook</a></li>
+                <li><a href="#">Instagram</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Resources</h3>
+            <ul>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">FAQ's</a></li>
+                <li><a href="#">Support</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Legal</h3>
+            <ul>
+                <li><a href="#">Terms</a></li>
+                <li><a href="#">Privacy</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
+    </div>
+</footer>
 </body>
 </html>

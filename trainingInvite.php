@@ -287,6 +287,7 @@ mysqli_close($con);
                 <p>No sent requests.</p>
             <?php endif; ?>
         </div>
+        <div class="banner"></div>
     </main>
 
     <!-- Confirmation Popup for Deleting Training Requests -->
@@ -315,8 +316,43 @@ mysqli_close($con);
         });
     </script>
 
-    <footer>
-        <p>&copy; 2024 Hoop Hub</p>
-    </footer>
+<footer>
+    <div class="footer-content">
+        <div class="footer-column">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="aboutUs.php">About Us</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Partnerships</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Social</h3>
+            <ul>
+                <li><a href="#">Twitter</a></li>
+                <li><a href="#">Facebook</a></li>
+                <li><a href="#">Instagram</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Resources</h3>
+            <ul>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">FAQ's</a></li>
+                <li><a href="#">Support</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Legal</h3>
+            <ul>
+                <li><a href="#">Terms</a></li>
+                <li><a href="#">Privacy</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
+    </div>
+</footer>
 </body>
 </html>

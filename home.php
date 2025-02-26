@@ -71,8 +71,8 @@ if (!isset($_SESSION['user'])) {
 
         <section class="blank-section" id="section3"></section>
         <section class="blank-section" id="section4"></section>
-    </main>
     <div class="banner"></div>
+    </main>
     <footer>
     <div class="footer-content">
         <div class="footer-column">

@@ -283,8 +283,8 @@ mysqli_close($con);
     <?php endif; ?>
 
 </div>
-                </main>
 <div class="banner"></div>
+                </main>
     <footer>
     <div class="footer-content">
         <div class="footer-column">
