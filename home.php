@@ -39,14 +39,23 @@ if (!isset($_SESSION['user'])) {
         
         <!-- Navbar Links -->
         <ul id="nav-links">
-            <li><a href="home.php">Home</a></li>
+        <li>
+                <a href="home.php" class="hoop-hub-button">
+                    <span class="icon"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo"></span>
+                    <span class="text">Home</span>
+                </a>
+            </li>
             <li><a href="courtSearch.php">Find Courts</a></li>
             <li><a href="home.php">Community</a></li>
             <li><a href="userSearch.php">User Search</a></li>
             <li><a href="aboutUs.php">About Us</a></li>
             <li><a href="gameInvite.php">Game Invite</a></li>
             <li><a href="friendsList.php">Friends List</a></li>
-            <li><a href="myProfile.php">Account</a></li>
+            <li>
+                <a href="myProfile.php" class="user-account-button">
+                    <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
+                </a>
+            </li>
         </ul>
     </nav>
 </header>
