@@ -409,6 +409,16 @@ nav ul li a img {
 }
 
 /*////////////////////////////////// ABOUT US PAGE /////////////////////////////////////////*/
+.values, .values h2, .values p{
+    text-align: center;
+}
+
+
+.team-display, .team-display h2, .team-display p{
+    text-align: center;
+
+}
+
 .team-profiles{
     display: flex;
     flex-wrap: wrap;

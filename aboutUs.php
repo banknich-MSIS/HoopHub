@@ -42,7 +42,7 @@ if (!isset($_SESSION['user'])) {
         </nav>
     </header>
     <main class="main-content">
-    <section>
+    <section class="values">
             <h2>Our Values</h2>
             <p>At Hoop Hub, we believe in the power of basketball to bring people together, foster community, and promote a healthy, active lifestyle. Our mission is to enhance the entire process of 
                 coordinating basketball games, making it easier for players, coaches, and enthusiasts to connect and engage in the sport they love. We value community, striving to create a platform 
@@ -51,7 +51,7 @@ if (!isset($_SESSION['user'])) {
                  coordination and communication tools that simplify the logistics of organizing games. At Hoop Hub, we are passionate about empowerment, giving our users the resources and opportunities 
                  to grow, compete, and enjoy the game of basketball to its fullest. Join us in building a vibrant, connected basketball community where every game is just a click away.</p>
         </section>
-        <section>
+        <section class="team-display">
             <h2>Meet the Team</h2>
             <div class="team-profiles">
                 <div class="profile">
