@@ -36,8 +36,9 @@ img, video, iframe, table, div, section, header, footer {
 
 .main-content {
     flex: 1;
-    /*   min-height: calc(100vh - 150px);   */
+    /*   min-height: calc(100vh - 150px);  
     min-height: 100vh;
+    */
     border:solid 2px blue;
 }
 
