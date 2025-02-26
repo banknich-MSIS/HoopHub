@@ -263,13 +263,20 @@ header {
     position: relative;
 }
 
+.hoop-hub-button .text,
+.user-account-button .text {
+    display: none; /* Hide text labels by default */
+}
+
 .hoop-hub-button .icon{
+    display: inline-block; /*show icons by default*/
     position: absolute;
     top: 22.5%; 
     left: 2.5%; 
 }
 
 .user-account-button .icon{
+    display: inline-block;  /*show icons by default*/
     position: absolute;
     top: 22.5%; 
     right: 2.5%; 
