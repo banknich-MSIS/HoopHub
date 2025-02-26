@@ -423,6 +423,7 @@ nav ul li a img {
 
 .team-display, .team-display p{
     text-align: center;
+    margin: 3% auto;
 
 }
 
@@ -446,7 +447,7 @@ nav ul li a img {
     width: 100%;
     height: auto;
     max-width: 80%;
-    border-radius: 25%;
+    border-radius: 10px;
     margin-bottom: 3%;
 }
 
