@@ -177,7 +177,8 @@ mysqli_close($con);
         </nav>
     </header>
 
-    <main id="game-invite-page" class="main-content">
+    <main class="main-content">
+        <div class="game-invite-page">
         <h1>Game Invites</h1>
         <?php echo $message; ?>
         <!-- Game Invite Form -->
@@ -273,6 +274,7 @@ mysqli_close($con);
             <?php endif; ?>
         </div>
         <div class="banner"></div>
+            </div>
     </main>
 
     <!-- Confirmation Popup for Deleting Game Invites -->

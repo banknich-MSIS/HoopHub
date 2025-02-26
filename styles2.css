@@ -880,7 +880,7 @@ nav ul li a img {
 
 /*////////////////////////////////// GAME INVITE PAGE /////////////////////////////////////////*/
 
-#game-invite-page {
+.game-invite-page {
     width: 90%; /* Changed from 70% to percentage for responsiveness */
     max-width: 800px; /* Ensure it doesn't get too wide */
     margin: 40px auto;
@@ -891,7 +891,7 @@ nav ul li a img {
 }
 
 /* Section titles */
-#game-invite-page h1, #game-invite-page h2 {
+.game-invite-page h1, .game-invite-page h2 {
     text-align: center;
     color: var(--primary-color);
 }
