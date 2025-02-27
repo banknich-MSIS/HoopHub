@@ -39,7 +39,7 @@
                 </a>
             </li>
             <li><a href="courtSearch.php">Find Courts</a></li>
-            <li><a href="home.php">Community</a></li>
+            <li><a href="community.php">Community</a></li>
             <li><a href="userSearch.php">User Search</a></li>
             <li><a href="gameInvite.php">Game Invite</a></li>
             <li><a href="friendsList.php">Friends List</a></li>
