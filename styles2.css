@@ -890,8 +890,8 @@ nav ul li a img {
 /*              /////////////   REVIEWS SECTION - COURT DETAILS    /////////////            */
 
 .reviews-section {
-    margin-top: 3%;
-    padding: 2%;
+    margin-top: 1%;
+    padding: 1%;
     background-color: var(--accent-color);
     box-sizing: border-box;
     text-align: center;
@@ -929,7 +929,7 @@ nav ul li a img {
 
 .review-box {
     flex: 1 1 calc(33.33% - 20px);
-    padding: 3%;
+    padding: 2%;
     border: 1px solid var(--accent-color2);
     border-radius: 5px;
     background: var(--background-color);
