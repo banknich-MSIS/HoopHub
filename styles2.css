@@ -1887,6 +1887,17 @@ nav ul li a img {
     background-color: #0056b3;
 }
 
+.add-stats-button{
+    padding: 15px 30px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 200px;
+    text-align: center;
+}
+
 .add-stats-form-container h2 {
     font-size: 1.5rem; /* Changed from 24px to rem for responsiveness */
 }

@@ -194,8 +194,8 @@ mysqli_close($con);
 
     <!-- Player Stats Section -->
     <?php if ($user["userTypeID"] == 1): ?>
-    <div class="player-stats" style="color: white;">
-        <h2 style="color: white;">Player Stats</h2>
+    <div class="player-stats">
+        <h2>Player Stats</h2>
         <p><strong>Total Games Played:</strong> <?php echo $stats['totalGames']; ?></p>
         <p><strong>Total Points:</strong> <?php echo $stats['totalPoints']; ?> | <strong>Average Points:</strong> <?php echo number_format($stats['avgPoints'], 1); ?></p>
         <p><strong>Total Rebounds:</strong> <?php echo $stats['totalRebounds']; ?> | <strong>Average Rebounds:</strong> <?php echo number_format($stats['avgRebounds'], 1); ?></p>
@@ -210,7 +210,7 @@ mysqli_close($con);
     <!-- Add Stats Button -->
     <div class="profile-actions" style="margin-top: 20px;">
         <form method="POST" action="addStats.php">
-            <button type="submit" name="action" value="addStats" class="add-stats-btn" style="padding: 15px 30px; background-color: #007BFF; color: white; border: none; border-radius: 5px; cursor: pointer; width: 200px; text-align: center;">Add Game Stats</button>
+            <button type="submit" name="action" value="addStats" class="add-stats-btn">Add Game Stats</button>
         </form>
     </div>
 
