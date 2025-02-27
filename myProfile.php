@@ -331,8 +331,8 @@ mysqli_close($con);
 
 </div>
                 </main>
-    <footer id="profile-page-footer">
-    <div class="banner"></div>
+    <footer>
+    <div class="banner"id="profile-page-footer"></div>
     <div class="footer-content">
         <div class="footer-column">
             <h3>Company</h3>
