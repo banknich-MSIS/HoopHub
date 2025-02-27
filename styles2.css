@@ -671,6 +671,10 @@ nav ul li a img {
     
 }
 
+.custom-popup, .custom-popup * {
+    max-width: none !important; /* Override max-width for popup and its children */
+}
+
 /* Custom Leaflet Popup Styling */
 .custom-popup {
     background-color: #ffffff; /* Background color */
