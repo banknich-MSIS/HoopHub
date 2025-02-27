@@ -177,7 +177,7 @@ function calculateAge($dob) {
     return $age->y;
 }
 
-// Example usage
+// Calculate the age
 $age = calculateAge($user["dateOfBirth"] ?? "N/A");
 ?>
 
