@@ -1281,8 +1281,8 @@ nav ul li a img {
 }
 
 .court-banner {
-    height: 30%; /* Banner takes up 30% of the square */
-    padding: 5%;
+    height: 25%; /* Banner takes up 30% of the square */
+    padding: 3%;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
