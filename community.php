@@ -73,16 +73,103 @@
     </nav>
 </header>
 
-   <main class="main-content"> 
-    <div>
-        <img src="Images\hhlogo.png" alt="logo with text">
-        <div class="home_text_container">
-            <h2 class="home_text">
-                Find local courts, connect with players, and take your basketball experience to the next level!
-            </h2>
+<main class="main-content">
+    <!-- Events Near You Section -->
+    <section class="events-section">
+        <h1>Events Near You</h1>
+        <div class="events-container">
+            <?php
+            // Fetch the top 3 events near the user
+            $eventsQuery = "
+                SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, l.name AS locationName, l.addressID
+                FROM Event e
+                JOIN Location l ON e.locationID = l.locationID
+                ORDER BY e.eventDate ASC
+                LIMIT 3;
+            ";
+            $eventsResult = mysqli_query($con, $eventsQuery);
+            $events = mysqli_fetch_all($eventsResult, MYSQLI_ASSOC);
+
+            foreach ($events as $event):
+                $eventDate = date("F j, Y", strtotime($event['eventDate']));
+                $eventTime = date("g:i A", strtotime($event['eventTime']));
+            ?>
+                <div class="event-card">
+                    <img src="Images/Events/eventPlaceholder.jpg" alt="Event Image" class="event-image">
+                    <div class="event-details">
+                        <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
+                        <p><?php echo htmlspecialchars("$eventDate at $eventTime"); ?></p>
+                    </div>
+                </div>
+            <?php endforeach; ?>
         </div>
-</div>
-    </main>
+        <a href="events.php" class="see-more-button">See More Events</a>
+    </section>
+
+    <!-- Connect with Trainers and Teams Section -->
+    <section class="trainers-section">
+        <div class="trainers-text">
+            <h1>Connect with Trainers and Teams</h1>
+        </div>
+        <div class="trainers-container">
+            <?php
+            // Fetch 2-3 trainers or teams
+            $trainersQuery = "
+                SELECT u.userID, u.firstName, u.lastName, u.profilePicture
+                FROM User u
+                WHERE u.userTypeID = 2 -- Assuming userTypeID 2 is for trainers
+                LIMIT 3;
+            ";
+            $trainersResult = mysqli_query($con, $trainersQuery);
+            $trainers = mysqli_fetch_all($trainersResult, MYSQLI_ASSOC);
+
+            foreach ($trainers as $trainer):
+            ?>
+                <div class="trainer-card">
+                    <img src="<?php echo htmlspecialchars($trainer['profilePicture'] ?? 'Images/Icons/profileIcon.svg'); ?>" alt="Profile Picture" class="trainer-image">
+                    <div class="trainer-details">
+                        <h2><?php echo htmlspecialchars($trainer['firstName'] . ' ' . $trainer['lastName']); ?></h2>
+                    </div>
+                    <a href="viewProfile.php?userID=<?php echo $trainer['userID']; ?>" class="trainer-arrow">&#8594;</a>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </section>
+
+    <!-- Busy Courts Near You Section -->
+    <section class="courts-section">
+        <h1>Busy Courts Near You</h1>
+        <div class="courts-grid">
+            <?php
+            // Fetch the top 4 courts with the most players
+            $courtsQuery = "
+                SELECT c.courtID, c.name, a.street, a.city, a.state, a.zip, COUNT(ap.userID) AS playerCount
+                FROM Court c
+                JOIN Address a ON c.addressID = a.addressID
+                LEFT JOIN ActivePlayers ap ON c.courtID = ap.courtID
+                GROUP BY c.courtID
+                ORDER BY playerCount DESC
+                LIMIT 4;
+            ";
+            $courtsResult = mysqli_query($con, $courtsQuery);
+            $courts = mysqli_fetch_all($courtsResult, MYSQLI_ASSOC);
+
+            foreach ($courts as $court):
+                $fullAddress = htmlspecialchars("{$court['street']}, {$court['city']}, {$court['state']} {$court['zip']}");
+            ?>
+                <div class="court-card">
+                    <img src="Images/Courts/courtPlaceholder.jpg" alt="Court Image" class="court-image">
+                    <div class="court-banner">
+                        <h2><?php echo htmlspecialchars($court['name']); ?></h2>
+                        <p><?php echo $fullAddress; ?></p>
+                        <p><strong>Players:</strong> <?php echo $court['playerCount']; ?></p>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+        <a href="courtSearch.php" class="see-more-button">See More Courts</a>
+    </section>
+</main>
     <footer>
     <div class="banner"></div>
     <div class="footer-content">
