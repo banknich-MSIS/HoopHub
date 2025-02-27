@@ -160,6 +160,25 @@ if ($user["userTypeID"] == 2) {
     $averageRating = number_format($ratingData["avgRating"] ?? 0, 1);
     mysqli_stmt_close($stmt);
 }
+// age for viewing profile
+function calculateAge($dob) {
+    if (empty($dob) || $dob === "N/A") {
+        return "N/A";
+    }
+
+    // Create DateTime objects for DOB and today's date
+    $dobDate = new DateTime($dob);
+    $today = new DateTime();
+
+    // Calculate the difference
+    $age = $today->diff($dobDate);
+
+    // Return the years part of the difference
+    return $age->y;
+}
+
+// Example usage
+$age = calculateAge($user["dateOfBirth"] ?? "N/A");
 ?>
 
 <!DOCTYPE html>
@@ -260,7 +279,7 @@ if ($user["userTypeID"] == 2) {
             <h2>Info</h2>
             <p><strong>First Name:</strong> <span><?php echo htmlspecialchars($user["firstName"] ?? "N/A"); ?></span></p>
             <p><strong>Last Name:</strong> <span><?php echo htmlspecialchars($user["lastName"] ?? "N/A"); ?></span></p>
-            <p><strong>Date of Birth:</strong> <span><?php echo htmlspecialchars($user["dateOfBirth"] ?? "N/A"); ?></span></p>
+            <p><strong>Age:</strong> <span><?php echo htmlspecialchars($age); ?></span></p>
         </div>
     </div>
 
