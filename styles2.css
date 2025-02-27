@@ -1588,7 +1588,12 @@ nav ul li a img {
 }
 
 .player-stats{
-    
+    background: var(--background-color);
+    color: var(--primary-color);
+    border: 1.5px solid var(--accent-color);
+    border-radius: 10px;
+    padding: 2%;
+    margin-top: 2%;
 }
 
 .profile-actions form {
