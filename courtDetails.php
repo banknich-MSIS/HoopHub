@@ -271,7 +271,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     getCoordinates("<?php echo htmlspecialchars($court['full_address']); ?>", function(lat, lon) {
-        L.marker([lat, lon], { icon: customIcon }).addTo(map).bindPopup("<b><?php echo htmlspecialchars($court['name']); ?></b>").openPopup();
+        L.marker([lat, lon], { icon: customIcon }).addTo(map);
         map.setView([lat, lon], 16);
     });
 });
