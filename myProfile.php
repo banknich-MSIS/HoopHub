@@ -237,6 +237,11 @@ mysqli_close($con);
             <button type="submit" name="action" value="addStats" class="add-stats-button">Add Game Stats</button>
         </form>
     </div>
+    <div class="profile-actions" style="margin-top: 20px;">
+        <form method="POST" action="logout.php">
+            <button type="submit" name="action" value="logout" class="logout-button">Logout</button>
+        </form>
+    </div>
 
 
     <!-- Trainer Section (Only Visible If User is a Trainer) -->
