@@ -690,16 +690,16 @@ nav ul li a img {
 }
 
 .custom-popup p {
-    margin: 0; /* Remove default margin */
-    font-size: 14px; /* Smaller font for address */
-    color: #666666; /* Lighter text color */
+    margin: 0; 
+    font-size: 14px; 
+    color: #666666;
 }
 
 .custom-popup a {
-    color: #007bff; /* Link color */
-    text-decoration: none; /* Remove underline */
-    font-weight: bold; /* Bold text for the link */
-    margin-top: 10px; /* Spacing above the link */
+    color: var(--accent-color);
+    text-decoration: none; 
+    font-weight: bold;
+    margin-top: 10px; 
 }
 
 .custom-popup a:hover {
