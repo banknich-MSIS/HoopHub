@@ -61,8 +61,7 @@ if (!$con) {
     </nav>
 </header>
 <main class="main-content">
-    <!-- Events Near You Section -->
-    <!-- Events Near You Section -->
+  <!-- Events Near You Section -->
 <section class="events-section">
     <h1>Events Near You</h1>
     <div class="events-carousel">
@@ -97,9 +96,16 @@ if (!$con) {
             </div>
         <?php endforeach; ?>
     </div>
+    <!-- Carousel Controls -->
     <div class="carousel-controls">
         <button class="carousel-prev" onclick="prevEvent()">&#10094;</button>
         <button class="carousel-next" onclick="nextEvent()">&#10095;</button>
+    </div>
+    <!-- Progress Bar -->
+    <div class="carousel-progress">
+        <?php for ($i = 0; $i < count($events); $i++): ?>
+            <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>" onclick="goToEvent(<?php echo $i; ?>)"></div>
+        <?php endfor; ?>
     </div>
     <a href="events.php" class="see-more-button">See More Events</a>
 </section>
@@ -236,15 +242,21 @@ if (!$con) {
         <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
     </div>
 </footer>
-
 <script>
     let currentEventIndex = 0;
     const eventCards = document.querySelectorAll('.event-card');
     const totalEvents = eventCards.length;
+    const progressDots = document.querySelectorAll('.progress-dot');
+    let autoSlideInterval;
 
     function showEvent(index) {
-        eventCards.forEach((card, i) => {
-            card.style.transform = `translateX(${100 * (i - index)}%)`;
+        // Update the carousel position
+        const offset = -100 * index;
+        document.querySelector('.events-carousel').style.transform = `translateX(${offset}%)`;
+
+        // Update the active progress dot
+        progressDots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === index);
         });
     }
 
@@ -258,8 +270,46 @@ if (!$con) {
         showEvent(currentEventIndex);
     }
 
-    // Initialize the first event
+    function goToEvent(index) {
+        currentEventIndex = index;
+        showEvent(currentEventIndex);
+    }
+
+    // Auto-cycle every 5 seconds
+    function startAutoSlide() {
+        autoSlideInterval = setInterval(nextEvent, 5000); // 5 seconds
+    }
+
+    // Stop auto-cycling when the user interacts with the carousel
+    function stopAutoSlide() {
+        clearInterval(autoSlideInterval);
+    }
+
+    // Initialize the carousel
     showEvent(currentEventIndex);
+    startAutoSlide();
+
+    // Add event listeners for manual navigation
+    document.querySelector('.carousel-prev').addEventListener('click', () => {
+        stopAutoSlide();
+        prevEvent();
+        startAutoSlide();
+    });
+
+    document.querySelector('.carousel-next').addEventListener('click', () => {
+        stopAutoSlide();
+        nextEvent();
+        startAutoSlide();
+    });
+
+    // Add event listeners for progress dots
+    progressDots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+            stopAutoSlide();
+            goToEvent(index);
+            startAutoSlide();
+        });
+    });
 </script>
 </body>
 </html>

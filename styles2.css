@@ -1223,7 +1223,6 @@ nav ul li a img {
 }
 
 /*////////////////////////////////// COMMUNITY PAGE /////////////////////////////////////////*/
-
 /* Events Section */
 .events-section {
     padding: 5%;
@@ -1294,6 +1293,7 @@ nav ul li a img {
     font-size: 1.8vw; /* Responsive font size */
 }
 
+/* Carousel Controls */
 .carousel-controls {
     position: absolute;
     top: 50%;
@@ -1319,6 +1319,27 @@ nav ul li a img {
 .carousel-prev:hover,
 .carousel-next:hover {
     background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Progress Bar */
+.carousel-progress {
+    display: flex;
+    justify-content: center;
+    margin-top: 2%;
+}
+
+.progress-dot {
+    width: 10px;
+    height: 10px;
+    background-color: #ccc;
+    border-radius: 50%;
+    margin: 0 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.progress-dot.active {
+    background-color: var(--accent-color);
 }
 
 .see-more-button {
