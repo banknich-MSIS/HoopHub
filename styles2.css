@@ -53,7 +53,7 @@ img, video, iframe, table, div, section, header, footer {
 
 .banner {
     height: 20px; /* Adjust the height as needed */
-    background-color: var(--secondary-color); 
+    background-color: var(--primary-color); 
     width: 100%;
 }
 
