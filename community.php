@@ -3,12 +3,13 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
+session_start();
+
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
 if (!$con) { 
     die("Couldn't connect to database: " . mysqli_connect_error()); 
 }
 ?>
-
 
 <!DOCTYPE html>
 <html lang="en">
@@ -59,7 +60,6 @@ if (!$con) {
         </ul>
     </nav>
 </header>
-
 <main class="main-content">
     <!-- Events Near You Section -->
     <section class="events-section">
@@ -68,9 +68,12 @@ if (!$con) {
             <?php
             // Fetch the top 3 events near the user
             $eventsQuery = "
-                SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, l.name AS locationName, l.addressID
+                SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
+                       CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress
                 FROM Event e
                 JOIN Location l ON e.locationID = l.locationID
+                JOIN Court c ON l.addressID = c.addressID
+                JOIN Address a ON c.addressID = a.addressID
                 ORDER BY e.eventDate ASC
                 LIMIT 3;
             ";
@@ -86,6 +89,8 @@ if (!$con) {
                     <div class="event-details">
                         <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
                         <p><?php echo htmlspecialchars("$eventDate at $eventTime"); ?></p>
+                        <p><?php echo htmlspecialchars($event['courtName']); ?></p>
+                        <p><?php echo htmlspecialchars($event['fullAddress']); ?></p>
                     </div>
                 </div>
             <?php endforeach; ?>
@@ -130,7 +135,8 @@ if (!$con) {
             <?php
             // Fetch the top 4 courts with the most players
             $courtsQuery = "
-                SELECT c.courtID, c.name, a.street, a.city, a.state, a.zip, COUNT(ap.userID) AS playerCount
+                SELECT c.courtID, c.name, a.street, a.city, a.state, a.zip, 
+                       COUNT(ap.userID) AS playerCount
                 FROM Court c
                 JOIN Address a ON c.addressID = a.addressID
                 LEFT JOIN ActivePlayers ap ON c.courtID = ap.courtID
@@ -143,6 +149,21 @@ if (!$con) {
 
             foreach ($courts as $court):
                 $fullAddress = htmlspecialchars("{$court['street']}, {$court['city']}, {$court['state']} {$court['zip']}");
+                $courtID = $court['courtID'];
+
+                // Check if the user is checked into this court
+                $isCheckedIn = false;
+                if (isset($_SESSION['userID'])) {
+                    $userID = $_SESSION['userID'];
+                    $checkQuery = "SELECT * FROM ActivePlayers WHERE userID = ? AND courtID = ?";
+                    $stmt = $con->prepare($checkQuery);
+                    $stmt->bind_param("ii", $userID, $courtID);
+                    $stmt->execute();
+                    $checkResult = $stmt->get_result();
+                    if ($checkResult->num_rows > 0) {
+                        $isCheckedIn = true;
+                    }
+                }
             ?>
                 <div class="court-card">
                     <img src="Images/Courts/courtPlaceholder.jpg" alt="Court Image" class="court-image">
@@ -150,6 +171,14 @@ if (!$con) {
                         <h2><?php echo htmlspecialchars($court['name']); ?></h2>
                         <p><?php echo $fullAddress; ?></p>
                         <p><strong>Players:</strong> <?php echo $court['playerCount']; ?></p>
+                        <?php if (isset($_SESSION['userID'])): ?>
+                            <form action="activePlayer.php" method="POST">
+                                <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
+                                <button type="submit" name="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>" class="check-btn">
+                                    <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
+                                </button>
+                            </form>
+                        <?php endif; ?>
                     </div>
                 </div>
             <?php endforeach; ?>
