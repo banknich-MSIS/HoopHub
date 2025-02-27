@@ -1196,9 +1196,8 @@ nav ul li a img {
 .events-container {
     display: flex;
     flex-direction: row; /* Horizontal layout */
+    flex-wrap: wrap;
     gap: 5%; /* Spacing between cards */
-    overflow-x: auto; /* Allow horizontal scrolling if needed */
-    padding-bottom: 2%; /* Add space for scrollbar */
 }
 
 .event-card {
