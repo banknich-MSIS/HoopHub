@@ -1188,11 +1188,38 @@ nav ul li a img {
 
 /*////////////////////////////////// COMMUNITY PAGE /////////////////////////////////////////*/
 
+.events-section{
+    
+}
 .events-container{
     display: flex;
     flex-direction: column;
 }
 .event-card{
+    text-align: center;
+    border: 1.5px solid var(--accent-color);
+}
+
+.trainer-section{
+
+}
+.trainer-container{
+    display: flex;
+    flex-direction: column;
+}
+.trainer-card{
+    text-align: center;
+    border: 1.5px solid var(--accent-color);
+}
+
+.courts-section{
+
+}
+.courts-grid{
+    display: flex;
+    flex-direction: column;
+}
+.court-card{
     text-align: center;
     border: 1.5px solid var(--accent-color);
 }
