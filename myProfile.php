@@ -188,7 +188,12 @@ mysqli_close($con);
             <h2><?php echo htmlspecialchars($user["userName"] ?? "Unknown User"); ?></h2>
             <h3><?php echo ($user["userTypeID"] == 1) ? "Player" : "Trainer"; ?></h3>
         </div>
-
+        <div class="profile-settings">
+        <a href="settings.php">
+            <img src="Images/Icons/settingsWheel.svg" alt="Settings" class="settings-icon">
+        </a>
+    </div>
+    </div>
     <!-- Add Favorite Courts Button -->
 
 

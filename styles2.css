@@ -1827,6 +1827,14 @@ nav ul li a img {
     border-bottom: none;
 }
 
+.settings-icon{
+    width: 5%;
+    height: auto;
+}
+
+.profile-settings{
+    
+}
 .profile-actions form {
     display: flex;
     gap: 10px;
