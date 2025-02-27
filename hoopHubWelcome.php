@@ -17,25 +17,45 @@ if (!isset($_SESSION['user'])) {
 </head>
 <body>
 
-    <header>
-        <nav>
-            <ul>
-                <li>
-                    <a href="home.php">
-                        <img src="Images\Icons\hoopHubBallLogo.svg" alt="HoopHub Logo">
-                    </a>
-                </li>
-                <li><a href="aboutUs.php">About Us</a></li>
-                <li><a href="projectInfo.php">About The Project</a></li>
-                <li><a href="home.php">Hoop Hub Home</a></li>
-                <li>
-                    <a href="viewProfile.php">
-                        <img src="Images/Icons/profileIcon.svg" alt="Profile Icon">
-                    </a>
-                </li>
-            </ul>
-        </nav>
-    </header>
+<header>
+    <nav>
+        <!-- Mobile-Specific Elements -->
+        <div class="mobile-nav">
+            <!-- Hamburger Menu Icon -->
+            <div class="hamburger" onclick="toggleNav()">☰</div>
+            
+            <!-- HoopHub Text (Centered) -->
+            <div class="hoop-hub-text">
+                <a href="home.php"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo">Hoop Hub</a>
+            </div>
+            
+            <!-- User Icon -->
+            <div class="user-icon">
+                <a href="myProfile.php"><img src="Images/Icons/profileIcon.svg" alt="User Icon"></a>
+            </div>
+        </div>
+        
+        <!-- Navbar Links -->
+        <ul id="nav-links">
+        <li>
+                <a href="home.php" class="hoop-hub-button">
+                    <span class="icon"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo"></span>
+                    <span class="text">Home</span>
+                </a>
+            </li>
+            <li><a href="courtSearch.php">Find Courts</a></li>
+            <li><a href="home.php">Community</a></li>
+            <li><a href="userSearch.php">User Search</a></li>
+            <li><a href="gameInvite.php">Game Invite</a></li>
+            <li><a href="friendsList.php">Friends List</a></li>
+            <li>
+                <a href="myProfile.php" class="user-account-button">
+                    <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
     <main class="main-content">
     <h1>Welcome to Our Project!</h1>
         <section>
