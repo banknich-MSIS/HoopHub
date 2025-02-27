@@ -1200,10 +1200,10 @@ nav ul li a img {
     border: 1.5px solid var(--accent-color);
 }
 
-.trainer-section{
+.trainers-section{
 
 }
-.trainer-container {
+.trainers-container {
     display: flex;
     flex-direction: row; /* Change to row for horizontal layout */
     flex-wrap: wrap; /* Allow wrapping to create multiple rows */
