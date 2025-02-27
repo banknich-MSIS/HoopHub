@@ -1537,7 +1537,6 @@ nav ul li a img {
 
 .profile-header {
     border-bottom: 2px solid var(--accent-color);
-    margin-bottom: 20px;
     background: var(--secondary-color); 
     padding: 20px;
     border-radius: 10px;
