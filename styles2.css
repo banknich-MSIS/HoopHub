@@ -1720,16 +1720,15 @@ nav ul li a img {
 /*///////////////////////////////////// VIEW MY PROFILE PAGE /////////////////////////////////////////*/
 .profile-container {
     max-width: 90%; /* Changed from 900px to percentage for responsiveness */
-    margin: 40px auto;
-    background: var(--primary-color); 
+    margin: 5% auto;
+    background: var(--background-color); 
     border-radius: 10px;
-    padding: 30px;
+    padding: 2%;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
     border: 1.5px solid var(--accent-color);
 }
 
 .profile-header {
-    background: var(--secondary-color); 
     padding: 20px;
     border-radius: 10px;
 }
@@ -1779,8 +1778,7 @@ nav ul li a img {
 }
 
 .player-stats {
-    max-width: 100%;
-    margin: 2% auto; 
+    max-width: 100%; 
     padding: 20px;
     background-color: var(--background-color);
     border: 1.5px solid var(--accent-color);
@@ -1833,7 +1831,7 @@ nav ul li a img {
 }
 
 .profile-settings{
-    
+
 }
 .profile-actions form {
     display: flex;
@@ -1844,7 +1842,6 @@ nav ul li a img {
     display: flex;
     gap: 30px;
     background: var(--background-color);
-    border: 1.5px solid var(--accent-color);
     border-radius: 10px;
 }
 
