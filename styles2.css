@@ -1936,6 +1936,17 @@ nav ul li a img {
     text-align: center;
 }
 
+.logout-button{
+    padding: 2% 3%;
+    background-color: var(--accent-color);
+    color: var(--secondary-color);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 25%;
+    text-align: center;
+}
+
 .add-stats-form-container h2 {
     font-size: 1.5rem; /* Changed from 24px to rem for responsiveness */
 }
