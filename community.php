@@ -262,12 +262,12 @@ if (!$con) {
     }
 
     function nextEvent() {
-        currentEventIndex = (currentEventIndex + 1) % totalEvents;
+        currentEventIndex = (currentEventIndex + 1) % totalEvents; // Correct cycling logic
         showEvent(currentEventIndex);
     }
 
     function prevEvent() {
-        currentEventIndex = (currentEventIndex - 1 + totalEvents) % totalEvents;
+        currentEventIndex = (currentEventIndex - 1 + totalEvents) % totalEvents; // Correct cycling logic
         showEvent(currentEventIndex);
     }
 
