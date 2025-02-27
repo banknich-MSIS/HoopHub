@@ -881,7 +881,8 @@ nav ul li a img {
 
     .filters,
     .results {
-        width: 91%;
+        width: 90%;
+        padding:3%;
         margin: 0 auto;
     }
 }
