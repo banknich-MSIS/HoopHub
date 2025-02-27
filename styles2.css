@@ -674,17 +674,17 @@ nav ul li a img {
 /*////////////////////////////////// COURT DETAILS PAGE /////////////////////////////////////////*/
 
 .court-details-container {
-    margin-top: 10%; /* Changed from 150px to percentage for responsiveness */
+    margin-top: 4%;
     display: flex;
     flex-direction: row;
     gap: 20px;
     align-items: flex-start;
-    padding: 2%; /* Added padding for responsiveness */
+    padding: 2%; 
 }
 
 .court-details-column-left {
     flex: 1;
-    margin-left: 5%; /* Changed from 50px to percentage for responsiveness */
+    margin-left: 5%; 
     padding: 10px;
     border: 1px solid var(--accent-color);
     border-radius: 5px;
@@ -703,13 +703,13 @@ nav ul li a img {
 }
 
 .court-address {
-    font-size: 1.125rem; /* Changed from 18px to rem for responsiveness */
+    font-size: 1.125rem; 
     font-weight: bold;
     margin-bottom: 10px;
 }
 
 .court-details-column-left p {
-    font-size: 1rem; /* Changed from 16px to rem for responsiveness */
+    font-size: 1rem; 
 }
 
 #map {
