@@ -62,41 +62,47 @@ if (!$con) {
 </header>
 <main class="main-content">
     <!-- Events Near You Section -->
-    <section class="events-section">
-        <h1>Events Near You</h1>
-        <div class="events-container">
-            <?php
-            // Fetch the top 4 events near the user
-            $eventsQuery = "
-                SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
-                       CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress
-                FROM Event e
-                JOIN Location l ON e.locationID = l.locationID
-                JOIN Court c ON l.addressID = c.addressID
-                JOIN Address a ON c.addressID = a.addressID
-                ORDER BY e.eventDate ASC
-                LIMIT 4; /* Fetch 4 events for a 2x2 grid */
-            ";
-            $eventsResult = mysqli_query($con, $eventsQuery);
-            $events = mysqli_fetch_all($eventsResult, MYSQLI_ASSOC);
+    <!-- Events Near You Section -->
+<section class="events-section">
+    <h1>Events Near You</h1>
+    <div class="events-carousel">
+        <?php
+        // Fetch the top 4 events near the user
+        $eventsQuery = "
+            SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
+                   CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress
+            FROM Event e
+            JOIN Location l ON e.locationID = l.locationID
+            JOIN Court c ON l.addressID = c.addressID
+            JOIN Address a ON c.addressID = a.addressID
+            ORDER BY e.eventDate ASC
+            LIMIT 4; /* Fetch 4 events for the carousel */
+        ";
+        $eventsResult = mysqli_query($con, $eventsQuery);
+        $events = mysqli_fetch_all($eventsResult, MYSQLI_ASSOC);
 
-            foreach ($events as $event):
-                $eventDate = date("F j, Y", strtotime($event['eventDate']));
-                $eventTime = date("g:i A", strtotime($event['eventTime']));
-            ?>
-                <div class="event-card">
-                    <img src="Images/Events/eventPlaceholder.jpg" alt="Event Image" class="event-image">
-                    <div class="event-details">
-                        <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
-                        <p><?php echo htmlspecialchars("$eventDate at $eventTime"); ?></p>
-                        <p><?php echo htmlspecialchars($event['courtName']); ?></p>
-                        <button class="rsvp-button">RSVP</button>
-                    </div>
+        foreach ($events as $event):
+            $eventDate = date("F j, Y", strtotime($event['eventDate']));
+            $eventTime = date("g:i A", strtotime($event['eventTime']));
+        ?>
+            <div class="event-card">
+                <img src="Images/Events/eventPlaceholder.jpg" alt="Event Image" class="event-image">
+                <div class="event-details">
+                    <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
+                    <p><?php echo htmlspecialchars("$eventDate at $eventTime"); ?></p>
+                    <p><?php echo htmlspecialchars($event['courtName']); ?></p>
+                    <p><?php echo htmlspecialchars($event['fullAddress']); ?></p>
+                    <button class="rsvp-button">RSVP</button>
                 </div>
-            <?php endforeach; ?>
-        </div>
-        <a href="events.php" class="see-more-button">See More Events</a>
-    </section>
+            </div>
+        <?php endforeach; ?>
+    </div>
+    <div class="carousel-controls">
+        <button class="carousel-prev" onclick="prevEvent()">&#10094;</button>
+        <button class="carousel-next" onclick="nextEvent()">&#10095;</button>
+    </div>
+    <a href="events.php" class="see-more-button">See More Events</a>
+</section>
 
     <!-- Connect with Trainers and Teams Section -->
     <section class="trainers-section">
@@ -230,5 +236,30 @@ if (!$con) {
         <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
     </div>
 </footer>
+
+<script>
+    let currentEventIndex = 0;
+    const eventCards = document.querySelectorAll('.event-card');
+    const totalEvents = eventCards.length;
+
+    function showEvent(index) {
+        eventCards.forEach((card, i) => {
+            card.style.transform = `translateX(${100 * (i - index)}%)`;
+        });
+    }
+
+    function nextEvent() {
+        currentEventIndex = (currentEventIndex + 1) % totalEvents;
+        showEvent(currentEventIndex);
+    }
+
+    function prevEvent() {
+        currentEventIndex = (currentEventIndex - 1 + totalEvents) % totalEvents;
+        showEvent(currentEventIndex);
+    }
+
+    // Initialize the first event
+    showEvent(currentEventIndex);
+</script>
 </body>
 </html>
