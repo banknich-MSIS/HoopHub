@@ -1193,7 +1193,7 @@ nav ul li a img {
 }
 .events-container{
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
 }
 .event-card{
     text-align: center;
@@ -1203,13 +1203,19 @@ nav ul li a img {
 .trainer-section{
 
 }
-.trainer-container{
+.trainer-container {
     display: flex;
-    flex-direction: column;
+    flex-direction: row; /* Change to row for horizontal layout */
+    flex-wrap: wrap; /* Allow wrapping to create multiple rows */
+    gap: 3%; /* Add spacing between cards */
+    justify-content: space-between; /* Distribute space evenly */
 }
-.trainer-card{
+
+.trainer-card {
     text-align: center;
     border: 1.5px solid var(--accent-color);
+    flex: 1 1 calc(50% - 8px); /* Each card takes roughly half the width, accounting for gap */
+    box-sizing: border-box; /* Ensure padding and border are included in the width */
 }
 
 .courts-section{
