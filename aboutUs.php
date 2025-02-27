@@ -70,7 +70,7 @@ if (!isset($_SESSION['user'])) {
             <h2>Meet the Team</h2>
             <div class="team-profiles">
                 <div class="profile">
-                    <img src="Images/reecepfp.jpg" alt="Team Member 1">
+                    <img src="Images/Team/reecepfp.jpg" alt="Team Member 1">
                     <h3>Reece Denning</h3>
                     <p>Indiana University Informatics Student</p>
                     <p>Reece is a senior at Indiana University studying informatics with a cognate in business. Reece has played the role of UX designer and data analyst in the Hoop Hub project. With a background in playing basketball and a passion for using technology to foster community connections, he has been instrumental in shaping Hoop Hub's user-friendly interface and data-driven features.
@@ -78,7 +78,7 @@ Reece's contributions include conducting in-depth user research through surveys 
 Driven by a belief in the transformative power of sports to unite people, Reece is passionate about enhancing the basketball experience for everyone. He is dedicated to ensuring Hoop Hub becomes the go-to hub for players of all levels, promoting inclusivity, accessibility, and engagement within the basketball community. </p>
                 </div>
                 <div class="profile">
-                    <img src="Images/Josh_Photo.jpg" alt="Team Member 2">
+                    <img src="Images/Team/Josh_Photo.jpg" alt="Team Member 2">
                     <h3>Josh Evans</h3>
                     <p>Indiana University Informatics Student</p>
                     <p>Josh is a senior at Indiana University studying informatics. Passionate about basketball and technology,
@@ -87,7 +87,7 @@ With a commitment to solving real-world challenges, Josh brings a creative and c
 This project represents an opportunity for him to help enhance the basketball experience while strengthening connections within the community.</p>
                 </div>
                 <div class="profile">
-                    <img src="Images/ethan_photo.png" alt="Team Member 3">
+                    <img src="Images/Team/ethan_photo.png" alt="Team Member 3">
                     <h3>Ethan Butler</h3>
                     <p>Indiana University Informatics Student</p>
                     <p>Ethan Butler is a senior at Indiana University majoring in Informatics. Ethan has many passions, one of them being the sport of basketball because it instills competitiveness and helps build social ocnnections through it's players. 
@@ -95,7 +95,7 @@ This project represents an opportunity for him to help enhance the basketball ex
     This project represents an opportunity for him to address a real-world challenge for basketball players everywhere, while fostering stronger connections within the community.</p>
                 </div>
                 <div class="profile">
-                    <img src="Images/Square linked in photo.jpg" alt="Team Member 4">
+                    <img src="Images/Team/banksPhoto.jpg" alt="Team Member 4">
                     <h3>Banks Nicholson</h3>
                     <p>Indiana University Informatics Student</p>
                     <p>Banks is a Senior at the Luddy school studying Informatics with a Business minor. When given the oppourtunity to develop and create apps, sites, or other
