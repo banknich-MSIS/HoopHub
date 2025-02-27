@@ -699,7 +699,8 @@ nav ul li a img {
     color: var(--accent-color) !important;
     text-decoration: none; 
     font-weight: bold;
-    margin-top: 10px; 
+    margin-top: 1%; 
+    margin-right: 1%;
 }
 
 .custom-popup a:hover {
