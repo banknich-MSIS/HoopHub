@@ -176,7 +176,7 @@ mysqli_close($con);
         </ul>
     </nav>
 </header>
-<main class="main-content">
+<main class="main-content" id="profile-page">
 <!-- Profile Container -->
 <div class="profile-container">
     <div class="profile-header">
