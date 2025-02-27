@@ -1268,8 +1268,9 @@ nav ul li a img {
     flex-direction: column;
     border: 1.5px solid var(--accent-color);
     border-radius: 8px;
+    height: 25vh;
     overflow: hidden; /* Ensure content stays within the card */
-    background-color: white;
+    background-color: var(--background-color);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
@@ -1289,14 +1290,15 @@ nav ul li a img {
 
 .court-banner h2 {
     margin: 0;
-    font-size: 4vw; /* Responsive font size */
+    font-size: 2vw; /* Responsive font size */
+    border-bottom: 1.5px solid var(--primary-color);
     text-align: left;
-    color: var(--text-color);
+    color: var(--accent-color);
 }
 
 .court-banner p {
     margin: 0;
-    font-size: 3vw; /* Responsive font size */
+    font-size: 1.5vw; /* Responsive font size */
     text-align: left;
     color: var(--text-color);
 }
