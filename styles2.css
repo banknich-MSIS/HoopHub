@@ -1524,7 +1524,7 @@ nav ul li a img {
     color: var(--primary-color);
 }
 
-/*///////////////////////////////////// VIEW PROFILE PAGE /////////////////////////////////////////*/
+/*///////////////////////////////////// VIEW MY PROFILE PAGE /////////////////////////////////////////*/
 .profile-container {
     max-width: 90%; /* Changed from 900px to percentage for responsiveness */
     margin: 40px auto;
@@ -1585,13 +1585,52 @@ nav ul li a img {
     transform: scale(1.05);
 }
 
-.player-stats{
-    background: var(--background-color);
-    color: var(--primary-color);
-    border: 1.5px solid var(--accent-color);
-    border-radius: 10px;
-    padding: 2%;
-    margin-top: 2%;
+.player-stats {
+    max-width: 800px; /* Adjust as needed */
+    margin: 0 auto; /* Center the stats container */
+    padding: 20px;
+    background-color: #f9f9f9; /* Light background */
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+.player-stats h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: #333; /* Dark text */
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 2fr 1fr; /* Two wide columns, two narrow columns */
+    gap: 10px; /* Space between rows and columns */
+    padding: 10px;
+}
+
+.stat-category {
+    font-weight: bold;
+    color: #555; /* Slightly lighter text for categories */
+    text-align: right; /* Align text to the right */
+    padding-right: 10px; /* Add some spacing */
+}
+
+.stat-value {
+    color: #000; /* Dark text for values */
+    text-align: left; /* Align numbers to the left */
+    padding-left: 10px; /* Add some spacing */
+}
+
+/* Add a border between rows for better separation */
+.stats-grid > div {
+    padding: 8px 0;
+    border-bottom: 1px solid #ddd; /* Light border */
+}
+
+/* Remove border from the last row */
+.stats-grid > div:last-child,
+.stats-grid > div:nth-last-child(2) {
+    border-bottom: none;
 }
 
 .profile-actions form {
