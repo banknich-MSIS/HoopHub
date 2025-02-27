@@ -174,7 +174,7 @@ mysqli_close($con);
             <!-- Search results section -->
             <div class="results">
                 <h3>Search Results</h3>
-                <div id="resultsContainer">
+                <div class="results-container">
                     <?php if (!empty($results)): ?>
                         <!-- Loop through each search result and display the user -->
                         <?php foreach ($results as $user): ?>

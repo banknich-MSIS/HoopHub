@@ -1405,16 +1405,17 @@ nav ul li a img {
     margin: 0 auto; 
 }
 
+.results-container{
+    gap:3%;
+}
+
 .user-result {
     display: flex;
     align-items: center;
     justify-content: space-between; 
     background-color: var(--secondary-color);
-    padding: 15px 25px;
     border-radius: 10px;
     border: 1px solid var(--accent-color);
-    margin-bottom: 10px;
-    width: 100%; /* Changed from 90% to percentage for responsiveness */
 }
 
 .profile-pic {
