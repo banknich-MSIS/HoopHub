@@ -1186,6 +1186,17 @@ nav ul li a img {
     color: var(--primary-color);
 }
 
+/*////////////////////////////////// COMMUNITY PAGE /////////////////////////////////////////*/
+
+.events-container{
+    display: flex;
+    flex-direction: column;
+}
+.event-card{
+    text-align: center;
+    border: 1.5px solid var(--accent-color);
+}
+
 /*////////////////////////////////// GAME INVITE PAGE /////////////////////////////////////////*/
 
 .game-invite-page {
