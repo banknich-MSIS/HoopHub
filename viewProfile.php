@@ -226,7 +226,7 @@ mysqli_stmt_close($stmt);
 <div class="profile-container">
     <div class="profile-header">
         <!-- Profile Image -->
-        <img src="<?php echo htmlspecialchars($user["profilePicture"] ?? 'Images/default-profile.png'); ?>" alt="Profile" class="profile-image">
+        <img src="<?php echo htmlspecialchars($user["profilePicture"] ?? 'Images/Icons/profileIcon.svg'); ?>" alt="Profile" class="profile-image">
         
         <!-- Profile Info -->
         <div class="profile-info">
