@@ -1835,6 +1835,9 @@ nav ul li a img {
 .profile-details {
     display: flex;
     gap: 30px;
+    background: var(--background-color);
+    border: 1.5px solid var(--accent-color);
+    border-radius: 10px;
 }
 
 .bio-section,
@@ -1842,8 +1845,6 @@ nav ul li a img {
     flex: 1;
     background: var(--background-color); 
     padding: 20px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
 }
 
 .bio-section h2,
