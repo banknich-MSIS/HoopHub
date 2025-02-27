@@ -1604,8 +1604,8 @@ nav ul li a img {
 
 .stats-grid {
     display: grid;
-    grid-template-columns: 2fr 1fr 2fr 1fr; /* Two wide columns, two narrow columns */
-    gap: 10px; /* Space between rows and columns */
+    grid-template-columns: 2fr .5fr 2fr .5fr; /* Two wide columns, two narrow columns */
+    gap: 5px; /* Space between rows and columns */
     padding: 10px;
 }
 
@@ -1926,13 +1926,13 @@ nav ul li a img {
 }
 
 .add-stats-button{
-    padding: 15px 30px;
-    background-color: #007BFF;
-    color: white;
+    padding: 2% 3%;
+    background-color: var(--accent-color);
+    color: var(--secondary-color);
     border: none;
     border-radius: 5px;
     cursor: pointer;
-    width: 200px;
+    width: 25%;
     text-align: center;
 }
 
