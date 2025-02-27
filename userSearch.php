@@ -81,7 +81,7 @@ mysqli_close($con);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hoop Hub - Search</title>
-    <link rel="icon" type="image/x-icon" href="Images\HoopHubLogo.PNG">
+    <link rel="icon" type="image/x-icon" href="Images\Icons\hoopHubBallLogo.svg">
     <link href="styles2.css" rel="stylesheet">
 </head>
 <body>
@@ -136,7 +136,7 @@ mysqli_close($con);
         <div class="search-container">
             <input type="text" name="searchQuery" id="searchInput" placeholder="Search For Other Users" 
                 value="<?php echo htmlspecialchars($searchQuery); ?>">
-            <button type="submit"><img src="Images/search.png" alt="searchIcon" style="width: 20px; height: 20px"></button>
+            <button type="submit"><img src="Images/Icons/search.png" alt="searchIcon" style="width: 20px; height: 20px"></button>
         </div>
 
         <div class="search-wrapper">

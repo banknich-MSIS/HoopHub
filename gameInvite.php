@@ -146,7 +146,7 @@ mysqli_close($con);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hoop Hub - Game Invite</title>
-    <link rel="icon" type="image/x-icon" href="Images\HoopHubLogo.PNG">
+    <link rel="icon" type="image/x-icon" href="Images\Icons\hoopHubBallLogo.svg">
     <link href="styles2.css" rel="stylesheet">
 </head>
 <body>
