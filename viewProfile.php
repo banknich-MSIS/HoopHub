@@ -1,39 +1,35 @@
 <?php
+session_start();
 
-// Ensure user session contains userID
+// Initialize loggedInUserID as null
 $loggedInUserID = null;
 
-if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
-    $loggedInUserID = intval($_SESSION['user']['userID']);
-} elseif (is_numeric($_SESSION['user'])) {
-    $loggedInUserID = intval($_SESSION['user']);
-} elseif (is_string($_SESSION['user']) && filter_var($_SESSION['user'], FILTER_VALIDATE_EMAIL)) {
-    // Fetch userID using email if only email is stored
-    $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
-    if (!$con) {
-        die("Database Connection Error: " . mysqli_connect_error());
+// Check if the user is logged in
+if (isset($_SESSION['user'])) {
+    if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
+        $loggedInUserID = intval($_SESSION['user']['userID']);
+    } elseif (is_numeric($_SESSION['user'])) {
+        $loggedInUserID = intval($_SESSION['user']);
+    } elseif (is_string($_SESSION['user']) && filter_var($_SESSION['user'], FILTER_VALIDATE_EMAIL)) {
+        // Fetch userID using email if only email is stored
+        $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+        if (!$con) {
+            die("Database Connection Error: " . mysqli_connect_error());
+        }
+
+        $sql = "SELECT userID FROM User WHERE email = ?";
+        $stmt = mysqli_prepare($con, $sql);
+        mysqli_stmt_bind_param($stmt, "s", $_SESSION['user']);
+        mysqli_stmt_execute($stmt);
+        $result = mysqli_stmt_get_result($stmt);
+        $userData = mysqli_fetch_assoc($result);
+        mysqli_stmt_close($stmt);
+
+        if ($userData) {
+            $loggedInUserID = intval($userData['userID']);
+            $_SESSION['user'] = ['userID' => $loggedInUserID];
+        }
     }
-
-    $sql = "SELECT userID FROM User WHERE email = ?";
-    $stmt = mysqli_prepare($con, $sql);
-    mysqli_stmt_bind_param($stmt, "s", $_SESSION['user']);
-    mysqli_stmt_execute($stmt);
-    $result = mysqli_stmt_get_result($stmt);
-    $userData = mysqli_fetch_assoc($result);
-    mysqli_stmt_close($stmt);
-
-    if ($userData) {
-        $loggedInUserID = intval($userData['userID']);
-        $_SESSION['user'] = ['userID' => $loggedInUserID];
-    } else {
-        die("Error: No user found with this email.");
-    }
-} else {
-    die("Session error: Invalid session format.");
-}
-
-if (!$loggedInUserID) {
-    die("Error: Invalid logged-in user ID.");
 }
 
 // Get the userID from the URL
@@ -65,12 +61,11 @@ $result = mysqli_stmt_get_result($stmt);
 $user = mysqli_fetch_assoc($result);
 mysqli_stmt_close($stmt);
 
-
 if (!$user) {
     die("Error: User not found.");
 }
 
-// Fetch player stats (total games played, averages, and totals for points, rebounds, assists, steals, blocks, turnovers, and minutes)
+// Fetch player stats
 $sql = "SELECT COUNT(*) AS totalGames,
                COALESCE(SUM(points), 0) AS totalPoints, COALESCE(AVG(points), 0) AS avgPoints,
                COALESCE(SUM(rebounds), 0) AS totalRebounds, COALESCE(AVG(rebounds), 0) AS avgRebounds,
@@ -92,21 +87,22 @@ mysqli_stmt_close($stmt);
 // Ensure all stats default to 0 if NULL
 $stats = array_map(fn($value) => $value ?? 0, $stats);
 
-
-// Check friendship status
+// Check friendship status if logged in
 $friendshipStatus = null;
-$sql = "SELECT status, userID1 FROM Friendship WHERE (userID1 = ? AND userID2 = ?) OR (userID1 = ? AND userID2 = ?)";
-$stmt = mysqli_prepare($con, $sql);
-mysqli_stmt_bind_param($stmt, "iiii", $loggedInUserID, $userID, $userID, $loggedInUserID);
-mysqli_stmt_execute($stmt);
-$result = mysqli_stmt_get_result($stmt);
-$friendship = mysqli_fetch_assoc($result);
-$friendshipStatus = $friendship['status'] ?? null;
-$requestSender = $friendship['userID1'] ?? null;
-mysqli_stmt_close($stmt);
+if ($loggedInUserID) {
+    $sql = "SELECT status, userID1 FROM Friendship WHERE (userID1 = ? AND userID2 = ?) OR (userID1 = ? AND userID2 = ?)";
+    $stmt = mysqli_prepare($con, $sql);
+    mysqli_stmt_bind_param($stmt, "iiii", $loggedInUserID, $userID, $userID, $loggedInUserID);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    $friendship = mysqli_fetch_assoc($result);
+    $friendshipStatus = $friendship['status'] ?? null;
+    $requestSender = $friendship['userID1'] ?? null;
+    mysqli_stmt_close($stmt);
+}
 
-// Handle friend request actions
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
+// Handle friend request actions if logged in
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"]) && $loggedInUserID) {
     $action = $_POST["action"];
 
     if ($action == "send") {
@@ -138,29 +134,32 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
     exit();
 }
 
-// Pulling each review a trainer got. 
-$sql = "SELECT R.reviewID, R.userID, U.userName, R.description, R.rating, R.time
-        FROM Review R
-        JOIN User U ON R.userID = U.userID
-        WHERE R.trainerID = ?
-        ORDER BY R.time DESC";
+// Fetch reviews for trainers
+$reviews = [];
+if ($user["userTypeID"] == 2) {
+    $sql = "SELECT R.reviewID, R.userID, U.userName, R.description, R.rating, R.time
+            FROM Review R
+            JOIN User U ON R.userID = U.userID
+            WHERE R.trainerID = ?
+            ORDER BY R.time DESC";
 
-$stmt = mysqli_prepare($con, $sql);
-mysqli_stmt_bind_param($stmt, "i", $userID);
-mysqli_stmt_execute($stmt);
-$result = mysqli_stmt_get_result($stmt);
-$reviews = mysqli_fetch_all($result, MYSQLI_ASSOC);
-mysqli_stmt_close($stmt);
+    $stmt = mysqli_prepare($con, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $userID);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    $reviews = mysqli_fetch_all($result, MYSQLI_ASSOC);
+    mysqli_stmt_close($stmt);
 
-// gettign the average rating 
-$sql = "SELECT AVG(rating) as avgRating FROM Review WHERE trainerID = ?";
-$stmt = mysqli_prepare($con, $sql);
-mysqli_stmt_bind_param($stmt, "i", $userID);
-mysqli_stmt_execute($stmt);
-$result = mysqli_stmt_get_result($stmt);
-$ratingData = mysqli_fetch_assoc($result);
-$averageRating = number_format($ratingData["avgRating"] ?? 0, 1);
-mysqli_stmt_close($stmt);
+    // Get the average rating
+    $sql = "SELECT AVG(rating) as avgRating FROM Review WHERE trainerID = ?";
+    $stmt = mysqli_prepare($con, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $userID);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    $ratingData = mysqli_fetch_assoc($result);
+    $averageRating = number_format($ratingData["avgRating"] ?? 0, 1);
+    mysqli_stmt_close($stmt);
+}
 ?>
 
 <!DOCTYPE html>
@@ -173,8 +172,6 @@ mysqli_stmt_close($stmt);
     <link href="styles2.css" rel="stylesheet">
 </head>
 <body>
-
-    
 <header>
     <nav>
         <!-- Mobile-Specific Elements -->
@@ -230,18 +227,22 @@ mysqli_stmt_close($stmt);
         <!-- Friend Request Actions -->
         <div class="profile-actions">
             <?php if ($userID != $loggedInUserID): ?>
-                <form method="POST">
-                    <?php if (!$friendshipStatus): ?>
-                        <button type="submit" name="action" value="send" class="follow-btn">Request Friend</button>
-                    <?php elseif ($friendshipStatus == 'pending' && $requestSender == $loggedInUserID): ?>
-                        <button type="submit" name="action" value="cancel" class="follow-btn">Pending (Cancel Request)</button>
-                    <?php elseif ($friendshipStatus == 'pending' && $requestSender != $loggedInUserID): ?>
-                        <button type="submit" name="action" value="accept" class="follow-btn">Accept</button>
-                        <button type="submit" name="action" value="decline" class="follow-btn">Decline</button>
-                    <?php elseif ($friendshipStatus == 'accepted'): ?>
-                        <button class="follow-btn" disabled>Friends</button>
-                    <?php endif; ?>
-                </form>
+                <?php if ($loggedInUserID): ?>
+                    <form method="POST">
+                        <?php if (!$friendshipStatus): ?>
+                            <button type="submit" name="action" value="send" class="follow-btn">Request Friend</button>
+                        <?php elseif ($friendshipStatus == 'pending' && $requestSender == $loggedInUserID): ?>
+                            <button type="submit" name="action" value="cancel" class="follow-btn">Pending (Cancel Request)</button>
+                        <?php elseif ($friendshipStatus == 'pending' && $requestSender != $loggedInUserID): ?>
+                            <button type="submit" name="action" value="accept" class="follow-btn">Accept</button>
+                            <button type="submit" name="action" value="decline" class="follow-btn">Decline</button>
+                        <?php elseif ($friendshipStatus == 'accepted'): ?>
+                            <button class="follow-btn" disabled>Friends</button>
+                        <?php endif; ?>
+                    </form>
+                <?php else: ?>
+                    <button onclick="showLoginPopup()" class="follow-btn">Request Friend</button>
+                <?php endif; ?>
             <?php endif; ?>
         </div>
     </div>
@@ -346,9 +347,31 @@ mysqli_stmt_close($stmt);
     <?php endif; ?>
 
 </div>
-                </main>
+</main>
 
-    <footer>
+<!-- Login Popup -->
+<div id="loginPopup" class="popup" style="display: none;">
+    <div class="popup-content">
+        <span class="close" onclick="hideLoginPopup()">&times;</span>
+        <div class="login-welcome-text">
+            <h2>Please Login or Sign Up to Continue.</h2>
+        </div>
+        <div class="login-container">
+            <?php if (!empty($error)) echo "<p style='color:red;'>$error</p>"; ?>
+            <form action="login.php" method="POST">
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit" name="login">Login</button>
+            </form>
+            <div class="separator">
+                <span>Don't have an account?</span>
+            </div>
+            <a href="signUp.php">Sign Up</a>
+        </div>
+    </div>
+</div>
+
+<footer>
     <div class="banner"></div>
     <div class="footer-content">
         <div class="footer-column">
@@ -388,8 +411,17 @@ mysqli_stmt_close($stmt);
     </div>
 </footer>
 
+<script>
+function showLoginPopup() {
+    document.getElementById('loginPopup').style.display = 'block';
+}
+
+function hideLoginPopup() {
+    document.getElementById('loginPopup').style.display = 'none';
+}
+</script>
+
 </body>
 </html>
-
 
 <?php mysqli_close($con); ?>
