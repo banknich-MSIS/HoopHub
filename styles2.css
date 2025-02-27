@@ -1286,21 +1286,22 @@ nav ul li a img {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    background-color: var(--primary-color);
 }
 
 .court-banner h2 {
     margin: 0;
     font-size: 2vw; /* Responsive font size */
-    border-bottom: 1.5px solid var(--primary-color);
+    border-bottom: 1.5px solid var(--accent-color);
     text-align: left;
-    color: var(--accent-color);
+    color: var(--background-color);
 }
 
 .court-banner p {
     margin: 0;
     font-size: 1.5vw; /* Responsive font size */
     text-align: left;
-    color: var(--text-color);
+    color: var(--background-color);
 }
 
 .court-banner p strong {
