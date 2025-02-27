@@ -2,7 +2,13 @@
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
+
+$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+if (!$con) { 
+    die("Couldn't connect to database: " . mysqli_connect_error()); 
+}
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
