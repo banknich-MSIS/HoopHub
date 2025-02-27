@@ -61,7 +61,7 @@ if (!$con) {
     </nav>
 </header>
 <main class="main-content">
-  <!-- Events Near You Section -->
+<!-- Events Near You Section -->
 <section class="events-section">
     <h1>Events Near You</h1>
     <div class="events-carousel">
@@ -99,13 +99,12 @@ if (!$con) {
     <!-- Carousel Controls -->
     <div class="carousel-controls">
         <button class="carousel-prev" onclick="prevEvent()">&#10094;</button>
+        <div class="carousel-progress">
+            <?php for ($i = 0; $i < count($events); $i++): ?>
+                <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>" onclick="goToEvent(<?php echo $i; ?>)"></div>
+            <?php endfor; ?>
+        </div>
         <button class="carousel-next" onclick="nextEvent()">&#10095;</button>
-    </div>
-    <!-- Progress Bar -->
-    <div class="carousel-progress">
-        <?php for ($i = 0; $i < count($events); $i++): ?>
-            <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>" onclick="goToEvent(<?php echo $i; ?>)"></div>
-        <?php endfor; ?>
     </div>
     <a href="events.php" class="see-more-button">See More Events</a>
 </section>
@@ -250,9 +249,11 @@ if (!$con) {
     let autoSlideInterval;
 
     function showEvent(index) {
-        // Update the carousel position
-        const offset = -100 * index;
-        document.querySelector('.events-carousel').style.transform = `translateX(${offset}%)`;
+        // Hide all event cards
+        eventCards.forEach(card => card.classList.remove('active'));
+
+        // Show the current event card
+        eventCards[index].classList.add('active');
 
         // Update the active progress dot
         progressDots.forEach((dot, i) => {
