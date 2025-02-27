@@ -210,7 +210,7 @@ mysqli_close($con);
     <!-- Add Stats Button -->
     <div class="profile-actions" style="margin-top: 20px;">
         <form method="POST" action="addStats.php">
-            <button type="submit" name="action" value="addStats" class="add-stats-btn">Add Game Stats</button>
+            <button type="submit" name="action" value="addStats" class="add-stats-button">Add Game Stats</button>
         </form>
     </div>
 
