@@ -12,7 +12,7 @@ if (!isset($_SESSION['user'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Project Landing Page</title>
-    <link rel="icon" type="image/x-icon" href="Images\HoopHubLogo.PNG">
+    <link rel="icon" type="image/x-icon" href="Images\Icons\hoopHubBallLogo.svg>
     <link rel="stylesheet" href="styles2.css">
 </head>
 <body>
@@ -30,7 +30,7 @@ if (!isset($_SESSION['user'])) {
                 <li><a href="home.php">Hoop Hub Home</a></li>
                 <li>
                     <a href="viewProfile.php">
-                        <img src="Images/profileIcon.svg" alt="Profile Icon">
+                        <img src="Images/Icons/profileIcon.svg" alt="Profile Icon">
                     </a>
                 </li>
             </ul>

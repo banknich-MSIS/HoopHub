@@ -180,7 +180,7 @@ mysqli_close($con);
     </div>    
 
     <div class="court-details-column-right"> 
-        <img src="Images/standardCourtImage.png" alt="Court Image" class="court-image">
+        <img src="Images/Courts/standardCourtImage.png" alt="Court Image" class="court-image">
     </div>
 </div>
 
@@ -271,7 +271,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     var customIcon = L.icon({
-            iconUrl: 'Images/basketballPingIcon.svg',
+            iconUrl: 'Images/Icons/basketballPingIcon.svg',
             iconSize: [32, 32],
             iconAnchor: [16, 32],
             popupAnchor: [0, -32]

@@ -60,7 +60,7 @@ if (!isset($_SESSION['user'])) {
     <main>
     <h1>About the Project</h1>
         <section>
-        <img src="Images/hhlogo.png" alt="Hoop Hub Logo" style="display: block; margin: 0 auto; max-width: 150px; height: auto;">
+        <img src="Images/Icons/hhlogo.png" alt="Hoop Hub Logo" style="display: block; margin: 0 auto; max-width: 150px; height: auto;">
 
 
             <h2>Project Overview</h2>

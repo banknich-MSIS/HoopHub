@@ -135,7 +135,7 @@ mysqli_close($con);
             <?php foreach ($friends as $friend): ?>
             <div class="user-result">
                 <!-- Profile picture (replace with preset user icon) -->
-                <img src="Images/profileIcon.svg" alt="Profile" class="profile-pic">
+                <img src="Images/Icons/profileIcon.svg" alt="Profile" class="profile-pic">
                  <!-- User info section -->
                     <div class="user-info">
                         <p class="username">

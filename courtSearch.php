@@ -124,7 +124,7 @@ mysqli_close($con);
     <!-- Search Bar -->
     <div class="search-container">
         <input type="text" id="searchInput" placeholder="Search For Courts">
-        <button id="searchBtn"><img src="Images/search.png" alt="searchIcon" style="width: 20px; height: 20px"></button>
+        <button id="searchBtn"><img src="Images/Icons/searchIcon.svg" alt="searchIcon" style="width: 20px; height: 20px"></button>
     </div>
 
     <!-- Map Container -->
@@ -207,7 +207,7 @@ mysqli_close($con);
         }
 
         var customIcon = L.icon({
-            iconUrl: 'Images/basketballPingIcon.svg',
+            iconUrl: 'Images/Icons/basketballPingIcon.svg',
             iconSize: [32, 32],
             iconAnchor: [16, 32],
             popupAnchor: [0, -32]
