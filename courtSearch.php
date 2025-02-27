@@ -209,21 +209,27 @@ mysqli_close($con);
         var courts = <?php echo json_encode($courts); ?>;
         
         courts.forEach(function(court) {
-            // If court doesn't have lat/lng, geocode the address
-            if (court.needs_geocoding) {
-                getCoordinates(court.full_address, function(lat, lon) {
-                    // Save the coordinates to the database
-                    saveCoordinates(court.courtID, lat, lon);
-                    // Add marker with custom pin
-                    L.marker([lat, lon], { icon: customIcon }).addTo(map)
-                        .bindPopup("<b>" + court.name + "</b><br>" + court.full_address + "<br><a href='courtDetails.php?courtID=" + court.courtID + "'>View Details</a>");
-                });
-            } else {
-                // Add marker with existing coordinates
-                L.marker([court.latitude, court.longitude], { icon: customIcon }).addTo(map)
-                    .bindPopup("<b>" + court.name + "</b><br>" + court.full_address + "<br><a href='courtDetails.php?courtID=" + court.courtID + "'>View Details</a>");
-            }
+    if (court.needs_geocoding) {
+        getCoordinates(court.full_address, function(lat, lon) {
+            saveCoordinates(court.courtID, lat, lon);
+            L.marker([lat, lon], { icon: customIcon }).addTo(map)
+                .bindPopup(
+                    "<b>" + court.name + "</b><br>" + 
+                    court.full_address + "<br>" + 
+                    "<a href='courtDetails.php?courtID=" + court.courtID + "'>View Details</a>", 
+                    { className: 'custom-popup' }
+                );
         });
+    } else {
+        L.marker([court.latitude, court.longitude], { icon: customIcon }).addTo(map)
+            .bindPopup(
+                "<b>" + court.name + "</b><br>" + 
+                court.full_address + "<br>" + 
+                "<a href='courtDetails.php?courtID=" + court.courtID + "'>View Details</a>", 
+                { className: 'custom-popup' }
+            );
+    }
+});
     });
 </script>
 
