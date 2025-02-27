@@ -1200,28 +1200,56 @@ nav ul li a img {
     border: 1.5px solid var(--accent-color);
 }
 
-.trainers-section{
-
+.trainers-section {
+    padding: 5%;
 }
+
+.trainers-text {
+    text-align: center;
+    margin-bottom: 5%;
+}
+
 .trainers-container {
     display: flex;
-    flex-direction: row; /* Change to row for horizontal layout */
-    gap: 3%; /* Add spacing between cards */
-    justify-content: space-between; /* Distribute space evenly */
+    flex-direction: column;
+    gap: 5%;
 }
 
 .trainer-card {
     display: flex;
-    flex-direction: column;
-    text-align: center;
+    align-items: center;
     border: 1.5px solid var(--accent-color);
-    flex: 1 1 calc(50% - 8px); /* Each card takes roughly half the width, accounting for gap */
-    box-sizing: border-box; /* Ensure padding and border are included in the width */
+    border-radius: 8px;
+    padding: 3%;
+    position: relative;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-.trainer-card img{
-    position: absolute;
-    left: 5%;
+.trainer-image {
+    width: 15%;
+    height: 15%;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 5%;
+}
+
+.trainer-details {
+    flex-grow: 1;
+    text-align: left;
+}
+
+.trainer-details h2 {
+    margin: 0;
+    font-size: 4vw;
+    color: var(--text-color);
+}
+
+.trainer-arrow {
+    font-size: 6vw;
+    color: var(--accent-color);
+    text-decoration: none;
+    margin-left: auto;
 }
 
 .courts-section{
