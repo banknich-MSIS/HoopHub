@@ -766,7 +766,6 @@ nav ul li a img {
     width: 25%;
     background-color: var(--primary-color); 
     color: var(--background-color);
-    padding: 15px;
     border-radius: 10px;
     text-align: left;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
@@ -882,7 +881,8 @@ nav ul li a img {
 
     .filters,
     .results {
-        width: 100%; /* Take full width on smaller screens */
+        width: 91%;
+        margin: 0 auto;
     }
 }
 
