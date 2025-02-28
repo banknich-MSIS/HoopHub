@@ -132,7 +132,7 @@ if (!$con) {
                             <h3><?php echo htmlspecialchars($trainer['specialty']); ?></h3>
                             <h3><?php echo htmlspecialchars($trainer['experienceYears'] . ' years experience'); ?></h3>
                         </div>
-                        <a href="viewProfile.php?userID=<?php echo $trainer['userID']; ?>" class="trainer-arrow">&#8594;</a>
+                        <button class="trainer-button">RSVP</button>
                     </div>
                 <?php endforeach; ?>
             </div>

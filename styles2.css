@@ -1422,7 +1422,7 @@ nav ul li a img {
     color: var(--background-color);
 }
 
-.trainer-arrow {
+.trainer-button {
     font-size: 6vw;
     color: var(--accent-color);
     text-decoration: none;
