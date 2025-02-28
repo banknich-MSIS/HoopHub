@@ -90,7 +90,7 @@ $reviewCount = $avgReviewData['reviewCount'];
             <div class="mobile-nav">
                 <div class="overlay" id="overlay"></div>
                 <!-- Hamburger Menu Icon -->
-                <div class="hamburger" onclick="toggleNav()">☰</div>
+                <div class="hamburger">☰</div>
 
                 <!-- HoopHub Text (Centered) -->
                 <div class="hoop-hub-text">
@@ -230,10 +230,6 @@ $reviewCount = $avgReviewData['reviewCount'];
         </div>
     </footer>
     <script>
-        function toggleNav() {
-            const navLinks = document.getElementById("nav-links");
-            navLinks.classList.toggle("active");
-        }
         document.addEventListener("DOMContentLoaded", function() {
             const hamburger = document.querySelector(".hamburger");
             const navLinks = document.getElementById("nav-links");
@@ -252,7 +248,8 @@ $reviewCount = $avgReviewData['reviewCount'];
                 body.classList.remove("nav-open"); // Allow scrolling
             }
 
-            hamburger.addEventListener("click", function() {
+            hamburger.addEventListener("click", function(event) {
+                event.stopPropagation(); // Prevent the click from bubbling up to the overlay
                 if (navLinks.classList.contains("active")) {
                     closeNav();
                 } else {
@@ -261,6 +258,13 @@ $reviewCount = $avgReviewData['reviewCount'];
             });
 
             overlay.addEventListener("click", closeNav);
+
+            // Close the nav if clicking outside of it
+            document.addEventListener("click", function(event) {
+                if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) {
+                    closeNav();
+                }
+            });
         });
     </script>
 </body>

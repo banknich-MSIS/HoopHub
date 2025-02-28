@@ -460,6 +460,7 @@ nav ul li a img {
     left: 2%;
     top: 50%;
     transform: translateY(-50%);
+    z-index: 998;
   }
 
   /* Show the navbar links when the "active" class is added */
@@ -1831,8 +1832,8 @@ nav ul li a img {
 
 /* Main Friends List Container */
 .results {
-  width: 90%; 
-  max-width: 800px; 
+  width: 90%;
+  max-width: 800px;
   background-color: var(--primary-color);
   color: var(--secondary-color);
   padding: 20px;
@@ -1881,7 +1882,7 @@ nav ul li a img {
 /* Username */
 .username {
   font-weight: bold;
-  font-size: 1.2rem; 
+  font-size: 1.2rem;
   color: var(--primary-color);
 }
 
