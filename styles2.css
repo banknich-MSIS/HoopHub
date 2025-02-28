@@ -423,6 +423,20 @@ nav ul li a img {
 }
 
 @media (max-width: 768px) {
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Adjust darkness */
+    z-index: 998; /* Ensure it appears above content but below nav */
+    display: none; /* Initially hidden */
+  }
+
+  .nav-open {
+    overflow: hidden; /* Prevent scrolling when menu is open */
+  }
   /* Hide the regular navbar links */
   nav ul {
     display: none;
