@@ -242,6 +242,11 @@ mysqli_close($con);
                 }
             });
         });
+
+        function toggleNav() {
+            const navLinks = document.getElementById("nav-links");
+            navLinks.classList.toggle("active");
+        }
     </script>
 
 </body>

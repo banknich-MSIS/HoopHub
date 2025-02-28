@@ -102,7 +102,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     window.location.href = "courtSearch.php";
                 }, 1000);
               </script>';
-        
     } else {
         // Display errors if any validations failed.
         foreach ($errors as $error) {
@@ -114,6 +113,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -121,178 +121,185 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <link rel="icon" type="image/x-icon" href="Images\Icons\hoopHubBallLogo.svg">
     <link href="styles2.css" rel="stylesheet">
 </head>
+
 <body>
 
-  
-<header>
-    <nav>
-        <!-- Mobile-Specific Elements -->
-        <div class="mobile-nav">
-            <!-- Hamburger Menu Icon -->
-            <div class="hamburger" onclick="toggleNav()">☰</div>
-            
-            <!-- HoopHub Text (Centered) -->
-            <div class="hoop-hub-text">
-                <a href="home.php"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo">Hoop Hub</a>
-            </div>
-            
-            <!-- User Icon -->
-            <div class="user-icon">
-                <a href="myProfile.php"><img src="Images/Icons/profileIcon.svg" alt="User Icon"></a>
-            </div>
-        </div>
-        
-        <!-- Navbar Links -->
-        <ul id="nav-links">
-        <li>
-                <a href="home.php" class="hoop-hub-button">
-                    <span class="icon"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo"></span>
-                    <span class="text">Home</span>
-                </a>
-            </li>
-            <li><a href="courtSearch.php">Find Courts</a></li>
-            <li><a href="community.php">Community</a></li>
-            <li><a href="userSearch.php">User Search</a></li>
-            <li><a href="gameInvite.php">Game Invite</a></li>
-            <li><a href="friendsList.php">Friends List</a></li>
-            <li>
-                <a href="myProfile.php" class="user-account-button">
-                    <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
-                </a>
-            </li>
-        </ul>
-    </nav>
-</header>
 
-<!-- Main content area: Form for adding a court -->
-<main class="main-content">
-    <section class="form-section">
-        <h2>Add a Basketball Court</h2>
-        <div class="form-wrapper">
-            <form method="post" action="addCourt.php">
-                <!-- Address Fields -->
-                <div class="form-field">
-                    <label for="street">Street Address: <span style="color:red">*</span></label>
-                    <input type="text" name="street" id="street" required 
-                           pattern="[A-Za-z0-9\s\.\-#]+" 
-                           title="Enter a valid street address.">
+    <header>
+        <nav>
+            <!-- Mobile-Specific Elements -->
+            <div class="mobile-nav">
+                <!-- Hamburger Menu Icon -->
+                <div class="hamburger" onclick="toggleNav()">☰</div>
+
+                <!-- HoopHub Text (Centered) -->
+                <div class="hoop-hub-text">
+                    <a href="home.php"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo">Hoop Hub</a>
                 </div>
-                <div class="form-field">
-                    <label for="city">City: <span style="color:red">*</span></label>
-                    <input type="text" name="city" id="city" required 
-                           pattern="[A-Za-z\s]+" 
-                           title="Enter only letters and spaces.">
+
+                <!-- User Icon -->
+                <div class="user-icon">
+                    <a href="myProfile.php"><img src="Images/Icons/profileIcon.svg" alt="User Icon"></a>
                 </div>
-                <div class="form-field">
-                    <label for="state">State: <span style="color:red">*</span></label>
-                    <input type="text" name="state" id="state" required 
-                           pattern="[A-Za-z\s]+" 
-                           title="Enter only letters and spaces.">
-                </div>
-                <div class="form-field">
-                    <label for="zip">ZIP Code: <span style="color:red">*</span></label>
-                    <input type="text" name="zip" id="zip" required 
-                           pattern="\d{5}(-\d{4})?" 
-                           title="Enter a 5-digit ZIP or 5+4 digits (e.g., 12345 or 12345-6789).">
-                </div>
-                
-                <!-- Court Fields -->
-                <div class="form-field">
-                    <label for="courtName">Court Name: <span style="color:red">*</span></label>
-                    <input type="text" name="courtName" id="courtName" required 
-                           pattern="[A-Za-z0-9\s\.\-&,]+" 
-                           title="Enter a valid court name.">
-                </div>
-                <div class="form-field">
-                    <label for="surfaceType">Surface Type: <span style="color:red">*</span></label>
-                    <select name="surfaceType" id="surfaceType" required>
-                        <option value="wooden">Wooden</option>
-                        <option value="blacktop">Blacktop</option>
-                        <option value="other">Other</option>
-                    </select>
-                </div>
-                <div class="form-field">
-                    <label for="indoorOutdoor">Indoor/Outdoor: <span style="color:red">*</span></label>
-                    <select name="indoorOutdoor" id="indoorOutdoor" required>
-                        <option value="indoor">Indoor</option>
-                        <option value="outdoor">Outdoor</option>
-                    </select>
-                </div>
-                <div class="form-field">
-                    <label for="rimSize">Rim Size: <span style="color:red">*</span></label>
-                    <select name="rimSize" id="rimSize" required>
-                        <option value="standard">Standard</option>
-                        <option value="non-standard">Non-standard</option>
-                    </select>
-                </div>
-                <div class="form-field">
-                    <label for="courtSize">Court Size: <span style="color:red">*</span></label>
-                    <select name="courtSize" id="courtSize" required>
-                        <option value="full">Full</option>
-                        <option value="half">Half</option>
-                        <option value="other">Other</option>
-                    </select>
-                </div>
-                <div class="form-field">
-                    <label for="lightingAvailable">Lighting Available: <span style="color:red">*</span></label>
-                    <select name="lightingAvailable" id="lightingAvailable" required>
-                        <option value="none">None</option>
-                        <option value="some">Some</option>
-                        <option value="full">Full</option>
-                    </select>
-                </div>
-                <div class="form-field">
-                    <label for="courtCondition">Court Condition:</label>
-                    <input type="text" name="courtCondition" id="courtCondition" placeholder="e.g., Good, Fair, Poor">
-                </div>
-                
-                <div class="form-field">
-                    <input type="submit" value="Add Court" class="cta-button">
-                </div>
-            </form>
-        </div>
-    </section>
-</main>
+            </div>
+
+            <!-- Navbar Links -->
+            <ul id="nav-links">
+                <li>
+                    <a href="home.php" class="hoop-hub-button">
+                        <span class="icon"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo"></span>
+                        <span class="text">Home</span>
+                    </a>
+                </li>
+                <li><a href="courtSearch.php">Find Courts</a></li>
+                <li><a href="community.php">Community</a></li>
+                <li><a href="userSearch.php">User Search</a></li>
+                <li><a href="gameInvite.php">Game Invite</a></li>
+                <li><a href="friendsList.php">Friends List</a></li>
+                <li>
+                    <a href="myProfile.php" class="user-account-button">
+                        <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main content area: Form for adding a court -->
+    <main class="main-content">
+        <section class="form-section">
+            <h2>Add a Basketball Court</h2>
+            <div class="form-wrapper">
+                <form method="post" action="addCourt.php">
+                    <!-- Address Fields -->
+                    <div class="form-field">
+                        <label for="street">Street Address: <span style="color:red">*</span></label>
+                        <input type="text" name="street" id="street" required
+                            pattern="[A-Za-z0-9\s\.\-#]+"
+                            title="Enter a valid street address.">
+                    </div>
+                    <div class="form-field">
+                        <label for="city">City: <span style="color:red">*</span></label>
+                        <input type="text" name="city" id="city" required
+                            pattern="[A-Za-z\s]+"
+                            title="Enter only letters and spaces.">
+                    </div>
+                    <div class="form-field">
+                        <label for="state">State: <span style="color:red">*</span></label>
+                        <input type="text" name="state" id="state" required
+                            pattern="[A-Za-z\s]+"
+                            title="Enter only letters and spaces.">
+                    </div>
+                    <div class="form-field">
+                        <label for="zip">ZIP Code: <span style="color:red">*</span></label>
+                        <input type="text" name="zip" id="zip" required
+                            pattern="\d{5}(-\d{4})?"
+                            title="Enter a 5-digit ZIP or 5+4 digits (e.g., 12345 or 12345-6789).">
+                    </div>
+
+                    <!-- Court Fields -->
+                    <div class="form-field">
+                        <label for="courtName">Court Name: <span style="color:red">*</span></label>
+                        <input type="text" name="courtName" id="courtName" required
+                            pattern="[A-Za-z0-9\s\.\-&,]+"
+                            title="Enter a valid court name.">
+                    </div>
+                    <div class="form-field">
+                        <label for="surfaceType">Surface Type: <span style="color:red">*</span></label>
+                        <select name="surfaceType" id="surfaceType" required>
+                            <option value="wooden">Wooden</option>
+                            <option value="blacktop">Blacktop</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="indoorOutdoor">Indoor/Outdoor: <span style="color:red">*</span></label>
+                        <select name="indoorOutdoor" id="indoorOutdoor" required>
+                            <option value="indoor">Indoor</option>
+                            <option value="outdoor">Outdoor</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="rimSize">Rim Size: <span style="color:red">*</span></label>
+                        <select name="rimSize" id="rimSize" required>
+                            <option value="standard">Standard</option>
+                            <option value="non-standard">Non-standard</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="courtSize">Court Size: <span style="color:red">*</span></label>
+                        <select name="courtSize" id="courtSize" required>
+                            <option value="full">Full</option>
+                            <option value="half">Half</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="lightingAvailable">Lighting Available: <span style="color:red">*</span></label>
+                        <select name="lightingAvailable" id="lightingAvailable" required>
+                            <option value="none">None</option>
+                            <option value="some">Some</option>
+                            <option value="full">Full</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="courtCondition">Court Condition:</label>
+                        <input type="text" name="courtCondition" id="courtCondition" placeholder="e.g., Good, Fair, Poor">
+                    </div>
+
+                    <div class="form-field">
+                        <input type="submit" value="Add Court" class="cta-button">
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
 
     <footer>
-    <div class="banner"></div>
-    <div class="footer-content">
-        <div class="footer-column">
-            <h3>Company</h3>
-            <ul>
-                <li><a href="aboutUs.php">About Us</a></li>
-                <li><a href="#">Careers</a></li>
-                <li><a href="#">Partnerships</a></li>
-            </ul>
+        <div class="banner"></div>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="aboutUs.php">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Partnerships</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Social</h3>
+                <ul>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">FAQ's</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Terms</a></li>
+                    <li><a href="#">Privacy</a></li>
+                </ul>
+            </div>
         </div>
-        <div class="footer-column">
-            <h3>Social</h3>
-            <ul>
-                <li><a href="#">Twitter</a></li>
-                <li><a href="#">Facebook</a></li>
-                <li><a href="#">Instagram</a></li>
-            </ul>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
         </div>
-        <div class="footer-column">
-            <h3>Resources</h3>
-            <ul>
-                <li><a href="#">Blog</a></li>
-                <li><a href="#">FAQ's</a></li>
-                <li><a href="#">Support</a></li>
-            </ul>
-        </div>
-        <div class="footer-column">
-            <h3>Legal</h3>
-            <ul>
-                <li><a href="#">Terms</a></li>
-                <li><a href="#">Privacy</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="footer-bottom">
-        <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
-    </div>
-</footer>
-
+    </footer>
+    <script>
+        function toggleNav() {
+            const navLinks = document.getElementById("nav-links");
+            navLinks.classList.toggle("active");
+        }
+    </script>
 </body>
+
 </html>

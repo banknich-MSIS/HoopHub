@@ -165,6 +165,7 @@ mysqli_close($con);
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -172,46 +173,47 @@ mysqli_close($con);
     <link rel="icon" type="image/x-icon" href="Images/Icons/hoopHubBallLogo.svg">
     <link href="styles2.css" rel="stylesheet">
 </head>
+
 <body>
-<header>
-    <nav>
-        <!-- Mobile-Specific Elements -->
-        <div class="mobile-nav">
-            <!-- Hamburger Menu Icon -->
-            <div class="hamburger" onclick="toggleNav()">☰</div>
-            
-            <!-- HoopHub Text (Centered) -->
-            <div class="hoop-hub-text">
-                <a href="home.php"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo">Hoop Hub</a>
+    <header>
+        <nav>
+            <!-- Mobile-Specific Elements -->
+            <div class="mobile-nav">
+                <!-- Hamburger Menu Icon -->
+                <div class="hamburger" onclick="toggleNav()">☰</div>
+
+                <!-- HoopHub Text (Centered) -->
+                <div class="hoop-hub-text">
+                    <a href="home.php"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo">Hoop Hub</a>
+                </div>
+
+                <!-- User Icon -->
+                <div class="user-icon">
+                    <a href="myProfile.php"><img src="Images/Icons/profileIcon.svg" alt="User Icon"></a>
+                </div>
             </div>
-            
-            <!-- User Icon -->
-            <div class="user-icon">
-                <a href="myProfile.php"><img src="Images/Icons/profileIcon.svg" alt="User Icon"></a>
-            </div>
-        </div>
-        
-        <!-- Navbar Links -->
-        <ul id="nav-links">
-        <li>
-                <a href="home.php" class="hoop-hub-button">
-                    <span class="icon"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo"></span>
-                    <span class="text">Home</span>
-                </a>
-            </li>
-            <li><a href="courtSearch.php">Find Courts</a></li>
-            <li><a href="community.php">Community</a></li>
-            <li><a href="userSearch.php">User Search</a></li>
-            <li><a href="gameInvite.php">Game Invite</a></li>
-            <li><a href="friendsList.php">Friends List</a></li>
-            <li>
-                <a href="myProfile.php" class="user-account-button">
-                    <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
-                </a>
-            </li>
-        </ul>
-    </nav>
-</header>
+
+            <!-- Navbar Links -->
+            <ul id="nav-links">
+                <li>
+                    <a href="home.php" class="hoop-hub-button">
+                        <span class="icon"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo"></span>
+                        <span class="text">Home</span>
+                    </a>
+                </li>
+                <li><a href="courtSearch.php">Find Courts</a></li>
+                <li><a href="community.php">Community</a></li>
+                <li><a href="userSearch.php">User Search</a></li>
+                <li><a href="gameInvite.php">Game Invite</a></li>
+                <li><a href="friendsList.php">Friends List</a></li>
+                <li>
+                    <a href="myProfile.php" class="user-account-button">
+                        <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
 
     <main id="training-invite-page" class="main-content">
         <h1>Training Requests</h1>
@@ -223,7 +225,7 @@ mysqli_close($con);
             <form method="POST">
                 <label for="trainerUsername">Trainer's Username:</label>
                 <input type="text" name="trainerUsername" required placeholder="Enter trainer's username">
-                
+
                 <label for="inviteDate">Training Date:</label>
                 <input type="date" name="inviteDate" required>
 
@@ -239,35 +241,35 @@ mysqli_close($con);
 
         <!-- Received Requests (Only for Trainers) -->
         <?php if ($isTrainer): ?>
-        <div class="invite-list">
-            <h2>Received Requests</h2>
-            <?php if (!empty($invites)): ?>
-                <?php foreach ($invites as $invite): ?>
-                    <div class="invite-ribbon">
-                        <div class="invite-info">
-                            <p><strong>Request from:</strong> <?php echo htmlspecialchars($invite['userName']); ?></p>
-                            <p><strong>Training Date:</strong> <?php echo htmlspecialchars($invite['inviteDate']); ?></p>
-                            <p><strong>Training Time:</strong> <?php echo htmlspecialchars($invite['inviteTime']); ?></p>
-                            <p><strong>Description:</strong> <?php echo htmlspecialchars($invite['note']); ?></p>
-                        </div>
+            <div class="invite-list">
+                <h2>Received Requests</h2>
+                <?php if (!empty($invites)): ?>
+                    <?php foreach ($invites as $invite): ?>
+                        <div class="invite-ribbon">
+                            <div class="invite-info">
+                                <p><strong>Request from:</strong> <?php echo htmlspecialchars($invite['userName']); ?></p>
+                                <p><strong>Training Date:</strong> <?php echo htmlspecialchars($invite['inviteDate']); ?></p>
+                                <p><strong>Training Time:</strong> <?php echo htmlspecialchars($invite['inviteTime']); ?></p>
+                                <p><strong>Description:</strong> <?php echo htmlspecialchars($invite['note']); ?></p>
+                            </div>
 
-                        <div class="invite-actions">
-                            <form method="POST">
-                                <input type="hidden" name="inviteID" value="<?php echo $invite['inviteID']; ?>">
-                                <?php if ($invite['status'] === 'pending'): ?>
-                                    <button type="submit" name="action" value="confirm" class="accept-btn">Confirm</button>
-                                    <button type="submit" name="action" value="reject" class="decline-btn">Reject</button>
-                                <?php else: ?>
-                                    <button type="button" onclick="confirmDelete(<?php echo $invite['inviteID']; ?>)" class="delete-btn">Delete</button>
-                                <?php endif; ?>
-                            </form>
+                            <div class="invite-actions">
+                                <form method="POST">
+                                    <input type="hidden" name="inviteID" value="<?php echo $invite['inviteID']; ?>">
+                                    <?php if ($invite['status'] === 'pending'): ?>
+                                        <button type="submit" name="action" value="confirm" class="accept-btn">Confirm</button>
+                                        <button type="submit" name="action" value="reject" class="decline-btn">Reject</button>
+                                    <?php else: ?>
+                                        <button type="button" onclick="confirmDelete(<?php echo $invite['inviteID']; ?>)" class="delete-btn">Delete</button>
+                                    <?php endif; ?>
+                                </form>
+                            </div>
                         </div>
-                    </div>
-                <?php endforeach; ?>
-            <?php else: ?>
-                <p>No pending requests.</p>
-            <?php endif; ?>
-        </div>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <p>No pending requests.</p>
+                <?php endif; ?>
+            </div>
         <?php endif; ?>
 
         <!-- Sent Training Requests (For Everyone) -->
@@ -281,7 +283,7 @@ mysqli_close($con);
                             <p><strong>Training Date:</strong> <?php echo htmlspecialchars($invite['inviteDate']); ?></p>
                             <p><strong>Training Time:</strong> <?php echo htmlspecialchars($invite['inviteTime']); ?></p>
                             <p><strong>Description:</strong> <?php echo htmlspecialchars($invite['note']); ?></p>
-                            <p><strong>Status:</strong> 
+                            <p><strong>Status:</strong>
                                 <span class="invite-status <?php echo strtolower($invite['status']); ?>">
                                     <?php echo ucfirst($invite['status']); ?>
                                 </span>
@@ -328,44 +330,52 @@ mysqli_close($con);
         });
     </script>
 
-<footer>
-<div class="banner"></div>
-    <div class="footer-content">
-        <div class="footer-column">
-            <h3>Company</h3>
-            <ul>
-                <li><a href="aboutUs.php">About Us</a></li>
-                <li><a href="#">Careers</a></li>
-                <li><a href="#">Partnerships</a></li>
-            </ul>
+    <footer>
+        <div class="banner"></div>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="aboutUs.php">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Partnerships</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Social</h3>
+                <ul>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">FAQ's</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Terms</a></li>
+                    <li><a href="#">Privacy</a></li>
+                </ul>
+            </div>
         </div>
-        <div class="footer-column">
-            <h3>Social</h3>
-            <ul>
-                <li><a href="#">Twitter</a></li>
-                <li><a href="#">Facebook</a></li>
-                <li><a href="#">Instagram</a></li>
-            </ul>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
         </div>
-        <div class="footer-column">
-            <h3>Resources</h3>
-            <ul>
-                <li><a href="#">Blog</a></li>
-                <li><a href="#">FAQ's</a></li>
-                <li><a href="#">Support</a></li>
-            </ul>
-        </div>
-        <div class="footer-column">
-            <h3>Legal</h3>
-            <ul>
-                <li><a href="#">Terms</a></li>
-                <li><a href="#">Privacy</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="footer-bottom">
-        <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
-    </div>
-</footer>
+    </footer>
+
+    <script>
+        function toggleNav() {
+            const navLinks = document.getElementById("nav-links");
+            navLinks.classList.toggle("active");
+        }
+    </script>
 </body>
+
 </html>

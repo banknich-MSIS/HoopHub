@@ -4,6 +4,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,117 +12,125 @@
     <link rel="icon" type="image/x-icon" href="Images\Icons\hoopHubBallLogo.svg">
     <link rel="stylesheet" href="styles2.css">
 </head>
+
 <body>
-    
-<header>
-    <nav>
-        <!-- Mobile-Specific Elements -->
-        <div class="mobile-nav">
-            <!-- Hamburger Menu Icon -->
-            <div class="hamburger" onclick="toggleNav()">☰</div>
-            
-            <!-- HoopHub Text (Centered) -->
-            <div class="hoop-hub-text">
-                <a href="home.php"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo">Hoop Hub</a>
+
+    <header>
+        <nav>
+            <!-- Mobile-Specific Elements -->
+            <div class="mobile-nav">
+                <!-- Hamburger Menu Icon -->
+                <div class="hamburger" onclick="toggleNav()">☰</div>
+
+                <!-- HoopHub Text (Centered) -->
+                <div class="hoop-hub-text">
+                    <a href="home.php"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo">Hoop Hub</a>
+                </div>
+
+                <!-- User Icon -->
+                <div class="user-icon">
+                    <a href="myProfile.php"><img src="Images/Icons/profileIcon.svg" alt="User Icon"></a>
+                </div>
             </div>
-            
-            <!-- User Icon -->
-            <div class="user-icon">
-                <a href="myProfile.php"><img src="Images/Icons/profileIcon.svg" alt="User Icon"></a>
-            </div>
-        </div>
-        
-        <!-- Navbar Links -->
-        <ul id="nav-links">
-        <li>
-                <a href="home.php" class="hoop-hub-button">
-                    <span class="icon"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo"></span>
-                    <span class="text">Home</span>
-                </a>
-            </li>
-            <li><a href="courtSearch.php">Find Courts</a></li>
-            <li><a href="community.php">Community</a></li>
-            <li><a href="userSearch.php">User Search</a></li>
-            <li><a href="gameInvite.php">Game Invite</a></li>
-            <li><a href="friendsList.php">Friends List</a></li>
-            <li>
-                <a href="myProfile.php" class="user-account-button">
-                    <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
-                </a>
-            </li>
-        </ul>
-    </nav>
-</header>
+
+            <!-- Navbar Links -->
+            <ul id="nav-links">
+                <li>
+                    <a href="home.php" class="hoop-hub-button">
+                        <span class="icon"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo"></span>
+                        <span class="text">Home</span>
+                    </a>
+                </li>
+                <li><a href="courtSearch.php">Find Courts</a></li>
+                <li><a href="community.php">Community</a></li>
+                <li><a href="userSearch.php">User Search</a></li>
+                <li><a href="gameInvite.php">Game Invite</a></li>
+                <li><a href="friendsList.php">Friends List</a></li>
+                <li>
+                    <a href="myProfile.php" class="user-account-button">
+                        <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
     <main>
-    <h1>About the Project</h1>
+        <h1>About the Project</h1>
         <section>
-        <img src="Images/Icons/hhlogo.png" alt="Hoop Hub Logo" style="display: block; margin: 0 auto; max-width: 150px; height: auto;">
+            <img src="Images/Icons/hhlogo.png" alt="Hoop Hub Logo" style="display: block; margin: 0 auto; max-width: 150px; height: auto;">
 
 
             <h2>Project Overview</h2>
-            <p>Problem: Basketball is more than just a sport, its a way to connect, build relationships, and promote physical and mental well being. 
-But, many players face challenges in finding suitable courts, meeting other players, and organizing games. Therefore, we are looking to build a 
-infomration system which aims to combine player and community reviews, qualities of basketball courts and facilities, coordinating games with others, 
-and most importantly, loacting courts to play at. This system will not only simplify the process of finding games and courts but also foster a sense of community among basketball enthusiasts.</p>
+            <p>Problem: Basketball is more than just a sport, its a way to connect, build relationships, and promote physical and mental well being.
+                But, many players face challenges in finding suitable courts, meeting other players, and organizing games. Therefore, we are looking to build a
+                infomration system which aims to combine player and community reviews, qualities of basketball courts and facilities, coordinating games with others,
+                and most importantly, loacting courts to play at. This system will not only simplify the process of finding games and courts but also foster a sense of community among basketball enthusiasts.</p>
             <p>Course Theme Connections: Basketball perfectly embodies the theme of connection by bringing people together through shared goals, teamwork, and competition.
-Whether it’s pick-up games, local leagues, or simply shooting hoops, basketball creates opportunities for building relationships and fostering a sense of community.</p>
-            <p>The target audience for Hoop Hub includes basketball enthusiasts of all ages and skill levels who are passionate about the sport and looking for a 
-                convenient way to coordinate games and connect with others. This includes casual players seeking pickup games, competitive players looking for organized matches, 
+                Whether it’s pick-up games, local leagues, or simply shooting hoops, basketball creates opportunities for building relationships and fostering a sense of community.</p>
+            <p>The target audience for Hoop Hub includes basketball enthusiasts of all ages and skill levels who are passionate about the sport and looking for a
+                convenient way to coordinate games and connect with others. This includes casual players seeking pickup games, competitive players looking for organized matches,
                 coaches wanting to find and mentor local talent, and anyone interested in discovering the best courts and facilities in their area. Hoop Hub is designed to cater
-                 to both individuals and groups, fostering a vibrant community where everyone can enjoy and engage in basketball activities.</p>
+                to both individuals and groups, fostering a vibrant community where everyone can enjoy and engage in basketball activities.</p>
         </section>
         <section>
             <h2>Features and Benefits</h2>
-                <p>Hoop Hub is designed to revolutionize the way basketball enthusiasts coordinate and participate in games. 
-                    Our platform offers a range of features that make organizing and joining basketball activities seamless and enjoyable. 
-                    With game coordination, users can easily schedule and manage games, ensuring everyone is on the same page. 
-                    The player and coach connection feature allows users to find and connect with local players and coaches, fostering a 
-                    strong community and providing opportunities for skill development and mentorship. Hoop Hub also helps users find courts 
-                    and facilities, making it simple to locate the best places to play, whether you’re looking for a casual pickup game or a 
-                    competitive match. Additionally, our platform includes communication tools that streamline the logistics of organizing games, 
-                    from sending invites to updating game details. The benefits of using Hoop Hub are clear: it saves time, enhances community 
-                    engagement, and provides a comprehensive solution for all your basketball coordination needs. Join Hoop Hub today and 
-                    experience the convenience and excitement of a well-organized basketball community.</p>
+            <p>Hoop Hub is designed to revolutionize the way basketball enthusiasts coordinate and participate in games.
+                Our platform offers a range of features that make organizing and joining basketball activities seamless and enjoyable.
+                With game coordination, users can easily schedule and manage games, ensuring everyone is on the same page.
+                The player and coach connection feature allows users to find and connect with local players and coaches, fostering a
+                strong community and providing opportunities for skill development and mentorship. Hoop Hub also helps users find courts
+                and facilities, making it simple to locate the best places to play, whether you’re looking for a casual pickup game or a
+                competitive match. Additionally, our platform includes communication tools that streamline the logistics of organizing games,
+                from sending invites to updating game details. The benefits of using Hoop Hub are clear: it saves time, enhances community
+                engagement, and provides a comprehensive solution for all your basketball coordination needs. Join Hoop Hub today and
+                experience the convenience and excitement of a well-organized basketball community.</p>
         </section>
     </main>
     <footer>
-    <div class="banner"></div>
-    <div class="footer-content">
-        <div class="footer-column">
-            <h3>Company</h3>
-            <ul>
-                <li><a href="aboutUs.php">About Us</a></li>
-                <li><a href="#">Careers</a></li>
-                <li><a href="#">Partnerships</a></li>
-            </ul>
+        <div class="banner"></div>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="aboutUs.php">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Partnerships</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Social</h3>
+                <ul>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">FAQ's</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Terms</a></li>
+                    <li><a href="#">Privacy</a></li>
+                </ul>
+            </div>
         </div>
-        <div class="footer-column">
-            <h3>Social</h3>
-            <ul>
-                <li><a href="#">Twitter</a></li>
-                <li><a href="#">Facebook</a></li>
-                <li><a href="#">Instagram</a></li>
-            </ul>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
         </div>
-        <div class="footer-column">
-            <h3>Resources</h3>
-            <ul>
-                <li><a href="#">Blog</a></li>
-                <li><a href="#">FAQ's</a></li>
-                <li><a href="#">Support</a></li>
-            </ul>
-        </div>
-        <div class="footer-column">
-            <h3>Legal</h3>
-            <ul>
-                <li><a href="#">Terms</a></li>
-                <li><a href="#">Privacy</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="footer-bottom">
-        <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
-    </div>
-</footer>
+    </footer>
+    <script>
+        function toggleNav() {
+            const navLinks = document.getElementById("nav-links");
+            navLinks.classList.toggle("active");
+        }
+    </script>
 </body>
+
 </html>

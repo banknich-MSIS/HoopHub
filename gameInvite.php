@@ -32,7 +32,7 @@ if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
 
     if ($userData) {
         $senderID = intval($userData['userID']);
-        $_SESSION['user'] = ['userID' => $senderID]; 
+        $_SESSION['user'] = ['userID' => $senderID];
     } else {
         die("Error: No user found with this email.");
     }
@@ -46,7 +46,9 @@ if (!$senderID) {
 
 // Database connection
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
-if (!$con) { die("Couldn't connect to database: " . mysqli_connect_error()); }
+if (!$con) {
+    die("Couldn't connect to database: " . mysqli_connect_error());
+}
 
 // Initialize message variable
 $message = "";
@@ -84,7 +86,9 @@ $stmt = mysqli_prepare($con, $friendQuery);
 mysqli_stmt_bind_param($stmt, "iii", $senderID, $senderID, $senderID);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
-while ($row = mysqli_fetch_assoc($result)) { $friends[] = $row; }
+while ($row = mysqli_fetch_assoc($result)) {
+    $friends[] = $row;
+}
 mysqli_stmt_close($stmt);
 
 // Fetch received invites
@@ -97,7 +101,9 @@ $stmt = mysqli_prepare($con, $inviteQuery);
 mysqli_stmt_bind_param($stmt, "i", $senderID);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
-while ($row = mysqli_fetch_assoc($result)) { $invites[] = $row; }
+while ($row = mysqli_fetch_assoc($result)) {
+    $invites[] = $row;
+}
 mysqli_stmt_close($stmt);
 
 // Fetch sent invites
@@ -110,7 +116,9 @@ $stmt = mysqli_prepare($con, $sentInviteQuery);
 mysqli_stmt_bind_param($stmt, "i", $senderID);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
-while ($row = mysqli_fetch_assoc($result)) { $sentInvites[] = $row; }
+while ($row = mysqli_fetch_assoc($result)) {
+    $sentInvites[] = $row;
+}
 mysqli_stmt_close($stmt);
 
 // Handle accept/decline/delete actions
@@ -142,6 +150,7 @@ mysqli_close($con);
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -149,145 +158,146 @@ mysqli_close($con);
     <link rel="icon" type="image/x-icon" href="Images\Icons\hoopHubBallLogo.svg">
     <link href="styles2.css" rel="stylesheet">
 </head>
+
 <body>
-    
-<header>
-    <nav>
-        <!-- Mobile-Specific Elements -->
-        <div class="mobile-nav">
-            <!-- Hamburger Menu Icon -->
-            <div class="hamburger" onclick="toggleNav()">☰</div>
-            
-            <!-- HoopHub Text (Centered) -->
-            <div class="hoop-hub-text">
-                <a href="home.php"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo">Hoop Hub</a>
+
+    <header>
+        <nav>
+            <!-- Mobile-Specific Elements -->
+            <div class="mobile-nav">
+                <!-- Hamburger Menu Icon -->
+                <div class="hamburger" onclick="toggleNav()">☰</div>
+
+                <!-- HoopHub Text (Centered) -->
+                <div class="hoop-hub-text">
+                    <a href="home.php"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo">Hoop Hub</a>
+                </div>
+
+                <!-- User Icon -->
+                <div class="user-icon">
+                    <a href="myProfile.php"><img src="Images/Icons/profileIcon.svg" alt="User Icon"></a>
+                </div>
             </div>
-            
-            <!-- User Icon -->
-            <div class="user-icon">
-                <a href="myProfile.php"><img src="Images/Icons/profileIcon.svg" alt="User Icon"></a>
-            </div>
-        </div>
-        
-        <!-- Navbar Links -->
-        <ul id="nav-links">
-        <li>
-                <a href="home.php" class="hoop-hub-button">
-                    <span class="icon"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo"></span>
-                    <span class="text">Home</span>
-                </a>
-            </li>
-            <li><a href="courtSearch.php">Find Courts</a></li>
-            <li><a href="community.php">Community</a></li>
-            <li><a href="userSearch.php">User Search</a></li>
-            <li><a href="gameInvite.php">Game Invite</a></li>
-            <li><a href="friendsList.php">Friends List</a></li>
-            <li>
-                <a href="myProfile.php" class="user-account-button">
-                    <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
-                </a>
-            </li>
-        </ul>
-    </nav>
-</header>
+
+            <!-- Navbar Links -->
+            <ul id="nav-links">
+                <li>
+                    <a href="home.php" class="hoop-hub-button">
+                        <span class="icon"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo"></span>
+                        <span class="text">Home</span>
+                    </a>
+                </li>
+                <li><a href="courtSearch.php">Find Courts</a></li>
+                <li><a href="community.php">Community</a></li>
+                <li><a href="userSearch.php">User Search</a></li>
+                <li><a href="gameInvite.php">Game Invite</a></li>
+                <li><a href="friendsList.php">Friends List</a></li>
+                <li>
+                    <a href="myProfile.php" class="user-account-button">
+                        <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
 
     <main class="main-content">
         <div class="game-invite-page">
-        <h1>Game Invites</h1>
-        <?php echo $message; ?>
-        <!-- Game Invite Form -->
-        <div class="invite-form">
-            <h2>Create a Game Invite</h2>
-            <form method="POST">
-                <label for="receiverID">Select a Friend:</label>
-                <div class="friend-list">
-                    <?php if (!empty($friends)): ?>
-                        <?php foreach ($friends as $friend): ?>
-                            <label class="friend-row">
-                                <input type="radio" name="receiverID" value="<?php echo $friend['userID']; ?>" required>
-                                <span><?php echo htmlspecialchars($friend['userName']); ?></span>
-                            </label>
-                        <?php endforeach; ?>
-                    <?php else: ?>
-                        <p>No friends available.</p>
-                    <?php endif; ?>
-                </div>
-
-                <label for="inviteDate">Game Date:</label>
-                <input type="date" name="inviteDate" required>
-
-                <label for="inviteTime">Game Time:</label>
-                <input type="time" name="inviteTime" required>
-
-                <label for="note">Game Details:</label>
-                <textarea name="note" required></textarea>
-
-                <button type="submit" name="sendInvite">Send Invite</button>
-            </form>
-        </div>
-
-        <!-- Received Invites -->
-        <div class="invite-list">
-            <h2>Received Invites</h2>
-            <?php if (!empty($invites)): ?>
-                <?php foreach ($invites as $invite): ?>
-                    <div class="invite-ribbon">
-                        <div class="invite-info">
-                            <p><strong>Invite from:</strong> <?php echo htmlspecialchars($invite['userName']); ?></p>
-                            <p><strong>Game Date:</strong> <?php echo htmlspecialchars($invite['inviteDate']); ?></p>
-                            <p><strong>Game Time:</strong> <?php echo htmlspecialchars($invite['inviteTime']); ?></p>
-                            <p><strong>Description:</strong> <?php echo htmlspecialchars($invite['note']); ?></p>
-                        </div>
-
-                        <div class="invite-actions">
-                            <form method="POST">
-                                <input type="hidden" name="inviteID" value="<?php echo $invite['inviteID']; ?>">
-                                <?php if ($invite['status'] === 'pending'): ?>
-                                    <button type="submit" name="action" value="accept" class="accept-btn">Accept</button>
-                                    <button type="submit" name="action" value="decline" class="decline-btn">Decline</button>
-                                <?php else: ?>
-                                    <button type="button" onclick="confirmDelete(<?php echo $invite['inviteID']; ?>)" class="delete-btn">Delete</button>
-                                <?php endif; ?>
-                            </form>
-                        </div>
+            <h1>Game Invites</h1>
+            <?php echo $message; ?>
+            <!-- Game Invite Form -->
+            <div class="invite-form">
+                <h2>Create a Game Invite</h2>
+                <form method="POST">
+                    <label for="receiverID">Select a Friend:</label>
+                    <div class="friend-list">
+                        <?php if (!empty($friends)): ?>
+                            <?php foreach ($friends as $friend): ?>
+                                <label class="friend-row">
+                                    <input type="radio" name="receiverID" value="<?php echo $friend['userID']; ?>" required>
+                                    <span><?php echo htmlspecialchars($friend['userName']); ?></span>
+                                </label>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <p>No friends available.</p>
+                        <?php endif; ?>
                     </div>
-                <?php endforeach; ?>
-            <?php else: ?>
-                <p>No pending invites.</p>
-            <?php endif; ?>
-        </div>
 
-        <!-- Your Game Invites Section -->
-        <div class="invite-list">
-            <h2>Your Game Invites</h2>
-            <?php if (!empty($sentInvites)): ?>
-                <?php foreach ($sentInvites as $invite): ?>
-                    <div class="invite-ribbon">
-                        <div class="invite-info">
-                            <p><strong>Invite to:</strong> <?php echo htmlspecialchars($invite['userName']); ?></p>
-                            <p><strong>Game Date:</strong> <?php echo htmlspecialchars($invite['inviteDate']); ?></p>
-                            <p><strong>Game Time:</strong> <?php echo htmlspecialchars($invite['inviteTime']); ?></p>
-                            <p><strong>Description:</strong> <?php echo htmlspecialchars($invite['note']); ?></p>
-                            <p><strong>Status:</strong> 
-                                <span class="invite-status <?php echo strtolower($invite['status']); ?>">
-                                    <?php echo ucfirst($invite['status']); ?>
-                                </span>
-                            </p>
-                        </div>
+                    <label for="inviteDate">Game Date:</label>
+                    <input type="date" name="inviteDate" required>
 
-                        <div class="invite-actions">
-                            <form method="POST">
-                                <input type="hidden" name="inviteID" value="<?php echo $invite['inviteID']; ?>">
-                                <button type="button" onclick="confirmDelete(<?php echo $invite['inviteID']; ?>)" class="delete-btn">Delete</button>
-                            </form>
-                        </div>
-                    </div>
-                <?php endforeach; ?>
-            <?php else: ?>
-                <p>No sent invites.</p>
-            <?php endif; ?>
-        </div>
+                    <label for="inviteTime">Game Time:</label>
+                    <input type="time" name="inviteTime" required>
+
+                    <label for="note">Game Details:</label>
+                    <textarea name="note" required></textarea>
+
+                    <button type="submit" name="sendInvite">Send Invite</button>
+                </form>
             </div>
+
+            <!-- Received Invites -->
+            <div class="invite-list">
+                <h2>Received Invites</h2>
+                <?php if (!empty($invites)): ?>
+                    <?php foreach ($invites as $invite): ?>
+                        <div class="invite-ribbon">
+                            <div class="invite-info">
+                                <p><strong>Invite from:</strong> <?php echo htmlspecialchars($invite['userName']); ?></p>
+                                <p><strong>Game Date:</strong> <?php echo htmlspecialchars($invite['inviteDate']); ?></p>
+                                <p><strong>Game Time:</strong> <?php echo htmlspecialchars($invite['inviteTime']); ?></p>
+                                <p><strong>Description:</strong> <?php echo htmlspecialchars($invite['note']); ?></p>
+                            </div>
+
+                            <div class="invite-actions">
+                                <form method="POST">
+                                    <input type="hidden" name="inviteID" value="<?php echo $invite['inviteID']; ?>">
+                                    <?php if ($invite['status'] === 'pending'): ?>
+                                        <button type="submit" name="action" value="accept" class="accept-btn">Accept</button>
+                                        <button type="submit" name="action" value="decline" class="decline-btn">Decline</button>
+                                    <?php else: ?>
+                                        <button type="button" onclick="confirmDelete(<?php echo $invite['inviteID']; ?>)" class="delete-btn">Delete</button>
+                                    <?php endif; ?>
+                                </form>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <p>No pending invites.</p>
+                <?php endif; ?>
+            </div>
+
+            <!-- Your Game Invites Section -->
+            <div class="invite-list">
+                <h2>Your Game Invites</h2>
+                <?php if (!empty($sentInvites)): ?>
+                    <?php foreach ($sentInvites as $invite): ?>
+                        <div class="invite-ribbon">
+                            <div class="invite-info">
+                                <p><strong>Invite to:</strong> <?php echo htmlspecialchars($invite['userName']); ?></p>
+                                <p><strong>Game Date:</strong> <?php echo htmlspecialchars($invite['inviteDate']); ?></p>
+                                <p><strong>Game Time:</strong> <?php echo htmlspecialchars($invite['inviteTime']); ?></p>
+                                <p><strong>Description:</strong> <?php echo htmlspecialchars($invite['note']); ?></p>
+                                <p><strong>Status:</strong>
+                                    <span class="invite-status <?php echo strtolower($invite['status']); ?>">
+                                        <?php echo ucfirst($invite['status']); ?>
+                                    </span>
+                                </p>
+                            </div>
+
+                            <div class="invite-actions">
+                                <form method="POST">
+                                    <input type="hidden" name="inviteID" value="<?php echo $invite['inviteID']; ?>">
+                                    <button type="button" onclick="confirmDelete(<?php echo $invite['inviteID']; ?>)" class="delete-btn">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <p>No sent invites.</p>
+                <?php endif; ?>
+            </div>
+        </div>
     </main>
 
     <!-- Confirmation Popup for Deleting Game Invites -->
@@ -317,43 +327,50 @@ mysqli_close($con);
     </script>
 
     <footer>
-    <div class="banner"></div>
-    <div class="footer-content">
-        <div class="footer-column">
-            <h3>Company</h3>
-            <ul>
-                <li><a href="aboutUs.php">About Us</a></li>
-                <li><a href="#">Careers</a></li>
-                <li><a href="#">Partnerships</a></li>
-            </ul>
+        <div class="banner"></div>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="aboutUs.php">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Partnerships</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Social</h3>
+                <ul>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">FAQ's</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Terms</a></li>
+                    <li><a href="#">Privacy</a></li>
+                </ul>
+            </div>
         </div>
-        <div class="footer-column">
-            <h3>Social</h3>
-            <ul>
-                <li><a href="#">Twitter</a></li>
-                <li><a href="#">Facebook</a></li>
-                <li><a href="#">Instagram</a></li>
-            </ul>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
         </div>
-        <div class="footer-column">
-            <h3>Resources</h3>
-            <ul>
-                <li><a href="#">Blog</a></li>
-                <li><a href="#">FAQ's</a></li>
-                <li><a href="#">Support</a></li>
-            </ul>
-        </div>
-        <div class="footer-column">
-            <h3>Legal</h3>
-            <ul>
-                <li><a href="#">Terms</a></li>
-                <li><a href="#">Privacy</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="footer-bottom">
-        <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
-    </div>
-</footer>
+    </footer>
+    <script>
+        function toggleNav() {
+            const navLinks = document.getElementById("nav-links");
+            navLinks.classList.toggle("active");
+        }
+    </script>
 </body>
+
 </html>

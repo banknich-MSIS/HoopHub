@@ -280,6 +280,11 @@ mysqli_close($con);
                 map.setView([lat, lon], 16);
             });
         });
+
+        function toggleNav() {
+            const navLinks = document.getElementById("nav-links");
+            navLinks.classList.toggle("active");
+        }
     </script>
 
 
