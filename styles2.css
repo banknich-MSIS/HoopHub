@@ -1426,6 +1426,8 @@ nav ul li a img {
 .trainer-button {
     font-size: 1vw;
     padding: 3%;
+    border: none;
+    border-radius: 2px;
     background: var(--accent-color);
     color: var(--background-color);
     text-decoration: none;
