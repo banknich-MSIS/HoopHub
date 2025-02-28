@@ -1,3 +1,5 @@
+php
+Copy
 <?php
 
 ini_set('display_errors', 1);
@@ -11,8 +13,23 @@ if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error()); 
 }
 
-// Get the courtID from the URL
-$courtID = isset($_GET['courtID']) ? $_GET['courtID'] : 0;
+function getRandomCourt($con) {
+    $sql = "SELECT courtID FROM Court ORDER BY RAND() LIMIT 1";
+    $result = mysqli_query($con, $sql);
+    if ($result && mysqli_num_rows($result) > 0) {
+        $row = mysqli_fetch_assoc($result);
+        return $row['courtID'];
+    }
+    return 0;
+}
+
+if (!isset($_SESSION['court_of_the_week']) || (isset($_SESSION['last_updated']) && (time() - $_SESSION['last_updated']) > 604800) {
+    // 604800 seconds = 1 week
+    $_SESSION['court_of_the_week'] = getRandomCourt($con);
+    $_SESSION['last_updated'] = time();
+}
+
+$courtID = $_SESSION['court_of_the_week'];
 
 // Fetch court details based on courtID
 $sql = "
@@ -88,69 +105,51 @@ if (!$court) {
                 </h2>
             </div>
         </section>
-
-        <!-- Additional sections for future pages -->
-        <section class="taskSuggestions" id="section2">
-    <div class="task-item">
-        <img src="Images/Icons/pingIcon.svg" class="task-icon">
-        <button class="taskSuggBtn" onclick="location.href='courtSearch.php'">Find Courts Near You &rarr;</button>
-    </div>
-    <div class="task-item">
-        <img src="Images/Icons/connectIcon.svg" class="task-icon">
-        <button class="taskSuggBtn" onclick="location.href='userSearch.php'">Connect With Others &rarr;</button>
-    </div>
-    <div class="task-item">
-        <img src="Images/Icons/statsIcon.svg" class="task-icon">
-        <button class="taskSuggBtn" onclick="location.href='newStat.php'">Record Game Stats &rarr;</button>
-    </div>
-</section>
-
         <section class="court-of-the-week" id="section3">
 
-        <div class="court-details-container">
-    <div class="court-details-column-left">
-        <h1 class="home-section3-header">Court of the Week</h1>
-        <div class="court-info">
-            <h1 class="court-name"><?php echo htmlspecialchars($court['name']); ?></h1>
-            <p class="court-address"><?php echo htmlspecialchars($court['full_address']); ?></p>
+<div class="court-details-container">
+<div class="court-details-column-left">
+<h1 class="home-section3-header">Court of the Week</h1>
+<div class="court-info">
+    <h1 class="court-name"><?php echo htmlspecialchars($court['name']); ?></h1>
+    <p class="court-address"><?php echo htmlspecialchars($court['full_address']); ?></p>
 
-            <p class="avgReview">
-                <strong>Average Rating:</strong> <?php echo $avgRating; ?> 
-                <?php if ($reviewCount > 0) { echo "({$reviewCount} Reviews)"; } ?>
-            </p>
+    <p class="avgReview">
+        <strong>Average Rating:</strong> <?php echo $avgRating; ?> 
+        <?php if ($reviewCount > 0) { echo "({$reviewCount} Reviews)"; } ?>
+    </p>
 
-            <p><strong>Details:</strong> 
-                <?php 
-                    $details = [];
-                    $details[] = ($court['indoorOutdoor'] === 'indoor') ? 'Indoors' : 'Outdoors';
-                    $courtSize = ($court['courtSize'] === 'full') ? 'Full Court' : (($court['courtSize'] === 'half') ? 'Half Court' : $court['courtSize']);
-                    $surfaceType = ($court['surfaceType'] === 'wooden') ? 'Wood Floors' : $court['courtCondition'];
-                    $details[] = $courtSize . " - " . $surfaceType;
-                    if ($court['indoorOutdoor'] === 'outdoor' && !empty($court['lightingAvailable'])) {
-                        $details[] = "Lighting Available";
-                    }
-                    echo htmlspecialchars(implode(", ", $details));
-                ?>
-            </p>
-                <form>
-                    <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
-                    </div>
-                        <a href="courtDetails.php"value="<?php echo $courtID; ?>"><button class="see-court-button">View Court</button></a>
-                    </div>
-                </form>
+    <p><strong>Details:</strong> 
+        <?php 
+            $details = [];
+            $details[] = ($court['indoorOutdoor'] === 'indoor') ? 'Indoors' : 'Outdoors';
+            $courtSize = ($court['courtSize'] === 'full') ? 'Full Court' : (($court['courtSize'] === 'half') ? 'Half Court' : $court['courtSize']);
+            $surfaceType = ($court['surfaceType'] === 'wooden') ? 'Wood Floors' : $court['courtCondition'];
+            $details[] = $courtSize . " - " . $surfaceType;
+            if ($court['indoorOutdoor'] === 'outdoor' && !empty($court['lightingAvailable'])) {
+                $details[] = "Lighting Available";
+            }
+            echo htmlspecialchars(implode(", ", $details));
+        ?>
+    </p>
+        <form>
+            <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
+            </div>
+                <a href="courtDetails.php"value="<?php echo $courtID; ?>"><button class="see-court-button">View Court</button></a>
+            </div>
+        </form>
 
-        </div>
-        <div id="map"></div>
-    </div>    
+</div>
+<div id="map"></div>
+</div>    
 
-    <div class="court-details-column-right"> 
-        <img src="Images/Courts/standardCourtImage.png" alt="Court Image" class="court-image">
-    </div>
+<div class="court-details-column-right"> 
+<img src="Images/Courts/standardCourtImage.png" alt="Court Image" class="court-image">
+</div>
 </div>
 
 
-        </section>
-        <section class="blank-section" id="section4"></section>
+</section>        <section class="blank-section" id="section4"></section>
     </main>
     <footer>
     <div class="banner"></div>
