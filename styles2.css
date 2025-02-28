@@ -436,6 +436,9 @@ nav ul li a img {
     z-index: 999; /* Ensure it appears above content but below nav */
     display: none; /* Initially hidden */
   }
+  .mobile-nav {
+    z-index: 1001;
+  }
 
   .nav-open {
     overflow: hidden; /* Prevent scrolling when menu is open */
