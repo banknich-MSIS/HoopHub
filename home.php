@@ -1,5 +1,26 @@
 <?php
 
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
+session_start();
+// Get the courtID from the URL
+$courtID = isset($_GET['courtID']) ? $_GET['courtID'] : 0;
+
+// Fetch court details based on courtID
+$sql = "
+    SELECT c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address,
+           c.surfaceType, c.indoorOutdoor, c.rimSize, c.courtSize, c.lightingAvailable, c.courtCondition
+    FROM Court c
+    JOIN Address a ON c.addressID = a.addressID
+    WHERE c.courtID = $courtID;
+";
+$result = mysqli_query($con, $sql);
+$court = mysqli_fetch_assoc($result);
+if (!$court) {
+    die("Court not found.");
+}
 ?>
 
 <!DOCTYPE html>
@@ -105,14 +126,11 @@
                     echo htmlspecialchars(implode(", ", $details));
                 ?>
             </p>
-            <p class="player-count"><strong>Players Currently Here:</strong> <?php echo $playerCount; ?></p>
-
-                        <!-- Check-in / Check-out Button -->
-                <form action="activePlayer.php" method="POST">
+                <form>
                     <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
-                    <button type="submit" name="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>" class="check-btn">
-                        <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
-                    </button>
+                    </div>
+                        <a href="courtDetails.php"value="<?php echo $courtID; ?>"><button class="see-court-button">View Court</button></a>
+                    </div>
                 </form>
 
         </div>
