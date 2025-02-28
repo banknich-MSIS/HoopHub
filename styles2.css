@@ -272,12 +272,24 @@ footer {
   justify-content: center;
 }
 
+.court-details-container {
+  width: 45%;
+}
+
 .home-section3-header {
   text-align: center;
   margin: 2% auto;
   padding: 3%;
 }
 
+.court-image-column {
+  width: 45%;
+}
+
+.court-image {
+  border: 1.5px solid var(--accent-color);
+  border-radius: 10px;
+}
 /*////////////////////////////////// NAVBAR STYLING /////////////////////////////////////////*/
 
 .mobile-nav {
