@@ -242,6 +242,9 @@ footer {
 
 /* Media Queries for Task Suggestions */
 @media (max-width: 768px) {
+  .taskSuggBtn {
+    padding: 6% 7%;
+  }
   .taskSuggestions {
     padding: 5%;
     gap: 4%;
@@ -259,8 +262,8 @@ footer {
   }
 
   button.taskSuggBtn {
-    width: 90%;
-    font-size: 0.7rem;
+    width: 100%;
+    font-size: min(3vw, 0.9rem);
     margin: 0;
   }
 }
@@ -316,7 +319,7 @@ footer {
   .home-section3-header {
     text-align: center;
     margin: 0 auto;
-    font-size: min(5vw, 3rem);
+    font-size: min(8vw, 3rem);
   }
 
   .court-details-container-home {
