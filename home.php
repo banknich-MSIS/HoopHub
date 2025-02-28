@@ -21,7 +21,7 @@ function getRandomCourt($con) {
     return 0;
 }
 
-if (!isset($_SESSION['court_of_the_week']) || (isset($_SESSION['last_updated']) && (time() - $_SESSION['last_updated']) > 604800) {
+if (!isset($_SESSION['court_of_the_week']) || (isset($_SESSION['last_updated']) && (time() - $_SESSION['last_updated']) > 604800)) {
     // 604800 seconds = 1 week
     $_SESSION['court_of_the_week'] = getRandomCourt($con);
     $_SESSION['last_updated'] = time();
