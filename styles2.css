@@ -1404,6 +1404,7 @@ nav ul li a img {
 .trainer-details {
     flex-grow: 1;
     text-align: left;
+    margin-right: 5%;
 }
 
 .trainer-details h2 {
@@ -1423,8 +1424,10 @@ nav ul li a img {
 }
 
 .trainer-button {
-    font-size: 6vw;
-    color: var(--accent-color);
+    font-size: 1vw;
+    padding: 3%;
+    background: var(--accent-color);
+    color: var(--background-color);
     text-decoration: none;
     margin-left: auto;
 }
