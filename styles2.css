@@ -313,6 +313,11 @@ footer {
     gap: 3%;
   }
 
+  .home-section3-header {
+    text-align: center;
+    margin: 0 auto;
+  }
+
   .court-details-container-home {
     width: 90%;
   }
