@@ -273,14 +273,13 @@ footer {
   gap: 3%;
 }
 
+.court-name-home {
+  border-bottom: 1.5px solid var(--accent-color);
+}
+
 .court-details-column-left-home {
-  flex: 1;
   margin-left: 5%;
   padding: 10px;
-  border: 1px solid var(--accent-color);
-  border-radius: 5px;
-  display: fle;
-  flex-direction: column;
 }
 
 .court-details-container-home {
