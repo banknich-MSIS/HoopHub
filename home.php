@@ -5,6 +5,12 @@ ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
 session_start();
+
+$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+if (!$con) { 
+    die("Couldn't connect to database: " . mysqli_connect_error()); 
+}
+
 // Get the courtID from the URL
 $courtID = isset($_GET['courtID']) ? $_GET['courtID'] : 0;
 
