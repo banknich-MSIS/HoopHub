@@ -43,6 +43,34 @@ $court = mysqli_fetch_assoc($result);
 if (!$court) {
     die("Court not found.");
 }
+
+
+// Fetch all reviews for this court
+$reviewQuery = "
+    SELECT u.firstName, u.lastName, r.rating, r.description
+    FROM Review r
+    JOIN User u ON r.userID = u.userID
+    WHERE r.courtID = $courtID
+    ORDER BY r.rating DESC;
+";
+$reviewResult = mysqli_query($con, $reviewQuery);
+$reviews = [];
+while ($review = mysqli_fetch_assoc($reviewResult)) {
+    $reviews[] = $review;
+}
+
+// Fetch average rating and review count
+$avgReviewQuery = "
+    SELECT AVG(r.rating) AS avgRating, COUNT(r.reviewID) AS reviewCount
+    FROM Review r
+    WHERE r.courtID = $courtID;
+";
+$avgReviewResult = mysqli_query($con, $avgReviewQuery);
+$avgReviewData = mysqli_fetch_assoc($avgReviewResult);
+
+$avgRating = $avgReviewData['avgRating'] ? number_format($avgReviewData['avgRating'], 1) : "No reviews";
+$reviewCount = $avgReviewData['reviewCount'];
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
