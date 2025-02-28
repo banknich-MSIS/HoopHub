@@ -1408,7 +1408,15 @@ nav ul li a img {
 
 .trainer-details h2 {
     margin: 0;
-    font-size: 4vw;
+    white-space: nowrap;
+    font-size: 2vw;
+    color: var(--text-color);
+}
+
+.trainer-details h3{
+    margin: 0;
+    white-space: nowrap;
+    font-size: 1.5vw;
     color: var(--text-color);
 }
 
