@@ -1301,50 +1301,31 @@ nav ul li a img {
     font-size: 1.8vw; /* Responsive font size */
 }
 
-/* Carousel Controls */
-.carousel-controls {
+/* Progress Bar */
+.carousel-progress {
     display: flex;
     justify-content: center;
     align-items: center;
     margin-top: 2%;
 }
 
-.carousel-prev,
-.carousel-next {
-    background-color: rgba(0, 0, 0, 0.5);
-    color: white;
-    border: none;
-    padding: 1% 2%;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 3vw;
-    margin: 0 10px;
-}
-
-.carousel-prev:hover,
-.carousel-next:hover {
-    background-color: rgba(0, 0, 0, 0.8);
-}
-
-/* Progress Bar */
-.carousel-progress {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
 .progress-dot {
-    width: 10px;
-    height: 10px;
+    width: 15px; /* Larger dots */
+    height: 15px; /* Larger dots */
     background-color: #ccc;
     border-radius: 50%;
-    margin: 0 5px;
+    margin: 0 10px; /* More spacing between dots */
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
 .progress-dot.active {
     background-color: var(--accent-color);
+    transform: scale(1.2); /* Slightly enlarge the active dot */
+}
+
+.progress-dot:hover {
+    transform: scale(1.2); /* Enlarge dots on hover */
 }
 
 .see-more-button {

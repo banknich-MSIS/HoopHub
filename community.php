@@ -96,19 +96,14 @@ if (!$con) {
             </div>
         <?php endforeach; ?>
     </div>
-    <!-- Carousel Controls -->
-    <div class="carousel-controls">
-        <button class="carousel-prev" onclick="prevEvent()">&#10094;</button>
-        <div class="carousel-progress">
-            <?php for ($i = 0; $i < count($events); $i++): ?>
-                <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>" onclick="goToEvent(<?php echo $i; ?>)"></div>
-            <?php endfor; ?>
-        </div>
-        <button class="carousel-next" onclick="nextEvent()">&#10095;</button>
+    <!-- Progress Bar -->
+    <div class="carousel-progress">
+        <?php for ($i = 0; $i < count($events); $i++): ?>
+            <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>" onclick="goToEvent(<?php echo $i; ?>)"></div>
+        <?php endfor; ?>
     </div>
     <a href="events.php" class="see-more-button">See More Events</a>
 </section>
-
     <!-- Connect with Trainers and Teams Section -->
     <section class="trainers-section">
         <div class="trainers-text">
@@ -266,11 +261,6 @@ if (!$con) {
         showEvent(currentEventIndex);
     }
 
-    function prevEvent() {
-        currentEventIndex = (currentEventIndex - 1 + totalEvents) % totalEvents; // Correct cycling logic
-        showEvent(currentEventIndex);
-    }
-
     function goToEvent(index) {
         currentEventIndex = index;
         showEvent(currentEventIndex);
@@ -289,19 +279,6 @@ if (!$con) {
     // Initialize the carousel
     showEvent(currentEventIndex);
     startAutoSlide();
-
-    // Add event listeners for manual navigation
-    document.querySelector('.carousel-prev').addEventListener('click', () => {
-        stopAutoSlide();
-        prevEvent();
-        startAutoSlide();
-    });
-
-    document.querySelector('.carousel-next').addEventListener('click', () => {
-        stopAutoSlide();
-        nextEvent();
-        startAutoSlide();
-    });
 
     // Add event listeners for progress dots
     progressDots.forEach((dot, index) => {
