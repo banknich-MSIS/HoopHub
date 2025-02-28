@@ -84,6 +84,7 @@ $reviewCount = $avgReviewData['reviewCount'];
 </head>
 
 <body>
+    <div class="overlay" id="overlay"></div>
     <header>
         <nav>
             <!-- Mobile-Specific Elements -->
