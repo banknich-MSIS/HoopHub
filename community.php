@@ -116,7 +116,7 @@ if (!$con) {
                 $trainersQuery = "
                     SELECT u.userID, u.firstName, u.lastName, u.profilePicture
                     FROM User u
-                    JOIN User u ON t.userID = t.trainerID
+                    JOIN Trainer t ON u.userID = t.userID
                     SELECT t.specialty, t.experinceYears,
                     FROM Trainer t
                     WHERE u.userTypeID = 2 -- Assuming userTypeID 2 is for trainers
