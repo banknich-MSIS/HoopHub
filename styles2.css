@@ -433,7 +433,7 @@ nav ul li a img {
     top: var(--header-height);
     left: 0;
     width: 100%;
-    height: calc(100% - var(--header-height));
+    height: 100%;
     background: rgba(0, 0, 0, 0.2); /* Adjust darkness */
     z-index: 999; /* Ensure it appears above content but below nav */
     display: none; /* Initially hidden */
