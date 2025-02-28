@@ -146,10 +146,10 @@ $reviewCount = $avgReviewData['reviewCount'];
                 <button class="taskSuggBtn" onclick="location.href='newStat.php'">Record Game Stats &rarr;</button>
             </div>
         </section>
+        <h1 class="home-section3-header">Court of the Week</h1>
         <section class="court-of-the-week" id="section3">
             <div class="court-details-container">
                 <div class="court-details-column-left">
-                    <h1 class="home-section3-header">Court of the Week</h1>
                     <div class="court-info">
                         <h1 class="court-name"><?php echo htmlspecialchars($court['name']); ?></h1>
                         <p class="court-address"><?php echo htmlspecialchars($court['full_address']); ?></p>
@@ -182,7 +182,7 @@ $reviewCount = $avgReviewData['reviewCount'];
             </div>
             </div>
 
-            <div class="court-details-column-right">
+            <div class="court-image-column">
                 <img src="Images/Courts/standardCourtImage.png" alt="Court Image" class="court-image">
             </div>
             </div>
