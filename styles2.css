@@ -245,6 +245,7 @@ footer {
   .taskSuggestions {
     padding: 5%;
     gap: 4%;
+    height: 30vh;
   }
 
   .task-item {
@@ -301,6 +302,26 @@ footer {
 .court-image {
   border: 1.5px solid var(--accent-color);
   border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+  .court-of-the-week {
+    display: felx;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 3%;
+  }
+
+  .court-details-container-home {
+    width: 90%;
+  }
+  .court-image-column {
+    width: 90%;
+  }
+  .court-name-home {
+    font-size: 1rem;
+  }
 }
 /*////////////////////////////////// NAVBAR STYLING /////////////////////////////////////////*/
 
