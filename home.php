@@ -103,6 +103,21 @@ if (!$court) {
                 </h2>
             </div>
         </section>
+
+        <section class="taskSuggestions" id="section2">
+    <div class="task-item">
+        <img src="Images/Icons/pingIcon.svg" class="task-icon">
+        <button class="taskSuggBtn" onclick="location.href='courtSearch.php'">Find Courts Near You &rarr;</button>
+    </div>
+    <div class="task-item">
+        <img src="Images/Icons/connectIcon.svg" class="task-icon">
+        <button class="taskSuggBtn" onclick="location.href='userSearch.php'">Connect With Others &rarr;</button>
+    </div>
+    <div class="task-item">
+        <img src="Images/Icons/statsIcon.svg" class="task-icon">
+        <button class="taskSuggBtn" onclick="location.href='newStat.php'">Record Game Stats &rarr;</button>
+    </div>
+</section>
         <section class="court-of-the-week" id="section3">
 
 <div class="court-details-container">
