@@ -1408,6 +1408,8 @@ nav ul li a img {
 
 .trainer-details h2 {
     margin: 0;
+    border-bottom: 1.5px solid var(--accent-color);
+    padding-bottom: 1%;
     white-space: nowrap;
     font-size: 2vw;
     color: var(--background-color);

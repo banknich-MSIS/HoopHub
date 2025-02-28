@@ -129,7 +129,8 @@ if (!$con) {
                         <img src="<?php echo htmlspecialchars($trainer['profilePicture'] ?? 'Images/Icons/profileIcon.svg'); ?>" alt="Profile Picture" class="trainer-image">
                         <div class="trainer-details">
                             <h2><?php echo htmlspecialchars($trainer['firstName'] . ' ' . $trainer['lastName']); ?></h2>
-                            <h3><?php echo htmlspecialchars($trainer['specialty'] . ' - ' . $trainer['experienceYears'] . ' years experience'); ?></h3>
+                            <h3><?php echo htmlspecialchars($trainer['specialty']); ?></h3>
+                            <h3><?php echo htmlspecialchars($trainer['experienceYears'] . ' years experience'); ?></h3>
                         </div>
                         <a href="viewProfile.php?userID=<?php echo $trainer['userID']; ?>" class="trainer-arrow">&#8594;</a>
                     </div>
