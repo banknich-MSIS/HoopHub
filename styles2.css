@@ -15,6 +15,8 @@
   --text-primary: #aa3509; /* Dark Orange - Primary text color (e.g., headings, buttons) */
   --text-secondary: #551144; /* Dark Purple - Secondary text color (e.g., footer links, metadata) */
   --text-light: #fff0bf; /* Light Beige - Light text color (e.g., buttons on dark backgrounds) */
+
+  --header-height: 0;
 }
 
 /*////////////////////////////////// GENERAL STYLES /////////////////////////////////////////*/
@@ -428,10 +430,10 @@ nav ul li a img {
   }
   .overlay {
     position: fixed;
-    top: 0;
+    top: var(--header-height);
     left: 0;
     width: 100%;
-    height: 100%;
+    height: calc(100% - var(--header-height));
     background: rgba(0, 0, 0, 0.2); /* Adjust darkness */
     z-index: 999; /* Ensure it appears above content but below nav */
     display: none; /* Initially hidden */
