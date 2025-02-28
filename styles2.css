@@ -270,11 +270,13 @@ footer {
   display: flex;
   flex-direction: row;
   justify-content: center;
+  align-items: center;
   gap: 3%;
 }
 
 .court-name-home {
   border-bottom: 1.5px solid var(--accent-color);
+  text-align: left;
 }
 
 .court-details-column-left-home {
