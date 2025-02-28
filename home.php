@@ -153,7 +153,6 @@ if (!$court) {
         </form>
 
 </div>
-<div id="map"></div>
 </div>    
 
 <div class="court-details-column-right"> 
