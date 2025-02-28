@@ -428,11 +428,15 @@ nav ul li a img {
     display: none;
     flex-direction: column;
     align-items: center;
-    width: 100%;
+    width: 40%;
     background-color: var(--secondary-color);
     position: absolute;
-    top: 60px; /* Adjust based on header height */
     left: 0;
+    border-radius: 0 0 10px 10px;
+    border: 0.5px solid var(--text-primary);
+    border-top: none;
+    height: 45vw;
+    margin: 0;
   }
 
   /* Show the hamburger menu */
