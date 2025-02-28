@@ -114,11 +114,9 @@ if (!$con) {
                 <?php
                 // Fetch 2-3 trainers or teams
                 $trainersQuery = "
-                    SELECT u.userID, u.firstName, u.lastName, u.profilePicture
+                    SELECT u.userID, u.firstName, u.lastName, u.profilePicture, t.specialty, t.experienceYears
                     FROM User u
                     JOIN Trainer t ON u.userID = t.userID
-                    SELECT t.specialty, t.experinceYears,
-                    FROM Trainer t
                     WHERE u.userTypeID = 2 -- Assuming userTypeID 2 is for trainers
                     LIMIT 3;
                 ";
