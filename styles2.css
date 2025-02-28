@@ -316,6 +316,7 @@ footer {
   .home-section3-header {
     text-align: center;
     margin: 0 auto;
+    font-size: min(5vw, 3rem);
   }
 
   .court-details-container-home {
