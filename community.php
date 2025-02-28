@@ -116,6 +116,9 @@ if (!$con) {
                 $trainersQuery = "
                     SELECT u.userID, u.firstName, u.lastName, u.profilePicture
                     FROM User u
+                    JOIN User u ON t.userID = t.trainerID
+                    SELECT t.specialty, t.experinceYears,
+                    FROM Trainer t
                     WHERE u.userTypeID = 2 -- Assuming userTypeID 2 is for trainers
                     LIMIT 3;
                 ";
@@ -128,6 +131,7 @@ if (!$con) {
                         <img src="<?php echo htmlspecialchars($trainer['profilePicture'] ?? 'Images/Icons/profileIcon.svg'); ?>" alt="Profile Picture" class="trainer-image">
                         <div class="trainer-details">
                             <h2><?php echo htmlspecialchars($trainer['firstName'] . ' ' . $trainer['lastName']); ?></h2>
+                            <h3><?php echo htmlspecialchars($trainer['specialty'] . ' - ' . $trainer['experienceYears'] . ' years experience'); ?></h3>
                         </div>
                         <a href="viewProfile.php?userID=<?php echo $trainer['userID']; ?>" class="trainer-arrow">&#8594;</a>
                     </div>
