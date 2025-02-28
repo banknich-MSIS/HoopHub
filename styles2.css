@@ -1,2304 +1,2320 @@
 /*////////////////////////////////// COLOR KEY /////////////////////////////////////////*/
 
 :root {
-    /* Primary Colors */
-    --primary-color: #551144;       /* Dark Purple - Used for footer, buttons, etc. */
-    --secondary-color: #F0D57D;     /* Light Yellow - Used for banners, highlights, etc. */
-    --accent-color: #AA3509;        /* Dark Orange - Used for text, borders, etc. */
-    --accent-color2: #FFB481; 
-    --background-color: #FFF0BF;    /* Light Beige - Used for background, containers, etc. */
+  /* Primary Colors */
+  --primary-color: #551144; /* Dark Purple - Used for footer, buttons, etc. */
+  --secondary-color: #f0d57d; /* Light Yellow - Used for banners, highlights, etc. */
+  --accent-color: #aa3509; /* Dark Orange - Used for text, borders, etc. */
+  --accent-color2: #ffb481;
+  --background-color: #fff0bf; /* Light Beige - Used for background, containers, etc. */
 
-    /* Additional Colors */
-    --button-hover-color: #6A1E4B;  /* Darker Purple - Used for button hover states */
+  /* Additional Colors */
+  --button-hover-color: #6a1e4b; /* Darker Purple - Used for button hover states */
 
-    /* Text Color Key */
-    --text-primary: #AA3509;         /* Dark Orange - Primary text color (e.g., headings, buttons) */
-    --text-secondary: #551144;       /* Dark Purple - Secondary text color (e.g., footer links, metadata) */
-    --text-light: #FFF0BF;           /* Light Beige - Light text color (e.g., buttons on dark backgrounds) */
+  /* Text Color Key */
+  --text-primary: #aa3509; /* Dark Orange - Primary text color (e.g., headings, buttons) */
+  --text-secondary: #551144; /* Dark Purple - Secondary text color (e.g., footer links, metadata) */
+  --text-light: #fff0bf; /* Light Beige - Light text color (e.g., buttons on dark backgrounds) */
 }
 
 /*////////////////////////////////// GENERAL STYLES /////////////////////////////////////////*/
 
 h1 {
-    text-align: center;
-    color: var(--text-primary);
+  text-align: center;
+  color: var(--text-primary);
 }
 
-
-body, html {
-    height: 100%;
-    width: 100%;
-    max-width: 100%;
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: var(--background-color);
-    display: flex;
-    flex-direction: column;
-    border:solid 2px red;
-    box-sizing: border-box;
-    overflow-x: hidden; /* prevents horizontal scrolling */
+body,
+html {
+  height: 100%;
+  width: 100%;
+  max-width: 100%;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background-color);
+  display: flex;
+  flex-direction: column;
+  border: solid 2px red;
+  box-sizing: border-box;
+  overflow-x: hidden; /* prevents horizontal scrolling */
 }
 
-img, video, iframe, table, div, section, header, footer {
-    max-width: 100%; /* Prevent elements from exceeding the viewport width */
-    height: auto; /* Maintain aspect ratio for images and videos */
+img,
+video,
+iframe,
+table,
+div,
+section,
+header,
+footer {
+  max-width: 100%; /* Prevent elements from exceeding the viewport width */
+  height: auto; /* Maintain aspect ratio for images and videos */
 }
 
 .main-content {
-    flex: 1;
-    /*   min-height: calc(100vh - 150px);  
+  flex: 1;
+  /*   min-height: calc(100vh - 150px);  
     min-height: 100vh;
     */
-    border:solid 2px blue;
+  border: solid 2px blue;
 }
-
 
 /*////////////////////////////////// FOOTER /////////////////////////////////////////*/
 
 .banner {
-    height: 20px; /* Adjust the height as needed */
-    background-color: var(--primary-color); 
-    width: 100%;
+  height: 20px; /* Adjust the height as needed */
+  background-color: var(--primary-color);
+  width: 100%;
 }
 
 footer {
-    background-image: url(Images/hardwoodFooter.png);
-    background-size: contain;
-    color: #000000;
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    border:solid 2px green;
+  background-image: url(Images/hardwoodFooter.png);
+  background-size: contain;
+  color: #000000;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border: solid 2px green;
 }
 
 .footer-content {
-    display: flex;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    margin-left: 3%; /* Changed from 80px to percentage for responsiveness */
-    max-width: 60%;
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-left: 3%; /* Changed from 80px to percentage for responsiveness */
+  max-width: 60%;
 }
 
 .footer-column {
-    flex: 1;
-    min-width: 100px;
-    max-width: 200px;
-    margin: 10px 2%; /* Changed from 20px to percentage for responsiveness */
+  flex: 1;
+  min-width: 100px;
+  max-width: 200px;
+  margin: 10px 2%; /* Changed from 20px to percentage for responsiveness */
 }
 
 .footer-column h3 {
-    margin-bottom: 15px;
-    font-size: 1.25rem; /* Changed from 20px to rem for responsiveness */
+  margin-bottom: 15px;
+  font-size: 1.25rem; /* Changed from 20px to rem for responsiveness */
 }
 
 .footer-column ul {
-    list-style: none;
-    padding: 0;
+  list-style: none;
+  padding: 0;
 }
 
 .footer-column ul li {
-    margin-bottom: 10px;
+  margin-bottom: 10px;
 }
 
 .footer-column ul li a {
-    color: #4A484C;
-    text-decoration: none;
+  color: #4a484c;
+  text-decoration: none;
 }
 
 .footer-column ul li a:hover {
-    text-decoration: underline;
+  text-decoration: underline;
 }
 
 .footer-bottom {
-    text-align: center;
+  text-align: center;
 }
 
 /* Media Queries for Footer */
 @media (max-width: 768px) {
-    .footer-content {
-        margin-left: 2%; /* Reduce margin for smaller screens */
-    }
+  .footer-content {
+    margin-left: 2%; /* Reduce margin for smaller screens */
+  }
 
-    .footer-column {
-        flex: 1 1 45%; /* Allow columns to take more space on smaller screens */
-        max-width: 45%;
-    }
+  .footer-column {
+    flex: 1 1 45%; /* Allow columns to take more space on smaller screens */
+    max-width: 45%;
+  }
 }
 
 @media (max-width: 480px) {
-    .footer-column {
-        flex: 1 1 100%; /* Stack columns vertically on very small screens */
-        max-width: 100%;
-    }
+  .footer-column {
+    flex: 1 1 100%; /* Stack columns vertically on very small screens */
+    max-width: 100%;
+  }
 }
 
 /*////////////////////////////////// LANDING PAGE /////////////////////////////////////////*/
 
 .landing-logo {
-    position: absolute;
-    left: 2%; /* Changed from 20px to percentage for responsiveness */
-    top: 2%; /* Changed from 20px to percentage for responsiveness */
+  position: absolute;
+  left: 2%; /* Changed from 20px to percentage for responsiveness */
+  top: 2%; /* Changed from 20px to percentage for responsiveness */
 }
 
 .landing-logo img {
-    width: 40px;
-    height: 40px;
+  width: 40px;
+  height: 40px;
 }
 
 /*////////////////////////////////// HOME PAGE - WELCOME IMAGE & TEXT /////////////////////////////////////////*/
 
-.home-intro{
-    display: flex;
-    align-items: center;
-    gap:8%;
-    padding: 5%;
-    margin-left: 5%;
-    height: 55vh;
+.home-intro {
+  display: flex;
+  align-items: center;
+  gap: 8%;
+  padding: 5%;
+  margin-left: 5%;
+  height: 55vh;
 }
 
-.home-intro img{
-    width: 45%;
-    max-width: 500px;
-    height: auto;
+.home-intro img {
+  width: 45%;
+  max-width: 500px;
+  height: auto;
 }
 
-.home-text-container{
-    width: 45%;
-    max-width: 500px;
+.home-text-container {
+  width: 45%;
+  max-width: 500px;
 }
 
-.home-text h2{
-    color: var(--text-primary);
-    margin: 0;
+.home-text h2 {
+  color: var(--text-primary);
+  margin: 0;
 }
 
 /* Media Queries for Home Page */
 @media (max-width: 768px) {
-    .home-intro {
-        flex-direction: column; /* Stack image and text vertically on smaller screens */
-        align-items: center; /* Center-align items */
-        text-align: center; /* Center-align text */
-        margin: 0;
-    }
+  .home-intro {
+    flex-direction: column; /* Stack image and text vertically on smaller screens */
+    align-items: center; /* Center-align items */
+    text-align: center; /* Center-align text */
+    margin: 0;
+  }
 
-    .home-intro img {
-        width: 70%; 
-        margin: 5%;
-    }
+  .home-intro img {
+    width: 70%;
+    margin: 5%;
+  }
 
-    .home-text-container {
-        width: 100%; /* Full width for text on smaller screens */
-    }
+  .home-text-container {
+    width: 100%; /* Full width for text on smaller screens */
+  }
 }
-
 
 /*////////////////////////////////// HOME PAGE - TASK SUGGESTION SECTION /////////////////////////////////////////*/
 
 .taskSuggestions {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 50vh;
-    padding: 5%; /* Changed from 80px to percentage for responsiveness */
-    margin-top: 20px;
-    margin-bottom: 20px;
-    background-color: var(--accent-color2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 50vh;
+  padding: 5%; /* Changed from 80px to percentage for responsiveness */
+  margin-top: 20px;
+  margin-bottom: 20px;
+  background-color: var(--accent-color2);
 }
 
 .task-item {
-    text-align: center;
-    width: 30%;
+  text-align: center;
+  width: 30%;
 }
 
 .task-icon {
-    width: 100%; /* Changed from 250px to percentage for responsiveness */
-    max-width: 200px; /* Ensure it doesn't get too large */
-    height: auto; /* Maintain aspect ratio */
-    margin-bottom: 10px;
+  width: 100%; /* Changed from 250px to percentage for responsiveness */
+  max-width: 200px; /* Ensure it doesn't get too large */
+  height: auto; /* Maintain aspect ratio */
+  margin-bottom: 10px;
 }
 
 .taskSuggBtn {
-    background-color: var(--primary-color);
-    font-size: 1.25rem; /* Changed from 24px to rem for responsiveness */
-    margin-top: 45px;
-    color: var(--text-light);
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    width: 100%;
-    box-sizing: border-box;
+  background-color: var(--primary-color);
+  font-size: 1.25rem; /* Changed from 24px to rem for responsiveness */
+  margin-top: 45px;
+  color: var(--text-light);
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .taskSuggBtn:hover {
-    background-color: var(--button-hover-color);
+  background-color: var(--button-hover-color);
 }
 
 /* Media Queries for Task Suggestions */
 @media (max-width: 768px) {
-    .taskSuggestions {
-        padding: 5%;
-        gap: 4%;
-    }
+  .taskSuggestions {
+    padding: 5%;
+    gap: 4%;
+  }
 
-    .task-item {
-        width: 100%; /* Take full width on smaller screens */
-        margin-bottom: 20px;
-    }
+  .task-item {
+    width: 100%; /* Take full width on smaller screens */
+    margin-bottom: 20px;
+  }
 
-    img.task-icon{
-        width: 60%;
-        margin-bottom: 20%;
-    }
+  img.task-icon {
+    width: 60%;
+    margin-bottom: 20%;
+  }
 
-    button.taskSuggBtn{
-        width: 90%;
-        font-size: .7rem;
-        margin: 0;
-    }
+  button.taskSuggBtn {
+    width: 90%;
+    font-size: 0.7rem;
+    margin: 0;
+  }
+}
+
+/*////////////////////////////////// HOME PAGE - COURT OF THE WEEK SECTION /////////////////////////////////////////*/
+
+.court-of-the-week {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 /*////////////////////////////////// NAVBAR STYLING /////////////////////////////////////////*/
 
-.mobile-nav{
-    display: none; /* Hide text labels by default */
+.mobile-nav {
+  display: none; /* Hide text labels by default */
 }
 
 header {
-    border: solid 2px black;
-    background-color: var(--secondary-color); 
-    color: var(--text-light);
-    text-align: center;
-    top: 0;
-    width: 100%;
-    position: relative;
+  border: solid 2px black;
+  background-color: var(--secondary-color);
+  color: var(--text-light);
+  text-align: center;
+  top: 0;
+  width: 100%;
+  position: relative;
 }
 
 .hoop-hub-button .text,
 .user-account-button .text {
-    display: none; /* Hide text labels by default */
+  display: none; /* Hide text labels by default */
 }
 
 .hoop-hub-button .icon {
-    display: inline-block; /* Show icons by default */
-    position: absolute;
-    top: 22.5%; 
-    left: 2.5%; 
+  display: inline-block; /* Show icons by default */
+  position: absolute;
+  top: 22.5%;
+  left: 2.5%;
 }
 
 .user-account-button .icon {
-    display: inline-block;  /* Show icons by default */
-    position: absolute;
-    top: 22.5%; 
-    right: 2.5%; 
+  display: inline-block; /* Show icons by default */
+  position: absolute;
+  top: 22.5%;
+  right: 2.5%;
 }
 
 .user-account-button .icon li {
-    margin-right: 0;
+  margin-right: 0;
 }
 
 nav ul {
-    list-style: none;
-    padding: 5px;
-    gap: 3%;
-    display: flex;
-    justify-content: center;
-    background-color: var(--secondary-color);
+  list-style: none;
+  padding: 5px;
+  gap: 3%;
+  display: flex;
+  justify-content: center;
+  background-color: var(--secondary-color);
 }
 
 nav ul li a {
-    color: var(--text-primary);
-    font-size: 1.375rem; /* Changed from 22px to rem for responsiveness */
-    font-weight: bold;
-    text-decoration: none;
+  color: var(--text-primary);
+  font-size: 1.375rem; /* Changed from 22px to rem for responsiveness */
+  font-weight: bold;
+  text-decoration: none;
 }
 
 nav ul li a img {
-    width: 80%;
-    height: auto;
+  width: 80%;
+  height: auto;
 }
 
 /* Hamburger Menu Icon (Hidden by Default) */
 .hamburger {
-    display: none; /* Hide on larger screens */
-    font-size: 2rem;
-    cursor: pointer;
-    padding: 10px;
-    color: var(--text-primary);
+  display: none; /* Hide on larger screens */
+  font-size: 2rem;
+  cursor: pointer;
+  padding: 10px;
+  color: var(--text-primary);
 }
 
 .hamburger img {
-    width: 10%;
-    height: auto;
+  width: 10%;
+  height: auto;
 }
 
 /* Media Queries for Navbar */
 @media (max-width: 1200px) {
-    nav ul li a {
-        font-size: 1rem; /* Changed from 16px to rem for responsiveness */
-    }
-    nav ul li a img {
-        width: 60%;
-        height: auto;
-    }
+  nav ul li a {
+    font-size: 1rem; /* Changed from 16px to rem for responsiveness */
+  }
+  nav ul li a img {
+    width: 60%;
+    height: auto;
+  }
 }
 
 @media (max-width: 768px) {
-    /* Hide the regular navbar links */
-    nav ul {
-        display: none;
-        flex-direction: column;
-        align-items: center;
-        width: 100%;
-        background-color: var(--secondary-color);
-        position: absolute;
-        top: 60px; /* Adjust based on header height */
-        left: 0;
-    }
+  /* Hide the regular navbar links */
+  nav ul {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    background-color: var(--secondary-color);
+    position: absolute;
+    top: 60px; /* Adjust based on header height */
+    left: 0;
+  }
 
-    /* Show the hamburger menu */
-    .hamburger {
-        display: block;
-        position: absolute;
-        left: 2%;
-        top: 50%;
-        transform: translateY(-50%);
-    }
+  /* Show the hamburger menu */
+  .hamburger {
+    display: block;
+    position: absolute;
+    left: 2%;
+    top: 50%;
+    transform: translateY(-50%);
+  }
 
-    /* Show the navbar links when the "active" class is added */
-    nav ul.active {
-        display: flex;
-    }
+  /* Show the navbar links when the "active" class is added */
+  nav ul.active {
+    display: flex;
+  }
 
-    /* Hide icons on mobile */
-    .hoop-hub-button .icon,
-    .user-account-button .icon {
-        display: none;
-    }
+  /* Hide icons on mobile */
+  .hoop-hub-button .icon,
+  .user-account-button .icon {
+    display: none;
+  }
 
-    /* Show text labels on mobile */
-    .hoop-hub-button .text,
-    .user-account-button .text {
-        display: inline-block;
-    }
+  /* Show text labels on mobile */
+  .hoop-hub-button .text,
+  .user-account-button .text {
+    display: inline-block;
+  }
 
-    /* Adjust styling for text labels */
-    .hoop-hub-button .text,
-    .user-account-button .text {
-        font-size: 1rem; /* Adjust font size as needed */
-        font-weight: bold;
-        color: var(--text-primary);
-    }
+  /* Adjust styling for text labels */
+  .hoop-hub-button .text,
+  .user-account-button .text {
+    font-size: 1rem; /* Adjust font size as needed */
+    font-weight: bold;
+    color: var(--text-primary);
+  }
 
-    /* Mobile-Specific Layout for Logo, Text, and User Icon */
-    .mobile-nav {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        width: 100%;
-    }
+  /* Mobile-Specific Layout for Logo, Text, and User Icon */
+  .mobile-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
 
-    .hoop-hub-text {
-        font-size: 1.5rem; /* Adjust font size as needed */
-        font-weight: bold;
-        color: var(--text-primary);
-        text-align: center;
-        flex-grow: 1; /* Center the text */
-    }
+  .hoop-hub-text {
+    font-size: 1.5rem; /* Adjust font size as needed */
+    font-weight: bold;
+    color: var(--text-primary);
+    text-align: center;
+    flex-grow: 1; /* Center the text */
+  }
 
-    .hoop-hub-text a{
-        text-decoration: none;
-        color: var(--text-primary);
-    }
+  .hoop-hub-text a {
+    text-decoration: none;
+    color: var(--text-primary);
+  }
 
-    .hoop-hub-text img{
-        width: 7%;
-        height: auto;
-        margin: 0 2%;
-        display: inline-block;
-        vertical-align: -13%;
-    }
+  .hoop-hub-text img {
+    width: 7%;
+    height: auto;
+    margin: 0 2%;
+    display: inline-block;
+    vertical-align: -13%;
+  }
 
-    .user-icon img {
-        width: 65%;
-        height: auto;
-    }
+  .user-icon img {
+    width: 65%;
+    height: auto;
+  }
 }
 
 /*////////////////////////////////// LOGIN PAGE /////////////////////////////////////////*/
 
 .login-welcome-text {
-    text-align: center;
-    color: var(--text-primary);
+  text-align: center;
+  color: var(--text-primary);
 }
 
 .login-container {
-    background: var(--background-color);
-    padding: 5%; /* Changed from 20px to percentage for responsiveness */
-    border: 2px solid var(--accent-color);
-    border-radius: 10px;
-    margin-bottom: 10%; /* Changed from 450px to percentage for responsiveness */
-    text-align: center;
-    width: 90%; /* Changed from 400px to percentage for responsiveness */
-    max-width: 400px; /* Ensure it doesn't get too wide */
-    margin-left: auto;
-    margin-right: auto;
+  background: var(--background-color);
+  padding: 5%; /* Changed from 20px to percentage for responsiveness */
+  border: 2px solid var(--accent-color);
+  border-radius: 10px;
+  margin-bottom: 10%; /* Changed from 450px to percentage for responsiveness */
+  text-align: center;
+  width: 90%; /* Changed from 400px to percentage for responsiveness */
+  max-width: 400px; /* Ensure it doesn't get too wide */
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .login-container input {
-    width: 85%;
-    margin: 10px auto;
-    padding: 10px;
-    border: 1px solid var(--accent-color);
-    border-radius: 4px;
+  width: 85%;
+  margin: 10px auto;
+  padding: 10px;
+  border: 1px solid var(--accent-color);
+  border-radius: 4px;
 }
 
 .login-container a {
-    color: var(--text-primary);
-    text-decoration: none;
-    margin: 0;
+  color: var(--text-primary);
+  text-decoration: none;
+  margin: 0;
 }
 
 .login-container a:hover {
-    text-decoration: underline;
+  text-decoration: underline;
 }
 
 .login-container button {
-    width: 95%;
-    padding: 10px;
-    font-weight: bold;
-    margin: 10px auto;
-    background-color: var(--primary-color);
-    color: var(--text-light);
-    border: solid 1px;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 1rem; /* Changed from 16px to rem for responsiveness */
+  width: 95%;
+  padding: 10px;
+  font-weight: bold;
+  margin: 10px auto;
+  background-color: var(--primary-color);
+  color: var(--text-light);
+  border: solid 1px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem; /* Changed from 16px to rem for responsiveness */
 }
 
 .login-container button:hover {
-    background-color: var(--button-hover-color);
+  background-color: var(--button-hover-color);
 }
 
 .separator {
-    margin: 20px 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
+  margin: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
 }
 
 .separator::before,
 .separator::after {
-    content: "";
-    flex: 1;
-    height: 2px;
-    background-color: var(--text-primary);
+  content: "";
+  flex: 1;
+  height: 2px;
+  background-color: var(--text-primary);
 }
 
 .separator span {
-    margin: 0 10px;
-    font-size: 1rem; /* Changed from 16px to rem for responsiveness */
-    color: var(--text-primary);
+  margin: 0 10px;
+  font-size: 1rem; /* Changed from 16px to rem for responsiveness */
+  color: var(--text-primary);
 }
 
 /*////////////////////////////////// SIGN UP PAGE /////////////////////////////////////////*/
 
 .signup-container {
-    background: var(--background-color);
-    padding: 5%; /* Changed from 20px to percentage for responsiveness */
-    border: 2px solid var(--accent-color);
-    border-radius: 10px;
-    margin: 5% 0; /* Changed from 50px to percentage for responsiveness */
-    text-align: center;
-    width: 90%; /* Changed from 400px to percentage for responsiveness */
-    max-width: 400px; /* Ensure it doesn't get too wide */
-    margin-left: auto;
-    margin-right: auto;
+  background: var(--background-color);
+  padding: 5%; /* Changed from 20px to percentage for responsiveness */
+  border: 2px solid var(--accent-color);
+  border-radius: 10px;
+  margin: 5% 0; /* Changed from 50px to percentage for responsiveness */
+  text-align: center;
+  width: 90%; /* Changed from 400px to percentage for responsiveness */
+  max-width: 400px; /* Ensure it doesn't get too wide */
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .signup-container input {
-    width: 85%;
-    margin: 10px auto;
-    padding: 10px;
-    border: 1px solid var(--accent-color);
-    border-radius: 4px;
+  width: 85%;
+  margin: 10px auto;
+  padding: 10px;
+  border: 1px solid var(--accent-color);
+  border-radius: 4px;
 }
 
 .signup-container textarea {
-    width: 85%;
-    margin: 10px auto;
-    padding: 10px;
-    border: 1px solid var(--accent-color);
-    border-radius: 4px;
+  width: 85%;
+  margin: 10px auto;
+  padding: 10px;
+  border: 1px solid var(--accent-color);
+  border-radius: 4px;
 }
 
 .signup-container button {
-    width: 95%;
-    padding: 10px;
-    font-weight: bold;
-    margin: 10px auto;
-    background-color: var(--primary-color);
-    color: var(--text-light);
-    border: solid 1px;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 1rem; /* Changed from 16px to rem for responsiveness */
+  width: 95%;
+  padding: 10px;
+  font-weight: bold;
+  margin: 10px auto;
+  background-color: var(--primary-color);
+  color: var(--text-light);
+  border: solid 1px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem; /* Changed from 16px to rem for responsiveness */
 }
 
 .signup-container button:hover {
-    background-color: var(--button-hover-color);
+  background-color: var(--button-hover-color);
 }
 
 .signup-container a {
-    display: block;
-    margin-top: 10px;
-    color: var(--text-primary);
-    text-decoration: none;
+  display: block;
+  margin-top: 10px;
+  color: var(--text-primary);
+  text-decoration: none;
 }
 
 .dob-container {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    margin: 10px auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 10px auto;
 }
 
 .dob-container p.signup-page {
-    margin-right: 10px;
-    margin-left: 20px;
-    font-size: 0.875rem; /* Changed from 14px to rem for responsiveness */
-    color: var(--text-primary);
+  margin-right: 10px;
+  margin-left: 20px;
+  font-size: 0.875rem; /* Changed from 14px to rem for responsiveness */
+  color: var(--text-primary);
 }
 
 .dob-container input[type="date"] {
-    width: 60%;
-    margin-left: 10px;
-    margin-right: 20px;
-    padding: 10px;
-    border: 1px solid var(--accent-color);
-    border-radius: 4px;
+  width: 60%;
+  margin-left: 10px;
+  margin-right: 20px;
+  padding: 10px;
+  border: 1px solid var(--accent-color);
+  border-radius: 4px;
 }
 
 /*////////////////////////////////// ABOUT US PAGE /////////////////////////////////////////*/
-.values h2{
-    color: var(--text-primary);
+.values h2 {
+  color: var(--text-primary);
 }
 
-.values, .values p{
-    text-align: center;
-    margin: 3%;
+.values,
+.values p {
+  text-align: center;
+  margin: 3%;
 }
 
-.team-display h2{
-    color: var(--text-primary);
+.team-display h2 {
+  color: var(--text-primary);
 }
 
-.team-display, .team-display p{
-    text-align: center;
-    margin: 3%;
-
+.team-display,
+.team-display p {
+  text-align: center;
+  margin: 3%;
 }
 
-.team-profiles{
-    display: flex;
-    gap: 3%;
-    justify-content: center;
+.team-profiles {
+  display: flex;
+  gap: 3%;
+  justify-content: center;
 }
 
 .profile {
-    flex: 1 1 calc(25% - 20px); /* 4 columns with spacing */
-    max-width: calc(25% - 20px); /* Ensures 4 columns */
-    background-color: var(--background-color);
-    padding: 20px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
-    text-align: center; /* Centers text and image */
+  flex: 1 1 calc(25% - 20px); /* 4 columns with spacing */
+  max-width: calc(25% - 20px); /* Ensures 4 columns */
+  background-color: var(--background-color);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
+  text-align: center; /* Centers text and image */
 }
 
-.profile img{
-    width: 100%;
-    height: auto;
-    max-width: 80%;
-    border-radius: 10px;
-    margin-bottom: 3%;
+.profile img {
+  width: 100%;
+  height: auto;
+  max-width: 80%;
+  border-radius: 10px;
+  margin-bottom: 3%;
 }
 
 /* Responsive adjustments */
 @media (max-width: 1200px) {
-    .profile {
-        flex: 1 1 calc(33.33% - 20px); /* 3 columns on medium screens */
-        max-width: calc(33.33% - 20px);
-    }
+  .profile {
+    flex: 1 1 calc(33.33% - 20px); /* 3 columns on medium screens */
+    max-width: calc(33.33% - 20px);
+  }
 }
 
 @media (max-width: 768px) {
-    .profile {
-        flex: 1 1 calc(50% - 20px); /* 2 columns on smaller screens */
-        max-width: calc(50% - 20px);
-    }
+  .profile {
+    flex: 1 1 calc(50% - 20px); /* 2 columns on smaller screens */
+    max-width: calc(50% - 20px);
+  }
 }
 
 @media (max-width: 480px) {
-    .profile {
-        flex: 1 1 100%; /* 1 column on mobile */
-        max-width: 100%;
-    }
+  .profile {
+    flex: 1 1 100%; /* 1 column on mobile */
+    max-width: 100%;
+  }
 }
 /*////////////////////////////////// COURT SEARCH PAGE /////////////////////////////////////////*/
 
 #map {
-    height: 50vh; /* Changed from 650px to viewport height for responsiveness */
-    width: 90%; /* Changed from 75% to percentage for responsiveness */
-    margin-top: 20px;
-    margin-left: auto;
-    margin-right: auto;
-    border-radius: 10px;
-    border: 2px solid var(--accent-color);
-    position: relative;
+  height: 50vh; /* Changed from 650px to viewport height for responsiveness */
+  width: 90%; /* Changed from 75% to percentage for responsiveness */
+  margin-top: 20px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 10px;
+  border: 2px solid var(--accent-color);
+  position: relative;
 }
 
 .add-court-btn {
-    position: absolute;
-    bottom: 2%; /* Changed from 20px to percentage for responsiveness */
-    left: 2%; /* Changed from 20px to percentage for responsiveness */
-    background-color: var(--text-primary);
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    z-index: 1000;
+  position: absolute;
+  bottom: 2%; /* Changed from 20px to percentage for responsiveness */
+  left: 2%; /* Changed from 20px to percentage for responsiveness */
+  background-color: var(--text-primary);
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  z-index: 1000;
 }
 
-.find-court-h1{
-    text-align: center;
-    color: var(--text-primary);
-    
+.find-court-h1 {
+  text-align: center;
+  color: var(--text-primary);
 }
 
-.custom-popup, .custom-popup * {
-    max-width: none !important; /* Override max-width for popup and its children */
+.custom-popup,
+.custom-popup * {
+  max-width: none !important; /* Override max-width for popup and its children */
 }
 
 /* Custom Leaflet Popup Styling */
 
 .custom-popup .popup-content {
-    display: flex;
-    flex-direction: column;
-    gap: 10px; /* Spacing between elements */
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* Spacing between elements */
 }
 
 .custom-popup b {
-    font-size: 16px; /* Larger font for the court name */
-    color: #333333; /* Dark text color */
-    margin-bottom: 5px; /* Spacing below the name */
+  font-size: 16px; /* Larger font for the court name */
+  color: #333333; /* Dark text color */
+  margin-bottom: 5px; /* Spacing below the name */
 }
 
 .custom-popup p {
-    margin: 0; 
-    font-size: 14px; 
-    color: #666666;
+  margin: 0;
+  font-size: 14px;
+  color: #666666;
 }
 
 .custom-popup a {
-    color: var(--accent-color) !important;
-    text-decoration: none; 
-    font-weight: bold;
-    margin-top: 1%; 
-    margin-right: 1%;
+  color: var(--accent-color) !important;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 1%;
+  margin-right: 1%;
 }
 
 .custom-popup a:hover {
-    text-decoration: underline; /* Underline on hover */
+  text-decoration: underline; /* Underline on hover */
 }
 
 /*////////////////////////////////// COURT DETAILS PAGE /////////////////////////////////////////*/
 
 .court-details-container {
-    margin-top: 4%;
-    display: flex;
-    flex-direction: row;
-    gap: 20px;
-    align-items: flex-start;
-    padding: 2%; 
+  margin-top: 4%;
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 2%;
 }
 
 .court-details-column-left {
-    flex: 1;
-    margin-left: 5%; 
-    padding: 10px;
-    border: 1px solid var(--accent-color);
-    border-radius: 5px;
-    display: flex;
-    flex-direction: column;
+  flex: 1;
+  margin-left: 5%;
+  padding: 10px;
+  border: 1px solid var(--accent-color);
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
 }
 
 .court-info {
-    margin-bottom: 10px;
+  margin-bottom: 10px;
 }
 
 .court-name {
-    margin-top: 0;
-    text-align: left;
-    margin-bottom: 5px;
+  margin-top: 0;
+  text-align: left;
+  margin-bottom: 5px;
 }
 
 .court-address {
-    font-size: 1.125rem; 
-    font-weight: bold;
-    margin-bottom: 10px;
+  font-size: 1.125rem;
+  font-weight: bold;
+  margin-bottom: 10px;
 }
 
 .court-details-column-left p {
-    font-size: 1rem; 
+  font-size: 1rem;
 }
 
 #map {
-    width: 100%;
-    height: 300px;
-    background: #ddd;
-    border-radius: 5px;
+  width: 100%;
+  height: 300px;
+  background: #ddd;
+  border-radius: 5px;
 }
 
 .court-details-column-right {
-    flex: 1;
-    min-width: 300px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  flex: 1;
+  min-width: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .court-details-column-right .court-image {
-    width: 100%;
-    max-width: 600px;
-    height: auto;
-    border: 1px solid var(--accent-color);
-    border-radius: 5px;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  border: 1px solid var(--accent-color);
+  border-radius: 5px;
 }
 
 /* Media Queries for Court Details */
 @media (max-width: 768px) {
-    .court-details-container {
-        flex-direction: column; /* Stack columns vertically on smaller screens */
-    }
+  .court-details-container {
+    flex-direction: column; /* Stack columns vertically on smaller screens */
+  }
 
-    .court-details-column-left,
-    .court-details-column-right {
-        margin-left: 0;
-        min-width: 100%; /* Take full width on smaller screens */
-    }
+  .court-details-column-left,
+  .court-details-column-right {
+    margin-left: 0;
+    min-width: 100%; /* Take full width on smaller screens */
+  }
 }
 
 /*////////////////////////////////// USER SEARCH PAGE /////////////////////////////////////////*/
 
 .search-wrapper {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 10%; /* Changed from 200px to percentage for responsiveness */
-    margin: 2%;
-    padding: 1rem;
-    background-color: var(--secondary-color); 
-    border: 1.5px solid var(--accent-color); 
-    border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10%; /* Changed from 200px to percentage for responsiveness */
+  margin: 2%;
+  padding: 1rem;
+  background-color: var(--secondary-color);
+  border: 1.5px solid var(--accent-color);
+  border-radius: 10px;
 }
 
 .filters {
-    width: 35%;
-    padding:2%;
-    background-color: var(--primary-color); 
-    color: var(--text-light);
-    border-radius: 10px;
-    text-align: left;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-    border: 1.5px solid var(--accent-color); 
+  width: 35%;
+  padding: 2%;
+  background-color: var(--primary-color);
+  color: var(--text-light);
+  border-radius: 10px;
+  text-align: left;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  border: 1.5px solid var(--accent-color);
 }
 
 .results {
-    width: 65%;
-    background-color: var(--primary-color); 
-    color: var(--secondary-color); 
-    padding: 20px;
-    border-radius: 10px;
-    text-align: center;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-    border: 1.5px solid var(--accent-color); 
+  width: 65%;
+  background-color: var(--primary-color);
+  color: var(--secondary-color);
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  border: 1.5px solid var(--accent-color);
 }
 
 .search-container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 10px auto;
-    width: 90%; /* Changed from 50% to percentage for responsiveness */
-    max-width: 500px; /* Ensure it doesn't get too wide */
-    background-color: var(--secondary-color); 
-    border-radius: 10px;
-    border: 2px solid var(--accent-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px auto;
+  width: 90%; /* Changed from 50% to percentage for responsiveness */
+  max-width: 500px; /* Ensure it doesn't get too wide */
+  background-color: var(--secondary-color);
+  border-radius: 10px;
+  border: 2px solid var(--accent-color);
 }
 
 .search-container input {
-    flex: 1;
-    border: none;
-    outline: none;
-    padding: 10px;
-    font-size: 1rem; /* Changed from 1rem to rem for responsiveness */
-    border-radius: 20px;
-    background-color: var(--secondary-color);
-    color: black;
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 10px;
+  font-size: 1rem; /* Changed from 1rem to rem for responsiveness */
+  border-radius: 20px;
+  background-color: var(--secondary-color);
+  color: black;
 }
 
 .search-container button {
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-size: 1.2rem; /* Changed from 1.2rem to rem for responsiveness */
-    padding: 10px;
-    color: var(--text-primary);
-    margin-right: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem; /* Changed from 1.2rem to rem for responsiveness */
+  padding: 10px;
+  color: var(--text-primary);
+  margin-right: 20px;
 }
 
 .user-result {
-    display: flex;
-    align-items: center;
-    background-color: var(--secondary-color);
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid var(--accent-color);
-    margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  background-color: var(--secondary-color);
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--accent-color);
+  margin-bottom: 10px;
 }
 
 .profile-pic {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    margin-right: 10px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-right: 10px;
 }
 
 .user-info {
-    text-align: left;
+  text-align: left;
 }
 
 .username {
-    font-weight: bold;
-    font-size: 1.2rem; /* Changed from 1.2rem to rem for responsiveness */
-    color: var(--text-primary);
+  font-weight: bold;
+  font-size: 1.2rem; /* Changed from 1.2rem to rem for responsiveness */
+  color: var(--text-primary);
 }
 
 .user-type {
-    font-size: 0.9rem; /* Changed from 0.9rem to rem for responsiveness */
-    color: var(--text-primary);
+  font-size: 0.9rem; /* Changed from 0.9rem to rem for responsiveness */
+  color: var(--text-primary);
 }
 
 .specialty-checkboxes {
-    margin-top: 10px;
-    padding: 10px;
-    background-color: #6B2A67;
-    border-radius: 8px;
-    border: 1.5px solid var(--accent-color);
+  margin-top: 10px;
+  padding: 10px;
+  background-color: #6b2a67;
+  border-radius: 8px;
+  border: 1.5px solid var(--accent-color);
 }
 
 .trainer-only-label {
-    color: var(--text-light);
-    font-weight: bold;
-    font-size: 1rem; /* Changed from 16px to rem for responsiveness */
-    text-transform: uppercase;
-    margin-bottom: 5px;
-    text-align: center;
+  color: var(--text-light);
+  font-weight: bold;
+  font-size: 1rem; /* Changed from 16px to rem for responsiveness */
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  text-align: center;
 }
 
 .specialty-checkboxes label {
-    display: block;
-    color: var(--text-light);
-    font-size: 0.875rem; /* Changed from 14px to rem for responsiveness */
-    margin-left: 10px;
+  display: block;
+  color: var(--text-light);
+  font-size: 0.875rem; /* Changed from 14px to rem for responsiveness */
+  margin-left: 10px;
 }
 
 /* Media Queries for User Search */
 @media (max-width: 768px) {
-    .search-wrapper {
-        flex-direction: column; /* Stack filters and results vertically on smaller screens */
-        gap: 20px;
-    }
+  .search-wrapper {
+    flex-direction: column; /* Stack filters and results vertically on smaller screens */
+    gap: 20px;
+  }
 
-    .filters,
-    .results {
-        width: 90%;
-        padding:3%;
-        margin: 0 auto;
-    }
+  .filters,
+  .results {
+    width: 90%;
+    padding: 3%;
+    margin: 0 auto;
+  }
 }
-
 
 /*              /////////////   REVIEWS SECTION - COURT DETAILS    /////////////            */
 
 .reviews-section {
-    margin-top: 1%;
-    padding: 1%;
-    background-color: var(--text-primary);
-    box-sizing: border-box;
-    text-align: center;
+  margin-top: 1%;
+  padding: 1%;
+  background-color: var(--text-primary);
+  box-sizing: border-box;
+  text-align: center;
 }
 
 .review-buttons {
-    display: flex;
-    justify-content: flex-end;
-    gap: 4%;
-    margin-bottom: 2%;
+  display: flex;
+  justify-content: flex-end;
+  gap: 4%;
+  margin-bottom: 2%;
 }
 
 .review-btn {
-    padding: 1% 2%;
-    background-color: var(--accent-color2);
-    border: none;
-    border-radius: 5px;
-    color: var(--text-primary);
-    text-decoration: none;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    gap: 1%;
+  padding: 1% 2%;
+  background-color: var(--accent-color2);
+  border: none;
+  border-radius: 5px;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 1%;
 }
 
 .review-btn i {
-    font-size: 14px;
+  font-size: 14px;
 }
 
 .reviews-container {
-    display: flex;
-    gap: 2%;
-    justify-content: flex-start;
+  display: flex;
+  gap: 2%;
+  justify-content: flex-start;
 }
 
 .review-box {
-    flex: 1 1 calc(33.33% - 20px);
-    padding: 2%;
-    border: 1px solid var(--accent-color2);
-    border-radius: 5px;
-    background: var(--background-color);
-    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
-    text-align: left;
-    box-sizing: border-box;
+  flex: 1 1 calc(33.33% - 20px);
+  padding: 2%;
+  border: 1px solid var(--accent-color2);
+  border-radius: 5px;
+  background: var(--background-color);
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  box-sizing: border-box;
 }
 
 .review-text {
-    text-align: left;
+  text-align: left;
 }
 
 .no-reviews {
-    width: 100%;
-    text-align: center;
-    color: var(--text-light);
+  width: 100%;
+  text-align: center;
+  color: var(--text-light);
 }
 
 @media (max-width: 768px) {
-    .review-box {
-        flex: 1 1 100%;
-    }
+  .review-box {
+    flex: 1 1 100%;
+  }
 }
 
 /*////////////////////////////////// TRAINING INVITE PAGE /////////////////////////////////////////*/
 
 #training-invite-page {
-    width: 90%; /* Changed from 70% to percentage for responsiveness */
-    max-width: 800px; /* Ensure it doesn't get too wide */
-    margin: 40px auto;
-    background-color: var(--secondary-color);
-    padding: 20px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
+  width: 90%; /* Changed from 70% to percentage for responsiveness */
+  max-width: 800px; /* Ensure it doesn't get too wide */
+  margin: 40px auto;
+  background-color: var(--secondary-color);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
 }
 
 /* Section titles */
-#training-invite-page h1, #training-invite-page h2 {
-    text-align: center;
-    color: var(--text-primary);
+#training-invite-page h1,
+#training-invite-page h2 {
+  text-align: center;
+  color: var(--text-primary);
 }
 
 /* Success and error message styles */
 .success {
-    text-align: center;
-    color: green;
-    font-weight: bold;
+  text-align: center;
+  color: green;
+  font-weight: bold;
 }
 
 .error {
-    text-align: center;
-    color: red;
-    font-weight: bold;
+  text-align: center;
+  color: red;
+  font-weight: bold;
 }
 
 /* Training invite form */
 .invite-form {
-    background-color: var(--background-color);
-    padding: 20px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
-    margin-bottom: 20px;
+  background-color: var(--background-color);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
+  margin-bottom: 20px;
 }
 
 /* Label styles */
 .invite-form label {
-    font-weight: bold;
-    display: block;
-    margin-bottom: 5px;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
 }
 
 /* Trainer username input */
 .invite-form input[name="trainerUsername"] {
-    width: 100%;
-    padding: 10px;
-    border-radius: 5px;
-    border: 1.5px solid var(--accent-color);
-    margin-bottom: 10px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1.5px solid var(--accent-color);
+  margin-bottom: 10px;
 }
 
 /* Game details input */
 .invite-form textarea {
-    width: 100%;
-    padding: 10px;
-    border-radius: 5px;
-    border: 1px solid var(--accent-color);
-    resize: none;
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid var(--accent-color);
+  resize: none;
 }
 
 /* Invite Form Button */
 .invite-form button {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 10px;
-    border: 1.5px solid var(--accent-color);
-    border-radius: 5px;
-    cursor: pointer;
-    width: 100%;
-    margin-top: 10px;
+  background-color: var(--primary-color);
+  color: white;
+  padding: 10px;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 5px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 10px;
 }
 
 .invite-form button:hover {
-    background-color: var(--background-color);
-    color: var(--text-primary);
+  background-color: var(--background-color);
+  color: var(--text-primary);
 }
 
 /* Received Invites Container */
 .invite-list {
-    background-color: var(--background-color);
-    padding: 20px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
+  background-color: var(--background-color);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
 }
 
 /* Sent Invites Section */
 .sent-invites {
-    background-color: var(--background-color);
-    padding: 20px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
-    margin-top: 20px;
+  background-color: var(--background-color);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
+  margin-top: 20px;
 }
 
 /* Status Colors */
 .invite-status {
-    font-weight: bold;
-    padding: 5px 10px;
-    border-radius: 5px;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 5px;
 }
 
 .invite-status.pending {
-    color: var(--text-primary);
+  color: var(--text-primary);
 }
 
 .invite-status.confirmed {
-    color: #228B22;
+  color: #228b22;
 }
 
 .invite-status.rejected {
-    color: #808080;
+  color: #808080;
 }
 
 /* Delete Button */
 .delete-btn {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 10px 20px;
-    border: 1.5px solid var(--accent-color);
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 0.875rem; /* Changed from 14px to rem for responsiveness */
-    text-align: center;
-    width: 150px;
-    transition: background-color 0.3s;
+  background-color: var(--primary-color);
+  color: white;
+  padding: 10px 20px;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.875rem; /* Changed from 14px to rem for responsiveness */
+  text-align: center;
+  width: 150px;
+  transition: background-color 0.3s;
 }
 
 .delete-btn:hover {
-    background-color: var(--background-color);
-    color: var(--text-primary);
+  background-color: var(--background-color);
+  color: var(--text-primary);
 }
 
 /* Invite Ribbon */
 .invite-ribbon {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: var(--secondary-color); 
-    padding: 15px 20px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
-    margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--secondary-color);
+  padding: 15px 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
+  margin-bottom: 10px;
 }
 
 /* Invite Information */
 .invite-info {
-    flex: 1;
+  flex: 1;
 }
 
 .invite-info p {
-    margin: 5px 0;
-    font-size: 1rem; /* Changed from 16px to rem for responsiveness */
-    color: var(--text-primary);
+  margin: 5px 0;
+  font-size: 1rem; /* Changed from 16px to rem for responsiveness */
+  color: var(--text-primary);
 }
 
 /* Invite Actions (Buttons) */
 .invite-actions {
-    display: flex;
-    gap: 15px; 
+  display: flex;
+  gap: 15px;
 }
 
 /* Confirm, Reject, and Delete */
 .confirm-btn,
 .reject-btn,
 .delete-btn {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 10px 20px;
-    border: 1.5px solid var(--accent-color);
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 0.875rem; /* Changed from 14px to rem for responsiveness */
-    text-align: center;
-    width: 150px;
-    transition: background-color 0.3s;
+  background-color: var(--primary-color);
+  color: white;
+  padding: 10px 20px;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.875rem; /* Changed from 14px to rem for responsiveness */
+  text-align: center;
+  width: 150px;
+  transition: background-color 0.3s;
 }
 
 .confirm-btn:hover,
 .reject-btn:hover,
 .delete-btn:hover {
-    background-color: var(--background-color);
-    color: var(--text-primary);
+  background-color: var(--background-color);
+  color: var(--text-primary);
 }
 
 /* Popup styling */
 .popup {
-    display: none;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background-color: white;
-    padding: 20px;
-    border-radius: 10px;
-    border: 2px solid var(--accent-color);
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  border: 2px solid var(--accent-color);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
 }
 
 /* Popup buttons */
 .popup-buttons {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
 }
 
 /* Popup confirmation buttons */
 .popup-btn {
-    background-color: var(--text-primary);
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+  background-color: var(--text-primary);
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
 }
 
 .popup-btn.cancel-btn {
-    background-color: var(--primary-color);
+  background-color: var(--primary-color);
 }
 
 .popup-btn:hover {
-    background-color: var(--background-color);
-    color: var(--text-primary);
+  background-color: var(--background-color);
+  color: var(--text-primary);
 }
 
 /*////////////////////////////////// COMMUNITY PAGE /////////////////////////////////////////*/
 /* Events Section */
 .events-section {
-    padding: 5%;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
+  padding: 5%;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
 }
 
 .events-carousel {
-    position: relative;
-    width: 100%;
-    height: 40vh; /* Adjust height as needed */
+  position: relative;
+  width: 100%;
+  height: 40vh; /* Adjust height as needed */
 }
 
 .event-card {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    transition: opacity 1s ease-in-out; /* Slower transition (1 second) */
-    display: flex;
-    flex-direction: column;
-    border: 1.5px solid var(--accent-color);
-    border-radius: 8px;
-    overflow: hidden;
-    background-color: var(--background-color);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease-in-out; /* Slower transition (1 second) */
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--background-color);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .event-card.active {
-    opacity: 1;
+  opacity: 1;
 }
 
 .event-image {
-    width: 100%;
-    height: 60%; /* Image takes up 60% of the card */
-    object-fit: cover;
+  width: 100%;
+  height: 60%; /* Image takes up 60% of the card */
+  object-fit: cover;
 }
 
 .event-details {
-    height: 40%; /* Banner takes up 40% of the card */
-    padding: 3%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background-color: var(--primary-color);
-    position: relative;
+  height: 40%; /* Banner takes up 40% of the card */
+  padding: 3%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--primary-color);
+  position: relative;
 }
 
 .event-details h2 {
-    margin: 0;
-    font-size: 2.5vw; /* Responsive font size */
-    text-align: left;
-    color: var(--text-light);
+  margin: 0;
+  font-size: 2.5vw; /* Responsive font size */
+  text-align: left;
+  color: var(--text-light);
 }
 
 .event-details p {
-    margin: 0;
-    font-size: 1.8vw; /* Responsive font size */
-    text-align: left;
-    color: var(--text-light);
+  margin: 0;
+  font-size: 1.8vw; /* Responsive font size */
+  text-align: left;
+  color: var(--text-light);
 }
 
 .rsvp-button {
-    position: absolute;
-    right: 3%;
-    bottom: 3%;
-    background-color: var(--text-primary);
-    color: white;
-    border: none;
-    padding: 2% 5%;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 1.8vw; /* Responsive font size */
+  position: absolute;
+  right: 3%;
+  bottom: 3%;
+  background-color: var(--text-primary);
+  color: white;
+  border: none;
+  padding: 2% 5%;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1.8vw; /* Responsive font size */
 }
 
 /* Progress Bar */
 .carousel-progress {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 2%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2%;
 }
 
 .progress-dot {
-    width: 15px; /* Larger dots */
-    height: 15px; /* Larger dots */
-    background-color: #ccc;
-    border-radius: 50%;
-    margin: 0 10px; /* More spacing between dots */
-    cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.3s ease;
+  width: 15px; /* Larger dots */
+  height: 15px; /* Larger dots */
+  background-color: #ccc;
+  border-radius: 50%;
+  margin: 0 10px; /* More spacing between dots */
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
 .progress-dot.active {
-    background-color: var(--text-primary);
-    transform: scale(1.2); /* Slightly enlarge the active dot */
+  background-color: var(--text-primary);
+  transform: scale(1.2); /* Slightly enlarge the active dot */
 }
 
 .progress-dot:hover {
-    transform: scale(1.2); /* Enlarge dots on hover */
+  transform: scale(1.2); /* Enlarge dots on hover */
 }
 
 .see-more-button {
-    display: inline-block;
-    margin-top: 5%;
-    padding: 2% 5%;
-    background-color: var(--text-primary);
-    color: white;
-    text-decoration: none;
-    border-radius: 4px;
-    font-size: 4vw; /* Responsive font size */
+  display: inline-block;
+  margin-top: 5%;
+  padding: 2% 5%;
+  background-color: var(--text-primary);
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 4vw; /* Responsive font size */
 }
 .rsvp-button {
-    position: absolute;
-    right: 3%;
-    bottom: 3%;
-    background-color: var(--text-primary);
-    color: white;
-    border: none;
-    padding: 2% 5%;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 1.5vw; /* Responsive font size */
+  position: absolute;
+  right: 3%;
+  bottom: 3%;
+  background-color: var(--text-primary);
+  color: white;
+  border: none;
+  padding: 2% 5%;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1.5vw; /* Responsive font size */
 }
 
 /* Trainers Section */
 .trainers-section {
-    padding: 5%;
+  padding: 5%;
 }
 
 .trainers-text {
-    text-align: center;
-    margin-bottom: 5%;
+  text-align: center;
+  margin-bottom: 5%;
 }
 
 .trainers-container {
-    display: grid;
-    grid-template-columns: 1fr 1fr; /* Two columns */
-    gap: 5%;
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Two columns */
+  gap: 5%;
 }
 
 .trainers-column {
-    display: flex;
-    flex-direction: column;
-    gap: 5%;
+  display: flex;
+  flex-direction: column;
+  gap: 5%;
 }
 
 .trainers-text-column {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2vw;
-    color: var(--text-color);
-    text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2vw;
+  color: var(--text-color);
+  text-align: center;
 }
 
 .trainer-card {
-    display: flex;
-    align-items: center;
-    border: 1.5px solid var(--accent-color);
-    border-radius: 8px;
-    padding: 3%;
-    position: relative;
-    background-color: var(--primary-color);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 8px;
+  padding: 3%;
+  position: relative;
+  background-color: var(--primary-color);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .trainer-image {
-    width: 15%;
-    height: 15%;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-right: 5%;
+  width: 15%;
+  height: 15%;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 5%;
 }
 
 .trainer-details {
-    flex-grow: 1;
-    text-align: left;
-    margin-right: 5%;
+  flex-grow: 1;
+  text-align: left;
+  margin-right: 5%;
 }
 
 .trainer-details h2 {
-    margin: 0;
-    border-bottom: 1.5px solid var(--accent-color);
-    padding-bottom: 1%;
-    white-space: nowrap;
-    font-size: 2vw;
-    color: var(--text-light);
+  margin: 0;
+  border-bottom: 1.5px solid var(--accent-color);
+  padding-bottom: 1%;
+  white-space: nowrap;
+  font-size: 2vw;
+  color: var(--text-light);
 }
 
-.trainer-details h3{
-    margin: 0;
-    white-space: nowrap;
-    font-weight: 100;
-    font-size: 1.5vw;
-    color: var(--text-light);
+.trainer-details h3 {
+  margin: 0;
+  white-space: nowrap;
+  font-weight: 100;
+  font-size: 1.5vw;
+  color: var(--text-light);
 }
 
 .trainer-button {
-    font-size: 1vw;
-    padding: 3%;
-    border: none;
-    border-radius: 2px;
-    background: var(--accent-color);
-    color: var(--text-light);
-    text-decoration: none;
-    margin-left: auto;
+  font-size: 1vw;
+  padding: 3%;
+  border: none;
+  border-radius: 2px;
+  background: var(--accent-color);
+  color: var(--text-light);
+  text-decoration: none;
+  margin-left: auto;
 }
 
 /* Courts Section */
 .courts-section {
-    padding: 5%;
-    text-align: center;
+  padding: 5%;
+  text-align: center;
 }
 
 .courts-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr); /* 2 columns */
-    gap: 35px; /* Spacing between squares */
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 columns */
+  gap: 35px; /* Spacing between squares */
 }
 
 .court-card {
-    display: flex;
-    flex-direction: column;
-    border: 1.5px solid var(--accent-color);
-    border-radius: 8px;
-    height: 30vh;
-    overflow: hidden; /* Ensure content stays within the card */
-    background-color: var(--background-color);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 8px;
+  height: 30vh;
+  overflow: hidden; /* Ensure content stays within the card */
+  background-color: var(--background-color);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .court-image {
-    width: 100%;
-    height: 70%; /* Image takes up 70% of the square */
-    object-fit: cover; /* Ensure the image covers the area */
+  width: 100%;
+  height: 70%; /* Image takes up 70% of the square */
+  object-fit: cover; /* Ensure the image covers the area */
 }
 
 .court-banner {
-    height: 30%; /* Banner takes up 30% of the square */
-    padding: 3%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background-color: var(--primary-color);
-    position: relative;
+  height: 30%; /* Banner takes up 30% of the square */
+  padding: 3%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--primary-color);
+  position: relative;
 }
 
 .court-banner h2 {
-    margin: 0;
-    font-size: 2vw; /* Responsive font size */
-    border-bottom: 1.5px solid var(--accent-color);
-    text-align: left;
-    color: var(--text-light);
+  margin: 0;
+  font-size: 2vw; /* Responsive font size */
+  border-bottom: 1.5px solid var(--accent-color);
+  text-align: left;
+  color: var(--text-light);
 }
 
 .court-banner p {
-    margin: 0;
-    font-size: 1.5vw; /* Responsive font size */
-    text-align: left;
-    color: var(--text-light);
+  margin: 0;
+  font-size: 1.5vw; /* Responsive font size */
+  text-align: left;
+  color: var(--text-light);
 }
 
 .court-banner p strong {
-    font-weight: bold;
+  font-weight: bold;
 }
 
 .check-btn {
-    position: absolute;
-    right: 3%;
-    bottom: 3%;
-    background-color: var(--text-primary);
-    color: white;
-    border: none;
-    padding: 2% 5%;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 1.5vw; /* Responsive font size */
+  position: absolute;
+  right: 3%;
+  bottom: 3%;
+  background-color: var(--text-primary);
+  color: white;
+  border: none;
+  padding: 2% 5%;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1.5vw; /* Responsive font size */
 }
 
 .see-more-button {
-    display: inline-block;
-    margin-top: 5%;
-    padding: 2% 5%;
-    background-color: var(--text-primary);
-    color: white;
-    text-decoration: none;
-    border-radius: 4px;
-    font-size: 4vw; /* Responsive font size */
+  display: inline-block;
+  margin-top: 5%;
+  padding: 2% 5%;
+  background-color: var(--text-primary);
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 4vw; /* Responsive font size */
 }
 /*////////////////////////////////// GAME INVITE PAGE /////////////////////////////////////////*/
 
 .game-invite-page {
-    width: 90%; /* Changed from 70% to percentage for responsiveness */
-    max-width: 800px; /* Ensure it doesn't get too wide */
-    margin: 40px auto;
-    background-color: var(--secondary-color);
-    padding: 20px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
+  width: 90%; /* Changed from 70% to percentage for responsiveness */
+  max-width: 800px; /* Ensure it doesn't get too wide */
+  margin: 40px auto;
+  background-color: var(--secondary-color);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
 }
 
 /* Section titles */
-.game-invite-page h1, .game-invite-page h2 {
-    text-align: center;
-    color: var(--text-primary);
+.game-invite-page h1,
+.game-invite-page h2 {
+  text-align: center;
+  color: var(--text-primary);
 }
 
 /* Success and error message styles */
 .success {
-    text-align: center;
-    color: green;
-    font-weight: bold;
+  text-align: center;
+  color: green;
+  font-weight: bold;
 }
 
 .error {
-    text-align: center;
-    color: red;
-    font-weight: bold;
+  text-align: center;
+  color: red;
+  font-weight: bold;
 }
 
 /* Game invite form */
 .invite-form {
-    background-color: var(--background-color);
-    padding: 20px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
-    margin: 2% auto;
-    width: 80%;
+  background-color: var(--background-color);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
+  margin: 2% auto;
+  width: 80%;
 }
 
 /* Label styles */
 .invite-form label {
-    font-weight: bold;
-    display: block;
-    margin-bottom: 5px;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
 }
 
 /* Friend list selection */
 .friend-list {
-    background-color: white;
-    padding: 10px;
-    border-radius: 5px;
-    border: 1px solid var(--accent-color);
-    margin-bottom: 15px;
+  background-color: white;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid var(--accent-color);
+  margin-bottom: 15px;
 }
 
 /* Individual friend row */
 .friend-row {
-    display: flex;
-    align-items: center;
-    padding: 8px;
-    cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  cursor: pointer;
 }
 
 /* Friend name text */
 .friend-row span {
-    font-weight: bold;
-    color: var(--text-primary);
+  font-weight: bold;
+  color: var(--text-primary);
 }
 
 /* Game details input */
 .invite-form textarea {
-    width: 100%;
-    padding: 10px;
-    border-radius: 5px;
-    border: 1px solid var(--accent-color);
-    resize: none;
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid var(--accent-color);
+  resize: none;
 }
 
 /* Invite Form Button */
 .invite-form button {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 10px;
-    border: 1.5px solid var(--accent-color);
-    border-radius: 5px;
-    cursor: pointer;
-    width: 100%;
-    margin-top: 10px;
+  background-color: var(--primary-color);
+  color: white;
+  padding: 10px;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 5px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 10px;
 }
 
 .invite-form button:hover {
-    background-color: var(--background-color);
-    color: var(--text-primary);
+  background-color: var(--background-color);
+  color: var(--text-primary);
 }
 
 /* Received Invites Container */
 .invite-list {
-    background-color: var(--background-color);
-    padding: 20px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
-    width: 80%;
-    margin: 2% auto;
+  background-color: var(--background-color);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
+  width: 80%;
+  margin: 2% auto;
 }
 
 /* Sent Invites Section */
 .sent-invites {
-    background-color: var(--background-color);
-    padding: 20px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
-    margin-top: 20px;
+  background-color: var(--background-color);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
+  margin-top: 20px;
 }
 
 /* Status Colors */
 .invite-status {
-    font-weight: bold;
-    padding: 5px 10px;
-    border-radius: 5px;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 5px;
 }
 
 .invite-status.pending {
-    color: var(--text-primary);
+  color: var(--text-primary);
 }
 
 .invite-status.accepted {
-    color: #228B22;
+  color: #228b22;
 }
 
 .invite-status.declined {
-    color: #808080;
+  color: #808080;
 }
 
 /* Delete Button */
 .delete-btn {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 10px 20px;
-    border: 1.5px solid var(--accent-color);
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 0.875rem; /* Changed from 14px to rem for responsiveness */
-    text-align: center;
-    width: 150px;
-    transition: background-color 0.3s;
+  background-color: var(--primary-color);
+  color: white;
+  padding: 10px 20px;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.875rem; /* Changed from 14px to rem for responsiveness */
+  text-align: center;
+  width: 150px;
+  transition: background-color 0.3s;
 }
 
 .delete-btn:hover {
-    background-color: var(--background-color);
-    color: var(--text-primary);
+  background-color: var(--background-color);
+  color: var(--text-primary);
 }
 
 /* Invite Ribbon */
 .invite-ribbon {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: var(--secondary-color); 
-    padding: 15px 20px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
-    margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--secondary-color);
+  padding: 15px 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
+  margin-bottom: 10px;
 }
 
 /* Invite Information */
 .invite-info {
-    flex: 1;
+  flex: 1;
 }
 
 .invite-info p {
-    margin: 5px 0;
-    font-size: 1rem; /* Changed from 16px to rem for responsiveness */
-    color: var(--text-primary);
+  margin: 5px 0;
+  font-size: 1rem; /* Changed from 16px to rem for responsiveness */
+  color: var(--text-primary);
 }
 
 /* Invite Actions (Buttons) */
 .invite-actions {
-    display: flex;
-    gap: 15px; 
+  display: flex;
+  gap: 15px;
 }
 
 /* Accept, Decline, and Delete */
 .accept-btn,
 .decline-btn,
 .delete-btn {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 10px 20px;
-    border: 1.5px solid var(--accent-color);
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 0.875rem; /* Changed from 14px to rem for responsiveness */
-    text-align: center;
-    width: 150px;
-    transition: background-color 0.3s;
+  background-color: var(--primary-color);
+  color: white;
+  padding: 10px 20px;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.875rem; /* Changed from 14px to rem for responsiveness */
+  text-align: center;
+  width: 150px;
+  transition: background-color 0.3s;
 }
 
 .accept-btn:hover,
 .decline-btn:hover,
 .delete-btn:hover {
-    background-color: var(--background-color);
-    color: var(--text-primary);
+  background-color: var(--background-color);
+  color: var(--text-primary);
 }
 
 /*////////////////////////////////// FRIENDS LIST PAGE /////////////////////////////////////////*/
 
 .results {
-    width: 90%; /* Changed from 65% to percentage for responsiveness */
-    max-width: 800px; /* Ensure it doesn't get too wide */
-    background-color: var(--primary-color);
-    color: var(--secondary-color);
-    padding: 20px;
-    border-radius: 10px;
-    text-align: center;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-    border: 1.5px solid var(--accent-color);
-    margin: 0 auto; 
+  width: 90%; /* Changed from 65% to percentage for responsiveness */
+  max-width: 800px; /* Ensure it doesn't get too wide */
+  background-color: var(--primary-color);
+  color: var(--secondary-color);
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  border: 1.5px solid var(--accent-color);
+  margin: 0 auto;
 }
 
-.results-container{
-    gap:3%;
+.results-container {
+  gap: 3%;
 }
 
 .user-result {
-    display: flex;
-    align-items: center;
-    justify-content: space-between; 
-    background-color: var(--secondary-color);
-    border-radius: 10px;
-    border: 1px solid var(--accent-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--secondary-color);
+  border-radius: 10px;
+  border: 1px solid var(--accent-color);
 }
 
 .profile-pic {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    margin-right: 15px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-right: 15px;
 }
 
 .user-info {
-    text-align: left;
-    flex-grow: 1; 
+  text-align: left;
+  flex-grow: 1;
 }
 
 .username {
-    font-weight: bold;
-    font-size: 1.2rem; /* Changed from 1.2rem to rem for responsiveness */
-    color: var(--text-primary);
+  font-weight: bold;
+  font-size: 1.2rem; /* Changed from 1.2rem to rem for responsiveness */
+  color: var(--text-primary);
 }
 
 .user-status {
-    font-size: 0.9rem; /* Changed from 0.9rem to rem for responsiveness */
-    color: green;
-    margin-top: 3px;
+  font-size: 0.9rem; /* Changed from 0.9rem to rem for responsiveness */
+  color: green;
+  margin-top: 3px;
 }
 
 .status-circle {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    margin-right: 5px;
-    background-color: green;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+  background-color: green;
 }
 
 .user-actions {
-    display: flex;
-    justify-content: flex-end;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .remove-friend-btn {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 10px 20px;
-    border: 1.5px solid var(--accent-color);
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 0.875rem; /* Changed from 14px to rem for responsiveness */
-    text-align: center;
-    width: 150px;
-    transition: background-color 0.3s;
+  background-color: var(--primary-color);
+  color: white;
+  padding: 10px 20px;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.875rem; /* Changed from 14px to rem for responsiveness */
+  text-align: center;
+  width: 150px;
+  transition: background-color 0.3s;
 }
 
 .remove-friend-btn:hover {
-    background-color: var(--background-color);
-    color: var(--text-primary);
+  background-color: var(--background-color);
+  color: var(--text-primary);
 }
 
 .popup {
-    display: none;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background-color: white;
-    padding: 20px;
-    border-radius: 10px;
-    border: 2px solid var(--accent-color);
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-    width: 300px;
-    text-align: center;
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  border: 2px solid var(--accent-color);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  width: 300px;
+  text-align: center;
 }
 
 .popup-buttons {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
 }
 
 .popup-btn {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 10px 20px;
-    border: 1.5px solid var(--accent-color);
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 0.875rem; /* Changed from 14px to rem for responsiveness */
-    text-align: center;
-    width: 140px;
-    transition: background-color 0.3s;
+  background-color: var(--primary-color);
+  color: white;
+  padding: 10px 20px;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.875rem; /* Changed from 14px to rem for responsiveness */
+  text-align: center;
+  width: 140px;
+  transition: background-color 0.3s;
 }
 
 .popup-btn:hover {
-    background-color: var(--background-color);
-    color: var(--text-primary);
+  background-color: var(--background-color);
+  color: var(--text-primary);
 }
 
 .cancel-btn {
-    background-color: var(--text-primary);
+  background-color: var(--text-primary);
 }
 
 .cancel-btn:hover {
-    background-color: var(--background-color);
-    color: var(--text-primary);
+  background-color: var(--background-color);
+  color: var(--text-primary);
 }
 
 /*///////////////////////////////////// VIEW MY PROFILE PAGE /////////////////////////////////////////*/
 .profile-container {
-    max-width: 90%; /* Changed from 900px to percentage for responsiveness */
-    margin: 5% auto;
-    background: var(--background-color); 
-    border-radius: 10px;
-    padding: 2%;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-    border: 1.5px solid var(--accent-color);
+  max-width: 90%; /* Changed from 900px to percentage for responsiveness */
+  margin: 5% auto;
+  background: var(--background-color);
+  border-radius: 10px;
+  padding: 2%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  border: 1.5px solid var(--accent-color);
 }
 
 .profile-header {
-    padding: 20px;
-    border-radius: 10px;
+  padding: 20px;
+  border-radius: 10px;
 }
 
 .profile-image {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    border: 3px solid var(--accent-color);
-    object-fit: cover;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid var(--accent-color);
+  object-fit: cover;
 }
 
 .profile-info h2 {
-    color: var(--text-primary); 
-    margin: 0;
-    font-size: 1.8rem; /* Changed from 1.8rem to rem for responsiveness */
+  color: var(--text-primary);
+  margin: 0;
+  font-size: 1.8rem; /* Changed from 1.8rem to rem for responsiveness */
 }
 
 .profile-info h3 {
-    color: var(--text-primary);
-    margin-top: 5px;
-    font-size: 1.2rem; /* Changed from 1.2rem to rem for responsiveness */
+  color: var(--text-primary);
+  margin-top: 5px;
+  font-size: 1.2rem; /* Changed from 1.2rem to rem for responsiveness */
 }
 
 .profile-actions {
-    margin-left: auto;
+  margin-left: auto;
 }
 
 .follow-btn {
-    background-color: var(--text-primary);
-    color: white;
-    padding: 14px 22px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 1rem; /* Changed from 1rem to rem for responsiveness */
-    width: 200px;
-    text-align: center;
-    transition: background-color 0.3s ease, transform 0.2s ease;
+  background-color: var(--text-primary);
+  color: white;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem; /* Changed from 1rem to rem for responsiveness */
+  width: 200px;
+  text-align: center;
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .follow-btn:hover {
-    background-color: var(--secondary-color);
-    color: var(--text-primary);
-    transform: scale(1.05);
+  background-color: var(--secondary-color);
+  color: var(--text-primary);
+  transform: scale(1.05);
 }
 
 .player-stats {
-    max-width: 100%; 
-    padding-top: 0px;
-    padding: 20px;
-    background-color: var(--background-color);
-    border-radius: 10px; 
+  max-width: 100%;
+  padding-top: 0px;
+  padding: 20px;
+  background-color: var(--background-color);
+  border-radius: 10px;
 }
 
 .player-stats h2 {
-    border-bottom: 2px solid var(--accent-color);
-    text-align: center;
-    margin-bottom: 20px;
-    font-size: 1.5em;
-    color: var(--text-primary);
+  border-bottom: 2px solid var(--accent-color);
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.5em;
+  color: var(--text-primary);
 }
 
 .stats-grid {
-    display: grid;
-    grid-template-columns: 2fr .5fr 2fr .5fr; /* Two wide columns, two narrow columns */
-    gap: 5px; /* Space between rows and columns */
-    padding: 10px;
+  display: grid;
+  grid-template-columns: 2fr 0.5fr 2fr 0.5fr; /* Two wide columns, two narrow columns */
+  gap: 5px; /* Space between rows and columns */
+  padding: 10px;
 }
 
 .stat-category {
-    font-weight: bold;
-    color: var(--text-primary);
-    text-align: left;
-    padding-right: 10px;
+  font-weight: bold;
+  color: var(--text-primary);
+  text-align: left;
+  padding-right: 10px;
 }
 
 .stat-value {
-    color: #000;
-    text-align: left; 
-    padding-left: 10px;
+  color: #000;
+  text-align: left;
+  padding-left: 10px;
 }
 
 /* Add a border between rows for better separation */
 .stats-grid > div {
-    padding: 4px 0;
-    border-bottom: 1px solid var(--accent-color2);
+  padding: 4px 0;
+  border-bottom: 1px solid var(--accent-color2);
 }
 
 /* Remove border from the last row */
 .stats-grid > div:last-child,
 .stats-grid > div:nth-last-child(2) {
-    border-bottom: none;
+  border-bottom: none;
 }
 
-.settings-icon{
-    width: 5%;
-    height: auto;
+.settings-icon {
+  width: 5%;
+  height: auto;
 }
 
-#profile-page{
-    background-color: var(--primary-color);
+#profile-page {
+  background-color: var(--primary-color);
 }
 
-#profile-page-footer{
-    background-color: var(--secondary-color);
+#profile-page-footer {
+  background-color: var(--secondary-color);
 }
 
-.profile-settings{
-
+.profile-settings {
 }
 .profile-actions form {
-    display: flex;
-    gap: 10px;
+  display: flex;
+  gap: 10px;
 }
 
 .profile-details {
-    display: flex;
-    gap: 30px;
-    background: var(--background-color);
-    border-radius: 10px;
+  display: flex;
+  gap: 30px;
+  background: var(--background-color);
+  border-radius: 10px;
 }
 
 .bio-section,
 .info-section {
-    flex: 1;
-    background: var(--background-color); 
-    padding: 20px;
-    border-radius: 10px;
+  flex: 1;
+  background: var(--background-color);
+  padding: 20px;
+  border-radius: 10px;
 }
 
 .bio-section h2,
 .info-section h2 {
-    color: var(--text-primary);
-    border-bottom: 2px solid var(--accent-color);
-    padding-bottom: 5px;
-    margin-bottom: 10px;
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--accent-color);
+  padding-bottom: 5px;
+  margin-bottom: 10px;
 }
 
 .trainer-section {
-    background-color: var(--secondary-color);
-    padding: 20px;
-    margin-top: 30px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
+  background-color: var(--secondary-color);
+  padding: 20px;
+  margin-top: 30px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
 }
 
 .trainer-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
 }
 
 .trainer-item {
-    background-color: var(--background-color);
-    padding: 15px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
+  background-color: var(--background-color);
+  padding: 15px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
 }
 
 .trainer-item p {
-    color: var(--text-primary);
-    font-size: 1rem; /* Changed from 1rem to rem for responsiveness */
-    margin-bottom: 8px;
+  color: var(--text-primary);
+  font-size: 1rem; /* Changed from 1rem to rem for responsiveness */
+  margin-bottom: 8px;
 }
 
 .trainer-item a {
-    color: white;
-    font-weight: bold;
-    text-decoration: none;
-    display: inline-block;
-    background: var(--accent-color);
-    padding: 14px 22px;
-    border-radius: 8px;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-    text-align: center;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  display: inline-block;
+  background: var(--accent-color);
+  padding: 14px 22px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  text-align: center;
 }
 
 .trainer-item a:hover {
-    background: var(--secondary-color);
-    color: var(--text-primary);
-    transform: scale(1.05);
+  background: var(--secondary-color);
+  color: var(--text-primary);
+  transform: scale(1.05);
 }
 
 .trainer-reviews {
-    background: var(--secondary-color); 
-    padding: 20px;
-    margin-top: 30px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
+  background: var(--secondary-color);
+  padding: 20px;
+  margin-top: 30px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
 }
 
 .trainer-reviews h2 {
-    color: var(--text-primary);
-    text-align: center;
-    font-size: 1.8rem; /* Changed from 1.8rem to rem for responsiveness */
-    margin-bottom: 15px;
+  color: var(--text-primary);
+  text-align: center;
+  font-size: 1.8rem; /* Changed from 1.8rem to rem for responsiveness */
+  margin-bottom: 15px;
 }
 
 .average-rating {
-    font-size: 1.4rem; /* Changed from 1.4rem to rem for responsiveness */
-    font-weight: bold;
-    color: var(--text-primary);
-    text-align: center;
-    margin-bottom: 15px;
+  font-size: 1.4rem; /* Changed from 1.4rem to rem for responsiveness */
+  font-weight: bold;
+  color: var(--text-primary);
+  text-align: center;
+  margin-bottom: 15px;
 }
 
 .add-review {
-    text-align: center;
-    margin-bottom: 15px;
+  text-align: center;
+  margin-bottom: 15px;
 }
 
 .review-btn {
-    display: inline-block;
-    background: var(--accent-color);
-    color: white;
-    padding: 14px 22px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 1rem; /* Changed from 1rem to rem for responsiveness */
-    width: 200px;
-    text-align: center;
-    transition: background-color 0.3s ease, transform 0.2s ease;
+  display: inline-block;
+  background: var(--accent-color);
+  color: white;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem; /* Changed from 1rem to rem for responsiveness */
+  width: 200px;
+  text-align: center;
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .review-btn:hover {
-    background: var(--secondary-color);
-    color: var(--text-primary);
-    transform: scale(1.05);
+  background: var(--secondary-color);
+  color: var(--text-primary);
+  transform: scale(1.05);
 }
 
 .review-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
 }
 
 .review-card {
-    background: var(--background-color); 
-    padding: 20px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-    max-width: 400px;
-    width: 100%;
-    text-align: left;
+  background: var(--background-color);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  max-width: 400px;
+  width: 100%;
+  text-align: left;
 }
 
 .review-header {
-    display: flex;
-    justify-content: space-between;
-    font-size: 1.1rem; /* Changed from 1.1rem to rem for responsiveness */
-    font-weight: bold;
-    color: var(--text-primary);
-    margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.1rem; /* Changed from 1.1rem to rem for responsiveness */
+  font-weight: bold;
+  color: var(--text-primary);
+  margin-bottom: 8px;
 }
 
 .review-date {
-    font-size: 0.9rem; /* Changed from 0.9rem to rem for responsiveness */
-    color: var(--text-primary);
-    font-weight: normal;
+  font-size: 0.9rem; /* Changed from 0.9rem to rem for responsiveness */
+  color: var(--text-primary);
+  font-weight: normal;
 }
 
 .review-rating {
-    font-size: 1rem; /* Changed from 1rem to rem for responsiveness */
-    font-weight: bold;
-    color: var(--text-primary);
-    margin-bottom: 8px;
+  font-size: 1rem; /* Changed from 1rem to rem for responsiveness */
+  font-weight: bold;
+  color: var(--text-primary);
+  margin-bottom: 8px;
 }
 
 .review-text {
-    font-size: 1rem; /* Changed from 1rem to rem for responsiveness */
-    color: var(--text-primary);
-    line-height: 1.4;
-    margin-top: 8px;
+  font-size: 1rem; /* Changed from 1rem to rem for responsiveness */
+  color: var(--text-primary);
+  line-height: 1.4;
+  margin-top: 8px;
 }
 
 .no-reviews {
-    text-align: center;
-    color: var(--text-primary);
-    font-size: 1.2rem; /* Changed from 1.2rem to rem for responsiveness */
-    font-style: italic;
+  text-align: center;
+  color: var(--text-primary);
+  font-size: 1.2rem; /* Changed from 1.2rem to rem for responsiveness */
+  font-style: italic;
 }
 
-.signup-link, .social-link {
-    display: inline-block;
-    background: var(--accent-color);
-    color: white;
-    padding: 14px 22px;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 1rem; /* Changed from 1rem to rem for responsiveness */
-    text-align: center;
-    text-decoration: none;
-    transition: background-color 0.3s ease, transform 0.2s ease;
+.signup-link,
+.social-link {
+  display: inline-block;
+  background: var(--accent-color);
+  color: white;
+  padding: 14px 22px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1rem; /* Changed from 1rem to rem for responsiveness */
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
-.signup-link:hover, .social-link:hover {
-    background: var(--secondary-color);
-    color: var(--text-primary);
-    transform: scale(1.05);
+.signup-link:hover,
+.social-link:hover {
+  background: var(--secondary-color);
+  color: var(--text-primary);
+  transform: scale(1.05);
 }
 
 /*///////////////////// Add Court Page//////////////////////////////////////// */
 
 .form-section {
-    background-color: #fff; /* White background */
-    padding: 20px;
-    border-radius: 5px;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-    max-width: 90%; /* Changed from 600px to percentage for responsiveness */
-    margin: 40px auto; /* Centering the form */
+  background-color: #fff; /* White background */
+  padding: 20px;
+  border-radius: 5px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  max-width: 90%; /* Changed from 600px to percentage for responsiveness */
+  margin: 40px auto; /* Centering the form */
 }
 
 .form-field {
-    margin-bottom: 15px; /* Space between form fields */
+  margin-bottom: 15px; /* Space between form fields */
 }
 
 .form-field label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
 }
 
 .form-field input[type="text"],
 .form-field input[type="number"],
 .form-field input[type="checkbox"] {
-    width: 100%; /* Ensures input takes full width */
-    padding: 10px;
-    margin-top: 5px;
-    font-size: 1rem; /* Changed from 16px to rem for responsiveness */
-    border: 1px solid #ccc;
-    border-radius: 5px;
+  width: 100%; /* Ensures input takes full width */
+  padding: 10px;
+  margin-top: 5px;
+  font-size: 1rem; /* Changed from 16px to rem for responsiveness */
+  border: 1px solid #ccc;
+  border-radius: 5px;
 }
 
 .form-field input[type="checkbox"] {
-    width: auto; /* Checkboxes should not take full width */
+  width: auto; /* Checkboxes should not take full width */
 }
 
 .cta-button {
-    background-color: #28a745; /* Green button */
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 1rem; /* Changed from 16px to rem for responsiveness */
+  background-color: #28a745; /* Green button */
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem; /* Changed from 16px to rem for responsiveness */
 }
 
 .cta-button:hover {
-    background-color: #218838; /* Slightly darker green on hover */
+  background-color: #218838; /* Slightly darker green on hover */
 }
 
 #success-message {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 1.5rem; /* Changed from 24px to rem for responsiveness */
-    font-weight: bold;
-    color: green;
-    background: white;
-    padding: 20px;
-    border: 2px solid green;
-    border-radius: 10px;
-    text-align: center;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.5rem; /* Changed from 24px to rem for responsiveness */
+  font-weight: bold;
+  color: green;
+  background: white;
+  padding: 20px;
+  border: 2px solid green;
+  border-radius: 10px;
+  text-align: center;
 }
 
 .add-stats-form-container {
-    max-width: 90%; /* Changed from 600px to percentage for responsiveness */
-    margin: 0 auto;  /* Center the form */
-    padding: 20px;  /* Add some space around the form */
+  max-width: 90%; /* Changed from 600px to percentage for responsiveness */
+  margin: 0 auto; /* Center the form */
+  padding: 20px; /* Add some space around the form */
 }
 
 .add-stats-form-container .form-field {
-    margin-bottom: 15px;  /* Reduced space between fields */
+  margin-bottom: 15px; /* Reduced space between fields */
 }
 
-.add-stats-form-container input, 
+.add-stats-form-container input,
 .add-stats-form-container select {
-    width: 100%;
-    padding: 8px;  /* Reduced padding */
-    border-radius: 5px;
-    border: 1px solid #ccc;
+  width: 100%;
+  padding: 8px; /* Reduced padding */
+  border-radius: 5px;
+  border: 1px solid #ccc;
 }
 
 .add-stats-form-container .cta-button {
-    background-color: #007BFF;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    padding: 10px 20px;
-    cursor: pointer;
-    width: 100%;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  cursor: pointer;
+  width: 100%;
 }
 
 .add-stats-form-container .cta-button:hover {
-    background-color: #0056b3;
+  background-color: #0056b3;
 }
 
-.add-stats-button{
-    padding: 2% 3%;
-    background-color: var(--text-primary);
-    color: var(--secondary-color);
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    width: 25%;
-    text-align: center;
+.add-stats-button {
+  padding: 2% 3%;
+  background-color: var(--text-primary);
+  color: var(--secondary-color);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 25%;
+  text-align: center;
 }
 
-.logout-button{
-    padding: 2% 3%;
-    background-color: var(--text-primary);
-    color: var(--secondary-color);
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    width: 25%;
-    text-align: center;
+.logout-button {
+  padding: 2% 3%;
+  background-color: var(--text-primary);
+  color: var(--secondary-color);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 25%;
+  text-align: center;
 }
 
 .add-stats-form-container h2 {
-    font-size: 1.5rem; /* Changed from 24px to rem for responsiveness */
+  font-size: 1.5rem; /* Changed from 24px to rem for responsiveness */
 }
