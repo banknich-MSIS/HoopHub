@@ -6,13 +6,14 @@ error_reporting(E_ALL);
 session_start();
 
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
-if (!$con) { 
-    die("Couldn't connect to database: " . mysqli_connect_error()); 
+if (!$con) {
+    die("Couldn't connect to database: " . mysqli_connect_error());
 }
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,54 +21,55 @@ if (!$con) {
     <link rel="icon" type="image/x-icon" href="Images\Icons\hoopHubBallLogo.svg">
     <link href="styles2.css" rel="stylesheet">
 </head>
+
 <body>
-<header>
-    <nav>
-        <!-- Mobile-Specific Elements -->
-        <div class="mobile-nav">
-            <!-- Hamburger Menu Icon -->
-            <div class="hamburger" onclick="toggleNav()">☰</div>
-            
-            <!-- HoopHub Text (Centered) -->
-            <div class="hoop-hub-text">
-                <a href="home.php"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo">Hoop Hub</a>
+    <header>
+        <nav>
+            <!-- Mobile-Specific Elements -->
+            <div class="mobile-nav">
+                <!-- Hamburger Menu Icon -->
+                <div class="hamburger" onclick="toggleNav()">☰</div>
+
+                <!-- HoopHub Text (Centered) -->
+                <div class="hoop-hub-text">
+                    <a href="home.php"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo">Hoop Hub</a>
+                </div>
+
+                <!-- User Icon -->
+                <div class="user-icon">
+                    <a href="myProfile.php"><img src="Images/Icons/profileIcon.svg" alt="User Icon"></a>
+                </div>
             </div>
-            
-            <!-- User Icon -->
-            <div class="user-icon">
-                <a href="myProfile.php"><img src="Images/Icons/profileIcon.svg" alt="User Icon"></a>
-            </div>
-        </div>
-        
-        <!-- Navbar Links -->
-        <ul id="nav-links">
-        <li>
-                <a href="home.php" class="hoop-hub-button">
-                    <span class="icon"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo"></span>
-                    <span class="text">Home</span>
-                </a>
-            </li>
-            <li><a href="courtSearch.php">Find Courts</a></li>
-            <li><a href="community.php">Community</a></li>
-            <li><a href="userSearch.php">User Search</a></li>
-            <li><a href="gameInvite.php">Game Invite</a></li>
-            <li><a href="friendsList.php">Friends List</a></li>
-            <li>
-                <a href="myProfile.php" class="user-account-button">
-                    <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
-                </a>
-            </li>
-        </ul>
-    </nav>
-</header>
-<main class="main-content">
-<!-- Events Near You Section -->
-<section class="events-section">
-    <h1>Events Near You</h1>
-    <div class="events-carousel">
-        <?php
-        // Fetch the top 4 events near the user
-        $eventsQuery = "
+
+            <!-- Navbar Links -->
+            <ul id="nav-links">
+                <li>
+                    <a href="home.php" class="hoop-hub-button">
+                        <span class="icon"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo"></span>
+                        <span class="text">Home</span>
+                    </a>
+                </li>
+                <li><a href="courtSearch.php">Find Courts</a></li>
+                <li><a href="community.php">Community</a></li>
+                <li><a href="userSearch.php">User Search</a></li>
+                <li><a href="gameInvite.php">Game Invite</a></li>
+                <li><a href="friendsList.php">Friends List</a></li>
+                <li>
+                    <a href="myProfile.php" class="user-account-button">
+                        <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <main class="main-content">
+        <!-- Events Near You Section -->
+        <section class="events-section">
+            <h1>Events Near You</h1>
+            <div class="events-carousel">
+                <?php
+                // Fetch the top 4 events near the user
+                $eventsQuery = "
             SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
                    CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress
             FROM Event e
@@ -77,78 +79,78 @@ if (!$con) {
             ORDER BY e.eventDate ASC
             LIMIT 4; /* Fetch 4 events for the carousel */
         ";
-        $eventsResult = mysqli_query($con, $eventsQuery);
-        $events = mysqli_fetch_all($eventsResult, MYSQLI_ASSOC);
+                $eventsResult = mysqli_query($con, $eventsQuery);
+                $events = mysqli_fetch_all($eventsResult, MYSQLI_ASSOC);
 
-        foreach ($events as $event):
-            $eventDate = date("F j, Y", strtotime($event['eventDate']));
-            $eventTime = date("g:i A", strtotime($event['eventTime']));
-        ?>
-            <div class="event-card">
-                <img src="Images/Events/eventPlaceholder.jpg" alt="Event Image" class="event-image">
-                <div class="event-details">
-                    <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
-                    <p><?php echo htmlspecialchars("$eventDate at $eventTime"); ?></p>
-                    <p><?php echo htmlspecialchars($event['courtName']); ?></p>
-                    <p><?php echo htmlspecialchars($event['fullAddress']); ?></p>
-                    <button class="rsvp-button">RSVP</button>
-                </div>
+                foreach ($events as $event):
+                    $eventDate = date("F j, Y", strtotime($event['eventDate']));
+                    $eventTime = date("g:i A", strtotime($event['eventTime']));
+                ?>
+                    <div class="event-card">
+                        <img src="Images/Events/eventPlaceholder.jpg" alt="Event Image" class="event-image">
+                        <div class="event-details">
+                            <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
+                            <p><?php echo htmlspecialchars("$eventDate at $eventTime"); ?></p>
+                            <p><?php echo htmlspecialchars($event['courtName']); ?></p>
+                            <p><?php echo htmlspecialchars($event['fullAddress']); ?></p>
+                            <button class="rsvp-button">RSVP</button>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
             </div>
-        <?php endforeach; ?>
-    </div>
-    <!-- Progress Bar -->
-    <div class="carousel-progress">
-        <?php for ($i = 0; $i < count($events); $i++): ?>
-            <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>" onclick="goToEvent(<?php echo $i; ?>)"></div>
-        <?php endfor; ?>
-    </div>
-    <a href="events.php" class="see-more-button">See More Events</a>
-</section>
-    <!-- Connect with Trainers and Teams Section -->
-    <section class="trainers-section">
-        <div class="trainers-text">
-            <h1>Connect with Trainers and Teams</h1>
-        </div>
-        <div class="trainers-container">
-            <div class="trainers-column">
-                <?php
-                // Fetch 2-3 trainers or teams
-                $trainersQuery = "
+            <!-- Progress Bar -->
+            <div class="carousel-progress">
+                <?php for ($i = 0; $i < count($events); $i++): ?>
+                    <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>" onclick="goToEvent(<?php echo $i; ?>)"></div>
+                <?php endfor; ?>
+            </div>
+            <a href="events.php" class="see-more-button">See More Events</a>
+        </section>
+        <!-- Connect with Trainers and Teams Section -->
+        <section class="trainers-section">
+            <div class="trainers-text">
+                <h1>Connect with Trainers and Teams</h1>
+            </div>
+            <div class="trainers-container">
+                <div class="trainers-column">
+                    <?php
+                    // Fetch 2-3 trainers or teams
+                    $trainersQuery = "
                     SELECT u.userID, u.firstName, u.lastName, u.profilePicture, t.specialty, t.experienceYears
                     FROM User u
                     JOIN Trainer t ON u.userID = t.userID
                     WHERE u.userTypeID = 2 -- Assuming userTypeID 2 is for trainers
                     LIMIT 3;
                 ";
-                $trainersResult = mysqli_query($con, $trainersQuery);
-                $trainers = mysqli_fetch_all($trainersResult, MYSQLI_ASSOC);
+                    $trainersResult = mysqli_query($con, $trainersQuery);
+                    $trainers = mysqli_fetch_all($trainersResult, MYSQLI_ASSOC);
 
-                foreach ($trainers as $trainer):
-                ?>
-                    <div class="trainer-card">
-                        <img src="<?php echo htmlspecialchars($trainer['profilePicture'] ?? 'Images/Icons/profileIcon.svg'); ?>" alt="Profile Picture" class="trainer-image">
-                        <div class="trainer-details">
-                            <h2><?php echo htmlspecialchars($trainer['firstName'] . ' ' . $trainer['lastName']); ?></h2>
-                            <h3><?php echo htmlspecialchars($trainer['specialty']); ?></h3>
-                            <h3><?php echo htmlspecialchars($trainer['experienceYears'] . ' years experience'); ?></h3>
+                    foreach ($trainers as $trainer):
+                    ?>
+                        <div class="trainer-card">
+                            <img src="<?php echo htmlspecialchars($trainer['profilePicture'] ?? 'Images/Icons/profileIcon.svg'); ?>" alt="Profile Picture" class="trainer-image">
+                            <div class="trainer-details">
+                                <h2><?php echo htmlspecialchars($trainer['firstName'] . ' ' . $trainer['lastName']); ?></h2>
+                                <h3><?php echo htmlspecialchars($trainer['specialty']); ?></h3>
+                                <h3><?php echo htmlspecialchars($trainer['experienceYears'] . ' years experience'); ?></h3>
+                            </div>
+                            <button class="trainer-button">RSVP</button>
                         </div>
-                        <button class="trainer-button">RSVP</button>
-                    </div>
-                <?php endforeach; ?>
+                    <?php endforeach; ?>
+                </div>
+                <div class="trainers-text-column">
+                    <p>Connect with a trainer today to improve your game!</p>
+                </div>
             </div>
-            <div class="trainers-text-column">
-                <p>Connect with a trainer today to improve your game!</p>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Busy Courts Near You Section -->
-    <section class="courts-section">
-        <h1>Busy Courts Near You</h1>
-        <div class="courts-grid">
-            <?php
-            // Fetch the top 4 courts with the most players
-            $courtsQuery = "
+        <!-- Busy Courts Near You Section -->
+        <section class="courts-section">
+            <h1>Busy Courts Near You</h1>
+            <div class="courts-grid">
+                <?php
+                // Fetch the top 4 courts with the most players
+                $courtsQuery = "
                 SELECT c.courtID, c.name, a.street, a.city, a.state, a.zip, 
                        COUNT(ap.userID) AS playerCount
                 FROM Court c
@@ -158,139 +160,140 @@ if (!$con) {
                 ORDER BY playerCount DESC
                 LIMIT 4;
             ";
-            $courtsResult = mysqli_query($con, $courtsQuery);
-            $courts = mysqli_fetch_all($courtsResult, MYSQLI_ASSOC);
+                $courtsResult = mysqli_query($con, $courtsQuery);
+                $courts = mysqli_fetch_all($courtsResult, MYSQLI_ASSOC);
 
-            foreach ($courts as $court):
-                $fullAddress = htmlspecialchars("{$court['street']}, {$court['city']}, {$court['state']} {$court['zip']}");
-                $courtID = $court['courtID'];
+                foreach ($courts as $court):
+                    $fullAddress = htmlspecialchars("{$court['street']}, {$court['city']}, {$court['state']} {$court['zip']}");
+                    $courtID = $court['courtID'];
 
-                // Check if the user is checked into this court
-                $isCheckedIn = false;
-                if (isset($_SESSION['userID'])) {
-                    $userID = $_SESSION['userID'];
-                    $checkQuery = "SELECT * FROM ActivePlayers WHERE userID = ? AND courtID = ?";
-                    $stmt = $con->prepare($checkQuery);
-                    $stmt->bind_param("ii", $userID, $courtID);
-                    $stmt->execute();
-                    $checkResult = $stmt->get_result();
-                    if ($checkResult->num_rows > 0) {
-                        $isCheckedIn = true;
+                    // Check if the user is checked into this court
+                    $isCheckedIn = false;
+                    if (isset($_SESSION['userID'])) {
+                        $userID = $_SESSION['userID'];
+                        $checkQuery = "SELECT * FROM ActivePlayers WHERE userID = ? AND courtID = ?";
+                        $stmt = $con->prepare($checkQuery);
+                        $stmt->bind_param("ii", $userID, $courtID);
+                        $stmt->execute();
+                        $checkResult = $stmt->get_result();
+                        if ($checkResult->num_rows > 0) {
+                            $isCheckedIn = true;
+                        }
                     }
-                }
-            ?>
-                <div class="court-card">
-                    <img src="Images/Courts/courtPlaceholder.jpg" alt="Court Image" class="court-image">
-                    <div class="court-banner">
-                        <h2><?php echo htmlspecialchars($court['name']); ?></h2>
-                        <p><?php echo $fullAddress; ?></p>
-                        <p><strong>Players:</strong> <?php echo $court['playerCount']; ?></p>
-                        <?php if (isset($_SESSION['userID'])): ?>
-                            <form action="activePlayer.php" method="POST">
-                                <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
-                                <button type="submit" name="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>" class="check-btn">
-                                    <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
-                                </button>
-                            </form>
-                        <?php endif; ?>
+                ?>
+                    <div class="court-card">
+                        <img src="Images/Courts/courtPlaceholder.jpg" alt="Court Image" class="court-image">
+                        <div class="court-banner">
+                            <h2><?php echo htmlspecialchars($court['name']); ?></h2>
+                            <p><?php echo $fullAddress; ?></p>
+                            <p><strong>Players:</strong> <?php echo $court['playerCount']; ?></p>
+                            <?php if (isset($_SESSION['userID'])): ?>
+                                <form action="activePlayer.php" method="POST">
+                                    <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
+                                    <button type="submit" name="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>" class="check-btn">
+                                        <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
+                                    </button>
+                                </form>
+                            <?php endif; ?>
+                        </div>
                     </div>
-                </div>
-            <?php endforeach; ?>
+                <?php endforeach; ?>
+            </div>
+            <a href="courtSearch.php" class="see-more-button">See More Courts</a>
+        </section>
+    </main>
+    <footer>
+        <div class="banner"></div>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="aboutUs.php">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Partnerships</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Social</h3>
+                <ul>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">FAQ's</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Terms</a></li>
+                    <li><a href="#">Privacy</a></li>
+                </ul>
+            </div>
         </div>
-        <a href="courtSearch.php" class="see-more-button">See More Courts</a>
-    </section>
-</main>
-<footer>
-    <div class="banner"></div>
-    <div class="footer-content">
-        <div class="footer-column">
-            <h3>Company</h3>
-            <ul>
-                <li><a href="aboutUs.php">About Us</a></li>
-                <li><a href="#">Careers</a></li>
-                <li><a href="#">Partnerships</a></li>
-            </ul>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
         </div>
-        <div class="footer-column">
-            <h3>Social</h3>
-            <ul>
-                <li><a href="#">Twitter</a></li>
-                <li><a href="#">Facebook</a></li>
-                <li><a href="#">Instagram</a></li>
-            </ul>
-        </div>
-        <div class="footer-column">
-            <h3>Resources</h3>
-            <ul>
-                <li><a href="#">Blog</a></li>
-                <li><a href="#">FAQ's</a></li>
-                <li><a href="#">Support</a></li>
-            </ul>
-        </div>
-        <div class="footer-column">
-            <h3>Legal</h3>
-            <ul>
-                <li><a href="#">Terms</a></li>
-                <li><a href="#">Privacy</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="footer-bottom">
-        <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
-    </div>
-</footer>
-<script>
-    let currentEventIndex = 0;
-    const eventCards = document.querySelectorAll('.event-card');
-    const totalEvents = eventCards.length;
-    const progressDots = document.querySelectorAll('.progress-dot');
-    let autoSlideInterval;
+    </footer>
+    <script>
+        let currentEventIndex = 0;
+        const eventCards = document.querySelectorAll('.event-card');
+        const totalEvents = eventCards.length;
+        const progressDots = document.querySelectorAll('.progress-dot');
+        let autoSlideInterval;
 
-    function showEvent(index) {
-        // Hide all event cards
-        eventCards.forEach(card => card.classList.remove('active'));
+        function showEvent(index) {
+            // Hide all event cards
+            eventCards.forEach(card => card.classList.remove('active'));
 
-        // Show the current event card
-        eventCards[index].classList.add('active');
+            // Show the current event card
+            eventCards[index].classList.add('active');
 
-        // Update the active progress dot
-        progressDots.forEach((dot, i) => {
-            dot.classList.toggle('active', i === index);
-        });
-    }
+            // Update the active progress dot
+            progressDots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
 
-    function nextEvent() {
-        currentEventIndex = (currentEventIndex + 1) % totalEvents; // Correct cycling logic
+        function nextEvent() {
+            currentEventIndex = (currentEventIndex + 1) % totalEvents; // Correct cycling logic
+            showEvent(currentEventIndex);
+        }
+
+        function goToEvent(index) {
+            currentEventIndex = index;
+            showEvent(currentEventIndex);
+        }
+
+        // Auto-cycle every 5 seconds
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(nextEvent, 5000); // 5 seconds
+        }
+
+        // Stop auto-cycling when the user interacts with the carousel
+        function stopAutoSlide() {
+            clearInterval(autoSlideInterval);
+        }
+
+        // Initialize the carousel
         showEvent(currentEventIndex);
-    }
+        startAutoSlide();
 
-    function goToEvent(index) {
-        currentEventIndex = index;
-        showEvent(currentEventIndex);
-    }
-
-    // Auto-cycle every 5 seconds
-    function startAutoSlide() {
-        autoSlideInterval = setInterval(nextEvent, 5000); // 5 seconds
-    }
-
-    // Stop auto-cycling when the user interacts with the carousel
-    function stopAutoSlide() {
-        clearInterval(autoSlideInterval);
-    }
-
-    // Initialize the carousel
-    showEvent(currentEventIndex);
-    startAutoSlide();
-
-    // Add event listeners for progress dots
-    progressDots.forEach((dot, index) => {
-        dot.addEventListener('click', () => {
-            stopAutoSlide();
-            goToEvent(index);
-            startAutoSlide();
+        // Add event listeners for progress dots
+        progressDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                stopAutoSlide();
+                goToEvent(index);
+                startAutoSlide();
+            });
         });
-    });
-</script>
+    </script>
 </body>
+
 </html>

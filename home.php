@@ -7,11 +7,12 @@ error_reporting(E_ALL);
 session_start();
 
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
-if (!$con) { 
-    die("Couldn't connect to database: " . mysqli_connect_error()); 
+if (!$con) {
+    die("Couldn't connect to database: " . mysqli_connect_error());
 }
 
-function getRandomCourt($con) {
+function getRandomCourt($con)
+{
     $sql = "SELECT courtID FROM Court ORDER BY RAND() LIMIT 1";
     $result = mysqli_query($con, $sql);
     if ($result && mysqli_num_rows($result) > 0) {
@@ -43,9 +44,9 @@ if (!$court) {
     die("Court not found.");
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -53,47 +54,46 @@ if (!$court) {
     <link rel="icon" type="image/x-icon" href="Images/Icons/hoopHubBallLogo.svg">
     <link href="styles2.css" rel="stylesheet">
 </head>
-<body>
-<header>
-    <nav>
-        <!-- Mobile-Specific Elements -->
-        <div class="mobile-nav">
-            <!-- Hamburger Menu Icon -->
-            <div class="hamburger" onclick="toggleNav()">☰</div>
-            
-            <!-- HoopHub Text (Centered) -->
-            <div class="hoop-hub-text">
-                <a href="home.php"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo">Hoop Hub</a>
-            </div>
-            
-            <!-- User Icon -->
-            <div class="user-icon">
-                <a href="myProfile.php"><img src="Images/Icons/profileIcon.svg" alt="User Icon"></a>
-            </div>
-        </div>
-        
-        <!-- Navbar Links -->
-        <ul id="nav-links">
-        <li>
-                <a href="home.php" class="hoop-hub-button">
-                    <span class="icon"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo"></span>
-                    <span class="text">Home</span>
-                </a>
-            </li>
-            <li><a href="courtSearch.php">Find Courts</a></li>
-            <li><a href="community.php">Community</a></li>
-            <li><a href="userSearch.php">User Search</a></li>
-            <li><a href="gameInvite.php">Game Invite</a></li>
-            <li><a href="friendsList.php">Friends List</a></li>
-            <li>
-                <a href="myProfile.php" class="user-account-button">
-                    <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
-                </a>
-            </li>
-        </ul>
-    </nav>
-</header>
 
+<body>
+    <header>
+        <nav>
+            <!-- Mobile-Specific Elements -->
+            <div class="mobile-nav">
+                <!-- Hamburger Menu Icon -->
+                <div class="hamburger" onclick="toggleNav()">☰</div>
+
+                <!-- HoopHub Text (Centered) -->
+                <div class="hoop-hub-text">
+                    <a href="home.php"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo">Hoop Hub</a>
+                </div>
+
+                <!-- User Icon -->
+                <div class="user-icon">
+                    <a href="myProfile.php"><img src="Images/Icons/profileIcon.svg" alt="User Icon"></a>
+                </div>
+            </div>
+            <!-- Navbar Links -->
+            <ul id="nav-links">
+                <li>
+                    <a href="home.php" class="hoop-hub-button">
+                        <span class="icon"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo"></span>
+                        <span class="text">Home</span>
+                    </a>
+                </li>
+                <li><a href="courtSearch.php">Find Courts</a></li>
+                <li><a href="community.php">Community</a></li>
+                <li><a href="userSearch.php">User Search</a></li>
+                <li><a href="gameInvite.php">Game Invite</a></li>
+                <li><a href="friendsList.php">Friends List</a></li>
+                <li>
+                    <a href="myProfile.php" class="user-account-button">
+                        <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
     <main class="main-content">
         <section class="home-intro" id="section1">
             <img src="Images/Icons/hhlogo.png" alt="Logo with text">
@@ -105,108 +105,107 @@ if (!$court) {
         </section>
 
         <section class="taskSuggestions" id="section2">
-    <div class="task-item">
-        <img src="Images/Icons/pingIcon.svg" class="task-icon">
-        <button class="taskSuggBtn" onclick="location.href='courtSearch.php'">Find Courts Near You &rarr;</button>
-    </div>
-    <div class="task-item">
-        <img src="Images/Icons/connectIcon.svg" class="task-icon">
-        <button class="taskSuggBtn" onclick="location.href='userSearch.php'">Connect With Others &rarr;</button>
-    </div>
-    <div class="task-item">
-        <img src="Images/Icons/statsIcon.svg" class="task-icon">
-        <button class="taskSuggBtn" onclick="location.href='newStat.php'">Record Game Stats &rarr;</button>
-    </div>
-</section>
+            <div class="task-item">
+                <img src="Images/Icons/pingIcon.svg" class="task-icon">
+                <button class="taskSuggBtn" onclick="location.href='courtSearch.php'">Find Courts Near You &rarr;</button>
+            </div>
+            <div class="task-item">
+                <img src="Images/Icons/connectIcon.svg" class="task-icon">
+                <button class="taskSuggBtn" onclick="location.href='userSearch.php'">Connect With Others &rarr;</button>
+            </div>
+            <div class="task-item">
+                <img src="Images/Icons/statsIcon.svg" class="task-icon">
+                <button class="taskSuggBtn" onclick="location.href='newStat.php'">Record Game Stats &rarr;</button>
+            </div>
+        </section>
         <section class="court-of-the-week" id="section3">
+            <div class="court-details-container">
+                <div class="court-details-column-left">
+                    <h1 class="home-section3-header">Court of the Week</h1>
+                    <div class="court-info">
+                        <h1 class="court-name"><?php echo htmlspecialchars($court['name']); ?></h1>
+                        <p class="court-address"><?php echo htmlspecialchars($court['full_address']); ?></p>
 
-<div class="court-details-container">
-<div class="court-details-column-left">
-<h1 class="home-section3-header">Court of the Week</h1>
-<div class="court-info">
-    <h1 class="court-name"><?php echo htmlspecialchars($court['name']); ?></h1>
-    <p class="court-address"><?php echo htmlspecialchars($court['full_address']); ?></p>
-
-    <p class="avgReview">
-        <strong>Average Rating:</strong> <?php echo $avgRating; ?> 
-        <?php if ($reviewCount > 0) { echo "({$reviewCount} Reviews)"; } ?>
-    </p>
-
-    <p><strong>Details:</strong> 
-        <?php 
-            $details = [];
-            $details[] = ($court['indoorOutdoor'] === 'indoor') ? 'Indoors' : 'Outdoors';
-            $courtSize = ($court['courtSize'] === 'full') ? 'Full Court' : (($court['courtSize'] === 'half') ? 'Half Court' : $court['courtSize']);
-            $surfaceType = ($court['surfaceType'] === 'wooden') ? 'Wood Floors' : $court['courtCondition'];
-            $details[] = $courtSize . " - " . $surfaceType;
-            if ($court['indoorOutdoor'] === 'outdoor' && !empty($court['lightingAvailable'])) {
-                $details[] = "Lighting Available";
-            }
-            echo htmlspecialchars(implode(", ", $details));
-        ?>
-    </p>
-        <form>
-            <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
+                        <p class="avgReview">
+                            <strong>Average Rating:</strong> <?php echo $avgRating; ?>
+                            <?php if ($reviewCount > 0) {
+                                echo "({$reviewCount} Reviews)";
+                            } ?>
+                        </p>
+                        <p><strong>Details:</strong>
+                            <?php
+                            $details = [];
+                            $details[] = ($court['indoorOutdoor'] === 'indoor') ? 'Indoors' : 'Outdoors';
+                            $courtSize = ($court['courtSize'] === 'full') ? 'Full Court' : (($court['courtSize'] === 'half') ? 'Half Court' : $court['courtSize']);
+                            $surfaceType = ($court['surfaceType'] === 'wooden') ? 'Wood Floors' : $court['courtCondition'];
+                            $details[] = $courtSize . " - " . $surfaceType;
+                            if ($court['indoorOutdoor'] === 'outdoor' && !empty($court['lightingAvailable'])) {
+                                $details[] = "Lighting Available";
+                            }
+                            echo htmlspecialchars(implode(", ", $details));
+                            ?>
+                        </p>
+                        <form>
+                            <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
+                    </div>
+                    <a href="courtDetails.php" value="<?php echo $courtID; ?>"><button class="see-court-button">View Court</button></a>
+                </div>
+                </form>
             </div>
-                <a href="courtDetails.php"value="<?php echo $courtID; ?>"><button class="see-court-button">View Court</button></a>
             </div>
-        </form>
 
-</div>
-</div>    
-
-<div class="court-details-column-right"> 
-<img src="Images/Courts/standardCourtImage.png" alt="Court Image" class="court-image">
-</div>
-</div>
-
-
-</section>        <section class="blank-section" id="section4"></section>
+            <div class="court-details-column-right">
+                <img src="Images/Courts/standardCourtImage.png" alt="Court Image" class="court-image">
+            </div>
+            </div>
+        </section>
+        <section class="blank-section" id="section4"></section>
     </main>
     <footer>
-    <div class="banner"></div>
-    <div class="footer-content">
-        <div class="footer-column">
-            <h3>Company</h3>
-            <ul>
-                <li><a href="aboutUs.php">About Us</a></li>
-                <li><a href="#">Careers</a></li>
-                <li><a href="#">Partnerships</a></li>
-            </ul>
+        <div class="banner"></div>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="aboutUs.php">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Partnerships</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Social</h3>
+                <ul>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">FAQ's</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Terms</a></li>
+                    <li><a href="#">Privacy</a></li>
+                </ul>
+            </div>
         </div>
-        <div class="footer-column">
-            <h3>Social</h3>
-            <ul>
-                <li><a href="#">Twitter</a></li>
-                <li><a href="#">Facebook</a></li>
-                <li><a href="#">Instagram</a></li>
-            </ul>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
         </div>
-        <div class="footer-column">
-            <h3>Resources</h3>
-            <ul>
-                <li><a href="#">Blog</a></li>
-                <li><a href="#">FAQ's</a></li>
-                <li><a href="#">Support</a></li>
-            </ul>
-        </div>
-        <div class="footer-column">
-            <h3>Legal</h3>
-            <ul>
-                <li><a href="#">Terms</a></li>
-                <li><a href="#">Privacy</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="footer-bottom">
-        <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
-    </div>
-</footer>
-<script>
-function toggleNav() {
-        const navLinks = document.getElementById("nav-links");
-        navLinks.classList.toggle("active");
-    }
-</script>
+    </footer>
+    <script>
+        function toggleNav() {
+            const navLinks = document.getElementById("nav-links");
+            navLinks.classList.toggle("active");
+        }
+    </script>
 </body>
+
 </html>

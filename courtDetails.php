@@ -80,6 +80,7 @@ mysqli_close($con);
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -93,190 +94,195 @@ mysqli_close($con);
 <body>
 
 
-<header>
-    <nav>
-        <!-- Mobile-Specific Elements -->
-        <div class="mobile-nav">
-            <!-- Hamburger Menu Icon -->
-            <div class="hamburger" onclick="toggleNav()">☰</div>
-            
-            <!-- HoopHub Text (Centered) -->
-            <div class="hoop-hub-text">
-                <a href="home.php"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo">Hoop Hub</a>
-            </div>
-            
-            <!-- User Icon -->
-            <div class="user-icon">
-                <a href="myProfile.php"><img src="Images/Icons/profileIcon.svg" alt="User Icon"></a>
-            </div>
-        </div>
-        
-        <!-- Navbar Links -->
-        <ul id="nav-links">
-        <li>
-                <a href="home.php" class="hoop-hub-button">
-                    <span class="icon"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo"></span>
-                    <span class="text">Home</span>
-                </a>
-            </li>
-            <li><a href="courtSearch.php">Find Courts</a></li>
-            <li><a href="community.php">Community</a></li>
-            <li><a href="userSearch.php">User Search</a></li>
-            <li><a href="gameInvite.php">Game Invite</a></li>
-            <li><a href="friendsList.php">Friends List</a></li>
-            <li>
-                <a href="myProfile.php" class="user-account-button">
-                    <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
-                </a>
-            </li>
-        </ul>
-    </nav>
-</header>
+    <header>
+        <nav>
+            <!-- Mobile-Specific Elements -->
+            <div class="mobile-nav">
+                <!-- Hamburger Menu Icon -->
+                <div class="hamburger" onclick="toggleNav()">☰</div>
 
-<main class="main-content">
-<div class="court-details-container">
-    <div class="court-details-column-left">
-        <div class="court-info">
-            <h1 class="court-name"><?php echo htmlspecialchars($court['name']); ?></h1>
-            <p class="court-address"><?php echo htmlspecialchars($court['full_address']); ?></p>
-
-            <p class="avgReview">
-                <strong>Average Rating:</strong> <?php echo $avgRating; ?> 
-                <?php if ($reviewCount > 0) { echo "({$reviewCount} Reviews)"; } ?>
-            </p>
-
-            <p><strong>Details:</strong> 
-                <?php 
-                    $details = [];
-                    $details[] = ($court['indoorOutdoor'] === 'indoor') ? 'Indoors' : 'Outdoors';
-                    $courtSize = ($court['courtSize'] === 'full') ? 'Full Court' : (($court['courtSize'] === 'half') ? 'Half Court' : $court['courtSize']);
-                    $surfaceType = ($court['surfaceType'] === 'wooden') ? 'Wood Floors' : $court['courtCondition'];
-                    $details[] = $courtSize . " - " . $surfaceType;
-                    if ($court['indoorOutdoor'] === 'outdoor' && !empty($court['lightingAvailable'])) {
-                        $details[] = "Lighting Available";
-                    }
-                    echo htmlspecialchars(implode(", ", $details));
-                ?>
-            </p>
-            <p class="player-count"><strong>Players Currently Here:</strong> <?php echo $playerCount; ?></p>
-
-                        <!-- Check-in / Check-out Button -->
-                <form action="activePlayer.php" method="POST">
-                    <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
-                    <button type="submit" name="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>" class="check-btn">
-                        <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
-                    </button>
-                </form>
-
-        </div>
-        <div id="map"></div>
-    </div>    
-
-    <div class="court-details-column-right"> 
-        <img src="Images/Courts/standardCourtImage.png" alt="Court Image" class="court-image">
-    </div>
-</div>
-
-<!-- Reviews Section -->
-<section class="reviews-section">
-    <!-- Buttons for adding a review and viewing all reviews -->
-    <div class="review-buttons">
-        <a href="leaveReview.php?courtID=<?php echo $courtID; ?>" class="review-btn">
-            <i class="fas fa-plus"></i> Add a Review
-        </a>
-        <a href="allReviews.php?courtID=<?php echo $courtID; ?>" class="review-btn">View All Reviews</a>
-    </div>
-
-    <div class="reviews-container">
-        <?php if (count($reviews) > 0): ?>
-            <?php foreach (array_slice($reviews, 0, 3) as $review): ?>
-                <div class="review-box">
-                    <p><strong><?php echo htmlspecialchars($review['firstName']) . ' ' . htmlspecialchars($review['lastName']); ?></strong> - 
-                       <?php echo htmlspecialchars($review['rating']); ?>/5</p>
-                    <p class="review-text"><?php echo nl2br(htmlspecialchars($review['description'])); ?></p>
+                <!-- HoopHub Text (Centered) -->
+                <div class="hoop-hub-text">
+                    <a href="home.php"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo">Hoop Hub</a>
                 </div>
-            <?php endforeach; ?>
-        <?php else: ?>
-            <h2 class="no-reviews">No reviews currently</h2>
-        <?php endif; ?>
-    </div>
-</section>
-</main>
+
+                <!-- User Icon -->
+                <div class="user-icon">
+                    <a href="myProfile.php"><img src="Images/Icons/profileIcon.svg" alt="User Icon"></a>
+                </div>
+            </div>
+
+            <!-- Navbar Links -->
+            <ul id="nav-links">
+                <li>
+                    <a href="home.php" class="hoop-hub-button">
+                        <span class="icon"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo"></span>
+                        <span class="text">Home</span>
+                    </a>
+                </li>
+                <li><a href="courtSearch.php">Find Courts</a></li>
+                <li><a href="community.php">Community</a></li>
+                <li><a href="userSearch.php">User Search</a></li>
+                <li><a href="gameInvite.php">Game Invite</a></li>
+                <li><a href="friendsList.php">Friends List</a></li>
+                <li>
+                    <a href="myProfile.php" class="user-account-button">
+                        <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="court-details-container">
+            <div class="court-details-column-left">
+                <div class="court-info">
+                    <h1 class="court-name"><?php echo htmlspecialchars($court['name']); ?></h1>
+                    <p class="court-address"><?php echo htmlspecialchars($court['full_address']); ?></p>
+
+                    <p class="avgReview">
+                        <strong>Average Rating:</strong> <?php echo $avgRating; ?>
+                        <?php if ($reviewCount > 0) {
+                            echo "({$reviewCount} Reviews)";
+                        } ?>
+                    </p>
+
+                    <p><strong>Details:</strong>
+                        <?php
+                        $details = [];
+                        $details[] = ($court['indoorOutdoor'] === 'indoor') ? 'Indoors' : 'Outdoors';
+                        $courtSize = ($court['courtSize'] === 'full') ? 'Full Court' : (($court['courtSize'] === 'half') ? 'Half Court' : $court['courtSize']);
+                        $surfaceType = ($court['surfaceType'] === 'wooden') ? 'Wood Floors' : $court['courtCondition'];
+                        $details[] = $courtSize . " - " . $surfaceType;
+                        if ($court['indoorOutdoor'] === 'outdoor' && !empty($court['lightingAvailable'])) {
+                            $details[] = "Lighting Available";
+                        }
+                        echo htmlspecialchars(implode(", ", $details));
+                        ?>
+                    </p>
+                    <p class="player-count"><strong>Players Currently Here:</strong> <?php echo $playerCount; ?></p>
+
+                    <!-- Check-in / Check-out Button -->
+                    <form action="activePlayer.php" method="POST">
+                        <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
+                        <button type="submit" name="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>" class="check-btn">
+                            <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
+                        </button>
+                    </form>
+
+                </div>
+                <div id="map"></div>
+            </div>
+
+            <div class="court-details-column-right">
+                <img src="Images/Courts/standardCourtImage.png" alt="Court Image" class="court-image">
+            </div>
+        </div>
+
+        <!-- Reviews Section -->
+        <section class="reviews-section">
+            <!-- Buttons for adding a review and viewing all reviews -->
+            <div class="review-buttons">
+                <a href="leaveReview.php?courtID=<?php echo $courtID; ?>" class="review-btn">
+                    <i class="fas fa-plus"></i> Add a Review
+                </a>
+                <a href="allReviews.php?courtID=<?php echo $courtID; ?>" class="review-btn">View All Reviews</a>
+            </div>
+
+            <div class="reviews-container">
+                <?php if (count($reviews) > 0): ?>
+                    <?php foreach (array_slice($reviews, 0, 3) as $review): ?>
+                        <div class="review-box">
+                            <p><strong><?php echo htmlspecialchars($review['firstName']) . ' ' . htmlspecialchars($review['lastName']); ?></strong> -
+                                <?php echo htmlspecialchars($review['rating']); ?>/5</p>
+                            <p class="review-text"><?php echo nl2br(htmlspecialchars($review['description'])); ?></p>
+                        </div>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <h2 class="no-reviews">No reviews currently</h2>
+                <?php endif; ?>
+            </div>
+        </section>
+    </main>
 
     <footer>
-    <div class="banner"></div>
-    <div class="footer-content">
-        <div class="footer-column">
-            <h3>Company</h3>
-            <ul>
-                <li><a href="aboutUs.php">About Us</a></li>
-                <li><a href="#">Careers</a></li>
-                <li><a href="#">Partnerships</a></li>
-            </ul>
+        <div class="banner"></div>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="aboutUs.php">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Partnerships</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Social</h3>
+                <ul>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">FAQ's</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Terms</a></li>
+                    <li><a href="#">Privacy</a></li>
+                </ul>
+            </div>
         </div>
-        <div class="footer-column">
-            <h3>Social</h3>
-            <ul>
-                <li><a href="#">Twitter</a></li>
-                <li><a href="#">Facebook</a></li>
-                <li><a href="#">Instagram</a></li>
-            </ul>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
         </div>
-        <div class="footer-column">
-            <h3>Resources</h3>
-            <ul>
-                <li><a href="#">Blog</a></li>
-                <li><a href="#">FAQ's</a></li>
-                <li><a href="#">Support</a></li>
-            </ul>
-        </div>
-        <div class="footer-column">
-            <h3>Legal</h3>
-            <ul>
-                <li><a href="#">Terms</a></li>
-                <li><a href="#">Privacy</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="footer-bottom">
-        <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
-    </div>
-</footer>
+    </footer>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    var map = L.map('map');
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var map = L.map('map');
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    }).addTo(map);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
 
-    function getCoordinates(address, callback) {
-        var url = "https://nominatim.openstreetmap.org/search?format=json&q=" + encodeURIComponent(address);
-        fetch(url)
-            .then(response => response.json())
-            .then(data => {
-                if (data && data[0]) {
-                    callback(data[0].lat, data[0].lon);
-                }
+            function getCoordinates(address, callback) {
+                var url = "https://nominatim.openstreetmap.org/search?format=json&q=" + encodeURIComponent(address);
+                fetch(url)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data && data[0]) {
+                            callback(data[0].lat, data[0].lon);
+                        }
+                    });
+            }
+
+            var customIcon = L.icon({
+                iconUrl: 'Images/Icons/basketballPingIcon.svg',
+                iconSize: [32, 32],
+                iconAnchor: [16, 32],
+                popupAnchor: [0, -32]
             });
-    }
 
-    var customIcon = L.icon({
-            iconUrl: 'Images/Icons/basketballPingIcon.svg',
-            iconSize: [32, 32],
-            iconAnchor: [16, 32],
-            popupAnchor: [0, -32]
+            getCoordinates("<?php echo htmlspecialchars($court['full_address']); ?>", function(lat, lon) {
+                L.marker([lat, lon], {
+                    icon: customIcon
+                }).addTo(map);
+                map.setView([lat, lon], 16);
+            });
         });
-
-    getCoordinates("<?php echo htmlspecialchars($court['full_address']); ?>", function(lat, lon) {
-        L.marker([lat, lon], { icon: customIcon }).addTo(map);
-        map.setView([lat, lon], 16);
-    });
-});
-</script>
+    </script>
 
 
 </body>
+
 </html>

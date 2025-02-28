@@ -36,13 +36,14 @@ mysqli_close($con);
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hoop Hub - Court Search</title>
     <link rel="icon" type="image/x-icon" href="Images\Icons\hoopHubBallLogo.svg">
     <link href="styles2.css" rel="stylesheet">
-    
+
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
@@ -55,6 +56,7 @@ mysqli_close($con);
             border: 2px solid #AA3509;
             position: relative;
         }
+
         .add-court-btn {
             position: absolute;
             bottom: 20px;
@@ -69,169 +71,179 @@ mysqli_close($con);
         }
     </style>
 </head>
+
 <body>
 
-<header>
-    <nav>
-        <!-- Mobile-Specific Elements -->
-        <div class="mobile-nav">
-            <!-- Hamburger Menu Icon -->
-            <div class="hamburger" onclick="toggleNav()">☰</div>
-            
-            <!-- HoopHub Text (Centered) -->
-            <div class="hoop-hub-text">
-                <a href="home.php"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo">Hoop Hub</a>
+    <header>
+        <nav>
+            <!-- Mobile-Specific Elements -->
+            <div class="mobile-nav">
+                <!-- Hamburger Menu Icon -->
+                <div class="hamburger" onclick="toggleNav()">☰</div>
+
+                <!-- HoopHub Text (Centered) -->
+                <div class="hoop-hub-text">
+                    <a href="home.php"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo">Hoop Hub</a>
+                </div>
+
+                <!-- User Icon -->
+                <div class="user-icon">
+                    <a href="myProfile.php"><img src="Images/Icons/profileIcon.svg" alt="User Icon"></a>
+                </div>
             </div>
-            
-            <!-- User Icon -->
-            <div class="user-icon">
-                <a href="myProfile.php"><img src="Images/Icons/profileIcon.svg" alt="User Icon"></a>
-            </div>
+
+            <!-- Navbar Links -->
+            <ul id="nav-links">
+                <li>
+                    <a href="home.php" class="hoop-hub-button">
+                        <span class="icon"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo"></span>
+                        <span class="text">Home</span>
+                    </a>
+                </li>
+                <li><a href="courtSearch.php">Find Courts</a></li>
+                <li><a href="community.php">Community</a></li>
+                <li><a href="userSearch.php">User Search</a></li>
+                <li><a href="gameInvite.php">Game Invite</a></li>
+                <li><a href="friendsList.php">Friends List</a></li>
+                <li>
+                    <a href="myProfile.php" class="user-account-button">
+                        <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <h1 class="find-court-h1">Find the perfect court for your game!</h1>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search For Courts">
+            <button id="searchBtn"><img src="Images/Icons/searchIcon.svg" alt="searchIcon" style="width: 20px; height: 20px"></button>
         </div>
-        
-        <!-- Navbar Links -->
-        <ul id="nav-links">
-        <li>
-                <a href="home.php" class="hoop-hub-button">
-                    <span class="icon"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo"></span>
-                    <span class="text">Home</span>
-                </a>
-            </li>
-            <li><a href="courtSearch.php">Find Courts</a></li>
-            <li><a href="community.php">Community</a></li>
-            <li><a href="userSearch.php">User Search</a></li>
-            <li><a href="gameInvite.php">Game Invite</a></li>
-            <li><a href="friendsList.php">Friends List</a></li>
-            <li>
-                <a href="myProfile.php" class="user-account-button">
-                    <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
-                </a>
-            </li>
-        </ul>
-    </nav>
-</header>
 
-<main class="main-content">
-    <h1 class="find-court-h1">Find the perfect court for your game!</h1>
-    
-    <!-- Search Bar -->
-    <div class="search-container">
-        <input type="text" id="searchInput" placeholder="Search For Courts">
-        <button id="searchBtn"><img src="Images/Icons/searchIcon.svg" alt="searchIcon" style="width: 20px; height: 20px"></button>
-    </div>
-
-    <!-- Map Container -->
-    <div id="map">
-        <button class="add-court-btn" onclick="location.href='addCourt.php'">+ Add a Court</button>
-    </div>
-</main>
+        <!-- Map Container -->
+        <div id="map">
+            <button class="add-court-btn" onclick="location.href='addCourt.php'">+ Add a Court</button>
+        </div>
+    </main>
     <footer>
-    <div class="banner"></div>
-    <div class="footer-content">
-        <div class="footer-column">
-            <h3>Company</h3>
-            <ul>
-                <li><a href="aboutUs.php">About Us</a></li>
-                <li><a href="#">Careers</a></li>
-                <li><a href="#">Partnerships</a></li>
-            </ul>
+        <div class="banner"></div>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="aboutUs.php">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Partnerships</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Social</h3>
+                <ul>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">FAQ's</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Terms</a></li>
+                    <li><a href="#">Privacy</a></li>
+                </ul>
+            </div>
         </div>
-        <div class="footer-column">
-            <h3>Social</h3>
-            <ul>
-                <li><a href="#">Twitter</a></li>
-                <li><a href="#">Facebook</a></li>
-                <li><a href="#">Instagram</a></li>
-            </ul>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
         </div>
-        <div class="footer-column">
-            <h3>Resources</h3>
-            <ul>
-                <li><a href="#">Blog</a></li>
-                <li><a href="#">FAQ's</a></li>
-                <li><a href="#">Support</a></li>
-            </ul>
-        </div>
-        <div class="footer-column">
-            <h3>Legal</h3>
-            <ul>
-                <li><a href="#">Terms</a></li>
-                <li><a href="#">Privacy</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="footer-bottom">
-        <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
-    </div>
-</footer>
+    </footer>
 
-<!-- Leaflet JS (Must be after the map container) -->
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        var map = L.map('map').setView([39.1658, -86.5260], 13);
+    <!-- Leaflet JS (Must be after the map container) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var map = L.map('map').setView([39.1658, -86.5260], 13);
 
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        }).addTo(map);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
 
-        // Function to geocode address and get coordinates
-        function getCoordinates(address, callback) {
-            var url = "https://nominatim.openstreetmap.org/search?format=json&q=" + encodeURIComponent(address);
-            fetch(url)
-                .then(response => response.json())
-                .then(data => {
-                    if (data && data[0]) {
-                        callback(data[0].lat, data[0].lon);
-                    } else {
-                        console.error("No results found for address: " + address);
-                    }
-                })
-                .catch(error => console.error("Error fetching data from Nominatim:", error));
-        }
+            // Function to geocode address and get coordinates
+            function getCoordinates(address, callback) {
+                var url = "https://nominatim.openstreetmap.org/search?format=json&q=" + encodeURIComponent(address);
+                fetch(url)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data && data[0]) {
+                            callback(data[0].lat, data[0].lon);
+                        } else {
+                            console.error("No results found for address: " + address);
+                        }
+                    })
+                    .catch(error => console.error("Error fetching data from Nominatim:", error));
+            }
 
-        // Function to save coordinates to the database
-        function saveCoordinates(courtID, lat, lon) {
-            fetch("save_coordinates.php", {
-                method: "POST",
-                headers: { "Content-Type": "application/x-www-form-urlencoded" },
-                body: `courtID=${courtID}&latitude=${lat}&longitude=${lon}`
+            // Function to save coordinates to the database
+            function saveCoordinates(courtID, lat, lon) {
+                fetch("save_coordinates.php", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body: `courtID=${courtID}&latitude=${lat}&longitude=${lon}`
+                });
+            }
+
+            var customIcon = L.icon({
+                iconUrl: 'Images/Icons/basketballPingIcon.svg',
+                iconSize: [32, 32],
+                iconAnchor: [16, 32],
+                popupAnchor: [0, -32]
             });
-        }
 
-        var customIcon = L.icon({
-            iconUrl: 'Images/Icons/basketballPingIcon.svg',
-            iconSize: [32, 32],
-            iconAnchor: [16, 32],
-            popupAnchor: [0, -32]
-        });
+            var courts = <?php echo json_encode($courts); ?>;
 
-        var courts = <?php echo json_encode($courts); ?>;
-        
-        courts.forEach(function(court) {
-    if (court.needs_geocoding) {
-        getCoordinates(court.full_address, function(lat, lon) {
-            saveCoordinates(court.courtID, lat, lon);
-            L.marker([lat, lon], { icon: customIcon }).addTo(map)
-                .bindPopup(
-                    "<b>" + court.name + "</b><br>" + 
-                    court.full_address + "<br>" + 
-                    "<a href='courtDetails.php?courtID=" + court.courtID + "'>View Details</a>", 
-                    { className: 'custom-popup' }
-                );
+            courts.forEach(function(court) {
+                if (court.needs_geocoding) {
+                    getCoordinates(court.full_address, function(lat, lon) {
+                        saveCoordinates(court.courtID, lat, lon);
+                        L.marker([lat, lon], {
+                                icon: customIcon
+                            }).addTo(map)
+                            .bindPopup(
+                                "<b>" + court.name + "</b><br>" +
+                                court.full_address + "<br>" +
+                                "<a href='courtDetails.php?courtID=" + court.courtID + "'>View Details</a>", {
+                                    className: 'custom-popup'
+                                }
+                            );
+                    });
+                } else {
+                    L.marker([court.latitude, court.longitude], {
+                            icon: customIcon
+                        }).addTo(map)
+                        .bindPopup(
+                            "<b>" + court.name + "</b><br>" +
+                            court.full_address + "<br>" +
+                            "<a href='courtDetails.php?courtID=" + court.courtID + "'>View Details</a>", {
+                                className: 'custom-popup'
+                            }
+                        );
+                }
+            });
         });
-    } else {
-        L.marker([court.latitude, court.longitude], { icon: customIcon }).addTo(map)
-            .bindPopup(
-                "<b>" + court.name + "</b><br>" + 
-                court.full_address + "<br>" + 
-                "<a href='courtDetails.php?courtID=" + court.courtID + "'>View Details</a>", 
-                { className: 'custom-popup' }
-            );
-    }
-});
-    });
-</script>
+    </script>
 
 </body>
+
 </html>
