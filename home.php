@@ -78,7 +78,54 @@
     </div>
 </section>
 
-        <section class="blank-section" id="section3"></section>
+        <section class="court-of-the-week" id="section3">
+
+        <div class="court-details-container">
+    <div class="court-details-column-left">
+        <h1 class="home-section3-header">Court of the Week</h1>
+        <div class="court-info">
+            <h1 class="court-name"><?php echo htmlspecialchars($court['name']); ?></h1>
+            <p class="court-address"><?php echo htmlspecialchars($court['full_address']); ?></p>
+
+            <p class="avgReview">
+                <strong>Average Rating:</strong> <?php echo $avgRating; ?> 
+                <?php if ($reviewCount > 0) { echo "({$reviewCount} Reviews)"; } ?>
+            </p>
+
+            <p><strong>Details:</strong> 
+                <?php 
+                    $details = [];
+                    $details[] = ($court['indoorOutdoor'] === 'indoor') ? 'Indoors' : 'Outdoors';
+                    $courtSize = ($court['courtSize'] === 'full') ? 'Full Court' : (($court['courtSize'] === 'half') ? 'Half Court' : $court['courtSize']);
+                    $surfaceType = ($court['surfaceType'] === 'wooden') ? 'Wood Floors' : $court['courtCondition'];
+                    $details[] = $courtSize . " - " . $surfaceType;
+                    if ($court['indoorOutdoor'] === 'outdoor' && !empty($court['lightingAvailable'])) {
+                        $details[] = "Lighting Available";
+                    }
+                    echo htmlspecialchars(implode(", ", $details));
+                ?>
+            </p>
+            <p class="player-count"><strong>Players Currently Here:</strong> <?php echo $playerCount; ?></p>
+
+                        <!-- Check-in / Check-out Button -->
+                <form action="activePlayer.php" method="POST">
+                    <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
+                    <button type="submit" name="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>" class="check-btn">
+                        <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
+                    </button>
+                </form>
+
+        </div>
+        <div id="map"></div>
+    </div>    
+
+    <div class="court-details-column-right"> 
+        <img src="Images/Courts/standardCourtImage.png" alt="Court Image" class="court-image">
+    </div>
+</div>
+
+
+        </section>
         <section class="blank-section" id="section4"></section>
     </main>
     <footer>

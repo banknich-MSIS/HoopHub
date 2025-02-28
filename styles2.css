@@ -154,6 +154,7 @@ footer {
     gap:8%;
     padding: 5%;
     margin-left: 5%;
+    height: 55vh;
 }
 
 .home-intro img{
@@ -198,6 +199,7 @@ footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    height: 50vh;
     padding: 5%; /* Changed from 80px to percentage for responsiveness */
     margin-top: 20px;
     margin-bottom: 20px;
