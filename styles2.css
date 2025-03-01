@@ -891,10 +891,17 @@ nav ul li a img {
     flex-direction: column; /* Stack columns vertically on smaller screens */
   }
 
+  #map {
+    width: 98%;
+    border-radius: 5px;
+    background: #ddd;
+    height: 350px;
+  }
+
   .court-details-column-left,
   .court-details-column-right {
     margin-left: 0;
-    min-width: 100%; /* Take full width on smaller screens */
+    min-width: 94%; /* Take full width on smaller screens */
   }
 }
 
