@@ -19,6 +19,10 @@ if (isset($_POST['courtID']) && isset($_POST['action']) && isset($_SESSION['user
     $userID = intval($_SESSION['userID']);
     $action = $_POST['action'];
 
+    error_log("Received courtID: " . ($_POST['courtID'] ?? 'NULL'));
+    error_log("Received action: " . ($_POST['action'] ?? 'NULL'));
+    error_log("Session userID: " . ($_SESSION['userID'] ?? 'NULL'));
+
     if ($action == 'checkin') {
         // Step 1: Check if the user is already checked in to another court
         $checkCurrentCourtQuery = "SELECT courtID FROM ActivePlayers WHERE userID = ?";
