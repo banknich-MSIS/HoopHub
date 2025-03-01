@@ -1615,18 +1615,19 @@ nav ul li a img {
 }
 
 .check-in-button-form {
-  margin: 0 auto;
+  display: flex;
+  justify-content: center;
 }
 
 .check-btn {
   background-color: var(--accent-color);
   color: white;
   border: none;
-  padding: 2% 5%;
+  padding: 3%;
   border-radius: 5px;
   cursor: pointer;
-  width: 30vw;
-  font-size: 2.5vw; /* Responsive font size */
+  width: 35vw;
+  font-size: 3.5vw; /* Responsive font size */
 }
 
 .see-more-button {

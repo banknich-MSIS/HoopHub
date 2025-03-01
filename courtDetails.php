@@ -172,6 +172,20 @@ mysqli_close($con);
                         </button>
                     </form>
 
+                    <!-- View Players Button -->
+                    <button class="check-btn view-players-btn" onclick="openPlayerPopup()">View Players</button>
+
+                    <!-- Popup Modal -->
+                    <div id="playerPopup" class="popup">
+                        <div class="popup-content">
+                            <span class="close" onclick="closePlayerPopup()">&times;</span>
+                            <h2>Players Currently at Court</h2>
+                            <ul id="playerList">
+                                <!-- Players will be inserted dynamically -->
+                            </ul>
+                        </div>
+                    </div>
+
                 </div>
                 <div id="map"></div>
             </div>
@@ -281,62 +295,34 @@ mysqli_close($con);
                 map.setView([lat, lon], 16);
             });
         });
-        document.addEventListener("DOMContentLoaded", function() {
-            const hamburger = document.querySelector(".hamburger");
-            const navLinks = document.getElementById("nav-links");
-            const overlay = document.getElementById("overlay");
-            const body = document.body;
-            const header = document.querySelector("header");
 
-            // Function to open the navigation menu
-            function openNav() {
-                navLinks.classList.add("active");
-                overlay.style.display = "block"; // Show overlay
-                body.classList.add("nav-open"); // Prevent scrolling
-                setOverlayTop(); // Ensure overlay is positioned correctly
-            }
+        function openPlayerPopup() {
+            // Fetch players via AJAX
+            fetch(`getPlayers.php?courtID=<?php echo $courtID; ?>`)
+                .then(response => response.json())
+                .then(data => {
+                    const playerList = document.getElementById("playerList");
+                    playerList.innerHTML = ""; // Clear previous data
 
-            // Function to close the navigation menu
-            function closeNav() {
-                navLinks.classList.remove("active");
-                overlay.style.display = "none"; // Hide overlay
-                body.classList.remove("nav-open"); // Allow scrolling
-            }
+                    if (data.length > 0) {
+                        data.forEach(player => {
+                            const li = document.createElement("li");
+                            li.textContent = player.name; // Assuming 'name' is a field in the response
+                            playerList.appendChild(li);
+                        });
+                    } else {
+                        playerList.innerHTML = "<li>No players checked in.</li>";
+                    }
 
-            // Function to set the overlay's top position
-            function setOverlayTop() {
-                const headerHeight = header.offsetHeight; // Get the height of the header
-                overlay.style.top = `${headerHeight}px`; // Set the overlay's top value
-            }
+                    document.getElementById("playerPopup").style.display = "flex"; // Show popup
+                })
+                .catch(error => console.error("Error fetching players:", error));
+        }
 
-            // Hamburger menu click event
-            hamburger.addEventListener("click", function(event) {
-                event.stopPropagation(); // Prevent the click from bubbling up to the overlay
-                if (navLinks.classList.contains("active")) {
-                    closeNav();
-                } else {
-                    openNav();
-                }
-            });
-
-            // Overlay click event
-            overlay.addEventListener("click", closeNav);
-
-            // Close the nav if clicking outside of it
-            document.addEventListener("click", function(event) {
-                if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) {
-                    closeNav();
-                }
-            });
-
-            // Set the initial top value for the overlay
-            setOverlayTop();
-
-            // Update the top value on window resize (in case the header height changes)
-            window.addEventListener("resize", setOverlayTop);
-        });
+        function closePlayerPopup() {
+            document.getElementById("playerPopup").style.display = "none"; // Hide popup
+        }
     </script>
-
 
 </body>
 
