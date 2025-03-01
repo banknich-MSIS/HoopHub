@@ -3,6 +3,19 @@ session_start();
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
 
+// Debugging: Check if the session is set
+echo "<pre>Session in courtDetails: ";
+print_r($_SESSION);
+echo "</pre>";
+
+// Debugging: Check if userID is set
+if (isset($_SESSION['userID'])) {
+    echo "User ID: " . $_SESSION['userID'];
+} else {
+    echo "User is not logged in.";
+}
+
+
 // Database connection
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
 if (!$con) {
