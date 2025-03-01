@@ -250,114 +250,90 @@ mysqli_close($con);
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-            /*** Initialize Map ***/
-            var map = L.map("map").setView([39.1658, -86.5260], 13);
+            var map = L.map('map');
 
-            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             }).addTo(map);
 
-            /*** Geocoding & Database Functions ***/
             function getCoordinates(address, callback) {
-                var url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}`;
-
+                var url = "https://nominatim.openstreetmap.org/search?format=json&q=" + encodeURIComponent(address);
                 fetch(url)
                     .then(response => response.json())
                     .then(data => {
                         if (data && data[0]) {
                             callback(data[0].lat, data[0].lon);
-                        } else {
-                            console.error(`No results found for address: ${address}`);
                         }
-                    })
-                    .catch(error => console.error("Error fetching data from Nominatim:", error));
+                    });
             }
 
-            function saveCoordinates(courtID, lat, lon) {
-                fetch("save_coordinates.php", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/x-www-form-urlencoded"
-                    },
-                    body: `courtID=${courtID}&latitude=${lat}&longitude=${lon}`
-                });
-            }
-
-            /*** Custom Map Marker ***/
             var customIcon = L.icon({
-                iconUrl: "Images/Icons/basketballPingIcon.svg",
+                iconUrl: 'Images/Icons/basketballPingIcon.svg',
                 iconSize: [32, 32],
                 iconAnchor: [16, 32],
                 popupAnchor: [0, -32]
             });
 
-            /*** Load Court Data & Add Markers ***/
-            var courts = <?php echo json_encode($courts); ?>;
-
-            courts.forEach(function(court) {
-                function addMarker(lat, lon) {
-                    L.marker([lat, lon], {
-                            icon: customIcon
-                        })
-                        .addTo(map)
-                        .bindPopup(
-                            `<b>${court.name}</b><br>${court.full_address}<br>
-                    <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`, {
-                                className: "custom-popup"
-                            }
-                        );
-                }
-
-                if (court.needs_geocoding) {
-                    getCoordinates(court.full_address, function(lat, lon) {
-                        saveCoordinates(court.courtID, lat, lon);
-                        addMarker(lat, lon);
-                    });
-                } else {
-                    addMarker(court.latitude, court.longitude);
-                }
+            getCoordinates("<?php echo htmlspecialchars($court['full_address']); ?>", function(lat, lon) {
+                L.marker([lat, lon], {
+                    icon: customIcon
+                }).addTo(map);
+                map.setView([lat, lon], 16);
             });
-
-            /*** Navigation Menu ***/
+        });
+        document.addEventListener("DOMContentLoaded", function() {
             const hamburger = document.querySelector(".hamburger");
             const navLinks = document.getElementById("nav-links");
             const overlay = document.getElementById("overlay");
             const body = document.body;
             const header = document.querySelector("header");
 
+            // Function to open the navigation menu
             function openNav() {
                 navLinks.classList.add("active");
-                overlay.style.display = "block";
-                body.classList.add("nav-open");
-                setOverlayTop();
+                overlay.style.display = "block"; // Show overlay
+                body.classList.add("nav-open"); // Prevent scrolling
+                setOverlayTop(); // Ensure overlay is positioned correctly
             }
 
+            // Function to close the navigation menu
             function closeNav() {
                 navLinks.classList.remove("active");
-                overlay.style.display = "none";
-                body.classList.remove("nav-open");
+                overlay.style.display = "none"; // Hide overlay
+                body.classList.remove("nav-open"); // Allow scrolling
             }
 
+            // Function to set the overlay's top position
             function setOverlayTop() {
-                overlay.style.top = `${header.offsetHeight}px`;
+                const headerHeight = header.offsetHeight; // Get the height of the header
+                overlay.style.top = `${headerHeight}px`; // Set the overlay's top value
             }
 
-            /*** Event Listeners ***/
+            // Hamburger menu click event
             hamburger.addEventListener("click", function(event) {
-                event.stopPropagation();
-                navLinks.classList.contains("active") ? closeNav() : openNav();
+                event.stopPropagation(); // Prevent the click from bubbling up to the overlay
+                if (navLinks.classList.contains("active")) {
+                    closeNav();
+                } else {
+                    openNav();
+                }
             });
 
+            // Overlay click event
             overlay.addEventListener("click", closeNav);
 
+            // Close the nav if clicking outside of it
             document.addEventListener("click", function(event) {
                 if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) {
                     closeNav();
                 }
             });
 
+            // Set the initial top value for the overlay
+            setOverlayTop();
+
+            // Update the top value on window resize (in case the header height changes)
             window.addEventListener("resize", setOverlayTop);
-            setOverlayTop(); // Initial overlay positioning
         });
     </script>
 
