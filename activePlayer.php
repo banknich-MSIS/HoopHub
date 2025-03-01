@@ -16,7 +16,7 @@ if (isset($_POST['courtID']) && isset($_POST['action']) && isset($_SESSION['user
 
     if ($action == 'checkin') {
         // Step 1: Check if the user is already checked in to another court
-        $checkCurrentCourtQuery = "SELECT courtID FROM courtCheckins WHERE userID = ?";
+        $checkCurrentCourtQuery = "SELECT courtID FROM ActivePlayers WHERE userID = ?";
         $stmt = $con->prepare($checkCurrentCourtQuery);
         $stmt->bind_param("i", $userID);
         $stmt->execute();
@@ -28,22 +28,22 @@ if (isset($_POST['courtID']) && isset($_POST['action']) && isset($_SESSION['user
             $currentCourtID = $currentCourt['courtID'];
 
             // Remove user from the current court
-            $removeUserQuery = "DELETE FROM courtCheckins WHERE userID = ? AND courtID = ?";
+            $removeUserQuery = "DELETE FROM ActivePlayers WHERE userID = ? AND courtID = ?";
             $stmt = $con->prepare($removeUserQuery);
             $stmt->bind_param("ii", $userID, $currentCourtID);
             $stmt->execute();
         }
 
         // Step 3: Insert the user into the new court
-        $insertQuery = "INSERT INTO courtCheckins (courtID, userID) VALUES (?, ?)";
+        $insertQuery = "INSERT INTO ActivePlayers (courtID, userID) VALUES (?, ?)";
         $stmt = $con->prepare($insertQuery);
         $stmt->bind_param("ii", $courtID, $userID);
         $stmt->execute();
 
         echo "Checked in successfully to court $courtID!";
     } elseif ($action == 'checkout') {
-        // Remove from courtCheckins table if checking out
-        $deleteQuery = "DELETE FROM courtCheckins WHERE userID = ? AND courtID = ?";
+        // Remove from ActivePlayers table if checking out
+        $deleteQuery = "DELETE FROM ActivePlayers WHERE userID = ? AND courtID = ?";
         $stmt = $con->prepare($deleteQuery);
         $stmt->bind_param("ii", $userID, $courtID);
         $stmt->execute();

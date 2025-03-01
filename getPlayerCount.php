@@ -13,7 +13,7 @@ if (isset($_GET['courtID'])) {
     $courtID = $_GET['courtID'];
 
     // Query to get the number of players in the court
-    $countQuery = "SELECT COUNT(*) as playerCount FROM courtCheckins WHERE courtID = ?";
+    $countQuery = "SELECT COUNT(*) as playerCount FROM ActivePlayers WHERE courtID = ?";
     $stmt = $con->prepare($countQuery);
     $stmt->bind_param("i", $courtID);
     $stmt->execute();
