@@ -15,6 +15,8 @@
   --text-primary: #aa3509; /* Dark Orange - Primary text color (e.g., headings, buttons) */
   --text-secondary: #551144; /* Dark Purple - Secondary text color (e.g., footer links, metadata) */
   --text-light: #fff0bf; /* Light Beige - Light text color (e.g., buttons on dark backgrounds) */
+
+  --header-height: 0;
 }
 
 /*////////////////////////////////// GENERAL STYLES /////////////////////////////////////////*/
@@ -423,15 +425,21 @@ nav ul li a img {
 }
 
 @media (max-width: 768px) {
+  .header {
+    z-index: 1000;
+  }
   .overlay {
     position: fixed;
-    top: 0;
+    top: var(--header-height);
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.5); /* Adjust darkness */
-    z-index: 998; /* Ensure it appears above content but below nav */
+    background: rgba(0, 0, 0, 0.2); /* Adjust darkness */
+    z-index: 999; /* Ensure it appears above content but below nav */
     display: none; /* Initially hidden */
+  }
+  .mobile-nav {
+    z-index: 1001;
   }
 
   .nav-open {
@@ -442,6 +450,7 @@ nav ul li a img {
     display: none;
     flex-direction: column;
     align-items: center;
+    z-index: 1001;
     width: 40%;
     background-color: var(--secondary-color);
     position: absolute;
@@ -449,7 +458,7 @@ nav ul li a img {
     border-radius: 0 0 10px 10px;
     border: 0.5px solid var(--text-primary);
     border-top: none;
-    height: 45vw;
+    height: 35vw;
     margin: 0;
   }
 
@@ -460,6 +469,7 @@ nav ul li a img {
     left: 2%;
     top: 50%;
     transform: translateY(-50%);
+    z-index: 998;
   }
 
   /* Show the navbar links when the "active" class is added */
@@ -881,10 +891,17 @@ nav ul li a img {
     flex-direction: column; /* Stack columns vertically on smaller screens */
   }
 
+  #map {
+    width: 98%;
+    border-radius: 5px;
+    background: #ddd;
+    height: 350px;
+  }
+
   .court-details-column-left,
   .court-details-column-right {
     margin-left: 0;
-    min-width: 100%; /* Take full width on smaller screens */
+    min-width: 94%; /* Take full width on smaller screens */
   }
 }
 
@@ -1597,24 +1614,28 @@ nav ul li a img {
   font-weight: bold;
 }
 
+.check-in-button-form {
+  display: flex;
+  gap: 5%;
+  justify-content: center;
+}
+
 .check-btn {
-  position: absolute;
-  right: 3%;
-  bottom: 3%;
-  background-color: var(--text-primary);
+  background-color: var(--accent-color);
   color: white;
   border: none;
-  padding: 2% 5%;
-  border-radius: 4px;
+  padding: 3%;
+  border-radius: 5px;
   cursor: pointer;
-  font-size: 1.5vw; /* Responsive font size */
+  width: 35vw;
+  font-size: 3.5vw; /* Responsive font size */
 }
 
 .see-more-button {
   display: inline-block;
   margin-top: 5%;
   padding: 2% 5%;
-  background-color: var(--text-primary);
+  background-color: var(--accent-color);
   color: white;
   text-decoration: none;
   border-radius: 4px;
@@ -1831,8 +1852,8 @@ nav ul li a img {
 
 /* Main Friends List Container */
 .results {
-  width: 90%; 
-  max-width: 800px; 
+  width: 90%;
+  max-width: 800px;
   background-color: var(--primary-color);
   color: var(--secondary-color);
   padding: 20px;
@@ -1881,7 +1902,7 @@ nav ul li a img {
 /* Username */
 .username {
   font-weight: bold;
-  font-size: 1.2rem; 
+  font-size: 1.2rem;
   color: var(--primary-color);
 }
 

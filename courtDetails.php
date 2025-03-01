@@ -1,4 +1,5 @@
 <?php
+session_start();
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
 
@@ -9,7 +10,7 @@ if (!$con) {
 }
 
 // Get the courtID from the URL
-$courtID = isset($_GET['courtID']) ? $_GET['courtID'] : 0;
+$courtID = isset($_GET['courtID']) ? intval($_GET['courtID']) : 0;
 
 // Fetch court details based on courtID
 $sql = "
@@ -51,7 +52,6 @@ $avgReviewData = mysqli_fetch_assoc($avgReviewResult);
 $avgRating = $avgReviewData['avgRating'] ? number_format($avgReviewData['avgRating'], 1) : "No reviews";
 $reviewCount = $avgReviewData['reviewCount'];
 
-
 // Fetch current player count
 $playerCountQuery = "SELECT COUNT(*) AS playerCount FROM ActivePlayers WHERE courtID = ?";
 $stmt = $con->prepare($playerCountQuery);
@@ -92,14 +92,13 @@ mysqli_close($con);
 </head>
 
 <body>
-
-
     <header>
         <nav>
             <!-- Mobile-Specific Elements -->
             <div class="mobile-nav">
+                <div class="overlay" id="overlay"></div>
                 <!-- Hamburger Menu Icon -->
-                <div class="hamburger" onclick="toggleNav()">☰</div>
+                <div class="hamburger">☰</div>
 
                 <!-- HoopHub Text (Centered) -->
                 <div class="hoop-hub-text">
@@ -163,13 +162,29 @@ mysqli_close($con);
                     </p>
                     <p class="player-count"><strong>Players Currently Here:</strong> <?php echo $playerCount; ?></p>
 
-                    <!-- Check-in / Check-out Button -->
-                    <form action="activePlayer.php" method="POST">
+                    <form id="checkInForm" method="POST" class="check-in-button-form">
                         <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
-                        <button type="submit" name="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>" class="check-btn">
+                        <input type="hidden" name="action" id="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>">
+
+                        <!-- Check-in / Check-out Button -->
+                        <button type="button" onclick="submitCheckInOut()" class="check-btn">
                             <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
                         </button>
+
+                        <!-- View Players Button -->
+                        <button type="button" class="check-btn view-players-btn" onclick="openPlayerPopup()">View Players</button>
                     </form>
+
+                    <!-- Popup Modal -->
+                    <div id="playerPopup" class="popup">
+                        <div class="popup-content">
+                            <span class="close" onclick="closePlayerPopup()">&times;</span>
+                            <h2>Players Currently at Court</h2>
+                            <ul id="playerList">
+                                <!-- Players will be inserted dynamically -->
+                            </ul>
+                        </div>
+                    </div>
 
                 </div>
                 <div id="map"></div>
@@ -184,7 +199,7 @@ mysqli_close($con);
         <section class="reviews-section">
             <!-- Buttons for adding a review and viewing all reviews -->
             <div class="review-buttons">
-                <a href="leaveReview.php?courtID=<?php echo $courtID; ?>" class="review-btn">
+                <a href="<?php echo isset($_SESSION['userID']) ? 'leaveReview.php?courtID=' . $courtID : 'login.php'; ?>" class="review-btn">
                     <i class="fas fa-plus"></i> Add a Review
                 </a>
                 <a href="allReviews.php?courtID=<?php echo $courtID; ?>" class="review-btn">View All Reviews</a>
@@ -245,10 +260,12 @@ mysqli_close($con);
             <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
         </div>
     </footer>
-
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
+        // Pass PHP session state to JavaScript
+        const isLoggedIn = <?php echo isset($_SESSION['userID']) ? 'true' : 'false'; ?>;
+
         document.addEventListener("DOMContentLoaded", function() {
+            // Map initialization
             var map = L.map('map');
 
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -279,15 +296,110 @@ mysqli_close($con);
                 }).addTo(map);
                 map.setView([lat, lon], 16);
             });
+
+            // Mobile navigation handling
+            const hamburger = document.querySelector(".hamburger");
+            const navLinks = document.getElementById("nav-links");
+            const overlay = document.getElementById("overlay");
+            const body = document.body;
+            const header = document.querySelector("header");
+
+            // Function to open the navigation menu
+            function openNav() {
+                navLinks.classList.add("active");
+                overlay.style.display = "block"; // Show overlay
+                body.classList.add("nav-open"); // Prevent scrolling
+                setOverlayTop(); // Ensure overlay is positioned correctly
+            }
+
+            // Function to close the navigation menu
+            function closeNav() {
+                navLinks.classList.remove("active");
+                overlay.style.display = "none"; // Hide overlay
+                body.classList.remove("nav-open"); // Allow scrolling
+            }
+
+            // Function to set the overlay's top position
+            function setOverlayTop() {
+                const headerHeight = header.offsetHeight; // Get the height of the header
+                overlay.style.top = `${headerHeight}px`; // Set the overlay's top value
+            }
+
+            // Hamburger menu click event
+            hamburger.addEventListener("click", function(event) {
+                event.stopPropagation(); // Prevent the click from bubbling up to the overlay
+                if (navLinks.classList.contains("active")) {
+                    closeNav();
+                } else {
+                    openNav();
+                }
+            });
+
+            // Overlay click event
+            overlay.addEventListener("click", closeNav);
+
+            // Close the nav if clicking outside of it
+            document.addEventListener("click", function(event) {
+                if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) {
+                    closeNav();
+                }
+            });
+
+            // Set the initial top value for the overlay
+            setOverlayTop();
+
+            // Update the top value on window resize (in case the header height changes)
+            window.addEventListener("resize", setOverlayTop);
         });
 
-        function toggleNav() {
-            const navLinks = document.getElementById("nav-links");
-            navLinks.classList.toggle("active");
+        function openPlayerPopup() {
+            // Fetch players via AJAX
+            fetch(`getPlayers.php?courtID=<?php echo $courtID; ?>`)
+                .then(response => response.json())
+                .then(data => {
+                    const playerList = document.getElementById("playerList");
+                    playerList.innerHTML = ""; // Clear previous data
+
+                    if (data.length > 0) {
+                        data.forEach(player => {
+                            const li = document.createElement("li");
+                            li.textContent = player.name; // Assuming 'name' is a field in the response
+                            playerList.appendChild(li);
+                        });
+                    } else {
+                        playerList.innerHTML = "<li>No players checked in.</li>";
+                    }
+
+                    document.getElementById("playerPopup").style.display = "flex"; // Show popup
+                })
+                .catch(error => console.error("Error fetching players:", error));
+        }
+
+        function closePlayerPopup() {
+            document.getElementById("playerPopup").style.display = "none"; // Hide popup
+        }
+
+        function submitCheckInOut() {
+            if (!isLoggedIn) {
+                alert("You must be logged in to check in.");
+                return;
+            }
+
+            var form = document.getElementById('checkInForm');
+            var formData = new FormData(form);
+
+            fetch('activePlayer.php', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.text())
+                .then(data => {
+                    alert(data); // Show success or error message
+                    location.reload(); // Reload the page to update the UI
+                })
+                .catch(error => console.error('Error:', error));
         }
     </script>
-
-
 </body>
 
 </html>
