@@ -98,8 +98,9 @@ mysqli_close($con);
         <nav>
             <!-- Mobile-Specific Elements -->
             <div class="mobile-nav">
+                <div class="overlay" id="overlay"></div>
                 <!-- Hamburger Menu Icon -->
-                <div class="hamburger" onclick="toggleNav()">☰</div>
+                <div class="hamburger">☰</div>
 
                 <!-- HoopHub Text (Centered) -->
                 <div class="hoop-hub-text">
@@ -249,42 +250,115 @@ mysqli_close($con);
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-            var map = L.map('map');
+            /*** Initialize Map ***/
+            var map = L.map("map").setView([39.1658, -86.5260], 13);
 
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             }).addTo(map);
 
+            /*** Geocoding & Database Functions ***/
             function getCoordinates(address, callback) {
-                var url = "https://nominatim.openstreetmap.org/search?format=json&q=" + encodeURIComponent(address);
+                var url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}`;
+
                 fetch(url)
                     .then(response => response.json())
                     .then(data => {
                         if (data && data[0]) {
                             callback(data[0].lat, data[0].lon);
+                        } else {
+                            console.error(`No results found for address: ${address}`);
                         }
-                    });
+                    })
+                    .catch(error => console.error("Error fetching data from Nominatim:", error));
             }
 
+            function saveCoordinates(courtID, lat, lon) {
+                fetch("save_coordinates.php", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body: `courtID=${courtID}&latitude=${lat}&longitude=${lon}`
+                });
+            }
+
+            /*** Custom Map Marker ***/
             var customIcon = L.icon({
-                iconUrl: 'Images/Icons/basketballPingIcon.svg',
+                iconUrl: "Images/Icons/basketballPingIcon.svg",
                 iconSize: [32, 32],
                 iconAnchor: [16, 32],
                 popupAnchor: [0, -32]
             });
 
-            getCoordinates("<?php echo htmlspecialchars($court['full_address']); ?>", function(lat, lon) {
-                L.marker([lat, lon], {
-                    icon: customIcon
-                }).addTo(map);
-                map.setView([lat, lon], 16);
-            });
-        });
+            /*** Load Court Data & Add Markers ***/
+            var courts = <?php echo json_encode($courts); ?>;
 
-        function toggleNav() {
+            courts.forEach(function(court) {
+                function addMarker(lat, lon) {
+                    L.marker([lat, lon], {
+                            icon: customIcon
+                        })
+                        .addTo(map)
+                        .bindPopup(
+                            `<b>${court.name}</b><br>${court.full_address}<br>
+                    <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`, {
+                                className: "custom-popup"
+                            }
+                        );
+                }
+
+                if (court.needs_geocoding) {
+                    getCoordinates(court.full_address, function(lat, lon) {
+                        saveCoordinates(court.courtID, lat, lon);
+                        addMarker(lat, lon);
+                    });
+                } else {
+                    addMarker(court.latitude, court.longitude);
+                }
+            });
+
+            /*** Navigation Menu ***/
+            const hamburger = document.querySelector(".hamburger");
             const navLinks = document.getElementById("nav-links");
-            navLinks.classList.toggle("active");
-        }
+            const overlay = document.getElementById("overlay");
+            const body = document.body;
+            const header = document.querySelector("header");
+
+            function openNav() {
+                navLinks.classList.add("active");
+                overlay.style.display = "block";
+                body.classList.add("nav-open");
+                setOverlayTop();
+            }
+
+            function closeNav() {
+                navLinks.classList.remove("active");
+                overlay.style.display = "none";
+                body.classList.remove("nav-open");
+            }
+
+            function setOverlayTop() {
+                overlay.style.top = `${header.offsetHeight}px`;
+            }
+
+            /*** Event Listeners ***/
+            hamburger.addEventListener("click", function(event) {
+                event.stopPropagation();
+                navLinks.classList.contains("active") ? closeNav() : openNav();
+            });
+
+            overlay.addEventListener("click", closeNav);
+
+            document.addEventListener("click", function(event) {
+                if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) {
+                    closeNav();
+                }
+            });
+
+            window.addEventListener("resize", setOverlayTop);
+            setOverlayTop(); // Initial overlay positioning
+        });
     </script>
 
 
