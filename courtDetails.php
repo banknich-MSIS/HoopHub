@@ -404,12 +404,21 @@ mysqli_close($con);
                     method: 'POST',
                     body: formData
                 })
-                .then(response => response.text())
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Network response was not ok");
+                    }
+                    return response.text();
+                })
                 .then(data => {
+                    console.log("Response:", data); // Debugging
                     alert(data); // Show success or error message
                     location.reload(); // Reload the page to update the UI
                 })
-                .catch(error => console.error('Error:', error));
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert("An error occurred. Please try again.");
+                });
         }
     </script>
 </body>
