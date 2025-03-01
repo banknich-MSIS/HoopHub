@@ -6,29 +6,37 @@ include 'databaseConnect.php'; // Database connection
 $error = ""; // Store error messages
 
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
-    $email = trim(htmlspecialchars($_POST['email']));
+    $email = trim($_POST['email']);
     $userPassword = $_POST['password'];
 
-    $stmt = $conn->prepare("SELECT * FROM User WHERE email = ?");
-    $stmt->bind_param("s", $email);
-    $stmt->execute();
-    $result = $stmt->get_result();
-
-    if ($result->num_rows > 0) {
-        $user = $result->fetch_assoc();
-        if (password_verify($userPassword, $user['userPassword'])) {  // Ensure correct field name here
-            $_SESSION['user'] = $email;
-            header("Location: home.php"); // Redirect to home page
-            exit();
-        } else {
-            $error = "Incorrect password.";
-        }
+    // Validate email format
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $error = "Invalid email format.";
     } else {
-        $error = "No account found with that email.";
+        // Fetch user from database
+        $stmt = $conn->prepare("SELECT userID, userPassword FROM User WHERE email = ?");
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        if ($result->num_rows > 0) {
+            $user = $result->fetch_assoc();
+            if (password_verify($userPassword, $user['userPassword'])) {
+                // Set session variables
+                $_SESSION['userID'] = $user['userID']; // Correctly set userID
+                $_SESSION['email'] = $email; // Optional: Store email for display purposes
+
+                // Redirect to home page
+                header("Location: home.php");
+                exit();
+            } else {
+                $error = "Incorrect password.";
+            }
+        } else {
+            $error = "No account found with that email.";
+        }
     }
 }
-// After successful login
-$_SESSION['userID'] = $userID; // Ensure this is set
 
 $conn->close();
 ?>
