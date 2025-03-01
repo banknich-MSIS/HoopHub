@@ -164,17 +164,17 @@ mysqli_close($con);
                     </p>
                     <p class="player-count"><strong>Players Currently Here:</strong> <?php echo $playerCount; ?></p>
 
-                    <!-- Check-in / Check-out Button -->
                     <form action="activePlayer.php" method="POST" class="check-in-button-form">
                         <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
+
+                        <!-- Check-in / Check-out Button -->
                         <button type="submit" name="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>" class="check-btn">
                             <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
                         </button>
+
+                        <!-- View Players Button -->
+                        <button type="button" class="check-btn view-players-btn" onclick="openPlayerPopup()">View Players</button>
                     </form>
-
-                    <!-- View Players Button -->
-                    <button class="check-btn view-players-btn" onclick="openPlayerPopup()">View Players</button>
-
                     <!-- Popup Modal -->
                     <div id="playerPopup" class="popup">
                         <div class="popup-content">
