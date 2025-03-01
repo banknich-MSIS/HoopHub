@@ -11,24 +11,11 @@ if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
 
-function getRandomCourt($con)
-{
-    $sql = "SELECT courtID FROM Court ORDER BY RAND() LIMIT 1";
-    $result = mysqli_query($con, $sql);
-    if ($result && mysqli_num_rows($result) > 0) {
-        $row = mysqli_fetch_assoc($result);
-        return $row['courtID'];
-    }
-    return 0;
-}
-
-if (!isset($_SESSION['court_of_the_week']) || (isset($_SESSION['last_updated']) && (time() - $_SESSION['last_updated']) > 604800)) {
-    // 604800 seconds = 1 week
-    $_SESSION['court_of_the_week'] = getRandomCourt($con);
-    $_SESSION['last_updated'] = time();
-}
-
-$courtID = $_SESSION['court_of_the_week'];
+$sql = "SELECT c.* FROM Court c
+        JOIN CourtOfTheWeek cotw ON c.courtID = cotw.courtID
+        WHERE CURDATE() BETWEEN cotw.startDate AND cotw.endDate";
+$result = mysqli_query($con, $sql);
+$courtOfTheWeek = mysqli_fetch_assoc($result);
 
 // Fetch court details based on courtID
 $sql = "
@@ -153,8 +140,8 @@ $reviewCount = $avgReviewData['reviewCount'];
             <div class="court-details-container-home">
                 <div class="court-details-column-left-home">
                     <div class="court-info">
-                        <h1 class="court-name-home"><?php echo htmlspecialchars($court['name']); ?></h1>
-                        <p class="court-address"><?php echo htmlspecialchars($court['full_address']); ?></p>
+                        <h1 class="court-name-home"><?php echo htmlspecialchars($courtOfTheWeek['name']); ?></h1>
+                        <p class="court-address"><?php echo htmlspecialchars($courtOfTheWeek['full_address']); ?></p>
 
                         <p class="avgReview">
                             <strong>Average Rating:</strong> <?php echo $avgRating; ?>
@@ -165,28 +152,26 @@ $reviewCount = $avgReviewData['reviewCount'];
                         <p><strong>Details:</strong>
                             <?php
                             $details = [];
-                            $details[] = ($court['indoorOutdoor'] === 'indoor') ? 'Indoors' : 'Outdoors';
-                            $courtSize = ($court['courtSize'] === 'full') ? 'Full Court' : (($court['courtSize'] === 'half') ? 'Half Court' : $court['courtSize']);
-                            $surfaceType = ($court['surfaceType'] === 'wooden') ? 'Wood Floors' : $court['courtCondition'];
-                            $details[] = $courtSize . " - " . $surfaceType;
-                            if ($court['indoorOutdoor'] === 'outdoor' && !empty($court['lightingAvailable'])) {
+                            $details[] = ($courtOfTheWeek['indoorOutdoor'] === 'indoor') ? 'Indoors' : 'Outdoors';
+                            $courtOfTheWeekSize = ($courtOfTheWeek['courtSize'] === 'full') ? 'Full Court' : (($courtOfTheWeek['courtSize'] === 'half') ? 'Half Court' : $courtOfTheWeek['courtSize']);
+                            $surfaceType = ($courtOfTheWeek['surfaceType'] === 'wooden') ? 'Wood Floors' : $courtOfTheWeek['courtCondition'];
+                            $details[] = $courtOfTheWeekSize . " - " . $surfaceType;
+                            if ($courtOfTheWeek['indoorOutdoor'] === 'outdoor' && !empty($courtOfTheWeek['lightingAvailable'])) {
                                 $details[] = "Lighting Available";
                             }
                             echo htmlspecialchars(implode(", ", $details));
                             ?>
                         </p>
-                        <form>
+                        <form action="courtDetails.php" method="POST">
                             <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
+                            <button type="submit" class="see-court-button">View Court</button>
+                        </form>
                     </div>
-                    <a href="courtDetails.php" value="<?php echo $courtID; ?>"><button class="see-court-button">View Court</button></a>
                 </div>
-                </form>
-            </div>
-            </div>
 
-            <div class="court-image-column">
-                <img src="Images/Courts/standardCourtImage.png" alt="Court Image" class="court-image">
-            </div>
+                <div class="court-image-column">
+                    <img src="Images/Courts/standardCourtImage.png" alt="Court Image" class="court-image">
+                </div>
             </div>
         </section>
         <section class="blank-section" id="section4"></section>
