@@ -175,19 +175,6 @@ mysqli_close($con);
                     </p>
                     <p class="player-count"><strong>Players Currently Here:</strong> <?php echo $playerCount; ?></p>
 
-                    <form id="checkInForm" method="POST" class="check-in-button-form">
-                        <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
-                        <input type="hidden" name="action" id="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>">
-
-                        <!-- Check-in / Check-out Button -->
-                        <button type="button" onclick="submitCheckInOut()" class="check-btn">
-                            <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
-                        </button>
-
-                        <!-- View Players Button -->
-                        <button type="button" class="check-btn view-players-btn" onclick="openPlayerPopup()">View Players</button>
-                    </form>
-
                     <!-- Popup Modal -->
                     <div id="playerPopup" class="popup">
                         <div class="popup-content">
@@ -205,6 +192,19 @@ mysqli_close($con);
 
             <div class="court-details-column-right">
                 <img src="Images/Courts/standardCourtImage.png" alt="Court Image" class="court-image">
+
+                <form id="checkInForm" method="POST" class="check-in-button-form">
+                    <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
+                    <input type="hidden" name="action" id="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>">
+
+                    <!-- Check-in / Check-out Button -->
+                    <button type="button" onclick="submitCheckInOut()" class="check-btn">
+                        <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
+                    </button>
+
+                    <!-- View Players Button -->
+                    <button type="button" class="check-btn view-players-btn" onclick="openPlayerPopup()">View Players</button>
+                </form>
             </div>
         </div>
 
