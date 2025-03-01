@@ -22,11 +22,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
         if ($result->num_rows > 0) {
             $user = $result->fetch_assoc();
             if (password_verify($userPassword, $user['userPassword'])) {
-                // Set session variables
-                $_SESSION['userID'] = $user['userID']; // Correctly set userID
-                $_SESSION['email'] = $email; // Optional: Store email for display purposes
-
-                // Redirect to home page
+                $_SESSION['user'] = array('userID' => $user['userID']); // Set nested userID
                 header("Location: home.php");
                 exit();
             } else {

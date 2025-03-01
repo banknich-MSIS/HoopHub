@@ -3,18 +3,17 @@ session_start();
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
 
-// Debugging: Check if the session is set
+
+// Debugging
 echo "<pre>Session in courtDetails: ";
 print_r($_SESSION);
 echo "</pre>";
 
-// Debugging: Check if userID is set
-if (isset($_SESSION['userID'])) {
-    echo "User ID: " . $_SESSION['userID'];
+if (isset($_SESSION['user']['userID'])) {
+    echo "User ID: " . $_SESSION['user']['userID'];
 } else {
     echo "User is not logged in.";
 }
-
 
 // Database connection
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
@@ -76,8 +75,8 @@ $playerCount = $playerCountData['playerCount'];
 
 // Check if the user is currently checked in
 $isCheckedIn = false;
-if (isset($_SESSION['userID'])) {
-    $userID = $_SESSION['userID'];
+if (isset($_SESSION['user']['userID'])) { // Check for nested userID
+    $userID = $_SESSION['user']['userID']; // Access nested userID
     $checkQuery = "SELECT * FROM ActivePlayers WHERE userID = ? AND courtID = ?";
     $stmt = $con->prepare($checkQuery);
     $stmt->bind_param("ii", $userID, $courtID);
@@ -276,8 +275,7 @@ mysqli_close($con);
     </footer>
     <script>
         // Pass PHP session state to JavaScript
-        const isLoggedIn = <?php echo isset($_SESSION['userID']) ? 'true' : 'false'; ?>;
-
+        const isLoggedIn = <?php echo isset($_SESSION['user']['userID']) ? 'true' : 'false'; ?>;
         document.addEventListener("DOMContentLoaded", function() {
             // Map initialization
             var map = L.map('map');
