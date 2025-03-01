@@ -51,6 +51,7 @@ $avgReviewData = mysqli_fetch_assoc($avgReviewResult);
 $avgRating = $avgReviewData['avgRating'] ? number_format($avgReviewData['avgRating'], 1) : "No reviews";
 $reviewCount = $avgReviewData['reviewCount'];
 
+
 // Fetch current player count
 $playerCountQuery = "SELECT COUNT(*) AS playerCount FROM ActivePlayers WHERE courtID = ?";
 $stmt = $con->prepare($playerCountQuery);
@@ -91,29 +92,46 @@ mysqli_close($con);
 </head>
 
 <body>
+
+
     <header>
         <nav>
-            <div class="navbar">
-                <div class="logo-container">
-                    <a href="index.php">
-                        <img src="Images/Icons/hoopHubLogo.svg" alt="Hoop Hub Logo">
-                    </a>
+            <!-- Mobile-Specific Elements -->
+            <div class="mobile-nav">
+                <div class="overlay" id="overlay"></div>
+                <!-- Hamburger Menu Icon -->
+                <div class="hamburger">☰</div>
+
+                <!-- HoopHub Text (Centered) -->
+                <div class="hoop-hub-text">
+                    <a href="home.php"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo">Hoop Hub</a>
                 </div>
-                <div class="nav-links">
-                    <ul>
-                        <li><a href="index.php">Home</a></li>
-                        <li><a href="findCourt.php">Find Courts</a></li>
-                        <li><a href="about.php">About</a></li>
-                        <li><a href="reviews.php">Reviews</a></li>
-                    </ul>
-                </div>
-                <div class="profile-links">
-                    <ul>
-                        <li><a href="profile.php">Profile</a></li>
-                        <li><a href="logout.php">Log Out</a></li>
-                    </ul>
+
+                <!-- User Icon -->
+                <div class="user-icon">
+                    <a href="myProfile.php"><img src="Images/Icons/profileIcon.svg" alt="User Icon"></a>
                 </div>
             </div>
+
+            <!-- Navbar Links -->
+            <ul id="nav-links">
+                <li>
+                    <a href="home.php" class="hoop-hub-button">
+                        <span class="icon"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo"></span>
+                        <span class="text">Home</span>
+                    </a>
+                </li>
+                <li><a href="courtSearch.php">Find Courts</a></li>
+                <li><a href="community.php">Community</a></li>
+                <li><a href="userSearch.php">User Search</a></li>
+                <li><a href="gameInvite.php">Game Invite</a></li>
+                <li><a href="friendsList.php">Friends List</a></li>
+                <li>
+                    <a href="myProfile.php" class="user-account-button">
+                        <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
+                    </a>
+                </li>
+            </ul>
         </nav>
     </header>
 
@@ -157,7 +175,6 @@ mysqli_close($con);
                         <!-- View Players Button -->
                         <button type="button" class="check-btn view-players-btn" onclick="openPlayerPopup()">View Players</button>
                     </form>
-
                     <!-- Popup Modal -->
                     <div id="playerPopup" class="popup">
                         <div class="popup-content">
@@ -168,6 +185,7 @@ mysqli_close($con);
                             </ul>
                         </div>
                     </div>
+
                 </div>
                 <div id="map"></div>
             </div>
@@ -177,26 +195,69 @@ mysqli_close($con);
             </div>
         </div>
 
+        <!-- Reviews Section -->
         <section class="reviews-section">
-            <h2>Reviews</h2>
-            <?php if (count($reviews) > 0) { ?>
-                <ul class="reviews-list">
-                    <?php foreach ($reviews as $review) { ?>
-                        <li class="review-item">
-                            <p><strong><?php echo htmlspecialchars($review['firstName']) . " " . htmlspecialchars($review['lastName']); ?></strong> - <?php echo htmlspecialchars($review['rating']); ?>/5</p>
-                            <p><?php echo nl2br(htmlspecialchars($review['description'])); ?></p>
-                        </li>
-                    <?php } ?>
-                </ul>
-            <?php } else { ?>
-                <p>No reviews yet.</p>
-            <?php } ?>
+            <!-- Buttons for adding a review and viewing all reviews -->
+            <div class="review-buttons">
+                <a href="leaveReview.php?courtID=<?php echo $courtID; ?>" class="review-btn">
+                    <i class="fas fa-plus"></i> Add a Review
+                </a>
+                <a href="allReviews.php?courtID=<?php echo $courtID; ?>" class="review-btn">View All Reviews</a>
+            </div>
+
+            <div class="reviews-container">
+                <?php if (count($reviews) > 0): ?>
+                    <?php foreach (array_slice($reviews, 0, 3) as $review): ?>
+                        <div class="review-box">
+                            <p><strong><?php echo htmlspecialchars($review['firstName']) . ' ' . htmlspecialchars($review['lastName']); ?></strong> -
+                                <?php echo htmlspecialchars($review['rating']); ?>/5</p>
+                            <p class="review-text"><?php echo nl2br(htmlspecialchars($review['description'])); ?></p>
+                        </div>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <h2 class="no-reviews">No reviews currently</h2>
+                <?php endif; ?>
+            </div>
         </section>
     </main>
 
     <footer>
+        <div class="banner"></div>
         <div class="footer-content">
-            <p>&copy; 2025 Hoop Hub. All rights reserved.</p>
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="aboutUs.php">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Partnerships</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Social</h3>
+                <ul>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">FAQ's</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Terms</a></li>
+                    <li><a href="#">Privacy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
         </div>
     </footer>
 
@@ -259,9 +320,10 @@ mysqli_close($con);
         }
 
         function closePlayerPopup() {
-            document.getElementById("playerPopup").style.display = "none";
+            document.getElementById("playerPopup").style.display = "none"; // Hide popup
         }
     </script>
+
 </body>
 
 </html>
