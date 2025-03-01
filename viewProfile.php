@@ -138,10 +138,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"]) && $loggedIn
 $reviews = [];
 if ($user["userTypeID"] == 2) {
     $sql = "SELECT R.reviewID, R.userID, U.userName, R.description, R.rating, R.time
-            FROM Review R
-            JOIN User U ON R.userID = U.userID
-            WHERE R.trainerID = ?
-            ORDER BY R.time DESC";
+        FROM Review R
+        JOIN User U ON R.userID = U.userID
+        WHERE R.userID = ?
+        ORDER BY R.time DESC";
 
     $stmt = mysqli_prepare($con, $sql);
     mysqli_stmt_bind_param($stmt, "i", $userID);
@@ -151,7 +151,7 @@ if ($user["userTypeID"] == 2) {
     mysqli_stmt_close($stmt);
 
     // Get the average rating
-    $sql = "SELECT AVG(rating) as avgRating FROM Review WHERE trainerID = ?";
+    $sql = "SELECT AVG(rating) as avgRating FROM Review WHERE userID = ?";
     $stmt = mysqli_prepare($con, $sql);
     mysqli_stmt_bind_param($stmt, "i", $userID);
     mysqli_stmt_execute($stmt);
@@ -327,7 +327,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                                     </a></p>
                             <?php endif; ?>
                             <p><strong>Book a Session:</strong></p>
-                            <p><a href="trainingInvite.php?trainerID=<?php echo $userID; ?>" class="signup-link">Schedule Training</a></p>
+                            <p><a href="trainingInvite.php?userID=<?php echo $userID; ?>" class="signup-link">Schedule Training</a></p>
                         </div>
                     </div>
                 </div>
@@ -343,7 +343,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
 
                     <!-- BUTTON FOR USE RTO ADD A NEW REVIEW -->
                     <div class="add-review">
-                        <a href="addReview.php?trainerID=<?php echo $userID; ?>" class="review-btn">Add Review</a>
+                    <a href="addReview.php?userID=<?php echo $userID; ?>" class="review-btn">Add Review</a>
                     </div>
 
                     <!-- SPECIFIC REVIEW CARDS -->

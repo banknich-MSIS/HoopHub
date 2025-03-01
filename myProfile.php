@@ -296,7 +296,7 @@ mysqli_close($con);
                                     </a></p>
                             <?php endif; ?>
                             <p><strong>Book a Session:</strong></p>
-                            <p><a href="trainingInvite.php?trainerID=<?php echo $userID; ?>" class="signup-link">Schedule Training</a></p>
+                            <p><a href="trainingInvite.php?userID=<?php echo $userID; ?>" class="signup-link">Schedule Training</a></p>
                         </div>
                     </div>
                 </div>
