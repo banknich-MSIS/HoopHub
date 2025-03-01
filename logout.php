@@ -5,7 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 // Clear all session variables
-session_unset();
+//session_unset();
 
 // Regenerate the session ID to prevent session fixation
 session_regenerate_id(true);
