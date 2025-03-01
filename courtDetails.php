@@ -1,4 +1,5 @@
 <?php
+session_start();
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
 
@@ -9,7 +10,7 @@ if (!$con) {
 }
 
 // Get the courtID from the URL
-$courtID = isset($_GET['courtID']) ? $_GET['courtID'] : 0;
+$courtID = isset($_GET['courtID']) ? intval($_GET['courtID']) : 0;
 
 // Fetch court details based on courtID
 $sql = "
@@ -51,7 +52,6 @@ $avgReviewData = mysqli_fetch_assoc($avgReviewResult);
 $avgRating = $avgReviewData['avgRating'] ? number_format($avgReviewData['avgRating'], 1) : "No reviews";
 $reviewCount = $avgReviewData['reviewCount'];
 
-
 // Fetch current player count
 $playerCountQuery = "SELECT COUNT(*) AS playerCount FROM ActivePlayers WHERE courtID = ?";
 $stmt = $con->prepare($playerCountQuery);
@@ -92,8 +92,6 @@ mysqli_close($con);
 </head>
 
 <body>
-
-
     <header>
         <nav>
             <!-- Mobile-Specific Elements -->
@@ -201,7 +199,7 @@ mysqli_close($con);
         <section class="reviews-section">
             <!-- Buttons for adding a review and viewing all reviews -->
             <div class="review-buttons">
-                <a href="leaveReview.php?courtID=<?php echo $courtID; ?>" class="review-btn">
+                <a href="<?php echo isset($_SESSION['userID']) ? 'leaveReview.php?courtID=' . $courtID : 'login.php'; ?>" class="review-btn">
                     <i class="fas fa-plus"></i> Add a Review
                 </a>
                 <a href="allReviews.php?courtID=<?php echo $courtID; ?>" class="review-btn">View All Reviews</a>
@@ -326,28 +324,26 @@ mysqli_close($con);
         }
 
         function submitCheckInOut() {
+            if (!<?php echo isset($_SESSION['userID']) ? 'true' : 'false'; ?>) {
+                alert("You must be logged in to check in.");
+                return;
+            }
+
             var form = document.getElementById('checkInForm');
             var formData = new FormData(form);
 
-            // Send the request via AJAX
             fetch('activePlayer.php', {
                     method: 'POST',
                     body: formData
                 })
                 .then(response => response.text())
                 .then(data => {
-                    // After the response, update the page UI
-                    if (data.includes("Checked in successfully") || data.includes("Checked out successfully")) {
-                        // Update button text and other necessary UI changes here
-                        var actionButton = document.querySelector(".check-btn");
-                        actionButton.textContent = actionButton.textContent === 'Check In' ? 'Check Out' : 'Check In';
-                    }
-                    // You can add any other updates to the page you need based on the response here.
+                    alert(data); // Show success or error message
+                    location.reload(); // Reload the page to update the UI
                 })
                 .catch(error => console.error('Error:', error));
         }
     </script>
-
 </body>
 
 </html>
