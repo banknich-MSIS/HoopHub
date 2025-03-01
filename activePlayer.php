@@ -9,9 +9,14 @@ if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
 
+// Debugging: Log received data
+error_log("Received courtID: " . ($_POST['courtID'] ?? 'NULL'));
+error_log("Received action: " . ($_POST['action'] ?? 'NULL'));
+error_log("Session userID: " . ($_SESSION['userID'] ?? 'NULL'));
+
 if (isset($_POST['courtID']) && isset($_POST['action']) && isset($_SESSION['userID'])) {
-    $courtID = $_POST['courtID'];
-    $userID = $_SESSION['userID'];
+    $courtID = intval($_POST['courtID']);
+    $userID = intval($_SESSION['userID']);
     $action = $_POST['action'];
 
     if ($action == 'checkin') {
@@ -25,31 +30,49 @@ if (isset($_POST['courtID']) && isset($_POST['action']) && isset($_SESSION['user
         if ($currentCourtResult->num_rows > 0) {
             // Step 2: If the user is already checked in to another court, check them out
             $currentCourt = $currentCourtResult->fetch_assoc();
-            $currentCourtID = $currentCourt['courtID'];
+            $currentCourtID = intval($currentCourt['courtID']);
 
             // Remove user from the current court
             $removeUserQuery = "DELETE FROM ActivePlayers WHERE userID = ? AND courtID = ?";
             $stmt = $con->prepare($removeUserQuery);
             $stmt->bind_param("ii", $userID, $currentCourtID);
-            $stmt->execute();
+            if ($stmt->execute()) {
+                error_log("User $userID checked out from court $currentCourtID.");
+            } else {
+                error_log("Error checking out from court $currentCourtID: " . $stmt->error);
+            }
         }
 
         // Step 3: Insert the user into the new court
         $insertQuery = "INSERT INTO ActivePlayers (courtID, userID) VALUES (?, ?)";
         $stmt = $con->prepare($insertQuery);
         $stmt->bind_param("ii", $courtID, $userID);
-        $stmt->execute();
-
-        echo "Checked in successfully to court $courtID!";
+        if ($stmt->execute()) {
+            error_log("User $userID checked in to court $courtID.");
+            echo "Checked in successfully to court $courtID!";
+        } else {
+            error_log("Error checking in to court $courtID: " . $stmt->error);
+            echo "Error checking in: " . $stmt->error;
+        }
     } elseif ($action == 'checkout') {
         // Remove from ActivePlayers table if checking out
         $deleteQuery = "DELETE FROM ActivePlayers WHERE userID = ? AND courtID = ?";
         $stmt = $con->prepare($deleteQuery);
         $stmt->bind_param("ii", $userID, $courtID);
-        $stmt->execute();
-
-        echo "Checked out successfully!";
+        if ($stmt->execute()) {
+            error_log("User $userID checked out from court $courtID.");
+            echo "Checked out successfully!";
+        } else {
+            error_log("Error checking out from court $courtID: " . $stmt->error);
+            echo "Error checking out: " . $stmt->error;
+        }
+    } else {
+        error_log("Invalid action: $action");
+        echo "Invalid action.";
     }
+} else {
+    error_log("Missing required data: courtID, action, or userID.");
+    echo "Missing required data.";
 }
 
 mysqli_close($con);
