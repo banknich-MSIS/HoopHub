@@ -1616,6 +1616,7 @@ nav ul li a img {
 
 .check-in-button-form {
   display: flex;
+  gap: 5%;
   justify-content: center;
 }
 
