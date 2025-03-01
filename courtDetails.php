@@ -165,7 +165,7 @@ mysqli_close($con);
                     <p class="player-count"><strong>Players Currently Here:</strong> <?php echo $playerCount; ?></p>
 
                     <!-- Check-in / Check-out Button -->
-                    <form action="activePlayer.php" method="POST">
+                    <form action="activePlayer.php" method="POST" class="check-in-button-form">
                         <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
                         <button type="submit" name="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>" class="check-btn">
                             <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>

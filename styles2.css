@@ -1614,6 +1614,10 @@ nav ul li a img {
   font-weight: bold;
 }
 
+.check-in-button-form {
+  margin: 0 auto;
+}
+
 .check-btn {
   background-color: var(--accent-color);
   color: white;
