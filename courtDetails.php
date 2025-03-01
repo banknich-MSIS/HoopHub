@@ -164,17 +164,19 @@ mysqli_close($con);
                     </p>
                     <p class="player-count"><strong>Players Currently Here:</strong> <?php echo $playerCount; ?></p>
 
-                    <form action="activePlayer.php" method="POST" class="check-in-button-form">
+                    <form id="checkInForm" method="POST" class="check-in-button-form">
                         <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
+                        <input type="hidden" name="action" id="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>">
 
                         <!-- Check-in / Check-out Button -->
-                        <button type="submit" name="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>" class="check-btn">
+                        <button type="button" onclick="submitCheckInOut()" class="check-btn">
                             <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
                         </button>
 
                         <!-- View Players Button -->
                         <button type="button" class="check-btn view-players-btn" onclick="openPlayerPopup()">View Players</button>
                     </form>
+
                     <!-- Popup Modal -->
                     <div id="playerPopup" class="popup">
                         <div class="popup-content">
@@ -321,6 +323,28 @@ mysqli_close($con);
 
         function closePlayerPopup() {
             document.getElementById("playerPopup").style.display = "none"; // Hide popup
+        }
+
+        function submitCheckInOut() {
+            var form = document.getElementById('checkInForm');
+            var formData = new FormData(form);
+
+            // Send the request via AJAX
+            fetch('activePlayer.php', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.text())
+                .then(data => {
+                    // After the response, update the page UI
+                    if (data.includes("Checked in successfully") || data.includes("Checked out successfully")) {
+                        // Update button text and other necessary UI changes here
+                        var actionButton = document.querySelector(".check-btn");
+                        actionButton.textContent = actionButton.textContent === 'Check In' ? 'Check Out' : 'Check In';
+                    }
+                    // You can add any other updates to the page you need based on the response here.
+                })
+                .catch(error => console.error('Error:', error));
         }
     </script>
 
