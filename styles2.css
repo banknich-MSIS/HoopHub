@@ -179,6 +179,7 @@ footer {
 h2.home-text {
   color: var(--text-primary);
   margin: 0;
+  font-size: 2.5vw;
 }
 
 /* Media Queries for Home Page */
