@@ -22,7 +22,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
         if ($result->num_rows > 0) {
             $user = $result->fetch_assoc();
             if (password_verify($userPassword, $user['userPassword'])) {
-                $_SESSION['user'] = array('userID' => $user['userID']); // Set nested userID
+                $_SESSION['user'] = array('userID' => $user['userID'], 'userTypeID' => $user['userTypeID']); // Set nested userID
                 header("Location: home.php");
                 exit();
             } else {
