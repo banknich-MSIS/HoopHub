@@ -2444,15 +2444,15 @@ nav ul li a img {
   padding: 20px;
   border-radius: 5px;
   box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-  max-width: 90%; /* Changed from 600px to percentage for responsiveness */
-  margin: 40px auto; /* Centering the form */
+  max-width: 85%;
+  margin: 6% auto;
 }
 
-.main-content-add-court {
+.main-content-add {
   background-color: var(--primary-color);
 }
 
-.add-court-h2 {
+.add-h2 {
   text-align: center;
   color: var(--text-primary);
 }
@@ -2461,7 +2461,8 @@ nav ul li a img {
 }
 
 .form-field {
-  margin-bottom: 15px; /* Space between form fields */
+  margin-bottom: 2%;
+  width: 70%;
 }
 
 .form-field label {
@@ -2486,17 +2487,17 @@ nav ul li a img {
 }
 
 .cta-button {
-  background-color: #28a745; /* Green button */
+  background-color: var(--accent-color);
   color: white;
   padding: 10px 20px;
   border: none;
   border-radius: 5px;
   cursor: pointer;
-  font-size: 1rem; /* Changed from 16px to rem for responsiveness */
+  font-size: 1rem;
 }
 
 .cta-button:hover {
-  background-color: #218838; /* Slightly darker green on hover */
+  background-color: #218838;
 }
 
 #success-message {
