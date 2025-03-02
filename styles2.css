@@ -2453,11 +2453,13 @@ nav ul li a img {
 }
 
 .add-select {
-  border: 1px radius var(--accent-color);
+  border: 1px solid var(--accent-color);
+  border-radius: 8px;
 }
 
 .add-input {
-  border: 1px radius var(--accent-color);
+  border: 1px solid var(--accent-color);
+  border-radius: 8px;
 }
 
 .add-h2 {
@@ -2465,12 +2467,10 @@ nav ul li a img {
   color: var(--text-primary);
 }
 
-.form-wrapper {
-}
-
 .form-field {
   margin-bottom: 2%;
-  width: 70%;
+  width: 96%;
+  color: var(--text-primary);
 }
 
 .form-field label {
