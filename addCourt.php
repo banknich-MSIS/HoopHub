@@ -253,7 +253,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </main>
 
     <footer>
-        <div class="banner"></div>
+        <div class="banner" style="background: var(--secondary-color);"></div>
         <div class="footer-content">
             <div class="footer-column">
                 <h3>Company</h3>
