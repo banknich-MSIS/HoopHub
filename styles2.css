@@ -2440,12 +2440,16 @@ nav ul li a img {
 /*///////////////////// Add Court Page//////////////////////////////////////// */
 
 .form-section {
-  background-color: #fff; /* White background */
+  background-color: var(--background-color);
   padding: 20px;
   border-radius: 5px;
   box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
   max-width: 90%; /* Changed from 600px to percentage for responsiveness */
   margin: 40px auto; /* Centering the form */
+}
+
+.main-content-add-court {
+  background-color: var(--primary-color);
 }
 
 .form-field {
