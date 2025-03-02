@@ -344,7 +344,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
 
                     <!-- BUTTON FOR USE RTO ADD A NEW REVIEW -->
                     <div class="add-review">
-                    <a href="addReview.php?userID=<?php echo $userID; ?>" class="review-btn">Add Review</a>
+                        <a href="addReview.php?trainerID=<?php echo $userID; ?>" class="review-btn">Add Review</a>
                     </div>
 
                     <!-- SPECIFIC REVIEW CARDS -->
