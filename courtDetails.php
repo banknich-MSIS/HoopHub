@@ -27,7 +27,8 @@ $courtID = isset($_GET['courtID']) ? intval($_GET['courtID']) : 0;
 // Fetch court details based on courtID
 $sql = "
     SELECT c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address,
-           c.surfaceType, c.indoorOutdoor, c.rimSize, c.courtSize, c.lightingAvailable, c.courtCondition
+           c.surfaceType, c.indoorOutdoor, c.rimSize, c.courtSize, c.lightingAvailable, c.courtCondition,
+           c.profilePicture
     FROM Court c
     JOIN Address a ON c.addressID = a.addressID
     WHERE c.courtID = $courtID;
@@ -191,7 +192,7 @@ mysqli_close($con);
             </div>
 
             <div class="court-details-column-right">
-                <img src="Images/Courts/standardCourtImage.png" alt="Court Image" class="court-image">
+                <img src="<?php echo isset($court['profilePicture']) ? $court['profilePicture'] : 'Images/Courts/standardCourtImage.png'; ?>" alt="Court Image" class="court-image">
 
                 <form id="checkInForm" method="POST" class="check-in-button-form">
                     <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
@@ -205,6 +206,25 @@ mysqli_close($con);
                     <!-- View Players Button -->
                     <button type="button" class="check-btn view-players-btn" onclick="openPlayerPopup()">View Players</button>
                 </form>
+
+                <?php if (isset($_SESSION['user']['userType']) && $_SESSION['user']['userType'] === 3): ?>
+                    <!-- Edit Photo Button -->
+                    <button type="button" class="check-btn edit-photo-btn" onclick="openEditPhotoPopup()">Edit Photo</button>
+                <?php endif; ?>
+            </div>
+
+            <!-- Edit Photo Popup -->
+            <div id="editPhotoPopup" class="popup">
+                <div class="popup-content">
+                    <span class="close" onclick="closeEditPhotoPopup()">&times;</span>
+                    <h2>Edit Court Photo</h2>
+                    <form id="editPhotoForm" method="POST" enctype="multipart/form-data">
+                        <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
+                        <label for="courtPhoto">Upload New Photo:</label>
+                        <input type="file" id="courtPhoto" name="courtPhoto" accept="image/*" required>
+                        <button type="submit" class="check-btn">Upload</button>
+                    </form>
+                </div>
             </div>
         </div>
 
@@ -363,6 +383,14 @@ mysqli_close($con);
             // Update the top value on window resize (in case the header height changes)
             window.addEventListener("resize", setOverlayTop);
         });
+
+        function openEditPhotoPopup() {
+            document.getElementById("editPhotoPopup").style.display = "flex";
+        }
+
+        function closeEditPhotoPopup() {
+            document.getElementById("editPhotoPopup").style.display = "none";
+        }
 
         function openPlayerPopup() {
             // Fetch players via AJAX
