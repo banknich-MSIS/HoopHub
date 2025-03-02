@@ -161,7 +161,7 @@ mysqli_close($con);
                         $details[] = ($court['indoorOutdoor'] === 'indoor') ? 'Indoors' : 'Outdoors';
                         $courtSize = ($court['courtSize'] === 'full') ? 'Full Court' : (($court['courtSize'] === 'half') ? 'Half Court' : $court['courtSize']);
                         $surfaceType = ($court['surfaceType'] === 'wooden') ? 'Wood Floors' : $court['courtCondition'];
-                        $details[] = $courtSize . " - " . $surfaceType . " - " . $court['courtCount'] . " Courts";
+                        $details[] = $courtSize . " - " . $surfaceType . ", " . $court['courtCount'] . " Courts";
                         if ($court['indoorOutdoor'] === 'outdoor' && !empty($court['lightingAvailable'])) {
                             $details[] = "Lighting Available";
                         }

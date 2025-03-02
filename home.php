@@ -155,8 +155,18 @@ $reviewCount = $avgReviewData['reviewCount'];
                             $details = [];
                             $details[] = ($courtOfTheWeek['indoorOutdoor'] === 'indoor') ? 'Indoors' : 'Outdoors';
                             $courtOfTheWeekSize = ($courtOfTheWeek['courtSize'] === 'full') ? 'Full Court' : (($courtOfTheWeek['courtSize'] === 'half') ? 'Half Court' : $courtOfTheWeek['courtSize']);
-                            $surfaceType = ($courtOfTheWeek['surfaceType'] === 'wooden') ? 'Wood Floors' : $courtOfTheWeek['surfaceType'];
-                            $details[] = $courtOfTheWeekSize . " - " . $surfaceType . " Court Condition, " . $court["courtCount"] . " Courts";
+
+                            // Handle surfaceType
+                            $surfaceType = '';
+                            if ($courtOfTheWeek['surfaceType'] === 'wooden') {
+                                $surfaceType = 'Wood Floors';
+                            } elseif ($courtOfTheWeek['surfaceType'] === 'blacktop') {
+                                $surfaceType = 'Blacktop';
+                            } else {
+                                $surfaceType = $courtOfTheWeek['surfaceType']; // Fallback for other surface types
+                            }
+
+                            $details[] = $courtOfTheWeekSize . " - " . $surfaceType . ", " . $courtOfTheWeek['courtCount'] . " Courts"; // Fixed: Use $courtOfTheWeek['courtCount']
                             if ($courtOfTheWeek['indoorOutdoor'] === 'outdoor' && !empty($courtOfTheWeek['lightingAvailable'])) {
                                 $details[] = "Lighting Available";
                             }
