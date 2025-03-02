@@ -38,10 +38,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $courtName         = mysqli_real_escape_string($con, $_POST['courtName']);
     $surfaceType       = mysqli_real_escape_string($con, $_POST['surfaceType']);       // Allowed: 'wooden', 'blacktop', 'other'
     $indoorOutdoor     = mysqli_real_escape_string($con, $_POST['indoorOutdoor']);     // Allowed: 'indoor', 'outdoor'
-    $rimSize           = mysqli_real_escape_string($con, $_POST['rimSize']);           // Allowed: 'standard', 'non-standard'
     $courtSize         = mysqli_real_escape_string($con, $_POST['courtSize']);         // Allowed: 'full', 'half', 'other'
     $lightingAvailable = mysqli_real_escape_string($con, $_POST['lightingAvailable']); // Allowed: 'none', 'some', 'full'
     $courtCondition    = mysqli_real_escape_string($con, $_POST['courtCondition']);    // Expected: Good, Fair, or Poor
+    $courtCount        = mysqli_real_escape_string($con, $_POST['court-count']);       // Number of courts (e.g., 1, 1.5, 2, etc.)
 
     // Validate Court fields
     if (empty($courtName)) {
@@ -55,10 +55,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (!in_array($indoorOutdoor, $allowedIndoorOutdoor)) {
         $errors[] = "Invalid indoor/outdoor value.";
     }
-    $allowedRimSizes = ['standard', 'non-standard'];
-    if (!in_array($rimSize, $allowedRimSizes)) {
-        $errors[] = "Invalid rim size.";
-    }
     $allowedCourtSizes = ['full', 'half', 'other'];
     if (!in_array($courtSize, $allowedCourtSizes)) {
         $errors[] = "Invalid court size.";
@@ -70,6 +66,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Enforce that courtCondition must be either Good, Fair, or Poor (case-insensitive)
     if (!preg_match('/^(Good|Fair|Poor)$/i', $courtCondition)) {
         $errors[] = "Court condition must be 'Good', 'Fair', or 'Poor'.";
+    }
+    // Validate courtCount (must be a whole number or end with .5)
+    if (!preg_match('/^\d+(\.5)?$/', $courtCount)) {
+        $errors[] = "Number of courts must be a whole number or end with .5 (e.g., 1, 1.5, 2).";
     }
 
     // If no errors, proceed with inserting into the database.
@@ -87,12 +87,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         mysqli_stmt_close($stmt);
 
         // --- Insert into Court table ---
-        $courtQuery = "INSERT INTO Court (name, addressID, surfaceType, indoorOutdoor, rimSize, courtSize, lightingAvailable, courtCondition) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        $courtQuery = "INSERT INTO Court (name, addressID, surfaceType, indoorOutdoor, courtSize, lightingAvailable, courtCondition, courtCount) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         $stmt = mysqli_prepare($con, $courtQuery);
         if (!$stmt) {
             die("Prepare failed (Court): " . mysqli_error($con));
         }
-        mysqli_stmt_bind_param($stmt, "sissssss", $courtName, $addressID, $surfaceType, $indoorOutdoor, $rimSize, $courtSize, $lightingAvailable, $courtCondition);
+        mysqli_stmt_bind_param($stmt, "sisssssd", $courtName, $addressID, $surfaceType, $indoorOutdoor, $courtSize, $lightingAvailable, $courtCondition, $courtCount);
         mysqli_stmt_execute($stmt);
         mysqli_stmt_close($stmt);
 
@@ -226,14 +226,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         </div>
 
                         <div class="form-field">
-                            <label for="rimSize">Rim Size<span style="color:red">*</span></label>
-                            <select class="add-select" name="rimSize" id="rimSize" required>
-                                <option value="standard">Standard</option>
-                                <option value="non-standard">Non-standard</option>
-                            </select>
-                        </div>
-
-                        <div class="form-field">
                             <label for="courtSize">Court Size<span style="color:red">*</span></label>
                             <select class="add-select" name="courtSize" id="courtSize" required>
                                 <option value="full">Full</option>
@@ -254,6 +246,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <div class="form-field">
                             <label for="courtCondition">Court Condition:</label>
                             <input type="text" class="add-input" name="courtCondition" id="courtCondition" placeholder="e.g., Good, Fair, Poor">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="court-count">Number of Courts<span style="color:red">*</span></label>
+                            <input type="text" class="add-input" name="court-count" id="court-count" required
+                                pattern="^\d+(\.5)?$"
+                                title="Please enter a whole number (e.g., 1) or a number ending with .5 (e.g.,).">
                         </div>
                     </div>
 
