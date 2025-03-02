@@ -392,6 +392,26 @@ mysqli_close($con);
             document.getElementById("editPhotoPopup").style.display = "none";
         }
 
+        document.getElementById("editPhotoForm").addEventListener("submit", function(event) {
+            event.preventDefault(); // Prevent the form from submitting traditionally
+
+            var formData = new FormData(this);
+
+            fetch('uploadCourtPhoto.php', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.text())
+                .then(data => {
+                    alert(data); // Show success or error message
+                    location.reload(); // Reload the page to update the photo
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert("An error occurred. Please try again.");
+                });
+        });
+
         function openPlayerPopup() {
             // Fetch players via AJAX
             fetch(`getPlayers.php?courtID=<?php echo $courtID; ?>`)
