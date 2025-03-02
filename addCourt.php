@@ -200,7 +200,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     </div>
 
                     <div class="form-field">
-                        <label for="courtName">Court Name<span style="color:red">*</span></label>
+                        <label for="courtName">Court/Facility Name<span style="color:red">*</span></label>
                         <input type="text" class="add-input" name="courtName" id="courtName" required
                             pattern="[A-Za-z0-9\s\.\-&,]+"
                             title="Enter a valid court name.">
