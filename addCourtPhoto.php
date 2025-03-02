@@ -24,7 +24,16 @@ if (isset($_FILES['courtPhoto']) && $_FILES['courtPhoto']['error'] === UPLOAD_ER
 
     // Ensure the upload directory exists
     if (!is_dir($uploadDir)) {
-        mkdir($uploadDir, 0755, true);
+        if (!mkdir($uploadDir, 0755, true)) {
+            die("Failed to create upload directory.");
+        }
+    }
+
+    // Check if the file is an image
+    $imageFileType = strtolower(pathinfo($uploadFile, PATHINFO_EXTENSION));
+    $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif'];
+    if (!in_array($imageFileType, $allowedExtensions)) {
+        die("Invalid file type. Only JPG, JPEG, PNG, and GIF files are allowed.");
     }
 
     // Move the uploaded file to the desired directory
@@ -39,10 +48,10 @@ if (isset($_FILES['courtPhoto']) && $_FILES['courtPhoto']['error'] === UPLOAD_ER
         }
         $stmt->close();
     } else {
-        echo "Error moving uploaded file.";
+        echo "Error moving uploaded file. Check directory permissions.";
     }
 } else {
-    echo "No file uploaded or there was an error during upload.";
+    echo "No file uploaded or there was an error during upload. Error code: " . $_FILES['courtPhoto']['error'];
 }
 
 mysqli_close($con);
