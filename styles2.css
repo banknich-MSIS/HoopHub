@@ -2437,7 +2437,7 @@ nav ul li a img {
   transform: scale(1.05);
 }
 
-/*///////////////////// Add Court Page//////////////////////////////////////// */
+/*///////////////////// Add Court Page //////////////////////////////////////// */
 
 .form-section {
   background-color: var(--background-color);
@@ -2455,52 +2455,62 @@ nav ul li a img {
 .add-h2 {
   text-align: center;
   color: var(--text-primary);
+  margin-bottom: 20px; /* Add space below the heading */
+}
+
+.form-wrapper {
+  width: 100%; /* Ensure the form wrapper takes full width */
 }
 
 .form-field {
-  width: 96%;
+  width: 100%; /* Ensure fields take full width */
+  margin-bottom: 20px; /* Consistent spacing between fields */
   color: var(--text-primary);
 }
 
 .form-field label {
-  display: block;
-  margin-bottom: 5px;
+  display: flex; /* Use flexbox to align label and asterisk */
+  align-items: center; /* Vertically center label and asterisk */
   font-weight: bold;
+  margin-bottom: 8px; /* Space between label and input */
 }
 
-.add-select {
-  border: 1px solid var(--accent-color);
-  border-radius: 4px;
+.form-field label span[style*="color:red"] {
+  margin-left: 4px; /* Slight space between text and asterisk */
 }
 
+.add-select,
 .form-field input[type="text"],
 .form-field input[type="number"],
 .form-field input[type="checkbox"] {
-  width: 100%; /* Ensures input takes full width */
+  width: 100%; /* Full width for inputs */
   padding: 10px;
-  margin-top: 1%;
-  margin-bottom: 2%;
-  font-size: 1rem; /* Changed from 16px to rem for responsiveness */
+  font-size: 1rem; /* Responsive font size */
   border: 1px solid var(--accent-color);
   border-radius: 5px;
+  box-sizing: border-box; /* Include padding and border in width */
 }
 
 .form-field input[type="checkbox"] {
   width: auto; /* Checkboxes should not take full width */
+  margin-right: 8px; /* Space between checkbox and label */
 }
 
 .cta-button {
+  display: block; /* Make button a block element */
+  width: 100%; /* Full width button */
   background-color: var(--accent-color);
-  color: white;
+  color: var(--text-light);
   padding: 10px 20px;
   border: none;
   border-radius: 5px;
   cursor: pointer;
   font-size: 1rem;
+  margin-top: 20px; /* Space above the button */
 }
 
 .cta-button:hover {
-  background-color: #218838;
+  background-color: #802705;
 }
 
 #success-message {
@@ -2508,7 +2518,7 @@ nav ul li a img {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: 1.5rem; /* Changed from 24px to rem for responsiveness */
+  font-size: 1.5rem;
   font-weight: bold;
   color: green;
   background: white;
@@ -2517,6 +2527,40 @@ nav ul li a img {
   border-radius: 10px;
   text-align: center;
 }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .form-section {
+    max-width: 95%; /* Increase width on smaller screens */
+    margin: 10% auto; /* Adjust margin for smaller screens */
+  }
+
+  .form-field {
+    margin-bottom: 15px; /* Reduce spacing on smaller screens */
+  }
+
+  .cta-button {
+    font-size: 0.9rem; /* Slightly smaller font on smaller screens */
+  }
+}
+
+@media (max-width: 480px) {
+  .form-section {
+    padding: 15px; /* Reduce padding on very small screens */
+  }
+
+  .form-field label {
+    font-size: 0.9rem; /* Smaller font for labels */
+  }
+
+  .add-select,
+  .form-field input[type="text"],
+  .form-field input[type="number"] {
+    font-size: 0.9rem; /* Smaller font for inputs */
+  }
+}
+
+/*///////////////////// Existing Styles //////////////////////////////////////// */
 
 .add-stats-form-container {
   max-width: 90%; /* Changed from 600px to percentage for responsiveness */
