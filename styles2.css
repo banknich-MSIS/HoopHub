@@ -2452,23 +2452,12 @@ nav ul li a img {
   background-color: var(--primary-color);
 }
 
-.add-select {
-  border: 1px solid var(--accent-color);
-  border-radius: 8px;
-}
-
-.add-input {
-  border: 1px solid var(--accent-color);
-  border-radius: 8px;
-}
-
 .add-h2 {
   text-align: center;
   color: var(--text-primary);
 }
 
 .form-field {
-  margin-bottom: 2%;
   width: 96%;
   color: var(--text-primary);
 }
@@ -2484,14 +2473,16 @@ nav ul li a img {
 .form-field input[type="checkbox"] {
   width: 100%; /* Ensures input takes full width */
   padding: 10px;
-  margin-top: 5px;
+  margin-top: 3%;
   font-size: 1rem; /* Changed from 16px to rem for responsiveness */
-  border: 1px solid #ccc;
+  border: 1px solid var(--accent-color);
   border-radius: 5px;
 }
 
 .form-field input[type="checkbox"] {
   width: auto; /* Checkboxes should not take full width */
+  border: 1px solid var(--accent-color);
+  border-radius: 4px;
 }
 
 .cta-button {
