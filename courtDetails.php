@@ -414,9 +414,19 @@ mysqli_close($con);
 
                 const compressedFile = await imageCompression(file, options);
 
+                // Convert the compressed Blob to a File object
+                const compressedFileObject = new File([compressedFile], file.name, {
+                    type: compressedFile.type,
+                    lastModified: Date.now(),
+                });
+
+                // Debugging: Log the compressed file
+                console.log('Compressed file:', compressedFile);
+                console.log('Is compressedFile a File object?', compressedFile instanceof File);
+
                 // Replace the original file with the compressed one
                 const dataTransfer = new DataTransfer();
-                dataTransfer.items.add(compressedFile);
+                dataTransfer.items.add(compressedFileObject);
                 fileInput.files = dataTransfer.files;
 
                 // Submit the form
