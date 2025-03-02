@@ -2,6 +2,7 @@
 session_start();
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
+$_SESSION['last_page'] = $_SERVER['REQUEST_URI']; // Store the current page URL
 
 
 // Debugging
