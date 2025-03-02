@@ -2452,6 +2452,9 @@ nav ul li a img {
   background-color: var(--primary-color);
 }
 
+.form-wrapper {
+}
+
 .form-field {
   margin-bottom: 15px; /* Space between form fields */
 }
