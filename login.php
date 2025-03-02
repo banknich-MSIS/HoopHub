@@ -22,8 +22,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
         if ($result->num_rows > 0) {
             $user = $result->fetch_assoc();
             if (password_verify($userPassword, $user['userPassword'])) {
-                $_SESSION['user'] = array('userID' => $user['userID'], 'userTypeID' => $user['userTypeID']); // Set nested userID
-                header("Location: home.php");
+                // Set session variables
+                $_SESSION['user'] = array('userID' => $user['userID'], 'userTypeID' => $user['userTypeID']);
+
+                // Redirect to the last visited page or home.php
+                if (isset($_SESSION['last_page'])) {
+                    $redirect_url = $_SESSION['last_page'];
+                    unset($_SESSION['last_page']); // Clear the last page after use
+                    header("Location: $redirect_url");
+                } else {
+                    header("Location: home.php");
+                }
                 exit();
             } else {
                 $error = "Incorrect password.";
