@@ -169,7 +169,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <!-- Main content area: Form for adding a court -->
     <main class="main-content-add-court">
         <section class="form-section">
-            <h2>Add a Basketball Court</h2>
+            <h2 class="add-court-h2">Add a Basketball Court</h2>
             <div class="form-wrapper">
                 <form method="post" action="addCourt.php">
                     <!-- Address Fields -->

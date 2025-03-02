@@ -2452,6 +2452,11 @@ nav ul li a img {
   background-color: var(--primary-color);
 }
 
+.add-court-h2 {
+  text-align: center;
+  color: var(--text-primary);
+}
+
 .form-wrapper {
 }
 
