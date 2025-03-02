@@ -290,6 +290,15 @@ footer {
   padding: 10px;
 }
 
+.see-court-button {
+  background-color: var(--accent-color);
+  border: 1pn solid var(--primary-color);
+  border-radius: 10px;
+  margin: 1% auto;
+  padding: 2%;
+  font-size: 1rem;
+}
+
 .court-details-container-home {
   display: flex;
   flex-direction: row;
