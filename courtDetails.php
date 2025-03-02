@@ -21,7 +21,7 @@ $courtID = isset($_GET['courtID']) ? intval($_GET['courtID']) : 0;
 // Fetch court details based on courtID
 $sql = "
     SELECT c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address,
-           c.surfaceType, c.indoorOutdoor, c.rimSize, c.courtSize, c.lightingAvailable, c.courtCondition,
+           c.surfaceType, c.indoorOutdoor, c.courtCount, c.courtSize, c.lightingAvailable, c.courtCondition,
            c.profilePicture
     FROM Court c
     JOIN Address a ON c.addressID = a.addressID
@@ -161,7 +161,7 @@ mysqli_close($con);
                         $details[] = ($court['indoorOutdoor'] === 'indoor') ? 'Indoors' : 'Outdoors';
                         $courtSize = ($court['courtSize'] === 'full') ? 'Full Court' : (($court['courtSize'] === 'half') ? 'Half Court' : $court['courtSize']);
                         $surfaceType = ($court['surfaceType'] === 'wooden') ? 'Wood Floors' : $court['courtCondition'];
-                        $details[] = $courtSize . " - " . $surfaceType;
+                        $details[] = $courtSize . " - " . $surfaceType . " - " . $court['courtCount'] . " Courts";
                         if ($court['indoorOutdoor'] === 'outdoor' && !empty($court['lightingAvailable'])) {
                             $details[] = "Lighting Available";
                         }

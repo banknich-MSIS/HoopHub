@@ -21,7 +21,7 @@ $courtID = $courtOfTheWeek['courtID'];
 // Fetch court details based on courtID
 $sql = "
     SELECT c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address,
-           c.surfaceType, c.indoorOutdoor, c.rimSize, c.courtSize, c.lightingAvailable, c.courtCondition
+           c.surfaceType, c.indoorOutdoor, c.courtCount, c.courtSize, c.lightingAvailable, c.courtCondition
     FROM Court c
     JOIN Address a ON c.addressID = a.addressID
     WHERE c.courtID = $courtID;
