@@ -291,13 +291,18 @@ footer {
 }
 
 .court-details-container-home {
-  width: 45%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 80%;
+  gap: 10%;
+  margin: 3% auto;
 }
 
 .home-section3-header {
   text-align: center;
   margin: 2% auto;
-  padding: 3%;
 }
 
 .court-image-column {
