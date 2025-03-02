@@ -1,7 +1,4 @@
 <?php
-ini_set('upload_max_filesize', '20M');
-ini_set('post_max_size', '20M');
-ini_set('memory_limit', '256M');
 session_start();
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
@@ -23,20 +20,13 @@ $courtID = isset($_POST['courtID']) ? intval($_POST['courtID']) : 0;
 // Check if a file was uploaded
 if (isset($_FILES['courtPhoto']) && $_FILES['courtPhoto']['error'] === UPLOAD_ERR_OK) {
     $uploadDir = 'Images/Courts/';
-    $uploadFile = $uploadDir . basename($_FILES['courtPhoto']['name']);
+    $uploadFile = $uploadDir . uniqid() . '_' . basename($_FILES['courtPhoto']['name']);
 
     // Ensure the upload directory exists
     if (!is_dir($uploadDir)) {
         if (!mkdir($uploadDir, 0755, true)) {
             die("Failed to create upload directory.");
         }
-    }
-
-    // Check if the file is an image
-    $imageFileType = strtolower(pathinfo($uploadFile, PATHINFO_EXTENSION));
-    $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif'];
-    if (!in_array($imageFileType, $allowedExtensions)) {
-        die("Invalid file type. Only JPG, JPEG, PNG, and GIF files are allowed.");
     }
 
     // Move the uploaded file to the desired directory

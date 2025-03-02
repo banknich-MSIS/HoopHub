@@ -96,6 +96,7 @@ mysqli_close($con);
     <link href="styles2.css" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/browser-image-compression/dist/browser-image-compression.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 
@@ -208,18 +209,13 @@ mysqli_close($con);
             </div>
 
             <!-- Edit Photo Popup -->
-            <div id="editPhotoPopup" class="popup">
-                <div class="popup-content">
-                    <span class="close-court-details" onclick="closeEditPhotoPopup()">&times;</span>
-                    <h2>Edit Court Photo</h2>
-                    <form id="editPhotoForm" method="POST" enctype="multipart/form-data" action="addCourtPhoto.php">
-                        <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
-                        <label for="courtPhoto">Upload New Photo:</label>
-                        <input type="file" id="courtPhoto" name="courtPhoto" accept="image/*" required>
-                        <button type="submit" class="upload-button-court-details">Upload</button>
-                    </form>
-                </div>
-            </div>
+            <form id="editPhotoForm" method="POST" enctype="multipart/form-data" action="addCourtPhoto.php">
+                <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
+                <label for="courtPhoto">Upload New Photo:</label>
+                <input type="file" id="courtPhoto" name="courtPhoto" accept="image/*" required>
+                <span id="fileError" style="color: red;"></span>
+                <button type="submit" class="upload-button-court-details">Upload</button>
+            </form>
 
             <!-- Reviews Section -->
             <section class="reviews-section">
@@ -385,30 +381,50 @@ mysqli_close($con);
             document.getElementById("editPhotoPopup").style.display = "none";
         }
 
-        document.getElementById("editPhotoForm").addEventListener("submit", function(event) {
+        document.getElementById('editPhotoForm').addEventListener('submit', async function(event) {
             event.preventDefault(); // Prevent the form from submitting traditionally
 
-            var formData = new FormData(this);
+            const fileInput = document.getElementById('courtPhoto');
+            const fileError = document.getElementById('fileError');
+            const maxSizeMB = 2; // Maximum file size in MB
+            const maxWidthOrHeight = 1024; // Maximum width or height in pixels
 
-            fetch('addCourtPhoto.php', {
-                    method: 'POST',
-                    body: formData
-                })
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error("Network response was not ok: " + response.statusText);
-                    }
-                    return response.text();
-                })
-                .then(data => {
-                    console.log("Response:", data); // Log the response
-                    alert(data); // Show success or error message
-                    location.reload(); // Reload the page to update the photo
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                    alert("An error occurred. Please try again. Details: " + error.message);
-                });
+            if (fileInput.files.length === 0) {
+                fileError.textContent = 'Please select a file.';
+                return;
+            }
+
+            const file = fileInput.files[0];
+
+            // Check if the file is already within the size limit
+            if (file.size <= maxSizeMB * 1024 * 1024) {
+                // File is small enough, submit the form
+                event.target.submit();
+                return;
+            }
+
+            // Compress the image
+            try {
+                const options = {
+                    maxSizeMB: maxSizeMB,
+                    maxWidthOrHeight: maxWidthOrHeight,
+                    useWebWorker: true, // Use a web worker for better performance
+                    fileType: 'image/jpeg', // Output format
+                };
+
+                const compressedFile = await imageCompression(file, options);
+
+                // Replace the original file with the compressed one
+                const dataTransfer = new DataTransfer();
+                dataTransfer.items.add(compressedFile);
+                fileInput.files = dataTransfer.files;
+
+                // Submit the form
+                event.target.submit();
+            } catch (error) {
+                fileError.textContent = 'Error compressing image. Please try again.';
+                console.error('Compression error:', error);
+            }
         });
 
         function openPlayerPopup() {
