@@ -212,7 +212,7 @@ mysqli_close($con);
                 <div class="popup-content">
                     <span class="close-court-details" onclick="closeEditPhotoPopup()">&times;</span>
                     <h2>Edit Court Photo</h2>
-                    <form id="editPhotoForm" method="POST" enctype="multipart/form-data">
+                    <form id="editPhotoForm" method="POST" enctype="multipart/form-data" action="addCourtPhoto.php">
                         <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
                         <label for="courtPhoto">Upload New Photo:</label>
                         <input type="file" id="courtPhoto" name="courtPhoto" accept="image/*" required>
@@ -220,32 +220,31 @@ mysqli_close($con);
                     </form>
                 </div>
             </div>
-        </div>
 
-        <!-- Reviews Section -->
-        <section class="reviews-section">
-            <!-- Buttons for adding a review and viewing all reviews -->
-            <div class="review-buttons">
-                <a href="<?php echo isset($_SESSION['userID']) ? 'leaveReview.php?courtID=' . $courtID : 'login.php'; ?>" class="review-btn">
-                    <i class="fas fa-plus"></i> Add a Review
-                </a>
-                <a href="allReviews.php?courtID=<?php echo $courtID; ?>" class="review-btn">View All Reviews</a>
-            </div>
+            <!-- Reviews Section -->
+            <section class="reviews-section">
+                <!-- Buttons for adding a review and viewing all reviews -->
+                <div class="review-buttons">
+                    <a href="<?php echo isset($_SESSION['userID']) ? 'leaveReview.php?courtID=' . $courtID : 'login.php'; ?>" class="review-btn">
+                        <i class="fas fa-plus"></i> Add a Review
+                    </a>
+                    <a href="allReviews.php?courtID=<?php echo $courtID; ?>" class="review-btn">View All Reviews</a>
+                </div>
 
-            <div class="reviews-container">
-                <?php if (count($reviews) > 0): ?>
-                    <?php foreach (array_slice($reviews, 0, 3) as $review): ?>
-                        <div class="review-box">
-                            <p><strong><?php echo htmlspecialchars($review['firstName']) . ' ' . htmlspecialchars($review['lastName']); ?></strong> -
-                                <?php echo htmlspecialchars($review['rating']); ?>/5</p>
-                            <p class="review-text"><?php echo nl2br(htmlspecialchars($review['description'])); ?></p>
-                        </div>
-                    <?php endforeach; ?>
-                <?php else: ?>
-                    <h2 class="no-reviews">No reviews currently</h2>
-                <?php endif; ?>
-            </div>
-        </section>
+                <div class="reviews-container">
+                    <?php if (count($reviews) > 0): ?>
+                        <?php foreach (array_slice($reviews, 0, 3) as $review): ?>
+                            <div class="review-box">
+                                <p><strong><?php echo htmlspecialchars($review['firstName']) . ' ' . htmlspecialchars($review['lastName']); ?></strong> -
+                                    <?php echo htmlspecialchars($review['rating']); ?>/5</p>
+                                <p class="review-text"><?php echo nl2br(htmlspecialchars($review['description'])); ?></p>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <h2 class="no-reviews">No reviews currently</h2>
+                    <?php endif; ?>
+                </div>
+            </section>
     </main>
 
     <footer>
@@ -391,7 +390,7 @@ mysqli_close($con);
 
             var formData = new FormData(this);
 
-            fetch('uploadCourtPhoto.php', {
+            fetch('addCourtPhoto.php', {
                     method: 'POST',
                     body: formData
                 })
