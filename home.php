@@ -16,6 +16,7 @@ $sql = "SELECT c.* FROM Court c
         WHERE CURDATE() BETWEEN cotw.startDate AND cotw.endDate";
 $result = mysqli_query($con, $sql);
 $courtOfTheWeek = mysqli_fetch_assoc($result);
+$courtID = $courtOfTheWeek['courtID'];
 
 // Fetch court details based on courtID
 $sql = "
