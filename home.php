@@ -156,7 +156,7 @@ $reviewCount = $avgReviewData['reviewCount'];
                             $details[] = ($courtOfTheWeek['indoorOutdoor'] === 'indoor') ? 'Indoors' : 'Outdoors';
                             $courtOfTheWeekSize = ($courtOfTheWeek['courtSize'] === 'full') ? 'Full Court' : (($courtOfTheWeek['courtSize'] === 'half') ? 'Half Court' : $courtOfTheWeek['courtSize']);
                             $surfaceType = ($courtOfTheWeek['surfaceType'] === 'wooden') ? 'Wood Floors' : $courtOfTheWeek['courtCondition'];
-                            $details[] = $courtOfTheWeekSize . " - " . $surfaceType;
+                            $details[] = $courtOfTheWeekSize . " - " . $surfaceType . " - " . $court["courtCount"] . " Courts";
                             if ($courtOfTheWeek['indoorOutdoor'] === 'outdoor' && !empty($courtOfTheWeek['lightingAvailable'])) {
                                 $details[] = "Lighting Available";
                             }
