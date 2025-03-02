@@ -11,7 +11,7 @@ echo "</pre>";
 
 if (isset($_SESSION['user']['userID'])) {
     echo "User ID: " . $_SESSION['user']['userID'];
-    echo "User Type: " . $_SESSION['user']['userType'];
+    echo "User Type: " . $_SESSION['user']['userTypeID'];
 } else {
     echo "User is not logged in.";
 }
