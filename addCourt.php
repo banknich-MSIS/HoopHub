@@ -192,6 +192,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             title="Enter only letters and spaces.">
                     </div>
 
+                    <div class="form-field">
+                        <label for="zip">ZIP Code<span style="color:red">*</span></label>
+                        <input type="text" class="add-input" name="zip" id="zip" required
+                            pattern="\d{5}(-\d{4})?"
+                            title="Enter a 5-digit ZIP or 5+4 digits (e.g., 12345 or 12345-6789).">
+                    </div>
+
                     <!-- Last 6 inputs in a 2-column grid -->
                     <div class="grid-container">
                         <div class="form-field">
