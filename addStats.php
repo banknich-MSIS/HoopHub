@@ -51,7 +51,7 @@ mysqli_close($con);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Court</title>
+    <title>Add Stats</title>
     <link rel="icon" type="image/x-icon" href="Images\Icons\hoopHubBallLogo.svg">
     <link href="styles2.css" rel="stylesheet">
 </head>
@@ -100,12 +100,12 @@ mysqli_close($con);
         </nav>
     </header>
 
-    <!-- Main content area: Form for adding a court -->
+
     <main class="main-content-add">
         <section class="form-section">
-            <h2 class="add-h2">Add a Basketball Court</h2>
+            <h2 class="add-h2">Add Stats</h2>
             <div class="form-wrapper">
-                <form method="post" action="addCourt.php">
+                <form method="post" action="addPlayerStats.php">
                     <!-- Player Stats Section -->
                     <div class="grid-container">
                         <div class="form-field">
