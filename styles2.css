@@ -878,7 +878,6 @@ nav ul li a img {
 
 .court-details-column-right {
   flex-direction: column;
-  min-width: 300px;
   display: flex;
   justify-content: center;
   align-items: center;
