@@ -1626,18 +1626,7 @@ nav ul li a img {
   gap: 5%;
   justify-content: center;
 }
-@media (max-width: 768px) {
-  .check-btn {
-    background-color: var(--accent-color);
-    color: white;
-    border: none;
-    padding: 3%;
-    border-radius: 5px;
-    cursor: pointer;
-    width: 35vw;
-    font-size: 3.5vw;
-  }
-}
+
 .check-btn {
   background-color: var(--accent-color);
   color: white;
@@ -1650,6 +1639,18 @@ nav ul li a img {
   font-size: 1.5vw; /* Responsive font size */
 }
 
+@media (max-width: 768px) {
+  .check-btn {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 3%;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 35vw;
+    font-size: 3.5vw;
+  }
+}
 .see-more-button {
   display: inline-block;
   margin-top: 5%;
