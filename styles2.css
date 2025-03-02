@@ -291,11 +291,12 @@ footer {
 }
 
 .see-court-button {
-  background-color: var(--accent-color);
+  background-color: var(--primary-color);
   border: 1pn solid var(--primary-color);
-  border-radius: 10px;
+  border-radius: 6px;
   margin: 1% auto;
-  padding: 2%;
+  color: var(--text-light);
+  padding: 2% 12%;
   font-size: 1rem;
 }
 
