@@ -100,7 +100,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         echo '<script>
                 setTimeout(function() {
                     window.location.href = "courtSearch.php";
-                }, 1000);
+                }, 5000);
               </script>';
     } else {
         // Display errors if any validations failed.
