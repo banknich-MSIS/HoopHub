@@ -252,7 +252,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             <label for="court-count">Number of Courts<span style="color:red">*</span></label>
                             <input type="text" class="add-input" name="court-count" id="court-count" required
                                 pattern="^\d+(\.5)?$"
-                                title="Please enter a whole number (e.g., 1) or a number ending with .5 (e.g.,).">
+                                title="Please enter a whole number (e.g., 1) or a number ending with .5 (e.g., 1.5)."
+                                placeholder="e.g., 1, 1.5, 2">
                         </div>
                     </div>
 
