@@ -199,6 +199,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             title="Enter a 5-digit ZIP or 5+4 digits (e.g., 12345 or 12345-6789).">
                     </div>
 
+                    <div class="form-field">
+                        <label for="courtName">Court Name<span style="color:red">*</span></label>
+                        <input type="text" class="add-input" name="courtName" id="courtName" required
+                            pattern="[A-Za-z0-9\s\.\-&,]+"
+                            title="Enter a valid court name.">
+                    </div>
+
                     <!-- Last 6 inputs in a 2-column grid -->
                     <div class="grid-container">
                         <div class="form-field">
