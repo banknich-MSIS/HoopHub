@@ -9,13 +9,6 @@ echo "<pre>Session in courtDetails: ";
 print_r($_SESSION);
 echo "</pre>";
 
-if (isset($_SESSION['user']['userID'])) {
-    echo "User ID: " . $_SESSION['user']['userID'];
-    echo "User Type: " . $_SESSION['user']['userTypeID'];
-} else {
-    echo "User is not logged in.";
-}
-
 // Database connection
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
 if (!$con) {
