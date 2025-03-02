@@ -14,7 +14,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
         $error = "Invalid email format.";
     } else {
         // Fetch user from database
-        $stmt = $conn->prepare("SELECT userID, userPassword FROM User WHERE email = ?");
+        $stmt = $conn->prepare("SELECT userID, userPassword, userTypeID FROM User WHERE email = ?");
         $stmt->bind_param("s", $email);
         $stmt->execute();
         $result = $stmt->get_result();
