@@ -134,6 +134,12 @@ mysqli_close($con);
                                 <th>Blocks</th>
                                 <th>Turnovers</th>
                                 <th>Minutes Played</th>
+                                <th>FG Attempts</th>
+                                <th>FG Made</th>
+                                <th>3P Attempts</th>
+                                <th>3P Made</th>
+                                <th>FT Attempts</th>
+                                <th>FT Made</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -147,6 +153,12 @@ mysqli_close($con);
                                     <td><?php echo htmlspecialchars($stat['blocks']); ?></td>
                                     <td><?php echo htmlspecialchars($stat['turnovers']); ?></td>
                                     <td><?php echo htmlspecialchars($stat['minutesPlayed']); ?></td>
+                                    <td><?php echo htmlspecialchars($stat['fieldGoalAttempts']); ?></td>
+                                    <td><?php echo htmlspecialchars($stat['fieldGoalsMade']); ?></td>
+                                    <td><?php echo htmlspecialchars($stat['threePointAttempts']); ?></td>
+                                    <td><?php echo htmlspecialchars($stat['threePointsMade']); ?></td>
+                                    <td><?php echo htmlspecialchars($stat['freeThrowAttempts']); ?></td>
+                                    <td><?php echo htmlspecialchars($stat['freeThrowsMade']); ?></td>
                                 </tr>
                             <?php endforeach; ?>
                         </tbody>
@@ -184,8 +196,52 @@ mysqli_close($con);
                             <label for="rebounds">Rebounds:</label>
                             <input type="number" name="rebounds" id="rebounds" min="0">
                         </div>
-                        <!-- Add other stats fields similarly -->
+                        <div class="form-field">
+                            <label for="assists">Assists:</label>
+                            <input type="number" name="assists" id="assists" min="0">
+                        </div>
+                        <div class="form-field">
+                            <label for="steals">Steals:</label>
+                            <input type="number" name="steals" id="steals" min="0">
+                        </div>
+                        <div class="form-field">
+                            <label for="blocks">Blocks:</label>
+                            <input type="number" name="blocks" id="blocks" min="0">
+                        </div>
+                        <div class="form-field">
+                            <label for="turnovers">Turnovers:</label>
+                            <input type="number" name="turnovers" id="turnovers" min="0">
+                        </div>
+                        <div class="form-field">
+                            <label for="minutesPlayed">Minutes Played:</label>
+                            <input type="number" name="minutesPlayed" id="minutesPlayed" min="0">
+                        </div>
+                        <div class="form-field">
+                            <label for="fieldGoalAttempts">Field Goal Attempts:</label>
+                            <input type="number" name="fieldGoalAttempts" id="fieldGoalAttempts" min="0">
+                        </div>
+                        <div class="form-field">
+                            <label for="fieldGoalsMade">Field Goals Made:</label>
+                            <input type="number" name="fieldGoalsMade" id="fieldGoalsMade" min="0">
+                        </div>
+                        <div class="form-field">
+                            <label for="threePointAttempts">3-Point Attempts:</label>
+                            <input type="number" name="threePointAttempts" id="threePointAttempts" min="0">
+                        </div>
+                        <div class="form-field">
+                            <label for="threePointsMade">3-Points Made:</label>
+                            <input type="number" name="threePointsMade" id="threePointsMade" min="0">
+                        </div>
+                        <div class="form-field">
+                            <label for="freeThrowAttempts">Free Throw Attempts:</label>
+                            <input type="number" name="freeThrowAttempts" id="freeThrowAttempts" min="0">
+                        </div>
+                        <div class="form-field">
+                            <label for="freeThrowsMade">Free Throws Made:</label>
+                            <input type="number" name="freeThrowsMade" id="freeThrowsMade" min="0">
+                        </div>
 
+                        <!-- Submit Button -->
                         <div class="form-field">
                             <input type="submit" name="addPlayerStats" value="Add Stats" class="cta-button">
                         </div>

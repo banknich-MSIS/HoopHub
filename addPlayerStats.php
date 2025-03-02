@@ -18,9 +18,9 @@ if (!$con) {
 }
 
 // Handle adding player stats
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["addPlayerStats"])) {
-    $gameID = $_POST['gameID'];
-    $userID = $_POST['userID'];
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["addStats"])) {
+    // Collect form data
+    $gameType = $_POST['gameType'];
     $points = $_POST['points'] ?? 0;
     $rebounds = $_POST['rebounds'] ?? 0;
     $assists = $_POST['assists'] ?? 0;
@@ -28,17 +28,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["addPlayerStats"])) {
     $blocks = $_POST['blocks'] ?? 0;
     $turnovers = $_POST['turnovers'] ?? 0;
     $minutesPlayed = $_POST['minutesPlayed'] ?? 0;
+    $fieldGoalAttempts = $_POST['fieldGoalAttempts'] ?? 0;
+    $fieldGoalsMade = $_POST['fieldGoalsMade'] ?? 0;
+    $threePointAttempts = $_POST['threePointAttempts'] ?? 0;
+    $threePointsMade = $_POST['threePointsMade'] ?? 0;
+    $freeThrowAttempts = $_POST['freeThrowAttempts'] ?? 0;
+    $freeThrowsMade = $_POST['freeThrowsMade'] ?? 0;
 
-    // Insert stats into PlayerStat table
-    $insertStatsSql = "INSERT INTO PlayerStat (gameID, userID, points, rebounds, assists, steals, blocks, turnovers, minutesPlayed)
-                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
-    $stmt = mysqli_prepare($con, $insertStatsSql);
-    mysqli_stmt_bind_param($stmt, "iiiiiiiii", $gameID, $userID, $points, $rebounds, $assists, $steals, $blocks, $turnovers, $minutesPlayed);
+    // Insert the new game stats into the PlayerStat table
+    $insertSql = "INSERT INTO PlayerStat (userID, gameType, points, rebounds, assists, steals, blocks, turnovers, minutesPlayed, fieldGoalAttempts, fieldGoalsMade, threePointAttempts, threePointsMade, freeThrowAttempts, freeThrowsMade)
+                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+    $stmt = mysqli_prepare($con, $insertSql);
+    mysqli_stmt_bind_param($stmt, "isiiiiiiiiiiiii", $loggedInUserID, $gameType, $points, $rebounds, $assists, $steals, $blocks, $turnovers, $minutesPlayed, $fieldGoalAttempts, $fieldGoalsMade, $threePointAttempts, $threePointsMade, $freeThrowAttempts, $freeThrowsMade);
     mysqli_stmt_execute($stmt);
     mysqli_stmt_close($stmt);
 
-    // Redirect back to the game stats page
-    header("Location: gameStats.php?gameID=$gameID");
+    // Redirect back to the profile page after adding stats
+    header("Location: myProfile.php");
     exit();
 }
 

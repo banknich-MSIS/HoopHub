@@ -106,6 +106,18 @@ mysqli_close($con);
             <h2 class="add-h2">Add Stats</h2>
             <div class="form-wrapper">
                 <form method="post" action="addPlayerStats.php">
+                    <!-- Game Type -->
+                    <div class="form-field">
+                        <label for="gameType">Game Type: <span style="color:red">*</span></label>
+                        <select name="gameType" id="gameType" required>
+                            <option value="1v1">1v1</option>
+                            <option value="2v2">2v2</option>
+                            <option value="3v3">3v3</option>
+                            <option value="5v5">5v5</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
                     <!-- Player Stats Section -->
                     <div class="grid-container">
                         <div class="form-field">
@@ -137,6 +149,41 @@ mysqli_close($con);
                             <label for="blocks">Blocks: <span style="color:red">*</span></label>
                             <input type="number" name="blocks" id="blocks" required min="0" class="whole-number-input"
                                 title="Enter the total blocks (e.g., 2). Must be a whole number.">
+                        </div>
+                        <div class="form-field">
+                            <label for="minutesPlayed">Minutes Played: <span style="color:red">*</span></label>
+                            <input type="number" name="minutesPlayed" id="minutesPlayed" required min="0" class="whole-number-input"
+                                title="Enter the total minutes played (e.g., 30). Must be a whole number.">
+                        </div>
+                        <div class="form-field">
+                            <label for="fieldGoalAttempts">Field Goal Attempts: <span style="color:red">*</span></label>
+                            <input type="number" name="fieldGoalAttempts" id="fieldGoalAttempts" required min="0" class="whole-number-input"
+                                title="Enter the total field goal attempts (e.g., 15). Must be a whole number.">
+                        </div>
+                        <div class="form-field">
+                            <label for="fieldGoalsMade">Field Goals Made: <span style="color:red">*</span></label>
+                            <input type="number" name="fieldGoalsMade" id="fieldGoalsMade" required min="0" class="whole-number-input"
+                                title="Enter the total field goals made (e.g., 10). Must be a whole number.">
+                        </div>
+                        <div class="form-field">
+                            <label for="threePointAttempts">3-Point Attempts: <span style="color:red">*</span></label>
+                            <input type="number" name="threePointAttempts" id="threePointAttempts" required min="0" class="whole-number-input"
+                                title="Enter the total 3-point attempts (e.g., 5). Must be a whole number.">
+                        </div>
+                        <div class="form-field">
+                            <label for="threePointsMade">3-Points Made: <span style="color:red">*</span></label>
+                            <input type="number" name="threePointsMade" id="threePointsMade" required min="0" class="whole-number-input"
+                                title="Enter the total 3-points made (e.g., 3). Must be a whole number.">
+                        </div>
+                        <div class="form-field">
+                            <label for="freeThrowAttempts">Free Throw Attempts: <span style="color:red">*</span></label>
+                            <input type="number" name="freeThrowAttempts" id="freeThrowAttempts" required min="0" class="whole-number-input"
+                                title="Enter the total free throw attempts (e.g., 5). Must be a whole number.">
+                        </div>
+                        <div class="form-field">
+                            <label for="freeThrowsMade">Free Throws Made: <span style="color:red">*</span></label>
+                            <input type="number" name="freeThrowsMade" id="freeThrowsMade" required min="0" class="whole-number-input"
+                                title="Enter the total free throws made (e.g., 4). Must be a whole number.">
                         </div>
                     </div>
 
