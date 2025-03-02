@@ -210,13 +210,13 @@ mysqli_close($con);
             <!-- Edit Photo Popup -->
             <div id="editPhotoPopup" class="popup">
                 <div class="popup-content">
-                    <span class="close" onclick="closeEditPhotoPopup()">&times;</span>
+                    <span class="close-court-details" onclick="closeEditPhotoPopup()">&times;</span>
                     <h2>Edit Court Photo</h2>
                     <form id="editPhotoForm" method="POST" enctype="multipart/form-data">
                         <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
                         <label for="courtPhoto">Upload New Photo:</label>
                         <input type="file" id="courtPhoto" name="courtPhoto" accept="image/*" required>
-                        <button type="submit" class="check-btn">Upload</button>
+                        <button type="submit" class="upload-button-court-details">Upload</button>
                     </form>
                 </div>
             </div>
