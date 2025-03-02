@@ -1,4 +1,9 @@
 <?php
+// Enable error reporting for debugging
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
 session_start();
 if (!isset($_SESSION['user'])) {
     header("Location: login.php"); // Redirect to login if not logged in
@@ -17,10 +22,17 @@ if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
 
+// Debugging: Check if the form is being submitted
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    echo "<pre>POST data received:\n";
+    print_r($_POST);
+    echo "</pre>";
+}
+
 // Handle adding player stats
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["addStats"])) {
     // Collect form data
-    $gameType = $_POST['gameType'];
+    $gameType = $_POST['gameType'] ?? '';
     $points = $_POST['points'] ?? 0;
     $rebounds = $_POST['rebounds'] ?? 0;
     $assists = $_POST['assists'] ?? 0;
@@ -35,12 +47,45 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["addStats"])) {
     $freeThrowAttempts = $_POST['freeThrowAttempts'] ?? 0;
     $freeThrowsMade = $_POST['freeThrowsMade'] ?? 0;
 
+    // Debugging: Print collected form data
+    echo "<pre>Collected form data:\n";
+    print_r([
+        'gameType' => $gameType,
+        'points' => $points,
+        'rebounds' => $rebounds,
+        'assists' => $assists,
+        'steals' => $steals,
+        'blocks' => $blocks,
+        'turnovers' => $turnovers,
+        'minutesPlayed' => $minutesPlayed,
+        'fieldGoalAttempts' => $fieldGoalAttempts,
+        'fieldGoalsMade' => $fieldGoalsMade,
+        'threePointAttempts' => $threePointAttempts,
+        'threePointsMade' => $threePointsMade,
+        'freeThrowAttempts' => $freeThrowAttempts,
+        'freeThrowsMade' => $freeThrowsMade,
+    ]);
+    echo "</pre>";
+
     // Insert the new game stats into the PlayerStat table
     $insertSql = "INSERT INTO PlayerStat (userID, gameType, points, rebounds, assists, steals, blocks, turnovers, minutesPlayed, fieldGoalAttempts, fieldGoalsMade, threePointAttempts, threePointsMade, freeThrowAttempts, freeThrowsMade)
                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
     $stmt = mysqli_prepare($con, $insertSql);
+    if (!$stmt) {
+        die("Prepare failed: " . mysqli_error($con));
+    }
+
+    // Bind parameters
     mysqli_stmt_bind_param($stmt, "isiiiiiiiiiiiii", $loggedInUserID, $gameType, $points, $rebounds, $assists, $steals, $blocks, $turnovers, $minutesPlayed, $fieldGoalAttempts, $fieldGoalsMade, $threePointAttempts, $threePointsMade, $freeThrowAttempts, $freeThrowsMade);
-    mysqli_stmt_execute($stmt);
+
+    // Execute the statement
+    if (mysqli_stmt_execute($stmt)) {
+        echo "<p>Stats successfully added!</p>";
+    } else {
+        echo "<p>Error executing statement: " . mysqli_error($con) . "</p>";
+    }
+
+    // Close the statement
     mysqli_stmt_close($stmt);
 
     // Redirect back to the profile page after adding stats
