@@ -142,7 +142,7 @@ $reviewCount = $avgReviewData['reviewCount'];
                 <div class="court-details-column-left-home">
                     <div class="court-info">
                         <h1 class="court-name-home"><?php echo htmlspecialchars($courtOfTheWeek['name']); ?></h1>
-                        <p class="court-address"><?php echo htmlspecialchars($courtOfTheWeek['full_address']); ?></p>
+                        <p class="court-address"><?php echo htmlspecialchars($court['full_address']); ?></p>
 
                         <p class="avgReview">
                             <strong>Average Rating:</strong> <?php echo $avgRating; ?>
