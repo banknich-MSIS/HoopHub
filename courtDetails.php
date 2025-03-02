@@ -221,7 +221,7 @@ mysqli_close($con);
             <section class="reviews-section">
                 <!-- Buttons for adding a review and viewing all reviews -->
                 <div class="review-buttons">
-                    <a href="<?php echo isset($_SESSION['userID']) ? 'leaveReview.php?courtID=' . $courtID : 'login.php'; ?>" class="review-btn">
+                    <a href="<?php echo isset($_SESSION['userID']) ? 'addReview.php?courtID=' . $courtID : 'login.php'; ?>" class="review-btn">
                         <i class="fas fa-plus"></i> Add a Review
                     </a>
                     <a href="allReviews.php?courtID=<?php echo $courtID; ?>" class="review-btn">View All Reviews</a>
