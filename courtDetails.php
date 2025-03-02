@@ -201,7 +201,7 @@ mysqli_close($con);
                     <button type="button" class="check-btn view-players-btn" onclick="openPlayerPopup()">View Players</button>
                 </form>
 
-                <?php if (isset($_SESSION['user']['userType']) && $_SESSION['user']['userType'] === 3): ?>
+                <?php if (isset($_SESSION['user']['userType']) && $_SESSION['user']['userTypeID'] === 3): ?>
                     <!-- Edit Photo Button -->
                     <button type="button" class="check-btn edit-photo-btn" onclick="openEditPhotoPopup()">Edit Photo</button>
                 <?php endif; ?>
