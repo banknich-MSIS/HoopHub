@@ -2452,6 +2452,14 @@ nav ul li a img {
   background-color: var(--primary-color);
 }
 
+.add-select {
+  border: 1px radius var(--accent-color);
+}
+
+.add-input {
+  border: 1px radius var(--accent-color);
+}
+
 .add-h2 {
   text-align: center;
   color: var(--text-primary);

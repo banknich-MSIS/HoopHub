@@ -175,25 +175,25 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <!-- Address Fields -->
                     <div class="form-field">
                         <label for="street">Street Address: <span style="color:red">*</span></label>
-                        <input type="text" name="street" id="street" required
+                        <input type="text" class="add-input" name="street" id="street" required
                             pattern="[A-Za-z0-9\s\.\-#]+"
                             title="Enter a valid street address.">
                     </div>
                     <div class="form-field">
                         <label for="city">City: <span style="color:red">*</span></label>
-                        <input type="text" name="city" id="city" required
+                        <input type="text" class="add-input" name="city" id="city" required
                             pattern="[A-Za-z\s]+"
                             title="Enter only letters and spaces.">
                     </div>
                     <div class="form-field">
                         <label for="state">State: <span style="color:red">*</span></label>
-                        <input type="text" name="state" id="state" required
+                        <input type="text" class="add-input" name="state" id="state" required
                             pattern="[A-Za-z\s]+"
                             title="Enter only letters and spaces.">
                     </div>
                     <div class="form-field">
                         <label for="zip">ZIP Code: <span style="color:red">*</span></label>
-                        <input type="text" name="zip" id="zip" required
+                        <input type="text" class="add-input" name="zip" id="zip" required
                             pattern="\d{5}(-\d{4})?"
                             title="Enter a 5-digit ZIP or 5+4 digits (e.g., 12345 or 12345-6789).">
                     </div>
@@ -201,13 +201,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <!-- Court Fields -->
                     <div class="form-field">
                         <label for="courtName">Court Name: <span style="color:red">*</span></label>
-                        <input type="text" name="courtName" id="courtName" required
+                        <input type="text" class="add-input" name="courtName" id="courtName" required
                             pattern="[A-Za-z0-9\s\.\-&,]+"
                             title="Enter a valid court name.">
                     </div>
                     <div class="form-field">
                         <label for="surfaceType">Surface Type: <span style="color:red">*</span></label>
-                        <select name="surfaceType" id="surfaceType" required>
+                        <select class="add-select" name="surfaceType" id="surfaceType" required>
                             <option value="wooden">Wooden</option>
                             <option value="blacktop">Blacktop</option>
                             <option value="other">Other</option>
@@ -215,21 +215,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     </div>
                     <div class="form-field">
                         <label for="indoorOutdoor">Indoor/Outdoor: <span style="color:red">*</span></label>
-                        <select name="indoorOutdoor" id="indoorOutdoor" required>
+                        <select class="add-select" name="indoorOutdoor" id="indoorOutdoor" required>
                             <option value="indoor">Indoor</option>
                             <option value="outdoor">Outdoor</option>
                         </select>
                     </div>
                     <div class="form-field">
                         <label for="rimSize">Rim Size: <span style="color:red">*</span></label>
-                        <select name="rimSize" id="rimSize" required>
+                        <select class="add-select" name="rimSize" id="rimSize" required>
                             <option value="standard">Standard</option>
                             <option value="non-standard">Non-standard</option>
                         </select>
                     </div>
                     <div class="form-field">
                         <label for="courtSize">Court Size: <span style="color:red">*</span></label>
-                        <select name="courtSize" id="courtSize" required>
+                        <select class="add-select" name="courtSize" id="courtSize" required>
                             <option value="full">Full</option>
                             <option value="half">Half</option>
                             <option value="other">Other</option>
@@ -237,7 +237,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     </div>
                     <div class="form-field">
                         <label for="lightingAvailable">Lighting Available: <span style="color:red">*</span></label>
-                        <select name="lightingAvailable" id="lightingAvailable" required>
+                        <select class="add-select" name="lightingAvailable" id="lightingAvailable" required>
                             <option value="none">None</option>
                             <option value="some">Some</option>
                             <option value="full">Full</option>
@@ -245,7 +245,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     </div>
                     <div class="form-field">
                         <label for="courtCondition">Court Condition:</label>
-                        <input type="text" name="courtCondition" id="courtCondition" placeholder="e.g., Good, Fair, Poor">
+                        <input type="text" class="add-input" name="courtCondition" id="courtCondition" placeholder="e.g., Good, Fair, Poor">
                     </div>
 
                     <div class="form-field">
