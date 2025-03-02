@@ -17,17 +17,20 @@ if (!$con) {
 // Get the courtID from the form
 $courtID = isset($_POST['courtID']) ? intval($_POST['courtID']) : 0;
 
+// Define the upload directory
+$uploadDir = '/u/team44/cgi-pub/Images/Courts/';
+
+// Ensure the upload directory exists
+if (!is_dir($uploadDir)) {
+    if (!mkdir($uploadDir, 0755, true)) {
+        die("Failed to create upload directory.");
+    }
+}
+
 // Check if a file was uploaded
 if (isset($_FILES['courtPhoto']) && $_FILES['courtPhoto']['error'] === UPLOAD_ERR_OK) {
-    $uploadDir = 'Images/Courts/';
+    // Generate a unique filename
     $uploadFile = $uploadDir . uniqid() . '_' . basename($_FILES['courtPhoto']['name']);
-
-    // Ensure the upload directory exists
-    if (!is_dir($uploadDir)) {
-        if (!mkdir($uploadDir, 0755, true)) {
-            die("Failed to create upload directory.");
-        }
-    }
 
     // Move the uploaded file to the desired directory
     if (move_uploaded_file($_FILES['courtPhoto']['tmp_name'], $uploadFile)) {
