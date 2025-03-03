@@ -138,7 +138,7 @@ mysqli_close($con);
                 <li><a href="gameInvite.php">Game Invite</a></li>
                 <li><a href="friendsList.php">Friends List</a></li>
                 <li>
-                    <a href="myProfile.php" onclick="storeCourtID(<?php echo $courtID; ?>)" class="user-account-button">
+                    <a href="myProfile.php" onclick="handleProfileClick(<?php echo $courtID; ?>)" class="user-account-button">
                         <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
                     </a>
                 </li>
@@ -620,6 +620,8 @@ mysqli_close($con);
             }
         });
 
+        /*----------------------- NECCESARY FOR ALL LOGIN/SIGNUP POPUPS  --------------------*/
+
         // Function to open the login popup
         function openLoginPopup() {
             closeSignupPopup(); // Close signup popup if open
@@ -695,6 +697,8 @@ mysqli_close($con);
             return <?php echo isset($_SESSION['user']['userID']) ? 'true' : 'false'; ?>;
         }
 
+        /*----------------------- PAGE SPECIFIC BUTTON HANDLING (requiring login before action)  --------------------*/
+
         // Function to handle "Add Review" button click
         function handleAddReviewClick(courtID) {
             if (!checkLogin()) {
@@ -716,6 +720,23 @@ mysqli_close($con);
             } else {
                 // If logged in, proceed with check-in/check-out
                 submitCheckInOut();
+            }
+        }
+
+        // Function to handle profile link click
+        function handleProfileClick(courtID) {
+            // Store the courtID in localStorage or sessionStorage
+            localStorage.setItem('courtID', courtID); // or sessionStorage.setItem('courtID', courtID);
+
+            // Check if the user is logged in
+            const isLoggedIn = <?php echo isset($_SESSION['user']['userID']) ? 'true' : 'false'; ?>;
+
+            if (!isLoggedIn) {
+                // Show the login popup if the user is not logged in
+                openLoginPopup();
+            } else {
+                // If logged in, redirect to myProfile.php
+                window.location.href = 'myProfile.php';
             }
         }
     </script>
