@@ -297,7 +297,7 @@ mysqli_close($con);
                     <input type="text" name="middleInitial" placeholder="Middle Initial" required>
                     <input type="text" name="lastName" placeholder="Last Name" required>
                     <input type="email" name="email" placeholder="Email" required>
-                    <input type="password" name="password" placeholder="Password" required>
+                    <input type="password" name="password" placeholder="Password" required autocomplete="current-password">
                     <input type="text" name="phoneNumber" placeholder="Phone Number" required>
                     <div class="dob-container">
                         <p>Date of Birth</p>
