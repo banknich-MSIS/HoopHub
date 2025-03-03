@@ -189,6 +189,11 @@ h2.home-text {
     align-items: center; /* Center-align items */
     text-align: center; /* Center-align text */
     margin: 0;
+    height: 35vh;
+  }
+
+  .home-text {
+    font-size: 4.5vw;
   }
 
   .home-intro img {
