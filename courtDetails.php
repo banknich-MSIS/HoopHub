@@ -645,27 +645,37 @@ mysqli_close($con);
         }
 
         // Handle login form submission
-        document.getElementById("loginForm").addEventListener("submit", function(event) {
-            event.preventDefault(); // Prevent form submission
+        document.addEventListener("DOMContentLoaded", function() {
+            // Add event listener for login form
+            const loginForm = document.getElementById("loginForm");
+            if (loginForm) {
+                loginForm.addEventListener("submit", function(event) {
+                    event.preventDefault();
 
-            const formData = new FormData(this);
+                    const formData = new FormData(this);
+                    console.log([...formData.entries()]); // Debugging
 
-            fetch("login.php", {
-                    method: "POST",
-                    body: formData,
-                })
-                .then((response) => response.json())
-                .then((data) => {
-                    if (data.success) {
-                        window.location.href = data.redirect; // Redirect on success
-                    } else {
-                        alert(data.error); // Show error message
-                    }
-                })
-                .catch((error) => {
-                    console.error("Error:", error);
-                    alert("An error occurred. Please try again.");
+                    fetch("login.php", {
+                            method: "POST",
+                            body: formData,
+                        })
+                        .then((response) => response.json())
+                        .then((data) => {
+                            console.log(data); // Debugging
+                            if (data.success) {
+                                window.location.href = data.redirect;
+                            } else {
+                                alert(data.error);
+                            }
+                        })
+                        .catch((error) => {
+                            console.error("Error:", error);
+                            alert("An error occurred. Please try again.");
+                        });
                 });
+            } else {
+                console.error("Login form not found!");
+            }
         });
 
         // Handle signup form submission
