@@ -364,6 +364,7 @@ h2.home-text {
     font-size: min(5vw, 2rem);
     white-space: nowrap;
     width: 100%;
+    margin-top: 0;
   }
   .court-info p {
     font-size: min(5vw, 1rem);
