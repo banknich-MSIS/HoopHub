@@ -220,41 +220,42 @@ mysqli_close($con);
                 <span id="fileError" style="color: red;"></span>
                 <button type="submit" class="upload-button-court-details">Upload</button>
             </form>
-            <!-- Reviews Section -->
-            <section class="reviews-section">
-                <!-- Buttons for adding a review and viewing all reviews -->
-                <div class="review-buttons">
-                    <?php
-                    $isLoggedIn = isset($_SESSION['user']['userID']);
-                    echo "<pre>Is Logged In: " . ($isLoggedIn ? 'Yes' : 'No') . "</pre>";
-                    ?>
-                    <a href="#" class="review-btn">
-                        <i class="fas fa-plus"></i> Add a Review
-                    </a>
-                    <a href="allReviews.php?courtID=<?php echo $courtID; ?>" class="review-btn">View All Reviews</a>
+        </div>
+        <!-- Reviews Section -->
+        <section class="reviews-section">
+            <!-- Buttons for adding a review and viewing all reviews -->
+            <div class="review-buttons">
+                <?php
+                $isLoggedIn = isset($_SESSION['user']['userID']);
+                echo "<pre>Is Logged In: " . ($isLoggedIn ? 'Yes' : 'No') . "</pre>";
+                ?>
+                <a href="#" class="review-btn">
+                    <i class="fas fa-plus"></i> Add a Review
+                </a>
+                <a href="allReviews.php?courtID=<?php echo $courtID; ?>" class="review-btn">View All Reviews</a>
+            </div>
+            <div class="reviews-container">
+                <?php if (count($reviews) > 0): ?>
+                    <?php foreach (array_slice($reviews, 0, 3) as $review): ?>
+                        <div class="review-box">
+                            <p><strong><?php echo htmlspecialchars($review['firstName']) . ' ' . htmlspecialchars($review['lastName']); ?></strong> -
+                                <?php echo htmlspecialchars($review['rating']); ?>/5</p>
+                            <p class="review-text"><?php echo nl2br(htmlspecialchars($review['description'])); ?></p>
+                        </div>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <h2 class="no-reviews">No reviews currently</h2>
+                <?php endif; ?>
+            </div>
+            <!-- Already Reviewed Popup -->
+            <div id="alreadyReviewedPopup" class="popup">
+                <div class="popup-content">
+                    <span class="close" onclick="closeAlreadyReviewedPopup()">&times;</span>
+                    <h2>Review Already Exists</h2>
+                    <p>You have already submitted a review for this court.</p>
                 </div>
-                <div class="reviews-container">
-                    <?php if (count($reviews) > 0): ?>
-                        <?php foreach (array_slice($reviews, 0, 3) as $review): ?>
-                            <div class="review-box">
-                                <p><strong><?php echo htmlspecialchars($review['firstName']) . ' ' . htmlspecialchars($review['lastName']); ?></strong> -
-                                    <?php echo htmlspecialchars($review['rating']); ?>/5</p>
-                                <p class="review-text"><?php echo nl2br(htmlspecialchars($review['description'])); ?></p>
-                            </div>
-                        <?php endforeach; ?>
-                    <?php else: ?>
-                        <h2 class="no-reviews">No reviews currently</h2>
-                    <?php endif; ?>
-                </div>
-                <!-- Already Reviewed Popup -->
-                <div id="alreadyReviewedPopup" class="popup">
-                    <div class="popup-content">
-                        <span class="close" onclick="closeAlreadyReviewedPopup()">&times;</span>
-                        <h2>Review Already Exists</h2>
-                        <p>You have already submitted a review for this court.</p>
-                    </div>
-                </div>
-            </section>
+            </div>
+        </section>
     </main>
 
     <footer>
