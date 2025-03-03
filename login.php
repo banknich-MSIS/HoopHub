@@ -1,19 +1,19 @@
 <?php
 session_start();
-include 'databaseConnect.php';
 
-$error = "";
+include 'databaseConnect.php'; // Database connection
 
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['email'])) {
+$error = ""; // Store error messages
+
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
     $email = trim($_POST['email']);
     $userPassword = $_POST['password'];
 
-    // Debugging: Log the input data
-    error_log("Email: $email, Password: $userPassword");
-
+    // Validate email format
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = "Invalid email format.";
     } else {
+        // Fetch user from database
         $stmt = $conn->prepare("SELECT userID, userPassword, userTypeID FROM User WHERE email = ?");
         $stmt->bind_param("s", $email);
         $stmt->execute();
@@ -22,10 +22,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['email'])) {
         if ($result->num_rows > 0) {
             $user = $result->fetch_assoc();
             if (password_verify($userPassword, $user['userPassword'])) {
+                // Set session variables
                 $_SESSION['user'] = array('userID' => $user['userID'], 'userTypeID' => $user['userTypeID']);
-                // Debugging: Log the session data
-                error_log("Session data: " . print_r($_SESSION, true));
-                echo json_encode(["success" => true, "redirect" => $_SESSION['last_page'] ?? "home.php"]);
+
+                // Redirect to the last visited page or home.php
+                if (isset($_SESSION['last_page'])) {
+                    $redirect_url = $_SESSION['last_page'];
+                    unset($_SESSION['last_page']); // Clear the last page after use
+                    header("Location: $redirect_url");
+                } else {
+                    header("Location: home.php");
+                }
                 exit();
             } else {
                 $error = "Incorrect password.";
@@ -36,7 +43,4 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['email'])) {
     }
 }
 
-// Debugging: Log the error
-error_log("Login error: $error");
-echo json_encode(["success" => false, "error" => $error]);
 $conn->close();
