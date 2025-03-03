@@ -1,6 +1,5 @@
 <?php
 session_start();
-
 include 'databaseConnect.php'; // Database connection
 
 $error = ""; // Store error messages
@@ -29,26 +28,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
                     'userTypeID' => $user['userTypeID']
                 ];
 
-                // Debugging: Log session data to check if it's being set
-                error_log("Session Data After Login: " . print_r($_SESSION, true));
-
                 // Redirect to the last visited page or home.php
-                if (isset($_SESSION['last_page'])) {
-                    $redirect_url = $_SESSION['last_page'];
-                    unset($_SESSION['last_page']); // Clear the last page after use
-                } else {
-                    $redirect_url = 'home.php';
-                }
+                $redirect_url = $_SESSION['last_page'] ?? 'home.php';
+                unset($_SESSION['last_page']);
 
                 $success = true;
-
-                // If using AJAX, return JSON response
-                if (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest') {
-                    echo json_encode(['success' => $success, 'redirect' => $redirect_url]);
-                } else {
-                    // If not an AJAX request, redirect directly
-                    header("Location: $redirect_url");
-                }
+                echo json_encode(['success' => $success, 'redirect' => $redirect_url]);
                 exit();
             } else {
                 $error = "Incorrect password.";
@@ -59,13 +44,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
     }
 }
 
-$conn->close();
-
-// Debugging: Log error messages
-if (!$success) {
-    error_log("Login Error: $error");
-}
-
-// Send JSON response for AJAX requests
+// Log error to browser console & server logs
+error_log("Login failed: " . $error);
 echo json_encode(['success' => $success, 'error' => $error]);
 exit();
