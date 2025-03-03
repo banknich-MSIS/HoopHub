@@ -659,13 +659,18 @@ mysqli_close($con);
                             method: "POST",
                             body: formData,
                         })
-                        .then((response) => response.json())
+                        .then((response) => {
+                            if (!response.ok) {
+                                throw new Error("Network response was not ok");
+                            }
+                            return response.json();
+                        })
                         .then((data) => {
                             console.log(data); // Debugging
                             if (data.success) {
-                                window.location.href = data.redirect;
+                                window.location.href = data.redirect; // Redirect on success
                             } else {
-                                alert(data.error);
+                                alert(data.error); // Show error message
                             }
                         })
                         .catch((error) => {
