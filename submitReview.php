@@ -20,8 +20,8 @@ $userID = $_SESSION['user']['userID'];
 error_log("User ID from session: " . $userID);
 
 // Database connection
-$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
-if (!$con) {
+$conn = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+if (!$conn) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
 
