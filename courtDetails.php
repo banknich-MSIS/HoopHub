@@ -16,8 +16,12 @@ if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
 
-// Get the courtID from the URL
-$courtID = isset($_GET['courtID']) ? intval($_GET['courtID']) : 0;
+// Get the courtID from the POST data
+$courtID = isset($_POST['courtID']) ? intval($_POST['courtID']) : 0;
+
+if ($courtID <= 0) {
+    die("Error: Invalid or missing court ID.");
+}
 
 // Fetch court details based on courtID
 $sql = "
