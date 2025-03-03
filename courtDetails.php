@@ -242,7 +242,7 @@ mysqli_close($con);
                 $isLoggedIn = isset($_SESSION['user']['userID']);
                 echo "<pre>Is Logged In: " . ($isLoggedIn ? 'Yes' : 'No') . "</pre>";
                 ?>
-                <a href="login.php" onclick="storeCourtID(<?php echo $courtID; ?>)" class="review-btn">
+                <a href="" onclick="storeCourtID(<?php echo $courtID; ?>)" class="review-btn">
                     <i class="fas fa-plus"></i> Add a Review
                 </a>
 
