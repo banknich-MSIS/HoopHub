@@ -225,12 +225,11 @@ mysqli_close($con);
                     $isLoggedIn = isset($_SESSION['user']['userID']);
                     echo "<pre>Is Logged In: " . ($isLoggedIn ? 'Yes' : 'No') . "</pre>";
                     ?>
-                    <a href="<?php echo $isLoggedIn ? 'addReview.php?courtID=' . $courtID : 'login.php'; ?>" class="review-btn">
+                    <a href="#" class="review-btn">
                         <i class="fas fa-plus"></i> Add a Review
                     </a>
                     <a href="allReviews.php?courtID=<?php echo $courtID; ?>" class="review-btn">View All Reviews</a>
                 </div>
-
                 <div class="reviews-container">
                     <?php if (count($reviews) > 0): ?>
                         <?php foreach (array_slice($reviews, 0, 3) as $review): ?>
@@ -505,6 +504,51 @@ mysqli_close($con);
                     alert("An error occurred. Please try again.");
                 });
         }
+
+        // Function to open the "Already Reviewed" popup
+        function openAlreadyReviewedPopup() {
+            document.getElementById("alreadyReviewedPopup").style.display = "flex";
+        }
+
+        // Function to close the "Already Reviewed" popup
+        function closeAlreadyReviewedPopup() {
+            document.getElementById("alreadyReviewedPopup").style.display = "none";
+        }
+
+        // Function to check if a review already exists
+        function checkForExistingReview(courtID, userID) {
+            fetch(`checkReviewExists.php?courtID=${courtID}&userID=${userID}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.exists) {
+                        // If a review exists, show the popup
+                        openAlreadyReviewedPopup();
+                    } else {
+                        // If no review exists, redirect to the addReview page
+                        window.location.href = `addReview.php?courtID=${courtID}`;
+                    }
+                })
+                .catch(error => {
+                    console.error("Error checking for existing review:", error);
+                    alert("An error occurred. Please try again.");
+                });
+        }
+
+        // Add event listener to the "Add Review" button
+        document.querySelector(".review-btn").addEventListener("click", function(event) {
+            event.preventDefault(); // Prevent the default link behavior
+
+            const courtID = <?php echo $courtID; ?>; // Pass the courtID from PHP to JavaScript
+            const userID = <?php echo isset($_SESSION['user']['userID']) ? $_SESSION['user']['userID'] : 'null'; ?>; // Pass the userID from PHP to JavaScript
+
+            if (userID === null) {
+                // If the user is not logged in, redirect to the login page
+                window.location.href = "login.php";
+            } else {
+                // Check if a review already exists
+                checkForExistingReview(courtID, userID);
+            }
+        });
     </script>
 </body>
 
