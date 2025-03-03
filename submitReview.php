@@ -20,10 +20,9 @@ $userID = $_SESSION['user']['userID'];
 error_log("User ID from session: " . $userID);
 
 // Database connection
-$conn = new mysqli('localhost', 'username', 'password', 'i494f24_team44');
-if ($conn->connect_error) {
-    error_log("Database connection failed: " . $conn->connect_error);
-    die("Connection failed: " . $conn->connect_error);
+$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+if (!$con) {
+    die("Couldn't connect to database: " . mysqli_connect_error());
 }
 
 // Log the database connection success
