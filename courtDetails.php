@@ -233,7 +233,7 @@ mysqli_close($con);
 
 
             </div>
-        </div>?
+        </div>
         <!-- Reviews Section -->
         <section class="reviews-section">
             <!-- Buttons for adding a review and viewing all reviews -->
