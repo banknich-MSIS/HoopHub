@@ -276,8 +276,8 @@ mysqli_close($con);
                 <span class="close" onclick="closeLoginPopup()">&times;</span>
                 <h2>Login</h2>
                 <form id="loginForm" method="POST">
-                    <input type="email" name="email" placeholder="Email" required>
-                    <input type="password" name="password" placeholder="Password" required>
+                    <input type="email" name="email" placeholder="Email" required autocomplete="username">
+                    <input type="password" name="password" placeholder="Password" required autocomplete="current-password">
                     <button type="submit" name="login">Login</button>
                 </form>
                 <div class="separator">
