@@ -21,6 +21,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
 
         if ($result->num_rows > 0) {
             $user = $result->fetch_assoc();
+
+            // Debugging output: Display the hashed password and the submitted password
+            error_log("Stored password hash: " . $user['userPassword']); // Log the stored password hash
+            error_log("Submitted password: " . $userPassword); // Log the submitted password
+
+            // Check if password is correct
             if (password_verify($userPassword, $user['userPassword'])) {
                 // Set session variables
                 $_SESSION['user'] = [
