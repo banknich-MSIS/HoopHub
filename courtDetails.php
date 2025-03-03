@@ -138,7 +138,7 @@ mysqli_close($con);
                 <li><a href="gameInvite.php">Game Invite</a></li>
                 <li><a href="friendsList.php">Friends List</a></li>
                 <li>
-                    <a href="#" onclick="storeCourtID(<?php echo $courtID; ?>)" class="user-account-button">
+                    <a href="myProfile.php" onclick="storeCourtID(<?php echo $courtID; ?>)" class="user-account-button">
                         <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
                     </a>
                 </li>
