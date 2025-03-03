@@ -34,6 +34,29 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         die("Error: Description is missing.");
     }
 
+    // Check if the user has already submitted a review for this entity
+    $userID = $_SESSION['user']['userID'];
+    $checkReviewQuery = "SELECT reviewID FROM Review WHERE userID = ? AND ";
+    if ($type === 'court') {
+        $checkReviewQuery .= "courtID = ?";
+    } elseif ($type === 'trainer') {
+        $checkReviewQuery .= "trainerID = ?";
+    } else {
+        die("Error: Invalid review type.");
+    }
+
+    $stmtCheck = $conn->prepare($checkReviewQuery);
+    if (!$stmtCheck) {
+        die("Error preparing SQL statement: " . $conn->error);
+    }
+    $stmtCheck->bind_param("ii", $userID, $entityID);
+    $stmtCheck->execute();
+    $resultCheck = $stmtCheck->get_result();
+
+    if ($resultCheck->num_rows > 0) {
+        die("Error: You have already submitted a review for this " . ($type === 'court' ? 'court' : 'trainer') . ".");
+    }
+
     // Insert the review into the database
     if ($type === 'court') {
         $sql = "INSERT INTO Review (userID, courtID, rating, description) VALUES (?, ?, ?, ?)";
@@ -41,7 +64,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if (!$stmt) {
             die("Error preparing SQL statement: " . $conn->error);
         }
-        $stmt->bind_param("iids", $_SESSION['user']['userID'], $entityID, $rating, $description);
+        $stmt->bind_param("iids", $userID, $entityID, $rating, $description);
     } elseif ($type === 'trainer') {
         // Verify that the entityID belongs to a trainer (userType = 2)
         $sqlCheckTrainer = "SELECT userID FROM User WHERE userID = ? AND userTypeID = 2";
@@ -63,7 +86,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if (!$stmt) {
             die("Error preparing SQL statement: " . $conn->error);
         }
-        $stmt->bind_param("iids", $_SESSION['user']['userID'], $entityID, $rating, $description);
+        $stmt->bind_param("iids", $userID, $entityID, $rating, $description);
     } else {
         die("Error: Invalid review type.");
     }
