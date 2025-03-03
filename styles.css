@@ -1459,7 +1459,8 @@ body.signup-page {
 
 /* Bio & Info Sections */
 .bio-section,
-.info-section {
+.info-section,
+.friends-section {
     flex: 1;
     background: var(--background-color); 
     padding: 20px;
@@ -1468,7 +1469,8 @@ body.signup-page {
 }
 
 .bio-section h2,
-.info-section h2 {
+.info-section h2,
+.friends-sections {
     color: var(--primary-color);
     border-bottom: 2px solid var(--accent-color);
     padding-bottom: 5px;

@@ -216,7 +216,26 @@ mysqli_close($con);
                     <p><strong>Last Name:</strong> <span><?php echo htmlspecialchars($user["lastName"] ?? "N/A"); ?></span></p>
                     <p><strong>Age:</strong> <span><?php echo htmlspecialchars($age); ?></span></p>
                 </div>
+
+                <!-- Friends Section -->
+                <div class="friends-section">
+                    <button onclick="openFriendsPopup()">See Friends</button>
+                    <button onclick="window.location.href='userSearch.php'">Add Friends</button>
+                </div>
+                
             </div>
+
+            <!-- Popup for displaying Friends -->
+            <div id="friends-popup" class="popup">
+                <div class="popup-content">
+                    <h3>Your Friends</h3>
+                    <ul id="friends-list">
+                        <!-- Friends will be populated here by JavaScript -->
+                    </ul>
+                    <button onclick="closeFriendsPopup()">Close</button>
+                </div>
+            </div>
+
 
             <!-- Player Stats Section -->
             <?php if ($user["userTypeID"] == 1): ?>
@@ -257,12 +276,7 @@ mysqli_close($con);
                 </div>
             <?php endif; ?>
 
-            <!-- Add Stats Button -->
-            <div class="profile-actions" style="margin-top: 20px;">
-                <form method="POST" action="addStats.php">
-                    <button type="submit" name="action" value="addStats" class="add-stats-button">Add Game Stats</button>
-                </form>
-            </div>
+            <!-- Logout Button -->
             <div class="profile-actions" style="margin-top: 20px;">
                 <form method="POST" action="logout.php">
                     <button type="submit" name="action" value="logout" class="logout-button">Logout</button>
@@ -428,6 +442,35 @@ mysqli_close($con);
             // Update the top value on window resize (in case the header height changes)
             window.addEventListener("resize", setOverlayTop);
         });
+
+        // Popup functionality for Friends Section
+        function openFriendsPopup() {
+            // Fetch friends list from friendsList.php and display them in the popup
+            fetch('friendsList.php')
+                .then(response => response.text())
+                .then(data => {
+                    // Parse the data into the popup
+                    const friendsList = document.getElementById("friends-list");
+                    friendsList.innerHTML = ""; // Clear the current list (if any)
+
+                    // Create a list item for each friend
+                    const friends = JSON.parse(data); // Assuming the response is a JSON array of friends
+                    friends.forEach(friend => {
+                        const listItem = document.createElement("li");
+                        listItem.textContent = friend.userName;
+                        friendsList.appendChild(listItem);
+                    });
+
+                    // Show the popup
+                    document.getElementById("friends-popup").style.display = "block";
+                })
+                .catch(error => console.error("Error fetching friends:", error));
+        }
+
+        function closeFriendsPopup() {
+            // Close the popup
+            document.getElementById("friends-popup").style.display = "none";
+        }
     </script>
 </body>
 
