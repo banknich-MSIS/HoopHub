@@ -217,12 +217,15 @@ mysqli_close($con);
                 <span id="fileError" style="color: red;"></span>
                 <button type="submit" class="upload-button-court-details">Upload</button>
             </form>
-
             <!-- Reviews Section -->
             <section class="reviews-section">
                 <!-- Buttons for adding a review and viewing all reviews -->
                 <div class="review-buttons">
-                    <a href="<?php echo isset($_SESSION['user']['userID']) ? 'addReview.php?courtID=' . $courtID : 'login.php'; ?>" class="review-btn">
+                    <?php
+                    $isLoggedIn = isset($_SESSION['user']['userID']);
+                    echo "<pre>Is Logged In: " . ($isLoggedIn ? 'Yes' : 'No') . "</pre>";
+                    ?>
+                    <a href="<?php echo $isLoggedIn ? 'addReview.php?courtID=' . $courtID : 'login.php'; ?>" class="review-btn">
                         <i class="fas fa-plus"></i> Add a Review
                     </a>
                     <a href="allReviews.php?courtID=<?php echo $courtID; ?>" class="review-btn">View All Reviews</a>
