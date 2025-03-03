@@ -24,7 +24,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
             $user = $result->fetch_assoc();
             if (password_verify($userPassword, $user['userPassword'])) {
                 // Set session variables
-                $_SESSION['user'] = array('userID' => $user['userID'], 'userTypeID' => $user['userTypeID']);
+                $_SESSION['user'] = [
+                    'userID' => $user['userID'],
+                    'userTypeID' => $user['userTypeID']
+                ];
+
+                // Debugging: Log session data to check if it's being set
+                error_log("Session Data After Login: " . print_r($_SESSION, true));
 
                 // Redirect to the last visited page or home.php
                 if (isset($_SESSION['last_page'])) {
@@ -33,8 +39,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
                 } else {
                     $redirect_url = 'home.php';
                 }
+
                 $success = true;
-                echo json_encode(['success' => $success, 'redirect' => $redirect_url]);
+
+                // If using AJAX, return JSON response
+                if (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest') {
+                    echo json_encode(['success' => $success, 'redirect' => $redirect_url]);
+                } else {
+                    // If not an AJAX request, redirect directly
+                    header("Location: $redirect_url");
+                }
                 exit();
             } else {
                 $error = "Incorrect password.";
@@ -47,7 +61,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
 
 $conn->close();
 
+// Debugging: Log error messages
 if (!$success) {
-    echo json_encode(['success' => $success, 'error' => $error]);
-    exit();
+    error_log("Login Error: $error");
 }
+
+// Send JSON response for AJAX requests
+echo json_encode(['success' => $success, 'error' => $error]);
+exit();
