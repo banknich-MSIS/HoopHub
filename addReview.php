@@ -1,13 +1,25 @@
 <?php
-session_start(); // Start the session
+session_start();
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+
+// Debugging: Print session data
+echo "<pre>Session Data in addReview.php: ";
+print_r($_SESSION);
+echo "</pre>";
 
 // Check if the user is logged in
-if (!isset($_SESSION['userID'])) {
-    header("Location: login.php"); // Redirect to login if not logged in
+if (!isset($_SESSION['user']['userID'])) {
+    // Debugging: Print why the user is being redirected
+    echo "<pre>Redirecting to login.php because userID is not set in the session.</pre>";
+    header("Location: login.php");
     exit();
 }
 
-// Retrieve the context (court or trainer) and ID from the query parameters
+// Debugging: Confirm the user is logged in
+echo "<pre>User is logged in. Proceeding to the review form.</pre>";
+
+// Retrieve the courtID or trainerID from the query parameters
 if (isset($_GET['courtID'])) {
     $type = 'court';
     $entityID = $_GET['courtID'];
@@ -17,15 +29,9 @@ if (isset($_GET['courtID'])) {
 } else {
     die("Invalid request. Missing courtID or trainerID.");
 }
-// Database connection
-$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
-if (!$con) {
-    die("Couldn't connect to database: " . mysqli_connect_error());
-}
 
-$errors = array();
-
-
+// Debugging: Print the type and entityID
+echo "<pre>Type: $type, Entity ID: $entityID</pre>";
 ?>
 
 <!DOCTYPE html>
