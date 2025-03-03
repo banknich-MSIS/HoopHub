@@ -138,7 +138,7 @@ mysqli_close($con);
                 <li><a href="gameInvite.php">Game Invite</a></li>
                 <li><a href="friendsList.php">Friends List</a></li>
                 <li>
-                    <a href="login.php" onclick="storeCourtID(<?php echo $courtID; ?>)" class="user-account-button">
+                    <a href="#" onclick="storeCourtID(<?php echo $courtID; ?>)" class="user-account-button">
                         <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
                     </a>
                 </li>
@@ -198,7 +198,7 @@ mysqli_close($con);
                     <input type="hidden" name="action" id="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>">
 
                     <!-- Check-in / Check-out Button -->
-                    <button type="button" onclick="submitCheckInOut()" class="check-btn">
+                    <button type="button" onclick="handleCheckIn()" class="check-btn">
                         <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
                     </button>
 
@@ -242,7 +242,7 @@ mysqli_close($con);
                 $isLoggedIn = isset($_SESSION['user']['userID']);
                 echo "<pre>Is Logged In: " . ($isLoggedIn ? 'Yes' : 'No') . "</pre>";
                 ?>
-                <a href="" onclick="storeCourtID(<?php echo $courtID; ?>)" class="review-btn">
+                <a href="#" onclick="handleAddReviewClick(<?php echo $courtID; ?>)" class="review-btn">
                     <i class="fas fa-plus"></i> Add a Review
                 </a>
 
@@ -269,6 +269,49 @@ mysqli_close($con);
                     <p>You have already submitted a review for this court.</p>
                 </div>
         </section>
+
+        <!--------------------------------------- Login Popup ---------------------------------------------->
+        <div id="loginPopup" class="popup" style="display: none;">
+            <div class="popup-content">
+                <span class="close" onclick="closeLoginPopup()">&times;</span>
+                <h2>Login</h2>
+                <form id="loginForm" method="POST">
+                    <input type="email" name="email" placeholder="Email" required>
+                    <input type="password" name="password" placeholder="Password" required>
+                    <button type="submit" name="login">Login</button>
+                </form>
+                <div class="separator">
+                    <span>Don't have an account?</span>
+                </div>
+                <button type="button" class="popup-btn" onclick="openSignupPopup()">Sign Up</button>
+            </div>
+        </div>
+
+        <!---------------------------------------- Signup Popup ----------------------------------------->
+        <div id="signupPopup" class="popup" style="display: none;">
+            <div class="popup-content">
+                <span class="close" onclick="closeSignupPopup()">&times;</span>
+                <h2>Sign Up</h2>
+                <form id="signupForm" method="POST">
+                    <input type="text" name="firstName" placeholder="First Name" required>
+                    <input type="text" name="middleInitial" placeholder="Middle Initial" required>
+                    <input type="text" name="lastName" placeholder="Last Name" required>
+                    <input type="email" name="email" placeholder="Email" required>
+                    <input type="password" name="password" placeholder="Password" required>
+                    <input type="text" name="phoneNumber" placeholder="Phone Number" required>
+                    <div class="dob-container">
+                        <p>Date of Birth</p>
+                        <input type="date" name="dateOfBirth" required>
+                    </div>
+                    <textarea name="userBio" placeholder="Bio (Optional)" rows="3"></textarea>
+                    <button type="submit" name="register">Sign Up</button>
+                </form>
+                <div class="separator">
+                    <span>Already have an account?</span>
+                </div>
+                <button type="button" class="popup-btn" onclick="openLoginPopup()">Login</button>
+            </div>
+        </div>
     </main>
 
     <footer>
@@ -570,12 +613,111 @@ mysqli_close($con);
 
             if (userID === null) {
                 // If the user is not logged in, redirect to the login page
-                window.location.href = "login.php";
+                window.location.href = openLoginPopup;
             } else {
                 // Check if a review already exists
                 checkForExistingReview(courtID, userID);
             }
         });
+
+        // Function to open the login popup
+        function openLoginPopup() {
+            closeSignupPopup(); // Close signup popup if open
+            document.getElementById("loginPopup").style.display = "flex";
+        }
+
+        // Function to close the login popup
+        function closeLoginPopup() {
+            document.getElementById("loginPopup").style.display = "none";
+        }
+
+        // Function to open the signup popup
+        function openSignupPopup() {
+            closeLoginPopup(); // Close login popup if open
+            document.getElementById("signupPopup").style.display = "flex";
+        }
+
+        // Function to close the signup popup
+        function closeSignupPopup() {
+            document.getElementById("signupPopup").style.display = "none";
+        }
+
+        // Handle login form submission
+        document.getElementById("loginForm").addEventListener("submit", function(event) {
+            event.preventDefault(); // Prevent form submission
+
+            const formData = new FormData(this);
+
+            fetch("login.php", {
+                    method: "POST",
+                    body: formData,
+                })
+                .then((response) => response.json())
+                .then((data) => {
+                    if (data.success) {
+                        window.location.href = data.redirect; // Redirect on success
+                    } else {
+                        alert(data.error); // Show error message
+                    }
+                })
+                .catch((error) => {
+                    console.error("Error:", error);
+                    alert("An error occurred. Please try again.");
+                });
+        });
+
+        // Handle signup form submission
+        document.getElementById("signupForm").addEventListener("submit", function(event) {
+            event.preventDefault(); // Prevent form submission
+
+            const formData = new FormData(this);
+
+            fetch("signup.php", {
+                    method: "POST",
+                    body: formData,
+                })
+                .then((response) => response.json())
+                .then((data) => {
+                    if (data.success) {
+                        window.location.href = data.redirect; // Redirect on success
+                    } else {
+                        alert(data.error); // Show error message
+                    }
+                })
+                .catch((error) => {
+                    console.error("Error:", error);
+                    alert("An error occurred. Please try again.");
+                });
+        });
+
+        // Function to check if the user is logged in
+        function checkLogin() {
+            return <?php echo isset($_SESSION['user']['userID']) ? 'true' : 'false'; ?>;
+        }
+
+        // Function to handle "Add Review" button click
+        function handleAddReviewClick(courtID) {
+            if (!checkLogin()) {
+                openLoginPopup(); // Show login popup if not logged in
+            } else {
+                // Proceed to add review (e.g., redirect or open review form)
+                window.location.href = `addReview.php?courtID=${courtID}`;
+            }
+        }
+
+        // Function to handle check-in/check-out
+        function handleCheckIn() {
+            // Check if the user is logged in
+            const isLoggedIn = <?php echo isset($_SESSION['user']['userID']) ? 'true' : 'false'; ?>;
+
+            if (!isLoggedIn) {
+                // Show the login popup if the user is not logged in
+                openLoginPopup();
+            } else {
+                // If logged in, proceed with check-in/check-out
+                submitCheckInOut();
+            }
+        }
     </script>
 </body>
 
