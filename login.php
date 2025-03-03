@@ -4,6 +4,7 @@ session_start();
 include 'databaseConnect.php'; // Database connection
 
 $error = ""; // Store error messages
+$success = false; // Indicate success
 
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
     $email = trim($_POST['email']);
@@ -29,10 +30,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
                 if (isset($_SESSION['last_page'])) {
                     $redirect_url = $_SESSION['last_page'];
                     unset($_SESSION['last_page']); // Clear the last page after use
-                    header("Location: $redirect_url");
                 } else {
-                    header("Location: home.php");
+                    $redirect_url = 'home.php';
                 }
+                $success = true;
+                echo json_encode(['success' => $success, 'redirect' => $redirect_url]);
                 exit();
             } else {
                 $error = "Incorrect password.";
@@ -44,3 +46,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
 }
 
 $conn->close();
+
+if (!$success) {
+    echo json_encode(['success' => $success, 'error' => $error]);
+    exit();
+}

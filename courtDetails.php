@@ -646,7 +646,6 @@ mysqli_close($con);
 
         // Handle login form submission
         document.addEventListener("DOMContentLoaded", function() {
-            // Add event listener for login form
             const loginForm = document.getElementById("loginForm");
             if (loginForm) {
                 loginForm.addEventListener("submit", function(event) {
