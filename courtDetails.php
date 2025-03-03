@@ -244,6 +244,14 @@ mysqli_close($con);
                         <h2 class="no-reviews">No reviews currently</h2>
                     <?php endif; ?>
                 </div>
+                <!-- Already Reviewed Popup -->
+                <div id="alreadyReviewedPopup" class="popup">
+                    <div class="popup-content">
+                        <span class="close" onclick="closeAlreadyReviewedPopup()">&times;</span>
+                        <h2>Review Already Exists</h2>
+                        <p>You have already submitted a review for this court.</p>
+                    </div>
+                </div>
             </section>
     </main>
 

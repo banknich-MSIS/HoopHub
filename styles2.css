@@ -809,43 +809,6 @@ nav ul li a img {
   color: var(--text-primary);
 }
 
-.custom-popup,
-.custom-popup * {
-  max-width: none !important; /* Override max-width for popup and its children */
-}
-
-/* Custom Leaflet Popup Styling */
-
-.custom-popup .popup-content {
-  display: flex;
-  flex-direction: column;
-  gap: 10px; /* Spacing between elements */
-}
-
-.custom-popup b {
-  font-size: 16px; /* Larger font for the court name */
-  color: #333333; /* Dark text color */
-  margin-bottom: 5px; /* Spacing below the name */
-}
-
-.custom-popup p {
-  margin: 0;
-  font-size: 14px;
-  color: #666666;
-}
-
-.custom-popup a {
-  color: var(--accent-color) !important;
-  text-decoration: none;
-  font-weight: bold;
-  margin-top: 1%;
-  margin-right: 1%;
-}
-
-.custom-popup a:hover {
-  text-decoration: underline; /* Underline on hover */
-}
-
 /*////////////////////////////////// COURT DETAILS PAGE /////////////////////////////////////////*/
 
 .court-details-container {
@@ -1326,7 +1289,8 @@ nav ul li a img {
   color: var(--text-primary);
 }
 
-/* Popup styling */
+/* ////////////////////////// POPUP STYLING //////////////////////////////////////*/
+
 .popup {
   display: none;
   position: fixed;
@@ -1365,6 +1329,87 @@ nav ul li a img {
 .popup-btn:hover {
   background-color: var(--background-color);
   color: var(--text-primary);
+}
+
+/* Remove Friend Popup */
+.popup {
+  display: none;
+  z-index: 1001;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  border: 2px solid var(--accent-color);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  width: 300px;
+  text-align: center;
+}
+
+/* Popup Buttons */
+.popup-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+/* Confirm and Cancel Buttons */
+.popup-btn {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 10px 20px;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  text-align: center;
+  width: 140px;
+  transition: background-color 0.3s;
+}
+
+.popup-btn:hover {
+  background-color: var(--background-color);
+  color: var(--primary-color);
+}
+
+/* court search popup*/
+.custom-popup,
+.custom-popup * {
+  max-width: none !important; /* Override max-width for popup and its children */
+}
+
+/* Custom Leaflet Popup Styling */
+
+.custom-popup .popup-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* Spacing between elements */
+}
+
+.custom-popup b {
+  font-size: 16px; /* Larger font for the court name */
+  color: #333333; /* Dark text color */
+  margin-bottom: 5px; /* Spacing below the name */
+}
+
+.custom-popup p {
+  margin: 0;
+  font-size: 14px;
+  color: #666666;
+}
+
+.custom-popup a {
+  color: var(--accent-color) !important;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 1%;
+  margin-right: 1%;
+}
+
+.custom-popup a:hover {
+  text-decoration: underline; /* Underline on hover */
 }
 
 /*////////////////////////////////// COMMUNITY PAGE /////////////////////////////////////////*/
@@ -2010,49 +2055,6 @@ nav ul li a img {
 }
 
 .remove-friend-btn:hover {
-  background-color: var(--background-color);
-  color: var(--primary-color);
-}
-
-/* Remove Friend Popup */
-.popup {
-  display: none;
-  z-index: 1001;
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background-color: white;
-  padding: 20px;
-  border-radius: 10px;
-  border: 2px solid var(--accent-color);
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-  width: 300px;
-  text-align: center;
-}
-
-/* Popup Buttons */
-.popup-buttons {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 10px;
-}
-
-/* Confirm and Cancel Buttons */
-.popup-btn {
-  background-color: var(--primary-color);
-  color: white;
-  padding: 10px 20px;
-  border: 1.5px solid var(--accent-color);
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 0.875rem;
-  text-align: center;
-  width: 140px;
-  transition: background-color 0.3s;
-}
-
-.popup-btn:hover {
   background-color: var(--background-color);
   color: var(--primary-color);
 }
