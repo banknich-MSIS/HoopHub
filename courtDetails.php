@@ -211,54 +211,64 @@ mysqli_close($con);
                     <div class="edit-photo-container">
                         <!-- Edit Photo Button -->
                         <button type="button" class="check-btn edit-photo-btn" onclick="toggleEditPhotoForm()">Edit Photo</button>
-
-                        <!-- Edit Photo Popup Form (Hidden by Default) -->
-                        <form id="editPhotoForm" method="POST" enctype="multipart/form-data" action="addCourtPhoto.php" style="display: none;">
-                            <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
-                            <label for="courtPhoto">Upload New Photo:</label>
-                            <input type="file" id="courtPhoto" name="courtPhoto" accept="image/*" required>
-                            <span id="fileError" style="color: red;"></span>
-                            <button type="submit" class="upload-button-court-details">Upload</button>
-                            <button type="button" class="cancel-button-court-details" onclick="toggleEditPhotoForm()">Cancel</button>
-                        </form>
-                    </div>
-                <?php endif; ?>
-                <!-- Reviews Section -->
-                <section class="reviews-section">
-                    <!-- Buttons for adding a review and viewing all reviews -->
-                    <div class="review-buttons">
-                        <?php
-                        $isLoggedIn = isset($_SESSION['user']['userID']);
-                        echo "<pre>Is Logged In: " . ($isLoggedIn ? 'Yes' : 'No') . "</pre>";
-                        ?>
-                        <a href="#" onclick="storeCourtID(<?php echo $courtID; ?>)" class="review-btn">
-                            <i class="fas fa-plus"></i> Add a Review
-                        </a>
-
-                        <a href="allReviews.php?courtID=<?php echo $courtID; ?>" class="review-btn">View All Reviews</a>
-                    </div>
-                    <div class="reviews-container">
-                        <?php if (count($reviews) > 0): ?>
-                            <?php foreach (array_slice($reviews, 0, 3) as $review): ?>
-                                <div class="review-box">
-                                    <p><strong><?php echo htmlspecialchars($review['firstName']) . ' ' . htmlspecialchars($review['lastName']); ?></strong> -
-                                        <?php echo htmlspecialchars($review['rating']); ?>/5</p>
-                                    <p class="review-text"><?php echo nl2br(htmlspecialchars($review['description'])); ?></p>
-                                </div>
-                            <?php endforeach; ?>
-                        <?php else: ?>
-                            <h2 class="no-reviews">No reviews currently</h2>
-                        <?php endif; ?>
-                    </div>
-                    <!-- Already Reviewed Popup -->
-                    <div id="alreadyReviewedPopup" class="popup">
-                        <div class="popup-content">
-                            <span class="close" onclick="closeAlreadyReviewedPopup()">&times;</span>
-                            <h2>Review Already Exists</h2>
-                            <p>You have already submitted a review for this court.</p>
+                        <!-- Edit Photo Popup -->
+                        <div id="editPhotoPopup" class="popup">
+                            <div class="popup-content">
+                                <span class="close" onclick="toggleEditPhotoForm()">&times;</span>
+                                <h2>Edit Court Photo</h2>
+                                <form id="editPhotoForm" method="POST" enctype="multipart/form-data" action="addCourtPhoto.php">
+                                    <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
+                                    <label for="courtPhoto">Upload New Photo:</label>
+                                    <input type="file" id="courtPhoto" name="courtPhoto" accept="image/*" required>
+                                    <span id="fileError" style="color: red;"></span>
+                                    <button type="submit" class="upload-button-court-details">Upload</button>
+                                    <button type="button" class="cancel-button-court-details" onclick="toggleEditPhotoForm()">Cancel</button>
+                                </form>
+                            </div>
                         </div>
                     </div>
-                </section>
+                <?php endif; ?>
+
+
+
+
+            </div>
+        </div>?
+        <!-- Reviews Section -->
+        <section class="reviews-section">
+            <!-- Buttons for adding a review and viewing all reviews -->
+            <div class="review-buttons">
+                <?php
+                $isLoggedIn = isset($_SESSION['user']['userID']);
+                echo "<pre>Is Logged In: " . ($isLoggedIn ? 'Yes' : 'No') . "</pre>";
+                ?>
+                <a href="#" onclick="storeCourtID(<?php echo $courtID; ?>)" class="review-btn">
+                    <i class="fas fa-plus"></i> Add a Review
+                </a>
+
+                <a href="allReviews.php?courtID=<?php echo $courtID; ?>" class="review-btn">View All Reviews</a>
+            </div>
+            <div class="reviews-container">
+                <?php if (count($reviews) > 0): ?>
+                    <?php foreach (array_slice($reviews, 0, 3) as $review): ?>
+                        <div class="review-box">
+                            <p><strong><?php echo htmlspecialchars($review['firstName']) . ' ' . htmlspecialchars($review['lastName']); ?></strong> -
+                                <?php echo htmlspecialchars($review['rating']); ?>/5</p>
+                            <p class="review-text"><?php echo nl2br(htmlspecialchars($review['description'])); ?></p>
+                        </div>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <h2 class="no-reviews">No reviews currently</h2>
+                <?php endif; ?>
+            </div>
+            <!-- Already Reviewed Popup -->
+            <div id="alreadyReviewedPopup" class="popup">
+                <div class="popup-content">
+                    <span class="close" onclick="closeAlreadyReviewedPopup()">&times;</span>
+                    <h2>Review Already Exists</h2>
+                    <p>You have already submitted a review for this court.</p>
+                </div>
+        </section>
     </main>
 
     <footer>
@@ -456,11 +466,11 @@ mysqli_close($con);
         });
 
         function toggleEditPhotoForm() {
-            const editPhotoForm = document.getElementById("editPhotoForm");
-            if (editPhotoForm.style.display === "none" || editPhotoForm.style.display === "") {
-                editPhotoForm.style.display = "flex"; // Use flex to match existing styling
+            const editPhotoPopup = document.getElementById("editPhotoPopup");
+            if (editPhotoPopup.style.display === "none" || editPhotoPopup.style.display === "") {
+                editPhotoPopup.style.display = "flex"; // Show the popup
             } else {
-                editPhotoForm.style.display = "none"; // Hide the form
+                editPhotoPopup.style.display = "none"; // Hide the popup
             }
         }
         /*
