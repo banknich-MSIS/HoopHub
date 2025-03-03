@@ -40,7 +40,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     error_log("Form data - Type: $type, Entity ID: $entityID, Rating: $rating, Description: $description");
 
     // Validate form data
-    if (empty($type) {
+    if (empty($type)) {
         error_log("Error: Type is missing.");
         die("Error: Type is missing.");
     }
@@ -117,4 +117,3 @@ $conn->close();
 
 // Log the end of the script
 error_log("Finished submitReview.php script.");
-?>
