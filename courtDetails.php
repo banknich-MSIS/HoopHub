@@ -1,14 +1,19 @@
 <?php
+
 session_start();
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
-$_SESSION['last_page'] = $_SERVER['REQUEST_URI']; // Store the current page URL
 
+// Store the current page URL
+$_SESSION['last_page'] = $_SERVER['REQUEST_URI'];
 
-// Debugging
+// Debugging output to the browser
 echo "<pre>Session in courtDetails: ";
 print_r($_SESSION);
 echo "</pre>";
+
+// Debugging output to server logs
+error_log("Session Data in courtDetails: " . print_r($_SESSION, true));
 
 // Database connection
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
@@ -452,60 +457,58 @@ mysqli_close($con);
             document.getElementById("editPhotoPopup").style.display = "none";
         }
 
-        document.getElementById('editPhotoForm').addEventListener('submit', async function(event) {
-            event.preventDefault(); // Prevent the form from submitting traditionally
+        document.addEventListener('DOMContentLoaded', function() {
+            const editPhotoForm = document.getElementById('editPhotoForm');
 
-            const fileInput = document.getElementById('courtPhoto');
-            const fileError = document.getElementById('fileError');
-            const maxSizeMB = 2; // Maximum file size in MB
-            const maxWidthOrHeight = 1024; // Maximum width or height in pixels
-
-            if (fileInput.files.length === 0) {
-                fileError.textContent = 'Please select a file.';
-                return;
+            if (!editPhotoForm) {
+                console.warn("editPhotoForm not found. User might not be logged in or doesn't have permission.");
+                return; // Prevent further execution
             }
 
-            const file = fileInput.files[0];
+            editPhotoForm.addEventListener('submit', async function(event) {
+                event.preventDefault();
 
-            // Check if the file is already within the size limit
-            if (file.size <= maxSizeMB * 1024 * 1024) {
-                // File is small enough, submit the form
-                event.target.submit();
-                return;
-            }
+                const fileInput = document.getElementById('courtPhoto');
+                const fileError = document.getElementById('fileError');
+                const maxSizeMB = 2;
+                const maxWidthOrHeight = 1024;
 
-            // Compress the image
-            try {
-                const options = {
-                    maxSizeMB: maxSizeMB,
-                    maxWidthOrHeight: maxWidthOrHeight,
-                    useWebWorker: true, // Use a web worker for better performance
-                    fileType: 'image/jpeg', // Output format
-                };
+                if (fileInput.files.length === 0) {
+                    fileError.textContent = 'Please select a file.';
+                    return;
+                }
 
-                const compressedFile = await imageCompression(file, options);
+                const file = fileInput.files[0];
 
-                // Convert the compressed Blob to a File object
-                const compressedFileObject = new File([compressedFile], file.name, {
-                    type: compressedFile.type,
-                    lastModified: Date.now(),
-                });
+                if (file.size <= maxSizeMB * 1024 * 1024) {
+                    event.target.submit();
+                    return;
+                }
 
-                // Debugging: Log the compressed file
-                console.log('Compressed file:', compressedFile);
-                console.log('Is compressedFile a File object?', compressedFile instanceof File);
+                try {
+                    const options = {
+                        maxSizeMB: maxSizeMB,
+                        maxWidthOrHeight: maxWidthOrHeight,
+                        useWebWorker: true,
+                        fileType: 'image/jpeg',
+                    };
 
-                // Replace the original file with the compressed one
-                const dataTransfer = new DataTransfer();
-                dataTransfer.items.add(compressedFileObject);
-                fileInput.files = dataTransfer.files;
+                    const compressedFile = await imageCompression(file, options);
+                    const compressedFileObject = new File([compressedFile], file.name, {
+                        type: compressedFile.type,
+                        lastModified: Date.now(),
+                    });
 
-                // Submit the form
-                event.target.submit();
-            } catch (error) {
-                fileError.textContent = 'Error compressing image. Please try again.';
-                console.error('Compression error:', error);
-            }
+                    const dataTransfer = new DataTransfer();
+                    dataTransfer.items.add(compressedFileObject);
+                    fileInput.files = dataTransfer.files;
+
+                    event.target.submit();
+                } catch (error) {
+                    fileError.textContent = 'Error compressing image. Please try again.';
+                    console.error('Compression error:', error);
+                }
+            });
         });
 
         function toggleEditPhotoForm() {
