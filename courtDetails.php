@@ -153,7 +153,7 @@ mysqli_close($con);
         <div id="loginRequiredPopup" class="popup">
             <div class="popup-content">
                 <span class="close" onclick="closeLoginRequiredPopup()">&times;</span>
-                <h2>Login Required</h2>
+                <h2 class="popuph2">Login Required</h2>
                 <p>You must be logged in to submit a review.</p>
                 <div class="popup-buttons">
                     <button onclick="openLoginPopup()">Log In</button>
@@ -167,7 +167,7 @@ mysqli_close($con);
         <div id="loginPopup" class="popup">
             <div class="popup-content">
                 <span class="close" onclick="closeLoginPopup()">&times;</span>
-                <h2>Login</h2>
+                <h2 class="popuph2">Login</h2>
                 <form id="loginForm">
                     <label for="email">Email:</label>
                     <input type="email" id="email" name="email" required>
@@ -190,7 +190,7 @@ mysqli_close($con);
         <div id="signupPopup" class="popup">
             <div class="popup-content">
                 <span class="close" onclick="closeSignupPopup()">&times;</span>
-                <h2>Sign Up</h2>
+                <h2 class="popuph2">Sign Up</h2>
                 <form id="signupForm">
                     <label for="firstName">First Name:</label>
                     <input type="text" id="firstName" name="firstName" required>
