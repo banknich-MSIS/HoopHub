@@ -1303,7 +1303,7 @@ nav ul li a img {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background-color: white;
+  background-color: var(--background-color);
   padding: 20px;
   border-radius: 10px;
   border: 2px solid var(--accent-color);
@@ -1319,6 +1319,11 @@ span.close {
   right: 4%;
 }
 
+h2.popuph2 {
+  color: var(--text-primary);
+  margin-top: 0;
+}
+
 /* Popup Content */
 .popup-content {
   display: flex;
@@ -1329,7 +1334,7 @@ span.close {
 /* Popup Buttons */
 .popup-buttons {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   margin-top: 10px;
 }
 
