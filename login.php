@@ -7,7 +7,7 @@ $email = $_POST["email"] ?? "";
 $password = $_POST["password"] ?? "";
 
 // Prepare and execute the SQL query
-$stmt = $conn->prepare("SELECT userID, userPassword, userType FROM User WHERE email = ?");
+$stmt = $conn->prepare("SELECT userID, userPassword, userTypeID FROM User WHERE email = ?");
 $stmt->bind_param("s", $email);
 $stmt->execute();
 $result = $stmt->get_result();
@@ -15,7 +15,7 @@ $result = $stmt->get_result();
 if ($row = $result->fetch_assoc()) {
     if (password_verify($password, $row["userPassword"])) {
         $_SESSION["userID"] = $row["userID"];
-        $_SESSION["userType"] = $row["userType"];
+        $_SESSION["userTypeID"] = $row["userTypeID"];
         echo json_encode(["success" => true, "message" => "Login successful!"]);
     } else {
         echo json_encode(["success" => false, "message" => "Invalid password."]);
