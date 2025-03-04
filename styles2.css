@@ -1219,6 +1219,18 @@ nav ul li a img {
 }
 
 /* ////////////////////////// POPUP STYLING //////////////////////////////////////*/
+/* fOR LATER
+.overlay {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.2); 
+  z-index: 999; 
+  display: none; 
+}
+*/
 
 .popup {
   display: none; /* Hidden by default */
@@ -1232,7 +1244,7 @@ nav ul li a img {
   border: 2px solid var(--accent-color);
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
   z-index: 1001; /* Ensure it's above other content */
-  width: 50%; /* Default width */
+  width: 40%; /* Default width */
   height: auto;
   text-align: center;
 }
@@ -1282,10 +1294,15 @@ form#loginForm {
   flex-direction: column;
 }
 
+form#signupForm {
+  display: flex;
+  flex-direction: column;
+}
+
 .popup-label {
   text-align: left;
-  margin-left: 45px;
-  margin-top: 10px;
+  margin-left: 12%;
+  margin-top: 3%;
   color: var(--accent-color);
   font-weight: bold;
 }
