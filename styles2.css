@@ -1333,6 +1333,12 @@ form#signupForm {
   background-color: #fffae1;
 }
 
+input:focus {
+  outline: none;
+  border: 2px solid var(--accent-color);
+}
+
+/*   OLD/non login POPUP BELOW */
 /* Popup Content */
 .popup-content {
   display: flex;
