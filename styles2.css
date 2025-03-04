@@ -1277,6 +1277,7 @@ nav ul li a img {
 }
 
 span.close {
+  cursor: pointer;
   position: absolute;
   top: 3%;
   right: 5%;
