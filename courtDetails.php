@@ -148,13 +148,13 @@ mysqli_close($con);
 
 
         <!-- Login and Signup Buttons -->
-        <button onclick="openPopup()">Login</button>
+        <button onclick="openLoginPopup()">Login</button>
         <button onclick="openSignupPopup()">Sign Up</button>
 
         <!-- Login Popup -->
         <div id="loginPopup" class="popup">
             <div class="popup-content">
-                <span class="close" onclick="closePopup()">&times;</span>
+                <span class="close" onclick="closeLoginPopup()">&times;</span>
                 <h2>Login</h2>
                 <form id="loginForm">
                     <label for="email">Email:</label>
@@ -369,11 +369,11 @@ mysqli_close($con);
 
     <script>
         // Login and Signup Functions
-        function openPopup() {
+        function openLoginPopup() {
             document.getElementById("loginPopup").style.display = "block";
         }
 
-        function closePopup() {
+        function closeLoginPopup() {
             document.getElementById("loginPopup").style.display = "none";
         }
 
@@ -400,7 +400,7 @@ mysqli_close($con);
                     document.getElementById("loginMessage").textContent = data.message;
                     if (data.success) {
                         setTimeout(() => {
-                            closePopup();
+                            closeLoginPopup();
                             window.location.href = "home.php"; // Redirect to a dashboard page
                         }, 1000);
                     }
@@ -424,7 +424,7 @@ mysqli_close($con);
                     if (data.success) {
                         setTimeout(() => {
                             closeSignupPopup();
-                            window.location.href = "home.php";
+                            openLoginPopup();
                         }, 1000);
                     }
                 })
