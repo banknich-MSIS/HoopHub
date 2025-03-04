@@ -1337,9 +1337,24 @@ form#loginForm {
 }
 
 .popup-button {
+  height: 35px;
+  color: var(--background-color);
+  background-color: var(--accent-color);
+  border: 1px solid var(--accent-color);
+  border-radius: 8px;
+  width: 60%;
+  display: flex;
+  justify-content: center;
+  font-weight: bold;
+  align-items: center;
+  margin: 20px auto;
 }
 
 .popup-input {
+  padding: 5px;
+  border: 1px solid var(--accent-color);
+  border-radius: 5px;
+  background-color: #fffae1;
 }
 
 /* Popup Content */

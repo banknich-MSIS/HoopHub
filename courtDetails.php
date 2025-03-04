@@ -161,7 +161,6 @@ mysqli_close($con);
 
                     <button type="submit" class="popup-button">Login</button>
                 </form>
-                <p id="loginMessage"></p>
 
                 <!-- New Section: Sign Up Prompt -->
                 <div class="signup-prompt">
@@ -202,7 +201,6 @@ mysqli_close($con);
 
                     <button type="submit" class="popup-button">Sign Up</button>
                 </form>
-                <p id="signupMessage"></p>
             </div>
         </div>
 
@@ -399,7 +397,7 @@ mysqli_close($con);
                 })
                 .then(response => response.json())
                 .then(data => {
-                    document.getElementById("loginMessage").textContent = data.message;
+                    alert(data.message)
                     if (data.success) {
                         setTimeout(() => {
                             closeLoginPopup();
@@ -422,7 +420,7 @@ mysqli_close($con);
                 })
                 .then(response => response.json())
                 .then(data => {
-                    document.getElementById("signupMessage").textContent = data.message;
+                    alert(data.message)
                     if (data.success) {
                         setTimeout(() => {
                             closeSignupPopup();
