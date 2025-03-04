@@ -17,5 +17,5 @@ session_destroy();
 sleep(1);
 
 // Redirect to the home page
-header("home.php"); // Use an absolute URL for better reliability
+header("/home.php"); // Use an absolute URL for better reliability
 exit(); // Ensure no further code is executed
