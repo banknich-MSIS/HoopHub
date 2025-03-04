@@ -1477,6 +1477,21 @@ body.signup-page {
     margin-bottom: 10px;
 }
 
+.friends-section button {
+    background-color: var(--accent-color); /* Set background to accent color */
+    color: white;                         /* Set text color to white */
+    font-size: 16px;                      /* Make the text a little bigger */
+    padding: 10px 20px;                   /* Increase padding to make the button bigger */
+    border: none;                         /* Remove any default border */
+    border-radius: 5px;                   /* Add rounded corners */
+    cursor: pointer;                     /* Change cursor to pointer for better UX */
+    transition: background-color 0.3s ease; /* Smooth transition for hover effect */
+}
+
+.friends-section button:hover {
+    background-color: var(--accent-color2); /* Change to accent-color2 on hover */
+}
+
 /* Trainer Section */
 .trainer-section {
     background-color: var(--secondary-color);
