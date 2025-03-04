@@ -541,16 +541,20 @@ mysqli_close($con);
                 loginForm.addEventListener("submit", function(event) {
                     event.preventDefault(); // Prevent the default form submission
 
-                    const formData = new FormData(loginForm); // Get form data
-                    const data = Object.fromEntries(formData.entries()); // Convert FormData to a plain object
+                    // Get email and password from the form
+                    const email = loginForm.querySelector('input[name="email"]').value;
+                    const password = loginForm.querySelector('input[name="password"]').value;
 
-                    // Send data to login.php
+                    // Send only email and password to login.php
                     fetch("login.php", {
                             method: "POST",
                             headers: {
                                 "Content-Type": "application/json", // Send data as JSON
                             },
-                            body: JSON.stringify(data), // Convert data to JSON
+                            body: JSON.stringify({
+                                email,
+                                password
+                            }), // Convert data to JSON
                         })
                         .catch((error) => {
                             console.error("Error:", error); // Log any errors

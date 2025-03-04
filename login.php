@@ -8,12 +8,15 @@ error_log("Login script started.");
 $error = ""; // Store error messages
 $success = false; // Indicate success
 
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
+// Read JSON data from the request body
+$input = json_decode(file_get_contents("php://input"), true);
+
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($input['email']) && isset($input['password'])) {
     // Debugging: Log that a POST request was received
     error_log("POST request received for login.");
 
-    $email = trim($_POST['email']);
-    $userPassword = $_POST['password'];
+    $email = trim($input['email']);
+    $userPassword = $input['password'];
 
     // Debugging: Log the submitted email and password
     error_log("Submitted email: " . $email);
@@ -92,7 +95,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
     }
 } else {
     // Debugging: Log that no POST request was received
-    error_log("No POST request received.");
+    error_log("No POST request received or missing email/password in JSON.");
 }
 
 // Log error to server logs
