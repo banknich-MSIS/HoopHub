@@ -540,24 +540,27 @@ mysqli_close($con);
                     event.preventDefault();
 
                     const formData = new FormData(this);
-                    console.log([...formData.entries()]); // Debugging
+                    const data = Object.fromEntries(formData.entries()); // Convert FormData to a plain object
 
                     fetch("login.php", {
                             method: "POST",
-                            body: formData,
+                            headers: {
+                                "Content-Type": "application/json", // Send data as JSON
+                            },
+                            body: JSON.stringify(data), // Convert data to JSON
                         })
                         .then((response) => {
                             if (!response.ok) {
                                 throw new Error("Network response was not ok");
                             }
-                            return response.json();
+                            return response.json(); // Parse the response as JSON
                         })
                         .then((data) => {
                             console.log(data); // Debugging
                             if (data.success) {
                                 window.location.href = data.redirect; // Redirect on success
                             } else {
-                                alert(data.error); // Show error message
+                                alert(data.error || "Login failed. Please try again."); // Show error message
                             }
                         })
                         .catch((error) => {
@@ -576,7 +579,7 @@ mysqli_close($con);
 
             const formData = new FormData(this);
 
-            fetch("signup.php", {
+            fetch("signUp.php", {
                     method: "POST",
                     body: formData,
                 })
