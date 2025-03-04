@@ -16,6 +16,6 @@ session_destroy();
 // Optional: Add a small delay to ensure the session is destroyed
 sleep(1);
 
-// Redirect to the home page
-header("/home.php"); // Use an absolute URL for better reliability
+// Redirect to the myProfile.php page
+header("Location: myProfile.php"); // Use an absolute URL for better reliability
 exit(); // Ensure no further code is executed
