@@ -385,15 +385,17 @@ mysqli_close($con);
             document.getElementById("signupPopup").style.display = "none";
         }
 
-        // Login Form Submission
         document.getElementById("loginForm").addEventListener("submit", function(event) {
             event.preventDefault();
 
-            let formData = new FormData(this);
+            let formData = new URLSearchParams(new FormData(this)); // Convert FormData to URL-encoded format
 
             fetch("backend/login.php", {
                     method: "POST",
-                    body: formData
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body: formData.toString() // Convert it to string format
                 })
                 .then(response => response.json())
                 .then(data => {
@@ -407,6 +409,7 @@ mysqli_close($con);
                 })
                 .catch(error => console.error("Error:", error));
         });
+
 
         // Signup Form Submission
         document.getElementById("signupForm").addEventListener("submit", function(event) {
