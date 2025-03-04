@@ -147,6 +147,22 @@ mysqli_close($con);
     <main class="main-content">
 
 
+
+
+        <!-- Login Required Popup -->
+        <div id="loginRequiredPopup" class="popup">
+            <div class="popup-content">
+                <span class="close" onclick="closeLoginRequiredPopup()">&times;</span>
+                <h2>Login Required</h2>
+                <p>You must be logged in to submit a review.</p>
+                <div class="popup-buttons">
+                    <button onclick="openLoginPopup()">Log In</button>
+                    <button onclick="openSignupPopup()">Sign Up</button>
+                </div>
+            </div>
+        </div>
+
+
         <!-- Login Popup -->
         <div id="loginPopup" class="popup">
             <div class="popup-content">
@@ -370,6 +386,16 @@ mysqli_close($con);
 
     <script>
         // Login and Signup Functions
+
+        function openLoginRequiredPopup() {
+            document.getElementById("loginRequiredPopup").style.display = "flex";
+        }
+
+        // Function to close the login required popup
+        function closeLoginRequiredPopup() {
+            document.getElementById("loginRequiredPopup").style.display = "none";
+        }
+
         function openLoginPopup() {
             document.getElementById("loginPopup").style.display = "block";
         }
@@ -462,8 +488,7 @@ mysqli_close($con);
                 callback();
             } else {
                 // If not logged in, show a login popup or redirect to the login page
-                alert("You must be logged in to add a review.");
-                openLoginPopup(); // Assuming you have a function to open the login popup
+                loginRequiredPopup(); // Assuming you have a function to open the login popup
             }
         }
 
