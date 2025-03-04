@@ -432,7 +432,7 @@ mysqli_close($con);
         });
 
 
-        /*     ---------------- added while login was working -----------*/
+        /*     ---------------- added while login was working -----------
         // callback function 
         function requireLogin(callback) {
             // Check if the user is logged in (you can use a session variable or a flag)
@@ -473,7 +473,7 @@ mysqli_close($con);
             }
         });
 
-        /*     ---------------- ^^^^^^^^^ end of added while login was working ^^^^^ -----------*/
+             ---------------- ^^^^^^^^^ end of added while login was working ^^^^^ -----------*/
 
         // Function to handle check-in/check-out
         function handleCheckIn() {
