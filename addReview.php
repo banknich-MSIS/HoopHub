@@ -8,11 +8,11 @@ echo "<pre>Session Data in addReview.php: ";
 print_r($_SESSION);
 echo "</pre>";
 
-// Check if the user is logged in
+// Check if the user is logged in if not terminates.
 if (!isset($_SESSION['user']['userID'])) {
-    // Debugging: Print why the user is being redirected
-    echo "<pre>Redirecting to login.php because userID is not set in the session.</pre>";
-    header("Location: login.php");
+    // Return a JSON response instead of redirecting
+    header('Content-Type: application/json');
+    echo json_encode(["success" => false, "message" => "You must be logged in to submit a review."]);
     exit();
 }
 

@@ -1,7 +1,12 @@
 <?php
 session_start();
-if (!isset($_SESSION['user'])) {
-    header("Location: login.php"); // Redirect to login if not logged in
+
+
+// Check if the user is logged in if not terminates.
+if (!isset($_SESSION['user']['userID'])) {
+    // Return a JSON response instead of redirecting
+    header('Content-Type: application/json');
+    echo json_encode(["success" => false, "message" => "You must be logged in to submit a game invite."]);
     exit();
 }
 // Enable error reporting for debugging
