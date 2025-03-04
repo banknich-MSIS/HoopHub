@@ -7,19 +7,12 @@ error_reporting(E_ALL);
 // Store the current page URL
 $_SESSION['last_page'] = $_SERVER['REQUEST_URI'];
 
-// Debugging output to the browser
-echo "<pre>Session in courtDetails: ";
-print_r($_SESSION);
-echo "</pre>";
-
-// Debugging output to server logs
-error_log("Session Data in courtDetails: " . print_r($_SESSION, true));
-
 // Database connection
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
 if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
+
 // Get the courtID from POST or GET
 $courtID = isset($_POST['courtID']) ? intval($_POST['courtID']) : (isset($_GET['courtID']) ? intval($_GET['courtID']) : 0);
 
@@ -143,7 +136,6 @@ mysqli_close($con);
                 <li><a href="gameInvite.php">Game Invite</a></li>
                 <li><a href="friendsList.php">Friends List</a></li>
                 <li>
-                <li>
                     <a href="myProfile.php" class="user-account-button">
                         <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
                     </a>
@@ -153,72 +145,6 @@ mysqli_close($con);
     </header>
 
     <main class="main-content">
-
-
-
-
-        <button onclick="openPopup()">Login</button>
-
-        <div id="loginPopup" class="popup">
-            <div class="popup-content">
-                <span class="close" onclick="closePopup()">&times;</span>
-                <h2>Login</h2>
-                <form id="loginForm">
-                    <label for="email">Email:</label>
-                    <input type="email" id="email" name="email" required>
-
-                    <label for="password">Password:</label>
-                    <input type="password" id="password" name="password" required>
-
-                    <button type="submit">Login</button>
-                </form>
-                <p id="loginMessage"></p>
-            </div>
-        </div>
-
-
-
-
-        <button onclick="openSignupPopup()">Sign Up</button>
-
-        <div id="signupPopup" class="popup">
-            <div class="popup-content">
-                <span class="close" onclick="closeSignupPopup()">&times;</span>
-                <h2>Sign Up</h2>
-                <form id="signupForm">
-                    <label for="firstName">First Name:</label>
-                    <input type="text" id="firstName" name="firstName" required>
-
-                    <label for="middleInitial">Middle Initial:</label>
-                    <input type="text" id="middleInitial" name="middleInitial" maxlength="1">
-
-                    <label for="lastName">Last Name:</label>
-                    <input type="text" id="lastName" name="lastName" required>
-
-                    <label for="email">Email:</label>
-                    <input type="email" id="email" name="email" required>
-
-                    <label for="password">Password:</label>
-                    <input type="password" id="password" name="password" required>
-
-                    <label for="phoneNumber">Phone Number:</label>
-                    <input type="text" id="phoneNumber" name="phoneNumber">
-
-                    <label for="dateOfBirth">Date of Birth:</label>
-                    <input type="date" id="dateOfBirth" name="dateOfBirth">
-
-                    <label for="userBio">Bio:</label>
-                    <textarea id="userBio" name="userBio"></textarea>
-
-                    <button type="submit">Sign Up</button>
-                </form>
-                <p id="signupMessage"></p>
-            </div>
-        </div>
-
-
-
-
         <div class="court-details-container">
             <div class="court-details-column-left">
                 <div class="court-info">
@@ -257,7 +183,6 @@ mysqli_close($con);
                             </ul>
                         </div>
                     </div>
-
                 </div>
                 <div id="map"></div>
             </div>
@@ -300,12 +225,9 @@ mysqli_close($con);
                         </div>
                     </div>
                 <?php endif; ?>
-
-
-
-
             </div>
         </div>
+
         <!-- Reviews Section -->
         <section class="reviews-section">
             <!-- Buttons for adding a review and viewing all reviews -->
@@ -340,6 +262,7 @@ mysqli_close($con);
                     <h2>Review Already Exists</h2>
                     <p>You have already submitted a review for this court.</p>
                 </div>
+            </div>
         </section>
     </main>
 
@@ -382,6 +305,7 @@ mysqli_close($con);
             <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
         </div>
     </footer>
+
     <script>
         // Function to handle check-in/check-out
         function handleCheckIn() {
@@ -518,69 +442,6 @@ mysqli_close($con);
             document.getElementById("playerPopup").style.display = "none"; // Hide popup
         }
 
-        function openPopup() {
-            document.getElementById("loginPopup").style.display = "block";
-        }
-
-        function closePopup() {
-            document.getElementById("loginPopup").style.display = "none";
-        }
-
-        document.getElementById("loginForm").addEventListener("submit", function(event) {
-            event.preventDefault();
-
-            let formData = new FormData(this);
-
-            fetch("login.php", {
-                    method: "POST",
-                    body: formData
-                })
-                .then(response => response.json())
-                .then(data => {
-                    document.getElementById("loginMessage").textContent = data.message;
-                    if (data.success) {
-                        setTimeout(() => {
-                            closePopup();
-                            window.location.href = "home.php"; // Redirect to a dashboard page
-                        }, 1000);
-                    }
-                })
-                .catch(error => console.error("Error:", error));
-        });
-
-
-        function openSignupPopup() {
-            document.getElementById("signupPopup").style.display = "block";
-        }
-
-        function closeSignupPopup() {
-            document.getElementById("signupPopup").style.display = "none";
-        }
-
-        document.getElementById("signupForm").addEventListener("submit", function(event) {
-            event.preventDefault();
-
-            let formData = new FormData(this);
-
-            fetch("signUp.php", {
-                    method: "POST",
-                    body: formData
-                })
-                .then(response => response.json())
-                .then(data => {
-                    document.getElementById("signupMessage").textContent = data.message;
-                    if (data.success) {
-                        setTimeout(() => {
-                            closeSignupPopup();
-                            window.location.href = "home.php";
-                        }, 1000);
-                    }
-                })
-                .catch(error => console.error("Error:", error));
-        });
-
-
-
         // Initialize the map
         document.addEventListener("DOMContentLoaded", function() {
             var map = L.map('map');
@@ -612,30 +473,6 @@ mysqli_close($con);
                     icon: customIcon
                 }).addTo(map);
                 map.setView([lat, lon], 16);
-            });
-        });
-
-        // Add event listeners
-        document.addEventListener("DOMContentLoaded", function() {
-            // Check-in button
-            document.querySelector(".check-btn").addEventListener("click", function(event) {
-                handleCheckIn();
-            });
-
-            // Add review button
-            document.querySelector(".review-btn").addEventListener("click", function(event) {
-                event.preventDefault(); // Prevent the default link behavior
-                handleAddReviewClick(<?php echo $courtID; ?>);
-            });
-
-            // View players button
-            document.querySelector(".view-players-btn").addEventListener("click", function(event) {
-                openPlayerPopup();
-            });
-
-            // Edit photo button
-            document.querySelector(".edit-photo-btn").addEventListener("click", function(event) {
-                toggleEditPhotoForm();
             });
         });
     </script>
