@@ -190,6 +190,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hoop Hub - View Profile</title>
     <link rel="icon" type="image/x-icon" href="Images\Icons\hoopHubBallLogo.svg">
+    <link rel="apple-touch-icon" href="Images\Icons\HoopHubBallIphoneIcon.png">
     <link href="styles2.css" rel="stylesheet">
 </head>
 
@@ -381,7 +382,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
             </div>
             <div class="login-container">
                 <?php if (!empty($error)) echo "<p style='color:red;'>$error</p>"; ?>
-                <form action="login.php" method="POST">
+                <form action="backend/login.php" method="POST">
                     <input type="email" name="email" placeholder="Email" required>
                     <input type="password" name="password" placeholder="Password" required>
                     <button type="submit" name="login">Login</button>
@@ -389,7 +390,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                 <div class="separator">
                     <span>Don't have an account?</span>
                 </div>
-                <a href="signUp.php">Sign Up</a>
+                <a href="backend/signUp.php">Sign Up</a>
             </div>
         </div>
     </div>

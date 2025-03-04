@@ -1,7 +1,7 @@
 <?php
 session_start();
 header("Content-Type: application/json");
-include 'databaseConnect.php'; // Database connection
+include 'backend/databaseConnect.php'; // Database connection
 
 $email = $_POST["email"] ?? "";
 $password = $_POST["password"] ?? "";

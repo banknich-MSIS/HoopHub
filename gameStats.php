@@ -73,6 +73,7 @@ mysqli_close($con);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Game Stats</title>
     <link rel="icon" type="image/x-icon" href="Images\Icons\hoopHubBallLogo.svg">
+    <link rel="apple-touch-icon" href="Images\Icons\HoopHubBallIphoneIcon.png">
     <link href="styles2.css" rel="stylesheet">
 </head>
 
@@ -184,7 +185,7 @@ mysqli_close($con);
                 }
 
                 if ($isInvited && !$hasAddedStats): ?>
-                    <form method="post" action="addPlayerStats.php">
+                    <form method="post" action="backend/addPlayerStats.php">
                         <input type="hidden" name="gameID" value="<?php echo $gameID; ?>">
                         <input type="hidden" name="userID" value="<?php echo $loggedInUserID; ?>">
 
@@ -243,7 +244,7 @@ mysqli_close($con);
 
                         <!-- Submit Button -->
                         <div class="form-field">
-                            <input type="submit" name="addPlayerStats" value="Add Stats" class="cta-button">
+                            <input type="submit" name="backend/addPlayerStats" value="Add Stats" class="cta-button">
                         </div>
                     </form>
                 <?php endif; ?>

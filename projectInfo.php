@@ -10,6 +10,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About the Project</title>
     <link rel="icon" type="image/x-icon" href="Images\Icons\hoopHubBallLogo.svg">
+    <link rel="apple-touch-icon" href="Images\Icons\HoopHubBallIphoneIcon.png">
     <link rel="stylesheet" href="styles2.css">
 </head>
 

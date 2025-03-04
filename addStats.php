@@ -53,6 +53,7 @@ mysqli_close($con);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Stats</title>
     <link rel="icon" type="image/x-icon" href="Images\Icons\hoopHubBallLogo.svg">
+    <link rel="apple-touch-icon" href="Images\Icons\HoopHubBallIphoneIcon.png">
     <link href="styles2.css" rel="stylesheet">
 </head>
 
@@ -105,7 +106,7 @@ mysqli_close($con);
         <section class="form-section">
             <h2 class="add-h2">Add Stats</h2>
             <div class="form-wrapper">
-                <form method="post" action="addPlayerStats.php">
+                <form method="post" action="backend/addPlayerStats.php">
                     <!-- Game Type -->
                     <div class="form-field">
                         <label for="gameType">Game Type: <span style="color:red">*</span></label>

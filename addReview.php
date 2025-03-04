@@ -42,6 +42,7 @@ echo "<pre>Type: $type, Entity ID: $entityID</pre>";
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Court</title>
     <link rel="icon" type="image/x-icon" href="Images\Icons\hoopHubBallLogo.svg">
+    <link rel="apple-touch-icon" href="Images\Icons\HoopHubBallIphoneIcon.png">
     <link href="styles2.css" rel="stylesheet">
 </head>
 
@@ -94,7 +95,7 @@ echo "<pre>Type: $type, Entity ID: $entityID</pre>";
         <section class="form-section">
             <h2 class="add-h2">Add a Basketball Court</h2>
             <div class="form-wrapper">
-                <form method="post" action="submitReview.php">
+                <form method="post" action="backend/submitReview.php">
                     <!-- Hidden fields for type and entityID -->
                     <input type="hidden" name="type" value="<?php echo htmlspecialchars($type); ?>">
                     <input type="hidden" name="entityID" value="<?php echo htmlspecialchars($entityID); ?>">

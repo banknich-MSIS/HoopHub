@@ -1,6 +1,6 @@
 <?php
 header("Content-Type: application/json");
-include 'databaseConnect.php'; // Database connection
+include 'backend/databaseConnect.php'; // Database connection
 
 $firstName = $_POST['firstName'] ?? '';
 $middleInitial = $_POST['middleInitial'] ?? '';

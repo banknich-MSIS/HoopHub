@@ -138,6 +138,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hoop Hub - My Profile</title>
     <link rel="icon" type="image/x-icon" href="Images\Icons\hoopHubBallLogo.svg">
+    <link rel="apple-touch-icon" href="Images\Icons\HoopHubBallIphoneIcon.png">
     <link href="styles2.css" rel="stylesheet">
 </head>
 
@@ -282,7 +283,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
 
             <!-- Logout Button -->
             <div class="profile-actions" style="margin-top: 20px;">
-                <form method="POST" action="logout.php">
+                <form method="POST" action="backend/logout.php">
                     <button type="submit" name="action" value="logout" class="logout-button">Logout</button>
                 </form>
             </div>

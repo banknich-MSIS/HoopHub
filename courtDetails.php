@@ -96,6 +96,7 @@ mysqli_close($con);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hoop Hub - Court Details</title>
     <link rel="icon" type="image/x-icon" href="Images\Icons\hoopHubBallLogo.svg">
+    <link rel="apple-touch-icon" href="Images\Icons\HoopHubBallIphoneIcon.png">
     <link href="styles2.css" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -275,7 +276,7 @@ mysqli_close($con);
                             <div class="popup-content">
                                 <span class="close" onclick="toggleEditPhotoForm()">&times;</span>
                                 <h2>Edit Court Photo</h2>
-                                <form id="editPhotoForm" method="POST" enctype="multipart/form-data" action="addCourtPhoto.php">
+                                <form id="editPhotoForm" method="POST" enctype="multipart/form-data" action="backend/addCourtPhoto.php">
                                     <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
                                     <label for="courtPhoto">Upload New Photo:</label>
                                     <input type="file" id="courtPhoto" name="courtPhoto" accept="image/*" required>
@@ -390,7 +391,7 @@ mysqli_close($con);
 
             let formData = new FormData(this);
 
-            fetch("login.php", {
+            fetch("backend/login.php", {
                     method: "POST",
                     body: formData
                 })
@@ -413,7 +414,7 @@ mysqli_close($con);
 
             let formData = new FormData(this);
 
-            fetch("signUp.php", {
+            fetch("backend/signUp.php", {
                     method: "POST",
                     body: formData
                 })
@@ -454,7 +455,7 @@ mysqli_close($con);
         function openPlayerPopup() {
             requireLogin(function() {
                 // Fetch players via AJAX
-                fetch(`getPlayers.php?courtID=<?php echo $courtID; ?>`)
+                fetch(`backend/getPlayers.php?courtID=<?php echo $courtID; ?>`)
                     .then(response => response.json())
                     .then(data => {
                         const playerList = document.getElementById("playerList");
@@ -481,7 +482,7 @@ mysqli_close($con);
             var form = document.getElementById('checkInForm');
             var formData = new FormData(form);
 
-            fetch('activePlayer.php', {
+            fetch('backend/activePlayer.php', {
                     method: 'POST',
                     body: formData
                 })
