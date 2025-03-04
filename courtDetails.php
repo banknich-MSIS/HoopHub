@@ -296,7 +296,7 @@ mysqli_close($con);
             <div class="review-buttons">
                 <?php
                 $isLoggedIn = isset($_SESSION['user']['userID']);
-                echo "<pre>Is Logged In: " . ($isLoggedIn ? 'Yes' : 'No') . "</pre>";
+                echo "<pre>Is Logged In: " . (isset($_SESSION['user']) && isset($_SESSION['user']['userID']) ? 'Yes' : 'No') . "</pre>";
                 ?>
                 <a href="#" onclick="handleAddReviewClick(<?php echo $courtID; ?>)" class="review-btn">
                     <i class="fas fa-plus"></i> Add a Review
