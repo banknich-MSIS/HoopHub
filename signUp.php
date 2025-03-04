@@ -36,7 +36,7 @@ $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
 // Insert user into database
 $stmt = $con->prepare("INSERT INTO User (firstName, middleInitial, lastName, email, userPassword, phoneNumber, dateOfBirth, accountCreatedDate) VALUES (?, ?, ?, ?, ?, ?, ?, ?, CURDATE())");
-$stmt->bind_param("ssssssss", $firstName, $middleInitial, $lastName, $email, $hashedPassword, $phoneNumber, $dateOfBirth);
+$stmt->bind_param("sssssss", $firstName, $middleInitial, $lastName, $email, $hashedPassword, $phoneNumber, $dateOfBirth);
 
 if ($stmt->execute()) {
     echo json_encode(["success" => true, "message" => "Sign-up successful! You can now log in."]);
