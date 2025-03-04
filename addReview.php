@@ -95,7 +95,7 @@ echo "<pre>Type: $type, Entity ID: $entityID</pre>";
         <section class="form-section">
             <h2 class="add-h2">Add a Basketball Court</h2>
             <div class="form-wrapper">
-                <form method="post" action="backend/submitReview.php">
+                <form method="post" action="submitReview.php">
                     <!-- Hidden fields for type and entityID -->
                     <input type="hidden" name="type" value="<?php echo htmlspecialchars($type); ?>">
                     <input type="hidden" name="entityID" value="<?php echo htmlspecialchars($entityID); ?>">

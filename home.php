@@ -6,7 +6,7 @@ error_reporting(E_ALL);
 
 session_start();
 
-include 'backend/databaseConnect.php'; // Database connection
+include 'databaseConnect.php'; // Database connection
 
 $sql = "SELECT c.* FROM Court c
         JOIN CourtOfTheWeek cotw ON c.courtID = cotw.courtID

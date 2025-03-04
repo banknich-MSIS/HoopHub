@@ -198,7 +198,7 @@ mysqli_close($con);
             }
 
             function saveCoordinates(courtID, lat, lon) {
-                fetch("backend/save_coordinates.php", {
+                fetch("save_coordinates.php", {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/x-www-form-urlencoded"

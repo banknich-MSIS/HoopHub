@@ -190,7 +190,7 @@ if (!$con) {
                             <p><?php echo $fullAddress; ?></p>
                             <p><strong>Players:</strong> <?php echo $court['playerCount']; ?></p>
                             <?php if (isset($_SESSION['userID'])): ?>
-                                <form action="backend/activePlayer.php" method="POST">
+                                <form action="activePlayer.php" method="POST">
                                     <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
                                     <button type="submit" name="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>" class="check-btn">
                                         <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>

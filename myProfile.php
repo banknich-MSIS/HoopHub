@@ -285,7 +285,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
 
             <!-- Logout Button -->
             <div class="profile-actions" style="margin-top: 20px;">
-                <form method="POST" action="backend/logout.php">
+                <form method="POST" action="logout.php">
                     <button type="submit" name="action" value="logout" class="logout-button">Logout</button>
                 </form>
             </div>

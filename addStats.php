@@ -106,7 +106,7 @@ mysqli_close($con);
         <section class="form-section">
             <h2 class="add-h2">Add Stats</h2>
             <div class="form-wrapper">
-                <form method="post" action="backend/addPlayerStats.php">
+                <form method="post" action="addPlayerStats.php">
                     <!-- Game Type -->
                     <div class="form-field">
                         <label for="gameType">Game Type: <span style="color:red">*</span></label>

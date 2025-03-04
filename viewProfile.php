@@ -382,7 +382,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
             </div>
             <div class="login-container">
                 <?php if (!empty($error)) echo "<p style='color:red;'>$error</p>"; ?>
-                <form action="backend/login.php" method="POST">
+                <form action="login.php" method="POST">
                     <input type="email" name="email" placeholder="Email" required>
                     <input type="password" name="password" placeholder="Password" required>
                     <button type="submit" name="login">Login</button>
@@ -390,7 +390,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                 <div class="separator">
                     <span>Don't have an account?</span>
                 </div>
-                <a href="backend/signUp.php">Sign Up</a>
+                <a href="signUp.php">Sign Up</a>
             </div>
         </div>
     </div>
