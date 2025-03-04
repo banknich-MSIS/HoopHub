@@ -572,7 +572,7 @@ mysqli_close($con);
                     if (data.success) {
                         setTimeout(() => {
                             closeSignupPopup();
-                            window.location.href = "login.html"; // Redirect to login page
+                            window.location.href = "home.php";
                         }, 1000);
                     }
                 })
