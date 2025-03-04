@@ -207,9 +207,9 @@ mysqli_close($con);
 
                 <div class="separator">
                     <span>Already have an account?</span>
-                    <div class="login-prompt">
-                        <button onclick="closeSignupPopup(); openLoginPopup()" class="popup-button">Login</button>
-                    </div>
+                </div>
+                <div class="login-prompt">
+                    <button onclick="closeSignupPopup(); openLoginPopup()" class="popup-button">Login</button>
                 </div>
             </div>
         </div>
