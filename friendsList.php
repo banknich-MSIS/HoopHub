@@ -7,10 +7,13 @@ session_start();
 // Ensure user session contains userID
 $loggedInUserID = null;
 
-if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
-    $loggedInUserID = intval($_SESSION['user']['userID']);
-} elseif (is_numeric($_SESSION['user'])) {
-    $loggedInUserID = intval($_SESSION['user']);
+if (isset($_SESSION['user'])) {
+    // Ensure user session contains userID
+    if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
+        $loggedInUserID = intval($_SESSION['user']['userID']);
+    } elseif (is_numeric($_SESSION['user'])) {
+        $loggedInUserID = intval($_SESSION['user']);
+    }
 }
 
 // Database Connection
