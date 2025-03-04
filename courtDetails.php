@@ -153,6 +153,24 @@ mysqli_close($con);
     </header>
 
     <main class="main-content">
+        <button onclick="openPopup()">Login</button>
+
+        <div id="loginPopup" class="popup">
+            <div class="popup-content">
+                <span class="close" onclick="closePopup()">&times;</span>
+                <h2>Login</h2>
+                <form id="loginForm">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+
+                    <button type="submit">Login</button>
+                </form>
+                <p id="loginMessage"></p>
+            </div>
+        </div>
         <div class="court-details-container">
             <div class="court-details-column-left">
                 <div class="court-info">
@@ -511,16 +529,35 @@ mysqli_close($con);
             document.getElementById("playerPopup").style.display = "none"; // Hide popup
         }
 
-        // Function to open the login popup
-        function openLoginPopup() {
-            closeSignupPopup(); // Close signup popup if open
-            document.getElementById("loginPopup").style.display = "flex";
+        function openPopup() {
+            document.getElementById("loginPopup").style.display = "block";
         }
 
-        // Function to close the login popup
-        function closeLoginPopup() {
+        function closePopup() {
             document.getElementById("loginPopup").style.display = "none";
         }
+
+        document.getElementById("loginForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let formData = new FormData(this);
+
+            fetch("login.php", {
+                    method: "POST",
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("loginMessage").textContent = data.message;
+                    if (data.success) {
+                        setTimeout(() => {
+                            closePopup();
+                            window.location.href = "dashboard.php"; // Redirect to a dashboard page
+                        }, 1000);
+                    }
+                })
+                .catch(error => console.error("Error:", error));
+        });
 
         // Function to open the signup popup
         function openSignupPopup() {
@@ -533,39 +570,6 @@ mysqli_close($con);
             document.getElementById("signupPopup").style.display = "none";
         }
 
-        // Handle login form submission
-        document.addEventListener("DOMContentLoaded", function() {
-            const loginForm = document.getElementById("loginForm");
-
-            if (loginForm) {
-                loginForm.addEventListener("submit", function(event) {
-                    event.preventDefault(); // Prevent the default form submission
-
-                    // Get email and password from the form
-                    const email = loginForm.querySelector('input[name="email"]').value;
-                    const password = loginForm.querySelector('input[name="password"]').value;
-
-                    // Send only email and password to login.php
-                    fetch("login.php", {
-                            method: "POST",
-                            headers: {
-                                "Content-Type": "application/json", // Send data as JSON
-                            },
-                            body: JSON.stringify({
-                                email,
-                                password
-                            }), // Convert data to JSON
-                        })
-                        .catch((error) => {
-                            console.error("Error:", error); // Log any errors
-                        });
-                });
-            } else {
-                console.error("Login form not found!"); // Log if the form is missing
-            }
-        });
-
-        // Handle signup form submission
         // Handle signup form submission
         document.addEventListener("DOMContentLoaded", function() {
             const signupForm = document.getElementById("signupForm");
