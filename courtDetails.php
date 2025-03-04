@@ -388,7 +388,7 @@ mysqli_close($con);
         // Login and Signup Functions
 
         function openLoginRequiredPopup() {
-            document.getElementById("loginRequiredPopup").style.display = "flex";
+            document.getElementById("loginRequiredPopup").style.display = "block";
         }
 
         // Function to close the login required popup
