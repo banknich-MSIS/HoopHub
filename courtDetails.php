@@ -432,48 +432,8 @@ mysqli_close($con);
         });
 
 
-        /*     ---------------- added while login was working -----------
-        // callback function 
-        function requireLogin(callback) {
-            // Check if the user is logged in (you can use a session variable or a flag)
-            const isLoggedIn = <?php echo isset($_SESSION['user']['userID']) ? 'true' : 'false'; ?>;
 
-            if (isLoggedIn) {
-                // If logged in, execute the callback function
-                callback();
-            } else {
-                // If not logged in, open the login popup
-                openLoginPopup();
-            }
-        }
 
-        document.addEventListener("DOMContentLoaded", function() {
-            // Example: Add Review Button
-            const addReviewButton = document.querySelector(".review-btn"); // Adjust the selector as needed
-            if (addReviewButton) {
-                addReviewButton.addEventListener("click", function(event) {
-                    event.preventDefault(); // Prevent default action (e.g., following a link)
-                    requireLogin(function() {
-                        // Proceed to add review (e.g., redirect to add review page)
-                        window.location.href = `addReview.php?courtID=<?php echo $courtID; ?>`;
-                    });
-                });
-            }
-
-            // Example: Check-In Button
-            const checkInButton = document.querySelector(".check-btn"); // Adjust the selector as needed
-            if (checkInButton) {
-                checkInButton.addEventListener("click", function(event) {
-                    event.preventDefault(); // Prevent default action
-                    requireLogin(function() {
-                        // Proceed with check-in/check-out logic
-                        submitCheckInOut();
-                    });
-                });
-            }
-        });
-
-             ---------------- ^^^^^^^^^ end of added while login was working ^^^^^ -----------*/
 
         // Function to handle check-in/check-out
         function handleCheckIn() {
@@ -493,28 +453,29 @@ mysqli_close($con);
 
         // Function to open the player popup
         function openPlayerPopup() {
-            // Fetch players via AJAX
-            fetch(`getPlayers.php?courtID=<?php echo $courtID; ?>`)
-                .then(response => response.json())
-                .then(data => {
-                    const playerList = document.getElementById("playerList");
-                    playerList.innerHTML = ""; // Clear previous data
+            requireLogin(function() {
+                // Fetch players via AJAX
+                fetch(`getPlayers.php?courtID=<?php echo $courtID; ?>`)
+                    .then(response => response.json())
+                    .then(data => {
+                        const playerList = document.getElementById("playerList");
+                        playerList.innerHTML = ""; // Clear previous data
 
-                    if (data.length > 0) {
-                        data.forEach(player => {
-                            const li = document.createElement("li");
-                            li.textContent = player.name; // Assuming 'name' is a field in the response
-                            playerList.appendChild(li);
-                        });
-                    } else {
-                        playerList.innerHTML = "<li>No players checked in.</li>";
-                    }
+                        if (data.length > 0) {
+                            data.forEach(player => {
+                                const li = document.createElement("li");
+                                li.textContent = player.name; // Assuming 'name' is a field in the response
+                                playerList.appendChild(li);
+                            });
+                        } else {
+                            playerList.innerHTML = "<li>No players checked in.</li>";
+                        }
 
-                    document.getElementById("playerPopup").style.display = "flex"; // Show popup
-                })
-                .catch(error => console.error("Error fetching players:", error));
+                        document.getElementById("playerPopup").style.display = "flex"; // Show popup
+                    })
+                    .catch(error => console.error("Error fetching players:", error));
+            });
         }
-
 
         // Function to submit check-in/check-out
         function submitCheckInOut() {
