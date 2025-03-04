@@ -1259,7 +1259,7 @@ nav ul li a img {
 
 .popup-button:hover {
   background: var(--button-hover-color);
-  color: white;
+  color: var(--background-color);
   transform: scale(1.05);
 }
 
@@ -1284,6 +1284,9 @@ form#loginForm {
 .popup-label {
   text-align: left;
   margin-left: 10px;
+  margin-top: 10px;
+  color: var(--accent-color);
+  font-weight: bold;
 }
 
 .popup-button {
@@ -1304,7 +1307,7 @@ form#loginForm {
 }
 
 .popup-input {
-  padding: 5px;
+  padding: 10px;
   border: 1px solid var(--accent-color);
   border-radius: 5px;
   background-color: #fffae1;
@@ -1314,7 +1317,6 @@ form#loginForm {
 .popup-content {
   display: flex;
   flex-direction: column;
-  gap: 10px; /* Spacing between elements */
 }
 
 /* Popup Buttons */
