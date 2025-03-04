@@ -223,7 +223,8 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                 </div>
 
                 <!-- Friends Section -->
-                <div class="add-court-btn" >
+                <div class="friends-section" >
+                    <h2>Friends</h2>
                     <button onclick="openFriendsPopup()">See Friends</button>
                     <button onclick="window.location.href='userSearch.php'">Add Friends</button>
                 </div>
