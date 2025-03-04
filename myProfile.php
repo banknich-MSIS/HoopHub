@@ -224,7 +224,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
 
                 <!-- Friends Section -->
                 <div class="friends-section" >
-                    <h2>Friends</h2>
+                    <h2 style="color: var(--primary-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 5px; margin-bottom: 10px;">Friends</h2>
                     <p><button onclick="openFriendsPopup()">See Friends</button></p>
                     <p><button onclick="window.location.href='userSearch.php'">Add Friends</button></p>
                 </div>
