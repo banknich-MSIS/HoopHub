@@ -536,13 +536,15 @@ mysqli_close($con);
         // Handle login form submission
         document.addEventListener("DOMContentLoaded", function() {
             const loginForm = document.getElementById("loginForm");
+
             if (loginForm) {
                 loginForm.addEventListener("submit", function(event) {
-                    event.preventDefault();
+                    event.preventDefault(); // Prevent the default form submission
 
-                    const formData = new FormData(this);
+                    const formData = new FormData(loginForm); // Get form data
                     const data = Object.fromEntries(formData.entries()); // Convert FormData to a plain object
 
+                    // Send data to login.php
                     fetch("login.php", {
                             method: "POST",
                             headers: {
@@ -550,27 +552,12 @@ mysqli_close($con);
                             },
                             body: JSON.stringify(data), // Convert data to JSON
                         })
-                        .then((response) => {
-                            if (!response.ok) {
-                                throw new Error("Network response was not ok");
-                            }
-                            return response.json(); // Parse the response as JSON
-                        })
-                        .then((data) => {
-                            console.log(data); // Debugging
-                            if (data.success) {
-                                window.location.href = data.redirect; // Redirect on success
-                            } else {
-                                alert(data.error || "Login failed. Please try again."); // Show error message
-                            }
-                        })
                         .catch((error) => {
-                            console.error("Error:", error);
-                            alert("An error occurred. Please try again.");
+                            console.error("Error:", error); // Log any errors
                         });
                 });
             } else {
-                console.error("Login form not found!");
+                console.error("Login form not found!"); // Log if the form is missing
             }
         });
 
