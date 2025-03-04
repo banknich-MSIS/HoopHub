@@ -1237,7 +1237,6 @@ nav ul li a img {
 }
 
 .separator {
-  margin: 20px 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1260,7 +1259,7 @@ nav ul li a img {
 
 .popup-button:hover {
   background: var(--button-hover-color);
-  color: var(--text-primary);
+  color: white;
   transform: scale(1.05);
 }
 
