@@ -37,123 +37,97 @@ $stats = [
     "avgMinutes" => 0
 ];
 
+// Check if a user is logged in
+if (isset($_SESSION['user'])) {
+    if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
+        $loggedInUserID = intval($_SESSION['user']['userID']);
+    } elseif (is_numeric($_SESSION['user'])) {
+        $loggedInUserID = intval($_SESSION['user']);
+    } elseif (is_string($_SESSION['user']) && filter_var($_SESSION['user'], FILTER_VALIDATE_EMAIL)) {
+        // Fetch userID using email if only email is stored
+        $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+        if (!$con) {
+            die("Database Connection Error: " . mysqli_connect_error());
+        }
 
-if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
-    $loggedInUserID = intval($_SESSION['user']['userID']);
-} elseif (is_numeric($_SESSION['user'])) {
-    $loggedInUserID = intval($_SESSION['user']);
-} elseif (is_string($_SESSION['user']) && filter_var($_SESSION['user'], FILTER_VALIDATE_EMAIL)) {
-    // Fetch userID using email if only email is stored
+        $sql = "SELECT userID FROM User WHERE email = ?";
+        $stmt = mysqli_prepare($con, $sql);
+        mysqli_stmt_bind_param($stmt, "s", $_SESSION['user']);
+        mysqli_stmt_execute($stmt);
+        $result = mysqli_stmt_get_result($stmt);
+        $userData = mysqli_fetch_assoc($result);
+        mysqli_stmt_close($stmt);
+
+        if ($userData) {
+            $loggedInUserID = intval($userData['userID']);
+            $_SESSION['user'] = ['userID' => $loggedInUserID];
+        }
+    }
+}
+
+// If a user is logged in, fetch their details and stats
+if ($loggedInUserID) {
+    // Connect to the database
     $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
     if (!$con) {
-        die("Database Connection Error: " . mysqli_connect_error());
+        die("Couldn't connect to database: " . mysqli_connect_error());
     }
 
-    $sql = "SELECT userID FROM User WHERE email = ?";
+    // Fetch user details
+    $sql = "SELECT U.userName, U.firstName, U.lastName, U.userTypeID, 
+                   U.userBio, U.profilePicture, U.dateOfBirth, 
+                   T.specialty, T.experienceYears, T.background, T.availability, 
+                   T.hourlyRate, T.socialMediaLinks
+            FROM User U
+            LEFT JOIN Trainer T ON U.userID = T.userID
+            WHERE U.userID = ?";
+
     $stmt = mysqli_prepare($con, $sql);
-    mysqli_stmt_bind_param($stmt, "s", $_SESSION['user']);
+    mysqli_stmt_bind_param($stmt, "i", $loggedInUserID);
     mysqli_stmt_execute($stmt);
     $result = mysqli_stmt_get_result($stmt);
-    $userData = mysqli_fetch_assoc($result);
+    $user = mysqli_fetch_assoc($result);
     mysqli_stmt_close($stmt);
 
-    if ($userData) {
-        $loggedInUserID = intval($userData['userID']);
-        $_SESSION['user'] = ['userID' => $loggedInUserID];
-    } else {
-        die("Error: No user found with this email.");
+    // Fetch player stats
+    if ($user && $user["userTypeID"] == 1) {
+        $sql = "SELECT COUNT(*) AS totalGames,
+                       COALESCE(SUM(points), 0) AS totalPoints, COALESCE(AVG(points), 0) AS avgPoints,
+                       COALESCE(SUM(rebounds), 0) AS totalRebounds, COALESCE(AVG(rebounds), 0) AS avgRebounds,
+                       COALESCE(SUM(assists), 0) AS totalAssists, COALESCE(AVG(assists), 0) AS avgAssists,
+                       COALESCE(SUM(steals), 0) AS totalSteals, COALESCE(AVG(steals), 0) AS avgSteals,
+                       COALESCE(SUM(blocks), 0) AS totalBlocks, COALESCE(AVG(blocks), 0) AS avgBlocks,
+                       COALESCE(SUM(turnovers), 0) AS totalTurnovers, COALESCE(AVG(turnovers), 0) AS avgTurnovers,
+                       COALESCE(SUM(minutesPlayed), 0) AS totalMinutes, COALESCE(AVG(minutesPlayed), 0) AS avgMinutes
+                FROM PlayerStat
+                WHERE userID = ?";
+
+        $stmt = mysqli_prepare($con, $sql);
+        mysqli_stmt_bind_param($stmt, "i", $loggedInUserID);
+        mysqli_stmt_execute($stmt);
+        $result = mysqli_stmt_get_result($stmt);
+        $stats = mysqli_fetch_assoc($result);
+        mysqli_stmt_close($stmt);
     }
-} else {
-    die("Session error: Invalid session format.");
+
+    // Close the database connection
+    mysqli_close($con);
 }
 
-if (!$loggedInUserID) {
-    die("Error: Invalid logged-in user ID.");
-}
-
-// Connect to the database
-$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
-if (!$con) {
-    die("Couldn't connect to database: " . mysqli_connect_error());
-}
-
-// Fetch favorite courts
-
-
-
-// Fetch user details (only for the logged-in user)
-$sql = "SELECT U.userName, U.firstName, U.lastName, U.userTypeID, 
-               U.userBio, U.profilePicture, U.dateOfBirth, 
-               T.specialty, T.experienceYears, T.background, T.availability, 
-               T.hourlyRate, T.socialMediaLinks
-        FROM User U
-        LEFT JOIN Trainer T ON U.userID = T.userID
-        WHERE U.userID = ?";
-
-$stmt = mysqli_prepare($con, $sql);
-mysqli_stmt_bind_param($stmt, "i", $loggedInUserID);
-mysqli_stmt_execute($stmt);
-$result = mysqli_stmt_get_result($stmt);
-$user = mysqli_fetch_assoc($result);
-mysqli_stmt_close($stmt);
-
-if (!$user) {
-    die("Error: User not found.");
-}
-
-// Fetch player stats (total games played, averages, and totals for points, rebounds, assists, steals, blocks, turnovers, and minutes)
-$sql = "SELECT COUNT(*) AS totalGames,
-               COALESCE(SUM(points), 0) AS totalPoints, COALESCE(AVG(points), 0) AS avgPoints,
-               COALESCE(SUM(rebounds), 0) AS totalRebounds, COALESCE(AVG(rebounds), 0) AS avgRebounds,
-               COALESCE(SUM(assists), 0) AS totalAssists, COALESCE(AVG(assists), 0) AS avgAssists,
-               COALESCE(SUM(steals), 0) AS totalSteals, COALESCE(AVG(steals), 0) AS avgSteals,
-               COALESCE(SUM(blocks), 0) AS totalBlocks, COALESCE(AVG(blocks), 0) AS avgBlocks,
-               COALESCE(SUM(turnovers), 0) AS totalTurnovers, COALESCE(AVG(turnovers), 0) AS avgTurnovers,
-               COALESCE(SUM(minutesPlayed), 0) AS totalMinutes, COALESCE(AVG(minutesPlayed), 0) AS avgMinutes
-        FROM PlayerStat
-        WHERE userID = ?";
-
-$stmt = mysqli_prepare($con, $sql);
-mysqli_stmt_bind_param($stmt, "i", $userID);
-mysqli_stmt_execute($stmt);
-$result = mysqli_stmt_get_result($stmt);
-$stats = mysqli_fetch_assoc($result);
-mysqli_stmt_close($stmt);
-
-// Ensure all stats default to 0 if NULL
-$stats = array_map(fn($value) => $value ?? 0, $stats);
-
-
-// Handle friend request actions (if any)
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
-    $action = $_POST["action"];
-
-    // In this case, there won't be any action for friend requests in the 'myProfile.php'
-    // because it's the logged-in user's profile.
-}
-
+// Calculate age
 function calculateAge($dob)
 {
     if (empty($dob) || $dob === "N/A") {
         return "N/A";
     }
 
-    // Create DateTime objects for DOB and today's date
     $dobDate = new DateTime($dob);
     $today = new DateTime();
-
-    // Calculate the difference
     $age = $today->diff($dobDate);
-
-    // Return the years part of the difference
     return $age->y;
 }
 
-// Calculate the age
 $age = calculateAge($user["dateOfBirth"] ?? "N/A");
-
-// Close the database connection
-mysqli_close($con);
 ?>
 
 <!DOCTYPE html>
