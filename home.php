@@ -6,10 +6,7 @@ error_reporting(E_ALL);
 
 session_start();
 
-$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
-if (!$con) {
-    die("Couldn't connect to database: " . mysqli_connect_error());
-}
+include 'backend/databaseConnect.php'; // Database connection
 
 $sql = "SELECT c.* FROM Court c
         JOIN CourtOfTheWeek cotw ON c.courtID = cotw.courtID
@@ -68,7 +65,7 @@ $reviewCount = $avgReviewData['reviewCount'];
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Home</title>
     <link rel="icon" type="image/x-icon" href="Images/Icons/hoopHubBallLogo.svg">
-    <link rel="apple-touch-icon" href="Images\Icons\HoopHubBallIphoneIcon.png">
+    <link rel="apple-touch-icon" href="Images/Icons/hoopHubBallLogo.svg">
     <link href="styles2.css" rel="stylesheet">
 </head>
 
