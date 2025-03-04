@@ -147,10 +147,6 @@ mysqli_close($con);
     <main class="main-content">
 
 
-        <!-- Login and Signup Buttons -->
-        <button onclick="openLoginPopup()">Login</button>
-        <button onclick="openSignupPopup()">Sign Up</button>
-
         <!-- Login Popup -->
         <div id="loginPopup" class="popup">
             <div class="popup-content">
@@ -166,6 +162,11 @@ mysqli_close($con);
                     <button type="submit">Login</button>
                 </form>
                 <p id="loginMessage"></p>
+
+                <!-- New Section: Sign Up Prompt -->
+                <div class="signup-prompt">
+                    <p>Don't have an account? <button onclick="openSignupPopup()">Sign Up</button></p>
+                </div>
             </div>
         </div>
 
