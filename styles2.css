@@ -1232,7 +1232,8 @@ nav ul li a img {
   border: 2px solid var(--accent-color);
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
   z-index: 1001; /* Ensure it's above other content */
-  width: 300px; /* Default width */
+  width: 50%; /* Default width */
+  height: auto;
   text-align: center;
 }
 
@@ -1290,26 +1291,28 @@ form#loginForm {
 }
 
 .popup-button {
-  height: 35px;
+  height: 40px;
   color: var(--background-color);
   background-color: var(--primary-color);
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  width: 60%;
+  width: 50%;
   display: flex;
   justify-content: center;
   font-weight: bold;
   font-size: 1rem;
   align-items: center;
   margin: 20px auto;
-  transition: background-color 0.3sease, transform 0.2sease;
+  transition: background-color 0.3s ease, transform 0.2s ease; /* Fixed the transition duration syntax */
 }
 
 .popup-input {
   padding: 10px;
   border: 1px solid var(--accent-color);
   border-radius: 5px;
+  width: 75%;
+  margin: 0 auto;
   background-color: #fffae1;
 }
 
