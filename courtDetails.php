@@ -145,6 +145,67 @@ mysqli_close($con);
     </header>
 
     <main class="main-content">
+
+
+        <!-- Login and Signup Buttons -->
+        <button onclick="openPopup()">Login</button>
+        <button onclick="openSignupPopup()">Sign Up</button>
+
+        <!-- Login Popup -->
+        <div id="loginPopup" class="popup">
+            <div class="popup-content">
+                <span class="close" onclick="closePopup()">&times;</span>
+                <h2>Login</h2>
+                <form id="loginForm">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+
+                    <button type="submit">Login</button>
+                </form>
+                <p id="loginMessage"></p>
+            </div>
+        </div>
+
+        <!-- Signup Popup -->
+        <div id="signupPopup" class="popup">
+            <div class="popup-content">
+                <span class="close" onclick="closeSignupPopup()">&times;</span>
+                <h2>Sign Up</h2>
+                <form id="signupForm">
+                    <label for="firstName">First Name:</label>
+                    <input type="text" id="firstName" name="firstName" required>
+
+                    <label for="middleInitial">Middle Initial:</label>
+                    <input type="text" id="middleInitial" name="middleInitial" maxlength="1">
+
+                    <label for="lastName">Last Name:</label>
+                    <input type="text" id="lastName" name="lastName" required>
+
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+
+                    <label for="phoneNumber">Phone Number:</label>
+                    <input type="text" id="phoneNumber" name="phoneNumber">
+
+                    <label for="dateOfBirth">Date of Birth:</label>
+                    <input type="date" id="dateOfBirth" name="dateOfBirth">
+
+                    <label for="userBio">Bio:</label>
+                    <textarea id="userBio" name="userBio"></textarea>
+
+                    <button type="submit">Sign Up</button>
+                </form>
+                <p id="signupMessage"></p>
+            </div>
+        </div>
+
+
         <div class="court-details-container">
             <div class="court-details-column-left">
                 <div class="court-info">
@@ -307,6 +368,73 @@ mysqli_close($con);
     </footer>
 
     <script>
+        // Login and Signup Functions
+        function openPopup() {
+            document.getElementById("loginPopup").style.display = "block";
+        }
+
+        function closePopup() {
+            document.getElementById("loginPopup").style.display = "none";
+        }
+
+        function openSignupPopup() {
+            document.getElementById("signupPopup").style.display = "block";
+        }
+
+        function closeSignupPopup() {
+            document.getElementById("signupPopup").style.display = "none";
+        }
+
+        // Login Form Submission
+        document.getElementById("loginForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let formData = new FormData(this);
+
+            fetch("login.php", {
+                    method: "POST",
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("loginMessage").textContent = data.message;
+                    if (data.success) {
+                        setTimeout(() => {
+                            closePopup();
+                            window.location.href = "home.php"; // Redirect to a dashboard page
+                        }, 1000);
+                    }
+                })
+                .catch(error => console.error("Error:", error));
+        });
+
+        // Signup Form Submission
+        document.getElementById("signupForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let formData = new FormData(this);
+
+            fetch("signUp.php", {
+                    method: "POST",
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("signupMessage").textContent = data.message;
+                    if (data.success) {
+                        setTimeout(() => {
+                            closeSignupPopup();
+                            window.location.href = "home.php";
+                        }, 1000);
+                    }
+                })
+                .catch(error => console.error("Error:", error));
+        });
+
+
+
+
+
         // Function to handle check-in/check-out
         function handleCheckIn() {
             requireLogin(function() {
