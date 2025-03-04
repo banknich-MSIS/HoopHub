@@ -7,7 +7,7 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-include 'backend/databaseConnect.php'; // Database connection
+include 'databaseConnect.php'; // Database connection
 
 if (!$con) {
     die(json_encode(["success" => false, "message" => "Database connection failed: " . mysqli_connect_error()]));
