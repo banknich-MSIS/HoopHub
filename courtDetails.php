@@ -1,9 +1,8 @@
 <?php
+
 session_start();
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
-
-var_dump($_SESSION);
 
 // Store the current page URL
 $_SESSION['last_page'] = $_SERVER['REQUEST_URI'];
@@ -96,7 +95,6 @@ mysqli_close($con);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hoop Hub - Court Details</title>
     <link rel="icon" type="image/x-icon" href="Images\Icons\hoopHubBallLogo.svg">
-    <link rel="apple-touch-icon" href="Images\Icons\HoopHubBallIphoneIcon.png">
     <link href="styles2.css" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -276,7 +274,7 @@ mysqli_close($con);
                             <div class="popup-content">
                                 <span class="close" onclick="toggleEditPhotoForm()">&times;</span>
                                 <h2>Edit Court Photo</h2>
-                                <form id="editPhotoForm" method="POST" enctype="multipart/form-data" action="backend/addCourtPhoto.php">
+                                <form id="editPhotoForm" method="POST" enctype="multipart/form-data" action="addCourtPhoto.php">
                                     <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
                                     <label for="courtPhoto">Upload New Photo:</label>
                                     <input type="file" id="courtPhoto" name="courtPhoto" accept="image/*" required>
@@ -295,7 +293,10 @@ mysqli_close($con);
         <section class="reviews-section">
             <!-- Buttons for adding a review and viewing all reviews -->
             <div class="review-buttons">
-                <?php $isLoggedIn = isset($_SESSION['user']['userID']); ?>
+                <?php
+                $isLoggedIn = isset($_SESSION['user']['userID']);
+                echo "<pre>Is Logged In: " . ($isLoggedIn ? 'Yes' : 'No') . "</pre>";
+                ?>
                 <a href="#" onclick="handleAddReviewClick(<?php echo $courtID; ?>)" class="review-btn">
                     <i class="fas fa-plus"></i> Add a Review
                 </a>
@@ -315,7 +316,6 @@ mysqli_close($con);
                     <h2 class="no-reviews">No reviews currently</h2>
                 <?php endif; ?>
             </div>
-
             <!-- Already Reviewed Popup -->
             <div id="alreadyReviewedPopup" class="popup">
                 <div class="popup-content">
@@ -385,36 +385,28 @@ mysqli_close($con);
             document.getElementById("signupPopup").style.display = "none";
         }
 
+        // Login Form Submission
         document.getElementById("loginForm").addEventListener("submit", function(event) {
             event.preventDefault();
 
-            let formData = new URLSearchParams(new FormData(this)).toString(); // Convert FormData to URL-encoded string
+            let formData = new FormData(this);
 
-            fetch("backend/login.php", { // Ensure correct path
+            fetch("login.php", {
                     method: "POST",
-                    headers: {
-                        "Content-Type": "application/x-www-form-urlencoded"
-                    },
                     body: formData
                 })
-                .then(response => response.text()) // Expect plain text, not JSON
+                .then(response => response.json())
                 .then(data => {
-                    if (data.includes("Login successful!")) {
+                    document.getElementById("loginMessage").textContent = data.message;
+                    if (data.success) {
                         setTimeout(() => {
                             closeLoginPopup();
-                            location.href = "/home.php"; // Redirect manually
+                            location.reload();
                         }, 1000);
-                    } else {
-                        document.getElementById("loginMessage").textContent = data; // Display error message from PHP
                     }
                 })
-                .catch(function(error) {
-                    console.error("Login Error:", error);
-                });
+                .catch(error => console.error("Error:", error));
         });
-
-
-
 
         // Signup Form Submission
         document.getElementById("signupForm").addEventListener("submit", function(event) {
@@ -422,7 +414,7 @@ mysqli_close($con);
 
             let formData = new FormData(this);
 
-            fetch("backend/signUp.php", {
+            fetch("signUp.php", {
                     method: "POST",
                     body: formData
                 })
@@ -463,7 +455,7 @@ mysqli_close($con);
         function openPlayerPopup() {
             requireLogin(function() {
                 // Fetch players via AJAX
-                fetch(`backend/getPlayers.php?courtID=<?php echo $courtID; ?>`)
+                fetch(`getPlayers.php?courtID=<?php echo $courtID; ?>`)
                     .then(response => response.json())
                     .then(data => {
                         const playerList = document.getElementById("playerList");
@@ -490,7 +482,7 @@ mysqli_close($con);
             var form = document.getElementById('checkInForm');
             var formData = new FormData(form);
 
-            fetch('backend/activePlayer.php', {
+            fetch('activePlayer.php', {
                     method: 'POST',
                     body: formData
                 })
