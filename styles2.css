@@ -1315,13 +1315,20 @@ nav ul li a img {
 
 span.close {
   position: absolute;
-  top: 2%;
-  right: 4%;
+  top: 3%;
+  right: 5%;
+  transform: scale(1.5);
+  color: var(--accent-color);
 }
 
 h2.popuph2 {
   color: var(--text-primary);
   margin-top: 0;
+}
+
+label {
+  text-align: left;
+  margin-left: 10px;
 }
 
 /* Popup Content */

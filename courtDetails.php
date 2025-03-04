@@ -159,7 +159,7 @@ mysqli_close($con);
                     <label for="password">Password:</label>
                     <input type="password" id="password" name="password" required>
 
-                    <button type="submit">Login</button>
+                    <button type="submit">Login Required</button>
                 </form>
                 <p id="loginMessage"></p>
 
