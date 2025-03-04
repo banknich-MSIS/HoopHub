@@ -410,6 +410,8 @@ mysqli_close($con);
                             closeLoginPopup();
                             location.reload();
                         }, 1000);
+                    } else {
+                        alert(data.message)
                     }
                 })
                 .catch(error => console.error("Error:", error));
@@ -433,6 +435,8 @@ mysqli_close($con);
                             closeSignupPopup();
                             openLoginPopup();
                         }, 1000);
+                    } else {
+                        alert(data.message)
                     }
                 })
                 .catch(error => console.error("Error:", error));
