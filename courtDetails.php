@@ -748,6 +748,9 @@ mysqli_close($con);
             // Check if the user is logged in
             const isLoggedIn = <?php echo isset($_SESSION['user']['userID']) ? 'true' : 'false'; ?>;
 
+            //Added console log to debug the session check
+            console.log("Is user logged in? ", isLoggedIn); // Debugging the session value
+
             if (!isLoggedIn) {
                 // Show the login popup if the user is not logged in
                 openLoginPopup();
