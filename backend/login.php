@@ -2,8 +2,6 @@
 ob_start(); // Ensure no output before headers
 session_start();
 
-header("Content-Type: application/json");
-
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
@@ -11,20 +9,20 @@ error_reporting(E_ALL);
 include __DIR__ . '/databaseConnect.php'; // Absolute path to databaseConnect.php
 
 if (!$con) {
-    die(json_encode(["success" => false, "message" => "Database connection failed: " . mysqli_connect_error()]));
+    die("Database connection failed: " . mysqli_connect_error());
 }
 
 $email = $_POST["email"] ?? "";
 $password = $_POST["password"] ?? "";
 
 if (empty($email) || empty($password)) {
-    die(json_encode(["success" => false, "message" => "Email and password are required."]));
+    die("Email and password are required.");
 }
 
 // Prepare and execute the SQL query
 $stmt = $con->prepare("SELECT userID, userPassword, userTypeID FROM User WHERE email = ?");
 if (!$stmt) {
-    die(json_encode(["success" => false, "message" => "SQL prepare failed: " . $con->error]));
+    die("SQL prepare failed: " . $con->error);
 }
 
 $stmt->bind_param("s", $email);
@@ -36,12 +34,15 @@ if ($row = $result->fetch_assoc()) {
     if (password_verify($password, $hashedPassword)) {
         $_SESSION["userID"] = $row["userID"];
         $_SESSION["userTypeID"] = $row["userTypeID"];
-        echo json_encode(["success" => true, "message" => "Login successful!"]);
+
+        // Redirect to home page on successful login
+        header("Location: /home.php");
+        exit;
     } else {
-        echo json_encode(["success" => false, "message" => "Invalid password."]);
+        die("Invalid password.");
     }
 } else {
-    echo json_encode(["success" => false, "message" => "No user found with that email."]);
+    die("No user found with that email.");
 }
 
 ob_end_flush(); // Ensure output buffer is flushed

@@ -397,26 +397,22 @@ mysqli_close($con);
                     },
                     body: formData
                 })
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error("Network response was not ok");
-                    }
-                    return response.json();
-                })
+                .then(response => response.text()) // Expect plain text, not JSON
                 .then(data => {
-                    document.getElementById("loginMessage").textContent = data.message;
-                    if (data.success) {
+                    if (data.includes("Login successful!")) {
                         setTimeout(() => {
                             closeLoginPopup();
-                            location.reload();
+                            location.href = "/home.php"; // Redirect manually
                         }, 1000);
+                    } else {
+                        document.getElementById("loginMessage").textContent = data; // Display error message from PHP
                     }
                 })
                 .catch(function(error) {
                     console.error("Login Error:", error);
                 });
-
         });
+
 
 
 
