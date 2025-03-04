@@ -35,9 +35,8 @@ if ($row = $result->fetch_assoc()) {
         $_SESSION["userID"] = $row["userID"];
         $_SESSION["userTypeID"] = $row["userTypeID"];
 
-        // Redirect to home page on successful login
-        header("Location: /home.php");
-        exit;
+        // Send success message without redirect
+        echo "Login successful!";
     } else {
         die("Invalid password.");
     }
