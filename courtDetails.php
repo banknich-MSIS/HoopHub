@@ -299,6 +299,7 @@ mysqli_close($con);
                 <span class="close" onclick="closeSignupPopup()">&times;</span>
                 <h2>Sign Up</h2>
                 <form id="signupForm" method="POST">
+                    <!-- Form fields go here -->
                     <input type="text" name="firstName" placeholder="First Name" required>
                     <input type="text" name="middleInitial" placeholder="Middle Initial" required>
                     <input type="text" name="lastName" placeholder="Last Name" required>
@@ -574,27 +575,46 @@ mysqli_close($con);
         });
 
         // Handle signup form submission
-        document.getElementById("signupForm").addEventListener("submit", function(event) {
-            event.preventDefault(); // Prevent form submission
+        // Handle signup form submission
+        document.addEventListener("DOMContentLoaded", function() {
+            const signupForm = document.getElementById("signupForm");
 
-            const formData = new FormData(this);
+            if (signupForm) {
+                signupForm.addEventListener("submit", function(event) {
+                    event.preventDefault(); // Prevent the default form submission
 
-            fetch("signUp.php", {
-                    method: "POST",
-                    body: formData,
-                })
-                .then((response) => response.json())
-                .then((data) => {
-                    if (data.success) {
-                        window.location.href = data.redirect; // Redirect on success
-                    } else {
-                        alert(data.error); // Show error message
-                    }
-                })
-                .catch((error) => {
-                    console.error("Error:", error);
-                    alert("An error occurred. Please try again.");
+                    const formData = new FormData(signupForm);
+                    const data = Object.fromEntries(formData.entries()); // Convert FormData to a plain object
+
+                    fetch("signup.php", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json", // Send data as JSON
+                            },
+                            body: JSON.stringify(data), // Convert data to JSON
+                        })
+                        .then((response) => {
+                            if (!response.ok) {
+                                throw new Error("Network response was not ok");
+                            }
+                            return response.json(); // Parse the response as JSON
+                        })
+                        .then((data) => {
+                            console.log(data); // Debugging
+                            if (data.success) {
+                                window.location.href = data.redirect; // Redirect on success
+                            } else {
+                                alert(data.error || "Signup failed. Please try again."); // Show error message
+                            }
+                        })
+                        .catch((error) => {
+                            console.error("Error:", error);
+                            alert("An error occurred. Please try again.");
+                        });
                 });
+            } else {
+                console.error("Signup form not found!");
+            }
         });
 
         // Initialize the map
