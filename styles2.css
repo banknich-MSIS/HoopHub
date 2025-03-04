@@ -1261,7 +1261,9 @@ nav ul li a img {
 }
 
 .popup-button:hover {
-  background-color: var(--button-hover-color);
+  background: var(--button-hover-color);
+  color: var(--text-primary);
+  transform: scale(1.05);
 }
 
 span.close {
@@ -1291,14 +1293,17 @@ form#loginForm {
   height: 35px;
   color: var(--background-color);
   background-color: var(--primary-color);
-  border: 1px solid var(--primary-color);
+  border: none;
   border-radius: 8px;
+  cursor: pointer;
   width: 60%;
   display: flex;
   justify-content: center;
   font-weight: bold;
+  font-size: 1rem;
   align-items: center;
   margin: 20px auto;
+  transition: background-color 0.3sease, transform 0.2sease;
 }
 
 .popup-input {
