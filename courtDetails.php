@@ -429,7 +429,6 @@ mysqli_close($con);
                 })
                 .then(response => response.json())
                 .then(data => {
-                    alert(data.message)
                     if (data.success) {
                         setTimeout(() => {
                             closeSignupPopup();
