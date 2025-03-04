@@ -451,31 +451,44 @@ mysqli_close($con);
             });
         }
 
+        // Function to check if the user is logged in
+        function requireLogin(callback) {
+            // Check if the user is logged in (e.g., by checking a session variable or token)
+            const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
+
+            if (isLoggedIn) {
+                // If logged in, execute the callback
+                callback();
+            } else {
+                // If not logged in, show a login popup or redirect to the login page
+                alert("You must be logged in to add a review.");
+                openLoginPopup(); // Assuming you have a function to open the login popup
+            }
+        }
+
         // Function to open the player popup
         function openPlayerPopup() {
-            requireLogin(function() {
-                // Fetch players via AJAX
-                fetch(`getPlayers.php?courtID=<?php echo $courtID; ?>`)
-                    .then(response => response.json())
-                    .then(data => {
-                        const playerList = document.getElementById("playerList");
-                        playerList.innerHTML = ""; // Clear previous data
+            // Fetch players via AJAX
+            fetch(`getPlayers.php?courtID=<?php echo $courtID; ?>`)
+                .then(response => response.json())
+                .then(data => {
+                    const playerList = document.getElementById("playerList");
+                    playerList.innerHTML = ""; // Clear previous data
 
-                        if (data.length > 0) {
-                            data.forEach(player => {
-                                const li = document.createElement("li");
-                                li.textContent = player.name; // Assuming 'name' is a field in the response
-                                playerList.appendChild(li);
-                            });
-                        } else {
-                            playerList.innerHTML = "<li>No players checked in.</li>";
-                        }
+                    if (data.length > 0) {
+                        data.forEach(player => {
+                            const li = document.createElement("li");
+                            li.textContent = player.name; // Assuming 'name' is a field in the response
+                            playerList.appendChild(li);
+                        });
+                    } else {
+                        playerList.innerHTML = "<li>No players checked in.</li>";
+                    }
 
-                        document.getElementById("playerPopup").style.display = "flex"; // Show popup
-                    })
-                    .catch(error => console.error("Error fetching players:", error));
-            });
-        }
+                    document.getElementById("playerPopup").style.display = "flex"; // Show popup
+                })
+                .catch(error => console.error("Error fetching players:", error));
+        };
 
         // Function to submit check-in/check-out
         function submitCheckInOut() {
