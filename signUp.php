@@ -1,6 +1,10 @@
 <?php
 header("Content-Type: application/json");
-include 'databaseConnect.php'; // Database connection
+$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+if (!$con) {
+    echo json_encode(["success" => false, "message" => "Database connection failed."]);
+    exit;
+}
 
 $firstName = $_POST['firstName'] ?? '';
 $middleInitial = $_POST['middleInitial'] ?? '';
