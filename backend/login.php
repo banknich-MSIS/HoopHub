@@ -1,13 +1,16 @@
 <?php
 ob_start(); // Ensure no output before headers
 session_start();
+echo getcwd(); // This will print the current working directory to help debug the path issue
+
 header("Content-Type: application/json");
 
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-include 'backend/databaseConnect.php'; // Database connection
+include __DIR__ . '/databaseConnect.php';
+
 
 if (!$con) {
     die(json_encode(["success" => false, "message" => "Database connection failed: " . mysqli_connect_error()]));
