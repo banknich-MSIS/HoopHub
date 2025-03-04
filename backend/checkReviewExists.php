@@ -7,8 +7,8 @@ if (!isset($_SESSION['user']['userID'])) {
 }
 
 // Database connection
-$conn = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
-if (!$conn) {
+$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+if (!$con) {
     die(json_encode(["exists" => false])); // If connection fails, assume no review exists
 }
 
@@ -18,7 +18,7 @@ $userID = isset($_GET['userID']) ? intval($_GET['userID']) : 0;
 
 // Check if a review already exists
 $sql = "SELECT reviewID FROM Review WHERE userID = ? AND courtID = ?";
-$stmt = $conn->prepare($sql);
+$stmt = $con->prepare($sql);
 if (!$stmt) {
     die(json_encode(["exists" => false])); // If query preparation fails, assume no review exists
 }
@@ -34,4 +34,4 @@ if ($result->num_rows > 0) {
 }
 
 $stmt->close();
-$conn->close();
+$con->close();

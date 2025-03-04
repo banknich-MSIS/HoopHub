@@ -8,8 +8,8 @@ if (!isset($_SESSION['user']['userID'])) {
 }
 
 // Database connection
-$conn = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
-if (!$conn) {
+$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
 
@@ -45,9 +45,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         die("Error: Invalid review type.");
     }
 
-    $stmtCheck = $conn->prepare($checkReviewQuery);
+    $stmtCheck = $con->prepare($checkReviewQuery);
     if (!$stmtCheck) {
-        die("Error preparing SQL statement: " . $conn->error);
+        die("Error preparing SQL statement: " . $con->error);
     }
     $stmtCheck->bind_param("ii", $userID, $entityID);
     $stmtCheck->execute();
@@ -60,17 +60,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Insert the review into the database
     if ($type === 'court') {
         $sql = "INSERT INTO Review (userID, courtID, rating, description) VALUES (?, ?, ?, ?)";
-        $stmt = $conn->prepare($sql);
+        $stmt = $con->prepare($sql);
         if (!$stmt) {
-            die("Error preparing SQL statement: " . $conn->error);
+            die("Error preparing SQL statement: " . $con->error);
         }
         $stmt->bind_param("iids", $userID, $entityID, $rating, $description);
     } elseif ($type === 'trainer') {
         // Verify that the entityID belongs to a trainer (userType = 2)
         $sqlCheckTrainer = "SELECT userID FROM User WHERE userID = ? AND userTypeID = 2";
-        $stmtCheckTrainer = $conn->prepare($sqlCheckTrainer);
+        $stmtCheckTrainer = $con->prepare($sqlCheckTrainer);
         if (!$stmtCheckTrainer) {
-            die("Error preparing SQL statement: " . $conn->error);
+            die("Error preparing SQL statement: " . $con->error);
         }
         $stmtCheckTrainer->bind_param("i", $entityID);
         $stmtCheckTrainer->execute();
@@ -82,9 +82,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         // Insert the review for the trainer
         $sql = "INSERT INTO Review (userID, trainerID, rating, description) VALUES (?, ?, ?, ?)";
-        $stmt = $conn->prepare($sql);
+        $stmt = $con->prepare($sql);
         if (!$stmt) {
-            die("Error preparing SQL statement: " . $conn->error);
+            die("Error preparing SQL statement: " . $con->error);
         }
         $stmt->bind_param("iids", $userID, $entityID, $rating, $description);
     } else {
@@ -112,4 +112,4 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 
 // Close the database connection
-$conn->close();
+$con->close();
