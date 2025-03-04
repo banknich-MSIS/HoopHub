@@ -388,16 +388,21 @@ mysqli_close($con);
         document.getElementById("loginForm").addEventListener("submit", function(event) {
             event.preventDefault();
 
-            let formData = new URLSearchParams(new FormData(this)); // Convert FormData to URL-encoded format
+            let formData = new URLSearchParams(new FormData(this)).toString(); // Convert FormData to URL-encoded string
 
-            fetch("backend/login.php", {
+            fetch("/backend/login.php", { // Ensure correct path
                     method: "POST",
                     headers: {
                         "Content-Type": "application/x-www-form-urlencoded"
                     },
-                    body: formData.toString() // Convert it to string format
+                    body: formData
                 })
-                .then(response => response.json())
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Network response was not ok");
+                    }
+                    return response.json();
+                })
                 .then(data => {
                     document.getElementById("loginMessage").textContent = data.message;
                     if (data.success) {
@@ -407,8 +412,12 @@ mysqli_close($con);
                         }, 1000);
                     }
                 })
-                .catch(error => console.error("Error:", error));
+                .catch(function(error) {
+                    console.error("Login Error:", error);
+                });
+
         });
+
 
 
         // Signup Form Submission
