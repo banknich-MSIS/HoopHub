@@ -153,6 +153,10 @@ mysqli_close($con);
     </header>
 
     <main class="main-content">
+
+
+
+
         <button onclick="openPopup()">Login</button>
 
         <div id="loginPopup" class="popup">
@@ -171,6 +175,50 @@ mysqli_close($con);
                 <p id="loginMessage"></p>
             </div>
         </div>
+
+
+
+
+        <button onclick="openSignupPopup()">Sign Up</button>
+
+        <div id="signupPopup" class="popup">
+            <div class="popup-content">
+                <span class="close" onclick="closeSignupPopup()">&times;</span>
+                <h2>Sign Up</h2>
+                <form id="signupForm">
+                    <label for="firstName">First Name:</label>
+                    <input type="text" id="firstName" name="firstName" required>
+
+                    <label for="middleInitial">Middle Initial:</label>
+                    <input type="text" id="middleInitial" name="middleInitial" maxlength="1">
+
+                    <label for="lastName">Last Name:</label>
+                    <input type="text" id="lastName" name="lastName" required>
+
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+
+                    <label for="phoneNumber">Phone Number:</label>
+                    <input type="text" id="phoneNumber" name="phoneNumber">
+
+                    <label for="dateOfBirth">Date of Birth:</label>
+                    <input type="date" id="dateOfBirth" name="dateOfBirth">
+
+                    <label for="userBio">Bio:</label>
+                    <textarea id="userBio" name="userBio"></textarea>
+
+                    <button type="submit">Sign Up</button>
+                </form>
+                <p id="signupMessage"></p>
+            </div>
+        </div>
+
+
+
+
         <div class="court-details-container">
             <div class="court-details-column-left">
                 <div class="court-info">
@@ -293,50 +341,6 @@ mysqli_close($con);
                     <p>You have already submitted a review for this court.</p>
                 </div>
         </section>
-
-        <!--------------------------------------- Login Popup ---------------------------------------------->
-        <div id="loginPopup" class="popup" style="display: none;">
-            <div class="popup-content">
-                <span class="close" onclick="closeLoginPopup()">&times;</span>
-                <h2>Login</h2>
-                <form id="loginForm" method="POST">
-                    <input type="email" name="email" placeholder="Email" required autocomplete="username">
-                    <input type="password" name="password" placeholder="Password" required autocomplete="current-password">
-                    <button type="submit" name="login">Login</button>
-                </form>
-                <div class="separator">
-                    <span>Don't have an account?</span>
-                </div>
-                <button type="button" class="popup-btn" onclick="openSignupPopup()">Sign Up</button>
-            </div>
-        </div>
-
-        <!---------------------------------------- Signup Popup ----------------------------------------->
-        <div id="signupPopup" class="popup" style="display: none;">
-            <div class="popup-content">
-                <span class="close" onclick="closeSignupPopup()">&times;</span>
-                <h2>Sign Up</h2>
-                <form id="signupForm" method="POST">
-                    <!-- Form fields go here -->
-                    <input type="text" name="firstName" placeholder="First Name" required>
-                    <input type="text" name="middleInitial" placeholder="Middle Initial" required>
-                    <input type="text" name="lastName" placeholder="Last Name" required>
-                    <input type="email" name="email" placeholder="Email" required>
-                    <input type="password" name="password" placeholder="Password" required autocomplete="current-password">
-                    <input type="text" name="phoneNumber" placeholder="Phone Number" required>
-                    <div class="dob-container">
-                        <p>Date of Birth</p>
-                        <input type="date" name="dateOfBirth" required>
-                    </div>
-                    <textarea name="userBio" placeholder="Bio (Optional)" rows="3"></textarea>
-                    <button type="submit" name="register">Sign Up</button>
-                </form>
-                <div class="separator">
-                    <span>Already have an account?</span>
-                </div>
-                <button type="button" class="popup-btn" onclick="openLoginPopup()">Login</button>
-            </div>
-        </div>
     </main>
 
     <footer>
@@ -379,21 +383,6 @@ mysqli_close($con);
         </div>
     </footer>
     <script>
-        // Reusable function to check if the user is logged in
-        function requireLogin(callback) {
-            const isLoggedIn = <?php echo isset($_SESSION['user']['userID']) ? 'true' : 'false'; ?>;
-
-            if (!isLoggedIn) {
-                // Show the login popup if the user is not logged in
-                openLoginPopup();
-            } else {
-                // If logged in, execute the callback function
-                if (typeof callback === 'function') {
-                    callback();
-                }
-            }
-        }
-
         // Function to handle check-in/check-out
         function handleCheckIn() {
             requireLogin(function() {
@@ -552,65 +541,45 @@ mysqli_close($con);
                     if (data.success) {
                         setTimeout(() => {
                             closePopup();
-                            window.location.href = "dashboard.php"; // Redirect to a dashboard page
+                            window.location.href = "home.php"; // Redirect to a dashboard page
                         }, 1000);
                     }
                 })
                 .catch(error => console.error("Error:", error));
         });
 
-        // Function to open the signup popup
+
         function openSignupPopup() {
-            closeLoginPopup(); // Close login popup if open
-            document.getElementById("signupPopup").style.display = "flex";
+            document.getElementById("signupPopup").style.display = "block";
         }
 
-        // Function to close the signup popup
         function closeSignupPopup() {
             document.getElementById("signupPopup").style.display = "none";
         }
 
-        // Handle signup form submission
-        document.addEventListener("DOMContentLoaded", function() {
-            const signupForm = document.getElementById("signupForm");
+        document.getElementById("signupForm").addEventListener("submit", function(event) {
+            event.preventDefault();
 
-            if (signupForm) {
-                signupForm.addEventListener("submit", function(event) {
-                    event.preventDefault(); // Prevent the default form submission
+            let formData = new FormData(this);
 
-                    const formData = new FormData(signupForm);
-                    const data = Object.fromEntries(formData.entries()); // Convert FormData to a plain object
-
-                    fetch("signup.php", {
-                            method: "POST",
-                            headers: {
-                                "Content-Type": "application/json", // Send data as JSON
-                            },
-                            body: JSON.stringify(data), // Convert data to JSON
-                        })
-                        .then((response) => {
-                            if (!response.ok) {
-                                throw new Error("Network response was not ok");
-                            }
-                            return response.json(); // Parse the response as JSON
-                        })
-                        .then((data) => {
-                            console.log(data); // Debugging
-                            if (data.success) {
-                                window.location.href = data.redirect; // Redirect on success
-                            } else {
-                                alert(data.error || "Signup failed. Please try again."); // Show error message
-                            }
-                        })
-                        .catch((error) => {
-                            console.error("Error:", error);
-                            alert("An error occurred. Please try again.");
-                        });
-                });
-            } else {
-                console.error("Signup form not found!");
-            }
+            fetch("signUp.php", {
+                    method: "POST",
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("signupMessage").textContent = data.message;
+                    if (data.success) {
+                        setTimeout(() => {
+                            closeSignupPopup();
+                            window.location.href = "login.html"; // Redirect to login page
+                        }, 1000);
+                    }
+                })
+                .catch(error => console.error("Error:", error));
         });
+
+
 
         // Initialize the map
         document.addEventListener("DOMContentLoaded", function() {
