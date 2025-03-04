@@ -143,7 +143,8 @@ mysqli_close($con);
                 <li><a href="gameInvite.php">Game Invite</a></li>
                 <li><a href="friendsList.php">Friends List</a></li>
                 <li>
-                    <a href="#" onclick="handleProfileClick(<?php echo $courtID; ?>)" class="user-account-button">
+                <li>
+                    <a href="myProfile.php" class="user-account-button">
                         <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
                     </a>
                 </li>
@@ -359,201 +360,65 @@ mysqli_close($con);
         </div>
     </footer>
     <script>
-        // Pass PHP session state to JavaScript
-        const isLoggedIn = <?php echo isset($_SESSION['user']['userID']) ? 'true' : 'false'; ?>;
-        document.addEventListener("DOMContentLoaded", function() {
-            // Map initialization
-            var map = L.map('map');
+        // Reusable function to check if the user is logged in
+        function requireLogin(callback) {
+            const isLoggedIn = <?php echo isset($_SESSION['user']['userID']) ? 'true' : 'false'; ?>;
 
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-            }).addTo(map);
+            if (!isLoggedIn) {
+                // Show the login popup if the user is not logged in
+                openLoginPopup();
+            } else {
+                // If logged in, execute the callback function
+                if (typeof callback === 'function') {
+                    callback();
+                }
+            }
+        }
 
-            function getCoordinates(address, callback) {
-                var url = "https://nominatim.openstreetmap.org/search?format=json&q=" + encodeURIComponent(address);
-                fetch(url)
+        // Function to handle check-in/check-out
+        function handleCheckIn() {
+            requireLogin(function() {
+                // Proceed with check-in/check-out
+                submitCheckInOut();
+            });
+        }
+
+        // Function to handle "Add Review" button click
+        function handleAddReviewClick(courtID) {
+            requireLogin(function() {
+                // Proceed to add review
+                window.location.href = `addReview.php?courtID=${courtID}`;
+            });
+        }
+
+        // Function to open the player popup
+        function openPlayerPopup() {
+            requireLogin(function() {
+                // Fetch players via AJAX
+                fetch(`getPlayers.php?courtID=<?php echo $courtID; ?>`)
                     .then(response => response.json())
                     .then(data => {
-                        if (data && data[0]) {
-                            callback(data[0].lat, data[0].lon);
+                        const playerList = document.getElementById("playerList");
+                        playerList.innerHTML = ""; // Clear previous data
+
+                        if (data.length > 0) {
+                            data.forEach(player => {
+                                const li = document.createElement("li");
+                                li.textContent = player.name; // Assuming 'name' is a field in the response
+                                playerList.appendChild(li);
+                            });
+                        } else {
+                            playerList.innerHTML = "<li>No players checked in.</li>";
                         }
-                    });
-            }
 
-            var customIcon = L.icon({
-                iconUrl: 'Images/Icons/basketballPingIcon.svg',
-                iconSize: [32, 32],
-                iconAnchor: [16, 32],
-                popupAnchor: [0, -32]
+                        document.getElementById("playerPopup").style.display = "flex"; // Show popup
+                    })
+                    .catch(error => console.error("Error fetching players:", error));
             });
-
-            getCoordinates("<?php echo htmlspecialchars($court['full_address']); ?>", function(lat, lon) {
-                L.marker([lat, lon], {
-                    icon: customIcon
-                }).addTo(map);
-                map.setView([lat, lon], 16);
-            });
-
-            // Mobile navigation handling
-            const hamburger = document.querySelector(".hamburger");
-            const navLinks = document.getElementById("nav-links");
-            const overlay = document.getElementById("overlay");
-            const body = document.body;
-            const header = document.querySelector("header");
-
-            // Function to open the navigation menu
-            function openNav() {
-                navLinks.classList.add("active");
-                overlay.style.display = "block"; // Show overlay
-                body.classList.add("nav-open"); // Prevent scrolling
-                setOverlayTop(); // Ensure overlay is positioned correctly
-            }
-
-            // Function to close the navigation menu
-            function closeNav() {
-                navLinks.classList.remove("active");
-                overlay.style.display = "none"; // Hide overlay
-                body.classList.remove("nav-open"); // Allow scrolling
-            }
-
-            // Function to set the overlay's top position
-            function setOverlayTop() {
-                const headerHeight = header.offsetHeight; // Get the height of the header
-                overlay.style.top = `${headerHeight}px`; // Set the overlay's top value
-            }
-
-            // Hamburger menu click event
-            hamburger.addEventListener("click", function(event) {
-                event.stopPropagation(); // Prevent the click from bubbling up to the overlay
-                if (navLinks.classList.contains("active")) {
-                    closeNav();
-                } else {
-                    openNav();
-                }
-            });
-
-            // Overlay click event
-            overlay.addEventListener("click", closeNav);
-
-            // Close the nav if clicking outside of it
-            document.addEventListener("click", function(event) {
-                if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) {
-                    closeNav();
-                }
-            });
-
-            // Set the initial top value for the overlay
-            setOverlayTop();
-
-            // Update the top value on window resize (in case the header height changes)
-            window.addEventListener("resize", setOverlayTop);
-        });
-
-        function openEditPhotoPopup() {
-            document.getElementById("editPhotoPopup").style.display = "flex";
         }
 
-        function closeEditPhotoPopup() {
-            document.getElementById("editPhotoPopup").style.display = "none";
-        }
-
-        document.addEventListener('DOMContentLoaded', function() {
-            const editPhotoForm = document.getElementById('editPhotoForm');
-
-            if (!editPhotoForm) {
-                console.warn("editPhotoForm not found. User might not be logged in or doesn't have permission.");
-                return; // Prevent further execution
-            }
-
-            editPhotoForm.addEventListener('submit', async function(event) {
-                event.preventDefault();
-
-                const fileInput = document.getElementById('courtPhoto');
-                const fileError = document.getElementById('fileError');
-                const maxSizeMB = 2;
-                const maxWidthOrHeight = 1024;
-
-                if (fileInput.files.length === 0) {
-                    fileError.textContent = 'Please select a file.';
-                    return;
-                }
-
-                const file = fileInput.files[0];
-
-                if (file.size <= maxSizeMB * 1024 * 1024) {
-                    event.target.submit();
-                    return;
-                }
-
-                try {
-                    const options = {
-                        maxSizeMB: maxSizeMB,
-                        maxWidthOrHeight: maxWidthOrHeight,
-                        useWebWorker: true,
-                        fileType: 'image/jpeg',
-                    };
-
-                    const compressedFile = await imageCompression(file, options);
-                    const compressedFileObject = new File([compressedFile], file.name, {
-                        type: compressedFile.type,
-                        lastModified: Date.now(),
-                    });
-
-                    const dataTransfer = new DataTransfer();
-                    dataTransfer.items.add(compressedFileObject);
-                    fileInput.files = dataTransfer.files;
-
-                    event.target.submit();
-                } catch (error) {
-                    fileError.textContent = 'Error compressing image. Please try again.';
-                    console.error('Compression error:', error);
-                }
-            });
-        });
-
-        function toggleEditPhotoForm() {
-            const editPhotoPopup = document.getElementById("editPhotoPopup");
-            if (editPhotoPopup.style.display === "none" || editPhotoPopup.style.display === "") {
-                editPhotoPopup.style.display = "flex"; // Show the popup
-            } else {
-                editPhotoPopup.style.display = "none"; // Hide the popup
-            }
-        }
-        /*
-               function openPlayerPopup() {
-                   // Fetch players via AJAX
-                   fetch(`getPlayers.php?courtID=<?php echo $courtID; ?>`)
-                       .then(response => response.json())
-                       .then(data => {
-                           const playerList = document.getElementById("playerList");
-                           playerList.innerHTML = ""; // Clear previous data
-
-                           if (data.length > 0) {
-                               data.forEach(player => {
-                                   const li = document.createElement("li");
-                                   li.textContent = player.name; // Assuming 'name' is a field in the response
-                                   playerList.appendChild(li);
-                               });
-                           } else {
-                               playerList.innerHTML = "<li>No players checked in.</li>";
-                           }
-
-                           document.getElementById("playerPopup").style.display = "flex"; // Show popup
-                       })
-                       .catch(error => console.error("Error fetching players:", error));
-               }
-
-               function closePlayerPopup() {
-                   document.getElementById("playerPopup").style.display = "none"; // Hide popup
-               }
-
-               */
+        // Function to submit check-in/check-out
         function submitCheckInOut() {
-            if (!isLoggedIn) {
-                alert("You must be logged in to check in.");
-                return;
-            }
-
             var form = document.getElementById('checkInForm');
             var formData = new FormData(form);
 
@@ -578,52 +443,72 @@ mysqli_close($con);
                 });
         }
 
-        // Function to open the "Already Reviewed" popup
-        function openAlreadyReviewedPopup() {
-            document.getElementById("alreadyReviewedPopup").style.display = "flex";
-        }
-
-        // Function to close the "Already Reviewed" popup
-        function closeAlreadyReviewedPopup() {
-            document.getElementById("alreadyReviewedPopup").style.display = "none";
-        }
-
-        // Function to check if a review already exists
-        function checkForExistingReview(courtID, userID) {
-            fetch(`checkReviewExists.php?courtID=${courtID}&userID=${userID}`)
-                .then(response => response.json())
-                .then(data => {
-                    if (data.exists) {
-                        // If a review exists, show the popup
-                        openAlreadyReviewedPopup();
-                    } else {
-                        // If no review exists, redirect to the addReview page
-                        window.location.href = `addReview.php?courtID=${courtID}`;
-                    }
-                })
-                .catch(error => {
-                    console.error("Error checking for existing review:", error);
-                    alert("An error occurred. Please try again.");
-                });
-        }
-
-        // Add event listener to the "Add Review" button
-        document.querySelector(".review-btn").addEventListener("click", function(event) {
-            event.preventDefault(); // Prevent the default link behavior
-
-            const courtID = <?php echo $courtID; ?>; // Pass the courtID from PHP to JavaScript
-            const userID = <?php echo isset($_SESSION['user']['userID']) ? $_SESSION['user']['userID'] : 'null'; ?>; // Pass the userID from PHP to JavaScript
-
-            if (userID === null) {
-                // If the user is not logged in, redirect to the login page
-                window.location.href = openLoginPopup;
+        // Function to toggle the edit photo form
+        function toggleEditPhotoForm() {
+            const editPhotoPopup = document.getElementById("editPhotoPopup");
+            if (editPhotoPopup.style.display === "none" || editPhotoPopup.style.display === "") {
+                editPhotoPopup.style.display = "flex"; // Show the popup
             } else {
-                // Check if a review already exists
-                checkForExistingReview(courtID, userID);
+                editPhotoPopup.style.display = "none"; // Hide the popup
+            }
+        }
+
+        // Function to handle image compression for the edit photo form
+        document.addEventListener('DOMContentLoaded', function() {
+            const editPhotoForm = document.getElementById('editPhotoForm');
+
+            if (editPhotoForm) {
+                editPhotoForm.addEventListener('submit', async function(event) {
+                    event.preventDefault();
+
+                    const fileInput = document.getElementById('courtPhoto');
+                    const fileError = document.getElementById('fileError');
+                    const maxSizeMB = 2;
+                    const maxWidthOrHeight = 1024;
+
+                    if (fileInput.files.length === 0) {
+                        fileError.textContent = 'Please select a file.';
+                        return;
+                    }
+
+                    const file = fileInput.files[0];
+
+                    if (file.size <= maxSizeMB * 1024 * 1024) {
+                        event.target.submit();
+                        return;
+                    }
+
+                    try {
+                        const options = {
+                            maxSizeMB: maxSizeMB,
+                            maxWidthOrHeight: maxWidthOrHeight,
+                            useWebWorker: true,
+                            fileType: 'image/jpeg',
+                        };
+
+                        const compressedFile = await imageCompression(file, options);
+                        const compressedFileObject = new File([compressedFile], file.name, {
+                            type: compressedFile.type,
+                            lastModified: Date.now(),
+                        });
+
+                        const dataTransfer = new DataTransfer();
+                        dataTransfer.items.add(compressedFileObject);
+                        fileInput.files = dataTransfer.files;
+
+                        event.target.submit();
+                    } catch (error) {
+                        fileError.textContent = 'Error compressing image. Please try again.';
+                        console.error('Compression error:', error);
+                    }
+                });
             }
         });
 
-        /*----------------------- NECCESARY FOR ALL LOGIN/SIGNUP POPUPS  --------------------*/
+        // Function to close the player popup
+        function closePlayerPopup() {
+            document.getElementById("playerPopup").style.display = "none"; // Hide popup
+        }
 
         // Function to open the login popup
         function openLoginPopup() {
@@ -709,56 +594,63 @@ mysqli_close($con);
                 });
         });
 
-        // Function to check if the user is logged in
-        function checkLogin() {
-            return <?php echo isset($_SESSION['user']['userID']) ? 'true' : 'false'; ?>;
-        }
+        // Initialize the map
+        document.addEventListener("DOMContentLoaded", function() {
+            var map = L.map('map');
 
-        /*----------------------- PAGE SPECIFIC BUTTON HANDLING (requiring login before action)  --------------------*/
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
 
-        // Function to handle "Add Review" button click
-        function handleAddReviewClick(courtID) {
-            if (!checkLogin()) {
-                openLoginPopup(); // Show login popup if not logged in
-            } else {
-                // Proceed to add review (e.g., redirect or open review form)
-                window.location.href = `addReview.php?courtID=${courtID}`;
+            function getCoordinates(address, callback) {
+                var url = "https://nominatim.openstreetmap.org/search?format=json&q=" + encodeURIComponent(address);
+                fetch(url)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data && data[0]) {
+                            callback(data[0].lat, data[0].lon);
+                        }
+                    });
             }
-        }
 
-        // Function to handle check-in/check-out
-        function handleCheckIn() {
-            // Check if the user is logged in
-            const isLoggedIn = <?php echo isset($_SESSION['user']['userID']) ? 'true' : 'false'; ?>;
+            var customIcon = L.icon({
+                iconUrl: 'Images/Icons/basketballPingIcon.svg',
+                iconSize: [32, 32],
+                iconAnchor: [16, 32],
+                popupAnchor: [0, -32]
+            });
 
-            if (!isLoggedIn) {
-                // Show the login popup if the user is not logged in
-                openLoginPopup();
-            } else {
-                // If logged in, proceed with check-in/check-out
-                submitCheckInOut();
-            }
-        }
+            getCoordinates("<?php echo htmlspecialchars($court['full_address']); ?>", function(lat, lon) {
+                L.marker([lat, lon], {
+                    icon: customIcon
+                }).addTo(map);
+                map.setView([lat, lon], 16);
+            });
+        });
 
-        // Function to handle profile link click
-        function handleProfileClick(courtID) {
-            // Store the courtID in localStorage or sessionStorage
-            localStorage.setItem('courtID', courtID); // or sessionStorage.setItem('courtID', courtID);
+        // Add event listeners
+        document.addEventListener("DOMContentLoaded", function() {
+            // Check-in button
+            document.querySelector(".check-btn").addEventListener("click", function(event) {
+                handleCheckIn();
+            });
 
-            // Check if the user is logged in
-            const isLoggedIn = <?php echo isset($_SESSION['user']['userID']) ? 'true' : 'false'; ?>;
+            // Add review button
+            document.querySelector(".review-btn").addEventListener("click", function(event) {
+                event.preventDefault(); // Prevent the default link behavior
+                handleAddReviewClick(<?php echo $courtID; ?>);
+            });
 
-            //Added console log to debug the session check
-            console.log("Is user logged in? ", isLoggedIn); // Debugging the session value
+            // View players button
+            document.querySelector(".view-players-btn").addEventListener("click", function(event) {
+                openPlayerPopup();
+            });
 
-            if (!isLoggedIn) {
-                // Show the login popup if the user is not logged in
-                openLoginPopup();
-            } else {
-                // If logged in, redirect to myProfile.php
-                window.location.href = 'myProfile.php';
-            }
-        }
+            // Edit photo button
+            document.querySelector(".edit-photo-btn").addEventListener("click", function(event) {
+                toggleEditPhotoForm();
+            });
+        });
     </script>
 </body>
 
