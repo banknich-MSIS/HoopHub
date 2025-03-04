@@ -1,8 +1,42 @@
 <?php
 session_start();
 
-// Ensure user session contains userID
-$loggedInUserID = null;
+// Initialize default values for the profile and stats
+$loggedInUserID = 0; // Default to 0 if no user is logged in
+$user = [
+    "userName" => "Guest",
+    "firstName" => "N/A",
+    "lastName" => "N/A",
+    "userTypeID" => 1, // Assume guest is a player
+    "userBio" => "No bio available.",
+    "profilePicture" => "Images/Icons/profileIcon.svg",
+    "dateOfBirth" => "N/A",
+    "specialty" => "N/A",
+    "experienceYears" => "N/A",
+    "background" => "N/A",
+    "availability" => "N/A",
+    "hourlyRate" => "N/A",
+    "socialMediaLinks" => "N/A"
+];
+
+$stats = [
+    "totalGames" => 0,
+    "totalPoints" => 0,
+    "avgPoints" => 0,
+    "totalRebounds" => 0,
+    "avgRebounds" => 0,
+    "totalAssists" => 0,
+    "avgAssists" => 0,
+    "totalSteals" => 0,
+    "avgSteals" => 0,
+    "totalBlocks" => 0,
+    "avgBlocks" => 0,
+    "totalTurnovers" => 0,
+    "avgTurnovers" => 0,
+    "totalMinutes" => 0,
+    "avgMinutes" => 0
+];
+
 
 if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
     $loggedInUserID = intval($_SESSION['user']['userID']);
