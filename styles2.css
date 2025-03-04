@@ -565,59 +565,6 @@ nav ul li a img {
 
 /*////////////////////////////////// LOGIN PAGE /////////////////////////////////////////*/
 
-.login-welcome-text {
-  text-align: center;
-  color: var(--text-primary);
-}
-
-.login-container {
-  background: var(--background-color);
-  padding: 5%; /* Changed from 20px to percentage for responsiveness */
-  border: 2px solid var(--accent-color);
-  border-radius: 10px;
-  margin-bottom: 10%; /* Changed from 450px to percentage for responsiveness */
-  text-align: center;
-  width: 90%; /* Changed from 400px to percentage for responsiveness */
-  max-width: 400px; /* Ensure it doesn't get too wide */
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.login-container input {
-  width: 85%;
-  margin: 10px auto;
-  padding: 10px;
-  border: 1px solid var(--accent-color);
-  border-radius: 4px;
-}
-
-.login-container a {
-  color: var(--text-primary);
-  text-decoration: none;
-  margin: 0;
-}
-
-.login-container a:hover {
-  text-decoration: underline;
-}
-
-.login-container button {
-  width: 95%;
-  padding: 10px;
-  font-weight: bold;
-  margin: 10px auto;
-  background-color: var(--primary-color);
-  color: var(--text-light);
-  border: solid 1px;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 1rem; /* Changed from 16px to rem for responsiveness */
-}
-
-.login-container button:hover {
-  background-color: var(--button-hover-color);
-}
-
 .separator {
   margin: 20px 0;
   display: flex;
@@ -1311,6 +1258,10 @@ nav ul li a img {
   z-index: 1001; /* Ensure it's above other content */
   width: 300px; /* Default width */
   text-align: center;
+}
+
+.popup-button:hover {
+  background-color: var(--button-hover-color);
 }
 
 span.close {
