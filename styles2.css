@@ -1321,7 +1321,7 @@ span.close {
   color: var(--accent-color);
 }
 
-h2.popuph2 {
+.popup-header {
   color: var(--text-primary);
   margin-top: 0;
 }
@@ -1331,9 +1331,12 @@ form#loginForm {
   flex-direction: column;
 }
 
-label {
+.popup-label {
   text-align: left;
   margin-left: 10px;
+}
+
+.popup-input {
 }
 
 /* Popup Content */

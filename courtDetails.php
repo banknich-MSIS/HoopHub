@@ -151,21 +151,21 @@ mysqli_close($con);
         <div id="loginPopup" class="popup">
             <div class="popup-content">
                 <span class="close" onclick="closeLoginPopup()">&times;</span>
-                <h2 class="popuph2">Login Required</h2>
+                <h2 class="popup-header">Login Required</h2>
                 <form id="loginForm">
-                    <label for="email">Email:</label>
-                    <input type="email" id="email" name="email" required>
+                    <label for="email" class="popup-label">Email:</label>
+                    <input type="email" id="email" name="email" required class="popup-input">
 
-                    <label for="password">Password:</label>
-                    <input type="password" id="password" name="password" required>
+                    <label for="password" class="popup-label">Password:</label>
+                    <input type="password" id="password" name="password" required class="popup-input">
 
-                    <button type="submit">Login</button>
+                    <button type="submit" class="popup-button">Login</button>
                 </form>
                 <p id="loginMessage"></p>
 
                 <!-- New Section: Sign Up Prompt -->
                 <div class="signup-prompt">
-                    <p>Don't have an account? <button onclick="openSignupPopup()">Sign Up</button></p>
+                    <p>Don't have an account? <button onclick="openSignupPopup()" class="popup-button">Sign Up</button></p>
                 </div>
             </div>
         </div>
@@ -174,37 +174,38 @@ mysqli_close($con);
         <div id="signupPopup" class="popup">
             <div class="popup-content">
                 <span class="close" onclick="closeSignupPopup()">&times;</span>
-                <h2 class="popuph2">Sign Up</h2>
+                <h2 class="popup-header">Sign Up</h2>
                 <form id="signupForm">
-                    <label for="firstName">First Name:</label>
-                    <input type="text" id="firstName" name="firstName" required>
+                    <label for="firstName" class="popup-label">First Name:</label>
+                    <input type="text" id="firstName" name="firstName" required class="popup-input">
 
-                    <label for="middleInitial">Middle Initial:</label>
-                    <input type="text" id="middleInitial" name="middleInitial" maxlength="1">
+                    <label for="middleInitial" class="popup-label">Middle Initial:</label>
+                    <input type="text" id="middleInitial" name="middleInitial" maxlength="1" class="popup-input">
 
-                    <label for="lastName">Last Name:</label>
-                    <input type="text" id="lastName" name="lastName" required>
+                    <label for="lastName" class="popup-label">Last Name:</label>
+                    <input type="text" id="lastName" name="lastName" required class="popup-input">
 
-                    <label for="email">Email:</label>
-                    <input type="email" id="email" name="email" required>
+                    <label for="email" class="popup-label">Email:</label>
+                    <input type="email" id="email" name="email" required class="popup-input">
 
-                    <label for="password">Password:</label>
-                    <input type="password" id="password" name="password" required>
+                    <label for="password" class="popup-label">Password:</label>
+                    <input type="password" id="password" name="password" required class="popup-input">
 
-                    <label for="phoneNumber">Phone Number:</label>
-                    <input type="text" id="phoneNumber" name="phoneNumber">
+                    <label for="phoneNumber" class="popup-label">Phone Number:</label>
+                    <input type="text" id="phoneNumber" name="phoneNumber" class="popup-input">
 
-                    <label for="dateOfBirth">Date of Birth:</label>
-                    <input type="date" id="dateOfBirth" name="dateOfBirth">
+                    <label for="dateOfBirth" class="popup-label">Date of Birth:</label>
+                    <input type="date" id="dateOfBirth" name="dateOfBirth" class="popup-input">
 
-                    <label for="userBio">Bio:</label>
-                    <textarea id="userBio" name="userBio"></textarea>
+                    <label for="userBio" class="popup-label">Bio:</label>
+                    <textarea id="userBio" name="userBio" class="popup-input"></textarea>
 
-                    <button type="submit">Sign Up</button>
+                    <button type="submit" class="popup-button">Sign Up</button>
                 </form>
                 <p id="signupMessage"></p>
             </div>
         </div>
+
 
 
         <div class="court-details-container">
