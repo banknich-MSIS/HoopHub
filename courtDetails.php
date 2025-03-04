@@ -162,9 +162,12 @@ mysqli_close($con);
                     <button type="submit" class="popup-button">Login</button>
                 </form>
 
+                <div class="separator">
+                    <span>Don't have an account?</span>
+                </div>
                 <!-- New Section: Sign Up Prompt -->
                 <div class="signup-prompt">
-                    <p>Don't have an account? <button onclick="openSignupPopup()" class="popup-button">Sign Up</button></p>
+                    <button onclick="openSignupPopup()" class="popup-button">Sign Up</button>
                 </div>
             </div>
         </div>
@@ -201,6 +204,13 @@ mysqli_close($con);
 
                     <button type="submit" class="popup-button">Sign Up</button>
                 </form>
+
+                <div class="separator">
+                    <span>Already have an account?</span>
+                    <div class="login-prompt">
+                        <button onclick="openLoginPopup()" class="popup-button">Login</button>
+                    </div>
+                </div>
             </div>
         </div>
 

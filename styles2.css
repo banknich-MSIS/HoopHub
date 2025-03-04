@@ -563,30 +563,6 @@ nav ul li a img {
   }
 }
 
-/*////////////////////////////////// LOGIN PAGE /////////////////////////////////////////*/
-
-.separator {
-  margin: 20px 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
-
-.separator::before,
-.separator::after {
-  content: "";
-  flex: 1;
-  height: 2px;
-  background-color: var(--text-primary);
-}
-
-.separator span {
-  margin: 0 10px;
-  font-size: 1rem; /* Changed from 16px to rem for responsiveness */
-  color: var(--text-primary);
-}
-
 /*////////////////////////////////// SIGN UP PAGE /////////////////////////////////////////*/
 
 .signup-container {
@@ -1258,6 +1234,28 @@ nav ul li a img {
   z-index: 1001; /* Ensure it's above other content */
   width: 300px; /* Default width */
   text-align: center;
+}
+
+.separator {
+  margin: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.separator::before,
+.separator::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background-color: var(--text-primary);
+}
+
+.separator span {
+  margin: 0 10px;
+  font-size: 1rem; /* Changed from 16px to rem for responsiveness */
+  color: var(--text-primary);
 }
 
 .popup-button:hover {
