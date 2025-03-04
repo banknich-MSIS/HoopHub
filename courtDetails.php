@@ -401,7 +401,7 @@ mysqli_close($con);
                     if (data.success) {
                         setTimeout(() => {
                             closeLoginPopup();
-                            window.location.href = "home.php"; // Redirect to a dashboard page
+                            location.reload();
                         }, 1000);
                     }
                 })
