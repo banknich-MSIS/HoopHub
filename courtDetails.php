@@ -159,7 +159,7 @@ mysqli_close($con);
                     <label for="password" class="popup-label">Password:</label>
                     <input type="password" id="password" name="password" required class="popup-input">
 
-                    <button type="submit" class="popup-button">Login</button>
+                    <button type="submit" class="popup-button" style="margin-top: 45px;">Login</button>
                 </form>
 
                 <div class="separator">
@@ -208,7 +208,7 @@ mysqli_close($con);
                 <div class="separator">
                     <span>Already have an account?</span>
                     <div class="login-prompt">
-                        <button onclick="openLoginPopup()" class="popup-button">Login</button>
+                        <button onclick="closeSignupPopup(); openLoginPopup()" class="popup-button">Login</button>
                     </div>
                 </div>
             </div>
