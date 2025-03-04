@@ -390,7 +390,7 @@ mysqli_close($con);
 
             let formData = new URLSearchParams(new FormData(this)).toString(); // Convert FormData to URL-encoded string
 
-            fetch("/backend/login.php", { // Ensure correct path
+            fetch("backend/login.php", { // Ensure correct path
                     method: "POST",
                     headers: {
                         "Content-Type": "application/x-www-form-urlencoded"
