@@ -18,7 +18,7 @@ if (empty($firstName) || empty($lastName) || empty($email) || empty($password)) 
 }
 
 // Check if email already exists
-$stmt = $con->prepare("SELECT userID FROM User WHERE email = ?");
+$stmt = $conn->prepare("SELECT userID FROM User WHERE email = ?");
 $stmt->bind_param("s", $email);
 $stmt->execute();
 $result = $stmt->get_result();
@@ -32,7 +32,7 @@ if ($result->num_rows > 0) {
 $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
 // Insert user into database
-$stmt = $con->prepare("INSERT INTO User (firstName, middleInitial, lastName, email, userPassword, phoneNumber, dateOfBirth, userBio, accountCreatedDate) VALUES (?, ?, ?, ?, ?, ?, ?, ?, CURDATE())");
+$stmt = $conn->prepare("INSERT INTO User (firstName, middleInitial, lastName, email, userPassword, phoneNumber, dateOfBirth, userBio, accountCreatedDate) VALUES (?, ?, ?, ?, ?, ?, ?, ?, CURDATE())");
 $stmt->bind_param("ssssssss", $firstName, $middleInitial, $lastName, $email, $hashedPassword, $phoneNumber, $dateOfBirth, $userBio);
 
 if ($stmt->execute()) {
