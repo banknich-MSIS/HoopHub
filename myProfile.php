@@ -1,9 +1,5 @@
 <?php
 session_start();
-if (!isset($_SESSION['user'])) {
-    header("Location: login.php"); // Redirect to login if not logged in
-    exit();
-}
 
 // Ensure user session contains userID
 $loggedInUserID = null;
@@ -222,7 +218,7 @@ mysqli_close($con);
                     <button onclick="openFriendsPopup()">See Friends</button>
                     <button onclick="window.location.href='userSearch.php'">Add Friends</button>
                 </div>
-                
+
             </div>
 
             <!-- Popup for displaying Friends -->
