@@ -294,10 +294,7 @@ mysqli_close($con);
         <section class="reviews-section">
             <!-- Buttons for adding a review and viewing all reviews -->
             <div class="review-buttons">
-                <?php
-                $isLoggedIn = isset($_SESSION['user']['userID']);
-                echo "<pre>Is Logged In: " . (isset($_SESSION['user']) && isset($_SESSION['user']['userID']) ? 'Yes' : 'No') . "</pre>";
-                ?>
+                <?php $isLoggedIn = isset($_SESSION['user']['userID']); ?>
                 <a href="#" onclick="handleAddReviewClick(<?php echo $courtID; ?>)" class="review-btn">
                     <i class="fas fa-plus"></i> Add a Review
                 </a>
@@ -317,6 +314,7 @@ mysqli_close($con);
                     <h2 class="no-reviews">No reviews currently</h2>
                 <?php endif; ?>
             </div>
+
             <!-- Already Reviewed Popup -->
             <div id="alreadyReviewedPopup" class="popup">
                 <div class="popup-content">
