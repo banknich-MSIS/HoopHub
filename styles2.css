@@ -1290,8 +1290,8 @@ form#loginForm {
 .popup-button {
   height: 35px;
   color: var(--background-color);
-  background-color: var(--accent-color);
-  border: 1px solid var(--accent-color);
+  background-color: var(--primary-color);
+  border: 1px solid var(--primary-color);
   border-radius: 8px;
   width: 60%;
   display: flex;
