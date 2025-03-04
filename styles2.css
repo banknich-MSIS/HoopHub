@@ -1326,6 +1326,11 @@ h2.popuph2 {
   margin-top: 0;
 }
 
+form#loginForm {
+  display: flex;
+  flex-direction: column;
+}
+
 label {
   text-align: left;
   margin-left: 10px;
