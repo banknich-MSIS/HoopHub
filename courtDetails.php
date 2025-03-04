@@ -199,9 +199,6 @@ mysqli_close($con);
                     <label for="dateOfBirth" class="popup-label">Date of Birth:</label>
                     <input type="date" id="dateOfBirth" name="dateOfBirth" class="popup-input">
 
-                    <label for="userBio" class="popup-label">Bio:</label>
-                    <textarea id="userBio" name="userBio" class="popup-input"></textarea>
-
                     <button type="submit" class="popup-button">Sign Up</button>
                 </form>
 
