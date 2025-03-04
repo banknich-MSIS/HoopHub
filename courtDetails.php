@@ -387,7 +387,7 @@ mysqli_close($con);
     <script>
         // Login and Signup Functions
 
-        function LoginRequiredPopup() {
+        function loginRequiredPopup() {
             document.getElementById("loginRequiredPopup").style.display = "block";
         }
 
