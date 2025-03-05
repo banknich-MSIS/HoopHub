@@ -150,7 +150,7 @@ mysqli_close($con);
         <!-- Login Popup -->
         <div id="loginPopup" class="popup">
             <div class="popup-content">
-                <span class="close" onclick="closeLoginPopup(); overlayLoginSignupHidden();">&times;</span>
+                <span class="close" onclick="closeLoginPopup();">&times;</span>
                 <h2 class="popup-header">Login Required</h2>
                 <form id="loginForm">
                     <label for="email" class="popup-label">Email:</label>
@@ -167,7 +167,7 @@ mysqli_close($con);
                 </div>
                 <!-- New Section: Sign Up Prompt -->
                 <div class="signup-prompt">
-                    <button onclick="openSignupPopup(); closeLoginPopup(); overlayLoginSignupVisible()" class="popup-button">Sign Up</button>
+                    <button onclick="openSignupPopup(); closeLoginPopup();" class="popup-button">Sign Up</button>
                 </div>
             </div>
         </div>
@@ -175,7 +175,7 @@ mysqli_close($con);
         <!-- Signup Popup -->
         <div id="signupPopup" class="popup">
             <div class="popup-content">
-                <span class="close" onclick="closeSignupPopup(); overlayLoginSignupHidden();">&times;</span>
+                <span class="close" onclick="closeSignupPopup();">&times;</span>
                 <h2 class="popup-header">Sign Up</h2>
                 <form id="signupForm">
                     <label for="firstName" class="popup-label">First Name:</label>
@@ -206,7 +206,7 @@ mysqli_close($con);
                     <span>Already have an account?</span>
                 </div>
                 <div class="login-prompt">
-                    <button onclick="closeSignupPopup(); openLoginPopup(); overlayLoginSignupVisible();" class="popup-button">Login</button>
+                    <button onclick="closeSignupPopup(); openLoginPopup();" class="popup-button">Login</button>
                 </div>
             </div>
         </div>
@@ -389,18 +389,22 @@ mysqli_close($con);
 
         // Login and Signup Functions
         function openLoginPopup() {
+            overlayLoginSignupVisible();
             document.getElementById("loginPopup").style.display = "block";
         }
 
         function closeLoginPopup() {
+            overlayLoginSignupHidden()
             document.getElementById("loginPopup").style.display = "none";
         }
 
         function openSignupPopup() {
+            overlayLoginSignupVisible();
             document.getElementById("signupPopup").style.display = "block";
         }
 
         function closeSignupPopup() {
+            overlayLoginSignupHidden()
             document.getElementById("signupPopup").style.display = "none";
         }
 
