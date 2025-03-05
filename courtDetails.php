@@ -414,6 +414,26 @@ mysqli_close($con);
             overlayLoginSignupHidden(); // Hide overlay
         }
 
+        document.addEventListener("DOMContentLoaded", function() {
+            const popupOverlay = document.getElementById("popup-overlay");
+            const loginPopup = document.getElementById("loginPopup");
+            const signupPopup = document.getElementById("signupPopup");
+
+            // Close login popup when clicking outside
+            popupOverlay.addEventListener("click", function(event) {
+                if (!loginPopup.contains(event.target)) {
+                    closeLoginPopup();
+                }
+            });
+
+            // Close signup popup when clicking outside
+            popupOverlay.addEventListener("click", function(event) {
+                if (!signupPopup.contains(event.target)) {
+                    closeSignupPopup();
+                }
+            });
+        });
+
         // Login Form Submission
         document.getElementById("loginForm").addEventListener("submit", function(event) {
             event.preventDefault();
@@ -438,6 +458,7 @@ mysqli_close($con);
                     }
                 })
                 .catch(error => console.error("Error:", error));
+
         });
 
         // Signup Form Submission
