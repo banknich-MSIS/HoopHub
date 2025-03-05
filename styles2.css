@@ -1227,6 +1227,11 @@ nav ul li a img {
   display: none; /* Initially hidden */
 }
 
+body.nav-open {
+  overflow: hidden; /* Prevent scrolling */
+  touch-action: none; /* Prevent swiping on mobile */
+}
+
 @media (max-width: 768px) {
   .popup {
     width: 80% !important;
