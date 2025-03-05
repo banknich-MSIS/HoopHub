@@ -167,7 +167,7 @@ mysqli_close($con);
                 </div>
                 <!-- New Section: Sign Up Prompt -->
                 <div class="signup-prompt">
-                    <button onclick="openSignupPopup(); closeLoginPopup();" class="popup-button">Sign Up</button>
+                    <button onclick="openSignupPopup();" class="popup-button">Sign Up</button>
                 </div>
             </div>
         </div>
@@ -206,7 +206,7 @@ mysqli_close($con);
                     <span>Already have an account?</span>
                 </div>
                 <div class="login-prompt">
-                    <button onclick="closeSignupPopup(); openLoginPopup();" class="popup-button">Login</button>
+                    <button onclick="openLoginPopup();" class="popup-button">Login</button>
                 </div>
             </div>
         </div>
@@ -393,27 +393,33 @@ mysqli_close($con);
             body.classList.remove("nav-open"); // Allow scrolling
         }
 
-        // Login and Signup Functions
+        // Function to open the login popup
         function openLoginPopup() {
             document.getElementById("loginPopup").style.display = "block";
+            document.getElementById("signupPopup").style.display = "none"; // Hide signup popup
             overlayLoginSignupVisible(); // Show overlay
         }
 
+        // Function to close the login popup
         function closeLoginPopup() {
             document.getElementById("loginPopup").style.display = "none";
             overlayLoginSignupHidden(); // Hide overlay
         }
 
+        // Function to open the signup popup
         function openSignupPopup() {
             document.getElementById("signupPopup").style.display = "block";
-            overlayLoginSignupVisible(); // Show overlay
+            document.getElementById("loginPopup").style.display = "none"; // Hide login popup
+            overlayLoginSignupVisible(); // Keep overlay visible
         }
 
+        // Function to close the signup popup
         function closeSignupPopup() {
             document.getElementById("signupPopup").style.display = "none";
             overlayLoginSignupHidden(); // Hide overlay
         }
 
+        // Add event listener to the overlay to close popups when clicking outside
         document.addEventListener("DOMContentLoaded", function() {
             const popupOverlay = document.getElementById("popup-overlay");
             const loginPopup = document.getElementById("loginPopup");
@@ -421,18 +427,18 @@ mysqli_close($con);
 
             // Close login popup when clicking outside
             popupOverlay.addEventListener("click", function(event) {
-                if (!loginPopup.contains(event.target)) {
+                if (!loginPopup.contains(event.target) && !signupPopup.contains(event.target)) {
                     closeLoginPopup();
-                }
-            });
-
-            // Close signup popup when clicking outside
-            popupOverlay.addEventListener("click", function(event) {
-                if (!signupPopup.contains(event.target)) {
                     closeSignupPopup();
                 }
             });
         });
+
+        // Update the "Sign Up" button in the login popup
+        document.querySelector("#loginPopup .signup-prompt button").addEventListener("click", function() {
+            openSignupPopup(); // Open signup popup and keep overlay visible
+        });
+
 
         // Login Form Submission
         document.getElementById("loginForm").addEventListener("submit", function(event) {
