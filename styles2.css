@@ -1232,6 +1232,12 @@ nav ul li a img {
 }
 */
 
+@media (max-width: 768px) {
+  .popup {
+    width: 80%;
+  }
+}
+
 .popup {
   display: none; /* Hidden by default */
   position: fixed;
@@ -1244,7 +1250,7 @@ nav ul li a img {
   border: 2px solid var(--accent-color);
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
   z-index: 1001; /* Ensure it's above other content */
-  width: 40%; /* Default width */
+  width: 400px; /* Default width */
   height: auto;
   text-align: center;
 }
