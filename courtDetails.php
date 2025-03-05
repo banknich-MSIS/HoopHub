@@ -167,7 +167,7 @@ mysqli_close($con);
                 </div>
                 <!-- New Section: Sign Up Prompt -->
                 <div class="signup-prompt">
-                    <button onclick="openSignupPopup()" class="popup-button">Sign Up</button>
+                    <button onclick="openSignupPopup(); openLoginPopup()" class="popup-button">Sign Up</button>
                 </div>
             </div>
         </div>
