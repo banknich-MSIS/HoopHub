@@ -242,6 +242,58 @@ mysqli_close($con);
                 }
             });
 
+            var markers = []; // Store all markers
+
+            function addMarker(lat, lon, court) {
+                var marker = L.marker([lat, lon], { icon: customIcon })
+                    .addTo(map)
+                    .bindPopup(
+                        `<b>${court.name}</b><br>${court.full_address}<br>
+                        <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`, 
+                        { className: "custom-popup" }
+                    );
+                markers.push({ marker, court }); // Store marker with court data
+            }
+
+            function updateMarkers(searchText) {
+                // Clear all markers from the map
+                markers.forEach(({ marker }) => map.removeLayer(marker));
+
+                // Filter courts based on search text
+                var filteredCourts = courts.filter(court => 
+                    court.name.toLowerCase().includes(searchText.toLowerCase()) ||
+                    court.full_address.toLowerCase().includes(searchText.toLowerCase())
+                );
+
+                // Add filtered markers back to the map
+                filteredCourts.forEach(court => addMarker(court.latitude, court.longitude, court));
+            }
+
+            // Handle Search
+            document.getElementById("searchBtn").addEventListener("click", function() {
+                var searchText = document.getElementById("searchInput").value.trim();
+                updateMarkers(searchText);
+            });
+
+            document.getElementById("searchInput").addEventListener("keyup", function(event) {
+                if (event.key === "Enter") {
+                    updateMarkers(event.target.value.trim());
+                }
+            });
+
+            // Initialize all markers at first
+            courts.forEach(function(court) {
+                if (court.needs_geocoding) {
+                    getCoordinates(court.full_address, function(lat, lon) {
+                        saveCoordinates(court.courtID, lat, lon);
+                        addMarker(lat, lon, court);
+                    });
+                } else {
+                    addMarker(court.latitude, court.longitude, court);
+                }
+            });
+
+
             /*** Navigation Menu ***/
             const hamburger = document.querySelector(".hamburger");
             const navLinks = document.getElementById("nav-links");
