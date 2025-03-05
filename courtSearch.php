@@ -257,19 +257,32 @@ mysqli_close($con);
 
             function updateMarkers(searchText) {
                 // Clear all markers from the map
-                markers.forEach(({ marker }) => map.removeLayer(marker));
+                function updateMarkers(searchText) {
+                    // Remove all markers
+                    markers.forEach(({ marker }) => {
+                        if (map.hasLayer(marker)) {
+                            map.removeLayer(marker);
+                        }
+                    });
 
-                // Filter courts based on search text
-                var filteredCourts = courts.filter(court => 
-                    court.name.toLowerCase().includes(searchText.toLowerCase()) ||
-                    court.full_address.toLowerCase().includes(searchText.toLowerCase())
-                );
+                    // Filter courts
+                    var filteredCourts = courts.filter(court =>
+                        court.name.toLowerCase().includes(searchText.toLowerCase()) ||
+                        court.full_address.toLowerCase().includes(searchText.toLowerCase())
+                    );
 
-                // Add filtered markers back to the map
-                filteredCourts.forEach(court => addMarker(court.latitude, court.longitude, court));
-            }
+                    // Clear markers array before adding new ones
+                    markers.length = 0;
 
+                    // Add filtered markers
+                    filteredCourts.forEach(court => addMarker(court.latitude, court.longitude, court));
+                }
+
+            
             // Handle Search
+            var searchBtn = document.getElementById("searchBtn");
+            var searchInput = document.getElementById("searchInput");
+
             document.getElementById("searchBtn").addEventListener("click", function() {
                 var searchText = document.getElementById("searchInput").value.trim();
                 updateMarkers(searchText);
