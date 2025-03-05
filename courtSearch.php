@@ -172,170 +172,144 @@ mysqli_close($con);
 
     <!-- Leaflet JS (Must be after the map container) -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            /*** Initialize Map ***/
-            var map = L.map("map").setView([39.1658, -86.5260], 13);
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        /*** Initialize Map ***/
+        var map = L.map("map").setView([39.1658, -86.5260], 13);
 
-            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-            }).addTo(map);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
 
-            /*** Geocoding & Database Functions ***/
-            function getCoordinates(address, callback) {
-                var url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}`;
+        /*** Geocoding & Database Functions ***/
+        function getCoordinates(address, callback) {
+            var url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}`;
 
-                fetch(url)
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data && data[0]) {
-                            callback(data[0].lat, data[0].lon);
-                        } else {
-                            console.error(`No results found for address: ${address}`);
-                        }
-                    })
-                    .catch(error => console.error("Error fetching data from Nominatim:", error));
-            }
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    if (data && data[0]) {
+                        callback(data[0].lat, data[0].lon);
+                    } else {
+                        console.error(`No results found for address: ${address}`);
+                    }
+                })
+                .catch(error => console.error("Error fetching data from Nominatim:", error));
+        }
 
-            function saveCoordinates(courtID, lat, lon) {
-                fetch("save_coordinates.php", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/x-www-form-urlencoded"
-                    },
-                    body: `courtID=${courtID}&latitude=${lat}&longitude=${lon}`
-                });
-            }
-
-            /*** Custom Map Marker ***/
-            var customIcon = L.icon({
-                iconUrl: "Images/Icons/basketballPingIcon.svg",
-                iconSize: [32, 32],
-                iconAnchor: [16, 32],
-                popupAnchor: [0, -32]
+        function saveCoordinates(courtID, lat, lon) {
+            fetch("save_coordinates.php", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: `courtID=${courtID}&latitude=${lat}&longitude=${lon}`
             });
+        }
 
-            /*** Load Court Data & Add Markers ***/
-            var courts = <?php echo json_encode($courts); ?>;
-
-            courts.forEach(function(court) {
-                function addMarker(lat, lon) {
-                    L.marker([lat, lon], {
-                            icon: customIcon
-                        })
-                        .addTo(map)
-                        .bindPopup(
-                            `<b>${court.name}</b><br>${court.full_address}<br>
-                    <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`, {
-                                className: "custom-popup"
-                            }
-                        );
-                }
-
-                if (court.needs_geocoding) {
-                    getCoordinates(court.full_address, function(lat, lon) {
-                        saveCoordinates(court.courtID, lat, lon);
-                        addMarker(lat, lon);
-                    });
-                } else {
-                    addMarker(court.latitude, court.longitude);
-                }
-            });
-
-            var markers = []; // Store all markers
-
-            function addMarker(lat, lon, court) {
-                var marker = L.marker([lat, lon], { icon: customIcon })
-                    .addTo(map)
-                    .bindPopup(
-                        `<b>${court.name}</b><br>${court.full_address}<br>
-                        <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`, 
-                        { className: "custom-popup" }
-                    );
-                markers.push({ marker, court }); // Store marker with court data
-            }
-
-            function updateMarkers(searchText) {
-                // Clear all markers from the map
-                markers.forEach(({ marker }) => map.removeLayer(marker));
-
-                // Filter courts based on search text
-                var filteredCourts = courts.filter(court => 
-                    court.name.toLowerCase().includes(searchText.toLowerCase()) ||
-                    court.full_address.toLowerCase().includes(searchText.toLowerCase())
-                );
-
-                // Add filtered markers back to the map
-                filteredCourts.forEach(court => addMarker(court.latitude, court.longitude, court));
-            }
-
-            // Handle Search
-            document.getElementById("searchBtn").addEventListener("click", function() {
-                var searchText = document.getElementById("searchInput").value.trim();
-                updateMarkers(searchText);
-            });
-
-            document.getElementById("searchInput").addEventListener("keyup", function(event) {
-                if (event.key === "Enter") {
-                    updateMarkers(event.target.value.trim());
-                }
-            });
-
-            // Initialize all markers at first
-            courts.forEach(function(court) {
-                if (court.needs_geocoding) {
-                    getCoordinates(court.full_address, function(lat, lon) {
-                        saveCoordinates(court.courtID, lat, lon);
-                        addMarker(lat, lon, court);
-                    });
-                } else {
-                    addMarker(court.latitude, court.longitude, court);
-                }
-            });
-
-
-            /*** Navigation Menu ***/
-            const hamburger = document.querySelector(".hamburger");
-            const navLinks = document.getElementById("nav-links");
-            const overlay = document.getElementById("overlay");
-            const body = document.body;
-            const header = document.querySelector("header");
-
-            function openNav() {
-                navLinks.classList.add("active");
-                overlay.style.display = "block";
-                body.classList.add("nav-open");
-                setOverlayTop();
-            }
-
-            function closeNav() {
-                navLinks.classList.remove("active");
-                overlay.style.display = "none";
-                body.classList.remove("nav-open");
-            }
-
-            function setOverlayTop() {
-                overlay.style.top = `${header.offsetHeight}px`;
-            }
-
-            /*** Event Listeners ***/
-            hamburger.addEventListener("click", function(event) {
-                event.stopPropagation();
-                navLinks.classList.contains("active") ? closeNav() : openNav();
-            });
-
-            overlay.addEventListener("click", closeNav);
-
-            document.addEventListener("click", function(event) {
-                if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) {
-                    closeNav();
-                }
-            });
-
-            window.addEventListener("resize", setOverlayTop);
-            setOverlayTop(); // Initial overlay positioning
+        /*** Custom Map Marker ***/
+        var customIcon = L.icon({
+            iconUrl: "Images/Icons/basketballPingIcon.svg",
+            iconSize: [32, 32],
+            iconAnchor: [16, 32],
+            popupAnchor: [0, -32]
         });
-    </script>
+
+        /*** Load Court Data & Add Markers ***/
+        var courts = <?php echo json_encode($courts); ?>;
+        var markers = []; // Store all markers
+
+        function addMarker(lat, lon, court) {
+            var marker = L.marker([lat, lon], { icon: customIcon })
+                .addTo(map)
+                .bindPopup(
+                    `<b>${court.name}</b><br>${court.full_address}<br>
+                    <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`, 
+                    { className: "custom-popup" }
+                );
+            markers.push({ marker, court }); // Store marker with court data
+        }
+
+        function updateMarkers(searchText) {
+            // Clear all markers from the map
+            markers.forEach(({ marker }) => map.removeLayer(marker));
+
+            // Filter courts based on search text
+            var filteredCourts = courts.filter(court => 
+                court.name.toLowerCase().includes(searchText.toLowerCase()) ||
+                court.full_address.toLowerCase().includes(searchText.toLowerCase())
+            );
+
+            // Add filtered markers back to the map
+            filteredCourts.forEach(court => addMarker(court.latitude, court.longitude, court));
+        }
+
+        // Handle Search
+        document.getElementById("searchBtn").addEventListener("click", function() {
+            var searchText = document.getElementById("searchInput").value.trim();
+            updateMarkers(searchText);
+        });
+
+        document.getElementById("searchInput").addEventListener("keyup", function(event) {
+            if (event.key === "Enter") {
+                updateMarkers(event.target.value.trim());
+            }
+        });
+
+        // Initialize all markers at first
+        courts.forEach(function(court) {
+            if (court.needs_geocoding) {
+                getCoordinates(court.full_address, function(lat, lon) {
+                    saveCoordinates(court.courtID, lat, lon);
+                    addMarker(lat, lon, court);
+                });
+            } else {
+                addMarker(court.latitude, court.longitude, court);
+            }
+        });
+
+        /*** Navigation Menu ***/
+        const hamburger = document.querySelector(".hamburger");
+        const navLinks = document.getElementById("nav-links");
+        const overlay = document.getElementById("overlay");
+        const body = document.body;
+        const header = document.querySelector("header");
+
+        function openNav() {
+            navLinks.classList.add("active");
+            overlay.style.display = "block";
+            body.classList.add("nav-open");
+            setOverlayTop();
+        }
+
+        function closeNav() {
+            navLinks.classList.remove("active");
+            overlay.style.display = "none";
+            body.classList.remove("nav-open");
+        }
+
+        function setOverlayTop() {
+            overlay.style.top = `${header.offsetHeight}px`;
+        }
+
+        /*** Event Listeners ***/
+        hamburger.addEventListener("click", function(event) {
+            event.stopPropagation();
+            navLinks.classList.contains("active") ? closeNav() : openNav();
+        });
+
+        overlay.addEventListener("click", closeNav);
+
+        document.addEventListener("click", function(event) {
+            if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) {
+                closeNav();
+            }
+        });
+
+        window.addEventListener("resize", setOverlayTop);
+        setOverlayTop(); // Initial overlay positioning
+    });
+</script>
 
 </body>
 
