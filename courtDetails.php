@@ -150,7 +150,7 @@ mysqli_close($con);
         <!-- Login Popup -->
         <div id="loginPopup" class="popup">
             <div class="popup-content">
-                <span class="close" onclick="closeLoginPopup()">&times;</span>
+                <span class="close" onclick="closeLoginPopup(); overlayLoginSignupHidden();">&times;</span>
                 <h2 class="popup-header">Login Required</h2>
                 <form id="loginForm">
                     <label for="email" class="popup-label">Email:</label>
@@ -167,7 +167,7 @@ mysqli_close($con);
                 </div>
                 <!-- New Section: Sign Up Prompt -->
                 <div class="signup-prompt">
-                    <button onclick="openSignupPopup(); openLoginPopup()" class="popup-button">Sign Up</button>
+                    <button onclick="openSignupPopup(); closeLoginPopup(); overlayLoginSignupVisible()" class="popup-button">Sign Up</button>
                 </div>
             </div>
         </div>
@@ -175,7 +175,7 @@ mysqli_close($con);
         <!-- Signup Popup -->
         <div id="signupPopup" class="popup">
             <div class="popup-content">
-                <span class="close" onclick="closeSignupPopup()">&times;</span>
+                <span class="close" onclick="closeSignupPopup(); overlayLoginSignupHidden();">&times;</span>
                 <h2 class="popup-header">Sign Up</h2>
                 <form id="signupForm">
                     <label for="firstName" class="popup-label">First Name:</label>
@@ -206,7 +206,7 @@ mysqli_close($con);
                     <span>Already have an account?</span>
                 </div>
                 <div class="login-prompt">
-                    <button onclick="closeSignupPopup(); openLoginPopup()" class="popup-button">Login</button>
+                    <button onclick="closeSignupPopup(); openLoginPopup(); overlayLoginSignupVisible();" class="popup-button">Login</button>
                 </div>
             </div>
         </div>
@@ -375,6 +375,18 @@ mysqli_close($con);
     </footer>
 
     <script>
+        function overlayLoginSignupVisible() {
+            overlay.style.display = "block"; // Show overlay
+            body.classList.add("nav-open"); // Prevent scrolling
+        }
+
+        // Function to close the navigation menu
+        function overlayLoginSignupHidden() {
+            overlay.style.display = "none"; // Hide overlay
+            body.classList.remove("nav-open"); // Allow scrolling
+        }
+
+
         // Login and Signup Functions
         function openLoginPopup() {
             document.getElementById("loginPopup").style.display = "block";
@@ -408,6 +420,7 @@ mysqli_close($con);
                         alert(data.message)
                         setTimeout(() => {
                             closeLoginPopup();
+                            overlayLoginSignupHidden();
                             location.reload();
                         }, 1000);
                     } else {
@@ -433,6 +446,7 @@ mysqli_close($con);
                         alert(data.message)
                         setTimeout(() => {
                             closeSignupPopup();
+                            overlayLoginSignupHidden();
                             openLoginPopup();
                         }, 1000);
                     } else {
@@ -441,9 +455,6 @@ mysqli_close($con);
                 })
                 .catch(error => console.error("Error:", error));
         });
-
-
-
 
 
         // Function to handle check-in/check-out
