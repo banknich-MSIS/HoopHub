@@ -90,8 +90,7 @@ footer {
 
 .footer-column {
   flex: 1;
-  min-width: 100px;
-  max-width: 200px;
+  max-width: 15%;
   margin: 10px 2%; /* Changed from 20px to percentage for responsiveness */
 }
 
