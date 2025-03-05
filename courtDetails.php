@@ -444,13 +444,9 @@ mysqli_close($con);
             openSignupPopup(); // Open signup popup and keep overlay visible
         });
 
-        /* //////////////////////////////////////////////////////////////////////////////////////////////// */
 
 
-
-
-        /* ////////////////////////////// PHP PROCESSING CODE FOR LOGIN AND SIGNUP POPUP FORMS ///////////////////////////////// */
-
+        /* ////////////////////////////// PROCESSING CODE FOR FORMS, LOGIN REQUIRED,  ///////////////////////////////// */
 
         // Login Form Submission
         document.getElementById("loginForm").addEventListener("submit", function(event) {
@@ -505,26 +501,6 @@ mysqli_close($con);
                 .catch(error => console.error("Error:", error));
         });
 
-
-        /* ///////////////////////////////////////////////////////////////////////////////////////////// */
-
-
-        // Function to handle check-in/check-out
-        function handleCheckIn() {
-            requireLogin(function() {
-                // Proceed with check-in/check-out
-                submitCheckInOut();
-            });
-        }
-
-        // Function to handle "Add Review" button click
-        function handleAddReviewClick(courtID) {
-            requireLogin(function() {
-                // Proceed to add review
-                window.location.href = `addReview.php?courtID=${courtID}`;
-            });
-        }
-
         // Function to check if the user is logged in
         function requireLogin(callback) {
             // Check if the user is logged in (e.g., by checking a session variable or token)
@@ -539,29 +515,15 @@ mysqli_close($con);
             }
         }
 
-        // Function to open the player popup
-        function openPlayerPopup() {
-            // Fetch players via AJAX
-            fetch(`getPlayers.php?courtID=<?php echo $courtID; ?>`)
-                .then(response => response.json())
-                .then(data => {
-                    const playerList = document.getElementById("playerList");
-                    playerList.innerHTML = ""; // Clear previous data
+        /* ///////////////////////////////    VARIOUS BUTTON HANDLING ACROSS PAGE    ////////////////////////////// */
 
-                    if (data.length > 0) {
-                        data.forEach(player => {
-                            const li = document.createElement("li");
-                            li.textContent = player.name; // Assuming 'name' is a field in the response
-                            playerList.appendChild(li);
-                        });
-                    } else {
-                        playerList.innerHTML = "<li>No players checked in.</li>";
-                    }
-
-                    document.getElementById("playerPopup").style.display = "flex"; // Show popup
-                })
-                .catch(error => console.error("Error fetching players:", error));
-        };
+        // Function to handle check-in/check-out
+        function handleCheckIn() {
+            requireLogin(function() {
+                // Proceed with check-in/check-out
+                submitCheckInOut();
+            });
+        }
 
         // Function to submit check-in/check-out
         function submitCheckInOut() {
@@ -588,6 +550,45 @@ mysqli_close($con);
                     alert("An error occurred. Please try again.");
                 });
         }
+
+        // Function to handle "Add Review" button click
+        function handleAddReviewClick(courtID) {
+            requireLogin(function() {
+                // Proceed to add review
+                window.location.href = `addReview.php?courtID=${courtID}`;
+            });
+        }
+
+        // Function to open the player popup
+        function openPlayerPopup() {
+            // Fetch players via AJAX
+            fetch(`getPlayers.php?courtID=<?php echo $courtID; ?>`)
+                .then(response => response.json())
+                .then(data => {
+                    const playerList = document.getElementById("playerList");
+                    playerList.innerHTML = ""; // Clear previous data
+
+                    if (data.length > 0) {
+                        data.forEach(player => {
+                            const li = document.createElement("li");
+                            li.textContent = player.name; // Assuming 'name' is a field in the response
+                            playerList.appendChild(li);
+                        });
+                    } else {
+                        playerList.innerHTML = "<li>No players checked in.</li>";
+                    }
+
+                    document.getElementById("playerPopup").style.display = "flex"; // Show popup
+                })
+                .catch(error => console.error("Error fetching players:", error));
+        };
+
+        // Function to close the player popup
+        function closePlayerPopup() {
+            document.getElementById("playerPopup").style.display = "none"; // Hide popup
+        }
+
+
 
         // Function to toggle the edit photo form
         function toggleEditPhotoForm() {
@@ -651,10 +652,7 @@ mysqli_close($con);
             }
         });
 
-        // Function to close the player popup
-        function closePlayerPopup() {
-            document.getElementById("playerPopup").style.display = "none"; // Hide popup
-        }
+        /* ////////////////////////////// MAP CODE  ///////////////////////////////// */
 
         // Initialize the map
         document.addEventListener("DOMContentLoaded", function() {
@@ -689,6 +687,9 @@ mysqli_close($con);
                 map.setView([lat, lon], 16);
             });
         });
+
+
+        /* ////////////////////////////// MOBILE NAV BAR CODE///////////////////////////////// */
 
         document.addEventListener("DOMContentLoaded", function() {
             const hamburger = document.querySelector(".hamburger");

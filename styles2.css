@@ -85,7 +85,7 @@ footer {
   justify-content: flex-start;
   flex-wrap: wrap;
   margin-left: 3%; /* Changed from 80px to percentage for responsiveness */
-  max-width: 60%;
+  max-width: 100%;
 }
 
 .footer-column {
@@ -130,14 +130,14 @@ footer {
 
   .footer-column {
     flex: 1 1 45%; /* Allow columns to take more space on smaller screens */
-    max-width: 45%;
+    max-width: 40%;
   }
 }
 
 @media (max-width: 480px) {
   .footer-column {
     flex: 1 1 100%; /* Stack columns vertically on very small screens */
-    max-width: 100%;
+    max-width: 46%;
   }
 }
 
