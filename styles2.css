@@ -1224,7 +1224,7 @@ nav ul li a img {
   width: 100%;
   height: 100%;
   background: rgba(0, 0, 0, 0.2); /* Adjust darkness */
-  z-index: 1002; /* Ensure it appears above content but below nav */
+  z-index: 1001; /* Ensure it appears above content but below nav */
   display: none; /* Initially hidden */
 }
 
@@ -1245,7 +1245,7 @@ nav ul li a img {
   border-radius: 10px;
   border: 2px solid var(--accent-color);
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-  z-index: 1001; /* Ensure it's above other content */
+  z-index: 1002; /* Ensure it's above other content */
   width: 400px; /* Default width */
   height: auto;
   text-align: center;
