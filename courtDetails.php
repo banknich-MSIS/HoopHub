@@ -84,8 +84,14 @@ if (isset($_SESSION['user']['userID'])) { // Check for nested userID
     }
 }
 
+$isLoggedIn = isset($_SESSION['user']['userID']);
+
 mysqli_close($con);
 ?>
+
+<script>
+    console.log("Is Logged In: <?php echo $isLoggedIn ? 'Yes' : 'No'; ?>");
+</script>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -103,6 +109,8 @@ mysqli_close($con);
 </head>
 
 <body>
+
+    <!-- //////////////////////////////////// MOBILE NAVIGATION CODE /////////////////////////////// -->
     <div class="overlay" id="overlay"></div>
     <header>
         <nav>
@@ -143,10 +151,11 @@ mysqli_close($con);
             </ul>
         </nav>
     </header>
+    <!-- //////////////////////////////////////////////////////////////////////////////////// -->
 
     <main class="main-content">
 
-
+        <!-- ////////////////////////////// LOGIN AND SIGN UP CODE ///////////////////////////////// -->
         <!-- Login Popup -->
         <div id="loginPopup" class="popup">
             <div class="popup-content">
@@ -181,9 +190,6 @@ mysqli_close($con);
                     <label for="firstName" class="popup-label">First Name:</label>
                     <input type="text" id="firstName" name="firstName" required class="popup-input">
 
-                    <label for="middleInitial" class="popup-label">Middle Initial:</label>
-                    <input type="text" id="middleInitial" name="middleInitial" maxlength="1" class="popup-input">
-
                     <label for="lastName" class="popup-label">Last Name:</label>
                     <input type="text" id="lastName" name="lastName" required class="popup-input">
 
@@ -211,6 +217,7 @@ mysqli_close($con);
             </div>
         </div>
 
+        <!-- ///////////////////////////////////////////////////////////////////////////////////// -->
 
 
         <div class="court-details-container">
@@ -300,10 +307,6 @@ mysqli_close($con);
         <section class="reviews-section">
             <!-- Buttons for adding a review and viewing all reviews -->
             <div class="review-buttons">
-                <?php
-                $isLoggedIn = isset($_SESSION['user']['userID']);
-                echo "<pre>Is Logged In: " . ($isLoggedIn ? 'Yes' : 'No') . "</pre>";
-                ?>
                 <a href="#" onclick="handleAddReviewClick(<?php echo $courtID; ?>)" class="review-btn">
                     <i class="fas fa-plus"></i> Add a Review
                 </a>
@@ -377,6 +380,8 @@ mysqli_close($con);
     <div class="overlay" id="popup-overlay"></div>
 
     <script>
+        /* ////////////////////////////// OVERLAY CODE, LOGIN ADN SIGN UP POPUP CODE, ///////////////////////////////// */
+
         // Function to show the overlay
         function overlayLoginSignupVisible() {
             const popupOverlay = document.getElementById("popup-overlay");
@@ -439,6 +444,13 @@ mysqli_close($con);
             openSignupPopup(); // Open signup popup and keep overlay visible
         });
 
+        /* //////////////////////////////////////////////////////////////////////////////////////////////// */
+
+
+
+
+        /* ////////////////////////////// PHP PROCESSING CODE FOR LOGIN AND SIGNUP POPUP FORMS ///////////////////////////////// */
+
 
         // Login Form Submission
         document.getElementById("loginForm").addEventListener("submit", function(event) {
@@ -492,6 +504,9 @@ mysqli_close($con);
                 })
                 .catch(error => console.error("Error:", error));
         });
+
+
+        /* ///////////////////////////////////////////////////////////////////////////////////////////// */
 
 
         // Function to handle check-in/check-out

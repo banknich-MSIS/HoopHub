@@ -7,7 +7,6 @@ if (!$con) {
 }
 
 $firstName = $_POST['firstName'] ?? '';
-$middleInitial = $_POST['middleInitial'] ?? '';
 $lastName = $_POST['lastName'] ?? '';
 $email = $_POST['email'] ?? '';
 $password = $_POST['password'] ?? '';
@@ -36,8 +35,8 @@ if ($result->num_rows > 0) {
 $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
 // Insert user into database
-$stmt = $con->prepare("INSERT INTO User (firstName, middleInitial, lastName, email, userPassword, phoneNumber, dateOfBirth, userBio, accountCreatedDate) VALUES (?, ?, ?, ?, ?, ?, ?, ?, CURDATE())");
-$stmt->bind_param("ssssssss", $firstName, $middleInitial, $lastName, $email, $hashedPassword, $phoneNumber, $dateOfBirth, $userBio);
+$stmt = $con->prepare("INSERT INTO User (firstName, lastName, email, userPassword, phoneNumber, dateOfBirth, userBio, accountCreatedDate) VALUES (?, ?, ?, ?, ?, ?, ?, CURDATE())");
+$stmt->bind_param("sssssss", $firstName, $lastName, $email, $hashedPassword, $phoneNumber, $dateOfBirth, $userBio);
 
 if ($stmt->execute()) {
     echo json_encode(["success" => true, "message" => "Sign-up successful! You can now log in."]);
