@@ -480,14 +480,14 @@ nav ul li a img {
     flex-direction: column;
     align-items: center;
     z-index: 1001;
-    width: 40%;
+    width: 40vw;
     background-color: var(--secondary-color);
     position: absolute;
     left: 0;
     border-radius: 0 0 10px 10px;
     border: 0.5px solid var(--text-primary);
     border-top: none;
-    height: 35vw;
+    height: 500%;
     margin: 0;
   }
 
