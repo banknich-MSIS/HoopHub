@@ -374,20 +374,22 @@ mysqli_close($con);
         </div>
     </footer>
 
+    <div class="overlay" id="popup-overlay"></div>
+
     <script>
         // Function to show the overlay
         function overlayLoginSignupVisible() {
-            const overlay = document.getElementById("overlay");
+            const popupOverlay = document.getElementById("popup-overlay");
             const body = document.body;
-            overlay.style.display = "block"; // Show overlay
+            popupOverlay.style.display = "block"; // Show overlay
             body.classList.add("nav-open"); // Prevent scrolling
         }
 
         // Function to hide the overlay
         function overlayLoginSignupHidden() {
-            const overlay = document.getElementById("overlay");
+            const popupOverlay = document.getElementById("popup-overlay");
             const body = document.body;
-            overlay.style.display = "none"; // Hide overlay
+            popupOverlay.style.display = "none"; // Hide overlay
             body.classList.remove("nav-open"); // Allow scrolling
         }
 
