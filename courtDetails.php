@@ -375,37 +375,41 @@ mysqli_close($con);
     </footer>
 
     <script>
+        // Function to show the overlay
         function overlayLoginSignupVisible() {
+            const overlay = document.getElementById("overlay");
+            const body = document.body;
             overlay.style.display = "block"; // Show overlay
             body.classList.add("nav-open"); // Prevent scrolling
         }
 
-        // Function to close the navigation menu
+        // Function to hide the overlay
         function overlayLoginSignupHidden() {
+            const overlay = document.getElementById("overlay");
+            const body = document.body;
             overlay.style.display = "none"; // Hide overlay
             body.classList.remove("nav-open"); // Allow scrolling
         }
 
-
         // Login and Signup Functions
         function openLoginPopup() {
-            overlayLoginSignupVisible();
             document.getElementById("loginPopup").style.display = "block";
+            overlayLoginSignupVisible(); // Show overlay
         }
 
         function closeLoginPopup() {
-            overlayLoginSignupHidden()
             document.getElementById("loginPopup").style.display = "none";
+            overlayLoginSignupHidden(); // Hide overlay
         }
 
         function openSignupPopup() {
-            overlayLoginSignupVisible();
             document.getElementById("signupPopup").style.display = "block";
+            overlayLoginSignupVisible(); // Show overlay
         }
 
         function closeSignupPopup() {
-            overlayLoginSignupHidden()
             document.getElementById("signupPopup").style.display = "none";
+            overlayLoginSignupHidden(); // Hide overlay
         }
 
         // Login Form Submission
