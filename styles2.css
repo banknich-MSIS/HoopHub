@@ -1561,7 +1561,7 @@ input:focus {
   font-size: 2.5rem;
 }
 
-.trainer-img-section img {
+.trainer-img-column img {
   height: 100%;
   width: auto;
   position: absolute;
