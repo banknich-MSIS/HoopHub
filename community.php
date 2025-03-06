@@ -69,47 +69,57 @@ if (!$con) {
         <section class="events-section">
             <h1>Events Near You</h1>
             <div class="events-container">
-                <div class="events-carousel">
-                    <?php
-                    // Fetch the top 4 events near the user
-                    $eventsQuery = "
-                    SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
-                    CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress
-                    FROM Event e
-                    JOIN Location l ON e.locationID = l.locationID
-                    JOIN Court c ON l.addressID = c.addressID
-                    JOIN Address a ON c.addressID = a.addressID
-                    ORDER BY e.eventDate ASC
-                    LIMIT 4; /* Fetch 4 events for the carousel */
-                    ";
-                    $eventsResult = mysqli_query($con, $eventsQuery);
-                    $events = mysqli_fetch_all($eventsResult, MYSQLI_ASSOC);
+                <!-- Left Column (2fr) -->
+                <div class="events-content">
+                    <div class="events-carousel">
+                        <?php
+                        // Fetch the top 4 events near the user
+                        $eventsQuery = "
+                SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
+                CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress
+                FROM Event e
+                JOIN Location l ON e.locationID = l.locationID
+                JOIN Court c ON l.addressID = c.addressID
+                JOIN Address a ON c.addressID = a.addressID
+                ORDER BY e.eventDate ASC
+                LIMIT 4; /* Fetch 4 events for the carousel */
+                ";
+                        $eventsResult = mysqli_query($con, $eventsQuery);
+                        $events = mysqli_fetch_all($eventsResult, MYSQLI_ASSOC);
 
-                    foreach ($events as $event):
-                        $eventDate = date("F j, Y", strtotime($event['eventDate']));
-                        $eventTime = date("g:i A", strtotime($event['eventTime']));
-                    ?>
-                        <div class="event-card">
-                            <img src="Images/Events/eventPlaceholder.jpg" alt="Event Image" class="event-image">
-                            <div class="event-details">
-                                <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
-                                <p><?php echo htmlspecialchars("$eventDate at $eventTime"); ?></p>
-                                <p><?php echo htmlspecialchars($event['courtName']); ?></p>
-                                <p><?php echo htmlspecialchars($event['fullAddress']); ?></p>
-                                <button class="rsvp-button">RSVP</button>
+                        foreach ($events as $event):
+                            $eventDate = date("F j, Y", strtotime($event['eventDate']));
+                            $eventTime = date("g:i A", strtotime($event['eventTime']));
+                        ?>
+                            <div class="event-card">
+                                <img src="Images/Events/eventPlaceholder.jpg" alt="Event Image" class="event-image">
+                                <div class="event-details">
+                                    <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
+                                    <p><?php echo htmlspecialchars("$eventDate at $eventTime"); ?></p>
+                                    <p><?php echo htmlspecialchars($event['courtName']); ?></p>
+                                    <p><?php echo htmlspecialchars($event['fullAddress']); ?></p>
+                                    <button class="rsvp-button">RSVP</button>
+                                </div>
                             </div>
-                        </div>
-                    <?php endforeach; ?>
+                        <?php endforeach; ?>
+                    </div>
 
+                    <!-- Progress Bar -->
                     <div class="carousel-progress">
                         <?php for ($i = 0; $i < count($events); $i++): ?>
                             <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>" onclick="goToEvent(<?php echo $i; ?>)"></div>
                         <?php endfor; ?>
                     </div>
+
+                    <!-- See More Button -->
                     <a href="events.php" class="see-more-button">See More Events</a>
                 </div>
-                <p> Image Here</p>
-                <div>
+
+                <!-- Right Column (1fr) -->
+                <div class="events-image">
+                    <p>Image Here</p>
+                </div>
+            </div>
         </section>
         <!-- Connect with Trainers and Teams Section -->
         <section class="trainers-section">
