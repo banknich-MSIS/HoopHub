@@ -69,7 +69,13 @@ if (!$con) {
         <section class="events-section">
             <h1>Events Near You</h1>
             <div class="events-container">
-                <!-- Left Column (2fr) -->
+
+                <!-- Left Column (1fr) -->
+                <div class="events-image">
+                    <p>Image Here</p>
+                </div>
+
+                <!-- Right Column (2fr) -->
                 <div class="events-content">
                     <div class="events-carousel">
                         <?php
@@ -113,11 +119,6 @@ if (!$con) {
 
                     <!-- See More Button -->
                     <a href="events.php" class="see-more-button">See More Events</a>
-                </div>
-
-                <!-- Right Column (1fr) -->
-                <div class="events-image">
-                    <p>Image Here</p>
                 </div>
             </div>
         </section>
