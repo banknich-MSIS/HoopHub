@@ -1563,16 +1563,21 @@ input:focus {
 
 .trainers-img-column {
   position: relative;
-  overflow: hidden; /* Ensures any excess width is hidden */
-  height: 100%; /* Make sure the container has a defined height */
+  overflow: hidden; /* Hide overflowing parts */
+  width: 100%; /* Ensure it takes the full width */
+  height: 100%; /* Ensure it takes the full height */
 }
 
 .trainers-img-column img {
-  height: 100%;
-  width: auto;
+  height: 100%; /* Maintain full height */
+  width: auto; /* Maintain aspect ratio */
   position: absolute;
-  right: 0;
+  right: 0; /* Align right side */
+  min-width: none; /* Remove any forced width restrictions */
+  max-height: 100%; /* Prevent Y-axis overflow */
+  object-fit: cover; /* Ensures cropping instead of squishing */
 }
+
 .trainers-text {
   text-align: center;
   margin-bottom: 5%;
