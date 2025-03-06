@@ -1428,6 +1428,11 @@ input:focus {
   overflow: hidden;
 }
 
+.events-container {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+}
+
 .events-carousel {
   position: relative;
   width: 75%;
