@@ -1430,7 +1430,8 @@ input:focus {
 
 .events-carousel {
   position: relative;
-  width: 100%;
+  width: 75%;
+  margin: 0 auto;
   height: 40vh; /* Adjust height as needed */
 }
 
@@ -1551,6 +1552,7 @@ input:focus {
 /* Trainers Section */
 .trainers-section {
   padding: 5%;
+  background-color: var(--accent-color2);
 }
 
 .trainers-section h1 {
@@ -1560,7 +1562,7 @@ input:focus {
 
 .events-section h1,
 .courts-section h1 {
-  font-size: 3rem;
+  font-size: 2.5rem;
 }
 
 .trainers-text {
@@ -1744,8 +1746,8 @@ input:focus {
   background-color: var(--accent-color);
   color: white;
   text-decoration: none;
-  border-radius: 4px;
-  font-size: 4vw; /* Responsive font size */
+  border-radius: 6px;
+  font-size: 2vw; /* Responsive font size */
 }
 /*////////////////////////////////// GAME INVITE PAGE /////////////////////////////////////////*/
 
