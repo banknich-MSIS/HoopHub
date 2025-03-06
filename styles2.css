@@ -1565,8 +1565,9 @@ input:focus {
   position: relative;
   overflow: hidden; /* Hide overflowing parts */
   width: 100%;
-  height: 100%;
+  height: 80%;
   border-radius: 8px;
+  margin: auto;
 }
 
 .trainers-img-column img {
@@ -1587,7 +1588,7 @@ input:focus {
 .trainers-container {
   display: grid;
   grid-template-columns: 2fr 1fr; /* Two columns */
-  gap: 5%;
+  gap: 3%;
   height: 40vw;
 }
 
@@ -1637,9 +1638,8 @@ input:focus {
 .trainer-details h2 {
   margin: 0;
   border-bottom: 1.5px solid var(--accent-color);
-  padding-bottom: 1%;
   white-space: nowrap;
-  font-size: 2vw;
+  font-size: 1.5vw;
   color: var(--text-light);
 }
 
@@ -1647,19 +1647,20 @@ input:focus {
   margin: 0;
   white-space: nowrap;
   font-weight: 100;
-  font-size: 1.5vw;
+  font-size: 1vw;
   color: var(--text-light);
 }
 
 .trainer-button {
   font-size: 1vw;
-  padding: 3%;
+  padding: 2% 7%;
   border: none;
-  border-radius: 2px;
+  border-radius: 8px;
   background: var(--accent-color);
   color: var(--text-light);
   text-decoration: none;
   margin-left: auto;
+  margin-right: 10px;
 }
 
 /* Courts Section */
