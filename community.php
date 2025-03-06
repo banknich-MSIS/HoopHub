@@ -141,7 +141,7 @@ if (!$con) {
                     <?php endforeach; ?>
                 </div>
                 <div class="trainers-img-column">
-                    <img src="Images/trainingPhotoCommunityPage.jpeg" alt="Training Photo">
+                    <img src="Images/trainingPhotoCommunityPageCropped.png" alt="Training Photo">
                 </div>
             </div>
         </section>
