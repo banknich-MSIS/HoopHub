@@ -99,14 +99,13 @@ if (!$con) {
                         </div>
                     </div>
                 <?php endforeach; ?>
+                <div class="carousel-progress">
+                    <?php for ($i = 0; $i < count($events); $i++): ?>
+                        <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>" onclick="goToEvent(<?php echo $i; ?>)"></div>
+                    <?php endfor; ?>
+                </div>
+                <a href="events.php" class="see-more-button">See More Events</a>
             </div>
-            <!-- Progress Bar -->
-            <div class="carousel-progress">
-                <?php for ($i = 0; $i < count($events); $i++): ?>
-                    <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>" onclick="goToEvent(<?php echo $i; ?>)"></div>
-                <?php endfor; ?>
-            </div>
-            <a href="events.php" class="see-more-button">See More Events</a>
         </section>
         <!-- Connect with Trainers and Teams Section -->
         <section class="trainers-section">
