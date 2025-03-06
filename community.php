@@ -73,15 +73,15 @@ if (!$con) {
                     <?php
                     // Fetch the top 4 events near the user
                     $eventsQuery = "
-            SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
-                   CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress
-            FROM Event e
-            JOIN Location l ON e.locationID = l.locationID
-            JOIN Court c ON l.addressID = c.addressID
-            JOIN Address a ON c.addressID = a.addressID
-            ORDER BY e.eventDate ASC
-            LIMIT 4; /* Fetch 4 events for the carousel */
-        ";
+                    SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
+                    CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress
+                    FROM Event e
+                    JOIN Location l ON e.locationID = l.locationID
+                    JOIN Court c ON l.addressID = c.addressID
+                    JOIN Address a ON c.addressID = a.addressID
+                    ORDER BY e.eventDate ASC
+                    LIMIT 4; /* Fetch 4 events for the carousel */
+                    ";
                     $eventsResult = mysqli_query($con, $eventsQuery);
                     $events = mysqli_fetch_all($eventsResult, MYSQLI_ASSOC);
 
@@ -100,14 +100,16 @@ if (!$con) {
                             </div>
                         </div>
                     <?php endforeach; ?>
+
+                    <div class="carousel-progress">
+                        <?php for ($i = 0; $i < count($events); $i++): ?>
+                            <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>" onclick="goToEvent(<?php echo $i; ?>)"></div>
+                        <?php endfor; ?>
+                    </div>
+                    <a href="events.php" class="see-more-button">See More Events</a>
                 </div>
-                <div class="carousel-progress">
-                    <?php for ($i = 0; $i < count($events); $i++): ?>
-                        <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>" onclick="goToEvent(<?php echo $i; ?>)"></div>
-                    <?php endfor; ?>
-                </div>
-                <a href="events.php" class="see-more-button">See More Events</a>
-            </div>
+                <p> Image Here</p>
+                <div>
         </section>
         <!-- Connect with Trainers and Teams Section -->
         <section class="trainers-section">
