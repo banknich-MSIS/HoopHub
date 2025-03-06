@@ -1555,14 +1555,20 @@ input:focus {
   background-color: var(--accent-color2);
 }
 
-.trainers-section h1 {
-  font-size: 3rem;
-  color: var(--background-color);
-}
-
 .events-section h1,
+.trainers-section h1,
 .courts-section h1 {
   font-size: 2.5rem;
+}
+
+.trainer-img-section img {
+  height: 100%;
+  width: auto;
+  position: absolute;
+  right: 0;
+}
+
+.trainers-section p {
 }
 
 .trainers-text {
@@ -1574,6 +1580,7 @@ input:focus {
   display: grid;
   grid-template-columns: 2fr 1fr; /* Two columns */
   gap: 5%;
+  height: 40vw;
 }
 
 .trainers-column {

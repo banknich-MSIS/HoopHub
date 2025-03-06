@@ -140,8 +140,8 @@ if (!$con) {
                         </div>
                     <?php endforeach; ?>
                 </div>
-                <div class="trainers-text-column">
-                    <p>Connect with a trainer today to improve your game!</p>
+                <div class="trainers-img-column">
+                    <img src="Images/trainingPhotoCommunityPage" alt="Training Photo">
                 </div>
             </div>
         </section>
