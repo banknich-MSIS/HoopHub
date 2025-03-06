@@ -327,7 +327,6 @@ h2.home-text {
 }
 
 .court-image {
-  border: 1.5px solid var(--accent-color);
   border-radius: 10px;
 }
 
@@ -1554,6 +1553,16 @@ input:focus {
   padding: 5%;
 }
 
+.trainers-section h1 {
+  font-size: 3rem;
+  color: var(--background-color);
+}
+
+.events-section h1,
+.courts-section h1 {
+  font-size: 3rem;
+}
+
 .trainers-text {
   text-align: center;
   margin-bottom: 5%;
@@ -1561,7 +1570,7 @@ input:focus {
 
 .trainers-container {
   display: grid;
-  grid-template-columns: 1fr 1fr; /* Two columns */
+  grid-template-columns: 2fr 1fr; /* Two columns */
   gap: 5%;
 }
 
