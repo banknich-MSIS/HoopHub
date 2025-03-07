@@ -21,6 +21,12 @@ $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds"
 if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
+// Debugging: Check if the form is being submitted
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    echo "<pre>POST data received:\n";
+    print_r($_POST);
+    echo "</pre>";
+}
 // Handle adding player stats
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["addStats"])) {
     // Collect form data
@@ -40,6 +46,27 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["addStats"])) {
     $freeThrowsMade = $_POST['freeThrowsMade'] ?? 0;
     $statDate = $_POST['statDate'] ?? date('Y-m-d');
 
+    // Debugging: Print collected form data
+    echo "<pre>Collected form data:\n";
+    print_r([
+        'gameType' => $gameType,
+        'points' => $points,
+        'rebounds' => $rebounds,
+        'assists' => $assists,
+        'steals' => $steals,
+        'blocks' => $blocks,
+        'turnovers' => $turnovers,
+        'minutesPlayed' => $minutesPlayed,
+        'fieldGoalAttempts' => $fieldGoalAttempts,
+        'fieldGoalsMade' => $fieldGoalsMade,
+        'threePointAttempts' => $threePointAttempts,
+        'threePointsMade' => $threePointsMade,
+        'freeThrowAttempts' => $freeThrowAttempts,
+        'freeThrowsMade' => $freeThrowsMade,
+        'statDate' => $statDate,
+    ]);
+    echo "</pre>";
+
     // Insert the new game stats into the PlayerStat table
     $insertSql = "INSERT INTO PlayerStat (userID, gameType, points, rebounds, assists, steals, blocks, turnovers, minutesPlayed, fieldGoalAttempts, fieldGoalsMade, threePointAttempts, threePointsMade, freeThrowAttempts, freeThrowsMade, statDate)
                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
@@ -51,14 +78,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["addStats"])) {
     mysqli_stmt_bind_param($stmt, "isiiiiiiiiiiiiiis", $loggedInUserID, $gameType, $points, $rebounds, $assists, $steals, $blocks, $turnovers, $minutesPlayed, $fieldGoalAttempts, $fieldGoalsMade, $threePointAttempts, $threePointsMade, $freeThrowAttempts, $freeThrowsMade, $statDate);
     // Execute the statement
     if (mysqli_stmt_execute($stmt)) {
-        // Redirect back to the profile page after adding stats
-        header("Location: myProfile.php");
-        exit();
+        echo "<p>Stats successfully added!</p>";
     } else {
         echo "<p>Error executing statement: " . mysqli_error($con) . "</p>";
     }
     // Close the statement
     mysqli_stmt_close($stmt);
+    // Redirect back to the profile page after adding stats
+    header("Location: myProfile.php");
+    exit();
 }
 // Close the database connection
 mysqli_close($con);
