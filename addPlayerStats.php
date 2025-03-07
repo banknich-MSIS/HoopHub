@@ -30,7 +30,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 echo "reached this point1";
 // Handle adding player stats
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["addStats"])) {
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["addStats.php"])) {
     // Collect form data
     $gameType = $_POST['gameType'] ?? '';
     $points = $_POST['points'] ?? 0;
