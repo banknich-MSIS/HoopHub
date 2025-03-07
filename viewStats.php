@@ -99,6 +99,12 @@ mysqli_stmt_close($stmt);
             max-width: 800px;
             margin-top: 20px;
         }
+        .game-logs-lcontainer h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
         .game-logs {
             max-height: 400px;
             overflow-y: auto;
@@ -246,6 +252,7 @@ mysqli_stmt_close($stmt);
                                     <th>Field Goals Made</th>
                                     <th>3-Point Attempts</th>
                                     <th>3-Points Made</th>
+                                    <th>Free Throw Attempts</th>
                                     <th>Free Throws Made</th>
                                 </tr>
                             </thead>
