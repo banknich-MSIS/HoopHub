@@ -9,6 +9,9 @@ $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds"
 if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
+
+$eventType = $_GET['eventType'] ?? '';
+$zipCode = $_GET['zipCode'] ?? '';
 ?>
 
 <!DOCTYPE html>
@@ -86,17 +89,17 @@ if (!$con) {
                             <div class="filter-group">
                                 <label for="eventType">Event Type:</label>
                                 <select id="eventType" name="eventType">
-                                    <option value="">All</option>
-                                    <option value="Game">Game</option>
-                                    <option value="Practice">Practice</option>
-                                    <option value="Tournament">Tournament</option>
+                                    <option value="" <?php echo (empty($eventType)) ? 'selected' : ''; ?>>All</option>
+                                    <option value="Game" <?php echo ($eventType === 'Game') ? 'selected' : ''; ?>>Game</option>
+                                    <option value="Practice" <?php echo ($eventType === 'Practice') ? 'selected' : ''; ?>>Practice</option>
+                                    <option value="Tournament" <?php echo ($eventType === 'Tournament') ? 'selected' : ''; ?>>Tournament</option>
                                 </select>
                             </div>
 
                             <!-- Zip Code Filter -->
                             <div class="filter-group">
                                 <label for="zipCode">Zip Code:</label>
-                                <input type="text" id="zipCode" name="zipCode" placeholder="Enter your zip code">
+                                <input type="text" id="zipCode" name="zipCode" placeholder="Enter your zip code" value="<?php echo htmlspecialchars($zipCode); ?>">
                             </div>
 
                             <!-- Submit Button -->
