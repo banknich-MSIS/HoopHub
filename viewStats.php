@@ -146,29 +146,31 @@ $stats = array_map(fn($value) => $value ?? 0, $stats);
         <!-- Profile Container -->
         <div class="profile-container">
             <div class="profile-header">
-    
-                <!-- Info Section -->
-                <div class="info-section">
-                    <h2>Info</h2>
-                    <p><strong>First Name:</strong> <span><?php echo htmlspecialchars($user["firstName"] ?? "N/A"); ?></span></p>
-                    <p><strong>Last Name:</strong> <span><?php echo htmlspecialchars($user["lastName"] ?? "N/A"); ?></span></p>
+
+                <!-- Profile Image -->
+                <img src="<?php echo htmlspecialchars($user["profilePicture"] ?? 'Images/Icons/profileIcon.svg'); ?>" alt="Profile" class="profile-image">
+
+                <!-- Profile Info -->
+                <div class="profile-info">
+                    <h2><?php echo htmlspecialchars($user["userName"] ?? "Unknown User"); ?></h2>
+                    <h3><?php echo ($user["userTypeID"] == 1) ? "Player" : "Trainer"; ?></h3>
                 </div>
             </div>
 
-            <!-- Player Stats Section -->
-            <?php if ($user["userTypeID"] == 1): ?>
-                <div class="player-stats" style="color: black;">
-                    <h2 style="color: var(--accent-color);">Player Stats</h2>
-                    <p><strong>Total Games Played:</strong> <?php echo $stats['totalGames']; ?></p>
-                    <p><strong>Total Points:</strong> <?php echo $stats['totalPoints']; ?> | <strong>Average Points:</strong> <?php echo number_format($stats['avgPoints'], 1); ?></p>
-                    <p><strong>Total Rebounds:</strong> <?php echo $stats['totalRebounds']; ?> | <strong>Average Rebounds:</strong> <?php echo number_format($stats['avgRebounds'], 1); ?></p>
-                    <p><strong>Total Assists:</strong> <?php echo $stats['totalAssists']; ?> | <strong>Average Assists:</strong> <?php echo number_format($stats['avgAssists'], 1); ?></p>
-                    <p><strong>Total Steals:</strong> <?php echo $stats['totalSteals']; ?> | <strong>Average Steals:</strong> <?php echo number_format($stats['avgSteals'], 1); ?></p>
-                    <p><strong>Total Blocks:</strong> <?php echo $stats['totalBlocks']; ?> | <strong>Average Blocks:</strong> <?php echo number_format($stats['avgBlocks'], 1); ?></p>
-                    <p><strong>Total Turnovers:</strong> <?php echo $stats['totalTurnovers']; ?> | <strong>Average Turnovers:</strong> <?php echo number_format($stats['avgTurnovers'], 1); ?></p>
-                    <p><strong>Total Minutes Played:</strong> <?php echo $stats['totalMinutes']; ?> | <strong>Average Minutes Played:</strong> <?php echo number_format($stats['avgMinutes'], 1); ?></p>
-                </div>
-            <?php endif; ?>
+                <!-- Player Stats Section -->
+                <?php if ($user["userTypeID"] == 1): ?>
+                    <div class="player-stats" style="color: black;">
+                        <h2 style="color: var(--accent-color);">Player Stats</h2>
+                        <p><strong>Total Games Played:</strong> <?php echo $stats['totalGames']; ?></p>
+                        <p><strong>Total Points:</strong> <?php echo $stats['totalPoints']; ?> | <strong>Average Points:</strong> <?php echo number_format($stats['avgPoints'], 1); ?></p>
+                        <p><strong>Total Rebounds:</strong> <?php echo $stats['totalRebounds']; ?> | <strong>Average Rebounds:</strong> <?php echo number_format($stats['avgRebounds'], 1); ?></p>
+                        <p><strong>Total Assists:</strong> <?php echo $stats['totalAssists']; ?> | <strong>Average Assists:</strong> <?php echo number_format($stats['avgAssists'], 1); ?></p>
+                        <p><strong>Total Steals:</strong> <?php echo $stats['totalSteals']; ?> | <strong>Average Steals:</strong> <?php echo number_format($stats['avgSteals'], 1); ?></p>
+                        <p><strong>Total Blocks:</strong> <?php echo $stats['totalBlocks']; ?> | <strong>Average Blocks:</strong> <?php echo number_format($stats['avgBlocks'], 1); ?></p>
+                        <p><strong>Total Turnovers:</strong> <?php echo $stats['totalTurnovers']; ?> | <strong>Average Turnovers:</strong> <?php echo number_format($stats['avgTurnovers'], 1); ?></p>
+                        <p><strong>Total Minutes Played:</strong> <?php echo $stats['totalMinutes']; ?> | <strong>Average Minutes Played:</strong> <?php echo number_format($stats['avgMinutes'], 1); ?></p>
+                    </div>
+                <?php endif; ?>
 
         </div>
     </main>
