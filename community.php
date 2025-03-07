@@ -77,6 +77,32 @@ if (!$con) {
                 <!-- Left Column (1fr) -->
                 <div class="events-calendar">
                     <div id="calendar"></div>
+
+                    <!-- Filter Section -->
+                    <div class="filter-section">
+                        <h2>Filter Events</h2>
+                        <form id="filterForm">
+                            <!-- Event Type Filter -->
+                            <div class="filter-group">
+                                <label for="eventType">Event Type:</label>
+                                <select id="eventType" name="eventType">
+                                    <option value="">All</option>
+                                    <option value="Game">Game</option>
+                                    <option value="Practice">Practice</option>
+                                    <option value="Tournament">Tournament</option>
+                                </select>
+                            </div>
+
+                            <!-- Zip Code Filter -->
+                            <div class="filter-group">
+                                <label for="zipCode">Zip Code:</label>
+                                <input type="text" id="zipCode" name="zipCode" placeholder="Enter your zip code">
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit">Apply Filters</button>
+                        </form>
+                    </div>
                 </div>
 
                 <!-- Right Column (2fr) -->
