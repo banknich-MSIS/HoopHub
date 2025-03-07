@@ -94,7 +94,31 @@ mysqli_stmt_close($stmt);
     <link rel="icon" type="image/x-icon" href="Images/Icons/hoopHubBallLogo.svg">
     <link rel="apple-touch-icon" href="Images/Icons/HoopHubBallIphoneIcon.png">
     <link href="styles2.css" rel="stylesheet">
-    
+    <style>
+        .game-logs-container {
+            max-width: 800px;
+            margin-top: 20px;
+        }
+        .game-logs {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+        .game-logs table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .game-logs th, .game-logs td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+            white-space: nowrap; /* Prevents text from wrapping */
+        }
+        .game-logs th {
+            background-color: #FFB481; 
+        }
+    </style>
 </head>
 <body>
     <header>
@@ -203,73 +227,51 @@ mysqli_stmt_close($stmt);
                     </div>
                 <?php endif; ?>
                 <!-- Game Logs Section -->
-                <div class="game-logs">
+                <div class="game-logs-container">
                     <h2 style="color: var(--accent-color);">Game Logs</h2>
-                    <style>
-                        .game-logs {
-                            max-height: 400px;
-                            max-width: 800px;
-                            overflow-y: auto;
-                            border: 1px solid #ccc;
-                            padding: 10px;
-                            margin-top: 20px;
-                        }
-                        .game-logs table {
-                            width: 100%;
-                            border-collapse: collapse;
-                        }
-                        .game-logs th, .game-logs td {
-                            border: 1px solid #ccc;
-                            padding: 8px;
-                            text-align: left;
-                            white-space: nowrap; /* Prevents text from wrapping */
-                        }
-                        .game-logs th {
-                            background-color: #FFB481; 
-                        }
-                    </style>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Game Type</th>
-                                <th>Points</th>
-                                <th>Rebounds</th>
-                                <th>Assists</th>
-                                <th>Steals</th>
-                                <th>Blocks</th>
-                                <th>Turnovers</th>
-                                <th>Minutes Played</th>
-                                <th>Field Goal Attempts</th>
-                                <th>Field Goals Made</th>
-                                <th>3-Point Attempts</th>
-                                <th>3-Points Made</th>
-                                <th>Free Throw Attempts</th>
-                                <th>Free Throws Made</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <?php while ($log = mysqli_fetch_assoc($gameLogs)): ?>
-                            <tr>
-                                <td><?php echo htmlspecialchars($log['statDate']); ?></td>
-                                <td><?php echo htmlspecialchars($log['gameType']); ?></td>
-                                <td><?php echo htmlspecialchars($log['points']); ?></td>
-                                <td><?php echo htmlspecialchars($log['rebounds']); ?></td>
-                                <td><?php echo htmlspecialchars($log['assists']); ?></td>
-                                <td><?php echo htmlspecialchars($log['steals']); ?></td>
-                                <td><?php echo htmlspecialchars($log['blocks']); ?></td>
-                                <td><?php echo htmlspecialchars($log['turnovers']); ?></td>
-                                <td><?php echo htmlspecialchars($log['minutesPlayed']); ?></td>
-                                <td><?php echo htmlspecialchars($log['fieldGoalAttempts']); ?></td>
-                                <td><?php echo htmlspecialchars($log['fieldGoalsMade']); ?></td>
-                                <td><?php echo htmlspecialchars($log['threePointAttempts']); ?></td>
-                                <td><?php echo htmlspecialchars($log['threePointsMade']); ?></td>
-                                <td><?php echo htmlspecialchars($log['freeThrowAttempts']); ?></td>
-                                <td><?php echo htmlspecialchars($log['freeThrowsMade']); ?></td>
-                            </tr>
-                            <?php endwhile; ?>
-                        </tbody>
-                    </table>
+                    <div class="game-logs">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Game Type</th>
+                                    <th>Points</th>
+                                    <th>Rebounds</th>
+                                    <th>Assists</th>
+                                    <th>Steals</th>
+                                    <th>Blocks</th>
+                                    <th>Turnovers</th>
+                                    <th>Minutes Played</th>
+                                    <th>Field Goal Attempts</th>
+                                    <th>Field Goals Made</th>
+                                    <th>3-Point Attempts</th>
+                                    <th>3-Points Made</th>
+                                    <th>Free Throws Made</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php while ($log = mysqli_fetch_assoc($gameLogs)): ?>
+                                <tr>
+                                    <td><?php echo htmlspecialchars($log['statDate']); ?></td>
+                                    <td><?php echo htmlspecialchars($log['gameType']); ?></td>
+                                    <td><?php echo htmlspecialchars($log['points']); ?></td>
+                                    <td><?php echo htmlspecialchars($log['rebounds']); ?></td>
+                                    <td><?php echo htmlspecialchars($log['assists']); ?></td>
+                                    <td><?php echo htmlspecialchars($log['steals']); ?></td>
+                                    <td><?php echo htmlspecialchars($log['blocks']); ?></td>
+                                    <td><?php echo htmlspecialchars($log['turnovers']); ?></td>
+                                    <td><?php echo htmlspecialchars($log['minutesPlayed']); ?></td>
+                                    <td><?php echo htmlspecialchars($log['fieldGoalAttempts']); ?></td>
+                                    <td><?php echo htmlspecialchars($log['fieldGoalsMade']); ?></td>
+                                    <td><?php echo htmlspecialchars($log['threePointAttempts']); ?></td>
+                                    <td><?php echo htmlspecialchars($log['threePointsMade']); ?></td>
+                                    <td><?php echo htmlspecialchars($log['freeThrowAttempts']); ?></td>
+                                    <td><?php echo htmlspecialchars($log['freeThrowsMade']); ?></td>
+                                </tr>
+                                <?php endwhile; ?>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
