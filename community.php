@@ -133,7 +133,7 @@ if (!$con) {
 
                     <!-- Progress Bar -->
                     <div class="carousel-progress">
-                        <?php for ($i = 0; $i < count($events); $i++): ?>
+                        <?php for ($i = 0; $i < count($carouselEvents); $i++): ?>
                             <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>" onclick="goToEvent(<?php echo $i; ?>)"></div>
                         <?php endfor; ?>
                     </div>
