@@ -21,6 +21,8 @@ if (!$con) {
     <link rel="icon" type="image/x-icon" href="Images\Icons\hoopHubBallLogo.svg">
     <link rel="apple-touch-icon" href="Images\Icons\HoopHubBallIphoneIcon.png">
     <link href="styles2.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 
 <body>
@@ -81,15 +83,16 @@ if (!$con) {
                         <?php
                         // Fetch the top 4 events near the user
                         $eventsQuery = "
-                SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
-                CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress
-                FROM Event e
-                JOIN Location l ON e.locationID = l.locationID
-                JOIN Court c ON l.addressID = c.addressID
-                JOIN Address a ON c.addressID = a.addressID
-                ORDER BY e.eventDate ASC
-                LIMIT 4; /* Fetch 4 events for the carousel */
-                ";
+        SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
+        CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
+        c.latitude, c.longitude
+        FROM Event e
+        JOIN Location l ON e.locationID = l.locationID
+        JOIN Court c ON l.addressID = c.addressID
+        JOIN Address a ON c.addressID = a.addressID
+        ORDER BY e.eventDate ASC
+        LIMIT 4; /* Fetch 4 events for the carousel */
+    ";
                         $eventsResult = mysqli_query($con, $eventsQuery);
                         $events = mysqli_fetch_all($eventsResult, MYSQLI_ASSOC);
 
@@ -98,7 +101,8 @@ if (!$con) {
                             $eventTime = date("g:i A", strtotime($event['eventTime']));
                         ?>
                             <div class="event-card">
-                                <img src="Images/Events/eventPlaceholder.jpg" alt="Event Image" class="event-image">
+                                <!-- Replace the image with a map container -->
+                                <div id="map-<?php echo $event['eventID']; ?>" class="event-map"></div>
                                 <div class="event-details">
                                     <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
                                     <p><?php echo htmlspecialchars("$eventDate at $eventTime"); ?></p>
@@ -258,6 +262,36 @@ if (!$con) {
         </div>
     </footer>
     <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Define a custom icon for the map markers
+            var customIcon = L.icon({
+                iconUrl: "Images/Icons/basketballPingIcon.svg",
+                iconSize: [32, 32],
+                iconAnchor: [16, 32],
+                popupAnchor: [0, -32]
+            });
+
+            // Loop through each event and initialize a map
+            <?php foreach ($events as $event): ?>
+                var eventID = <?php echo $event['eventID']; ?>;
+                var latitude = <?php echo $event['latitude']; ?>;
+                var longitude = <?php echo $event['longitude']; ?>;
+
+                // Initialize the map for this event
+                var map = L.map(`map-${eventID}`).setView([latitude, longitude], 15);
+
+                // Add the tile layer
+                L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                }).addTo(map);
+
+                // Add a marker for the event location
+                L.marker([latitude, longitude], {
+                    icon: customIcon
+                }).addTo(map);
+            <?php endforeach; ?>
+        });
+
         let currentEventIndex = 0;
         const eventCards = document.querySelectorAll('.event-card');
         const totalEvents = eventCards.length;
