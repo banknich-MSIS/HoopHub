@@ -111,8 +111,7 @@ if (!$con) {
 ";
                         $carouselEventsResult = mysqli_query($con, $carouselEventsQuery);
                         $carouselEvents = mysqli_fetch_all($carouselEventsResult, MYSQLI_ASSOC);
-                        ?>
-                        <?php
+
                         foreach ($carouselEvents as $event):
                             $eventDate = date("F j, Y", strtotime($event['eventDate']));
                             $eventTime = date("g:i A", strtotime($event['eventTime']));
