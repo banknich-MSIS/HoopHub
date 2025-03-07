@@ -225,22 +225,11 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                 <!-- Friends Section -->
                 <div class="friends-section">
                     <h2 style="color: var(--accent-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 5px; margin-bottom: 10px;">Friends</h2>
-                    <button onclick="openFriendsPopup()" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">See Friends</button>
+                    <button onclick="window.location.href='friendsList.php'" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">See Friends</button>
                     <button onclick="window.location.href='userSearch.php'" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">Add Friends</button>
                 </div>
 
 
-            </div>
-
-            <!-- Popup for displaying Friends -->
-            <div id="friends-popup" class="popup">
-                <div class="popup-content">
-                    <h3>Your Friends</h3>
-                    <ul id="friends-list">
-                        <!-- Friends will be populated here by JavaScript -->
-                    </ul>
-                    <button onclick="closeFriendsPopup()">Close</button>
-                </div>
             </div>
 
 
@@ -450,34 +439,6 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
             window.addEventListener("resize", setOverlayTop);
         });
 
-        // Popup functionality for Friends Section
-        function openFriendsPopup() {
-            // Fetch friends list from friendsList.php and display them in the popup
-            fetch('friendsList.php')
-                .then(response => response.text())
-                .then(data => {
-                    // Parse the data into the popup
-                    const friendsList = document.getElementById("friends-list");
-                    friendsList.innerHTML = ""; // Clear the current list (if any)
-
-                    // Create a list item for each friend
-                    const friends = JSON.parse(data); // Assuming the response is a JSON array of friends
-                    friends.forEach(friend => {
-                        const listItem = document.createElement("li");
-                        listItem.textContent = friend.userName;
-                        friendsList.appendChild(listItem);
-                    });
-
-                    // Show the popup
-                    document.getElementById("friends-popup").style.display = "block";
-                })
-                .catch(error => console.error("Error fetching friends:", error));
-        }
-
-        function closeFriendsPopup() {
-            // Close the popup
-            document.getElementById("friends-popup").style.display = "none";
-        }
     </script>
 </body>
 
