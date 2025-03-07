@@ -208,7 +208,7 @@ mysqli_close($con);
 
                     <!-- Submit Button -->
                     <div class="form-field">
-                        <input type="submit" value="Add Stats" class="cta-button">
+                        <input type="submit" value="addStats" class="cta-button" name="addStats">
                     </div>
                 </form>
             </div>
