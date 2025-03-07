@@ -83,22 +83,37 @@ if (!$con) {
                 <div class="events-content">
                     <div class="events-carousel">
                         <?php
-                        // Fetch the top 4 events near the user
-                        $eventsQuery = "
-        SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
-        CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
-        c.latitude, c.longitude
-        FROM Event e
-        JOIN Location l ON e.locationID = l.locationID
-        JOIN Court c ON l.addressID = c.addressID
-        JOIN Address a ON c.addressID = a.addressID
-        ORDER BY e.eventDate ASC
-        LIMIT 4; /* Fetch 4 events for the carousel */
-    ";
-                        $eventsResult = mysqli_query($con, $eventsQuery);
-                        $events = mysqli_fetch_all($eventsResult, MYSQLI_ASSOC);
+                        // Fetch all events for the calendar
+                        $calendarEventsQuery = "
+    SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
+    CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
+    c.latitude, c.longitude
+    FROM Event e
+    JOIN Location l ON e.locationID = l.locationID
+    JOIN Court c ON l.addressID = c.addressID
+    JOIN Address a ON c.addressID = a.addressID
+    ORDER BY e.eventDate ASC;
+";
+                        $calendarEventsResult = mysqli_query($con, $calendarEventsQuery);
+                        $calendarEvents = mysqli_fetch_all($calendarEventsResult, MYSQLI_ASSOC);
 
-                        foreach ($events as $event):
+                        // Fetch only 4 events for the carousel
+                        $carouselEventsQuery = "
+    SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
+    CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
+    c.latitude, c.longitude
+    FROM Event e
+    JOIN Location l ON e.locationID = l.locationID
+    JOIN Court c ON l.addressID = c.addressID
+    JOIN Address a ON c.addressID = a.addressID
+    ORDER BY e.eventDate ASC
+    LIMIT 4; /* Fetch only 4 events for the carousel */
+";
+                        $carouselEventsResult = mysqli_query($con, $carouselEventsQuery);
+                        $carouselEvents = mysqli_fetch_all($carouselEventsResult, MYSQLI_ASSOC);
+                        ?>
+                        <?php
+                        foreach ($carouselEvents as $event):
                             $eventDate = date("F j, Y", strtotime($event['eventDate']));
                             $eventTime = date("g:i A", strtotime($event['eventTime']));
                         ?>
