@@ -99,7 +99,7 @@ mysqli_stmt_close($stmt);
             max-width: 800px;
             margin-top: 20px;
         }
-        .game-logs-lcontainer h2 {
+        .game-logs-container h2 {
             color: var(--primary-color);
             border-bottom: 2px solid var(--accent-color);
             padding-bottom: 5px;
