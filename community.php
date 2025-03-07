@@ -9,6 +9,9 @@ $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds"
 if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
+
+$eventType = $_GET['eventType'] ?? '';
+$zipCode = $_GET['zipCode'] ?? '';
 ?>
 
 <!DOCTYPE html>
