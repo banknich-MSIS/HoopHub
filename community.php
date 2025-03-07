@@ -75,8 +75,8 @@ if (!$con) {
             <div class="events-container">
 
                 <!-- Left Column (1fr) -->
-                <div class="events-image">
-                    <p>Image Here</p>
+                <div class="events-calendar">
+                    <div id="calendar"></div>
                 </div>
 
                 <!-- Right Column (2fr) -->
