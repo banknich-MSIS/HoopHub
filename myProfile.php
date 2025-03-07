@@ -194,7 +194,19 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                 <!-- Profile Info -->
                 <div class="profile-info">
                     <h2><?php echo htmlspecialchars($user["userName"] ?? "Unknown User"); ?></h2>
-                    <h3><?php echo ($user["userTypeID"] == 1) ? "Player" : "Trainer"; ?></h3>
+                    <h3>
+                        <?php
+                        if ($user["userTypeID"] == 1) {
+                            echo "Player";
+                        } elseif ($user["userTypeID"] == 2) {
+                            echo "Trainer";
+                        } elseif ($user["userTypeID"] == 3) {
+                            echo "Admin";
+                        } else {
+                            echo "Unknown Role"; // Fallback for unexpected values
+                        }
+                        ?>
+                    </h3>
                 </div>
                 <div class="profile-settings">
                     <a href="settings.php">
@@ -445,7 +457,6 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
             // Update the top value on window resize (in case the header height changes)
             window.addEventListener("resize", setOverlayTop);
         });
-
     </script>
 </body>
 
