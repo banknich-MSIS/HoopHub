@@ -280,6 +280,56 @@ if (!$con) {
     </footer>
     <script>
         document.addEventListener("DOMContentLoaded", function() {
+            // Fetch events from PHP for the calendar
+            var calendarEvents = <?php echo json_encode($calendarEvents); ?>;
+
+            // Format events for FullCalendar
+            var formattedEvents = calendarEvents.map(function(event) {
+                return {
+                    title: event.eventName,
+                    start: event.eventDate + 'T' + event.eventTime, // Combine date and time
+                    extendedProps: {
+                        description: event.courtName + ' - ' + event.fullAddress,
+                        url: '#' // Redirect to event page (replace with actual URL later)
+                    }
+                };
+            });
+
+            // Initialize FullCalendar
+            var calendarEl = document.getElementById('calendar');
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth', // Monthly view (can switch to 'timeGridWeek' for weekly)
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek' // Allow switching between monthly and weekly views
+                },
+                events: formattedEvents,
+                eventClick: function(info) {
+                    // Redirect to event page when clicked
+                    window.location.href = info.event.extendedProps.url;
+                },
+                eventMouseEnter: function(info) {
+                    // Show tooltip on hover
+                    var tooltip = document.createElement('div');
+                    tooltip.className = 'event-tooltip';
+                    tooltip.innerHTML = `<strong>${info.event.title}</strong><br>${info.event.extendedProps.description}`;
+                    document.body.appendChild(tooltip);
+
+                    var rect = info.el.getBoundingClientRect();
+                    tooltip.style.position = 'absolute';
+                    tooltip.style.top = rect.top + window.scrollY - tooltip.offsetHeight - 10 + 'px';
+                    tooltip.style.left = rect.left + window.scrollX + 'px';
+
+                    info.el.addEventListener('mouseleave', function() {
+                        tooltip.remove();
+                    });
+                }
+            });
+
+            calendar.render();
+        });
+        document.addEventListener("DOMContentLoaded", function() {
             // Define a custom icon for the map markers
             var customIcon = L.icon({
                 iconUrl: "Images/Icons/basketballPingIcon.svg",
