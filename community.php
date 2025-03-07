@@ -86,10 +86,10 @@ if (!$con) {
                             <div class="filter-group">
                                 <label for="eventType">Event Type:</label>
                                 <select id="eventType" name="eventType">
-                                    <option value="">All</option>
-                                    <option value="Game">Game</option>
-                                    <option value="Practice">Practice</option>
-                                    <option value="Tournament">Tournament</option>
+                                    <option value="" <?php echo (empty($eventType)) ? 'selected' : ''; ?>>All</option>
+                                    <option value="Game" <?php echo ($eventType === 'Game') ? 'selected' : ''; ?>>Game</option>
+                                    <option value="Practice" <?php echo ($eventType === 'Practice') ? 'selected' : ''; ?>>Practice</option>
+                                    <option value="Tournament" <?php echo ($eventType === 'Tournament') ? 'selected' : ''; ?>>Tournament</option>
                                 </select>
                             </div>
 
