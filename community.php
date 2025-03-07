@@ -145,11 +145,14 @@ if (!$con) {
                         $carouselEventsResult = mysqli_query($con, $carouselEventsQuery);
                         $carouselEvents = mysqli_fetch_all($carouselEventsResult, MYSQLI_ASSOC);
                         ?>
-                        <?php foreach ($carouselEvents as $event):
+
+                        <?php
+                        foreach ($carouselEvents as $event):
                             $eventDate = date("F j, Y", strtotime($event['eventDate']));
                             $eventTime = date("g:i A", strtotime($event['eventTime']));
                         ?>
                             <div class="event-card">
+                                <!-- Replace the image with a map container -->
                                 <div id="map-<?php echo $event['eventID']; ?>" class="event-map"></div>
                                 <div class="event-details">
                                     <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
@@ -161,18 +164,17 @@ if (!$con) {
                             </div>
                         <?php endforeach; ?>
                     </div>
-                </div>
 
-                <!-- Progress Bar -->
-                <div class="carousel-progress">
-                    <?php for ($i = 0; $i < count($carouselEvents); $i++): ?>
-                        <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>" onclick="goToEvent(<?php echo $i; ?>)"></div>
-                    <?php endfor; ?>
-                </div>
+                    <!-- Progress Bar -->
+                    <div class="carousel-progress">
+                        <?php for ($i = 0; $i < count($carouselEvents); $i++): ?>
+                            <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>" onclick="goToEvent(<?php echo $i; ?>)"></div>
+                        <?php endfor; ?>
+                    </div>
 
-                <!-- See More Button -->
-                <a href="events.php" class="see-more-button">See More Events</a>
-            </div>
+                    <!-- See More Button -->
+                    <a href="events.php" class="see-more-button">See More Events</a>
+                </div>
             </div>
         </section>
         <!-- Connect with Trainers and Teams Section -->
