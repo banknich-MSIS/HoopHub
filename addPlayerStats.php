@@ -77,7 +77,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["addStats"])) {
         die("Prepare failed: " . mysqli_error($con));
     }
     // Bind parameters
-    mysqli_stmt_bind_param($stmt, "isiiiiiiiiiiiiiis", $loggedInUserID, $gameType, $points, $rebounds, $assists, $steals, $blocks, $turnovers, $minutesPlayed, $fieldGoalAttempts, $fieldGoalsMade, $threePointAttempts, $threePointsMade, $freeThrowAttempts, $freeThrowsMade, $statDate);
+    mysqli_stmt_bind_param($stmt, "isiiiiiiiiiiiiis", $loggedInUserID, $gameType, $points, $rebounds, $assists, $steals, $blocks, $turnovers, $minutesPlayed, $fieldGoalAttempts, $fieldGoalsMade, $threePointAttempts, $threePointsMade, $freeThrowAttempts, $freeThrowsMade, $statDate);
     // Execute the statement
     if (mysqli_stmt_execute($stmt)) {
         echo "<p>Stats successfully added!</p>";
