@@ -1495,10 +1495,8 @@ input:focus {
 }
 
 .event-map {
-  height: 200px; /* Adjust height as needed */
+  height: 325px; /* Adjust height as needed */
   width: 100%;
-  border-radius: 10px;
-  border: 2px solid #aa3509;
 }
 
 .rsvp-button {
@@ -1553,8 +1551,8 @@ input:focus {
 }
 .rsvp-button {
   position: absolute;
-  right: 15%;
-  bottom: 4%;
+  right: 20px;
+  bottom: 18px;
   background-color: var(--text-primary);
   color: white;
   border: none;
