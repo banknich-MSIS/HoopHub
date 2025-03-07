@@ -1,12 +1,13 @@
 <?php
 session_start();
-// Check if the user is logged in if not terminates.
+// Check if the user is logged in, if not terminate.
 if (!isset($_SESSION['user']['userID'])) {
     // Return a JSON response instead of redirecting
     header('Content-Type: application/json');
     echo json_encode(["success" => false, "message" => "You must be logged in to add game stats."]);
     exit();
 }
+
 // Ensure user session contains userID
 $loggedInUserID = $_SESSION['user']['userID'] ?? null;
 if (!$loggedInUserID) {
@@ -14,7 +15,6 @@ if (!$loggedInUserID) {
 }
 
 $errors = array();
-
 // Connect to the database
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
 if (!$con) {
@@ -23,6 +23,7 @@ if (!$con) {
 
 // Handle adding new game stats
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["addStats"])) {
+    $gameType = $_POST['gameType'] ?? '';
     $points = $_POST['points'] ?? 0;
     $rebounds = $_POST['rebounds'] ?? 0;
     $assists = $_POST['assists'] ?? 0;
@@ -30,12 +31,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["addStats"])) {
     $blocks = $_POST['blocks'] ?? 0;
     $turnovers = $_POST['turnovers'] ?? 0;
     $minutesPlayed = $_POST['minutesPlayed'] ?? 0;
+    $fieldGoalAttempts = $_POST['fieldGoalAttempts'] ?? 0;
+    $fieldGoalsMade = $_POST['fieldGoalsMade'] ?? 0;
+    $threePointAttempts = $_POST['threePointAttempts'] ?? 0;
+    $threePointsMade = $_POST['threePointsMade'] ?? 0;
+    $freeThrowAttempts = $_POST['freeThrowAttempts'] ?? 0;
+    $freeThrowsMade = $_POST['freeThrowsMade'] ?? 0;
+    $statDate = $_POST['statDate'] ?? date('Y-m-d');
 
     // Insert the new game stats into the PlayerStat table
-    $insertSql = "INSERT INTO PlayerStat (userID, points, rebounds, assists, steals, blocks, turnovers, minutesPlayed)
-                  VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+    $insertSql = "INSERT INTO PlayerStat (userID, gameType, points, rebounds, assists, steals, blocks, turnovers, minutesPlayed, fieldGoalAttempts, fieldGoalsMade, threePointAttempts, threePointsMade, freeThrowAttempts, freeThrowsMade, statDate)
+                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
     $stmt = mysqli_prepare($con, $insertSql);
-    mysqli_stmt_bind_param($stmt, "iiiiiiii", $loggedInUserID, $points, $rebounds, $assists, $steals, $blocks, $turnovers, $minutesPlayed);
+    mysqli_stmt_bind_param($stmt, "isiiiiiiiiiiiiss", $loggedInUserID, $gameType, $points, $rebounds, $assists, $steals, $blocks, $turnovers, $minutesPlayed, $fieldGoalAttempts, $fieldGoalsMade, $threePointAttempts, $threePointsMade, $freeThrowAttempts, $freeThrowsMade, $statDate);
     mysqli_stmt_execute($stmt);
     mysqli_stmt_close($stmt);
 
@@ -110,6 +118,13 @@ mysqli_close($con);
             <h2 class="add-h2">Add Stats</h2>
             <div class="form-wrapper">
                 <form method="post" action="addPlayerStats.php">
+
+                    <!-- Date -->
+                    <div class="form-field">
+                        <label for="statDate">Stat Date: <span style="color:red">*</span></label>
+                        <input type="date" name="statDate" id="statDate" required class="date-input" title="Enter the date of the game.">
+                    </div>
+
                     <!-- Game Type -->
                     <div class="form-field">
                         <label for="gameType">Game Type: <span style="color:red">*</span></label>
