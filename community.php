@@ -313,6 +313,67 @@ if (!$con) {
     </footer>
     <script>
         document.addEventListener("DOMContentLoaded", function() {
+            const filterForm = document.getElementById("filterForm");
+
+            // Handle form submission
+            filterForm.addEventListener("submit", function(event) {
+                event.preventDefault(); // Prevent page reload
+
+                // Get filter values
+                const eventType = document.getElementById("eventType").value;
+                const zipCode = document.getElementById("zipCode").value;
+
+                // Reload the page with filters as query parameters
+                window.location.href = `community.php?eventType=${eventType}&zipCode=${zipCode}`;
+            });
+
+            // Initialize FullCalendar with filtered events
+            var calendarEvents = <?php echo json_encode($calendarEvents); ?>;
+
+            var formattedEvents = calendarEvents.map(function(event) {
+                return {
+                    title: event.eventName,
+                    start: event.eventDate + 'T' + event.eventTime,
+                    extendedProps: {
+                        description: event.courtName + ' - ' + event.fullAddress,
+                        url: '#'
+                    }
+                };
+            });
+
+            var calendarEl = document.getElementById('calendar');
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek'
+                },
+                events: formattedEvents,
+                eventClick: function(info) {
+                    window.location.href = info.event.extendedProps.url;
+                },
+                eventMouseEnter: function(info) {
+                    var tooltip = document.createElement('div');
+                    tooltip.className = 'event-tooltip';
+                    tooltip.innerHTML = `<strong>${info.event.title}</strong><br>${info.event.extendedProps.description}`;
+                    document.body.appendChild(tooltip);
+
+                    var rect = info.el.getBoundingClientRect();
+                    tooltip.style.position = 'absolute';
+                    tooltip.style.top = rect.top + window.scrollY - tooltip.offsetHeight - 10 + 'px';
+                    tooltip.style.left = rect.left + window.scrollX + 'px';
+
+                    info.el.addEventListener('mouseleave', function() {
+                        tooltip.remove();
+                    });
+                }
+            });
+
+            calendar.render();
+        });
+
+        document.addEventListener("DOMContentLoaded", function() {
             // Fetch events from PHP for the calendar
             var calendarEvents = <?php echo json_encode($calendarEvents); ?>;
 
