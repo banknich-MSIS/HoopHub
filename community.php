@@ -96,7 +96,7 @@ if (!$con) {
                             <!-- Zip Code Filter -->
                             <div class="filter-group">
                                 <label for="zipCode">Zip Code:</label>
-                                <input type="text" id="zipCode" name="zipCode" placeholder="Enter your zip code">
+                                <input type="text" id="zipCode" name="zipCode" placeholder="Enter your zip code" value="<?php echo htmlspecialchars($zipCode); ?>">
                             </div>
 
                             <!-- Submit Button -->
