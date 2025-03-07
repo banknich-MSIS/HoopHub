@@ -27,6 +27,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     print_r($_POST);
     echo "</pre>";
 }
+
+echo "reached this point1";
 // Handle adding player stats
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["addStats"])) {
     // Collect form data
@@ -90,4 +92,3 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["addStats"])) {
 }
 // Close the database connection
 mysqli_close($con);
-?>
