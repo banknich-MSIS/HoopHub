@@ -94,29 +94,7 @@ mysqli_stmt_close($stmt);
     <link rel="icon" type="image/x-icon" href="Images/Icons/hoopHubBallLogo.svg">
     <link rel="apple-touch-icon" href="Images/Icons/HoopHubBallIphoneIcon.png">
     <link href="styles2.css" rel="stylesheet">
-    <style>
-        .game-logs {
-            max-height: 400px;
-            max-width: 800px;
-            overflow-y: auto;
-            border: 1px solid #ccc;
-            padding: 10px;
-            margin-top: 20px;
-        }
-        .game-logs table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        .game-logs th, .game-logs td {
-            border: 1px solid #ccc;
-            padding: 8px;
-            text-align: left;
-            white-space: nowrap; /* Prevents text from wrapping */
-        }
-        .game-logs th {
-            background-color: #FFB481; 
-        }
-    </style>
+    
 </head>
 <body>
     <header>
@@ -227,6 +205,29 @@ mysqli_stmt_close($stmt);
                 <!-- Game Logs Section -->
                 <div class="game-logs">
                     <h2 style="color: var(--accent-color);">Game Logs</h2>
+                    <style>
+                        .game-logs {
+                            max-height: 400px;
+                            max-width: 800px;
+                            overflow-y: auto;
+                            border: 1px solid #ccc;
+                            padding: 10px;
+                            margin-top: 20px;
+                        }
+                        .game-logs table {
+                            width: 100%;
+                            border-collapse: collapse;
+                        }
+                        .game-logs th, .game-logs td {
+                            border: 1px solid #ccc;
+                            padding: 8px;
+                            text-align: left;
+                            white-space: nowrap; /* Prevents text from wrapping */
+                        }
+                        .game-logs th {
+                            background-color: #FFB481; 
+                        }
+                    </style>
                     <table>
                         <thead>
                             <tr>
