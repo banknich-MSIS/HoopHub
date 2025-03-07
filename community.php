@@ -111,7 +111,8 @@ if (!$con) {
 ";
                         $carouselEventsResult = mysqli_query($con, $carouselEventsQuery);
                         $carouselEvents = mysqli_fetch_all($carouselEventsResult, MYSQLI_ASSOC);
-
+                        ?>
+                        <?php
                         foreach ($carouselEvents as $event):
                             $eventDate = date("F j, Y", strtotime($event['eventDate']));
                             $eventTime = date("g:i A", strtotime($event['eventTime']));
@@ -288,7 +289,7 @@ if (!$con) {
             });
 
             // Loop through each event and initialize a map
-            <?php foreach ($events as $event): ?>
+            <?php foreach ($carouselEvents as $event): ?>
                 var eventID = <?php echo $event['eventID']; ?>;
                 var latitude = <?php echo $event['latitude']; ?>;
                 var longitude = <?php echo $event['longitude']; ?>;
