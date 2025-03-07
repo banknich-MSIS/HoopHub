@@ -290,8 +290,8 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
 
             <!-- Player Stats Section -->
             <?php if ($user["userTypeID"] == 1): ?>
-                <div class="player-stats" style="color: white;">
-                    <h2 style="color: white;">Player Stats</h2>
+                <div class="player-stats" style="color: black;">
+                    <h2 style="color: var(--accent-color);">Player Stats</h2>
                     <p><strong>Total Games Played:</strong> <?php echo $stats['totalGames']; ?></p>
                     <p><strong>Total Points:</strong> <?php echo $stats['totalPoints']; ?> | <strong>Average Points:</strong> <?php echo number_format($stats['avgPoints'], 1); ?></p>
                     <p><strong>Total Rebounds:</strong> <?php echo $stats['totalRebounds']; ?> | <strong>Average Rebounds:</strong> <?php echo number_format($stats['avgRebounds'], 1); ?></p>
