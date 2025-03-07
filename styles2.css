@@ -1494,6 +1494,13 @@ input:focus {
   color: var(--text-light);
 }
 
+.event-map {
+  height: 200px; /* Adjust height as needed */
+  width: 100%;
+  border-radius: 10px;
+  border: 2px solid #aa3509;
+}
+
 .rsvp-button {
   position: absolute;
   right: 3%;
