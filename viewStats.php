@@ -1,9 +1,7 @@
 <?php
 session_start();
-
 // Initialize loggedInUserID as null
 $loggedInUserID = null;
-
 // Check if the user is logged in
 if (isset($_SESSION['user'])) {
     if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
@@ -16,7 +14,6 @@ if (isset($_SESSION['user'])) {
         if (!$con) {
             die("Database Connection Error: " . mysqli_connect_error());
         }
-
         $sql = "SELECT userID FROM User WHERE email = ?";
         $stmt = mysqli_prepare($con, $sql);
         mysqli_stmt_bind_param($stmt, "s", $_SESSION['user']);
@@ -24,83 +21,101 @@ if (isset($_SESSION['user'])) {
         $result = mysqli_stmt_get_result($stmt);
         $userData = mysqli_fetch_assoc($result);
         mysqli_stmt_close($stmt);
-
         if ($userData) {
             $loggedInUserID = intval($userData['userID']);
             $_SESSION['user'] = ['userID' => $loggedInUserID];
         }
     }
 }
-
 // Get the userID from the URL
 $userID = isset($_GET["userID"]) ? intval($_GET["userID"]) : 0;
-
 if ($userID <= 0) {
     die("Error: Invalid or missing user ID in the URL.");
 }
-
 // Connect to the database
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
 if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
-
 // Fetch user details
 $sql = "SELECT U.userName, U.firstName, U.lastName, U.userTypeID, 
-               U.userBio, U.profilePicture, U.dateOfBirth, 
-               T.specialty, T.experienceYears, T.background, T.availability, 
-               T.hourlyRate, T.socialMediaLinks
+        U.userBio, U.profilePicture, U.dateOfBirth, 
+        T.specialty, T.experienceYears, T.background, T.availability, 
+        T.hourlyRate, T.socialMediaLinks
         FROM User U
         LEFT JOIN Trainer T ON U.userID = T.userID
         WHERE U.userID = ?";
-
 $stmt = mysqli_prepare($con, $sql);
 mysqli_stmt_bind_param($stmt, "i", $userID);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 $user = mysqli_fetch_assoc($result);
 mysqli_stmt_close($stmt);
-
 if (!$user) {
     die("Error: User not found.");
 }
-
 // Fetch player stats
 $sql = "SELECT COUNT(*) AS totalGames,
-               COALESCE(SUM(points), 0) AS totalPoints, COALESCE(AVG(points), 0) AS avgPoints,
-               COALESCE(SUM(rebounds), 0) AS totalRebounds, COALESCE(AVG(rebounds), 0) AS avgRebounds,
-               COALESCE(SUM(assists), 0) AS totalAssists, COALESCE(AVG(assists), 0) AS avgAssists,
-               COALESCE(SUM(steals), 0) AS totalSteals, COALESCE(AVG(steals), 0) AS avgSteals,
-               COALESCE(SUM(blocks), 0) AS totalBlocks, COALESCE(AVG(blocks), 0) AS avgBlocks,
-               COALESCE(SUM(turnovers), 0) AS totalTurnovers, COALESCE(AVG(turnovers), 0) AS avgTurnovers,
-               COALESCE(SUM(minutesPlayed), 0) AS totalMinutes, COALESCE(AVG(minutesPlayed), 0) AS avgMinutes
+        COALESCE(SUM(points), 0) AS totalPoints, COALESCE(AVG(points), 0) AS avgPoints,
+        COALESCE(SUM(rebounds), 0) AS totalRebounds, COALESCE(AVG(rebounds), 0) AS avgRebounds,
+        COALESCE(SUM(assists), 0) AS totalAssists, COALESCE(AVG(assists), 0) AS avgAssists,
+        COALESCE(SUM(steals), 0) AS totalSteals, COALESCE(AVG(steals), 0) AS avgSteals,
+        COALESCE(SUM(blocks), 0) AS totalBlocks, COALESCE(AVG(blocks), 0) AS avgBlocks,
+        COALESCE(SUM(turnovers), 0) AS totalTurnovers, COALESCE(AVG(turnovers), 0) AS avgTurnovers,
+        COALESCE(SUM(minutesPlayed), 0) AS totalMinutes, COALESCE(AVG(minutesPlayed), 0) AS avgMinutes
         FROM PlayerStat
         WHERE userID = ?";
-
 $stmt = mysqli_prepare($con, $sql);
 mysqli_stmt_bind_param($stmt, "i", $userID);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 $stats = mysqli_fetch_assoc($result);
 mysqli_stmt_close($stmt);
-
 // Ensure all stats default to 0 if NULL
 $stats = array_map(fn($value) => $value ?? 0, $stats);
 
+// Fetch game logs
+$sql = "SELECT statDate, gameType, points, rebounds, assists, steals, blocks, turnovers, minutesPlayed, fieldGoalAttempts, fieldGoalsMade, threePointAttempts, threePointsMade, freeThrowAttempts, freeThrowsMade
+        FROM PlayerStat
+        WHERE userID = ?
+        ORDER BY statDate DESC";
+$stmt = mysqli_prepare($con, $sql);
+mysqli_stmt_bind_param($stmt, "i", $userID);
+mysqli_stmt_execute($stmt);
+$gameLogs = mysqli_stmt_get_result($stmt);
+mysqli_stmt_close($stmt);
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hoop Hub - View Stats</title>
-    <link rel="icon" type="image/x-icon" href="Images\Icons\hoopHubBallLogo.svg">
-    <link rel="apple-touch-icon" href="Images\Icons\HoopHubBallIphoneIcon.png">
+    <link rel="icon" type="image/x-icon" href="Images/Icons/hoopHubBallLogo.svg">
+    <link rel="apple-touch-icon" href="Images/Icons/HoopHubBallIphoneIcon.png">
     <link href="styles2.css" rel="stylesheet">
+    <style>
+        .game-logs {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-top: 20px;
+        }
+        .game-logs table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .game-logs th, .game-logs td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+        .game-logs th {
+            background-color: #f2f2f2;
+        }
+    </style>
 </head>
-
 <body>
     <header>
         <nav>
@@ -109,18 +124,15 @@ $stats = array_map(fn($value) => $value ?? 0, $stats);
                 <div class="overlay" id="overlay"></div>
                 <!-- Hamburger Menu Icon -->
                 <div class="hamburger">☰</div>
-
                 <!-- HoopHub Text (Centered) -->
                 <div class="hoop-hub-text">
                     <a href="home.php"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo">Hoop Hub</a>
                 </div>
-
                 <!-- User Icon -->
                 <div class="user-icon">
                     <a href="myProfile.php"><img src="Images/Icons/profileIcon.svg" alt="User Icon"></a>
                 </div>
             </div>
-
             <!-- Navbar Links -->
             <ul id="nav-links">
                 <li>
@@ -146,36 +158,83 @@ $stats = array_map(fn($value) => $value ?? 0, $stats);
         <!-- Profile Container -->
         <div class="profile-container">
             <div class="profile-header">
-
                 <!-- Profile Image -->
                 <img src="<?php echo htmlspecialchars($user["profilePicture"] ?? 'Images/Icons/profileIcon.svg'); ?>" alt="Profile" class="profile-image">
-
                 <!-- Profile Info -->
                 <div class="profile-info">
                     <h2><?php echo htmlspecialchars($user["userName"] ?? "Unknown User"); ?></h2>
                     <h3><?php echo ($user["userTypeID"] == 1) ? "Player" : "Trainer"; ?></h3>
                 </div>
             </div>
-
-                <!-- Player Stats Section -->
-                <?php if ($user["userTypeID"] == 1): ?>
-                    <div class="player-stats" style="color: black;">
-                        <h2 style="color: var(--accent-color);">Player Stats</h2>
-                        <p><strong>Total Games Played:</strong> <?php echo $stats['totalGames']; ?></p>
-                        <p><strong>Total Points:</strong> <?php echo $stats['totalPoints']; ?> | <strong>Average Points:</strong> <?php echo number_format($stats['avgPoints'], 1); ?></p>
-                        <p><strong>Total Rebounds:</strong> <?php echo $stats['totalRebounds']; ?> | <strong>Average Rebounds:</strong> <?php echo number_format($stats['avgRebounds'], 1); ?></p>
-                        <p><strong>Total Assists:</strong> <?php echo $stats['totalAssists']; ?> | <strong>Average Assists:</strong> <?php echo number_format($stats['avgAssists'], 1); ?></p>
-                        <p><strong>Total Steals:</strong> <?php echo $stats['totalSteals']; ?> | <strong>Average Steals:</strong> <?php echo number_format($stats['avgSteals'], 1); ?></p>
-                        <p><strong>Total Blocks:</strong> <?php echo $stats['totalBlocks']; ?> | <strong>Average Blocks:</strong> <?php echo number_format($stats['avgBlocks'], 1); ?></p>
-                        <p><strong>Total Turnovers:</strong> <?php echo $stats['totalTurnovers']; ?> | <strong>Average Turnovers:</strong> <?php echo number_format($stats['avgTurnovers'], 1); ?></p>
-                        <p><strong>Total Minutes Played:</strong> <?php echo $stats['totalMinutes']; ?> | <strong>Average Minutes Played:</strong> <?php echo number_format($stats['avgMinutes'], 1); ?></p>
-                    </div>
-                <?php endif; ?>
-
+            <!-- Player Stats Section -->
+            <?php if ($user["userTypeID"] == 1): ?>
+            <div class="player-stats" style="color: black;">
+                <h2 style="color: var(--accent-color);">Player Stats</h2>
+                <p><strong>Total Games Played:</strong> <?php echo $stats['totalGames']; ?></p>
+                <p><strong>Total Points:</strong> <?php echo $stats['totalPoints']; ?> 
+                <strong>Average Points:</strong> <?php echo number_format($stats['avgPoints'], 1); ?></p>
+                <p><strong>Total Rebounds:</strong> <?php echo $stats['totalRebounds']; ?> 
+                <strong>Average Rebounds:</strong> <?php echo number_format($stats['avgRebounds'], 1); ?></p>
+                <p><strong>Total Assists:</strong> <?php echo $stats['totalAssists']; ?> 
+                <strong>Average Assists:</strong> <?php echo number_format($stats['avgAssists'], 1); ?></p>
+                <p><strong>Total Steals:</strong> <?php echo $stats['totalSteals']; ?> 
+                <strong>Average Steals:</strong> <?php echo number_format($stats['avgSteals'], 1); ?></p>
+                <p><strong>Total Blocks:</strong> <?php echo $stats['totalBlocks']; ?> 
+                <strong>Average Blocks:</strong> <?php echo number_format($stats['avgBlocks'], 1); ?></p>
+                <p><strong>Total Turnovers:</strong> <?php echo $stats['totalTurnovers']; ?> 
+                <strong>Average Turnovers:</strong> <?php echo number_format($stats['avgTurnovers'], 1); ?></p>
+                <p><strong>Total Minutes Played:</strong> <?php echo $stats['totalMinutes']; ?> 
+                <strong>Average Minutes Played:</strong> <?php echo number_format($stats['avgMinutes'], 1); ?></p>
+            </div>
+            <?php endif; ?>
+            <!-- Game Logs Section -->
+            <div class="game-logs">
+                <h2 style="color: var(--accent-color);">Game Logs</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Game Type</th>
+                            <th>Points</th>
+                            <th>Rebounds</th>
+                            <th>Assists</th>
+                            <th>Steals</th>
+                            <th>Blocks</th>
+                            <th>Turnovers</th>
+                            <th>Minutes Played</th>
+                            <th>Field Goal Attempts</th>
+                            <th>Field Goals Made</th>
+                            <th>3-Point Attempts</th>
+                            <th>3-Points Made</th>
+                            <th>Free Throw Attempts</th>
+                            <th>Free Throws Made</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php while ($log = mysqli_fetch_assoc($gameLogs)): ?>
+                        <tr>
+                            <td><?php echo htmlspecialchars($log['statDate']); ?></td>
+                            <td><?php echo htmlspecialchars($log['gameType']); ?></td>
+                            <td><?php echo htmlspecialchars($log['points']); ?></td>
+                            <td><?php echo htmlspecialchars($log['rebounds']); ?></td>
+                            <td><?php echo htmlspecialchars($log['assists']); ?></td>
+                            <td><?php echo htmlspecialchars($log['steals']); ?></td>
+                            <td><?php echo htmlspecialchars($log['blocks']); ?></td>
+                            <td><?php echo htmlspecialchars($log['turnovers']); ?></td>
+                            <td><?php echo htmlspecialchars($log['minutesPlayed']); ?></td>
+                            <td><?php echo htmlspecialchars($log['fieldGoalAttempts']); ?></td>
+                            <td><?php echo htmlspecialchars($log['fieldGoalsMade']); ?></td>
+                            <td><?php echo htmlspecialchars($log['threePointAttempts']); ?></td>
+                            <td><?php echo htmlspecialchars($log['threePointsMade']); ?></td>
+                            <td><?php echo htmlspecialchars($log['freeThrowAttempts']); ?></td>
+                            <td><?php echo htmlspecialchars($log['freeThrowsMade']); ?></td>
+                        </tr>
+                        <?php endwhile; ?>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </main>
-
-
     <footer>
         <div class="banner"></div>
         <div class="footer-content">
@@ -186,9 +245,7 @@ $stats = array_map(fn($value) => $value ?? 0, $stats);
                     <li><a href="#">Careers</a></li>
                     <li><a href="#">Partnerships</a></li>
                 </ul>
-            </div>
-            <div class="footer-column">
-                <h3>Social</h3>
+           3>Social</h3>
                 <ul>
                     <li><a href="#">Twitter</a></li>
                     <li><a href="#">Facebook</a></li>
@@ -212,10 +269,9 @@ $stats = array_map(fn($value) => $value ?? 0, $stats);
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
+            <p>© 2024 Hoop Hub. All rights reserved.</p>
         </div>
     </footer>
-
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             const hamburger = document.querySelector(".hamburger");
@@ -223,7 +279,6 @@ $stats = array_map(fn($value) => $value ?? 0, $stats);
             const overlay = document.getElementById("overlay");
             const body = document.body;
             const header = document.querySelector("header");
-
             // Function to open the navigation menu
             function openNav() {
                 navLinks.classList.add("active");
@@ -231,20 +286,17 @@ $stats = array_map(fn($value) => $value ?? 0, $stats);
                 body.classList.add("nav-open"); // Prevent scrolling
                 setOverlayTop(); // Ensure overlay is positioned correctly
             }
-
             // Function to close the navigation menu
             function closeNav() {
                 navLinks.classList.remove("active");
                 overlay.style.display = "none"; // Hide overlay
                 body.classList.remove("nav-open"); // Allow scrolling
             }
-
             // Function to set the overlay's top position
             function setOverlayTop() {
                 const headerHeight = header.offsetHeight; // Get the height of the header
                 overlay.style.top = `${headerHeight}px`; // Set the overlay's top value
             }
-
             // Hamburger menu click event
             hamburger.addEventListener("click", function(event) {
                 event.stopPropagation(); // Prevent the click from bubbling up to the overlay
@@ -254,27 +306,20 @@ $stats = array_map(fn($value) => $value ?? 0, $stats);
                     openNav();
                 }
             });
-
             // Overlay click event
             overlay.addEventListener("click", closeNav);
-
             // Close the nav if clicking outside of it
             document.addEventListener("click", function(event) {
                 if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) {
                     closeNav();
                 }
             });
-
             // Set the initial top value for the overlay
             setOverlayTop();
-
             // Update the top value on window resize (in case the header height changes)
             window.addEventListener("resize", setOverlayTop);
         });
     </script>
-
 </body>
-
 </html>
-
 <?php mysqli_close($con); ?>
