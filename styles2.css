@@ -1495,9 +1495,9 @@ input:focus {
 }
 
 .event-map {
-  height: 200px; /* Adjust height as needed */
+  height: 325px; /* Adjust height as needed */
   width: 100%;
-  border-radius: 10px;
+  border-radius: 8px;
   border: 2px solid #aa3509;
 }
 

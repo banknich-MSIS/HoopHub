@@ -278,11 +278,12 @@ if (!$con) {
                 var longitude = <?php echo $event['longitude']; ?>;
 
                 // Initialize the map for this event
-                var map = L.map(`map-${eventID}`).setView([latitude, longitude], 15);
+                var map = L.map(`map-${eventID}`).setView([latitude, longitude], 17);
 
                 // Add the tile layer
                 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                    detectRetina: true // Enable high-resolution tiles for retina displays
                 }).addTo(map);
 
                 // Add a marker for the event location
