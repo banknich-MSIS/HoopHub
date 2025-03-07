@@ -166,72 +166,75 @@ mysqli_stmt_close($stmt);
                     <h3><?php echo ($user["userTypeID"] == 1) ? "Player" : "Trainer"; ?></h3>
                 </div>
             </div>
-            <!-- Player Stats Section -->
-            <?php if ($user["userTypeID"] == 1): ?>
-            <div class="player-stats" style="color: black;">
-                <h2 style="color: var(--accent-color);">Player Stats</h2>
-                <p><strong>Total Games Played:</strong> <?php echo $stats['totalGames']; ?></p>
-                <p><strong>Total Points:</strong> <?php echo $stats['totalPoints']; ?> 
-                <strong>Average Points:</strong> <?php echo number_format($stats['avgPoints'], 1); ?></p>
-                <p><strong>Total Rebounds:</strong> <?php echo $stats['totalRebounds']; ?> 
-                <strong>Average Rebounds:</strong> <?php echo number_format($stats['avgRebounds'], 1); ?></p>
-                <p><strong>Total Assists:</strong> <?php echo $stats['totalAssists']; ?> 
-                <strong>Average Assists:</strong> <?php echo number_format($stats['avgAssists'], 1); ?></p>
-                <p><strong>Total Steals:</strong> <?php echo $stats['totalSteals']; ?> 
-                <strong>Average Steals:</strong> <?php echo number_format($stats['avgSteals'], 1); ?></p>
-                <p><strong>Total Blocks:</strong> <?php echo $stats['totalBlocks']; ?> 
-                <strong>Average Blocks:</strong> <?php echo number_format($stats['avgBlocks'], 1); ?></p>
-                <p><strong>Total Turnovers:</strong> <?php echo $stats['totalTurnovers']; ?> 
-                <strong>Average Turnovers:</strong> <?php echo number_format($stats['avgTurnovers'], 1); ?></p>
-                <p><strong>Total Minutes Played:</strong> <?php echo $stats['totalMinutes']; ?> 
-                <strong>Average Minutes Played:</strong> <?php echo number_format($stats['avgMinutes'], 1); ?></p>
-            </div>
-            <?php endif; ?>
-            <!-- Game Logs Section -->
-            <div class="game-logs">
-                <h2 style="color: var(--accent-color);">Game Logs</h2>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Date</th>
-                            <th>Game Type</th>
-                            <th>Points</th>
-                            <th>Rebounds</th>
-                            <th>Assists</th>
-                            <th>Steals</th>
-                            <th>Blocks</th>
-                            <th>Turnovers</th>
-                            <th>Minutes Played</th>
-                            <th>Field Goal Attempts</th>
-                            <th>Field Goals Made</th>
-                            <th>3-Point Attempts</th>
-                            <th>3-Points Made</th>
-                            <th>Free Throw Attempts</th>
-                            <th>Free Throws Made</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php while ($log = mysqli_fetch_assoc($gameLogs)): ?>
-                        <tr>
-                            <td><?php echo htmlspecialchars($log['statDate']); ?></td>
-                            <td><?php echo htmlspecialchars($log['gameType']); ?></td>
-                            <td><?php echo htmlspecialchars($log['points']); ?></td>
-                            <td><?php echo htmlspecialchars($log['rebounds']); ?></td>
-                            <td><?php echo htmlspecialchars($log['assists']); ?></td>
-                            <td><?php echo htmlspecialchars($log['steals']); ?></td>
-                            <td><?php echo htmlspecialchars($log['blocks']); ?></td>
-                            <td><?php echo htmlspecialchars($log['turnovers']); ?></td>
-                            <td><?php echo htmlspecialchars($log['minutesPlayed']); ?></td>
-                            <td><?php echo htmlspecialchars($log['fieldGoalAttempts']); ?></td>
-                            <td><?php echo htmlspecialchars($log['fieldGoalsMade']); ?></td>
-                            <td><?php echo htmlspecialchars($log['threePointAttempts']); ?></td>
-                            <td><?php echo htmlspecialchars($log['threePointsMade']); ?></td>
-                            <td><?php echo htmlspecialchars($log['freeThrowAttempts']); ?></td>
-                            <td><?php echo htmlspecialchars($log['freeThrowsMade']); ?></td>
-                        </tr>
-                        <?php endwhile; ?>
-                    </tbody>
-                </table>
+
+            <div class="profile-details">
+                <!-- Player Stats Section -->
+                <?php if ($user["userTypeID"] == 1): ?>
+                <div class="player-stats" style="color: black;">
+                    <h2 style="color: var(--accent-color);">Player Stats</h2>
+                    <p><strong>Total Games Played:</strong> <?php echo $stats['totalGames']; ?></p>
+                    <p><strong>Total Points:</strong> <?php echo $stats['totalPoints']; ?> 
+                    <strong>Average Points:</strong> <?php echo number_format($stats['avgPoints'], 1); ?></p>
+                    <p><strong>Total Rebounds:</strong> <?php echo $stats['totalRebounds']; ?> 
+                    <strong>Average Rebounds:</strong> <?php echo number_format($stats['avgRebounds'], 1); ?></p>
+                    <p><strong>Total Assists:</strong> <?php echo $stats['totalAssists']; ?> 
+                    <strong>Average Assists:</strong> <?php echo number_format($stats['avgAssists'], 1); ?></p>
+                    <p><strong>Total Steals:</strong> <?php echo $stats['totalSteals']; ?> 
+                    <strong>Average Steals:</strong> <?php echo number_format($stats['avgSteals'], 1); ?></p>
+                    <p><strong>Total Blocks:</strong> <?php echo $stats['totalBlocks']; ?> 
+                    <strong>Average Blocks:</strong> <?php echo number_format($stats['avgBlocks'], 1); ?></p>
+                    <p><strong>Total Turnovers:</strong> <?php echo $stats['totalTurnovers']; ?> 
+                    <strong>Average Turnovers:</strong> <?php echo number_format($stats['avgTurnovers'], 1); ?></p>
+                    <p><strong>Total Minutes Played:</strong> <?php echo $stats['totalMinutes']; ?> 
+                    <strong>Average Minutes Played:</strong> <?php echo number_format($stats['avgMinutes'], 1); ?></p>
+                </div>
+                <?php endif; ?>
+                <!-- Game Logs Section -->
+                <div class="game-logs">
+                    <h2 style="color: var(--accent-color);">Game Logs</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Game Type</th>
+                                <th>Points</th>
+                                <th>Rebounds</th>
+                                <th>Assists</th>
+                                <th>Steals</th>
+                                <th>Blocks</th>
+                                <th>Turnovers</th>
+                                <th>Minutes Played</th>
+                                <th>Field Goal Attempts</th>
+                                <th>Field Goals Made</th>
+                                <th>3-Point Attempts</th>
+                                <th>3-Points Made</th>
+                                <th>Free Throw Attempts</th>
+                                <th>Free Throws Made</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php while ($log = mysqli_fetch_assoc($gameLogs)): ?>
+                            <tr>
+                                <td><?php echo htmlspecialchars($log['statDate']); ?></td>
+                                <td><?php echo htmlspecialchars($log['gameType']); ?></td>
+                                <td><?php echo htmlspecialchars($log['points']); ?></td>
+                                <td><?php echo htmlspecialchars($log['rebounds']); ?></td>
+                                <td><?php echo htmlspecialchars($log['assists']); ?></td>
+                                <td><?php echo htmlspecialchars($log['steals']); ?></td>
+                                <td><?php echo htmlspecialchars($log['blocks']); ?></td>
+                                <td><?php echo htmlspecialchars($log['turnovers']); ?></td>
+                                <td><?php echo htmlspecialchars($log['minutesPlayed']); ?></td>
+                                <td><?php echo htmlspecialchars($log['fieldGoalAttempts']); ?></td>
+                                <td><?php echo htmlspecialchars($log['fieldGoalsMade']); ?></td>
+                                <td><?php echo htmlspecialchars($log['threePointAttempts']); ?></td>
+                                <td><?php echo htmlspecialchars($log['threePointsMade']); ?></td>
+                                <td><?php echo htmlspecialchars($log['freeThrowAttempts']); ?></td>
+                                <td><?php echo htmlspecialchars($log['freeThrowsMade']); ?></td>
+                            </tr>
+                            <?php endwhile; ?>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </main>
