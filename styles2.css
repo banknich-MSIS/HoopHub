@@ -1497,7 +1497,6 @@ input:focus {
 .event-map {
   height: 325px; /* Adjust height as needed */
   width: 100%;
-  border-radius: 8px;
 }
 
 .rsvp-button {
