@@ -229,6 +229,13 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                     <button onclick="window.location.href='userSearch.php'" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">Add Friends</button>
                 </div>
 
+                <!-- Stats Section -->
+                <div class="stats-section">
+                    <h2 style="color: var(--accent-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 5px; margin-bottom: 10px;">Stats</h2>
+                    <button onclick="window.location.href='viewStats.php'" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">See Stats</button>
+                    <button onclick="window.location.href='addStats.php'" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">Add Stats</button>
+                </div>
+
 
             </div>
 
