@@ -23,6 +23,8 @@ if (!$con) {
     <link href="styles2.css" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
 </head>
 
 <body>
@@ -73,8 +75,8 @@ if (!$con) {
             <div class="events-container">
 
                 <!-- Left Column (1fr) -->
-                <div class="events-image">
-                    <p>Image Here</p>
+                <div class="events-calendar">
+                    <div id="calendar"></div>
                 </div>
 
                 <!-- Right Column (2fr) -->
@@ -83,16 +85,14 @@ if (!$con) {
                         <?php
                         // Fetch the top 4 events near the user
                         $eventsQuery = "
-        SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
-        CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
-        c.latitude, c.longitude
-        FROM Event e
-        JOIN Location l ON e.locationID = l.locationID
-        JOIN Court c ON l.addressID = c.addressID
-        JOIN Address a ON c.addressID = a.addressID
-        ORDER BY e.eventDate ASC
-        LIMIT 4; /* Fetch 4 events for the carousel */
-    ";
+                            SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
+                            CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress
+                            FROM Event e
+                            JOIN Location l ON e.locationID = l.locationID
+                            JOIN Court c ON l.addressID = c.addressID
+                            JOIN Address a ON c.addressID = a.addressID
+                            ORDER BY e.eventDate ASC;
+                        ";
                         $eventsResult = mysqli_query($con, $eventsQuery);
                         $events = mysqli_fetch_all($eventsResult, MYSQLI_ASSOC);
 
@@ -262,6 +262,57 @@ if (!$con) {
         </div>
     </footer>
     <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Fetch events from PHP
+            var events = <?php echo json_encode($events); ?>;
+
+            // Format events for FullCalendar
+            var calendarEvents = events.map(function(event) {
+                return {
+                    title: event.eventName,
+                    start: event.eventDate + 'T' + event.eventTime, // Combine date and time
+                    extendedProps: {
+                        description: event.courtName + ' - ' + event.fullAddress,
+                        url: '#' // Redirect to event page (replace with actual URL later)
+                    }
+                };
+            });
+
+            // Initialize FullCalendar
+            var calendarEl = document.getElementById('calendar');
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth', // Monthly view (can switch to 'timeGridWeek' for weekly)
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek' // Allow switching between monthly and weekly views
+                },
+                events: calendarEvents,
+                eventClick: function(info) {
+                    // Redirect to event page when clicked
+                    window.location.href = info.event.extendedProps.url;
+                },
+                eventMouseEnter: function(info) {
+                    // Show tooltip on hover
+                    var tooltip = document.createElement('div');
+                    tooltip.className = 'event-tooltip';
+                    tooltip.innerHTML = `<strong>${info.event.title}</strong><br>${info.event.extendedProps.description}`;
+                    document.body.appendChild(tooltip);
+
+                    var rect = info.el.getBoundingClientRect();
+                    tooltip.style.position = 'absolute';
+                    tooltip.style.top = rect.top + window.scrollY - tooltip.offsetHeight - 10 + 'px';
+                    tooltip.style.left = rect.left + window.scrollX + 'px';
+
+                    info.el.addEventListener('mouseleave', function() {
+                        tooltip.remove();
+                    });
+                }
+            });
+
+            calendar.render();
+        });
+
         document.addEventListener("DOMContentLoaded", function() {
             // Define a custom icon for the map markers
             var customIcon = L.icon({
