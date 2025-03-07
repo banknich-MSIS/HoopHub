@@ -109,32 +109,39 @@ if (!$con) {
                 <div class="events-content">
                     <div class="events-carousel">
                         <?php
-                        // Fetch all events for the calendar
+                        // Get filters from the form submission
+                        $eventType = $_GET['eventType'] ?? '';
+                        $zipCode = $_GET['zipCode'] ?? '';
+
+                        // Fetch events for the calendar with filters
                         $calendarEventsQuery = "
     SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
     CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
-    c.latitude, c.longitude
+    c.latitude, c.longitude, e.eventType
     FROM Event e
     JOIN Location l ON e.locationID = l.locationID
     JOIN Court c ON l.addressID = c.addressID
     JOIN Address a ON c.addressID = a.addressID
-    ORDER BY e.eventDate ASC;
+    WHERE 1=1
 ";
+
+                        // Add event type filter
+                        if (!empty($eventType)) {
+                            $calendarEventsQuery .= " AND e.eventType = '$eventType'";
+                        }
+
+                        // Add zip code filter
+                        if (!empty($zipCode)) {
+                            $calendarEventsQuery .= " AND a.zip = '$zipCode'";
+                        }
+
+                        $calendarEventsQuery .= " ORDER BY e.eventDate ASC;";
+
                         $calendarEventsResult = mysqli_query($con, $calendarEventsQuery);
                         $calendarEvents = mysqli_fetch_all($calendarEventsResult, MYSQLI_ASSOC);
 
-                        // Fetch only 4 events for the carousel
-                        $carouselEventsQuery = "
-    SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
-    CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
-    c.latitude, c.longitude
-    FROM Event e
-    JOIN Location l ON e.locationID = l.locationID
-    JOIN Court c ON l.addressID = c.addressID
-    JOIN Address a ON c.addressID = a.addressID
-    ORDER BY e.eventDate ASC
-    LIMIT 4; /* Fetch only 4 events for the carousel */
-";
+                        // Fetch only 4 events for the carousel with the same filters
+                        $carouselEventsQuery = str_replace("ORDER BY e.eventDate ASC", "ORDER BY e.eventDate ASC LIMIT 4", $calendarEventsQuery);
                         $carouselEventsResult = mysqli_query($con, $carouselEventsQuery);
                         $carouselEvents = mysqli_fetch_all($carouselEventsResult, MYSQLI_ASSOC);
                         ?>
