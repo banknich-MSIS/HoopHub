@@ -23,8 +23,6 @@ if (!$con) {
     <link href="styles2.css" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
 </head>
 
 <body>
@@ -75,68 +73,54 @@ if (!$con) {
             <div class="events-container">
 
                 <!-- Left Column (1fr) -->
-                <div class="events-calendar">
-                    <div id="calendar"></div>
+                <div class="events-image">
+                    <p>Image Here</p>
                 </div>
 
                 <!-- Right Column (2fr) -->
                 <div class="events-content">
                     <div class="events-carousel">
                         <?php
-                        // Fetch all events for the calendar
-                        $calendarEventsQuery = "
-    SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
-    CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
-    c.latitude, c.longitude
-    FROM Event e
-    JOIN Location l ON e.locationID = l.locationID
-    JOIN Court c ON l.addressID = c.addressID
-    JOIN Address a ON c.addressID = a.addressID
-    ORDER BY e.eventDate ASC;
-";
-                        $calendarEventsResult = mysqli_query($con, $calendarEventsQuery);
-                        $calendarEvents = mysqli_fetch_all($calendarEventsResult, MYSQLI_ASSOC);
+                        // Fetch the top 4 events near the user
+                        $eventsQuery = "
+        SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
+        CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
+        c.latitude, c.longitude
+        FROM Event e
+        JOIN Location l ON e.locationID = l.locationID
+        JOIN Court c ON l.addressID = c.addressID
+        JOIN Address a ON c.addressID = a.addressID
+        ORDER BY e.eventDate ASC
+        LIMIT 4; /* Fetch 4 events for the carousel */
+    ";
+                        $eventsResult = mysqli_query($con, $eventsQuery);
+                        $events = mysqli_fetch_all($eventsResult, MYSQLI_ASSOC);
 
-                        // Fetch only 4 events for the carousel
-                        $carouselEventsQuery = "
-    SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
-    CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
-    c.latitude, c.longitude
-    FROM Event e
-    JOIN Location l ON e.locationID = l.locationID
-    JOIN Court c ON l.addressID = c.addressID
-    JOIN Address a ON c.addressID = a.addressID
-    ORDER BY e.eventDate ASC
-    LIMIT 4; /* Fetch only 4 events for the carousel */
-";
-                        $carouselEventsResult = mysqli_query($con, $carouselEventsQuery);
-                        $carouselEvents = mysqli_fetch_all($carouselEventsResult, MYSQLI_ASSOC);
+                        foreach ($events as $event):
+                            $eventDate = date("F j, Y", strtotime($event['eventDate']));
+                            $eventTime = date("g:i A", strtotime($event['eventTime']));
                         ?>
-                        <div class="events-carousel">
-                            <?php foreach ($carouselEvents as $event):
-                                $eventDate = date("F j, Y", strtotime($event['eventDate']));
-                                $eventTime = date("g:i A", strtotime($event['eventTime']));
-                            ?>
-                                <div class="event-card">
-                                    <div id="map-<?php echo $event['eventID']; ?>" class="event-map"></div>
-                                    <div class="event-details">
-                                        <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
-                                        <p><?php echo htmlspecialchars("$eventDate at $eventTime"); ?></p>
-                                        <p><?php echo htmlspecialchars($event['courtName']); ?></p>
-                                        <p><?php echo htmlspecialchars($event['fullAddress']); ?></p>
-                                        <button class="rsvp-button">RSVP</button>
-                                    </div>
+                            <div class="event-card">
+                                <!-- Replace the image with a map container -->
+                                <div id="map-<?php echo $event['eventID']; ?>" class="event-map"></div>
+                                <div class="event-details">
+                                    <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
+                                    <p><?php echo htmlspecialchars("$eventDate at $eventTime"); ?></p>
+                                    <p><?php echo htmlspecialchars($event['courtName']); ?></p>
+                                    <p><?php echo htmlspecialchars($event['fullAddress']); ?></p>
+                                    <button class="rsvp-button">RSVP</button>
                                 </div>
-                            <?php endforeach; ?>
-                        </div>
+                            </div>
+                        <?php endforeach; ?>
                     </div>
 
                     <!-- Progress Bar -->
                     <div class="carousel-progress">
-                        <?php for ($i = 0; $i < count($carouselEvents); $i++): ?>
-                            <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>" data-index="<?php echo $i; ?>"></div>
+                        <?php for ($i = 0; $i < count($events); $i++): ?>
+                            <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>" onclick="goToEvent(<?php echo $i; ?>)"></div>
                         <?php endfor; ?>
                     </div>
+
                     <!-- See More Button -->
                     <a href="events.php" class="see-more-button">See More Events</a>
                 </div>
@@ -279,57 +263,6 @@ if (!$con) {
     </footer>
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-            // Fetch events from PHP for the calendar
-            var calendarEvents = <?php echo json_encode($calendarEvents); ?>;
-
-            // Format events for FullCalendar
-            var formattedEvents = calendarEvents.map(function(event) {
-                return {
-                    title: event.eventName,
-                    start: event.eventDate + 'T' + event.eventTime, // Combine date and time
-                    extendedProps: {
-                        description: event.courtName + ' - ' + event.fullAddress,
-                        url: '#' // Redirect to event page (replace with actual URL later)
-                    }
-                };
-            });
-
-            // Initialize FullCalendar
-            var calendarEl = document.getElementById('calendar');
-            var calendar = new FullCalendar.Calendar(calendarEl, {
-                initialView: 'dayGridMonth', // Monthly view (can switch to 'timeGridWeek' for weekly)
-                headerToolbar: {
-                    left: 'prev,next today',
-                    center: 'title',
-                    right: 'dayGridMonth,timeGridWeek' // Allow switching between monthly and weekly views
-                },
-                events: formattedEvents,
-                eventClick: function(info) {
-                    // Redirect to event page when clicked
-                    window.location.href = info.event.extendedProps.url;
-                },
-                eventMouseEnter: function(info) {
-                    // Show tooltip on hover
-                    var tooltip = document.createElement('div');
-                    tooltip.className = 'event-tooltip';
-                    tooltip.innerHTML = `<strong>${info.event.title}</strong><br>${info.event.extendedProps.description}`;
-                    document.body.appendChild(tooltip);
-
-                    var rect = info.el.getBoundingClientRect();
-                    tooltip.style.position = 'absolute';
-                    tooltip.style.top = rect.top + window.scrollY - tooltip.offsetHeight - 10 + 'px';
-                    tooltip.style.left = rect.left + window.scrollX + 'px';
-
-                    info.el.addEventListener('mouseleave', function() {
-                        tooltip.remove();
-                    });
-                }
-            });
-
-            calendar.render();
-        });
-
-        document.addEventListener("DOMContentLoaded", function() {
             // Define a custom icon for the map markers
             var customIcon = L.icon({
                 iconUrl: "Images/Icons/basketballPingIcon.svg",
@@ -384,23 +317,11 @@ if (!$con) {
             showEvent(currentEventIndex);
         }
 
-        // Define the goToEvent function
         function goToEvent(index) {
             currentEventIndex = index;
             showEvent(currentEventIndex);
         }
 
-        // Add event listeners for progress dots
-        document.addEventListener("DOMContentLoaded", function() {
-            const progressDots = document.querySelectorAll('.progress-dot');
-            progressDots.forEach((dot, index) => {
-                dot.addEventListener('click', () => {
-                    stopAutoSlide();
-                    goToEvent(index);
-                    startAutoSlide();
-                });
-            });
-        });
         // Auto-cycle every 5 seconds
         function startAutoSlide() {
             autoSlideInterval = setInterval(nextEvent, 5000); // 5 seconds
@@ -423,9 +344,6 @@ if (!$con) {
                 startAutoSlide();
             });
         });
-
-
-
         document.addEventListener("DOMContentLoaded", function() {
             const hamburger = document.querySelector(".hamburger");
             const navLinks = document.getElementById("nav-links");
