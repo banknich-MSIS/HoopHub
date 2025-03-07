@@ -97,9 +97,9 @@ mysqli_stmt_close($stmt);
     <style>
         .game-logs {
             max-height: 400px;
-            max-width: 800px;
+            max-width: 600px;
             overflow-y: auto;
-            border: 1px solid ##AA3509;
+            border: 1.5px solid ##AA3509;
             padding: 10px;
             margin-top: 20px;
         }
@@ -108,7 +108,7 @@ mysqli_stmt_close($stmt);
             border-collapse: collapse;
         }
         .game-logs th, .game-logs td {
-            border: 1px solid ##AA3509;
+            border: 1.5px solid ##AA3509;
             padding: 8px;
             text-align: left;
         }
