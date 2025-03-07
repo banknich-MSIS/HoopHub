@@ -134,7 +134,7 @@ if (!$con) {
                     <!-- Progress Bar -->
                     <div class="carousel-progress">
                         <?php for ($i = 0; $i < count($carouselEvents); $i++): ?>
-                            <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>" onclick="goToEvent(<?php echo $i; ?>)"></div>
+                            <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>" data-index="<?php echo $i; ?>"></div>
                         <?php endfor; ?>
                     </div>
                     <!-- See More Button -->
@@ -384,11 +384,23 @@ if (!$con) {
             showEvent(currentEventIndex);
         }
 
+        // Define the goToEvent function
         function goToEvent(index) {
             currentEventIndex = index;
             showEvent(currentEventIndex);
         }
 
+        // Add event listeners for progress dots
+        document.addEventListener("DOMContentLoaded", function() {
+            const progressDots = document.querySelectorAll('.progress-dot');
+            progressDots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    stopAutoSlide();
+                    goToEvent(index);
+                    startAutoSlide();
+                });
+            });
+        });
         // Auto-cycle every 5 seconds
         function startAutoSlide() {
             autoSlideInterval = setInterval(nextEvent, 5000); // 5 seconds
