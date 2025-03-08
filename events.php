@@ -22,6 +22,9 @@ if (!$con) {
     <link rel="icon" type="image/x-icon" href="Images/Icons/hoopHubBallLogo.svg">
     <link rel="apple-touch-icon" href="Images\Icons\HoopHubBallIphoneIcon.png">
     <link href="styles2.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
 </head>
 
 <body>
@@ -78,6 +81,7 @@ if (!$con) {
                     <option value="Tournament">Tournament</option>
                 </select>
                 <input type="text" id="event-search" placeholder="Search events..." />
+                <input type="text" id="location-search" placeholder="Enter Zip Code..." />
                 <button type="submit">Apply Filter</button>
             </form>
         </section>
@@ -134,7 +138,7 @@ if (!$con) {
 
             foreach ($events as $event):
             ?>
-                <div class="event-card-page">
+                <div class="event-card-page" data-lat="<?php echo $event['latitude']; ?>" data-lng="<?php echo $event['longitude']; ?>">
                     <div class="event-header">
                         <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
                         <p class="event-type"><?php echo htmlspecialchars($event['eventType']); ?></p>
@@ -192,6 +196,72 @@ if (!$con) {
     </footer>
 
     <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const map = L.map('map').setView([39.8283, -98.5795], 4); // Default view (center of the US)
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+
+            const geocoder = L.Control.Geocoder.nominatim();
+
+            async function getCoordinates(zipCode) {
+                return new Promise((resolve, reject) => {
+                    geocoder.geocode(zipCode, (results) => {
+                        if (results.length > 0) {
+                            resolve(results[0].center); // { lat, lng }
+                        } else {
+                            reject(new Error('Invalid zip code.'));
+                        }
+                    });
+                });
+            }
+
+            function haversineDistance(lat1, lon1, lat2, lon2) {
+                const toRadians = (degrees) => degrees * (Math.PI / 180);
+                const R = 3958.8; // Radius of the Earth in miles
+                const dLat = toRadians(lat2 - lat1);
+                const dLon = toRadians(lon2 - lon1);
+                const a =
+                    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                    Math.cos(toRadians(lat1)) * Math.cos(toRadians(lat2)) *
+                    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+                const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+                return R * c; // Distance in miles
+            }
+
+            async function filterEventsByLocation(zipCode, radius) {
+                try {
+                    const userLocation = await getCoordinates(zipCode);
+                    const eventCards = document.querySelectorAll('.event-card-page');
+
+                    eventCards.forEach(card => {
+                        const eventLat = parseFloat(card.dataset.lat);
+                        const eventLng = parseFloat(card.dataset.lng);
+                        const distance = haversineDistance(userLocation.lat, userLocation.lng, eventLat, eventLng);
+
+                        if (distance <= radius) {
+                            card.style.display = 'block'; // Show event within radius
+                        } else {
+                            card.style.display = 'none'; // Hide event outside radius
+                        }
+                    });
+                } catch (error) {
+                    alert(error.message); // Show error if zip code is invalid
+                }
+            }
+
+            document.getElementById('event-filter-form').addEventListener('submit', async function(e) {
+                e.preventDefault(); // Prevent form submission
+
+                const zipCode = document.getElementById('location-search').value;
+                const radius = parseFloat(document.getElementById('radius').value);
+
+                if (zipCode) {
+                    await filterEventsByLocation(zipCode, radius);
+                }
+            });
+        });
+
         document.getElementById('event-filter-form').addEventListener('submit', function(e) {
             e.preventDefault(); // Prevent form submission
             const eventType = document.getElementById('event-type').value;
