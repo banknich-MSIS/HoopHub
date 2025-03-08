@@ -79,7 +79,7 @@ mysqli_close($con);
     <title>Hoop Hub - Search</title>
     <link rel="icon" type="image/x-icon" href="Images\Icons\hoopHubBallLogo.svg">
     <link rel="apple-touch-icon" href="Images\Icons\HoopHubBallIphoneIcon.png">
-    <link href="styles2.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
 </head>
 
 <body>

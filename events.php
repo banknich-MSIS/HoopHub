@@ -21,7 +21,7 @@ if (!$con) {
     <title>Home</title>
     <link rel="icon" type="image/x-icon" href="Images/Icons/hoopHubBallLogo.svg">
     <link rel="apple-touch-icon" href="Images\Icons\HoopHubBallIphoneIcon.png">
-    <link href="styles2.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
     <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
