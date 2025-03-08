@@ -834,9 +834,19 @@ section.user-results-display {
   text-decoration: none;
 }
 
+.username-search {
+  color: var(--text-light);
+  text-decoration: none;
+}
+
+.user-type-search {
+  color: var(--text-light);
+  text-decoration: none;
+}
+
 .user-card {
   width: auto;
-  height: 120pxpx;
+  height: 120px;
   transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out,
     background-color 0.3s ease-in-out; /* Smooth transitions */
   display: flex;
