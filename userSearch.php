@@ -293,7 +293,6 @@ mysqli_close($con);
     </footer>
 
     <script>
-        // Live Search Functionality 
         document.addEventListener("DOMContentLoaded", function() {
             const searchInput = document.getElementById("searchInput");
             const liveSearchResults = document.getElementById("live-search-results");
@@ -328,7 +327,6 @@ mysqli_close($con);
                 }
             });
         });
-
         document.addEventListener("DOMContentLoaded", function() {
             const friendRequestForms = document.querySelectorAll(".user-search-request form");
 
