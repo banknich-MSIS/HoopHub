@@ -823,13 +823,24 @@ nav ul li a img {
 
 /*////////////////////////////////// USER SEARCH PAGE /////////////////////////////////////////*/
 
+section.user-results-display {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-info-search {
+  text-align: left;
+  color: var(--text-light);
+  text-decoration: none;
+}
+
 .user-card {
   width: auto;
-  height: 200px;
+  height: 120pxpx;
   transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out,
     background-color 0.3s ease-in-out; /* Smooth transitions */
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   border: 1.5px solid var(--accent-color);
   border-radius: 8px;
   overflow: hidden;

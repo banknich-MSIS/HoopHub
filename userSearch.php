@@ -173,28 +173,29 @@ mysqli_close($con);
             <?php if (!empty($results)): ?>
                 <!-- Loop through each search result and display the user -->
                 <?php foreach ($results as $user): ?>
-                    <div class="user-card">
-                        <!-- Display user's profile picture -->
-                        <img src="<?php echo htmlspecialchars($user["profilePicture"]); ?>" alt="Profile" class="profile-pic">
-                        <div class="user-info">
-                            <!-- Makes the username clickable so it goes to their profile! (viewProfile.php) -->
-                            <p class="username">
-                                <a href="viewProfile.php?userID=<?php echo $user["userID"]; ?>">
+                    <a href="viewProfile.php?userID=<?php echo $user["userID"]; ?>">
+                        <div class="user-card">
+                            <!-- Display user's profile picture -->
+                            <img src="<?php echo htmlspecialchars($user["profilePicture"]); ?>" alt="Profile" class="profile-pic">
+                            <div class="user-info-search">
+                                <!-- Makes the username clickable so it goes to their profile! (viewProfile.php) -->
+                                <p class="username">
                                     <?php echo htmlspecialchars($user["userName"]); ?>
-                                </a>
-                            </p>
-                            <!-- Display user type (Player or Trainer) -->
-                            <p class="user-type">
-                                <?php
-                                if ($user["userTypeID"] == 1) {
-                                    echo "Player";
-                                } elseif ($user["userTypeID"] == 2) {
-                                    echo "Trainer - " . (!empty($user["specialty"]) ? htmlspecialchars($user["specialty"]) : "No Specialty Listed");
-                                }
-                                ?>
-                            </p>
+
+                                </p>
+                                <!-- Display user type (Player or Trainer) -->
+                                <p class="user-type">
+                                    <?php
+                                    if ($user["userTypeID"] == 1) {
+                                        echo "Player";
+                                    } elseif ($user["userTypeID"] == 2) {
+                                        echo "Trainer - " . (!empty($user["specialty"]) ? htmlspecialchars($user["specialty"]) : "No Specialty Listed");
+                                    }
+                                    ?>
+                                </p>
+                            </div>
                         </div>
-                    </div>
+                    </a>
                 <?php endforeach; ?>
             <?php else: ?>
                 <p>No users found.</p>
