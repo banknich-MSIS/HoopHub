@@ -193,6 +193,9 @@ mysqli_close($con);
                                     ?>
                                 </h3>
                             </div>
+                            <div class="user-search-request">
+
+                            </div>
                         </div>
                     </a>
                 <?php endforeach; ?>

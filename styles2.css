@@ -843,7 +843,6 @@ section.user-results-display {
 .user-info-search {
   text-align: left;
   color: var(--text-light);
-  text-decoration: none;
 }
 
 .user-result-link {
@@ -856,7 +855,6 @@ section.user-results-display {
 
 .user-type-search {
   color: var(--text-light);
-  text-decoration: none;
 }
 
 .user-card {
@@ -895,7 +893,7 @@ section.user-results-display {
 }
 
 .filters {
-  width: 35%;
+  width: 90%;
   padding: 2%;
   background-color: var(--primary-color);
   color: var(--text-light);
@@ -984,10 +982,17 @@ section.user-results-display {
 
 .specialty-checkboxes {
   margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); /* 6 columns for the second row */
+  gap: 10px; /* Space between items */
   padding: 10px;
   background-color: #6b2a67;
   border-radius: 8px;
   border: 1.5px solid var(--accent-color);
+}
+
+.specialty-checkboxes label:first-child {
+  grid-column: 1 / -1; /* Make the first label span all 6 columns */
 }
 
 .trainer-only-label {
@@ -997,13 +1002,6 @@ section.user-results-display {
   text-transform: uppercase;
   margin-bottom: 5px;
   text-align: center;
-}
-
-.specialty-checkboxes label {
-  display: block;
-  color: var(--text-light);
-  font-size: 0.875rem; /* Changed from 14px to rem for responsiveness */
-  margin-left: 10px;
 }
 
 /* Media Queries for User Search */
@@ -1422,6 +1420,7 @@ input:focus {
 
 .filter-bar form {
   display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 1rem;
 }
