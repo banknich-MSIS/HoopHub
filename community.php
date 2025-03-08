@@ -388,8 +388,10 @@ $zipCode = $_GET['zipCode'] ?? '';
                     start: event.eventDate + 'T' + event.eventTime, // Combine date and time
                     extendedProps: {
                         description: event.courtName + ' - ' + event.fullAddress,
-                        url: '#' // Redirect to event page (replace with actual URL later)
-                    }
+                        url: '#', // Redirect to event page (replace with actual URL later)
+                        eventType: event.eventType // Add event type
+                    },
+                    className: 'fc-event-' + event.eventType.toLowerCase() // Add class for event type
                 };
             });
 
@@ -406,6 +408,10 @@ $zipCode = $_GET['zipCode'] ?? '';
                 eventClick: function(info) {
                     // Redirect to event page when clicked
                     window.location.href = info.event.extendedProps.url;
+                },
+                eventDidMount: function(info) {
+                    // Add event type as a data attribute for CSS styling
+                    info.el.setAttribute('data-event-type', info.event.extendedProps.eventType);
                 },
                 eventMouseEnter: function(info) {
                     // Show tooltip on hover
