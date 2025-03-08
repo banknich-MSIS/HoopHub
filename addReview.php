@@ -78,6 +78,7 @@ echo "<pre>Type: $type, Entity ID: $entityID</pre>";
                 </li>
                 <li><a href="courtSearch.php">Find Courts</a></li>
                 <li><a href="community.php">Community</a></li>
+                <li><a href="events.php">Events</a></li>
                 <li><a href="userSearch.php">User Search</a></li>
                 <li><a href="gameInvite.php">Game Invite</a></li>
                 <li><a href="friendsList.php">Friends List</a></li>

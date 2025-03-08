@@ -87,6 +87,7 @@ mysqli_stmt_close($stmt);
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -99,33 +100,41 @@ mysqli_stmt_close($stmt);
             max-width: 800px;
             margin-top: 20px;
         }
+
         .game-logs-container h2 {
             color: var(--primary-color);
             border-bottom: 2px solid var(--accent-color);
             padding-bottom: 5px;
             margin-bottom: 10px;
         }
+
         .game-logs {
             max-height: 400px;
             overflow-y: auto;
             border: 1px solid #ccc;
             padding: 10px;
         }
+
         .game-logs table {
             width: 100%;
             border-collapse: collapse;
         }
-        .game-logs th, .game-logs td {
+
+        .game-logs th,
+        .game-logs td {
             border: 1px solid #ccc;
             padding: 8px;
             text-align: left;
-            white-space: nowrap; /* Prevents text from wrapping */
+            white-space: nowrap;
+            /* Prevents text from wrapping */
         }
+
         .game-logs th {
-            background-color: #FFB481; 
+            background-color: #FFB481;
         }
     </style>
 </head>
+
 <body>
     <header>
         <nav>
@@ -153,6 +162,7 @@ mysqli_stmt_close($stmt);
                 </li>
                 <li><a href="courtSearch.php">Find Courts</a></li>
                 <li><a href="community.php">Community</a></li>
+                <li><a href="events.php">Events</a></li>
                 <li><a href="userSearch.php">User Search</a></li>
                 <li><a href="gameInvite.php">Game Invite</a></li>
                 <li><a href="friendsList.php">Friends List</a></li>
@@ -258,23 +268,23 @@ mysqli_stmt_close($stmt);
                             </thead>
                             <tbody>
                                 <?php while ($log = mysqli_fetch_assoc($gameLogs)): ?>
-                                <tr>
-                                    <td><?php echo htmlspecialchars($log['statDate']); ?></td>
-                                    <td><?php echo htmlspecialchars($log['gameType']); ?></td>
-                                    <td><?php echo htmlspecialchars($log['points']); ?></td>
-                                    <td><?php echo htmlspecialchars($log['rebounds']); ?></td>
-                                    <td><?php echo htmlspecialchars($log['assists']); ?></td>
-                                    <td><?php echo htmlspecialchars($log['steals']); ?></td>
-                                    <td><?php echo htmlspecialchars($log['blocks']); ?></td>
-                                    <td><?php echo htmlspecialchars($log['turnovers']); ?></td>
-                                    <td><?php echo htmlspecialchars($log['minutesPlayed']); ?></td>
-                                    <td><?php echo htmlspecialchars($log['fieldGoalAttempts']); ?></td>
-                                    <td><?php echo htmlspecialchars($log['fieldGoalsMade']); ?></td>
-                                    <td><?php echo htmlspecialchars($log['threePointAttempts']); ?></td>
-                                    <td><?php echo htmlspecialchars($log['threePointsMade']); ?></td>
-                                    <td><?php echo htmlspecialchars($log['freeThrowAttempts']); ?></td>
-                                    <td><?php echo htmlspecialchars($log['freeThrowsMade']); ?></td>
-                                </tr>
+                                    <tr>
+                                        <td><?php echo htmlspecialchars($log['statDate']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['gameType']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['points']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['rebounds']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['assists']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['steals']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['blocks']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['turnovers']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['minutesPlayed']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['fieldGoalAttempts']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['fieldGoalsMade']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['threePointAttempts']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['threePointsMade']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['freeThrowAttempts']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['freeThrowsMade']); ?></td>
+                                    </tr>
                                 <?php endwhile; ?>
                             </tbody>
                         </table>
@@ -293,7 +303,7 @@ mysqli_stmt_close($stmt);
                     <li><a href="#">Careers</a></li>
                     <li><a href="#">Partnerships</a></li>
                 </ul>
-           3>Social</h3>
+                3>Social</h3>
                 <ul>
                     <li><a href="#">Twitter</a></li>
                     <li><a href="#">Facebook</a></li>
@@ -369,5 +379,6 @@ mysqli_stmt_close($stmt);
         });
     </script>
 </body>
+
 </html>
 <?php mysqli_close($con); ?>
