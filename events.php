@@ -70,6 +70,7 @@ if (!$con) {
         </nav>
     </header>
     <main class="events-main-content">
+        <div id="map" style="display: none;"></div>
         <!-- Filter Bar -->
         <section class="filter-bar">
             <form id="event-filter-form">
