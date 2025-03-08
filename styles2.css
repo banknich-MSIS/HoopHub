@@ -1836,6 +1836,7 @@ input:focus {
   border-radius: 4px;
   font-size: 4vw; /* Responsive font size */
 }
+
 .rsvp-button {
   position: absolute;
   right: 20px;
@@ -1843,18 +1844,17 @@ input:focus {
   background-color: var(--text-primary);
   color: var(--text-light);
   border: none;
-  padding: 2% 5%;
+  padding: 8px 16px;
   border-radius: 8px;
   cursor: pointer;
   font-weight: bold;
   font-size: 1.5vw; /* Responsive font size */
+  transition: background-color 0.3s, color 0.3s;
 }
 
 .rsvp-button:hover {
   background-color: var(--secondary-color);
   color: var(--text-primary);
-  font-weight: bold;
-  transition: background-color 0.3s;
 }
 
 /* Trainers Section */

@@ -195,7 +195,7 @@ if (!$con) {
         document.getElementById('event-filter-form').addEventListener('submit', function(e) {
             e.preventDefault(); // Prevent form submission
             const eventType = document.getElementById('event-type').value;
-            window.location.href = `home.php?event-type=${eventType}`; // Reload the page with the filter applied
+            window.location.href = `events.php?event-type=${eventType}`; // Reload the page with the filter applied
         });
 
         document.addEventListener("DOMContentLoaded", function() {
