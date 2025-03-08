@@ -80,8 +80,91 @@ $courtID = $_SESSION['court_of_the_week'];
         </nav>
     </header>
     <main class="events-main-content">
+        <!-- Filter Bar -->
+        <section class="filter-bar">
+            <form id="event-filter-form">
+                <label for="event-type">Filter by Event Type:</label>
+                <select id="event-type" name="event-type">
+                    <option value="">All</option>
+                    <option value="Game">Game</option>
+                    <option value="Practice">Practice</option>
+                    <option value="Tournament">Tournament</option>
+                </select>
+                <button type="submit">Apply Filter</button>
+            </form>
+        </section>
 
+        <!-- Events Display -->
+        <section class="events-display">
+            <?php
+            // Fetch events
+            $eventsQuery = "
+            SELECT 
+                e.eventID,
+                e.eventName,
+                e.eventDate,
+                e.eventTime,
+                e.eventType,
+                e.eventDescription,
+                l.locationID,
+                l.accessType,
+                l.latitude,
+                l.longitude,
+                a.addressID,
+                a.addressType,
+                a.state,
+                a.zip,
+                a.city,
+                a.street,
+                u.userID,
+                u.userName,
+                u.firstName,
+                u.lastName,
+                u.email,
+                u.phoneNumber,
+                er.registrationDate
+            FROM 
+                Event e
+            JOIN 
+                Location l ON e.locationID = l.locationID
+            JOIN 
+                Address a ON l.addressID = a.addressID
+            LEFT JOIN 
+                EventRegistration er ON e.eventID = er.eventID
+            LEFT JOIN 
+                User u ON er.userID = u.userID
+        ";
+
+            // Apply filters if any are selected
+            if (isset($_GET['event-type']) && !empty($_GET['event-type'])) {
+                $eventType = mysqli_real_escape_string($con, $_GET['event-type']);
+                $eventsQuery .= " WHERE e.eventType = '$eventType'";
+            }
+
+            $eventsResult = mysqli_query($con, $eventsQuery);
+            $events = mysqli_fetch_all($eventsResult, MYSQLI_ASSOC);
+
+            foreach ($events as $event):
+            ?>
+                <div class="event-card">
+                    <div class="event-header">
+                        <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
+                        <p class="event-type"><?php echo htmlspecialchars($event['eventType']); ?></p>
+                    </div>
+                    <div class="event-details">
+                        <p><strong>Date:</strong> <?php echo htmlspecialchars($event['eventDate']); ?></p>
+                        <p><strong>Time:</strong> <?php echo htmlspecialchars($event['eventTime']); ?></p>
+                        <p><strong>Location:</strong> <?php echo htmlspecialchars($event['street'] . ', ' . $event['city'] . ', ' . $event['state'] . ' ' . $event['zip']); ?></p>
+                        <p><strong>Description:</strong> <?php echo htmlspecialchars($event['eventDescription']); ?></p>
+                    </div>
+                    <div class="event-footer">
+                        <button class="rsvp-button">RSVP</button>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </section>
     </main>
+
     <footer>
         <div class="banner"></div>
         <div class="footer-content">
@@ -121,7 +204,14 @@ $courtID = $_SESSION['court_of_the_week'];
             <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
         </div>
     </footer>
+
     <script>
+        document.getElementById('event-filter-form').addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent form submission
+            const eventType = document.getElementById('event-type').value;
+            window.location.href = `home.php?event-type=${eventType}`; // Reload the page with the filter applied
+        });
+
         document.addEventListener("DOMContentLoaded", function() {
             const hamburger = document.querySelector(".hamburger");
             const navLinks = document.getElementById("nav-links");
