@@ -1541,6 +1541,7 @@ input:focus {
 
 .event-details-page {
   height: 40%; /* Banner takes up 40% of the card */
+  width: 80%;
   padding: 3%;
   padding-top: 1%;
   display: flex;
