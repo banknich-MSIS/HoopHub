@@ -77,6 +77,7 @@ if (!$con) {
                     <option value="Practice">Practice</option>
                     <option value="Tournament">Tournament</option>
                 </select>
+                <input type="text" id="event-search" placeholder="Search events..." />
                 <button type="submit">Apply Filter</button>
             </form>
         </section>
@@ -140,7 +141,7 @@ if (!$con) {
                     </div>
                     <div class="event-details-page">
                         <p><strong>Date:</strong> <?php echo htmlspecialchars($event['eventDate']); ?></p>
-                        <p><strong>Time:</strong> <?php echo htmlspecialchars($event['eventTime']); ?></p>
+                        <p><strong>Time:</strong> <?php echo date("h:i A", strtotime($event['eventTime'])); ?></p>
                         <p><strong>Location:</strong> <?php echo htmlspecialchars($event['street'] . ', ' . $event['city'] . ', ' . $event['state'] . ' ' . $event['zip']); ?></p>
                         <p><strong>Description:</strong> <?php echo htmlspecialchars($event['eventDescription']); ?></p>
                     </div>
@@ -200,6 +201,22 @@ if (!$con) {
         });
 
         document.addEventListener("DOMContentLoaded", function() {
+            const eventSearch = document.getElementById("event-search");
+            const eventCards = document.querySelectorAll(".event-card-page");
+
+            eventSearch.addEventListener("input", function() {
+                const searchTerm = eventSearch.value.toLowerCase();
+
+                eventCards.forEach(card => {
+                    const cardText = card.textContent.toLowerCase();
+                    if (cardText.includes(searchTerm)) {
+                        card.style.display = "block"; // Show matching cards
+                    } else {
+                        card.style.display = "none"; // Hide non-matching cards
+                    }
+                });
+            });
+
             const hamburger = document.querySelector(".hamburger");
             const navLinks = document.getElementById("nav-links");
             const overlay = document.getElementById("overlay");
