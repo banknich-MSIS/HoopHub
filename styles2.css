@@ -880,18 +880,6 @@ section.user-results-display {
   ); /* Change background color on hover */
 }
 
-.search-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 10%; /* Changed from 200px to percentage for responsiveness */
-  margin: 2%;
-  padding: 1rem;
-  background-color: var(--secondary-color);
-  border: 1.5px solid var(--accent-color);
-  border-radius: 10px;
-}
-
 .filters {
   width: 90%;
   padding: 2%;
@@ -1008,11 +996,6 @@ section.user-results-display {
 
 /* Media Queries for User Search */
 @media (max-width: 768px) {
-  .search-wrapper {
-    flex-direction: column; /* Stack filters and results vertically on smaller screens */
-    gap: 20px;
-  }
-
   .filters,
   .results {
     width: 90%;

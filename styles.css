@@ -1,1788 +1,1770 @@
-
 /*////////////////////////////////// COLOR KEY /////////////////////////////////////////*/
 
 :root {
-    /* Primary Colors */
-    --primary-color: #551144;       /* Dark Purple - Used for footer, buttons, etc. */
-    --secondary-color: #F0D57D;     /* Light Yellow - Used for banners, highlights, etc. */
-    --accent-color: #AA3509;        /* Dark Orange - Used for text, borders, etc. */
-    --accent-color2:#FFB481; 
-    --background-color: #FFF0BF;    /* Light Beige - Used for background, containers, etc. */
+  /* Primary Colors */
+  --primary-color: #551144; /* Dark Purple - Used for footer, buttons, etc. */
+  --secondary-color: #f0d57d; /* Light Yellow - Used for banners, highlights, etc. */
+  --accent-color: #aa3509; /* Dark Orange - Used for text, borders, etc. */
+  --accent-color2: #ffb481;
+  --background-color: #fff0bf; /* Light Beige - Used for background, containers, etc. */
 
-    /* Additional Colors */
-    --button-hover-color: #6A1E4B;  /* Darker Purple - Used for button hover states */
+  /* Additional Colors */
+  --button-hover-color: #6a1e4b; /* Darker Purple - Used for button hover states */
 }
 
-
-
-.main-content{
-    flex:1;
-
+.main-content {
+  flex: 1;
 }
-
 
 /*////////////////////////////////// FOOTER /////////////////////////////////////////*/
 
 .banner {
-    height: 20px; /* Adjust the height as needed */
-    background-color: var(--secondary-color); 
-    width: 100%;
+  height: 20px; /* Adjust the height as needed */
+  background-color: var(--secondary-color);
+  width: 100%;
 }
 
 footer {
-    padding: 10px;
-    background-image: url(Images/hardwoodFooter.png);
-    background-size: contain;
-    color: #000000;
-    flex-shrink: 0;
+  padding: 10px;
+  background-image: url(Images/hardwoodFooter.png);
+  background-size: contain;
+  color: #000000;
+  flex-shrink: 0;
 }
 
 .footer-content {
-    display: flex;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    margin-left: 80px;
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-left: 80px;
 }
 
 .footer-column {
-    flex: 1;
-    min-width: 100px;
-    max-width: 200px;
-    margin: 10px 20px 10px 0;
+  flex: 1;
+  min-width: 100px;
+  max-width: 200px;
+  margin: 10px 20px 10px 0;
 }
 
 .footer-column h3 {
-    margin-bottom: 15px;
-    font-size: 20px;
+  margin-bottom: 15px;
+  font-size: 20px;
 }
 
 .footer-column ul {
-    list-style: none;
-    padding: 0;
+  list-style: none;
+  padding: 0;
 }
 
 .footer-column ul li {
-    margin-bottom: 10px;
+  margin-bottom: 10px;
 }
 
 .footer-column ul li a {
-    color: #4A484C;
-    text-decoration: none;
+  color: #4a484c;
+  text-decoration: none;
 }
 
 .footer-column ul li a:hover {
-    text-decoration: underline;
+  text-decoration: underline;
 }
 
 .footer-bottom {
-    text-align: center;
+  text-align: center;
 }
-
 
 /*////////////////////////////////// LANDING PAGE /////////////////////////////////////////*/
 
-.landing-logo{
-    position:absolute;
-    left: 20px;
-    top: 20px;
+.landing-logo {
+  position: absolute;
+  left: 20px;
+  top: 20px;
 }
 
-.landing-logo img{
-    width:40px;
-    height: 40px;
+.landing-logo img {
+  width: 40px;
+  height: 40px;
 }
 /*////////////////////////////////// HOME PAGE - TASK SUGGESTION SECTION /////////////////////////////////////////*/
 
 .taskSuggestions {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 80px;
-    padding-bottom: 200px;
-    padding-top: 200px;
-    margin-top: 20px;
-    margin-bottom: 20px;
-    background-color: var(--accent-color2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 80px;
+  padding-bottom: 200px;
+  padding-top: 200px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  background-color: var(--accent-color2);
 }
 
 .task-item {
-    text-align: center;
-    width: 30%;
+  text-align: center;
+  width: 30%;
 }
 
 .task-icon {
-    width: 250px;
-    height: 250px;
-    margin-bottom: 10px;
+  width: 250px;
+  height: 250px;
+  margin-bottom: 10px;
 }
 
 .taskSuggBtn {
-    background-color: var(--primary-color);
-    font-size: 24px;
-    margin-top:45px;
-    color: var(--background-color);
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    width: 100%;
-    box-sizing: border-box;
+  background-color: var(--primary-color);
+  font-size: 24px;
+  margin-top: 45px;
+  color: var(--background-color);
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .taskSuggBtn:hover {
-    background-color: var(--button-hover-color);
+  background-color: var(--button-hover-color);
 }
-
 
 /*////////////////////////////////// NAVBAR STYLING /////////////////////////////////////////*/
 
-body, html {
-    height: 100%;
-    font-family: Arial, sans-serif;
-    margin-top: 100px;
-    padding: 0;
-    background-color: var(--background-color); /* Updated background color */
-    flex-direction: column;
+body,
+html {
+  height: 100%;
+  font-family: Arial, sans-serif;
+  margin-top: 100px;
+  padding: 0;
+  background-color: var(--background-color); /* Updated background color */
+  flex-direction: column;
 }
 
 header {
-    background-color: var(--secondary-color); 
-    color: var(--background-color);
-    text-align: center;
-    position: absolute;
-    top: 0;
-    width: 100%;
+  background-color: var(--secondary-color);
+  color: var(--background-color);
+  text-align: center;
+  position: absolute;
+  top: 0;
+  width: 100%;
 }
 
-.hoopHubBtn{
-    position: absolute;
-    top: 20px;
-    left: 20px;
+.hoopHubBtn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
 }
 
-.userAccountBtn{
-    position:absolute;
-    top:20px;
-    right:20px;
+.userAccountBtn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
 }
 
-.userAccountBtn li{
-    margin-right:0px;
+.userAccountBtn li {
+  margin-right: 0px;
 }
 
 nav ul {
-    list-style: none;
-    padding: 5px;
-    display: flex;
-    justify-content: center;
-    background-color: var(--secondary-color); /* Updated background color */
+  list-style: none;
+  padding: 5px;
+  display: flex;
+  justify-content: center;
+  background-color: var(--secondary-color); /* Updated background color */
 }
 
 .home-page {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem;
 }
 
 .home-page img {
-    max-width: 45%;
-    border-radius: 10px;
+  max-width: 45%;
+  border-radius: 10px;
 }
 
 .home-page h2 {
-    max-width: 45%;
-    margin-left: 2rem;
+  max-width: 45%;
+  margin-left: 2rem;
 }
 
 nav ul li {
-    margin-right: 70px;
+  margin-right: 70px;
 }
 
 nav ul li a {
-    color: var(--accent-color); /* Updated text color */
-    font-size: 22px;
-    font-weight:bold;
-    width: auto;
-    height: auto;
+  color: var(--accent-color); /* Updated text color */
+  font-size: 22px;
+  font-weight: bold;
+  width: auto;
+  height: auto;
 }
 
 nav ul li a img {
-    width: 40px;
-    height: 40px;
+  width: 40px;
+  height: 40px;
 }
 
 /* Media query to adjust the font size on narrower screens */
 @media (max-width: 1200px) {
-    nav ul li a {
-        font-size: 16px; /* Reduce text size for smaller screens */
-    }
-    nav ul li a img{
-        width: 40px;
-    }
+  nav ul li a {
+    font-size: 16px; /* Reduce text size for smaller screens */
+  }
+  nav ul li a img {
+    width: 40px;
+  }
 }
 
 @media (max-width: 600px) {
-    nav ul li a {
-        font-size: 12px; /* Further reduce text size for very narrow screens */
-    }
-    nav ul li a img{
-        width: 30px;
-    }
+  nav ul li a {
+    font-size: 12px; /* Further reduce text size for very narrow screens */
+  }
+  nav ul li a img {
+    width: 30px;
+  }
 }
 
 button {
-    color: #000000;
-    text-decoration: none;
-    padding: 0.5rem 1rem;
-    background-color: var(--secondary-color); /* Updated background color */
-    border-radius: 0px;
-    width: 4%;
-    height: auto;
-    transition: background-color 0.3s;
+  color: #000000;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  background-color: var(--secondary-color); /* Updated background color */
+  border-radius: 0px;
+  width: 4%;
+  height: auto;
+  transition: background-color 0.3s;
 }
 
 .button-container {
-    text-align: center;
-    margin-top: 20px;
+  text-align: center;
+  margin-top: 20px;
 }
 
 .add-court-btn {
-    width: 200px;
-    padding: 10px 20px;
-    font-size: 16px;
-    background-color: #ff6600;
-    color: white;
-    border: none;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+  width: 200px;
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #ff6600;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
 }
 
 .add-court-btn:hover {
-    background-color: #e65c00;
+  background-color: #e65c00;
 }
 
 .add-court-text {
-    margin-top: 10px;
-    font-size: 14px;
-    color: #333;
+  margin-top: 10px;
+  font-size: 14px;
+  color: #333;
 }
 
-h1, h2 {
-    color: var(--accent-color); /* Updated text color */
-    text-align: center; /* Centered headings */
+h1,
+h2 {
+  color: var(--accent-color); /* Updated text color */
+  text-align: center; /* Centered headings */
 }
 
 .team-profiles {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-around;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
 }
 
 .profile {
-    margin: 1rem;
-    padding: 1rem;
-    background-color: #fff;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    text-align: center;
-    flex: 1 1 300px;
-    max-width: 300px;
+  margin: 1rem;
+  padding: 1rem;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  text-align: center;
+  flex: 1 1 300px;
+  max-width: 300px;
 }
 
 .profile img {
-    max-width: 100%;
-    border-radius: 50%;
+  max-width: 100%;
+  border-radius: 50%;
 }
 
 .cta-button {
-    display: inline-block;
-    padding: 0.5rem 1rem;
-    background-color: #007BFF;
-    color: #fff;
-    text-decoration: none;
-    border-radius: 5px;
-    transition: background-color 0.3s;
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background-color: #007bff;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.3s;
 }
 
 .cta-button:hover {
-    background-color: #0056b3;
+  background-color: #0056b3;
 }
 
-
 /*////////////////////////////////// LOGIN PAGE /////////////////////////////////////////*/
-.login-welcome-text{
-    text-align: center;
-    color: var(--accent-color);
+.login-welcome-text {
+  text-align: center;
+  color: var(--accent-color);
 }
 
 .login-container {
-    background: var(--background-color);
-    padding: 20px;
-    border: 2px solid var(--accent-color);
-    border-radius:10px;
-    margin-bottom:450px;
-    text-align: center;
-    width: 400px;
+  background: var(--background-color);
+  padding: 20px;
+  border: 2px solid var(--accent-color);
+  border-radius: 10px;
+  margin-bottom: 450px;
+  text-align: center;
+  width: 400px;
 }
 
 .login-container input {
-    width: 85%;
-    margin:10px auto;
-    padding: 10px;
-    border: 1px solid var(--accent-color);
-    border-radius: 4px;
+  width: 85%;
+  margin: 10px auto;
+  padding: 10px;
+  border: 1px solid var(--accent-color);
+  border-radius: 4px;
 }
 
-.login-container a{
-    color: var(--accent-color);
-    text-decoration: none;
-    margin:0;
+.login-container a {
+  color: var(--accent-color);
+  text-decoration: none;
+  margin: 0;
 }
 
 .login-container a:hover {
-    text-decoration: underline;
+  text-decoration: underline;
 }
 
-
 .login-container button {
-    width: 95%;
-    padding: 10px;
-    font-weight: bold;
-    margin:10px auto;
-    background-color: var(--primary-color);
-    color: var(--background-color);
-    border: solid 1px;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 16px;
+  width: 95%;
+  padding: 10px;
+  font-weight: bold;
+  margin: 10px auto;
+  background-color: var(--primary-color);
+  color: var(--background-color);
+  border: solid 1px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
 }
 
 .login-container button:hover {
-    background-color: var(--button-hover-color);
+  background-color: var(--button-hover-color);
 }
 
 .separator {
-    margin: 20px 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
+  margin: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
 }
 
 .separator::before,
 .separator::after {
-    content: "";
-    flex: 1;
-    height: 2px;
-    background-color: var(--accent-color);
+  content: "";
+  flex: 1;
+  height: 2px;
+  background-color: var(--accent-color);
 }
 
 .separator span {
-    margin: 0 10px;
-    font-size: 16px;
-    color: var(--accent-color);
+  margin: 0 10px;
+  font-size: 16px;
+  color: var(--accent-color);
 }
 
 a {
-    display: inline-block;
-    color: var(--accent-color);
-    text-decoration: none;
-    font-weight: bold;
+  display: inline-block;
+  color: var(--accent-color);
+  text-decoration: none;
+  font-weight: bold;
 }
 
 a:hover {
-    text-decoration: underline;
+  text-decoration: underline;
 }
-
 
 /*////////////////////////////////// SIGN UP PAGE /////////////////////////////////////////*/
 
 /* General body styling for the sign-up page */
 
-p.signup-page{
-    color:var(--primary-color);
+p.signup-page {
+  color: var(--primary-color);
 }
 body.signup-page {
-    font-family: Arial, sans-serif;
-    background-color: var(--background-color); /* Background color */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    height: 100vh;
+  font-family: Arial, sans-serif;
+  background-color: var(--background-color); /* Background color */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100vh;
 }
 
 .signup-container {
-    background: var(--background-color);
-    padding: 20px;
-    border: 2px solid var(--accent-color);
-    border-radius:10px;
-    margin: 50px 0;
-    text-align: center;
-    width: 400px;
+  background: var(--background-color);
+  padding: 20px;
+  border: 2px solid var(--accent-color);
+  border-radius: 10px;
+  margin: 50px 0;
+  text-align: center;
+  width: 400px;
 }
 
 .signup-container input {
-    width: 85%;
-    margin:10px auto;
-    padding: 10px;
-    border: 1px solid var(--accent-color);
-    border-radius: 4px;
+  width: 85%;
+  margin: 10px auto;
+  padding: 10px;
+  border: 1px solid var(--accent-color);
+  border-radius: 4px;
 }
 
 .signup-container textarea {
-    width: 85%;
-    margin:10px auto;
-    padding: 10px;
-    border: 1px solid var(--accent-color);
-    border-radius: 4px;
+  width: 85%;
+  margin: 10px auto;
+  padding: 10px;
+  border: 1px solid var(--accent-color);
+  border-radius: 4px;
 }
 
 .signup-container button {
-    width: 95%;
-    padding: 10px;
-    font-weight: bold;
-    margin:10px auto;
-    background-color: var(--primary-color);
-    color: var(--background-color);
-    border: solid 1px;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 16px;
-} 
+  width: 95%;
+  padding: 10px;
+  font-weight: bold;
+  margin: 10px auto;
+  background-color: var(--primary-color);
+  color: var(--background-color);
+  border: solid 1px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+}
 
 .signup-container button:hover {
-    background-color: var(--button-hover-color);
+  background-color: var(--button-hover-color);
 }
 
 .signup-container a {
-    display: block;
-    margin-top: 10px;
-    color: var(--accent-color);
-    text-decoration: none;
+  display: block;
+  margin-top: 10px;
+  color: var(--accent-color);
+  text-decoration: none;
 }
 
 .separator span {
-    margin: 0 10px;
-    font-size: 16px;
-    color: var(--accent-color);
+  margin: 0 10px;
+  font-size: 16px;
+  color: var(--accent-color);
 }
 
-.signup-container a{
-    color: var(--accent-color);
-    text-decoration: none;
-    margin:0;
+.signup-container a {
+  color: var(--accent-color);
+  text-decoration: none;
+  margin: 0;
 }
 
 .signup-container a:hover {
-    text-decoration: underline;
+  text-decoration: underline;
 }
 
 .dob-container {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    margin: 10px auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 10px auto;
 }
 
 .dob-container p.signup-page {
-    margin-right:10px;
-    margin-left: 20px;
-    font-size: 14px;
-    color: var(--primary-color); /* Same as existing color */
+  margin-right: 10px;
+  margin-left: 20px;
+  font-size: 14px;
+  color: var(--primary-color); /* Same as existing color */
 }
 
 .dob-container input[type="date"] {
-    width: 60%;
-    margin-left:10px;
-    margin-right: 20px;
-    padding: 10px;
-    border: 1px solid var(--accent-color);
-    border-radius: 4px;
+  width: 60%;
+  margin-left: 10px;
+  margin-right: 20px;
+  padding: 10px;
+  border: 1px solid var(--accent-color);
+  border-radius: 4px;
 }
-
 
 /*////////////////////////////////// COURT SEARCH PAGE /////////////////////////////////////////*/
 
 #map {
-    height: 650px;
-    width: 75%;
-    margin-top: 20px;
-    margin-left: auto;
-    margin-right: auto;
-    border-radius: 10px;
-    border: 2px solid var(--accent-color);
-    position: relative;
+  height: 650px;
+  width: 75%;
+  margin-top: 20px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 10px;
+  border: 2px solid var(--accent-color);
+  position: relative;
 }
 
 .add-court-btn {
-    position: absolute;
-    bottom: 20px;
-    left: 20px;
-    background-color: var(--accent-color);
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    z-index: 1000;
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background-color: var(--accent-color);
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  z-index: 1000;
 }
 
 /*////////////////////////////////// COURT DETAILS PAGE /////////////////////////////////////////*/
 
 .court-details-container {
-    margin-top: 150px;
-    display: flex;
-    flex-direction: row;
-    gap: 20px;
-    align-items: flex-start;
+  margin-top: 150px;
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: flex-start;
 }
 
 .court-details-column-left {
-    flex: 1;
-    margin-left: 50px;
-    padding: 10px;
-    border: 1px solid var(--accent-color);
-    border-radius: 5px;
-    display: flex;
-    flex-direction: column;
+  flex: 1;
+  margin-left: 50px;
+  padding: 10px;
+  border: 1px solid var(--accent-color);
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
 }
 
 .court-info {
-    margin-bottom: 10px; /* Adds spacing between text and map */
+  margin-bottom: 10px; /* Adds spacing between text and map */
 }
 
 .court-name {
-    margin-top:0;
-    text-align: left;
-    margin-bottom: 5px;
+  margin-top: 0;
+  text-align: left;
+  margin-bottom: 5px;
 }
 
 .court-address {
-    font-size: 18px;
-    font-weight: bold;
-    margin-bottom: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
 }
 
 .court-details-column-left p {
-    font-size: 16px;
+  font-size: 16px;
 }
 
 /* Map Styling - Now inside left column */
 #map {
-    width: 100%;
-    height: 300px;
-    background: #ddd; /* Placeholder */
-    border-radius: 5px;
+  width: 100%;
+  height: 300px;
+  background: #ddd; /* Placeholder */
+  border-radius: 5px;
 }
 
 /* Right Column - Court Image */
 .court-details-column-right {
-    flex: 1;
-    min-width: 300px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  flex: 1;
+  min-width: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .court-details-column-right .court-image {
-    width: 100%;
-    max-width: 600px; /* Adjust based on preference */
-    height: auto;
-    border: 1px solid var(--accent-color);
-    border-radius: 5px;
+  width: 100%;
+  max-width: 600px; /* Adjust based on preference */
+  height: auto;
+  border: 1px solid var(--accent-color);
+  border-radius: 5px;
 }
 
 /*              /////////////   REVIEWS SECTION - COURT DETAILS    /////////////            */
 
 .reviews-section {
-    margin-top: 30px;
-    padding: 20px;
-    background-color: var(--accent-color);
-    box-sizing: border-box;
-    text-align: center;
+  margin-top: 30px;
+  padding: 20px;
+  background-color: var(--accent-color);
+  box-sizing: border-box;
+  text-align: center;
 }
 
 .review-buttons {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-bottom: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
 .review-btn {
-    padding: 10px 20px;
-    background-color: var(--accent-color2);
-    border: none;
-    border-radius: 5px;
-    color: var(--accent-color);
-    text-decoration: none;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    gap: 5px;
+  padding: 10px 20px;
+  background-color: var(--accent-color2);
+  border: none;
+  border-radius: 5px;
+  color: var(--accent-color);
+  text-decoration: none;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .review-btn i {
-    font-size: 14px;
+  font-size: 14px;
 }
 
 #reviews-container {
-    display: flex;
-    gap: 20px;
-    justify-content: flex-start;
+  display: flex;
+  gap: 20px;
+  justify-content: flex-start;
 }
 
 .review-box {
-    flex: 1 1 calc(33.33% - 20px);
-    padding: 15px;
-    border: 1px solid var(--accent-color2);
-    border-radius: 5px;
-    background: var(--background-color);
-    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
-    text-align: left;
-    box-sizing: border-box;
+  flex: 1 1 calc(33.33% - 20px);
+  padding: 15px;
+  border: 1px solid var(--accent-color2);
+  border-radius: 5px;
+  background: var(--background-color);
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  box-sizing: border-box;
 }
 
 .review-text {
-    text-align: left;
+  text-align: left;
 }
 
 .no-reviews {
-    width: 100%;
-    text-align: center;
-    color: var(--background-color);
+  width: 100%;
+  text-align: center;
+  color: var(--background-color);
 }
 
 @media (max-width: 768px) {
-    .review-box {
-        flex: 1 1 100%;
-    }
+  .review-box {
+    flex: 1 1 100%;
+  }
 }
 
 /*////////////////////////////////// USER SEARCH PAGE /////////////////////////////////////////*/
 
-/* Main wrapper that contains both the filters and search results */
-.search-wrapper {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 200px; /* Gap between search results and the filters */
-    margin-top: 20px;
-    padding: 1rem;
-    background-color: var(--secondary-color); 
-    border: 1.5px solid var(--accent-color); 
-    border-radius: 10px;
-}
-
 /* Styling for the filters section */
 .filters {
-    width: 25%;
-    background-color: var(--primary-color); 
-    color: var(--background-color);
-    padding: 15px;
-    border-radius: 10px;
-    text-align: left;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-    border: 1.5px solid var(--accent-color); 
+  width: 25%;
+  background-color: var(--primary-color);
+  color: var(--background-color);
+  padding: 15px;
+  border-radius: 10px;
+  text-align: left;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  border: 1.5px solid var(--accent-color);
 }
 
 /* Styling for the results section */
 .results {
-    width: 65%;
-    background-color: var(--primary-color); 
-    color: var(--secondary-color); 
-    padding: 20px;
-    border-radius: 10px;
-    text-align: center;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-    border: 1.5px solid var(--accent-color); 
+  width: 65%;
+  background-color: var(--primary-color);
+  color: var(--secondary-color);
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  border: 1.5px solid var(--accent-color);
 }
 
 /* Styling for the search bar */
-.search-container {       /* also used for court search */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 10px auto;
-    width: 50%;
-    background-color: var(--secondary-color); 
-    border-radius: 10px;
-    border: 2px solid var(--accent-color);
+.search-container {
+  /* also used for court search */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px auto;
+  width: 50%;
+  background-color: var(--secondary-color);
+  border-radius: 10px;
+  border: 2px solid var(--accent-color);
 }
 
 /* Input field inside the search bar */
 .search-container input {
-    flex: 1;
-    border: none;
-    outline: none;
-    padding: 10px;
-    font-size: 1rem;
-    border-radius: 20px;
-    background-color: var(--secondary-color);
-    color: black;
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 10px;
+  font-size: 1rem;
+  border-radius: 20px;
+  background-color: var(--secondary-color);
+  color: black;
 }
 
 /* Search button inside the search bar */
 .search-container button {
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-size: 1.2rem;
-    padding: 10px;
-    color: var(--accent-color);
-    margin-right: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 10px;
+  color: var(--accent-color);
+  margin-right: 20px;
 }
 
 /* Styling for each individual user result */
 .user-result {
-    display: flex;
-    align-items: center;
-    background-color: var(--secondary-color);
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid var(--accent-color);
-    margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  background-color: var(--secondary-color);
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--accent-color);
+  margin-bottom: 10px;
 }
 
 /* User profile picture */
 .profile-pic {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    margin-right: 10px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-right: 10px;
 }
 
 /* Container for username and user type */
 .user-info {
-    text-align: left;
+  text-align: left;
 }
 
 /* Username text */
 .username {
-    font-weight: bold;
-    font-size: 1.2rem;
-    color: var(--primary-color);
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: var(--primary-color);
 }
 
 /* User type text (Player or Trainer) */
 .user-type {
-    font-size: 0.9rem;
-    color: var(--accent-color);
+  font-size: 0.9rem;
+  color: var(--accent-color);
 }
 
 /* Trainer Specialty Filters Section */
 .specialty-checkboxes {
-    margin-top: 10px;
-    padding: 10px;
-    background-color: #6B2A67;
-    border-radius: 8px;
-    border: 1.5px solid var(--accent-color);
+  margin-top: 10px;
+  padding: 10px;
+  background-color: #6b2a67;
+  border-radius: 8px;
+  border: 1.5px solid var(--accent-color);
 }
 
 /* Trainer Specialty Title */
 .trainer-only-label {
-    color: var(--background-color);
-    font-weight: bold;
-    font-size: 16px;
-    text-transform: uppercase;
-    margin-bottom: 5px;
-    text-align: center;
+  color: var(--background-color);
+  font-weight: bold;
+  font-size: 16px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  text-align: center;
 }
 
 /* Trainer Specialty Checkbox Labels */
 .specialty-checkboxes label {
-    display: block;
-    color: var(--background-color);
-    font-size: 14px;
-    margin-left: 10px;
+  display: block;
+  color: var(--background-color);
+  font-size: 14px;
+  margin-left: 10px;
 }
 
 /*////////////////////////////////// TRAINING INVITE PAGE /////////////////////////////////////////*/
 
 /* Main layout for the Training Invite page */
 #training-invite-page {
-    width: 70%;
-    margin: 40px auto;
-    background-color: var(--secondary-color);
-    padding: 20px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
+  width: 70%;
+  margin: 40px auto;
+  background-color: var(--secondary-color);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
 }
 
 /* Section titles */
-#training-invite-page h1, #training-invite-page h2 {
-    text-align: center;
-    color: var(--primary-color);
+#training-invite-page h1,
+#training-invite-page h2 {
+  text-align: center;
+  color: var(--primary-color);
 }
 
 /* Success and error message styles */
 .success {
-    text-align: center;
-    color: green;
-    font-weight: bold;
+  text-align: center;
+  color: green;
+  font-weight: bold;
 }
 
 .error {
-    text-align: center;
-    color: red;
-    font-weight: bold;
+  text-align: center;
+  color: red;
+  font-weight: bold;
 }
 
 /* Training invite form */
 .invite-form {
-    background-color: var(--background-color);
-    padding: 20px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
-    margin-bottom: 20px;
+  background-color: var(--background-color);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
+  margin-bottom: 20px;
 }
 
 /* Label styles */
 .invite-form label {
-    font-weight: bold;
-    display: block;
-    margin-bottom: 5px;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
 }
 
 /* Trainer username input */
 .invite-form input[name="trainerUsername"] {
-    width: 100%;
-    padding: 10px;
-    border-radius: 5px;
-    border: 1.5px solid var(--accent-color);
-    margin-bottom: 10px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1.5px solid var(--accent-color);
+  margin-bottom: 10px;
 }
 
 /* Game details input */
 .invite-form textarea {
-    width: 100%;
-    padding: 10px;
-    border-radius: 5px;
-    border: 1px solid var(--accent-color);
-    resize: none;
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid var(--accent-color);
+  resize: none;
 }
 
 /* Invite Form Button */
 .invite-form button {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 10px;
-    border: 1.5px solid var(--accent-color);
-    border-radius: 5px;
-    cursor: pointer;
-    width: 100%;
-    margin-top: 10px;
+  background-color: var(--primary-color);
+  color: white;
+  padding: 10px;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 5px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 10px;
 }
 
 .invite-form button:hover {
-    background-color: var(--background-color);
-    color: var(--primary-color);
+  background-color: var(--background-color);
+  color: var(--primary-color);
 }
 
 /* Received Invites Container */
 .invite-list {
-    background-color: var(--background-color);
-    padding: 20px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
+  background-color: var(--background-color);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
 }
 
 /* Sent Invites Section */
 .sent-invites {
-    background-color: var(--background-color);
-    padding: 20px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
-    margin-top: 20px;
+  background-color: var(--background-color);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
+  margin-top: 20px;
 }
 
 /* Status Colors */
 .invite-status {
-    font-weight: bold;
-    padding: 5px 10px;
-    border-radius: 5px;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 5px;
 }
 
 .invite-status.pending {
-    color: var(--accent-color);
+  color: var(--accent-color);
 }
 
 .invite-status.confirmed {
-    color: #228B22;
+  color: #228b22;
 }
 
 .invite-status.rejected {
-    color: #808080;
+  color: #808080;
 }
 
 /* Delete Button */
 .delete-btn {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 10px 20px;
-    border: 1.5px solid var(--accent-color);
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 14px;
-    text-align: center;
-    width: 150px;
-    transition: background-color 0.3s;
+  background-color: var(--primary-color);
+  color: white;
+  padding: 10px 20px;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  text-align: center;
+  width: 150px;
+  transition: background-color 0.3s;
 }
 
 .delete-btn:hover {
-    background-color: var(--background-color);
-    color: var(--primary-color);
+  background-color: var(--background-color);
+  color: var(--primary-color);
 }
 
 /* Invite Ribbon */
 .invite-ribbon {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: var(--secondary-color); 
-    padding: 15px 20px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
-    margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--secondary-color);
+  padding: 15px 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
+  margin-bottom: 10px;
 }
 
 /* Invite Information */
 .invite-info {
-    flex: 1;
+  flex: 1;
 }
 
 .invite-info p {
-    margin: 5px 0;
-    font-size: 16px;
-    color: var(--primary-color);
+  margin: 5px 0;
+  font-size: 16px;
+  color: var(--primary-color);
 }
 
 /* Invite Actions (Buttons) */
 .invite-actions {
-    display: flex;
-    gap: 15px; 
+  display: flex;
+  gap: 15px;
 }
 
 /* Confirm, Reject, and Delete */
 .confirm-btn,
 .reject-btn,
 .delete-btn {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 10px 20px;
-    border: 1.5px solid var(--accent-color);
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 14px;
-    text-align: center;
-    width: 150px;
-    transition: background-color 0.3s;
+  background-color: var(--primary-color);
+  color: white;
+  padding: 10px 20px;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  text-align: center;
+  width: 150px;
+  transition: background-color 0.3s;
 }
 
 .confirm-btn:hover,
 .reject-btn:hover,
 .delete-btn:hover {
-    background-color: var(--background-color);
-    color: var(--primary-color);
+  background-color: var(--background-color);
+  color: var(--primary-color);
 }
 
 /* Popup styling */
 .popup {
-    display: none;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background-color: white;
-    padding: 20px;
-    border-radius: 10px;
-    border: 2px solid var(--accent-color);
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  border: 2px solid var(--accent-color);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
 }
 
 /* Popup buttons */
 .popup-buttons {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
 }
 
 /* Popup confirmation buttons */
 .popup-btn {
-    background-color: var(--accent-color);
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+  background-color: var(--accent-color);
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
 }
 
 .popup-btn.cancel-btn {
-    background-color: var(--primary-color);
+  background-color: var(--primary-color);
 }
 
 .popup-btn:hover {
-    background-color: var(--background-color);
-    color: var(--primary-color);
+  background-color: var(--background-color);
+  color: var(--primary-color);
 }
 
 /*////////////////////////////////// GAME INVITE PAGE /////////////////////////////////////////*/
 
 /* Main layout for the Game Invite page */
 #game-invite-page {
-    width: 70%;
-    margin: 40px auto;
-    background-color: var(--secondary-color);
-    padding: 20px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
+  width: 70%;
+  margin: 40px auto;
+  background-color: var(--secondary-color);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
 }
 
 /* Section titles */
-#game-invite-page h1, #game-invite-page h2 {
-    text-align: center;
-    color: var(--primary-color);
+#game-invite-page h1,
+#game-invite-page h2 {
+  text-align: center;
+  color: var(--primary-color);
 }
 
 /* Success and error message styles */
 .success {
-    text-align: center;
-    color: green;
-    font-weight: bold;
+  text-align: center;
+  color: green;
+  font-weight: bold;
 }
 
 .error {
-    text-align: center;
-    color: red;
-    font-weight: bold;
+  text-align: center;
+  color: red;
+  font-weight: bold;
 }
 
 /* Game invite form */
 .invite-form {
-    background-color: var(--background-color);
-    padding: 20px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
-    margin-bottom: 20px;
+  background-color: var(--background-color);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
+  margin-bottom: 20px;
 }
 
 /* Label styles */
 .invite-form label {
-    font-weight: bold;
-    display: block;
-    margin-bottom: 5px;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
 }
 
 /* Friend list selection */
 .friend-list {
-    background-color: white;
-    padding: 10px;
-    border-radius: 5px;
-    border: 1px solid var(--accent-color);
-    margin-bottom: 15px;
+  background-color: white;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid var(--accent-color);
+  margin-bottom: 15px;
 }
 
 /* Individual friend row */
 .friend-row {
-    display: flex;
-    align-items: center;
-    padding: 8px;
-    cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  cursor: pointer;
 }
 
 /* Friend name text */
 .friend-row span {
-    font-weight: bold;
-    color: var(--primary-color);
+  font-weight: bold;
+  color: var(--primary-color);
 }
 
 /* Game details input */
 .invite-form textarea {
-    width: 100%;
-    padding: 10px;
-    border-radius: 5px;
-    border: 1px solid var(--accent-color);
-    resize: none;
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid var(--accent-color);
+  resize: none;
 }
 
 /* Invite Form Button */
 .invite-form button {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 10px;
-    border: 1.5px solid var(--accent-color);
-    border-radius: 5px;
-    cursor: pointer;
-    width: 100%;
-    margin-top: 10px;
+  background-color: var(--primary-color);
+  color: white;
+  padding: 10px;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 5px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 10px;
 }
 
 .invite-form button:hover {
-    background-color: var(--background-color);
-    color: var(--primary-color);
+  background-color: var(--background-color);
+  color: var(--primary-color);
 }
 
 /* Received Invites Container */
 .invite-list {
-    background-color: var(--background-color);
-    padding: 20px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
+  background-color: var(--background-color);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
 }
 
 /* Sent Invites Section */
 .sent-invites {
-    background-color: var(--background-color);
-    padding: 20px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
-    margin-top: 20px;
+  background-color: var(--background-color);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
+  margin-top: 20px;
 }
 
 /* Status Colors */
 .invite-status {
-    font-weight: bold;
-    padding: 5px 10px;
-    border-radius: 5px;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 5px;
 }
 
 .invite-status.pending {
-    color: var(--accent-color);
+  color: var(--accent-color);
 }
 
 .invite-status.accepted {
-    color: #228B22;
+  color: #228b22;
 }
 
 .invite-status.declined {
-    color: #808080;
+  color: #808080;
 }
 
 /* Delete Button */
 .delete-btn {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 10px 20px;
-    border: 1.5px solid var(--accent-color);
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 14px;
-    text-align: center;
-    width: 150px;
-    transition: background-color 0.3s;
+  background-color: var(--primary-color);
+  color: white;
+  padding: 10px 20px;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  text-align: center;
+  width: 150px;
+  transition: background-color 0.3s;
 }
 
 .delete-btn:hover {
-    background-color: var(--background-color);
-    color: var(--primary-color);
+  background-color: var(--background-color);
+  color: var(--primary-color);
 }
 
 /* Invite Ribbon */
 .invite-ribbon {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: var(--secondary-color); 
-    padding: 15px 20px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
-    margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--secondary-color);
+  padding: 15px 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
+  margin-bottom: 10px;
 }
 
 /* Invite Information */
 .invite-info {
-    flex: 1;
+  flex: 1;
 }
 
 .invite-info p {
-    margin: 5px 0;
-    font-size: 16px;
-    color: var(--primary-color);
+  margin: 5px 0;
+  font-size: 16px;
+  color: var(--primary-color);
 }
 
 /* Invite Actions (Buttons) */
 .invite-actions {
-    display: flex;
-    gap: 15px; 
+  display: flex;
+  gap: 15px;
 }
 
 /* Accept, Decline, and Delete */
 .accept-btn,
 .decline-btn,
 .delete-btn {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 10px 20px;
-    border: 1.5px solid var(--accent-color);
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 14px;
-    text-align: center;
-    width: 150px;
-    transition: background-color 0.3s;
+  background-color: var(--primary-color);
+  color: white;
+  padding: 10px 20px;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  text-align: center;
+  width: 150px;
+  transition: background-color 0.3s;
 }
 
 .accept-btn:hover,
 .decline-btn:hover,
 .delete-btn:hover {
-    background-color: var(--background-color);
-    color: var(--primary-color);
+  background-color: var(--background-color);
+  color: var(--primary-color);
 }
 
 /*////////////////////////////////// FRIENDS LIST PAGE /////////////////////////////////////////*/
 
 /* Center the entire friends list container */
 .results {
-    width: 65%;
-    background-color: var(--primary-color);
-    color: var(--secondary-color);
-    padding: 20px;
-    border-radius: 10px;
-    text-align: center;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-    border: 1.5px solid var(--accent-color);
-    margin: 0 auto; 
+  width: 65%;
+  background-color: var(--primary-color);
+  color: var(--secondary-color);
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  border: 1.5px solid var(--accent-color);
+  margin: 0 auto;
 }
 
 /* Each friend row (styled as a ribbon) */
 .user-result {
-    display: flex;
-    align-items: center;
-    justify-content: space-between; 
-    background-color: var(--secondary-color);
-    padding: 15px 25px;
-    border-radius: 10px;
-    border: 1px solid var(--accent-color);
-    margin-bottom: 10px;
-    width: 90%; 
-    margin-left: auto;
-    margin-right: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--secondary-color);
+  padding: 15px 25px;
+  border-radius: 10px;
+  border: 1px solid var(--accent-color);
+  margin-bottom: 10px;
+  width: 90%;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* Profile picture */
 .profile-pic {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    margin-right: 15px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-right: 15px;
 }
 
 /* User info section */
 .user-info {
-    text-align: left;
-    flex-grow: 1; 
+  text-align: left;
+  flex-grow: 1;
 }
 
 /* Username */
 .username {
-    font-weight: bold;
-    font-size: 1.2rem;
-    color: var(--primary-color);
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: var(--primary-color);
 }
 
 /* Online status */
 .user-status {
-    font-size: 0.9rem;
-    color: green;
-    margin-top: 3px;
+  font-size: 0.9rem;
+  color: green;
+  margin-top: 3px;
 }
 
 /* Green status circle */
 .status-circle {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    margin-right: 5px;
-    background-color: green;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+  background-color: green;
 }
 
 /* Ensure button is fully on the right */
 .user-actions {
-    display: flex;
-    justify-content: flex-end;
+  display: flex;
+  justify-content: flex-end;
 }
 
 /* Remove friend button */
 .remove-friend-btn {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 10px 20px;
-    border: 1.5px solid var(--accent-color);
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 14px;
-    text-align: center;
-    width: 150px;
-    transition: background-color 0.3s;
+  background-color: var(--primary-color);
+  color: white;
+  padding: 10px 20px;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  text-align: center;
+  width: 150px;
+  transition: background-color 0.3s;
 }
 
 .remove-friend-btn:hover {
-    background-color: var(--background-color);
-    color: var(--primary-color);
+  background-color: var(--background-color);
+  color: var(--primary-color);
 }
 
 /* Styling for the remove friend confirmation popup */
 .popup {
-    display: none;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background-color: white;
-    padding: 20px;
-    border-radius: 10px;
-    border: 2px solid var(--accent-color);
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-    width: 300px;
-    text-align: center;
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  border: 2px solid var(--accent-color);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  width: 300px;
+  text-align: center;
 }
 
 /* Popup Buttons */
 .popup-buttons {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
 }
 
 /* Confirm & Cancel Buttons */
 .popup-btn {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 10px 20px;
-    border: 1.5px solid var(--accent-color);
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 14px;
-    text-align: center;
-    width: 140px;
-    transition: background-color 0.3s;
+  background-color: var(--primary-color);
+  color: white;
+  padding: 10px 20px;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  text-align: center;
+  width: 140px;
+  transition: background-color 0.3s;
 }
 
 .popup-btn:hover {
-    background-color: var(--background-color);
-    color: var(--primary-color);
+  background-color: var(--background-color);
+  color: var(--primary-color);
 }
 
 /* Cancel Button */
 .cancel-btn {
-    background-color: var(--accent-color);
+  background-color: var(--accent-color);
 }
 
 .cancel-btn:hover {
-    background-color: var(--background-color);
-    color: var(--primary-color);
+  background-color: var(--background-color);
+  color: var(--primary-color);
 }
 /*///////////////////////////////////// VIEW PROFILE PAGE /////////////////////////////////////////*/
 .profile-container {
-    max-width: 900px;
-    margin: 40px auto;
-    background: var(--primary-color); 
-    border-radius: 10px;
-    padding: 30px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-    border: 1.5px solid var(--accent-color);
+  max-width: 900px;
+  margin: 40px auto;
+  background: var(--primary-color);
+  border-radius: 10px;
+  padding: 30px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  border: 1.5px solid var(--accent-color);
 }
 
 /* Profile Header */
 .profile-header {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    border-bottom: 2px solid var(--accent-color);
-    padding-bottom: 20px;
-    margin-bottom: 20px;
-    background: var(--secondary-color); 
-    padding: 20px;
-    border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 2px solid var(--accent-color);
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  background: var(--secondary-color);
+  padding: 20px;
+  border-radius: 10px;
 }
 
 /* Profile Image */
 .profile-image {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    border: 3px solid var(--accent-color);
-    object-fit: cover;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid var(--accent-color);
+  object-fit: cover;
 }
 
 /* Profile Info */
 .profile-info h2 {
-    color: var(--accent-color); 
-    margin: 0;
-    font-size: 1.8rem;
+  color: var(--accent-color);
+  margin: 0;
+  font-size: 1.8rem;
 }
 
 .profile-info h3 {
-    color: var(--accent-color);
-    margin-top: 5px;
-    font-size: 1.2rem;
+  color: var(--accent-color);
+  margin-top: 5px;
+  font-size: 1.2rem;
 }
 
 /* Friend Request Actions */
 .profile-actions {
-    margin-left: auto;
+  margin-left: auto;
 }
 
 .follow-btn {
-    background-color: var(--accent-color);
-    color: white;
-    padding: 14px 22px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 1rem;
-    width: 200px;
-    text-align: center;
-    transition: background-color 0.3s ease, transform 0.2s ease;
+  background-color: var(--accent-color);
+  color: white;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  width: 200px;
+  text-align: center;
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .follow-btn:hover {
-    background-color: var(--secondary-color);
-    color: var(--primary-color);
-    transform: scale(1.05);
+  background-color: var(--secondary-color);
+  color: var(--primary-color);
+  transform: scale(1.05);
 }
 
 .profile-actions form {
-    display: flex;
-    gap: 10px;
+  display: flex;
+  gap: 10px;
 }
 
 /* Profile Details */
 .profile-details {
-    display: flex;
-    gap: 30px;
+  display: flex;
+  gap: 30px;
 }
 
 /* Bio & Info Sections */
 .bio-section,
 .info-section,
 .friends-section {
-    flex: 1;
-    background: var(--background-color); 
-    padding: 20px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
+  flex: 1;
+  background: var(--background-color);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
 }
 
 .bio-section h2,
 .info-section h2,
 .friends-section h2 {
-    color: var(--primary-color);
-    border-bottom: 2px solid var(--accent-color);
-    padding-bottom: 5px;
-    margin-bottom: 10px;
+  color: var(--primary-color);
+  border-bottom: 2px solid var(--accent-color);
+  padding-bottom: 5px;
+  margin-bottom: 10px;
 }
 
 .friends-section button {
-    background-color: var(--accent-color); /* Set background to accent color */
-    color: white;                         /* Set text color to white */
-    font-size: 16px;                      /* Make the text a little bigger */
-    padding: 10px 20px;                   /* Increase padding to make the button bigger */
-    border: none;                         /* Remove any default border */
-    border-radius: 5px;                   /* Add rounded corners */
-    cursor: pointer;                     /* Change cursor to pointer for better UX */
-    transition: background-color 0.3s ease; /* Smooth transition for hover effect */
+  background-color: var(--accent-color); /* Set background to accent color */
+  color: white; /* Set text color to white */
+  font-size: 16px; /* Make the text a little bigger */
+  padding: 10px 20px; /* Increase padding to make the button bigger */
+  border: none; /* Remove any default border */
+  border-radius: 5px; /* Add rounded corners */
+  cursor: pointer; /* Change cursor to pointer for better UX */
+  transition: background-color 0.3s ease; /* Smooth transition for hover effect */
 }
 
 .friends-section button:hover {
-    background-color: var(--accent-color2); /* Change to accent-color2 on hover */
+  background-color: var(--accent-color2); /* Change to accent-color2 on hover */
 }
 
 /* Trainer Section */
 .trainer-section {
-    background-color: var(--secondary-color);
-    padding: 20px;
-    margin-top: 30px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
+  background-color: var(--secondary-color);
+  padding: 20px;
+  margin-top: 30px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
 }
 
 /* Trainer Details Grid */
 .trainer-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
 }
 
 /* Individual Trainer Items */
 .trainer-item {
-    background-color: var(--background-color);
-    padding: 15px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
+  background-color: var(--background-color);
+  padding: 15px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
 }
 
 /* Trainer Text */
 .trainer-item p {
-    color: var(--primary-color);
-    font-size: 1rem;
-    margin-bottom: 8px;
+  color: var(--primary-color);
+  font-size: 1rem;
+  margin-bottom: 8px;
 }
 
 /* Trainer Links (Updated to Buttons) */
 .trainer-item a {
-    color: white;
-    font-weight: bold;
-    text-decoration: none;
-    display: inline-block;
-    background: var(--accent-color);
-    padding: 14px 22px;
-    border-radius: 8px;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-    text-align: center;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  display: inline-block;
+  background: var(--accent-color);
+  padding: 14px 22px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  text-align: center;
 }
 
 .trainer-item a:hover {
-    background: var(--secondary-color);
-    color: var(--primary-color);
-    transform: scale(1.05);
+  background: var(--secondary-color);
+  color: var(--primary-color);
+  transform: scale(1.05);
 }
 
 /* Trainer Reviews Section */
 .trainer-reviews {
-    background: var(--secondary-color); 
-    padding: 20px;
-    margin-top: 30px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
+  background: var(--secondary-color);
+  padding: 20px;
+  margin-top: 30px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
 }
 
 /* Trainer Reviews Title */
 .trainer-reviews h2 {
-    color: var(--accent-color);
-    text-align: center;
-    font-size: 1.8rem;
-    margin-bottom: 15px;
+  color: var(--accent-color);
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 15px;
 }
 
 /* Average Rating */
 .average-rating {
-    font-size: 1.4rem;
-    font-weight: bold;
-    color: var(--primary-color);
-    text-align: center;
-    margin-bottom: 15px;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 15px;
 }
 
 /* Add Review Button */
 .add-review {
-    text-align: center;
-    margin-bottom: 15px;
+  text-align: center;
+  margin-bottom: 15px;
 }
 
 .review-btn {
-    display: inline-block;
-    background: var(--accent-color);
-    color: white;
-    padding: 14px 22px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 1rem;
-    width: 200px;
-    text-align: center;
-    transition: background-color 0.3s ease, transform 0.2s ease;
+  display: inline-block;
+  background: var(--accent-color);
+  color: white;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  width: 200px;
+  text-align: center;
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .review-btn:hover {
-    background: var(--secondary-color);
-    color: var(--primary-color);
-    transform: scale(1.05);
+  background: var(--secondary-color);
+  color: var(--primary-color);
+  transform: scale(1.05);
 }
 
 /* Review Grid */
 .review-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
 }
 
 /* Individual Review Card */
 .review-card {
-    background: var(--background-color); 
-    padding: 20px;
-    border-radius: 10px;
-    border: 1.5px solid var(--accent-color);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-    max-width: 400px;
-    width: 100%;
-    text-align: left;
+  background: var(--background-color);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent-color);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  max-width: 400px;
+  width: 100%;
+  text-align: left;
 }
 
 /* Review Header */
 .review-header {
-    display: flex;
-    justify-content: space-between;
-    font-size: 1.1rem;
-    font-weight: bold;
-    color: var(--primary-color);
-    margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 8px;
 }
 
 /* Review Date */
 .review-date {
-    font-size: 0.9rem;
-    color: var(--accent-color);
-    font-weight: normal;
+  font-size: 0.9rem;
+  color: var(--accent-color);
+  font-weight: normal;
 }
 
 /* Review Rating */
 .review-rating {
-    font-size: 1rem;
-    font-weight: bold;
-    color: var(--primary-color);
-    margin-bottom: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 8px;
 }
 
 /* Review Text */
 .review-text {
-    font-size: 1rem;
-    color: var(--primary-color);
-    line-height: 1.4;
-    margin-top: 8px;
+  font-size: 1rem;
+  color: var(--primary-color);
+  line-height: 1.4;
+  margin-top: 8px;
 }
 
 /* No Reviews Message */
 .no-reviews {
-    text-align: center;
-    color: var(--primary-color);
-    font-size: 1.2rem;
-    font-style: italic;
+  text-align: center;
+  color: var(--primary-color);
+  font-size: 1.2rem;
+  font-style: italic;
 }
 
 /* Sign Up & Social Media Buttons */
-.signup-link, .social-link {
-    display: inline-block;
-    background: var(--accent-color);
-    color: white;
-    padding: 14px 22px;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 1rem;
-    text-align: center;
-    text-decoration: none;
-    transition: background-color 0.3s ease, transform 0.2s ease;
+.signup-link,
+.social-link {
+  display: inline-block;
+  background: var(--accent-color);
+  color: white;
+  padding: 14px 22px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1rem;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
-.signup-link:hover, .social-link:hover {
-    background: var(--secondary-color);
-    color: var(--primary-color);
-    transform: scale(1.05);
+.signup-link:hover,
+.social-link:hover {
+  background: var(--secondary-color);
+  color: var(--primary-color);
+  transform: scale(1.05);
 }
 
 /*///////////////////// Add Court Page//////////////////////////////////////// */
 
 /* Form Section Styles for AddCourt page */
 .form-section {
-    background-color: #fff; /* White background */
-    padding: 20px;
-    border-radius: 5px;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-    max-width: 600px;
-    margin: 40px auto; /* Centering the form */
+  background-color: #fff; /* White background */
+  padding: 20px;
+  border-radius: 5px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  max-width: 600px;
+  margin: 40px auto; /* Centering the form */
 }
 
 /* Style for form fields */
 .form-field {
-    margin-bottom: 15px; /* Space between form fields */
+  margin-bottom: 15px; /* Space between form fields */
 }
 
 .form-field label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
 }
 
 .form-field input[type="text"],
 .form-field input[type="number"],
 .form-field input[type="checkbox"] {
-    width: 100%; /* Ensures input takes full width */
-    padding: 10px;
-    margin-top: 5px;
-    font-size: 16px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+  width: 100%; /* Ensures input takes full width */
+  padding: 10px;
+  margin-top: 5px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
 }
 
 .form-field input[type="checkbox"] {
-    width: auto; /* Checkboxes should not take full width */
+  width: auto; /* Checkboxes should not take full width */
 }
 
 .cta-button {
-    background-color: #28a745; /* Green button */
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 16px;
+  background-color: #28a745; /* Green button */
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
 }
 
 .cta-button:hover {
-    background-color: #218838; /* Slightly darker green on hover */
+  background-color: #218838; /* Slightly darker green on hover */
 }
 
 #success-message {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 24px;
-    font-weight: bold;
-    color: green;
-    background: white;
-    padding: 20px;
-    border: 2px solid green;
-    border-radius: 10px;
-    text-align: center;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 24px;
+  font-weight: bold;
+  color: green;
+  background: white;
+  padding: 20px;
+  border: 2px solid green;
+  border-radius: 10px;
+  text-align: center;
 }
 
 /* Target the specific form container for this page */
 .add-stats-form-container {
-    max-width: 600px;  /* Limit the width of the form */
-    margin: 0 auto;  /* Center the form */
-    padding: 20px;  /* Add some space around the form */
+  max-width: 600px; /* Limit the width of the form */
+  margin: 0 auto; /* Center the form */
+  padding: 20px; /* Add some space around the form */
 }
 
 /* Adjust the form field to make it more compact */
 .add-stats-form-container .form-field {
-    margin-bottom: 15px;  /* Reduced space between fields */
+  margin-bottom: 15px; /* Reduced space between fields */
 }
 
 /* Reduce padding on inputs to make the form more compact */
-.add-stats-form-container input, 
+.add-stats-form-container input,
 .add-stats-form-container select {
-    width: 100%;
-    padding: 8px;  /* Reduced padding */
-    border-radius: 5px;
-    border: 1px solid #ccc;
+  width: 100%;
+  padding: 8px; /* Reduced padding */
+  border-radius: 5px;
+  border: 1px solid #ccc;
 }
 
 /* CTA button styling */
 .add-stats-form-container .cta-button {
-    background-color: #007BFF;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    padding: 10px 20px;
-    cursor: pointer;
-    width: 100%;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  cursor: pointer;
+  width: 100%;
 }
 
 .add-stats-form-container .cta-button:hover {
-    background-color: #0056b3;
+  background-color: #0056b3;
 }
 
 /* check in button styles in court details*/
 
-
 /* Optional: Adjust header size for better fitting */
 .add-stats-form-container h2 {
-    font-size: 24px;  /* Adjusted font size for smaller form */
+  font-size: 24px; /* Adjusted font size for smaller form */
 }
