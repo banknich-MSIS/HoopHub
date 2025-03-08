@@ -132,7 +132,7 @@ if (!$con) {
 
             foreach ($events as $event):
             ?>
-                <div class="event-card">
+                <div class="event-card-page">
                     <div class="event-header">
                         <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
                         <p class="event-type"><?php echo htmlspecialchars($event['eventType']); ?></p>

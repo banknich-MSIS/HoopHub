@@ -1476,13 +1476,27 @@ input:focus {
   background-color: var(--background-color); /* Light Beige */
 }
 
-.event-card:hover {
+.event-card-page {
+  width: 99%;
+  height: 100%;
+  transition: opacity 1s ease-in-out; /* Slower transition (1 second) */
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--background-color);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.event-card-page:hover {
   transform: translateY(-5px);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 .event-header {
   display: flex;
+  height: 100%;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1rem;
