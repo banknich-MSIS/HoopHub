@@ -1485,7 +1485,7 @@ input:focus {
   border: 1.5px solid var(--accent-color);
   border-radius: 8px;
   overflow: hidden;
-  background-color: var(--background-color);
+  background-color: var(--primary-color);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
@@ -1497,10 +1497,10 @@ input:focus {
 .event-header {
   display: flex;
   margin-left: 20px;
+  border-bottom: 1.5px solid var(--secondary-color);
   height: 100%;
   justify-content: space-between;
   align-items: center;
-  background-color: var(--primary-color);
 }
 
 .event-header h2 {
@@ -1532,7 +1532,7 @@ input:focus {
 
 .event-details-page p {
   margin: 0.5rem 0;
-  color: var(--text-secondary); /* Dark Purple */
+  color: var(--text-light); /* Dark Purple */
 }
 
 .event-details-page {
