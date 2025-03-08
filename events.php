@@ -144,9 +144,7 @@ if (!$con) {
                         <p><strong>Time:</strong> <?php echo date("h:i A", strtotime($event['eventTime'])); ?></p>
                         <p><strong>Location:</strong> <?php echo htmlspecialchars($event['street'] . ', ' . $event['city'] . ', ' . $event['state'] . ' ' . $event['zip']); ?></p>
                         <p><strong>Description:</strong> <?php echo htmlspecialchars($event['eventDescription']); ?></p>
-                        <div class="event-footer">
-                            <button class="rsvp-button">RSVP</button>
-                        </div>
+                        <button class="rsvp-button-events-page">RSVP</button>
                     </div>
                 </div>
             <?php endforeach; ?>

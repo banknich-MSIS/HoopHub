@@ -1540,10 +1540,10 @@ input:focus {
 }
 
 .event-details-page {
-  height: 40%; /* Banner takes up 40% of the card */
-  width: 80%;
+  height: 60%; /* Banner takes up 40% of the card */
+  width: 95%;
   padding: 3%;
-  padding-top: 1%;
+  padding-top: 2%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1554,10 +1554,21 @@ input:focus {
   color: var(--text-primary); /* Dark Orange */
 }
 
-.event-footer {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 1rem;
+.rsvp-button-events-page {
+  background-color: var(--text-primary);
+  color: var(--text-light);
+  border: none;
+  padding: 10px 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.5vw; /* Responsive font size */
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.rsvp-button-events-page:hover {
+  background-color: var(--secondary-color);
+  color: var(--text-primary);
 }
 
 /*////////////////////////////////// COMMUNITY PAGE /////////////////////////////////////////*/
