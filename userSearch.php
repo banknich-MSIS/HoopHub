@@ -145,24 +145,25 @@ mysqli_close($con);
                             <?php echo ($userType == "trainer") ? "checked" : ""; ?>> Trainers</label>
 
                     <!-- Trainer Specialty Filters (Visible when Trainer is selected) -->
-                    <div class="specialty-checkboxes">
+                    <div class="trainer-selected">
                         <h4 class="trainer-only-label">Trainer Specialty (Only Applies to Trainers)</h4>
+                        <div class="specialty-checkboxes">
+                            <?php
+                            $specialties = [
+                                "Skill Development",
+                                "Strength and Conditioning",
+                                "Position-Specific Training",
+                                "Rehabilitation and Injury Prevention",
+                                "Youth Development",
+                                "Shooting Coaching"
+                            ];
 
-                        <?php
-                        $specialties = [
-                            "Skill Development",
-                            "Strength and Conditioning",
-                            "Position-Specific Training",
-                            "Rehabilitation and Injury Prevention",
-                            "Youth Development",
-                            "Shooting Coaching"
-                        ];
-
-                        foreach ($specialties as $specialty) {
-                            $checked = (isset($_POST['specialty']) && in_array($specialty, $_POST['specialty'])) ? "checked" : "";
-                            echo "<label><input type='checkbox' name='specialty[]' value='$specialty' $checked> $specialty</label>";
-                        }
-                        ?>
+                            foreach ($specialties as $specialty) {
+                                $checked = (isset($_POST['specialty']) && in_array($specialty, $_POST['specialty'])) ? "checked" : "";
+                                echo "<label><input type='checkbox' name='specialty[]' value='$specialty' $checked> $specialty</label>";
+                            }
+                            ?>
+                        </div>
                     </div>
                 </div>
             </form>

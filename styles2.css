@@ -980,10 +980,15 @@ section.user-results-display {
   color: var(--text-primary);
 }
 
+.trainer-selected {
+  display: flex;
+  flex-direction: row;
+}
+
 .specialty-checkboxes {
   margin-top: 10px;
   display: grid;
-  grid-template-columns: repeat(6, 1fr); /* 6 columns for the second row */
+  grid-template-columns: repeat(3, 1fr); /* 3 columns */
   gap: 10px; /* Space between items */
   padding: 10px;
   background-color: #6b2a67;
