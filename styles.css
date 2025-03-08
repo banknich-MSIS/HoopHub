@@ -836,8 +836,9 @@ nav ul li a img {
 /*////////////////////////////////// USER SEARCH PAGE /////////////////////////////////////////*/
 
 section.user-results-display {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
 }
 
 .user-info-search {
@@ -873,7 +874,6 @@ section.user-results-display {
   transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out,
     background-color 0.3s ease-in-out; /* Smooth transitions */
   display: flex;
-  margin: 10px 20px;
   flex-direction: row;
   border: 1.5px solid var(--accent-color);
   border-radius: 8px;
