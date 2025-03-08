@@ -858,6 +858,15 @@ section.user-results-display {
   color: var(--text-light);
 }
 
+.filter-bar-user form {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 95%;
+  margin: auto;
+  gap: 1rem;
+}
+
 .user-card {
   width: auto;
   height: 120px;

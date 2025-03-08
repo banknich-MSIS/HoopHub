@@ -129,7 +129,7 @@ mysqli_close($con);
     <!-- Main Content -->
     <main class="user-search-main-content">
         <!-- Filter Bar -->
-        <section class="filter-bar">
+        <section class="filter-bar-user">
             <form method="POST">
                 <!-- Search Bar and Role Filters -->
                 <div class="search-and-role">
