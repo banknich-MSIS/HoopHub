@@ -841,8 +841,10 @@ section.user-results-display {
   gap: 20px;
   margin: auto;
   width: 65%;
-  background-color: var(--button-hover-color);
-  border: 1px solid var(--accent-color);
+  padding: 2% 10%;
+  background-color: var(#6b2a67);
+  border: 2px solid var(--accent-color);
+  border-top: none;
 }
 
 .user-info-search {
@@ -882,7 +884,7 @@ section.user-results-display {
   border: 1.5px solid var(--accent-color);
   border-radius: 8px;
   overflow: hidden;
-  background-color: var(--primary-color);
+  background-color: var(--background-color);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
