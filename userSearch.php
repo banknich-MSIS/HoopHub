@@ -131,20 +131,29 @@ mysqli_close($con);
         <!-- Filter Bar -->
         <section class="filter-bar">
             <form method="POST">
-                <div class="search-container">
-                    <input type="text" name="searchQuery" id="searchInput" placeholder="Search For Other Users"
-                        value="<?php echo htmlspecialchars($searchQuery); ?>">
-                    <button type="submit"><img src="Images/Icons/searchIcon.svg" alt="searchIcon" style="width: 20px; height: 20px"></button>
+                <!-- Search Bar and Role Filters -->
+                <div class="search-and-role">
+                    <div class="search-container">
+                        <input type="text" name="searchQuery" id="searchInput" placeholder="Search For Other Users"
+                            value="<?php echo htmlspecialchars($searchQuery); ?>">
+                        <button type="submit">
+                            <img src="Images/Icons/searchIcon.svg" alt="searchIcon" style="width: 20px; height: 20px">
+                        </button>
+                    </div>
                     <!-- Role filter (Players or Trainers) -->
-                    <label><input type="radio" name="role" value="player"
-                            <?php echo ($userType == "player") ? "checked" : ""; ?>> Players</label>
-                    <label><input type="radio" name="role" value="trainer"
-                            <?php echo ($userType == "trainer") ? "checked" : ""; ?>> Trainers</label>
-
+                    <div class="role-filters">
+                        <label>
+                            <input type="radio" name="role" value="player" <?php echo ($userType == "player") ? "checked" : ""; ?>> Players
+                        </label>
+                        <label>
+                            <input type="radio" name="role" value="trainer" <?php echo ($userType == "trainer") ? "checked" : ""; ?>> Trainers
+                        </label>
+                    </div>
                 </div>
 
+                <!-- Specialty Filters -->
                 <div class="filters">
-                    <h4 class="trainer-only-label">Trainer Specialty (Only Applies to Trainers)</h4>
+                    <h4 class="trainer-only-label">Specialty Filters</h4>
                     <div class="specialty-checkboxes">
                         <?php
                         $specialties = [
