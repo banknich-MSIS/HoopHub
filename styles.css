@@ -842,7 +842,7 @@ section.user-results-display {
   margin: auto;
   width: 65%;
   padding: 2% 10%;
-  background-color: var(#6b2a67);
+  background-color: var(--accent-color2);
   border: 2px solid var(--accent-color);
   border-top: none;
 }
@@ -899,12 +899,12 @@ section.user-results-display {
 .filters {
   width: 90%;
   padding: 2%;
-  background-color: var(--primary-color);
+  background-color: var(--accent-color);
   color: var(--text-light);
   border-radius: 10px;
   text-align: left;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-  border: 1.5px solid var(--accent-color);
+  border: 1.5px solid var(--primary-color);
   display: flex;
   flex-direction: column;
 }
