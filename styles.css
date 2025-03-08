@@ -905,10 +905,14 @@ section.user-results-display {
   border: 1.5px solid var(--accent-color);
 }
 
+.role-filters {
+  margin-left: 10px;
+}
+
 .search-and-role {
   display: flex;
   flex-direction: row;
-  width: 90%;
+  width: 70%;
   margin: auto;
   align-items: center;
 }
@@ -1402,6 +1406,8 @@ input:focus {
 /* Filter Bar */
 .filter-bar {
   padding: 1rem;
+  width: 100%;
+  margin: auto;
   background-color: var(--background-color); /* Light Beige */
   border-bottom: 1px solid var(--secondary-color); /* Light Yellow */
   margin-bottom: 1rem;
@@ -1409,8 +1415,10 @@ input:focus {
 
 .filter-bar form {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   align-items: center;
+  width: 95%;
+  margin: auto;
   gap: 1rem;
 }
 

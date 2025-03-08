@@ -140,7 +140,7 @@ mysqli_close($con);
                             <img src="Images/Icons/searchIcon.svg" alt="searchIcon" style="width: 20px; height: 20px">
                         </button>
                     </div>
-                    <h3>Filter by User Type</h3>
+                    <h3>Filter by User Type:</h3>
                     <!-- Role filter (Players or Trainers) -->
                     <div class="role-filters">
                         <label>
