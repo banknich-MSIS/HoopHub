@@ -1475,33 +1475,44 @@ input:focus {
   padding: 10px;
 }
 
+/* Change the dot color to black */
+.fc-event .fc-event-dot {
+  background-color: black !important;
+  border-color: black !important;
+}
+
 /* Customize FullCalendar appearance */
 .fc-header-toolbar {
   margin-bottom: 10px;
 }
-
-.fc-button {
+/* Style for all primary buttons (prev, next, today, month/week buttons) */
+.fc .fc-button-primary {
   background-color: var(--accent-color); /* Dark Orange */
-  border: none;
+  border-color: var(--accent-color); /* Dark Orange */
   color: var(--text-light); /* Light Beige */
-  padding: 5px 10px;
-  border-radius: 3px;
-  font-size: 14px;
-  cursor: pointer;
 }
 
-.fc-button:hover {
+/* Hover state for buttons */
+.fc .fc-button-primary:hover {
   background-color: var(--button-hover-color); /* Darker Purple */
+  border-color: var(--button-hover-color); /* Darker Purple */
+  color: var(--text-light); /* Light Beige */
 }
 
-.fc-button-primary {
-  background-color: var(--accent-color); /* Dark Orange */
-}
-
-.fc-button-primary:hover {
+/* Active state for buttons (when clicked or selected) */
+.fc .fc-button-primary:not(:disabled).fc-button-active,
+.fc .fc-button-primary:not(:disabled):active {
   background-color: var(--button-hover-color); /* Darker Purple */
+  border-color: var(--button-hover-color); /* Darker Purple */
+  color: var(--text-light); /* Light Beige */
 }
 
+/* Disabled state for buttons */
+.fc .fc-button-primary:disabled {
+  background-color: #ccc; /* Gray for disabled buttons */
+  border-color: #ccc; /* Gray for disabled buttons */
+  color: #666; /* Darker gray for disabled text */
+}
 .fc-toolbar-title {
   color: var(--text-primary); /* Dark Orange */
   font-size: 1.5em;
