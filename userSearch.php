@@ -131,7 +131,6 @@ mysqli_close($con);
         <!-- Filter Bar -->
         <section class="filter-bar-user">
             <form method="POST">
-
                 <!-- Specialty Filters -->
                 <div class="filters">
                     <h4 class="trainer-only-label">Specialty Filters</h4>
@@ -154,6 +153,7 @@ mysqli_close($con);
                     </div>
                     <div class="search-and-role">
                         <div class="search-container">
+                            <!-- Updated: Added an ID to the search input for JavaScript -->
                             <input type="text" name="searchQuery" id="searchInput" placeholder="Search For Other Users"
                                 value="<?php echo htmlspecialchars($searchQuery); ?>">
                             <button type="submit">
@@ -175,8 +175,9 @@ mysqli_close($con);
             </form>
         </section>
 
-        <!-- Search Results -->
-        <section class="user-results-display">
+        <!-- Search Results Container -->
+        <!-- Updated: Added an ID to the search results container for JavaScript -->
+        <div id="live-search-results">
             <?php if (!empty($results)): ?>
                 <?php foreach ($results as $user): ?>
                     <a class="user-result-link" href="viewProfile.php?userID=<?php echo $user["userID"]; ?>">
@@ -247,7 +248,7 @@ mysqli_close($con);
             <?php else: ?>
                 <p>No users found.</p>
             <?php endif; ?>
-        </section>
+        </div>
     </main>
 
     <footer>
@@ -291,6 +292,44 @@ mysqli_close($con);
     </footer>
 
     <script>
+        // Live Search Functionality 
+        document.addEventListener("DOMContentLoaded", function() {
+            const searchInput = document.getElementById("searchInput");
+            const liveSearchResults = document.getElementById("live-search-results");
+
+            // Debounce function to limit API calls
+            function debounce(func, delay) {
+                let timeout;
+                return function(...args) {
+                    clearTimeout(timeout);
+                    timeout = setTimeout(() => func.apply(this, args), delay);
+                };
+            }
+
+            // Fetch live search results
+            const fetchLiveResults = debounce(async function(query) {
+                try {
+                    const response = await fetch(`liveSearch.php?query=${encodeURIComponent(query)}`);
+                    const data = await response.text();
+                    liveSearchResults.innerHTML = data; // Update the results container
+                } catch (error) {
+                    console.error("Error fetching live search results:", error);
+                }
+            }, 300); // 300ms delay
+
+            // Listen for input events
+            searchInput.addEventListener("input", function() {
+                const query = searchInput.value.trim();
+                if (query.length >= 2) { // Only search if the query has 2 or more characters
+                    fetchLiveResults(query);
+                } else {
+                    liveSearchResults.innerHTML = "<p>No users found.</p>"; // Clear results if the query is too short
+                }
+            });
+        });
+
+
+
         document.addEventListener("DOMContentLoaded", function() {
             const friendRequestForms = document.querySelectorAll(".user-search-request form");
 
