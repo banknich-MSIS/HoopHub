@@ -83,7 +83,7 @@ mysqli_close($con);
 </head>
 
 <body>
-
+    <div class="overlay" id="overlay"></div>
     <header>
         <nav>
             <!-- Mobile-Specific Elements -->
@@ -126,23 +126,18 @@ mysqli_close($con);
         </nav>
     </header>
 
-    <!-- Form for searching users and applying filters -->
-    <main id="main-content" class="main-content">
-        <h1>Connect with players and trainers!</h1>
+    <!-- Main Content -->
+    <main class="user-search-main-content">
+        <!-- Filter Bar -->
+        <section class="filter-bar">
+            <form method="POST">
+                <div class="search-container">
+                    <input type="text" name="searchQuery" id="searchInput" placeholder="Search For Other Users"
+                        value="<?php echo htmlspecialchars($searchQuery); ?>">
+                    <button type="submit"><img src="Images/Icons/searchIcon.svg" alt="searchIcon" style="width: 20px; height: 20px"></button>
+                </div>
 
-        <form method="POST">
-            <!-- Search bar for entering usernames -->
-            <div class="search-container">
-                <input type="text" name="searchQuery" id="searchInput" placeholder="Search For Other Users"
-                    value="<?php echo htmlspecialchars($searchQuery); ?>">
-                <button type="submit"><img src="Images/Icons/searchIcon.svg" alt="searchIcon" style="width: 20px; height: 20px"></button>
-            </div>
-
-            <div class="search-wrapper">
-                <!-- Filter section -->
                 <div class="filters">
-                    <h3>Filters</h3>
-
                     <!-- Role filter (Players or Trainers) -->
                     <label><input type="radio" name="role" value="player"
                             <?php echo ($userType == "player") ? "checked" : ""; ?>> Players</label>
@@ -170,44 +165,41 @@ mysqli_close($con);
                         ?>
                     </div>
                 </div>
+            </form>
+        </section>
 
-                <!-- Search results section -->
-                <div class="results">
-                    <h3>Search Results</h3>
-                    <div class="results-container">
-                        <?php if (!empty($results)): ?>
-                            <!-- Loop through each search result and display the user -->
-                            <?php foreach ($results as $user): ?>
-                                <div class='user-result'>
-                                    <!-- Display user's profile picture -->
-                                    <img src='<?php echo htmlspecialchars($user["profilePicture"]); ?>' alt='Profile' class='profile-pic'>
-                                    <div class='user-info'>
-                                        <!-- Makes the username clickable so it goes to their profile! (viewProfile.php) -->
-                                        <p class='username'>
-                                            <a href='viewProfile.php?userID=<?php echo $user["userID"]; ?>'>
-                                                <?php echo htmlspecialchars($user["userName"]); ?>
-                                            </a>
-                                        </p>
-                                        <!-- Display user type (Player or Trainer) -->
-                                        <p class='user-type'>
-                                            <?php
-                                            if ($user["userTypeID"] == 1) {
-                                                echo "Player";
-                                            } elseif ($user["userTypeID"] == 2) {
-                                                echo "Trainer - " . (!empty($user["specialty"]) ? htmlspecialchars($user["specialty"]) : "No Specialty Listed");
-                                            }
-                                            ?>
-                                        </p>
-                                    </div>
-                                </div>
-                            <?php endforeach; ?>
-                        <?php else: ?>
-                            <p>No users found.</p>
-                        <?php endif; ?>
+        <!-- Search Results -->
+        <section class="user-results-display">
+            <?php if (!empty($results)): ?>
+                <!-- Loop through each search result and display the user -->
+                <?php foreach ($results as $user): ?>
+                    <div class="user-card">
+                        <!-- Display user's profile picture -->
+                        <img src="<?php echo htmlspecialchars($user["profilePicture"]); ?>" alt="Profile" class="profile-pic">
+                        <div class="user-info">
+                            <!-- Makes the username clickable so it goes to their profile! (viewProfile.php) -->
+                            <p class="username">
+                                <a href="viewProfile.php?userID=<?php echo $user["userID"]; ?>">
+                                    <?php echo htmlspecialchars($user["userName"]); ?>
+                                </a>
+                            </p>
+                            <!-- Display user type (Player or Trainer) -->
+                            <p class="user-type">
+                                <?php
+                                if ($user["userTypeID"] == 1) {
+                                    echo "Player";
+                                } elseif ($user["userTypeID"] == 2) {
+                                    echo "Trainer - " . (!empty($user["specialty"]) ? htmlspecialchars($user["specialty"]) : "No Specialty Listed");
+                                }
+                                ?>
+                            </p>
+                        </div>
                     </div>
-                </div>
-            </div>
-        </form>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <p>No users found.</p>
+            <?php endif; ?>
+        </section>
     </main>
 
     <footer>
@@ -249,6 +241,7 @@ mysqli_close($con);
             <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
         </div>
     </footer>
+
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             const hamburger = document.querySelector(".hamburger");
