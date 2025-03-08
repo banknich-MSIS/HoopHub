@@ -1499,7 +1499,7 @@ input:focus {
   margin-left: 20px;
   margin-right: 20px;
   border-bottom: 1.5px solid var(--secondary-color);
-  height: 100%;
+  height: 30%;
   justify-content: space-between;
   align-items: center;
 }
@@ -1539,7 +1539,7 @@ input:focus {
 .event-details-page {
   height: 40%; /* Banner takes up 40% of the card */
   padding: 3%;
-  padding-top: 0;
+  padding-top: 1%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1852,7 +1852,7 @@ input:focus {
 
 .rsvp-button:hover {
   background-color: var(--secondary-color);
-  color: var(--text-secondary);
+  color: var(--text-primary);
   font-weight: bold;
   transition: background-color 0.3s;
 }
