@@ -127,11 +127,11 @@ mysqli_close($con);
     </header>
 
     <!-- Main Content -->
+    <!-- Main Content -->
     <main class="user-search-main-content">
         <!-- Filter Bar -->
         <section class="filter-bar-user">
             <form method="POST">
-
                 <!-- Specialty Filters -->
                 <div class="filters">
                     <h4 class="trainer-only-label">Specialty Filters</h4>
@@ -154,6 +154,7 @@ mysqli_close($con);
                     </div>
                     <div class="search-and-role">
                         <div class="search-container">
+                            <!-- Added an ID to the search input for JavaScript -->
                             <input type="text" name="searchQuery" id="searchInput" placeholder="Search For Other Users"
                                 value="<?php echo htmlspecialchars($searchQuery); ?>">
                             <button type="submit">
@@ -176,7 +177,8 @@ mysqli_close($con);
         </section>
 
         <!-- Search Results -->
-        <section class="user-results-display">
+        <!-- Added an ID to the results container for JavaScript -->
+        <section class="user-results-display" id="live-search-results">
             <?php if (!empty($results)): ?>
                 <?php foreach ($results as $user): ?>
                     <a class="user-result-link" href="viewProfile.php?userID=<?php echo $user["userID"]; ?>">
@@ -207,7 +209,7 @@ mysqli_close($con);
                                         <?php
                                         // Check friendship status for this user
                                         $sql = "SELECT status, userID1 FROM Friendship 
-                                        WHERE (userID1 = ? AND userID2 = ?) OR (userID1 = ? AND userID2 = ?)";
+                                            WHERE (userID1 = ? AND userID2 = ?) OR (userID1 = ? AND userID2 = ?)";
                                         $stmt = mysqli_prepare($con, $sql);
                                         mysqli_stmt_bind_param($stmt, "iiii", $loggedInUserID, $user["userID"], $user["userID"], $loggedInUserID);
                                         mysqli_stmt_execute($stmt);
