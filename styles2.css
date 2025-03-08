@@ -24,6 +24,18 @@
 
 /*////////////////////////////////// GENERAL STYLES /////////////////////////////////////////*/
 
+.success {
+  text-align: center;
+  color: green;
+  font-weight: bold;
+}
+
+.error {
+  text-align: center;
+  color: red;
+  font-weight: bold;
+}
+
 h1 {
   text-align: center;
   color: var(--text-primary);
@@ -836,7 +848,6 @@ section.user-results-display {
 
 .username-search {
   color: var(--text-light);
-  text-decoration: none;
 }
 
 .user-type-search {
@@ -850,6 +861,7 @@ section.user-results-display {
   transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out,
     background-color 0.3s ease-in-out; /* Smooth transitions */
   display: flex;
+  margin: 10px 20px;
   flex-direction: row;
   border: 1.5px solid var(--accent-color);
   border-radius: 8px;
@@ -1021,23 +1033,6 @@ section.user-results-display {
   margin-bottom: 2%;
 }
 
-.review-btn {
-  padding: 1% 2%;
-  background-color: var(--accent-color2);
-  border: none;
-  border-radius: 5px;
-  color: var(--text-primary);
-  text-decoration: none;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  gap: 1%;
-}
-
-.review-btn i {
-  font-size: 14px;
-}
-
 .reviews-container {
   display: flex;
   gap: 2%;
@@ -1090,35 +1085,6 @@ section.user-results-display {
   color: var(--text-primary);
 }
 
-/* Success and error message styles */
-.success {
-  text-align: center;
-  color: green;
-  font-weight: bold;
-}
-
-.error {
-  text-align: center;
-  color: red;
-  font-weight: bold;
-}
-
-/* Training invite form */
-.invite-form {
-  background-color: var(--background-color);
-  padding: 20px;
-  border-radius: 10px;
-  border: 1.5px solid var(--accent-color);
-  margin-bottom: 20px;
-}
-
-/* Label styles */
-.invite-form label {
-  font-weight: bold;
-  display: block;
-  margin-bottom: 5px;
-}
-
 /* Trainer username input */
 .invite-form input[name="trainerUsername"] {
   width: 100%;
@@ -1126,32 +1092,6 @@ section.user-results-display {
   border-radius: 5px;
   border: 1.5px solid var(--accent-color);
   margin-bottom: 10px;
-}
-
-/* Game details input */
-.invite-form textarea {
-  width: 100%;
-  padding: 10px;
-  border-radius: 5px;
-  border: 1px solid var(--accent-color);
-  resize: none;
-}
-
-/* Invite Form Button */
-.invite-form button {
-  background-color: var(--primary-color);
-  color: white;
-  padding: 10px;
-  border: 1.5px solid var(--accent-color);
-  border-radius: 5px;
-  cursor: pointer;
-  width: 100%;
-  margin-top: 10px;
-}
-
-.invite-form button:hover {
-  background-color: var(--background-color);
-  color: var(--text-primary);
 }
 
 /* Received Invites Container */
@@ -2151,19 +2091,6 @@ input:focus {
   color: var(--text-primary);
 }
 
-/* Success and error message styles */
-.success {
-  text-align: center;
-  color: green;
-  font-weight: bold;
-}
-
-.error {
-  text-align: center;
-  color: red;
-  font-weight: bold;
-}
-
 /* Game invite form */
 .invite-form {
   background-color: var(--background-color);
@@ -2642,8 +2569,6 @@ input:focus {
   background-color: var(--secondary-color);
 }
 
-.profile-settings {
-}
 .profile-actions form {
   display: flex;
   gap: 10px;
