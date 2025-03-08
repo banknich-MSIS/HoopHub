@@ -1,22 +1,25 @@
 /*////////////////////////////////// COLOR KEY /////////////////////////////////////////*/
 
+/* Primary Colors */
 :root {
-  /* Primary Colors */
-  --primary-color: #551144; /* Dark Purple - Used for footer, buttons, etc. */
-  --secondary-color: #f0d57d; /* Light Yellow - Used for banners, highlights, etc. */
-  --accent-color: #aa3509; /* Dark Orange - Used for text, borders, etc. */
+  --primary-color: #551144; /* Dark Purple */
+  --secondary-color: #f0d57d; /* Light Yellow */
+  --accent-color: #aa3509; /* Dark Orange */
   --accent-color2: #ffb481;
-  --background-color: #fff0bf; /* Light Beige - Used for background, containers, etc. */
+  --background-color: #fff0bf; /* Light Beige */
 
   /* Additional Colors */
-  --button-hover-color: #6a1e4b; /* Darker Purple - Used for button hover states */
+  --button-hover-color: #6a1e4b; /* Darker Purple */
 
   /* Text Color Key */
-  --text-primary: #aa3509; /* Dark Orange - Primary text color (e.g., headings, buttons) */
-  --text-secondary: #551144; /* Dark Purple - Secondary text color (e.g., footer links, metadata) */
-  --text-light: #fff0bf; /* Light Beige - Light text color (e.g., buttons on dark backgrounds) */
+  --text-primary: #aa3509; /* Dark Orange */
+  --text-secondary: #551144; /* Dark Purple */
+  --text-light: #fff0bf; /* Light Beige */
 
-  --header-height: 0;
+  /* Event Type Colors */
+  --event-game-color: #4a90e2; /* Blue for Games */
+  --event-practice-color: #50e3c2; /* Teal for Practices */
+  --event-tournament-color: #e94e77; /* Pink for Tournaments */
 }
 
 /*////////////////////////////////// GENERAL STYLES /////////////////////////////////////////*/
@@ -1466,7 +1469,7 @@ input:focus {
 #calendar {
   height: 600px; /* Adjust height as needed */
   width: 100%;
-  background-color: #fff;
+  background-color: #fff; /* Keep white for contrast */
   border-radius: 10px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   padding: 10px;
@@ -1477,17 +1480,68 @@ input:focus {
   margin-bottom: 10px;
 }
 
+.fc-button {
+  background-color: var(--accent-color); /* Dark Orange */
+  border: none;
+  color: var(--text-light); /* Light Beige */
+  padding: 5px 10px;
+  border-radius: 3px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.fc-button:hover {
+  background-color: var(--button-hover-color); /* Darker Purple */
+}
+
+.fc-button-primary {
+  background-color: var(--accent-color); /* Dark Orange */
+}
+
+.fc-button-primary:hover {
+  background-color: var(--button-hover-color); /* Darker Purple */
+}
+
+.fc-toolbar-title {
+  color: var(--text-primary); /* Dark Orange */
+  font-size: 1.5em;
+}
+
 .fc-event {
   cursor: pointer;
-  background-color: #aa3509; /* Match your theme color */
   border: none;
   padding: 2px 5px;
   border-radius: 3px;
   font-size: 12px;
+  color: var(--text-light); /* Light Beige */
+}
+
+.fc-event[data-event-type="Game"] {
+  background-color: var(--event-game-color); /* Blue for Games */
+}
+
+.fc-event[data-event-type="Practice"] {
+  background-color: var(--event-practice-color); /* Teal for Practices */
+}
+
+.fc-event[data-event-type="Tournament"] {
+  background-color: var(--event-tournament-color); /* Pink for Tournaments */
 }
 
 .fc-event:hover {
   opacity: 0.8;
+}
+
+.event-tooltip {
+  position: absolute;
+  background-color: #333;
+  color: #fff;
+  padding: 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  z-index: 1000;
+  pointer-events: none;
+  white-space: nowrap;
 }
 
 @media (max-width: 768px) {
@@ -1504,19 +1558,6 @@ input:focus {
     font-size: 1.2em;
   }
 }
-
-.event-tooltip {
-  position: absolute;
-  background-color: #333;
-  color: #fff;
-  padding: 8px;
-  border-radius: 4px;
-  font-size: 12px;
-  z-index: 1000;
-  pointer-events: none;
-  white-space: nowrap;
-}
-
 .event-details {
   height: 40%; /* Banner takes up 40% of the card */
   padding: 3%;
