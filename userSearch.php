@@ -131,26 +131,6 @@ mysqli_close($con);
         <!-- Filter Bar -->
         <section class="filter-bar-user">
             <form method="POST">
-                <!-- Search Bar and Role Filters -->
-                <div class="search-and-role">
-                    <div class="search-container">
-                        <input type="text" name="searchQuery" id="searchInput" placeholder="Search For Other Users"
-                            value="<?php echo htmlspecialchars($searchQuery); ?>">
-                        <button type="submit">
-                            <img src="Images/Icons/searchIcon.svg" alt="searchIcon" style="width: 20px; height: 20px">
-                        </button>
-                    </div>
-                    <h3>Filter by User Type:</h3>
-                    <!-- Role filter (Players or Trainers) -->
-                    <div class="role-filters">
-                        <label>
-                            <input type="radio" name="role" value="player" <?php echo ($userType == "player") ? "checked" : ""; ?>> Players
-                        </label>
-                        <label>
-                            <input type="radio" name="role" value="trainer" <?php echo ($userType == "trainer") ? "checked" : ""; ?>> Trainers
-                        </label>
-                    </div>
-                </div>
 
                 <!-- Specialty Filters -->
                 <div class="filters">
@@ -171,6 +151,25 @@ mysqli_close($con);
                             echo "<label><input type='checkbox' name='specialty[]' value='$specialty' $checked> $specialty</label>";
                         }
                         ?>
+                    </div>
+                    <div class="search-and-role">
+                        <div class="search-container">
+                            <input type="text" name="searchQuery" id="searchInput" placeholder="Search For Other Users"
+                                value="<?php echo htmlspecialchars($searchQuery); ?>">
+                            <button type="submit">
+                                <img src="Images/Icons/searchIcon.svg" alt="searchIcon" style="width: 20px; height: 20px">
+                            </button>
+                        </div>
+                        <h3>Filter by User Type:</h3>
+                        <!-- Role filter (Players or Trainers) -->
+                        <div class="role-filters">
+                            <label>
+                                <input type="radio" name="role" value="player" <?php echo ($userType == "player") ? "checked" : ""; ?>> Players
+                            </label>
+                            <label>
+                                <input type="radio" name="role" value="trainer" <?php echo ($userType == "trainer") ? "checked" : ""; ?>> Trainers
+                            </label>
+                        </div>
                     </div>
                 </div>
             </form>
