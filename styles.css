@@ -858,7 +858,7 @@ section.user-results-display {
 
 .username-search {
   color: var(--text-light);
-  border-bottom: 1px solid var(--accent-color);
+  border-bottom: 2px solid var(--background-color);
 }
 
 .user-type-search {
@@ -881,10 +881,10 @@ section.user-results-display {
     background-color 0.3s ease-in-out; /* Smooth transitions */
   display: flex;
   flex-direction: row;
-  border: 1.5px solid var(--accent-color);
+  border: 1.5px solid var(--primary-color);
   border-radius: 8px;
   overflow: hidden;
-  background-color: var(--background-color);
+  background-color: var(--accent-color);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
@@ -904,7 +904,6 @@ section.user-results-display {
   border-radius: 10px;
   text-align: left;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-  border: 1.5px solid var(--primary-color);
   display: flex;
   flex-direction: column;
 }
