@@ -1494,9 +1494,9 @@ input:focus {
 
 /* Hover state for buttons */
 .fc .fc-button-primary:hover {
-  background-color: var(--button-hover-color) !important; /* Darker Purple */
-  border-color: var(--button-hover-color) !important; /* Darker Purple */
-  color: var(--text-light) !important; /* Light Beige */
+  background-color: var(#802705) !important;
+  border-color: var(#802705) !important;
+  color: var(--text-light) !important;
 }
 
 /* Active state for buttons (when clicked or selected) */
@@ -1514,7 +1514,7 @@ input:focus {
   color: #666 !important; /* Darker gray for disabled text */
 }
 .fc-toolbar-title {
-  color: var(--text-primary); /* Dark Orange */
+  color: black;
   font-size: 1.5em;
 }
 
