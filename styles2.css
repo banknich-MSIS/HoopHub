@@ -1530,6 +1530,11 @@ input:focus {
   background-color: var(--event-tournament-color); /* Pink for Tournaments */
 }
 
+.event-details-page p {
+  margin: 0.5rem 0;
+  color: var(--text-secondary); /* Dark Purple */
+}
+
 .event-details-page {
   height: 40%; /* Banner takes up 40% of the card */
   padding: 3%;
@@ -1541,7 +1546,7 @@ input:focus {
   position: relative;
 }
 
-.event-details strong {
+.event-details-page strong {
   color: var(--text-primary); /* Dark Orange */
 }
 
