@@ -846,6 +846,10 @@ section.user-results-display {
   text-decoration: none;
 }
 
+.user-result-link {
+  text-decoration: none;
+}
+
 .username-search {
   color: var(--text-light);
 }

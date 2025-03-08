@@ -173,7 +173,7 @@ mysqli_close($con);
             <?php if (!empty($results)): ?>
                 <!-- Loop through each search result and display the user -->
                 <?php foreach ($results as $user): ?>
-                    <a href="viewProfile.php?userID=<?php echo $user["userID"]; ?>">
+                    <a class="user-result-link" href="viewProfile.php?userID=<?php echo $user["userID"]; ?>">
                         <div class="user-card">
                             <!-- Display user's profile picture -->
                             <img src="<?php echo htmlspecialchars($user["profilePicture"]); ?>" alt="Profile" class="profile-pic">
