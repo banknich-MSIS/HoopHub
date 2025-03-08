@@ -11,20 +11,6 @@ if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
 
-function getRandomCourt($con)
-{
-    $sql = "SELECT courtID FROM Court ORDER BY RAND() LIMIT 1";
-    $result = mysqli_query($con, $sql);
-    if ($result && mysqli_num_rows($result) > 0) {
-        $row = mysqli_fetch_assoc($result);
-        return $row['courtID'];
-    }
-    return 0;
-}
-
-$courtID = $_SESSION['court_of_the_week'];
-
-
 ?>
 <!DOCTYPE html>
 <html lang="en">
