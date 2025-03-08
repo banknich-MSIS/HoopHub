@@ -131,6 +131,7 @@ mysqli_close($con);
         <!-- Filter Bar -->
         <section class="filter-bar-user">
             <form method="POST">
+
                 <!-- Specialty Filters -->
                 <div class="filters">
                     <h4 class="trainer-only-label">Specialty Filters</h4>
@@ -153,7 +154,6 @@ mysqli_close($con);
                     </div>
                     <div class="search-and-role">
                         <div class="search-container">
-                            <!-- Updated: Added an ID to the search input for JavaScript -->
                             <input type="text" name="searchQuery" id="searchInput" placeholder="Search For Other Users"
                                 value="<?php echo htmlspecialchars($searchQuery); ?>">
                             <button type="submit">
@@ -175,9 +175,8 @@ mysqli_close($con);
             </form>
         </section>
 
-        <!-- Search Results Container -->
-        <!-- Updated: Added an ID to the search results container for JavaScript -->
-        <div id="live-search-results">
+        <!-- Search Results -->
+        <section class="user-results-display">
             <?php if (!empty($results)): ?>
                 <?php foreach ($results as $user): ?>
                     <a class="user-result-link" href="viewProfile.php?userID=<?php echo $user["userID"]; ?>">
@@ -248,7 +247,7 @@ mysqli_close($con);
             <?php else: ?>
                 <p>No users found.</p>
             <?php endif; ?>
-        </div>
+        </section>
     </main>
 
     <footer>
@@ -327,8 +326,6 @@ mysqli_close($con);
                 }
             });
         });
-
-
 
         document.addEventListener("DOMContentLoaded", function() {
             const friendRequestForms = document.querySelectorAll(".user-search-request form");
