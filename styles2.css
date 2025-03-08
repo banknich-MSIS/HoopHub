@@ -1476,7 +1476,7 @@ input:focus {
   margin-bottom: 10px; /* Add spacing below the heading */
 }
 
-.filter-bar {
+.filter-form {
   display: flex;
   align-items: center;
   gap: 15px; /* Add spacing between filter elements */
@@ -1514,7 +1514,7 @@ input:focus {
   color: #999; /* Light gray placeholder text */
 }
 
-.filter-section button[type="submit"] {
+.apply-button {
   padding: 8px 16px;
   background-color: var(--accent-color); /* Orange background */
   border: none;
@@ -1524,7 +1524,7 @@ input:focus {
   transition: background-color 0.3s ease;
 }
 
-.filter-section button[type="submit"]:hover {
+.apply-button:hover {
   background-color: var(--button-hover-color); /* Darker Purple on hover */
 }
 
