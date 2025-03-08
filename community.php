@@ -80,44 +80,49 @@ $zipCode = $_GET['zipCode'] ?? '';
                 <!-- Left Column (1fr) -->
                 <div class="events-calendar">
                     <div id="calendar"></div>
-
-                    <!-- Filter Section -->
-                    <div class="filter-section">
-                        <h2>Filter Events</h2>
-                        <form id="filterForm">
-                            <!-- Event Type Filter -->
-                            <div class="filter-group">
-                                <label for="eventType">Event Type:</label>
-                                <select id="eventType" name="eventType">
-                                    <option value="" <?php echo (empty($eventType)) ? 'selected' : ''; ?>>All</option>
-                                    <option value="Game" <?php echo ($eventType === 'Game') ? 'selected' : ''; ?>>Game</option>
-                                    <option value="Practice" <?php echo ($eventType === 'Practice') ? 'selected' : ''; ?>>Practice</option>
-                                    <option value="Tournament" <?php echo ($eventType === 'Tournament') ? 'selected' : ''; ?>>Tournament</option>
-                                </select>
-                            </div>
-
-                            <!-- Zip Code Filter -->
-                            <div class="filter-group">
-                                <label for="zipCode">Zip Code:</label>
-                                <input type="text" id="zipCode" name="zipCode" placeholder="Enter your zip code" value="<?php echo htmlspecialchars($zipCode); ?>">
-                            </div>
-
-                            <!-- Submit Button -->
-                            <button type="submit">Apply Filters</button>
-                        </form>
-                    </div>
                 </div>
 
                 <!-- Right Column (2fr) -->
                 <div class="events-content">
-                    <div class="events-carousel">
-                        <?php
-                        // Get filters from the form submission
-                        $eventType = $_GET['eventType'] ?? '';
-                        $zipCode = $_GET['zipCode'] ?? '';
 
-                        // Fetch events for the calendar with filters
-                        $calendarEventsQuery = "
+                    <!-- Right Column (2fr) -->
+                    <div class="events-content">
+                        <!-- Filter Section -->
+                        <div class="filter-section">
+                            <h2 class="filter-heading">Filter Events</h2>
+                            <div class="filter-bar">
+                                <form id="filterForm">
+                                    <!-- Event Type Filter -->
+                                    <div class="filter-group">
+                                        <label for="eventType">Event Type:</label>
+                                        <select id="eventType" name="eventType">
+                                            <option value="" <?php echo (empty($eventType)) ? 'selected' : ''; ?>>All</option>
+                                            <option value="Game" <?php echo ($eventType === 'Game') ? 'selected' : ''; ?>>Game</option>
+                                            <option value="Practice" <?php echo ($eventType === 'Practice') ? 'selected' : ''; ?>>Practice</option>
+                                            <option value="Tournament" <?php echo ($eventType === 'Tournament') ? 'selected' : ''; ?>>Tournament</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- Zip Code Filter -->
+                                    <div class="filter-group">
+                                        <label for="zipCode">Zip Code:</label>
+                                        <input type="text" id="zipCode" name="zipCode" placeholder="Enter your zip code" value="<?php echo htmlspecialchars($zipCode); ?>">
+                                    </div>
+
+                                    <!-- Submit Button -->
+                                    <button type="submit">Apply Filters</button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="events-carousel">
+                            <?php
+                            // Get filters from the form submission
+                            $eventType = $_GET['eventType'] ?? '';
+                            $zipCode = $_GET['zipCode'] ?? '';
+
+                            // Fetch events for the calendar with filters
+                            $calendarEventsQuery = "
     SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
     CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
     c.latitude, c.longitude, e.eventType
@@ -128,57 +133,57 @@ $zipCode = $_GET['zipCode'] ?? '';
     WHERE 1=1
 ";
 
-                        // Add event type filter
-                        if (!empty($eventType)) {
-                            $calendarEventsQuery .= " AND e.eventType = '$eventType'";
-                        }
+                            // Add event type filter
+                            if (!empty($eventType)) {
+                                $calendarEventsQuery .= " AND e.eventType = '$eventType'";
+                            }
 
-                        // Add zip code filter
-                        if (!empty($zipCode)) {
-                            $calendarEventsQuery .= " AND a.zip = '$zipCode'";
-                        }
+                            // Add zip code filter
+                            if (!empty($zipCode)) {
+                                $calendarEventsQuery .= " AND a.zip = '$zipCode'";
+                            }
 
-                        $calendarEventsQuery .= " ORDER BY e.eventDate ASC;";
+                            $calendarEventsQuery .= " ORDER BY e.eventDate ASC;";
 
-                        $calendarEventsResult = mysqli_query($con, $calendarEventsQuery);
-                        $calendarEvents = mysqli_fetch_all($calendarEventsResult, MYSQLI_ASSOC);
+                            $calendarEventsResult = mysqli_query($con, $calendarEventsQuery);
+                            $calendarEvents = mysqli_fetch_all($calendarEventsResult, MYSQLI_ASSOC);
 
-                        // Fetch only 4 events for the carousel with the same filters
-                        $carouselEventsQuery = str_replace("ORDER BY e.eventDate ASC", "ORDER BY e.eventDate ASC LIMIT 4", $calendarEventsQuery);
-                        $carouselEventsResult = mysqli_query($con, $carouselEventsQuery);
-                        $carouselEvents = mysqli_fetch_all($carouselEventsResult, MYSQLI_ASSOC);
-                        ?>
+                            // Fetch only 4 events for the carousel with the same filters
+                            $carouselEventsQuery = str_replace("ORDER BY e.eventDate ASC", "ORDER BY e.eventDate ASC LIMIT 4", $calendarEventsQuery);
+                            $carouselEventsResult = mysqli_query($con, $carouselEventsQuery);
+                            $carouselEvents = mysqli_fetch_all($carouselEventsResult, MYSQLI_ASSOC);
+                            ?>
 
-                        <?php
-                        foreach ($carouselEvents as $event):
-                            $eventDate = date("F j, Y", strtotime($event['eventDate']));
-                            $eventTime = date("g:i A", strtotime($event['eventTime']));
-                        ?>
-                            <div class="event-card">
-                                <!-- Replace the image with a map container -->
-                                <div id="map-<?php echo $event['eventID']; ?>" class="event-map"></div>
-                                <div class="event-details">
-                                    <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
-                                    <p><?php echo htmlspecialchars("$eventDate at $eventTime"); ?></p>
-                                    <p><?php echo htmlspecialchars($event['courtName']); ?></p>
-                                    <p><?php echo htmlspecialchars($event['fullAddress']); ?></p>
-                                    <button class="rsvp-button">RSVP</button>
+                            <?php
+                            foreach ($carouselEvents as $event):
+                                $eventDate = date("F j, Y", strtotime($event['eventDate']));
+                                $eventTime = date("g:i A", strtotime($event['eventTime']));
+                            ?>
+                                <div class="event-card">
+                                    <!-- Replace the image with a map container -->
+                                    <div id="map-<?php echo $event['eventID']; ?>" class="event-map"></div>
+                                    <div class="event-details">
+                                        <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
+                                        <p><?php echo htmlspecialchars("$eventDate at $eventTime"); ?></p>
+                                        <p><?php echo htmlspecialchars($event['courtName']); ?></p>
+                                        <p><?php echo htmlspecialchars($event['fullAddress']); ?></p>
+                                        <button class="rsvp-button">RSVP</button>
+                                    </div>
                                 </div>
-                            </div>
-                        <?php endforeach; ?>
-                    </div>
+                            <?php endforeach; ?>
+                        </div>
 
-                    <!-- Progress Bar -->
-                    <div class="carousel-progress">
-                        <?php for ($i = 0; $i < count($carouselEvents); $i++): ?>
-                            <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>" onclick="goToEvent(<?php echo $i; ?>)"></div>
-                        <?php endfor; ?>
-                    </div>
+                        <!-- Progress Bar -->
+                        <div class="carousel-progress">
+                            <?php for ($i = 0; $i < count($carouselEvents); $i++): ?>
+                                <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>" onclick="goToEvent(<?php echo $i; ?>)"></div>
+                            <?php endfor; ?>
+                        </div>
 
-                    <!-- See More Button -->
-                    <a href="events.php" class="see-more-button">See More Events</a>
+                        <!-- See More Button -->
+                        <a href="events.php" class="see-more-button">See More Events</a>
+                    </div>
                 </div>
-            </div>
         </section>
         <!-- Connect with Trainers and Teams Section -->
         <section class="trainers-section">

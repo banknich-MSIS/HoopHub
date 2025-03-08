@@ -1465,6 +1465,68 @@ input:focus {
 .event-card.active {
   opacity: 1;
 }
+/* Filter Section */
+.filter-section {
+  margin-bottom: 20px; /* Add spacing below the filter section */
+}
+
+.filter-heading {
+  color: var(--accent-color); /* Orange color for the heading */
+  font-size: 1.5em;
+  margin-bottom: 10px; /* Add spacing below the heading */
+}
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Add spacing between filter elements */
+  padding: 10px;
+  background-color: var(--background-color); /* Light Beige background */
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Add spacing between label and input */
+}
+
+.filter-group label {
+  font-weight: bold;
+  color: var(--text-secondary); /* Dark Purple for labels */
+}
+
+.filter-group select,
+.filter-group input[type="text"] {
+  padding: 8px;
+  border: 1px solid var(--accent-color); /* Orange border */
+  border-radius: 4px;
+  background-color: white;
+  color: var(--text-secondary); /* Dark Purple for text */
+}
+
+.filter-group select {
+  cursor: pointer;
+}
+
+.filter-group input[type="text"]::placeholder {
+  color: #999; /* Light gray placeholder text */
+}
+
+.filter-section button[type="submit"] {
+  padding: 8px 16px;
+  background-color: var(--accent-color); /* Orange background */
+  border: none;
+  border-radius: 4px;
+  color: var(--text-light); /* Light Beige text */
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.filter-section button[type="submit"]:hover {
+  background-color: var(--button-hover-color); /* Darker Purple on hover */
+}
 
 #calendar {
   height: 600px; /* Adjust height as needed */
