@@ -901,6 +901,8 @@ section.user-results-display {
   text-align: left;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
   border: 1.5px solid var(--accent-color);
+  display: flex;
+  flex-direction: column;
 }
 
 .results {
@@ -978,11 +980,6 @@ section.user-results-display {
 .user-type {
   font-size: 0.9rem; /* Changed from 0.9rem to rem for responsiveness */
   color: var(--text-primary);
-}
-
-.trainer-selected {
-  display: flex;
-  flex-direction: row;
 }
 
 .specialty-checkboxes {

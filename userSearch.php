@@ -135,35 +135,32 @@ mysqli_close($con);
                     <input type="text" name="searchQuery" id="searchInput" placeholder="Search For Other Users"
                         value="<?php echo htmlspecialchars($searchQuery); ?>">
                     <button type="submit"><img src="Images/Icons/searchIcon.svg" alt="searchIcon" style="width: 20px; height: 20px"></button>
-                </div>
-
-                <div class="filters">
                     <!-- Role filter (Players or Trainers) -->
                     <label><input type="radio" name="role" value="player"
                             <?php echo ($userType == "player") ? "checked" : ""; ?>> Players</label>
                     <label><input type="radio" name="role" value="trainer"
                             <?php echo ($userType == "trainer") ? "checked" : ""; ?>> Trainers</label>
 
-                    <!-- Trainer Specialty Filters (Visible when Trainer is selected) -->
-                    <div class="trainer-selected">
-                        <h4 class="trainer-only-label">Trainer Specialty (Only Applies to Trainers)</h4>
-                        <div class="specialty-checkboxes">
-                            <?php
-                            $specialties = [
-                                "Skill Development",
-                                "Strength and Conditioning",
-                                "Position-Specific Training",
-                                "Rehabilitation and Injury Prevention",
-                                "Youth Development",
-                                "Shooting Coaching"
-                            ];
+                </div>
 
-                            foreach ($specialties as $specialty) {
-                                $checked = (isset($_POST['specialty']) && in_array($specialty, $_POST['specialty'])) ? "checked" : "";
-                                echo "<label><input type='checkbox' name='specialty[]' value='$specialty' $checked> $specialty</label>";
-                            }
-                            ?>
-                        </div>
+                <div class="filters">
+                    <h4 class="trainer-only-label">Trainer Specialty (Only Applies to Trainers)</h4>
+                    <div class="specialty-checkboxes">
+                        <?php
+                        $specialties = [
+                            "Skill Development",
+                            "Strength and Conditioning",
+                            "Position-Specific Training",
+                            "Rehabilitation and Injury Prevention",
+                            "Youth Development",
+                            "Shooting Coaching"
+                        ];
+
+                        foreach ($specialties as $specialty) {
+                            $checked = (isset($_POST['specialty']) && in_array($specialty, $_POST['specialty'])) ? "checked" : "";
+                            echo "<label><input type='checkbox' name='specialty[]' value='$specialty' $checked> $specialty</label>";
+                        }
+                        ?>
                     </div>
                 </div>
             </form>
