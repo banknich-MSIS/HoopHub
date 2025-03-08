@@ -137,7 +137,7 @@ if (!$con) {
                         <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
                         <p class="event-type"><?php echo htmlspecialchars($event['eventType']); ?></p>
                     </div>
-                    <div class="event-details">
+                    <div class="event-details-page">
                         <p><strong>Date:</strong> <?php echo htmlspecialchars($event['eventDate']); ?></p>
                         <p><strong>Time:</strong> <?php echo htmlspecialchars($event['eventTime']); ?></p>
                         <p><strong>Location:</strong> <?php echo htmlspecialchars($event['street'] . ', ' . $event['city'] . ', ' . $event['state'] . ' ' . $event['zip']); ?></p>
