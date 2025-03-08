@@ -851,6 +851,7 @@ section.user-results-display {
 
 .username-search {
   color: var(--text-light);
+  border-bottom: 1px solid var(--accent-color);
 }
 
 .user-type-search {
@@ -1408,7 +1409,7 @@ input:focus {
 
 .filter-bar form {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   gap: 1rem;
 }
