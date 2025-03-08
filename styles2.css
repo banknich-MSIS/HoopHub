@@ -930,7 +930,8 @@ section.user-results-display {
   outline: none;
   padding: 10px;
   font-size: 1rem; /* Changed from 1rem to rem for responsiveness */
-  border-radius: 20px;
+  border-radius: 8px;
+  border: none !important;
   background-color: var(--secondary-color);
   color: black;
 }
