@@ -179,12 +179,11 @@ mysqli_close($con);
                             <img src="<?php echo htmlspecialchars($user["profilePicture"]); ?>" alt="Profile" class="profile-pic">
                             <div class="user-info-search">
                                 <!-- Makes the username clickable so it goes to their profile! (viewProfile.php) -->
-                                <p class="username-search">
+                                <h2 class="username-search">
                                     <?php echo htmlspecialchars($user["userName"]); ?>
-
-                                </p>
+                                </h2>
                                 <!-- Display user type (Player or Trainer) -->
-                                <p class="user-type-search">
+                                <h3 class="user-type-search">
                                     <?php
                                     if ($user["userTypeID"] == 1) {
                                         echo "Player";
@@ -192,7 +191,7 @@ mysqli_close($con);
                                         echo "Trainer - " . (!empty($user["specialty"]) ? htmlspecialchars($user["specialty"]) : "No Specialty Listed");
                                     }
                                     ?>
-                                </p>
+                                </h3>
                             </div>
                         </div>
                     </a>
