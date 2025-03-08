@@ -1472,7 +1472,6 @@ input:focus {
   gap: 1rem;
   padding: 1rem;
   overflow-y: auto;
-  max-height: calc(70% - 200px); /* Adjust based on your layout */
   background-color: var(--background-color); /* Light Beige */
 }
 
@@ -1492,6 +1491,7 @@ input:focus {
 .event-card-page:hover {
   transform: translateY(-5px);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  background-color: var(--button-hover-color);
 }
 
 .event-header {
@@ -1499,7 +1499,7 @@ input:focus {
   margin-left: 20px;
   margin-right: 20px;
   border-bottom: 1.5px solid var(--secondary-color);
-  height: 30%;
+  height: 22%;
   justify-content: space-between;
   align-items: center;
 }
@@ -1840,7 +1840,7 @@ input:focus {
 .rsvp-button {
   position: relative;
   right: 20px;
-  bottom: 18px;
+  bottom: 35px;
   background-color: var(--text-primary);
   color: var(--text-light);
   border: none;
