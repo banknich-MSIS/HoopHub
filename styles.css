@@ -860,7 +860,7 @@ section.user-results-display {
 
 .filter-bar-user form {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   align-items: center;
   width: 95%;
   margin: auto;
