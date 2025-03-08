@@ -179,18 +179,17 @@ mysqli_close($con);
         <!-- Search Results -->
         <section class="user-results-display">
             <?php if (!empty($results)): ?>
-                <!-- Loop through each search result and display the user -->
                 <?php foreach ($results as $user): ?>
                     <a class="user-result-link" href="viewProfile.php?userID=<?php echo $user["userID"]; ?>">
                         <div class="user-card">
                             <!-- Display user's profile picture -->
                             <img src="<?php echo htmlspecialchars($user["profilePicture"]); ?>" alt="Profile" class="profile-pic">
                             <div class="user-info-search">
-                                <!-- Makes the username clickable so it goes to their profile! (viewProfile.php) -->
+                                <!-- Username -->
                                 <h2 class="username-search">
                                     <?php echo htmlspecialchars($user["userName"]); ?>
                                 </h2>
-                                <!-- Display user type (Player or Trainer) -->
+                                <!-- User type -->
                                 <h3 class="user-type-search">
                                     <?php
                                     if ($user["userTypeID"] == 1) {
@@ -201,8 +200,47 @@ mysqli_close($con);
                                     ?>
                                 </h3>
                             </div>
-                            <div class="user-search-request">
 
+                            <!-- Friend Request Button -->
+                            <div class="user-search-request">
+                                <?php if ($user["userID"] != $loggedInUserID): ?>
+                                    <?php if ($loggedInUserID): ?>
+                                        <?php
+                                        // Check friendship status for this user
+                                        $sql = "SELECT status, userID1 FROM Friendship 
+                                        WHERE (userID1 = ? AND userID2 = ?) OR (userID1 = ? AND userID2 = ?)";
+                                        $stmt = mysqli_prepare($con, $sql);
+                                        mysqli_stmt_bind_param($stmt, "iiii", $loggedInUserID, $user["userID"], $user["userID"], $loggedInUserID);
+                                        mysqli_stmt_execute($stmt);
+                                        $result = mysqli_stmt_get_result($stmt);
+                                        $friendship = mysqli_fetch_assoc($result);
+                                        $friendshipStatus = $friendship['status'] ?? null;
+                                        $requestSender = $friendship['userID1'] ?? null;
+                                        mysqli_stmt_close($stmt);
+                                        ?>
+
+                                        <form method="POST" action="viewProfile.php?userID=<?php echo $user["userID"]; ?>">
+                                            <input type="hidden" name="friendID" value="<?php echo $user["userID"]; ?>">
+                                            <?php if (!$friendshipStatus): ?>
+                                                <!-- No friendship exists -->
+                                                <button type="submit" name="action" value="send" class="friend-request-btn">Add Friend</button>
+                                            <?php elseif ($friendshipStatus == 'pending' && $requestSender == $loggedInUserID): ?>
+                                                <!-- Request sent by the logged-in user -->
+                                                <button type="submit" name="action" value="cancel" class="friend-request-btn">Request Sent</button>
+                                            <?php elseif ($friendshipStatus == 'pending' && $requestSender != $loggedInUserID): ?>
+                                                <!-- Request received from the other user -->
+                                                <button type="submit" name="action" value="accept" class="friend-request-btn">Accept</button>
+                                                <button type="submit" name="action" value="decline" class="friend-request-btn">Decline</button>
+                                            <?php elseif ($friendshipStatus == 'accepted'): ?>
+                                                <!-- Already friends -->
+                                                <button type="button" class="friend-request-btn" disabled>Added</button>
+                                            <?php endif; ?>
+                                        </form>
+                                    <?php else: ?>
+                                        <!-- User is not logged in -->
+                                        <button onclick="showLoginPopup()" class="friend-request-btn">Add Friend</button>
+                                    <?php endif; ?>
+                                <?php endif; ?>
                             </div>
                         </div>
                     </a>
@@ -254,6 +292,45 @@ mysqli_close($con);
     </footer>
 
     <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const friendRequestForms = document.querySelectorAll(".user-search-request form");
+
+            friendRequestForms.forEach(form => {
+                form.addEventListener("submit", function(e) {
+                    e.preventDefault(); // Prevent the default form submission
+
+                    const formData = new FormData(form);
+                    const action = formData.get("action");
+                    const friendID = formData.get("friendID");
+
+                    fetch("addFriend.php", { // Updated file name
+                            method: "POST",
+                            body: formData
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                // Update the button text dynamically
+                                const button = form.querySelector("button");
+                                if (action === "send") {
+                                    button.textContent = "Request Sent";
+                                    button.disabled = true;
+                                } else if (action === "cancel") {
+                                    button.textContent = "Add Friend";
+                                } else if (action === "accept") {
+                                    button.textContent = "Added";
+                                    button.disabled = true;
+                                } else if (action === "decline") {
+                                    form.remove(); // Remove the form if the request is declined
+                                }
+                            } else {
+                                alert("Error: " + data.message);
+                            }
+                        })
+                        .catch(error => console.error("Error:", error));
+                });
+            });
+        });
         document.addEventListener("DOMContentLoaded", function() {
             const hamburger = document.querySelector(".hamburger");
             const navLinks = document.getElementById("nav-links");
