@@ -398,23 +398,57 @@ $zipCode = $_GET['zipCode'] ?? '';
             // Initialize FullCalendar
             var calendarEl = document.getElementById('calendar');
             var calendar = new FullCalendar.Calendar(calendarEl, {
-                initialView: 'dayGridMonth', // Monthly view (can switch to 'timeGridWeek' for weekly)
+                initialView: 'dayGridMonth',
                 headerToolbar: {
-                    left: 'prev,next today',
-                    center: 'title',
-                    right: 'dayGridMonth,timeGridWeek' // Allow switching between monthly and weekly views
+                    left: '', // No buttons on the left
+                    center: 'title', // Title centered at the top
+                    right: '' // No buttons on the right
+                },
+                customButtons: {
+                    prev: {
+                        text: 'Prev',
+                        click: function() {
+                            calendar.prev();
+                        }
+                    },
+                    next: {
+                        text: 'Next',
+                        click: function() {
+                            calendar.next();
+                        }
+                    },
+                    today: {
+                        text: 'Today',
+                        click: function() {
+                            calendar.today();
+                        }
+                    },
+                    month: {
+                        text: 'Month',
+                        click: function() {
+                            calendar.changeView('dayGridMonth');
+                        }
+                    },
+                    week: {
+                        text: 'Week',
+                        click: function() {
+                            calendar.changeView('timeGridWeek');
+                        }
+                    }
+                },
+                footerToolbar: {
+                    left: 'prev,today,next', // Buttons on the left
+                    center: '', // No content in the center
+                    right: 'month,week' // Buttons on the right
                 },
                 events: formattedEvents,
                 eventClick: function(info) {
-                    // Redirect to event page when clicked
                     window.location.href = info.event.extendedProps.url;
                 },
                 eventDidMount: function(info) {
-                    // Add event type as a data attribute for CSS styling
                     info.el.setAttribute('data-event-type', info.event.extendedProps.eventType);
                 },
                 eventMouseEnter: function(info) {
-                    // Show tooltip on hover
                     var tooltip = document.createElement('div');
                     tooltip.className = 'event-tooltip';
                     tooltip.innerHTML = `<strong>${info.event.title}</strong><br>${info.event.extendedProps.description}`;
@@ -430,7 +464,6 @@ $zipCode = $_GET['zipCode'] ?? '';
                     });
                 }
             });
-
             calendar.render();
         });
         document.addEventListener("DOMContentLoaded", function() {
