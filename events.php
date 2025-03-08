@@ -83,6 +83,11 @@ if (!$con) {
                 </select>
                 <input type="text" id="event-search" placeholder="Search events..." />
                 <input type="text" id="location-search" placeholder="Enter Zip Code..." />
+                <select id="radius">
+                    <option value="5">5 miles</option>
+                    <option value="10">10 miles</option>
+                    <option value="25">25 miles</option>
+                </select>
                 <button type="submit">Apply Filter</button>
             </form>
         </section>
@@ -195,7 +200,6 @@ if (!$con) {
             <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
         </div>
     </footer>
-
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             const map = L.map('map').setView([39.8283, -98.5795], 4); // Default view (center of the US)
@@ -208,6 +212,7 @@ if (!$con) {
             async function getCoordinates(zipCode) {
                 return new Promise((resolve, reject) => {
                     geocoder.geocode(zipCode, (results) => {
+                        console.log('Geocoding results:', results); // Debugging
                         if (results.length > 0) {
                             resolve(results[0].center); // { lat, lng }
                         } else {
@@ -233,12 +238,15 @@ if (!$con) {
             async function filterEventsByLocation(zipCode, radius) {
                 try {
                     const userLocation = await getCoordinates(zipCode);
-                    const eventCards = document.querySelectorAll('.event-card-page');
+                    console.log('User location:', userLocation); // Debugging
 
+                    const eventCards = document.querySelectorAll('.event-card-page');
                     eventCards.forEach(card => {
                         const eventLat = parseFloat(card.dataset.lat);
                         const eventLng = parseFloat(card.dataset.lng);
                         const distance = haversineDistance(userLocation.lat, userLocation.lng, eventLat, eventLng);
+
+                        console.log(`Event: ${card.querySelector('h2').textContent}, Distance: ${distance} miles`); // Debugging
 
                         if (distance <= radius) {
                             card.style.display = 'block'; // Show event within radius
@@ -255,18 +263,12 @@ if (!$con) {
                 e.preventDefault(); // Prevent form submission
 
                 const zipCode = document.getElementById('location-search').value;
-                const radius = parseFloat(document.getElementById('radius').value);
+                const radius = parseFloat(document.getElementById('radius').value); // Get selected radius
 
                 if (zipCode) {
                     await filterEventsByLocation(zipCode, radius);
                 }
             });
-        });
-
-        document.getElementById('event-filter-form').addEventListener('submit', function(e) {
-            e.preventDefault(); // Prevent form submission
-            const eventType = document.getElementById('event-type').value;
-            window.location.href = `events.php?event-type=${eventType}`; // Reload the page with the filter applied
         });
 
         document.addEventListener("DOMContentLoaded", function() {
