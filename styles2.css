@@ -1850,7 +1850,8 @@ input:focus {
 }
 
 .rsvp-button:hover {
-  background-color: var(--primary-color);
+  background-color: var(--secondary-color);
+  color: var(--text-primary);
   transition: background-color 0.3s;
 }
 
