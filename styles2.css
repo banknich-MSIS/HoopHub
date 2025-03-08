@@ -1487,15 +1487,14 @@ input:focus {
 }
 /* Style for all primary buttons (prev, next, today, month/week buttons) */
 .fc .fc-button-primary {
-  background-color: var(--accent-color) !important; /* Dark Orange */
-  border-color: var(--accent-color) !important; /* Dark Orange */
+  background-color: var(--accent-color) !important;
+  border-color: var(--primary-color) !important;
   color: var(--text-light) !important; /* Light Beige */
 }
 
 /* Hover state for buttons */
 .fc .fc-button-primary:hover {
-  background-color: var(#802705) !important;
-  border-color: var(#802705) !important;
+  background-color: var(#8b2500) !important;
   color: var(--text-light) !important;
 }
 
