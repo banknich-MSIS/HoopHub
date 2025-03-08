@@ -904,6 +904,14 @@ section.user-results-display {
   border: 1.5px solid var(--accent-color);
 }
 
+.search-and-role {
+  display: flex;
+  flex-direction: row;
+  width: 90%;
+  margin: auto;
+  align-items: center;
+}
+
 .search-container {
   display: flex;
   align-items: center;
@@ -981,16 +989,11 @@ section.user-results-display {
   border: 1.5px solid var(--accent-color);
 }
 
-.specialty-checkboxes label:first-child {
-  grid-column: 1 / -1; /* Make the first label span all 6 columns */
-}
-
 .trainer-only-label {
   color: var(--text-light);
   font-weight: bold;
-  font-size: 1rem; /* Changed from 16px to rem for responsiveness */
-  text-transform: uppercase;
-  margin-bottom: 5px;
+  font-size: 1.5rem;
+  margin: 5px auto;
   text-align: center;
 }
 
