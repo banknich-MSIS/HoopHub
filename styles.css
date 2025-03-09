@@ -1446,7 +1446,7 @@ main.events-main-content {
   background-color: var(--accent-color);
   color: var(--text-light);
   border: 2px solid var(--accent-color);
-  transition: background-color 0.3sease-in-out, transform 0.3sease-in-out;
+  transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
 }
 
 .create-event-button:hover {
