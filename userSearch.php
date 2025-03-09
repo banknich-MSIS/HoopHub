@@ -70,10 +70,34 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 }
 
+// Fetch friendship status for each user
+if (isset($_SESSION["user"]["userID"])) {
+    $loggedInUserID = $_SESSION["user"]["userID"];
+    foreach ($results as &$user) {
+        $friendID = $user['userID'];
+
+        // Query to check friendship status
+        $sql = "SELECT status FROM Friendship 
+                WHERE (userID1 = ? AND userID2 = ?) OR (userID1 = ? AND userID2 = ?)";
+        $stmt = mysqli_prepare($con, $sql);
+        mysqli_stmt_bind_param($stmt, "iiii", $loggedInUserID, $friendID, $friendID, $loggedInUserID);
+        mysqli_stmt_execute($stmt);
+        mysqli_stmt_store_result($stmt);
+
+        if (mysqli_stmt_num_rows($stmt) > 0) {
+            mysqli_stmt_bind_result($stmt, $status);
+            mysqli_stmt_fetch($stmt);
+            $user['friendshipStatus'] = $status; // Store the status
+        } else {
+            $user['friendshipStatus'] = "none"; // No friendship exists
+        }
+        mysqli_stmt_close($stmt);
+    }
+}
+
 // Close DB Connection
 mysqli_close($con);
 ?>
-
 
 <!DOCTYPE html>
 <html lang="en">
@@ -192,6 +216,26 @@ mysqli_close($con);
                 if ($user['userTypeID'] == 2) {
                     echo '<span class="specialty">' . $user['specialty'] . '</span>';
                 }
+
+                // Add Friend Button
+                $friendshipStatus = $user['friendshipStatus'] ?? "none";
+                $buttonText = "Add Friend";
+                $disabled = false;
+
+                if ($friendshipStatus == "pending") {
+                    $buttonText = "Request Pending";
+                    $disabled = true;
+                } elseif ($friendshipStatus == "accepted") {
+                    $buttonText = "Friend";
+                    $disabled = true;
+                }
+
+                echo '<form class="user-search-request" method="POST" onsubmit="handleFriendRequest(event, ' . $user['userID'] . ')">';
+                echo '<input type="hidden" name="friendID" value="' . $user['userID'] . '">';
+                echo '<input type="hidden" name="action" value="' . ($friendshipStatus == "none" ? "send" : "cancel") . '">';
+                echo '<button type="submit" ' . ($disabled ? 'disabled' : '') . '>' . $buttonText . '</button>';
+                echo '</form>';
+
                 echo '</div>';
             }
             ?>
@@ -272,6 +316,7 @@ mysqli_close($con);
             }
             // Fetch live search results
             const fetchLiveResults = debounce(async function(query, page = 1) {
+                console.log(data);
                 if (isFetching) return; // Prevent multiple simultaneous fetches
                 isFetching = true;
 
@@ -363,45 +408,44 @@ mysqli_close($con);
                 }
             });
         });
-        document.addEventListener("DOMContentLoaded", function() {
-            const friendRequestForms = document.querySelectorAll(".user-search-request form");
 
-            friendRequestForms.forEach(form => {
-                form.addEventListener("submit", function(e) {
-                    e.preventDefault(); // Prevent the default form submission
+        function handleFriendRequest(event, friendID) {
+            event.preventDefault(); // Prevent form submission
 
-                    const formData = new FormData(form);
-                    const action = formData.get("action");
-                    const friendID = formData.get("friendID");
+            const form = event.target;
+            const formData = new FormData(form);
+            const action = formData.get("action");
 
-                    fetch("addFriend.php", { // Updated file name
-                            method: "POST",
-                            body: formData
-                        })
-                        .then(response => response.json())
-                        .then(data => {
-                            if (data.success) {
-                                // Update the button text dynamically
-                                const button = form.querySelector("button");
-                                if (action === "send") {
-                                    button.textContent = "Request Sent";
-                                    button.disabled = true;
-                                } else if (action === "cancel") {
-                                    button.textContent = "Add Friend";
-                                } else if (action === "accept") {
-                                    button.textContent = "Added";
-                                    button.disabled = true;
-                                } else if (action === "decline") {
-                                    form.remove(); // Remove the form if the request is declined
-                                }
-                            } else {
-                                alert("Error: " + data.message);
-                            }
-                        })
-                        .catch(error => console.error("Error:", error));
-                });
-            });
-        });
+            fetch("addFriend.php", {
+                    method: "POST",
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Update the button text dynamically
+                        const button = form.querySelector("button");
+                        if (action === "send") {
+                            button.textContent = "Request Pending";
+                            button.disabled = true;
+                            form.querySelector('input[name="action"]').value = "cancel"; // Update action for next click
+                        } else if (action === "cancel") {
+                            button.textContent = "Add Friend";
+                            button.disabled = false;
+                            form.querySelector('input[name="action"]').value = "send"; // Update action for next click
+                        } else if (action === "accept") {
+                            button.textContent = "Friend";
+                            button.disabled = true;
+                        } else if (action === "decline") {
+                            form.remove(); // Remove the form if the request is declined
+                        }
+                    } else {
+                        alert("Error: " + data.message);
+                    }
+                })
+                .catch(error => console.error("Error:", error));
+        }
+
         document.addEventListener("DOMContentLoaded", function() {
             const hamburger = document.querySelector(".hamburger");
             const navLinks = document.getElementById("nav-links");
