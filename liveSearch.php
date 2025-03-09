@@ -1,0 +1,91 @@
+<?php
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
+session_start();
+
+$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+if (!$con) {
+    die("Couldn't connect to database: " . mysqli_connect_error());
+}
+
+// Initial variables
+$searchQuery = isset($_POST["searchQuery"]) ? trim($_POST["searchQuery"]) : "";
+$userType = isset($_POST["role"]) ? trim($_POST["role"]) : "player";
+$userTypeID = ($userType == "trainer") ? 2 : 1;
+
+// Initialize conditions for SQL query
+$whereClauses = ["U.userTypeID = ?"];
+$params = ["i", $userTypeID];
+
+// Join Trainer table to get specialty information
+$joinTrainer = "LEFT JOIN Trainer T ON U.userID = T.userID";
+
+// Specialty Filter: If user selects multiple specialties, use IN (...)
+if ($userTypeID == 2 && !empty($_POST['specialty'])) {
+    $specialtyPlaceholders = implode(',', array_fill(0, count($_POST['specialty']), '?'));
+    $whereClauses[] = "T.specialty IN ($specialtyPlaceholders)";
+
+    // Bind each selected specialty dynamically
+    $params[0] .= str_repeat("s", count($_POST['specialty']));
+    foreach ($_POST['specialty'] as $specialty) {
+        $params[] = $specialty;
+    }
+}
+
+// Name search: Match any name containing the search query (loose search)
+$whereClauses[] = "U.userName LIKE ?";
+$params[0] .= "s";
+$searchPattern = "%" . $searchQuery . "%";
+$params[] = &$searchPattern;
+
+// Final SQL Query
+$sql = "SELECT U.userID, U.userName, U.profilePicture, U.userTypeID, T.specialty
+        FROM User U
+        $joinTrainer
+        WHERE " . implode(" AND ", $whereClauses);
+
+// Prepare & Execute Query
+if ($stmt = mysqli_prepare($con, $sql)) {
+    // Use call_user_func_array to dynamically bind parameters
+    $bindParams = [];
+    foreach ($params as $key => $value) {
+        $bindParams[$key] = &$params[$key];
+    }
+
+    call_user_func_array([$stmt, 'bind_param'], $bindParams);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+
+    while ($row = mysqli_fetch_assoc($result)) {
+        $results[] = $row;
+    }
+    mysqli_stmt_close($stmt);
+}
+
+// Close DB Connection
+mysqli_close($con);
+
+// Return only the results HTML
+if (!empty($results)): ?>
+    <?php foreach ($results as $user): ?>
+        <div class="user-card" data-username="<?php echo htmlspecialchars(strtolower($user['userName'])); ?>">
+            <img src="<?php echo htmlspecialchars($user['profilePicture']); ?>" alt="Profile" class="profile-pic">
+            <div class="user-info-search">
+                <h2 class="username-search"><?php echo htmlspecialchars($user['userName']); ?></h2>
+                <h3 class="user-type-search">
+                    <?php
+                    if ($user['userTypeID'] == 1) {
+                        echo "Player";
+                    } elseif ($user['userTypeID'] == 2) {
+                        echo "Trainer - " . (!empty($user["specialty"]) ? htmlspecialchars($user["specialty"]) : "No Specialty Listed");
+                    }
+                    ?>
+                </h3>
+            </div>
+        </div>
+    <?php endforeach; ?>
+<?php else: ?>
+    <p>No users found.</p>
+<?php endif; ?>

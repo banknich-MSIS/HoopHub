@@ -265,7 +265,7 @@ mysqli_close($con);
                     const formData = new FormData(document.getElementById("user-search-form"));
                     formData.append("searchQuery", query);
 
-                    const response = await fetch("userSearch.php", {
+                    const response = await fetch("liveSearch.php", {
                         method: "POST",
                         body: formData
                     });
@@ -286,7 +286,6 @@ mysqli_close($con);
                 }
             });
         });
-
 
         document.addEventListener("DOMContentLoaded", function() {
             const friendRequestForms = document.querySelectorAll(".user-search-request form");
