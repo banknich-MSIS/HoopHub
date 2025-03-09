@@ -181,27 +181,7 @@ mysqli_close($con);
 
         <!-- Search Results -->
         <section class="user-results-display" id="live-search-results">
-            <?php if (!empty($results)): ?>
-                <?php foreach ($results as $user): ?>
-                    <div class="user-card" data-username="<?php echo htmlspecialchars(strtolower($user['userName'])); ?>">
-                        <img src="<?php echo htmlspecialchars($user['profilePicture']); ?>" alt="Profile" class="profile-pic">
-                        <div class="user-info-search">
-                            <h2 class="username-search"><?php echo htmlspecialchars($user['userName']); ?></h2>
-                            <h3 class="user-type-search">
-                                <?php
-                                if ($user['userTypeID'] == 1) {
-                                    echo "Player";
-                                } elseif ($user['userTypeID'] == 2) {
-                                    echo "Trainer - " . (!empty($user["specialty"]) ? htmlspecialchars($user["specialty"]) : "No Specialty Listed");
-                                }
-                                ?>
-                            </h3>
-                        </div>
-                    </div>
-                <?php endforeach; ?>
-            <?php else: ?>
-                <p>No users found.</p>
-            <?php endif; ?>
+
         </section>
     </main>
 
