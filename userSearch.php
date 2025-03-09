@@ -249,6 +249,8 @@ mysqli_close($con);
         document.addEventListener("DOMContentLoaded", function() {
             const searchInput = document.getElementById("searchInput");
             const liveSearchResults = document.getElementById("live-search-results");
+            let currentPage = 1; // Track the current page for infinite scroll
+            let isFetching = false; // Prevent multiple simultaneous fetches
 
             // Debounce function to limit API calls
             function debounce(func, delay) {
@@ -260,29 +262,65 @@ mysqli_close($con);
             }
 
             // Fetch live search results
-            const fetchLiveResults = debounce(async function(query) {
+            const fetchLiveResults = debounce(async function(query, page = 1) {
+                if (isFetching) return; // Prevent multiple simultaneous fetches
+                isFetching = true;
+
                 try {
                     const formData = new FormData(document.getElementById("user-search-form"));
                     formData.append("searchQuery", query);
+                    formData.append("page", page);
 
                     const response = await fetch("liveSearch.php", {
                         method: "POST",
                         body: formData
                     });
                     const data = await response.text();
-                    liveSearchResults.innerHTML = data; // Update the results container
+
+                    if (page === 1) {
+                        liveSearchResults.innerHTML = data; // Replace results for the first page
+                    } else {
+                        liveSearchResults.innerHTML += data; // Append results for subsequent pages
+                    }
                 } catch (error) {
                     console.error("Error fetching live search results:", error);
+                } finally {
+                    isFetching = false;
                 }
             }, 300); // 300ms delay
 
             // Listen for input events
             searchInput.addEventListener("input", function() {
                 const query = searchInput.value.trim();
+                currentPage = 1; // Reset to the first page when typing
                 if (query.length >= 2) { // Only search if the query has 2 or more characters
-                    fetchLiveResults(query);
+                    fetchLiveResults(query, currentPage);
                 } else {
                     liveSearchResults.innerHTML = "<p>No users found.</p>"; // Clear results if the query is too short
+                }
+            });
+
+            // Listen for Enter key press
+            searchInput.addEventListener("keypress", function(event) {
+                if (event.key === "Enter") {
+                    event.preventDefault(); // Prevent form submission
+                    const query = searchInput.value.trim();
+                    currentPage = 1; // Reset to the first page
+                    fetchLiveResults(query, currentPage);
+                }
+            });
+
+            // Infinite scroll: Load more users when scrolling to the bottom
+            window.addEventListener("scroll", function() {
+                const {
+                    scrollTop,
+                    scrollHeight,
+                    clientHeight
+                } = document.documentElement;
+                if (scrollTop + clientHeight >= scrollHeight - 10 && !isFetching) { // Near the bottom
+                    currentPage++; // Increment the page
+                    const query = searchInput.value.trim();
+                    fetchLiveResults(query, currentPage);
                 }
             });
         });

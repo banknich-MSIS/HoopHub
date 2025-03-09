@@ -14,6 +14,9 @@ if (!$con) {
 $searchQuery = isset($_POST["searchQuery"]) ? trim($_POST["searchQuery"]) : "";
 $userType = isset($_POST["role"]) ? trim($_POST["role"]) : "player";
 $userTypeID = ($userType == "trainer") ? 2 : 1;
+$page = isset($_POST["page"]) ? intval($_POST["page"]) : 1; // Pagination
+$limit = 20; // Number of users per page
+$offset = ($page - 1) * $limit; // Calculate offset
 
 // Initialize conditions for SQL query
 $whereClauses = ["U.userTypeID = ?"];
@@ -35,16 +38,23 @@ if ($userTypeID == 2 && !empty($_POST['specialty'])) {
 }
 
 // Name search: Match any name containing the search query (loose search)
-$whereClauses[] = "U.userName LIKE ?";
-$params[0] .= "s";
-$searchPattern = "%" . $searchQuery . "%";
-$params[] = &$searchPattern;
+if (!empty($searchQuery)) {
+    $whereClauses[] = "U.userName LIKE ?";
+    $params[0] .= "s";
+    $searchPattern = "%" . $searchQuery . "%";
+    $params[] = &$searchPattern;
+}
 
-// Final SQL Query
+// Final SQL Query with pagination and alphabetical order
 $sql = "SELECT U.userID, U.userName, U.profilePicture, U.userTypeID, T.specialty
         FROM User U
         $joinTrainer
-        WHERE " . implode(" AND ", $whereClauses);
+        WHERE " . implode(" AND ", $whereClauses) . "
+        ORDER BY U.userName ASC
+        LIMIT ? OFFSET ?";
+$params[0] .= "ii"; // Add types for limit and offset
+$params[] = $limit;
+$params[] = $offset;
 
 // Prepare & Execute Query
 if ($stmt = mysqli_prepare($con, $sql)) {
@@ -58,6 +68,7 @@ if ($stmt = mysqli_prepare($con, $sql)) {
     mysqli_stmt_execute($stmt);
     $result = mysqli_stmt_get_result($stmt);
 
+    $results = [];
     while ($row = mysqli_fetch_assoc($result)) {
         $results[] = $row;
     }
