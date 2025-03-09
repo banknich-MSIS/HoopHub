@@ -850,7 +850,7 @@ section.user-results-display {
 }
 
 main.user-search-main-content {
-  height: 100%;
+  flex-grow: 1;
 }
 
 section.user-results-display p {
@@ -1432,7 +1432,7 @@ input:focus {
 /* ///////////////////// EVENTS PAGE ///////////////////////// */
 
 main.events-main-content {
-  height: 100%;
+  flex-grow: 1;
 }
 
 /* Filter Bar */
