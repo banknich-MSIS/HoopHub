@@ -106,6 +106,20 @@ mysqli_close($con);
 // Return only the results HTML
 if (!empty($results)): ?>
     <?php foreach ($results as $user): ?>
+        <?php
+        // Define $friendshipStatus and $buttonText for each user
+        $friendshipStatus = $user['friendshipStatus'] ?? "none";
+        $buttonText = "Add Friend";
+        $disabled = false;
+
+        if ($friendshipStatus == "pending") {
+            $buttonText = "Request Pending";
+            $disabled = true;
+        } elseif ($friendshipStatus == "accepted") {
+            $buttonText = "Friend";
+            $disabled = true;
+        }
+        ?>
         <div class="user-card" data-username="<?php echo htmlspecialchars(strtolower($user['userName'])); ?>">
             <!-- Profile Image (Left Column, Spanning Both Rows) -->
             <img src="<?php echo htmlspecialchars($user['profilePicture']); ?>" alt="Profile" class="profile-pic-user-search">
