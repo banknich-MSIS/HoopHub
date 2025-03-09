@@ -15,7 +15,7 @@ $searchQuery = isset($_POST["searchQuery"]) ? trim($_POST["searchQuery"]) : "";
 $userType = isset($_POST["role"]) ? trim($_POST["role"]) : "player";
 $userTypeID = ($userType == "trainer") ? 2 : 1;
 $page = isset($_POST["page"]) ? intval($_POST["page"]) : 1; // Pagination
-$limit = 10; // Number of users per page
+$limit = 20; // Number of users per page
 $offset = ($page - 1) * $limit; // Calculate offset
 
 // Initialize conditions for SQL query
@@ -98,5 +98,5 @@ if (!empty($results)): ?>
         </div>
     <?php endforeach; ?>
 <?php else: ?>
-    <p>No users found.</p>
+    <p>No more users found.</p>
 <?php endif; ?>

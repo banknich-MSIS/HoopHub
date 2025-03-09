@@ -241,7 +241,6 @@ mysqli_close($con);
                     timeout = setTimeout(() => func.apply(this, args), delay);
                 };
             }
-
             // Fetch live search results
             const fetchLiveResults = debounce(async function(query, page = 1) {
                 if (isFetching) return; // Prevent multiple simultaneous fetches
