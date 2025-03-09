@@ -109,7 +109,7 @@ mysqli_stmt_close($stmt);
         }
 
         .game-logs {
-            max-height: 200px;
+            max-height: 250px;
             overflow-y: auto;
             border: 1px solid #ccc;
             padding: 10px;
