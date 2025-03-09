@@ -418,39 +418,35 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php
-                                $numRows = mysqli_num_rows($gameLogs);
-                                echo "<tr><td colspan='15'>Debug: Number of rows = $numRows</td></tr>";
-                                if ($numRows > 0): ?>
-                                    <?php while ($log = mysqli_fetch_assoc($gameLogs)): ?>
-                                        <tr>
-                                            <td><?php echo htmlspecialchars($log['statDate']); ?></td>
-                                            <td><?php echo htmlspecialchars($log['gameType']); ?></td>
-                                            <td><?php echo htmlspecialchars($log['points']); ?></td>
-                                            <td><?php echo htmlspecialchars($log['rebounds']); ?></td>
-                                            <td><?php echo htmlspecialchars($log['assists']); ?></td>
-                                            <td><?php echo htmlspecialchars($log['steals']); ?></td>
-                                            <td><?php echo htmlspecialchars($log['blocks']); ?></td>
-                                            <td><?php echo htmlspecialchars($log['turnovers']); ?></td>
-                                            <td><?php echo htmlspecialchars($log['minutesPlayed']); ?></td>
-                                            <td><?php echo htmlspecialchars($log['fieldGoalAttempts']); ?></td>
-                                            <td><?php echo htmlspecialchars($log['fieldGoalsMade']); ?></td>
-                                            <td><?php echo htmlspecialchars($log['threePointAttempts']); ?></td>
-                                            <td><?php echo htmlspecialchars($log['threePointsMade']); ?></td>
-                                            <td><?php echo htmlspecialchars($log['freeThrowAttempts']); ?></td>
-                                            <td><?php echo htmlspecialchars($log['freeThrowsMade']); ?></td>
-                                        </tr>
-                                    <?php endwhile; ?>
-                                    <?php if ($numRows == 0): ?>
-                                        <tr>
-                                            <td colspan="15">No stats logged yet.</td>
-                                        </tr>
-                                    <?php endif; ?>
-                                <?php else: ?>
+                            <?php
+                            $numRows = mysqli_num_rows($gameLogs);
+                            echo "<tr><td colspan='15'>Debug: Number of rows = $numRows</td></tr>";
+
+                            if ($numRows > 0): ?>
+                                <?php while ($log = mysqli_fetch_assoc($gameLogs)): ?>
                                     <tr>
-                                        <td colspan="15">No stats logged yet.</td>
+                                        <td><?php echo htmlspecialchars($log['statDate']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['gameType']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['points']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['rebounds']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['assists']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['steals']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['blocks']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['turnovers']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['minutesPlayed']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['fieldGoalAttempts']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['fieldGoalsMade']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['threePointAttempts']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['threePointsMade']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['freeThrowAttempts']); ?></td>
+                                        <td><?php echo htmlspecialchars($log['freeThrowsMade']); ?></td>
                                     </tr>
-                                <?php endif; ?>
+                                <?php endwhile; ?>
+                            <?php else: ?>
+                                <tr>
+                                    <td colspan="15" style="text-align: center;">No games logged yet.</td>
+                                </tr>
+                            <?php endif; ?>
                             </tbody>
                         </table>
                     </div>
