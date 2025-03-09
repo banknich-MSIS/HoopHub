@@ -960,6 +960,10 @@ section.user-results-display p {
   margin-top: 40px;
 }
 
+.specialty-filters {
+  color: var(--text-light);
+}
+
 .results {
   width: 65%;
   background-color: var(--primary-color);
@@ -989,6 +993,7 @@ form.user-search-request button[type="submit"] {
 
 .role-filters {
   margin-left: 10px;
+  font-size: 1.5rem;
 }
 
 .search-and-role {
@@ -997,6 +1002,14 @@ form.user-search-request button[type="submit"] {
   width: 70%;
   margin: 20px auto;
   align-items: center;
+}
+
+input#trainer-radio {
+  scale: 1.5;
+}
+
+input#player-radio {
+  scale: 1.5;
 }
 
 .search-container {
