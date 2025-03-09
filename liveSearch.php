@@ -10,13 +10,13 @@ if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
 
-// Initial variables
+// Get search parameters
 $searchQuery = isset($_POST["searchQuery"]) ? trim($_POST["searchQuery"]) : "";
 $userType = isset($_POST["role"]) ? trim($_POST["role"]) : "player";
 $userTypeID = ($userType == "trainer") ? 2 : 1;
-$page = isset($_POST["page"]) ? intval($_POST["page"]) : 1; // Pagination
+$page = isset($_POST["page"]) ? intval($_POST["page"]) : 1;
 $limit = 20; // Number of users per page
-$offset = ($page - 1) * $limit; // Calculate offset
+$offset = ($page - 1) * $limit;
 
 // Initialize conditions for SQL query
 $whereClauses = ["U.userTypeID = ?"];
