@@ -20,8 +20,16 @@ $locationID = isset($_POST['location-id']) ? intval($_POST['location-id']) : 0;
 
 // Validate required fields
 if (empty($eventName) || empty($eventDate) || empty($eventTime) || empty($eventType) || $locationID <= 0) {
+    echo "Debugging Info:<br>";
+    echo "Event Name: " . htmlspecialchars($eventName) . "<br>";
+    echo "Event Date: " . htmlspecialchars($eventDate) . "<br>";
+    echo "Event Time: " . htmlspecialchars($eventTime) . "<br>";
+    echo "Event Type: " . htmlspecialchars($eventType) . "<br>";
+    echo "Location ID: " . htmlspecialchars($locationID) . "<br>";
+
     die("Error: All fields are required.");
 }
+
 
 // Validate date format (YYYY-MM-DD) and ensure the event date is in the future
 if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $eventDate) || !strtotime($eventDate)) {
