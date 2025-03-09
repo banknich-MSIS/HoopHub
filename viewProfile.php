@@ -420,7 +420,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                             <tbody>
                             <?php
                             $numRows = mysqli_num_rows($gameLogs);
-                            echo "<tr><td colspan='15'>Debug: Number of rows = $numRows</td></tr>";
+                            echo "<p style='color: red;'>Debug: Number of rows = $numRows</p>"; // Debugging
 
                             if ($numRows > 0): ?>
                                 <?php while ($log = mysqli_fetch_assoc($gameLogs)): ?>
@@ -444,7 +444,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                                 <?php endwhile; ?>
                             <?php else: ?>
                                 <tr>
-                                    <td colspan="15" style="text-align: center;">No games logged yet.</td>
+                                    <td colspan="15" style="text-align: center; font-weight: bold; color: red;">No games logged yet.</td>
                                 </tr>
                             <?php endif; ?>
                             </tbody>
