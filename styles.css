@@ -891,7 +891,7 @@ section.user-results-display p {
   border-bottom: 2px solid var(--background-color);
   grid-row: 1 / 2; /* First row */
   margin: 0;
-  font-size: 1.5em;
+  font-size: 2rem;
   font-weight: bold;
   padding-left: 5px;
 }
@@ -911,6 +911,9 @@ section.user-results-display p {
   margin-right: 10px; /* Space between user info and button */
   text-align: left;
   color: var(--text-light);
+  padding-bottom: 35px;
+  padding-left: 5px;
+  font-size: 1.5rem;
 }
 
 .user-type-search {
@@ -928,7 +931,7 @@ section.user-results-display p {
   transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out,
     background-color 0.3s ease-in-out; /* Smooth transitions */
   display: grid;
-  grid-template-columns: 1fr 2fr;
+  grid-template-columns: 0.5fr 2fr;
   align-items: center;
   border: 1.5px solid var(--primary-color);
   border-radius: 8px;
