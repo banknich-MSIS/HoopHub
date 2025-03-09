@@ -205,40 +205,9 @@ mysqli_close($con);
         </section>
 
         <!-- Search Results -->
+
         <section class="user-results-display" id="live-search-results">
-            <?php
-            foreach ($results as $user) {
-                echo '<div class="user-result">';
-                echo '<a href="viewProfile.php?userID=' . $user['userID'] . '">';
-                echo '<img src="' . $user['profilePicture'] . '" alt="Profile Picture">';
-                echo '<span>' . $user['userName'] . '</span>';
-                echo '</a>';
-                if ($user['userTypeID'] == 2) {
-                    echo '<span class="specialty">' . $user['specialty'] . '</span>';
-                }
 
-                // Add Friend Button
-                $friendshipStatus = $user['friendshipStatus'] ?? "none";
-                $buttonText = "Add Friend";
-                $disabled = false;
-
-                if ($friendshipStatus == "pending") {
-                    $buttonText = "Request Pending";
-                    $disabled = true;
-                } elseif ($friendshipStatus == "accepted") {
-                    $buttonText = "Friend";
-                    $disabled = true;
-                }
-
-                echo '<form class="user-search-request" method="POST" onsubmit="handleFriendRequest(event, ' . $user['userID'] . ')">';
-                echo '<input type="hidden" name="friendID" value="' . $user['userID'] . '">';
-                echo '<input type="hidden" name="action" value="' . ($friendshipStatus == "none" ? "send" : "cancel") . '">';
-                echo '<button type="submit" ' . ($disabled ? 'disabled' : '') . '>' . $buttonText . '</button>';
-                echo '</form>';
-
-                echo '</div>';
-            }
-            ?>
         </section>
     </main>
 
