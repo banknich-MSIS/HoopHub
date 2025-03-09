@@ -23,6 +23,27 @@ if (empty($eventName) || empty($eventDate) || empty($eventTime) || empty($eventT
     die("Error: All fields are required.");
 }
 
+// Validate date format (YYYY-MM-DD) and ensure the event date is in the future
+if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $eventDate) || !strtotime($eventDate)) {
+    die("Error: Invalid date format.");
+}
+
+$today = date('Y-m-d');
+if ($eventDate <= $today) {
+    die("Error: Events cannot be created for today or a past date.");
+}
+
+// Validate time format (HH:MM or HH:MM:SS)
+if (!preg_match('/^\d{2}:\d{2}(:\d{2})?$/', $eventTime) || !strtotime($eventTime)) {
+    die("Error: Invalid time format.");
+}
+
+// Validate event type
+$allowedTypes = ['Game', 'Practice', 'Tournament'];
+if (!in_array($eventType, $allowedTypes)) {
+    die("Error: Invalid event type.");
+}
+
 // Insert the event into the database
 $sql = "
     INSERT INTO Event (eventName, eventDate, eventTime, locationID, eventType, eventDescription)
