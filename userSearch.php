@@ -316,7 +316,6 @@ mysqli_close($con);
             }
             // Fetch live search results
             const fetchLiveResults = debounce(async function(query, page = 1) {
-                console.log(data);
                 if (isFetching) return; // Prevent multiple simultaneous fetches
                 isFetching = true;
 
