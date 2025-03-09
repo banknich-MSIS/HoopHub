@@ -159,7 +159,6 @@ if (!$con) {
                 </div>
             <?php endforeach; ?>
         </section>
-        <button class="create-event-button" id="add-event-button">Create Event</button>
     </main>
 
     <footer>
@@ -201,6 +200,7 @@ if (!$con) {
             <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
         </div>
     </footer>
+    <button class="create-event-button" id="add-event-button">Create Event</button>
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             const addEvent = document.getElementById("add-event-button");
