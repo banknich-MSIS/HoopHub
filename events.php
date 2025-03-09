@@ -211,7 +211,7 @@ if (!$con) {
                 const buttonRect = addEvent.getBoundingClientRect();
 
                 if (buttonRect.bottom > footerRect.top) {
-                    addEvent.style.bottom = `${footerRect.top - buttonRect.headerHeight -20}px`;
+                    addEvent.style.bottom = `${footerRect.top - buttonRect.height - 20}px`;
                 } else {
                     addEvent.style.bottom = "20px";
                 }
