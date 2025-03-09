@@ -935,6 +935,22 @@ section.user-results-display p {
   border: 1.5px solid var(--accent-color);
 }
 
+form.user-search-request button[type="submit"] {
+  height: 30px;
+  width: 60px;
+  color: var(--background-color);
+  background-color: var(--primary-color);
+  border: 1px solid var(--background-color);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  align-items: center;
+  margin: 20px auto;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  grid-column: span 2;
+}
+
 .role-filters {
   margin-left: 10px;
 }
@@ -1340,7 +1356,7 @@ form#signupForm {
   font-size: 1rem;
   align-items: center;
   margin: 20px auto;
-  transition: background-color 0.3s ease, transform 0.2s ease; /* Fixed the transition duration syntax */
+  transition: background-color 0.3s ease, transform 0.3s ease; /* Fixed the transition duration syntax */
 }
 
 .popup-input {
@@ -2359,14 +2375,6 @@ main.events-main-content {
   border: 1px solid var(--accent-color);
   width: 90%;
   max-width: 700px;
-}
-
-/* Profile Picture */
-.profile-pic {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  margin-right: 15px;
 }
 
 /* User information section */
