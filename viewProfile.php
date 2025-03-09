@@ -441,6 +441,11 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                                             <td><?php echo htmlspecialchars($log['freeThrowsMade']); ?></td>
                                         </tr>
                                     <?php endwhile; ?>
+                                    <?php if ($numRows == 0): ?>
+                                        <tr>
+                                            <td colspan="15">No stats logged yet.</td>
+                                        </tr>
+                                    <?php endif; ?>
                                 <?php else: ?>
                                     <tr>
                                         <td colspan="15">No stats logged yet.</td>
