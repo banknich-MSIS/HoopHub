@@ -322,7 +322,13 @@ mysqli_close($con);
                     scrollHeight,
                     clientHeight
                 } = document.documentElement;
-                if (scrollTop + clientHeight >= scrollHeight - 10 && !isFetching) { // Near the bottom
+
+                // Debugging: Log scroll position
+                console.log(`Scroll Top: ${scrollTop}, Scroll Height: ${scrollHeight}, Client Height: ${clientHeight}`);
+
+                // Check if the user has scrolled to the bottom (with a small buffer)
+                if (scrollTop + clientHeight >= scrollHeight - 10 && !isFetching) {
+                    console.log("Loading more users..."); // Debugging
                     currentPage++; // Increment the page
                     const query = searchInput.value.trim();
                     fetchLiveResults(query, currentPage);
