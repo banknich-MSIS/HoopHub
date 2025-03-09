@@ -1431,6 +1431,10 @@ input:focus {
 
 /* ///////////////////// EVENTS PAGE ///////////////////////// */
 
+main.events-main-content {
+  height: 100%;
+}
+
 /* Filter Bar */
 .filter-bar {
   padding: 1rem;

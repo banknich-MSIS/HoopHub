@@ -1,6 +1,10 @@
 <?php
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
 
-// Connecting to the database
+session_start();
+
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
 if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
@@ -70,6 +74,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 mysqli_close($con);
 ?>
 
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -127,11 +132,10 @@ mysqli_close($con);
     </header>
 
     <!-- Main Content -->
-    <!-- Main Content -->
     <main class="user-search-main-content">
         <!-- Filter Bar -->
         <section class="filter-bar-user">
-            <form method="POST">
+            <form method="POST" id="user-search-form">
                 <!-- Specialty Filters -->
                 <div class="filters">
                     <h4 class="trainer-only-label">Specialty Filters</h4>
@@ -154,7 +158,6 @@ mysqli_close($con);
                     </div>
                     <div class="search-and-role">
                         <div class="search-container">
-                            <!-- Added an ID to the search input for JavaScript -->
                             <input type="text" name="searchQuery" id="searchInput" placeholder="Search For Other Users"
                                 value="<?php echo htmlspecialchars($searchQuery); ?>">
                             <button type="submit">
@@ -177,74 +180,24 @@ mysqli_close($con);
         </section>
 
         <!-- Search Results -->
-        <!-- Added an ID to the results container for JavaScript -->
         <section class="user-results-display" id="live-search-results">
             <?php if (!empty($results)): ?>
                 <?php foreach ($results as $user): ?>
-                    <a class="user-result-link" href="viewProfile.php?userID=<?php echo $user["userID"]; ?>">
-                        <div class="user-card">
-                            <!-- Display user's profile picture -->
-                            <img src="<?php echo htmlspecialchars($user["profilePicture"]); ?>" alt="Profile" class="profile-pic">
-                            <div class="user-info-search">
-                                <!-- Username -->
-                                <h2 class="username-search">
-                                    <?php echo htmlspecialchars($user["userName"]); ?>
-                                </h2>
-                                <!-- User type -->
-                                <h3 class="user-type-search">
-                                    <?php
-                                    if ($user["userTypeID"] == 1) {
-                                        echo "Player";
-                                    } elseif ($user["userTypeID"] == 2) {
-                                        echo "Trainer - " . (!empty($user["specialty"]) ? htmlspecialchars($user["specialty"]) : "No Specialty Listed");
-                                    }
-                                    ?>
-                                </h3>
-                            </div>
-
-                            <!-- Friend Request Button -->
-                            <div class="user-search-request">
-                                <?php if ($user["userID"] != $loggedInUserID): ?>
-                                    <?php if ($loggedInUserID): ?>
-                                        <?php
-                                        // Check friendship status for this user
-                                        $sql = "SELECT status, userID1 FROM Friendship 
-                                            WHERE (userID1 = ? AND userID2 = ?) OR (userID1 = ? AND userID2 = ?)";
-                                        $stmt = mysqli_prepare($con, $sql);
-                                        mysqli_stmt_bind_param($stmt, "iiii", $loggedInUserID, $user["userID"], $user["userID"], $loggedInUserID);
-                                        mysqli_stmt_execute($stmt);
-                                        $result = mysqli_stmt_get_result($stmt);
-                                        $friendship = mysqli_fetch_assoc($result);
-                                        $friendshipStatus = $friendship['status'] ?? null;
-                                        $requestSender = $friendship['userID1'] ?? null;
-                                        mysqli_stmt_close($stmt);
-                                        ?>
-
-                                        <form method="POST" action="viewProfile.php?userID=<?php echo $user["userID"]; ?>">
-                                            <input type="hidden" name="friendID" value="<?php echo $user["userID"]; ?>">
-                                            <?php if (!$friendshipStatus): ?>
-                                                <!-- No friendship exists -->
-                                                <button type="submit" name="action" value="send" class="friend-request-btn">Add Friend</button>
-                                            <?php elseif ($friendshipStatus == 'pending' && $requestSender == $loggedInUserID): ?>
-                                                <!-- Request sent by the logged-in user -->
-                                                <button type="submit" name="action" value="cancel" class="friend-request-btn">Request Sent</button>
-                                            <?php elseif ($friendshipStatus == 'pending' && $requestSender != $loggedInUserID): ?>
-                                                <!-- Request received from the other user -->
-                                                <button type="submit" name="action" value="accept" class="friend-request-btn">Accept</button>
-                                                <button type="submit" name="action" value="decline" class="friend-request-btn">Decline</button>
-                                            <?php elseif ($friendshipStatus == 'accepted'): ?>
-                                                <!-- Already friends -->
-                                                <button type="button" class="friend-request-btn" disabled>Added</button>
-                                            <?php endif; ?>
-                                        </form>
-                                    <?php else: ?>
-                                        <!-- User is not logged in -->
-                                        <button onclick="showLoginPopup()" class="friend-request-btn">Add Friend</button>
-                                    <?php endif; ?>
-                                <?php endif; ?>
-                            </div>
+                    <div class="user-card" data-username="<?php echo htmlspecialchars(strtolower($user['userName'])); ?>">
+                        <img src="<?php echo htmlspecialchars($user['profilePicture']); ?>" alt="Profile" class="profile-pic">
+                        <div class="user-info-search">
+                            <h2 class="username-search"><?php echo htmlspecialchars($user['userName']); ?></h2>
+                            <h3 class="user-type-search">
+                                <?php
+                                if ($user['userTypeID'] == 1) {
+                                    echo "Player";
+                                } elseif ($user['userTypeID'] == 2) {
+                                    echo "Trainer - " . (!empty($user["specialty"]) ? htmlspecialchars($user["specialty"]) : "No Specialty Listed");
+                                }
+                                ?>
+                            </h3>
                         </div>
-                    </a>
+                    </div>
                 <?php endforeach; ?>
             <?php else: ?>
                 <p>No users found.</p>
@@ -309,7 +262,13 @@ mysqli_close($con);
             // Fetch live search results
             const fetchLiveResults = debounce(async function(query) {
                 try {
-                    const response = await fetch(`liveSearch.php?query=${encodeURIComponent(query)}`);
+                    const formData = new FormData(document.getElementById("user-search-form"));
+                    formData.append("searchQuery", query);
+
+                    const response = await fetch("userSearch.php", {
+                        method: "POST",
+                        body: formData
+                    });
                     const data = await response.text();
                     liveSearchResults.innerHTML = data; // Update the results container
                 } catch (error) {
@@ -327,6 +286,8 @@ mysqli_close($con);
                 }
             });
         });
+
+
         document.addEventListener("DOMContentLoaded", function() {
             const friendRequestForms = document.querySelectorAll(".user-search-request form");
 
