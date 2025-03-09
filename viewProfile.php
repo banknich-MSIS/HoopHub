@@ -418,7 +418,10 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php if (mysqli_num_rows($gameLogs) > 0): ?>
+                                <?php
+                                $numRows = mysqli_num_rows($gameLogs);
+                                echo "<tr><td colspan='15'>Debug: Number of rows = $numRows</td></tr>";
+                                if ($numRows > 0): ?>
                                     <?php while ($log = mysqli_fetch_assoc($gameLogs)): ?>
                                         <tr>
                                             <td><?php echo htmlspecialchars($log['statDate']); ?></td>
