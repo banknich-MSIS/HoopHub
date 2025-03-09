@@ -207,7 +207,6 @@ mysqli_close($con);
         <!-- Search Results -->
 
         <section class="user-results-display" id="live-search-results">
-
         </section>
     </main>
 
