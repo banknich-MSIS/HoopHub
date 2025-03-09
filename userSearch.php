@@ -138,7 +138,7 @@ mysqli_close($con);
             <form method="POST" id="user-search-form">
                 <!-- Specialty Filters -->
                 <div class="filters">
-                    <div id="trainer-filter" calss="trainer-filter" style="display: none;">
+                    <div id="trainer-filter" class="trainer-filter" style="display: none;">
                         <h4 class="trainer-only-label">Specialty Filters</h4>
                         <div class="specialty-checkboxes">
                             <?php
@@ -250,11 +250,13 @@ mysqli_close($con);
 
             function toggleTrainerFilters() {
                 if (trainerRadio.checked) {
-                    trainerFilter.display = "block";
+                    trainerFilter.style.display = "block";
                 } else {
-                    trainerFilter.display = "none";
+                    trainerFilter.style.display = "none";
                 }
             }
+
+            toggleTrainerFilters();
 
             playerRadio.addEventListener("change", toggleTrainerFilters);
             trainerRadio.addEventListener("change", toggleTrainerFilters);
