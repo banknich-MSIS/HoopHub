@@ -256,6 +256,9 @@ mysqli_close($con);
                 }
             }
 
+            playerRadio.addEventListener("change", toggleTrainerFilters);
+            trainerRadio.addEventListener("change", toggleTrainerFilters);
+
 
             // Debounce function to limit API calls
             function debounce(func, delay) {
