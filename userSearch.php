@@ -180,7 +180,19 @@ mysqli_close($con);
 
         <!-- Search Results -->
         <section class="user-results-display" id="live-search-results">
-
+            <?php
+            foreach ($results as $user) {
+                echo '<div class="user-result">';
+                echo '<a href="viewProfile.php?userID=' . $user['userID'] . '">';
+                echo '<img src="' . $user['profilePicture'] . '" alt="Profile Picture">';
+                echo '<span>' . $user['userName'] . '</span>';
+                echo '</a>';
+                if ($user['userTypeID'] == 2) {
+                    echo '<span class="specialty">' . $user['specialty'] . '</span>';
+                }
+                echo '</div>';
+            }
+            ?>
         </section>
     </main>
 
