@@ -296,7 +296,7 @@ if (!$con) {
         });
 
         document.getElementById("event-form").addEventListener("submit", function(event) {
-            event.preventDefault(); // Prevent the default form submission
+            event.preventDefault(); // Prevent default form submission
 
             const formData = new FormData(this);
 
@@ -306,14 +306,16 @@ if (!$con) {
                 })
                 .then(response => response.text())
                 .then(data => {
+                    console.log("Server Response:", data); // Debugging
                     if (data.startsWith("Error")) {
                         alert(data); // Show error message
                     } else {
-                        window.location.href = "events.php"; // Redirect to events page on success
+                        window.location.href = "events.php"; // Redirect on success
                     }
                 })
-                .catch(error => console.error("Error:", error));
+                .catch(error => console.error("Fetch Error:", error));
         });
+
 
         document.addEventListener("DOMContentLoaded", function() {
             const addEvent = document.getElementById("add-event-button");
