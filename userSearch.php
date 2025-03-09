@@ -158,8 +158,7 @@ mysqli_close($con);
                     </div>
                     <div class="search-and-role">
                         <div class="search-container">
-                            <input type="text" name="searchQuery" id="searchInput" placeholder="Search For Other Users"
-                                value="<?php echo htmlspecialchars($searchQuery); ?>">
+                            <input type="text" name="searchQuery" id="searchInput" placeholder="Search For Other Users" value="">
                             <button type="submit">
                                 <img src="Images/Icons/searchIcon.svg" alt="searchIcon" style="width: 20px; height: 20px">
                             </button>
@@ -168,10 +167,10 @@ mysqli_close($con);
                         <!-- Role filter (Players or Trainers) -->
                         <div class="role-filters">
                             <label>
-                                <input type="radio" name="role" value="player" <?php echo ($userType == "player") ? "checked" : ""; ?>> Players
+                                <input type="radio" name="role" value="player" id="player-radio" <?php echo ($userType == "player") ? "checked" : ""; ?>> Players
                             </label>
                             <label>
-                                <input type="radio" name="role" value="trainer" <?php echo ($userType == "trainer") ? "checked" : ""; ?>> Trainers
+                                <input type="radio" name="role" value="trainer" id="trainer-radio" <?php echo ($userType == "trainer") ? "checked" : ""; ?>> Trainers
                             </label>
                         </div>
                     </div>
@@ -229,6 +228,8 @@ mysqli_close($con);
         document.addEventListener("DOMContentLoaded", function() {
             const searchInput = document.getElementById("searchInput");
             const liveSearchResults = document.getElementById("live-search-results");
+            const playerRadio = document.getElementById("player-radio");
+            const trainerRadio = document.getElementById("trainer-radio");
             let currentPage = 1; // Track the current page for infinite scroll
             let isFetching = false; // Prevent multiple simultaneous fetches
 
@@ -269,6 +270,17 @@ mysqli_close($con);
                 }
             }, 300); // 300ms delay
 
+            // Load initial users when the page loads
+            function loadInitialUsers() {
+                const query = searchInput.value.trim();
+                currentPage = 1; // Reset to the first page
+                fetchLiveResults(query, currentPage);
+            }
+
+            // Call loadInitialUsers when the page loads
+            loadInitialUsers();
+
+
             // Listen for input events
             searchInput.addEventListener("input", function() {
                 const query = searchInput.value.trim();
@@ -290,6 +302,19 @@ mysqli_close($con);
                 }
             });
 
+            // Listen for Player/Trainer radio button clicks
+            playerRadio.addEventListener("change", function() {
+                currentPage = 1; // Reset to the first page
+                const query = searchInput.value.trim();
+                fetchLiveResults(query, currentPage);
+            });
+
+            trainerRadio.addEventListener("change", function() {
+                currentPage = 1; // Reset to the first page
+                const query = searchInput.value.trim();
+                fetchLiveResults(query, currentPage);
+            });
+
             // Infinite scroll: Load more users when scrolling to the bottom
             window.addEventListener("scroll", function() {
                 const {
@@ -304,7 +329,6 @@ mysqli_close($con);
                 }
             });
         });
-
         document.addEventListener("DOMContentLoaded", function() {
             const friendRequestForms = document.querySelectorAll(".user-search-request form");
 
