@@ -107,40 +107,36 @@ mysqli_close($con);
 if (!empty($results)): ?>
     <?php foreach ($results as $user): ?>
         <div class="user-card" data-username="<?php echo htmlspecialchars(strtolower($user['userName'])); ?>">
-            <img src="<?php echo htmlspecialchars($user['profilePicture']); ?>" alt="Profile" class="profile-pic">
-            <div class="user-info-search">
-                <h2 class="username-search"><?php echo htmlspecialchars($user['userName']); ?></h2>
-                <h3 class="user-type-search">
-                    <?php
-                    if ($user['userTypeID'] == 1) {
-                        echo "Player";
-                    } elseif ($user['userTypeID'] == 2) {
-                        echo "Trainer - " . (!empty($user["specialty"]) ? htmlspecialchars($user["specialty"]) : "No Specialty Listed");
-                    }
-                    ?>
-                </h3>
+            <!-- Profile Image (Left Column, Spanning Both Rows) -->
+            <img src="<?php echo htmlspecialchars($user['profilePicture']); ?>" alt="Profile" class="profile-pic-user-search">
+
+            <!-- Username (Top-Right Column) -->
+            <div class="username-search">
+                <?php echo htmlspecialchars($user['userName']); ?>
             </div>
 
-            <!-- Add Friend Button -->
-            <?php
-            $friendshipStatus = $user['friendshipStatus'] ?? "none";
-            $buttonText = "Add Friend";
-            $disabled = false;
+            <!-- Bottom Row Container -->
+            <div class="bottom-row">
+                <!-- User Info (Bottom-Left Column) -->
+                <div class="user-info-search">
+                    <h3 class="user-type-search">
+                        <?php
+                        if ($user['userTypeID'] == 1) {
+                            echo "Player";
+                        } elseif ($user['userTypeID'] == 2) {
+                            echo "Trainer - " . (!empty($user["specialty"]) ? htmlspecialchars($user["specialty"]) : "No Specialty Listed");
+                        }
+                        ?>
+                    </h3>
+                </div>
 
-            if ($friendshipStatus == "pending") {
-                $buttonText = "Request Pending";
-                $disabled = true;
-            } elseif ($friendshipStatus == "accepted") {
-                $buttonText = "Friend";
-                $disabled = true;
-            }
-            ?>
-
-            <form class="user-search-request" method="POST" onsubmit="handleFriendRequest(event, <?php echo $user['userID']; ?>)">
-                <input type="hidden" name="friendID" value="<?php echo $user['userID']; ?>">
-                <input type="hidden" name="action" value="<?php echo ($friendshipStatus == "none" ? "send" : "cancel"); ?>">
-                <button type="submit" <?php echo ($disabled ? 'disabled' : ''); ?>><?php echo $buttonText; ?></button>
-            </form>
+                <!-- Add Friend Button (Bottom-Right Column) -->
+                <form class="user-search-request" method="POST" onsubmit="handleFriendRequest(event, <?php echo $user['userID']; ?>)">
+                    <input type="hidden" name="friendID" value="<?php echo $user['userID']; ?>">
+                    <input type="hidden" name="action" value="<?php echo ($friendshipStatus == "none" ? "send" : "cancel"); ?>">
+                    <button type="submit" <?php echo ($disabled ? 'disabled' : ''); ?>><?php echo $buttonText; ?></button>
+                </form>
+            </div>
         </div>
     <?php endforeach; ?>
 <?php else: ?>

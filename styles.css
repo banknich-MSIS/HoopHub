@@ -859,11 +859,6 @@ section.user-results-display p {
   font-size: x-large;
 }
 
-.user-info-search {
-  text-align: left;
-  color: var(--text-light);
-}
-
 .user-result-link {
   text-decoration: none;
 }
@@ -872,10 +867,6 @@ section.user-results-display p {
   color: var(--text-light);
   grid-column: span 2;
   border-bottom: 2px solid var(--background-color);
-}
-
-.user-type-search {
-  color: var(--text-light);
 }
 
 .filter-bar-user form {
@@ -888,14 +879,68 @@ section.user-results-display p {
   gap: 1rem;
 }
 
+/* Profile Image (Left Column, Spanning Both Rows) */
+.profile-pic-user-search {
+  grid-column: 1 / 2; /* First column */
+  grid-row: 1 / 3; /* Span both rows */
+  width: 100%; /* Ensure the image fills the column */
+  max-width: 100px; /* Limit image size */
+  height: auto;
+  border-radius: 50%; /* Circular profile picture */
+}
+
+/* Username (Top-Right Column) */
+.username-search {
+  grid-column: 2 / 3; /* Second column */
+  grid-row: 1 / 2; /* First row */
+  margin: 0;
+  font-size: 1.2em;
+}
+
+/* Bottom Row Container */
+.bottom-row {
+  grid-column: 2 / 3; /* Second column */
+  grid-row: 2 / 3; /* Second row */
+  display: flex;
+  justify-content: space-between; /* Space between user info and button */
+  align-items: center; /* Vertically center items */
+}
+
+/* User Info (Bottom-Left Column) */
+.user-info-search {
+  flex: 1; /* Take up remaining space */
+  margin-right: 10px; /* Space between user info and button */
+  text-align: left;
+  color: var(--text-light);
+}
+
+.user-type-search {
+  margin: 0;
+  color: var(--text-light);
+  font-size: 0.9em;
+}
+
+/* Add Friend Button (Bottom-Right Column) */
+.user-search-request button {
+  padding: 5px 10px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.user-search-request button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
 .user-card {
-  width: auto;
-  height: 120px;
   transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out,
     background-color 0.3s ease-in-out; /* Smooth transitions */
   display: grid;
   grid-template-columns: 1fr 2fr;
-  grid-template-rows: 1fr 1fr;
+  align-items: center;
   border: 1.5px solid var(--primary-color);
   border-radius: 8px;
   overflow: hidden;
