@@ -159,6 +159,7 @@ if (!$con) {
                 </div>
             <?php endforeach; ?>
         </section>
+        <button class="create-event-button">Create Event</button>
     </main>
 
     <footer>
