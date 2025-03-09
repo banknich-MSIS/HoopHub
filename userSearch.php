@@ -138,23 +138,25 @@ mysqli_close($con);
             <form method="POST" id="user-search-form">
                 <!-- Specialty Filters -->
                 <div class="filters">
-                    <h4 class="trainer-only-label">Specialty Filters</h4>
-                    <div class="specialty-checkboxes">
-                        <?php
-                        $specialties = [
-                            "Skill Development",
-                            "Strength and Conditioning",
-                            "Position-Specific Training",
-                            "Rehabilitation and Injury Prevention",
-                            "Youth Development",
-                            "Shooting Coaching"
-                        ];
+                    <div id="trainer-filter" calss="trainer-filter" style="display: none;">
+                        <h4 class="trainer-only-label">Specialty Filters</h4>
+                        <div class="specialty-checkboxes">
+                            <?php
+                            $specialties = [
+                                "Skill Development",
+                                "Strength and Conditioning",
+                                "Position-Specific Training",
+                                "Rehabilitation and Injury Prevention",
+                                "Youth Development",
+                                "Shooting Coaching"
+                            ];
 
-                        foreach ($specialties as $specialty) {
-                            $checked = (isset($_POST['specialty']) && in_array($specialty, $_POST['specialty'])) ? "checked" : "";
-                            echo "<label><input type='checkbox' name='specialty[]' value='$specialty' $checked> $specialty</label>";
-                        }
-                        ?>
+                            foreach ($specialties as $specialty) {
+                                $checked = (isset($_POST['specialty']) && in_array($specialty, $_POST['specialty'])) ? "checked" : "";
+                                echo "<label><input type='checkbox' name='specialty[]' value='$specialty' $checked> $specialty</label>";
+                            }
+                            ?>
+                        </div>
                     </div>
                     <div class="search-and-role">
                         <div class="search-container">
@@ -242,8 +244,18 @@ mysqli_close($con);
             const liveSearchResults = document.getElementById("live-search-results");
             const playerRadio = document.getElementById("player-radio");
             const trainerRadio = document.getElementById("trainer-radio");
+            const trainerFilter = document.getElementById("trainer-filter");
             let currentPage = 1; // Track the current page for infinite scroll
             let isFetching = false; // Prevent multiple simultaneous fetches
+
+            function toggleTrainerFilters() {
+                if (trainerRadio.checked) {
+                    trainerFilter.display = "block";
+                } else {
+                    trainerFilter.display = "none";
+                }
+            }
+
 
             // Debounce function to limit API calls
             function debounce(func, delay) {
