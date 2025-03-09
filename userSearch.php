@@ -340,7 +340,7 @@ mysqli_close($con);
                 } finally {
                     isFetching = false;
                 }
-            }, 300); // 300ms delay
+            }, 100); // 300ms delay
 
             // Load initial users when the page loads
             function loadInitialUsers() {

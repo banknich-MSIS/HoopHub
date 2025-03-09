@@ -10,13 +10,13 @@ if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
 
-// Initial variables
+// Get search parameters
 $searchQuery = isset($_POST["searchQuery"]) ? trim($_POST["searchQuery"]) : "";
 $userType = isset($_POST["role"]) ? trim($_POST["role"]) : "player";
 $userTypeID = ($userType == "trainer") ? 2 : 1;
-$page = isset($_POST["page"]) ? intval($_POST["page"]) : 1; // Pagination
+$page = isset($_POST["page"]) ? intval($_POST["page"]) : 1;
 $limit = 20; // Number of users per page
-$offset = ($page - 1) * $limit; // Calculate offset
+$offset = ($page - 1) * $limit;
 
 // Initialize conditions for SQL query
 $whereClauses = ["U.userTypeID = ?"];
@@ -75,6 +75,31 @@ if ($stmt = mysqli_prepare($con, $sql)) {
     mysqli_stmt_close($stmt);
 }
 
+// Fetch friendship status for each user
+if (isset($_SESSION["user"]["userID"])) {
+    $loggedInUserID = $_SESSION["user"]["userID"];
+    foreach ($results as &$user) {
+        $friendID = $user['userID'];
+
+        // Query to check friendship status
+        $sql = "SELECT status FROM Friendship 
+                WHERE (userID1 = ? AND userID2 = ?) OR (userID1 = ? AND userID2 = ?)";
+        $stmt = mysqli_prepare($con, $sql);
+        mysqli_stmt_bind_param($stmt, "iiii", $loggedInUserID, $friendID, $friendID, $loggedInUserID);
+        mysqli_stmt_execute($stmt);
+        mysqli_stmt_store_result($stmt);
+
+        if (mysqli_stmt_num_rows($stmt) > 0) {
+            mysqli_stmt_bind_result($stmt, $status);
+            mysqli_stmt_fetch($stmt);
+            $user['friendshipStatus'] = $status; // Store the status
+        } else {
+            $user['friendshipStatus'] = "none"; // No friendship exists
+        }
+        mysqli_stmt_close($stmt);
+    }
+}
+
 // Close DB Connection
 mysqli_close($con);
 
@@ -95,6 +120,27 @@ if (!empty($results)): ?>
                     ?>
                 </h3>
             </div>
+
+            <!-- Add Friend Button -->
+            <?php
+            $friendshipStatus = $user['friendshipStatus'] ?? "none";
+            $buttonText = "Add Friend";
+            $disabled = false;
+
+            if ($friendshipStatus == "pending") {
+                $buttonText = "Request Pending";
+                $disabled = true;
+            } elseif ($friendshipStatus == "accepted") {
+                $buttonText = "Friend";
+                $disabled = true;
+            }
+            ?>
+
+            <form class="user-search-request" method="POST" onsubmit="handleFriendRequest(event, <?php echo $user['userID']; ?>)">
+                <input type="hidden" name="friendID" value="<?php echo $user['userID']; ?>">
+                <input type="hidden" name="action" value="<?php echo ($friendshipStatus == "none" ? "send" : "cancel"); ?>">
+                <button type="submit" <?php echo ($disabled ? 'disabled' : ''); ?>><?php echo $buttonText; ?></button>
+            </form>
         </div>
     <?php endforeach; ?>
 <?php else: ?>
