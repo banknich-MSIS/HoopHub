@@ -293,14 +293,54 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
             <?php if ($user["userTypeID"] == 1): ?>
                 <div class="player-stats" style="color: black;">
                     <h2 style="color: var(--accent-color);">Player Stats</h2>
-                    <p><strong>Total Games Played:</strong> <?php echo $stats['totalGames']; ?></p>
-                    <p><strong>Total Points:</strong> <?php echo $stats['totalPoints']; ?> | <strong>Average Points:</strong> <?php echo number_format($stats['avgPoints'], 1); ?></p>
-                    <p><strong>Total Rebounds:</strong> <?php echo $stats['totalRebounds']; ?> | <strong>Average Rebounds:</strong> <?php echo number_format($stats['avgRebounds'], 1); ?></p>
-                    <p><strong>Total Assists:</strong> <?php echo $stats['totalAssists']; ?> | <strong>Average Assists:</strong> <?php echo number_format($stats['avgAssists'], 1); ?></p>
-                    <p><strong>Total Steals:</strong> <?php echo $stats['totalSteals']; ?> | <strong>Average Steals:</strong> <?php echo number_format($stats['avgSteals'], 1); ?></p>
-                    <p><strong>Total Blocks:</strong> <?php echo $stats['totalBlocks']; ?> | <strong>Average Blocks:</strong> <?php echo number_format($stats['avgBlocks'], 1); ?></p>
-                    <p><strong>Total Turnovers:</strong> <?php echo $stats['totalTurnovers']; ?> | <strong>Average Turnovers:</strong> <?php echo number_format($stats['avgTurnovers'], 1); ?></p>
-                    <p><strong>Total Minutes Played:</strong> <?php echo $stats['totalMinutes']; ?> | <strong>Average Minutes Played:</strong> <?php echo number_format($stats['avgMinutes'], 1); ?></p>
+                    <table>
+                        <tr>
+                            <td style="padding-right: 20px;"><strong>Total Games Played:</strong></td>
+                            <td style="padding-right: 20px;"><?php echo $stats['totalGames']; ?></td>
+                        </tr>
+                        <tr>
+                            <td style="padding-right: 20px;"><strong>Total Points:</strong></td>
+                            <td style="padding-right: 20px;"><?php echo $stats['totalPoints']; ?></td>
+                            <td style="padding-right: 20px;"><strong>Average Points:</strong></td>
+                            <td><?php echo number_format($stats['avgPoints'], 1); ?></td>
+                        </tr>
+                        <tr>
+                            <td style="padding-right: 20px;"><strong>Total Rebounds:</strong></td>
+                            <td style="padding-right: 20px;"><?php echo $stats['totalRebounds']; ?></td>
+                            <td style="padding-right: 20px;"><strong>Average Rebounds:</strong></td>
+                            <td><?php echo number_format($stats['avgRebounds'], 1); ?></td>
+                        </tr>
+                        <tr>
+                            <td style="padding-right: 20px;"><strong>Total Assists:</strong></td>
+                            <td style="padding-right: 20px;"><?php echo $stats['totalAssists']; ?></td>
+                            <td style="padding-right: 20px;"><strong>Average Assists:</strong></td>
+                            <td><?php echo number_format($stats['avgAssists'], 1); ?></td>
+                        </tr>
+                        <tr>
+                            <td style="padding-right: 20px;"><strong>Total Steals:</strong></td>
+                            <td style="padding-right: 20px;"><?php echo $stats['totalSteals']; ?></td>
+                            <td style="padding-right: 20px;"><strong>Average Steals:</strong></td>
+                            <td><?php echo number_format($stats['avgSteals'], 1); ?></td>
+                        </tr>
+                        <tr>
+                            <td style="padding-right: 20px;"><strong>Total Blocks:</strong></td>
+                            <td style="padding-right: 20px;"><?php echo $stats['totalBlocks']; ?></td>
+                            <td style="padding-right: 20px;"><strong>Average Blocks:</strong></td>
+                            <td><?php echo number_format($stats['avgBlocks'], 1); ?></td>
+                        </tr>
+                        <tr>
+                            <td style="padding-right: 20px;"><strong>Total Turnovers:</strong></td>
+                            <td style="padding-right: 20px;"><?php echo $stats['totalTurnovers']; ?></td>
+                            <td style="padding-right: 20px;"><strong>Average Turnovers:</strong></td>
+                            <td><?php echo number_format($stats['avgTurnovers'], 1); ?></td>
+                        </tr>
+                        <tr>
+                            <td style="padding-right: 20px;"><strong>Total Minutes Played:</strong></td>
+                            <td style="padding-right: 20px;"><?php echo $stats['totalMinutes']; ?></td>
+                            <td style="padding-right: 20px;"><strong>Average Minutes Played:</strong></td>
+                            <td><?php echo number_format($stats['avgMinutes'], 1); ?></td>
+                        </tr>
+                    </table>
                 </div>
             <?php endif; ?>
 
