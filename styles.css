@@ -1437,6 +1437,7 @@ main.events-main-content {
 
 .create-event-button {
   position: absolute;
+  cursor: pointer;
   padding: 10px 30px;
   bottom: 20px;
   right: 40px;

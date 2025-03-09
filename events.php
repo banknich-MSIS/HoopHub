@@ -159,7 +159,7 @@ if (!$con) {
                 </div>
             <?php endforeach; ?>
         </section>
-        <button class="create-event-button">Create Event</button>
+        <button class="create-event-button" id="add-event-button">Create Event</button>
     </main>
 
     <footer>
@@ -202,6 +202,28 @@ if (!$con) {
         </div>
     </footer>
     <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const addEvent = document.getElementById("add-event-button");
+            const footer = document.querySelector("footer");
+
+            function updateButtonPosition() {
+                const footerRect = footer.getBoundingClientRect();
+                const buttonRect = addEvent.getBoundingClientRect();
+
+                if (buttonRect.bottom > footerRect.top) {
+                    addEvent.style.bottom = `${footerRect.top - buttonRect.headerHeight -20}px`;
+                } else {
+                    addEvent.style.bottom = "20px";
+                }
+            }
+
+            window.addEventListener("scroll", updateButtonPosition);
+            window.addEventListener("resize", updateButtonPosition);
+
+            updateButtonPosition();
+        });
+
+
         document.addEventListener("DOMContentLoaded", function() {
             const map = L.map('map').setView([39.8283, -98.5795], 4); // Default view (center of the US)
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
