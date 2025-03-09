@@ -1036,6 +1036,10 @@ input#player-radio {
   background-color: var(--secondary-color);
 }
 
+label {
+  font-size: 1.3rem;
+}
+
 .search-container input::placeholder {
   color: var(--text-secondary);
 }
@@ -1575,6 +1579,30 @@ main.events-main-content {
   background-color: var(--accent-color2); /* Lighter Orange */
 }
 
+input#location-search {
+  border: 1px solid var(--secondary-color);
+  background-color: var(--background-color);
+  color: var(--text-secondary);
+  border-radius: 4px;
+  padding: 9px;
+}
+
+input#location-search::placeholder {
+  color: var(--text-secondary);
+}
+
+input#event-search {
+  border: 1px solid var(--secondary-color);
+  background-color: var(--background-color);
+  color: var(--text-secondary);
+  border-radius: 4px;
+  padding: 9px;
+}
+
+input#event-search::placeholder {
+  color: var(--text-secondary);
+}
+
 /* Events Display */
 .events-display {
   display: grid;
@@ -1626,7 +1654,7 @@ main.events-main-content {
 .event-type {
   padding: 0.25rem 0.5rem;
   border-radius: 4px;
-  font-size: 0.875rem;
+  font-size: 1.2rem;
   font-weight: bold;
   color: var(--text-light);
 }

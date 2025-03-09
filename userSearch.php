@@ -186,7 +186,7 @@ mysqli_close($con);
                         <div class="search-container">
                             <input type="text" name="searchQuery" id="searchInput" placeholder="Search For Other Users" value="">
                             <button type="submit">
-                                <img src="Images/Icons/searchIcon.svg" alt="searchIcon" style="width: 20px; height: 20px">
+                                <img src="Images/Icons/searchIcon.svg" alt="searchIcon" style="width: 40px; height: 40px">
                             </button>
                         </div>
                         <h1 class="specialty-filters">Filter by User Type:</h1>
