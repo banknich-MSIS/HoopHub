@@ -69,6 +69,44 @@ if (!$con) {
             </ul>
         </nav>
     </header>
+
+    <!-- Popup for Event Creation -->
+    <div id="event-popup" class="popup">
+        <div class="popup-content">
+            <span class="close-popup">&times;</span>
+            <h2>Create Event</h2>
+            <form id="event-form" action="addEvent.php" method="POST">
+                <label for="event-name">Event Name:</label>
+                <input type="text" id="event-name" name="event-name" required>
+
+                <label for="event-date">Event Date:</label>
+                <input type="date" id="event-date" name="event-date" required>
+
+                <label for="event-time">Event Time:</label>
+                <input type="time" id="event-time" name="event-time" required>
+
+                <label for="event-type">Event Type:</label>
+                <select id="event-type" name="event-type" required>
+                    <option value="Game">Game</option>
+                    <option value="Practice">Practice</option>
+                    <option value="Tournament">Tournament</option>
+                </select>
+
+                <label for="event-description">Event Description:</label>
+                <textarea id="event-description" name="event-description" rows="4"></textarea>
+
+                <label for="location-search">Location:</label>
+                <input type="text" id="location-search" name="location-search" placeholder="Search for a location..." required>
+                <div id="location-results"></div>
+                <input type="hidden" id="location-id" name="location-id"> <!-- Hidden field to store selected location ID -->
+
+                <button type="button" id="cant-find-location">Can't find location? Add a new one</button>
+
+                <button type="submit">Create Event</button>
+            </form>
+        </div>
+    </div>
+
     <main class="events-main-content">
         <div id="map" style="display: none;"></div>
         <!-- Filter Bar -->
@@ -202,6 +240,81 @@ if (!$con) {
     </footer>
     <button class="create-event-button" id="add-event-button">Create Event</button>
     <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const eventPopup = document.getElementById("event-popup");
+            const openPopupButton = document.getElementById("add-event-button");
+            const closePopupButton = document.querySelector(".close-popup");
+            const locationSearch = document.getElementById("location-search");
+            const locationResults = document.getElementById("location-results");
+            const cantFindLocationButton = document.getElementById("cant-find-location");
+
+            // Open the popup
+            openPopupButton.addEventListener("click", function() {
+                eventPopup.style.display = "block";
+            });
+
+            // Close the popup
+            closePopupButton.addEventListener("click", function() {
+                eventPopup.style.display = "none";
+            });
+
+            // Redirect to addCourt.php if the user can't find a location
+            cantFindLocationButton.addEventListener("click", function() {
+                window.location.href = "addCourt.php";
+            });
+
+            // Handle location search input
+            locationSearch.addEventListener("input", function() {
+                const query = locationSearch.value.trim();
+                if (query.length >= 2) {
+                    fetchLocations(query);
+                } else {
+                    locationResults.innerHTML = ""; // Clear results if the query is too short
+                }
+            });
+
+            // Fetch locations from the backend
+            function fetchLocations(query) {
+                fetch(`searchLocations.php?query=${encodeURIComponent(query)}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        locationResults.innerHTML = ""; // Clear previous results
+                        data.forEach(location => {
+                            const locationItem = document.createElement("div");
+                            locationItem.className = "location-item";
+                            locationItem.textContent = `${location.street}, ${location.city}, ${location.state} ${location.zip}`;
+                            locationItem.addEventListener("click", function() {
+                                locationSearch.value = `${location.street}, ${location.city}, ${location.state} ${location.zip}`;
+                                document.getElementById("location-id").value = location.locationID; // Store locationID
+                                locationResults.innerHTML = ""; // Clear results after selection
+                            });
+                            locationResults.appendChild(locationItem);
+                        });
+                    })
+                    .catch(error => console.error("Error fetching locations:", error));
+            }
+        });
+
+        document.getElementById("event-form").addEventListener("submit", function(event) {
+            event.preventDefault(); // Prevent the default form submission
+
+            const formData = new FormData(this);
+
+            fetch("addEvent.php", {
+                    method: "POST",
+                    body: formData
+                })
+                .then(response => response.text())
+                .then(data => {
+                    if (data.startsWith("Error")) {
+                        alert(data); // Show error message
+                    } else {
+                        window.location.href = "events.php"; // Redirect to events page on success
+                    }
+                })
+                .catch(error => console.error("Error:", error));
+        });
+
         document.addEventListener("DOMContentLoaded", function() {
             const addEvent = document.getElementById("add-event-button");
             const footer = document.querySelector("footer");
