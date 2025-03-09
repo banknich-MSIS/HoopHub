@@ -949,7 +949,7 @@ section.user-results-display p {
 
 .filters {
   width: 90%;
-  padding: 2%;
+  padding: 1% 2%;
   background-color: var(--accent-color);
   color: var(--text-light);
   border-radius: 10px;
@@ -1017,8 +1017,9 @@ input#player-radio {
   align-items: center;
   justify-content: center;
   margin: 10px auto;
+  height: 65px;
   width: 90%; /* Changed from 50% to percentage for responsiveness */
-  max-width: 500px; /* Ensure it doesn't get too wide */
+  max-width: 650px; /* Ensure it doesn't get too wide */
   background-color: var(--secondary-color);
   border-radius: 10px;
   border: 2px solid var(--accent-color);
@@ -1029,11 +1030,14 @@ input#player-radio {
   border: none;
   outline: none;
   padding: 10px;
-  font-size: 1rem; /* Changed from 1rem to rem for responsiveness */
+  font-size: 2rem; /* Changed from 1rem to rem for responsiveness */
   border-radius: 8px;
   border: none !important;
   background-color: var(--secondary-color);
-  color: black;
+}
+
+.search-container input::placeholder {
+  color: var(--text-secondary);
 }
 
 .search-container button {
