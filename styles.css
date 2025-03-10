@@ -2643,7 +2643,6 @@ input#event-search::placeholder {
 
 /*///////////////////////////////////// VIEW MY PROFILE PAGE /////////////////////////////////////////*/
 .profile-container {
-  display: flex;
   max-width: 90%; /* Changed from 900px to percentage for responsiveness */
   margin: 5% auto;
   background: var(--background-color);
