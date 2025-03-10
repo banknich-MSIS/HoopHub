@@ -311,7 +311,12 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                         <button class="see-friends-btn" onclick="handleAddFriends()">Add Friends</button>
                     </div>
                 </div>
-
+                        <!-- Stats Section 
+                <div class="stats-section">
+                    <h2 style="color: var(--accent-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 5px; margin-bottom: 10px;">Stats</h2>
+                    <button onclick="handleSeeStats()" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">See Stats</button>
+                    <button onclick="handleAddStats()" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">Add Stats</button>
+                </div> -->
 
             <!-- Profile Details (Bio & Info Section) -->
             <div class="profile-details">
@@ -328,14 +333,6 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                     <h2>Bio</h2>
                     <p><?php echo htmlspecialchars($user["userBio"] ?? "No bio available."); ?></p>
                 </div>
-
-                <!-- Stats Section 
-                <div class="stats-section">
-                    <h2 style="color: var(--accent-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 5px; margin-bottom: 10px;">Stats</h2>
-                    <button onclick="handleSeeStats()" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">See Stats</button>
-                    <button onclick="handleAddStats()" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">Add Stats</button>
-                </div> -->
-
 
             </div>
 
