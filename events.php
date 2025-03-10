@@ -133,43 +133,48 @@ if (!$con) {
         <!-- Events Display -->
         <section class="events-display">
             <?php
-            // Fetch events
+            // Get the current page number from the query string
+            $page = isset($_GET['page']) ? intval($_GET['page']) : 1;
+            $limit = 10; // Number of events per page
+            $offset = ($page - 1) * $limit; // Calculate the offset
+
+            // Fetch events with pagination
             $eventsQuery = "
-            SELECT 
-                e.eventID,
-                e.eventName,
-                e.eventDate,
-                e.eventTime,
-                e.eventType,
-                e.eventDescription,
-                l.locationID,
-                l.accessType,
-                l.latitude,
-                l.longitude,
-                a.addressID,
-                a.addressType,
-                a.state,
-                a.zip,
-                a.city,
-                a.street,
-                u.userID,
-                u.userName,
-                u.firstName,
-                u.lastName,
-                u.email,
-                u.phoneNumber,
-                er.registrationDate
-            FROM 
-                Event e
-            JOIN 
-                Location l ON e.locationID = l.locationID
-            JOIN 
-                Address a ON l.addressID = a.addressID
-            LEFT JOIN 
-                EventRegistration er ON e.eventID = er.eventID
-            LEFT JOIN 
-                User u ON er.userID = u.userID
-        ";
+    SELECT 
+        e.eventID,
+        e.eventName,
+        e.eventDate,
+        e.eventTime,
+        e.eventType,
+        e.eventDescription,
+        l.locationID,
+        l.accessType,
+        l.latitude,
+        l.longitude,
+        a.addressID,
+        a.addressType,
+        a.state,
+        a.zip,
+        a.city,
+        a.street,
+        u.userID,
+        u.userName,
+        u.firstName,
+        u.lastName,
+        u.email,
+        u.phoneNumber,
+        er.registrationDate
+    FROM 
+        Event e
+    JOIN 
+        Location l ON e.locationID = l.locationID
+    JOIN 
+        Address a ON l.addressID = a.addressID
+    LEFT JOIN 
+        EventRegistration er ON e.eventID = er.eventID
+    LEFT JOIN 
+        User u ON er.userID = u.userID
+";
 
             // Apply filters if any are selected
             if (isset($_GET['event-type']) && !empty($_GET['event-type'])) {
@@ -177,9 +182,13 @@ if (!$con) {
                 $eventsQuery .= " WHERE e.eventType = '$eventType'";
             }
 
+            // Add pagination
+            $eventsQuery .= " LIMIT $limit OFFSET $offset";
+
             $eventsResult = mysqli_query($con, $eventsQuery);
             $events = mysqli_fetch_all($eventsResult, MYSQLI_ASSOC);
 
+            // Output the events
             foreach ($events as $event):
             ?>
                 <div class="event-card-page" data-lat="<?php echo $event['latitude']; ?>" data-lng="<?php echo $event['longitude']; ?>">
@@ -196,6 +205,11 @@ if (!$con) {
                     </div>
                 </div>
             <?php endforeach; ?>
+
+            <!-- Load More Button -->
+            <?php if (count($events) >= $limit): ?>
+                <button id="load-more-button" data-page="<?php echo $page + 1; ?>">Load More</button>
+            <?php endif; ?>
         </section>
     </main>
 
@@ -240,6 +254,34 @@ if (!$con) {
     </footer>
     <button class="create-event-button" id="add-event-button">Create Event</button>
     <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loadMoreButton = document.getElementById('load-more-button');
+
+            if (loadMoreButton) {
+                loadMoreButton.addEventListener('click', function() {
+                    const nextPage = this.getAttribute('data-page'); // Get the next page number
+                    const eventType = new URLSearchParams(window.location.search).get('event-type'); // Get the event type filter
+
+                    // Fetch the next set of events
+                    fetch(`loadMoreEvents.php?page=${nextPage}&event-type=${eventType}`)
+                        .then(response => response.text())
+                        .then(data => {
+                            // Append the new events to the events container
+                            document.querySelector('.events-display').insertAdjacentHTML('beforeend', data);
+
+                            // Update the "Load More" button
+                            const newLoadMoreButton = document.querySelector('#load-more-button');
+                            if (newLoadMoreButton) {
+                                newLoadMoreButton.setAttribute('data-page', parseInt(nextPage) + 1);
+                            } else {
+                                loadMoreButton.remove(); // Remove the button if there are no more events
+                            }
+                        })
+                        .catch(error => console.error('Error loading more events:', error));
+                });
+            }
+        });
+
         document.addEventListener("DOMContentLoaded", function() {
             const eventPopup = document.getElementById("event-popup");
             const openPopupButton = document.getElementById("add-event-button");

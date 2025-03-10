@@ -1599,6 +1599,11 @@ input#event-search {
   padding: 9px;
 }
 
+option {
+  background-color: var(--background-color);
+  border-color: red;
+}
+
 input#event-search::placeholder {
   color: var(--text-secondary);
 }
