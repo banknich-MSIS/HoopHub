@@ -131,7 +131,7 @@ if (!empty($results)): ?>
             <div class="bottom-row">
                 <!-- User Info (Bottom-Left Column) -->
                 <div class="user-info-search">
-                    <h3 class="user-type-search">
+                    <h4 class="user-type-search">
                         <?php
                         if ($user['userTypeID'] == 1) {
                             // Display full name
@@ -152,7 +152,7 @@ if (!empty($results)): ?>
                             }
                         }
                         ?>
-                    </h3>
+                    </h4>
                 </div>
 
                 <!-- Add Friend Button (Bottom-Right Column) -->
