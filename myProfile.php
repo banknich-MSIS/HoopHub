@@ -300,10 +300,6 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                     <p><strong>Age:</strong> <span><?php echo htmlspecialchars($age); ?></span></p>
                 </div>
 
-                <a href="#" onclick="handleAddReviewClick()" class="review-btn">
-                    <i class="fas fa-plus"></i> Add a Review
-                </a>
-
                 <!-- Friends Section -->
                 <div class="friends-section">
                     <h2 style="color: var(--accent-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 5px; margin-bottom: 10px;">Friends</h2>
