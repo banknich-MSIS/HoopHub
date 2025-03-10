@@ -2692,10 +2692,12 @@ input#event-search::placeholder {
   border-radius: 10px;
 }
 
-.profile-header-content {
+.profileheader-container {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: center; /* Align items vertically */
+  justify-content: space-between; /* Pushes elements apart */
+  width: 100%; /* Ensures full width */
+  padding: 10px 20px; /* Adds padding around the container */
 }
 
 .profile-image {
@@ -2719,7 +2721,8 @@ input#event-search::placeholder {
 }
 
 .profile-settings {
-  margin-right: 20px; /* Adjust spacing from the right side */
+  margin-left: auto; /* Pushes settings icon to the right */
+  padding-right: 20px; /* Adds space from the right edge */
 }
 
 .profile-actions {
@@ -2795,8 +2798,8 @@ input#event-search::placeholder {
 }
 
 .settings-icon {
-  width: 5%;
-  height: auto;
+  width: 120px;
+  height: 120px;
 }
 
 #profile-page {
