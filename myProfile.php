@@ -498,12 +498,6 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
             localStorage.removeItem("loginPopupShown");
         }
 
-        /*  FOR WHEN LOGOUT IS ADDED
-        // Example: Call clearLoginPopupFlag() when the user logs out
-        document.querySelector(".logout-button").addEventListener("click", function() {
-            clearLoginPopupFlag();
-        });
-        */
 
         function handleSeeFriends() {
             requireLogin(function() {
