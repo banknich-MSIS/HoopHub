@@ -121,9 +121,9 @@ mysqli_close($con);
         <h1 class="find-court-h1">Find the perfect court for your game!</h1>
 
         <!-- Search Bar -->
-        <div class="search-container">
-            <input type="text" id="searchInput" class="court-search-input" placeholder="Search For Courts">
-            <button id="searchBtn"><img src="Images/Icons/searchIcon.svg" alt="searchIcon" style="width: 50px; height: 50px"></button>
+        <div class="court-search-container">
+            <input type="text" id="searchInput" placeholder="Search For Courts">
+            <button id="searchBtn"><img src="Images/Icons/searchIcon.svg" alt="searchIcon" style="width: 40px; height: 40px"></button>
         </div>
 
         <!-- Map Container -->
