@@ -84,12 +84,6 @@ mysqli_stmt_bind_param($stmt, "i", $userID);
 mysqli_stmt_execute($stmt);
 $gameLogs = mysqli_stmt_get_result($stmt);
 mysqli_stmt_close($stmt);
-$dates = [];
-$points = [];
-while ($log = mysqli_fetch_assoc($gameLogs)) {
-    $dates[] = $log['statDate'] . " 00:00:00";  // Appending time to the date
-    $points[] = $log['points'];
-}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -101,7 +95,6 @@ while ($log = mysqli_fetch_assoc($gameLogs)) {
     <link rel="icon" type="image/x-icon" href="Images/Icons/hoopHubBallLogo.svg">
     <link rel="apple-touch-icon" href="Images/Icons/HoopHubBallIphoneIcon.png">
     <link href="styles.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         .game-logs-container {
             max-width: 800px;
@@ -192,12 +185,6 @@ while ($log = mysqli_fetch_assoc($gameLogs)) {
                     <h2><?php echo htmlspecialchars($user["userName"] ?? "Unknown User"); ?></h2>
                     <h3><?php echo ($user["userTypeID"] == 1) ? "Player" : "Trainer"; ?></h3>
                 </div>
-            </div>
-            <!-- Line Chart Section -->
-            <div class="chart-container">
-                    <h2 style="color: var(--accent-color);">Points Per Game</h2>
-                    <pre><?php print_r($dates); print_r($points); ?></pre>
-                    <canvas id="pointsChart"></canvas>
             </div>
 
             <div class="profile-details">
@@ -389,44 +376,6 @@ while ($log = mysqli_fetch_assoc($gameLogs)) {
             setOverlayTop();
             // Update the top value on window resize (in case the header height changes)
             window.addEventListener("resize", setOverlayTop);
-        });
-        // Chart.js setup
-        const ctx = document.getElementById('pointsChart').getContext('2d');
-        const pointsChart = new Chart(ctx, {
-            type: 'line',
-            data: {
-                labels: <?php echo json_encode($dates); ?>,
-                datasets: [{
-                    label: 'Points Per Game',
-                    data: <?php echo json_encode($points); ?>,
-                    borderColor: 'rgba(75, 192, 192, 1)',
-                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
-                    borderWidth: 1,
-                    fill: true
-                }]
-            },
-            options: {
-                scales: {
-                    x: {
-                        type: 'time',  // Use time scale for the x-axis
-                        time: {
-                            unit: 'day',  // If you just want to group by day
-                            tooltipFormat: 'll',  // Optional, adjusts the format of the tooltip
-                        }
-                        title: {
-                            display: true,
-                            text: 'Date'
-                        }
-                    },
-                    y: {
-                        beginAtZero: true,
-                        title: {
-                            display: true,
-                            text: 'Points'
-                        }
-                    }
-                }
-            }
         });
     </script>
 </body>
