@@ -20,7 +20,8 @@ $offset = ($page - 1) * $limit;
 
 // Initialize conditions for SQL query
 $whereClauses = ["U.userTypeID = ?"];
-$params = ["i", $userTypeID];
+$params = [$userTypeID];
+$paramTypes = "i";
 
 // Join Trainer table to get specialty information
 $joinTrainer = "LEFT JOIN Trainer T ON U.userID = T.userID";
@@ -31,49 +32,46 @@ if ($userTypeID == 2 && !empty($_POST['specialty'])) {
     $whereClauses[] = "T.specialty IN ($specialtyPlaceholders)";
 
     // Bind each selected specialty dynamically
-    $params[0] .= str_repeat("s", count($_POST['specialty']));
-    foreach ($_POST['specialty'] as $specialty) {
-        $params[] = $specialty;
-    }
+    $paramTypes .= str_repeat("s", count($_POST['specialty']));
+    $params = array_merge($params, $_POST['specialty']);
 }
 
 // Name search: Match any name containing the search query (loose search)
 if (!empty($searchQuery)) {
     $whereClauses[] = "U.userName LIKE ?";
-    $params[0] .= "s";
-    $searchPattern = "%" . $searchQuery . "%";
-    $params[] = &$searchPattern;
+    $paramTypes .= "s";
+    $params[] = "%" . $searchQuery . "%";
 }
 
 // Final SQL Query with pagination and alphabetical order
-$sql = "SELECT U.userID, U.userName, U.profilePicture, U.userTypeID, T.specialty
+$sql = "SELECT U.userID, U.userName, U.profilePicture, U.userTypeID, U.firstName, U.lastName, U.accountCreatedDate, T.specialty
         FROM User U
         $joinTrainer
         WHERE " . implode(" AND ", $whereClauses) . "
         ORDER BY U.userName ASC
         LIMIT ? OFFSET ?";
-$params[0] .= "ii"; // Add types for limit and offset
+$paramTypes .= "ii"; // Add types for limit and offset
 $params[] = $limit;
 $params[] = $offset;
 
 // Prepare & Execute Query
-if ($stmt = mysqli_prepare($con, $sql)) {
-    // Use call_user_func_array to dynamically bind parameters
-    $bindParams = [];
-    foreach ($params as $key => $value) {
-        $bindParams[$key] = &$params[$key];
-    }
-
-    call_user_func_array([$stmt, 'bind_param'], $bindParams);
-    mysqli_stmt_execute($stmt);
-    $result = mysqli_stmt_get_result($stmt);
-
-    $results = [];
-    while ($row = mysqli_fetch_assoc($result)) {
-        $results[] = $row;
-    }
-    mysqli_stmt_close($stmt);
+$stmt = mysqli_prepare($con, $sql);
+if (!$stmt) {
+    die("Failed to prepare statement: " . mysqli_error($con));
 }
+
+// Bind parameters dynamically
+mysqli_stmt_bind_param($stmt, $paramTypes, ...$params);
+if (!mysqli_stmt_execute($stmt)) {
+    die("Failed to execute statement: " . mysqli_stmt_error($stmt));
+}
+
+$result = mysqli_stmt_get_result($stmt);
+$results = [];
+while ($row = mysqli_fetch_assoc($result)) {
+    $results[] = $row;
+}
+mysqli_stmt_close($stmt);
 
 // Fetch friendship status for each user
 if (isset($_SESSION["user"]["userID"])) {
