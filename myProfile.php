@@ -407,10 +407,6 @@ mysqli_stmt_close($stmt); */
                         <div class="stat-value"><?php echo $stats['totalTurnovers']; ?></div>
                         <div class="stat-category">Average Turnovers</div>
                         <div class="stat-value"><?php echo number_format($stats['avgTurnovers'], 1); ?></div>
-                        <div class="stat-category">Total Minutes Played</div>
-                        <div class="stat-value"><?php echo $stats['totalMinutes']; ?></div>
-                        <div class="stat-category">Average Minutes Played</div>
-                        <div class="stat-value"><?php echo number_format($stats['avgMinutes'], 1); ?></div>
                     </div>
                 </div>
             <?php endif; ?>

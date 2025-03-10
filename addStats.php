@@ -30,7 +30,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["addStats"])) {
     $steals = $_POST['steals'] ?? 0;
     $blocks = $_POST['blocks'] ?? 0;
     $turnovers = $_POST['turnovers'] ?? 0;
-    $minutesPlayed = $_POST['minutesPlayed'] ?? 0;
     $fieldGoalAttempts = $_POST['fieldGoalAttempts'] ?? 0;
     $fieldGoalsMade = $_POST['fieldGoalsMade'] ?? 0;
     $threePointAttempts = $_POST['threePointAttempts'] ?? 0;
@@ -40,10 +39,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["addStats"])) {
     $statDate = $_POST['statDate'] ?? date('Y-m-d');
 
     // Insert the new game stats into the PlayerStat table
-    $insertSql = "INSERT INTO PlayerStat (userID, gameType, points, rebounds, assists, steals, blocks, turnovers, minutesPlayed, fieldGoalAttempts, fieldGoalsMade, threePointAttempts, threePointsMade, freeThrowAttempts, freeThrowsMade, statDate)
-                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+    $insertSql = "INSERT INTO PlayerStat (userID, gameType, points, rebounds, assists, steals, blocks, turnovers, fieldGoalAttempts, fieldGoalsMade, threePointAttempts, threePointsMade, freeThrowAttempts, freeThrowsMade, statDate)
+                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
     $stmt = mysqli_prepare($con, $insertSql);
-    mysqli_stmt_bind_param($stmt, "isiiiiiiiiiiiiss", $loggedInUserID, $gameType, $points, $rebounds, $assists, $steals, $blocks, $turnovers, $minutesPlayed, $fieldGoalAttempts, $fieldGoalsMade, $threePointAttempts, $threePointsMade, $freeThrowAttempts, $freeThrowsMade, $statDate);
+    mysqli_stmt_bind_param($stmt, "isiiiiiiiiiiiss", $loggedInUserID, $gameType, $points, $rebounds, $assists, $steals, $blocks, $turnovers, $fieldGoalAttempts, $fieldGoalsMade, $threePointAttempts, $threePointsMade, $freeThrowAttempts, $freeThrowsMade, $statDate);
     mysqli_stmt_execute($stmt);
     mysqli_stmt_close($stmt);
 
@@ -170,11 +169,6 @@ mysqli_close($con);
                             <label for="blocks">Blocks: <span style="color:red">*</span></label>
                             <input type="number" name="blocks" id="blocks" required min="0" class="whole-number-input"
                                 title="Enter the total blocks (e.g., 2). Must be a whole number.">
-                        </div>
-                        <div class="form-field">
-                            <label for="minutesPlayed">Minutes Played: <span style="color:red">*</span></label>
-                            <input type="number" name="minutesPlayed" id="minutesPlayed" required min="0" class="whole-number-input"
-                                title="Enter the total minutes played (e.g., 30). Must be a whole number.">
                         </div>
                         <div class="form-field">
                             <label for="fieldGoalAttempts">Field Goal Attempts: <span style="color:red">*</span></label>
