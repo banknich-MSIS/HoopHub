@@ -351,18 +351,18 @@ mysqli_stmt_close($stmt); */
 
             <!-- Profile Details (Bio & Info Section) -->
             <div class="profile-details">
-                <!-- Bio Section -->
-                <div class="bio-section">
-                    <h2>Bio</h2>
-                    <p><?php echo htmlspecialchars($user["userBio"] ?? "No bio available."); ?></p>
-                </div>
-
                 <!-- Info Section -->
                 <div class="info-section">
                     <h2>Info</h2>
                     <p><strong>First Name:</strong> <span><?php echo htmlspecialchars($user["firstName"] ?? "N/A"); ?></span></p>
                     <p><strong>Last Name:</strong> <span><?php echo htmlspecialchars($user["lastName"] ?? "N/A"); ?></span></p>
                     <p><strong>Age:</strong> <span><?php echo htmlspecialchars($age); ?></span></p>
+                </div>
+
+                <!-- Bio Section -->
+                <div class="bio-section">
+                    <h2>Bio</h2>
+                    <p><?php echo htmlspecialchars($user["userBio"] ?? "No bio available."); ?></p>
                 </div>
 
                 <!-- Stats Section 

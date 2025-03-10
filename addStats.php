@@ -143,7 +143,7 @@ mysqli_close($con);
                     <div class="grid-container">
                         <div class="form-field">
                             <label for="points">Points Scored: <span style="color:red">*</span></label>
-                            <input type="number" name="points" id="points" min="0" class="whole-number-input"
+                            <input type="number" name="points" id="points" required min="0" class="whole-number-input"
                                 title="Enter the total points scored (e.g., 25). Must be a whole number.">
                         </div>
                         <div class="form-field">
