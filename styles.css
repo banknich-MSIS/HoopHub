@@ -2697,6 +2697,14 @@ input#event-search::placeholder {
   align-items: center; /* Align items vertically */
   justify-content: space-between; /* Pushes elements apart */
   width: 100%; /* Ensures full width */
+  padding: 25px 20px; /* Adds padding around the container */
+}
+
+.profilefriends-container {
+  display: flex;
+  align-items: center; /* Align items vertically */
+  justify-content: space-between; /* Pushes elements apart */
+  width: 100%; /* Ensures full width */
   padding: 10px 20px; /* Adds padding around the container */
 }
 
@@ -2751,6 +2759,7 @@ input#event-search::placeholder {
   flex-direction: column; /* Stacks buttons vertically */
   align-items: flex-end; /* Aligns them to the right */
   padding-right: 20px; /* Adds right spacing */
+  gap: 5px; /* Adds a small gap between buttons */
 }
 
 

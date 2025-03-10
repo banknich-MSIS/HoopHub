@@ -324,7 +324,7 @@ mysqli_stmt_close($stmt); */
                 </div>
 
                 <!-- Profile Info -->
-                <div class="profileheader-container">
+                <div class="profilefriends-container">
                     <div class="profile-info">
                         <h2><?php echo htmlspecialchars($user["userName"] ?? "Unknown User"); ?></h2>
                         <h3>
