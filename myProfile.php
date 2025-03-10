@@ -256,7 +256,12 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
             <div class="profile-header">
                 <!-- Profile Image -->
                 <img src="<?php echo htmlspecialchars($user["profilePicture"] ?? 'Images/Icons/profileIcon.svg'); ?>" alt="Profile" class="profile-image">
-
+                <!-- setting button -->
+                <div class="profile-settings">
+                    <a href="settings.php">
+                        <img src="Images/Icons/settingsWheel.svg" alt="Settings" class="settings-icon">
+                    </a>
+                </div>
                 <!-- Profile Info -->
                 <div class="profile-info">
                     <h2><?php echo htmlspecialchars($user["userName"] ?? "Unknown User"); ?></h2>
@@ -274,13 +279,6 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                         ?>
                     </h3>
                 </div>
-                <div class="profile-settings">
-                    <a href="settings.php">
-                        <img src="Images/Icons/settingsWheel.svg" alt="Settings" class="settings-icon">
-                    </a>
-                </div>
-            </div>
-            <!-- Add Favorite Courts Button -->
 
 
 
