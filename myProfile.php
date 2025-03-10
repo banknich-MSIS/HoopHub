@@ -522,9 +522,9 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
 
     <div class="overlay" id="popup-overlay"></div>
     <script>
-        function showLoginPopupOnce() {
+        /*function showLoginPopupOnce() {
             // Check if the user is logged in (using PHP session variable)
-            const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
+            const isLoggedIn = < ?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
 
             // If the user is not logged in, clear the flag
             if (!isLoggedIn) {
@@ -539,7 +539,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                 openLoginPopup();
                 localStorage.setItem("loginPopupShown", "true");
             }
-        }
+        }*/
 
         // Call the function when the page loads
         window.addEventListener("load", showLoginPopupOnce);
