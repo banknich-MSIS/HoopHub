@@ -2692,6 +2692,12 @@ input#event-search::placeholder {
   border-radius: 10px;
 }
 
+.profile-header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 .profile-image {
   width: 120px;
   height: 120px;

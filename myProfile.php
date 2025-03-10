@@ -314,12 +314,15 @@ mysqli_stmt_close($stmt); */
         <!-- Profile Container -->
         <div class="profile-container">
             <div class="profile-header">
-                <!-- Profile Image -->
-                <img src="<?php echo htmlspecialchars($user["profilePicture"] ?? 'Images/Icons/profileIcon.svg'); ?>" alt="Profile" class="profile-image">
-                <!-- setting button -->
-                <div class="profile-settings">
-                    <img src="Images/Icons/settingsWheel.svg" alt="Settings" class="settings-icon" onclick="openSettingsPopup()">
+                <div class="profile-header-content">
+                    <!-- Profile Image -->
+                    <img src="<?php echo htmlspecialchars($user["profilePicture"] ?? 'Images/Icons/profileIcon.svg'); ?>" alt="Profile" class="profile-image">
+                    <!-- setting button -->
+                    <div class="profile-settings">
+                        <img src="Images/Icons/settingsWheel.svg" alt="Settings" class="settings-icon" onclick="openSettingsPopup()">
+                    </div>
                 </div>
+
                 <!-- Profile Info -->
                 <div class="profile-info">
                     <h2><?php echo htmlspecialchars($user["userName"] ?? "Unknown User"); ?></h2>
