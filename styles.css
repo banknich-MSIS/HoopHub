@@ -1039,6 +1039,7 @@ input#player-radio {
 
 label {
   display: block;
+  white-space: nowrap;
   font-size: 1.3rem;
 }
 
