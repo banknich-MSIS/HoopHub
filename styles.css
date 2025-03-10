@@ -1552,7 +1552,7 @@ input:focus {
   z-index: 1; /* Sit on top */
   left: 0;
   top: 0;
-  width: 50%; /* Full width */
+  width: 100%; /* Full width */
   height: 100%; /* Full height */
   overflow: auto; /* Enable scroll if needed */
   background-color: rgb(0,0,0); /* Fallback color */
@@ -1565,7 +1565,6 @@ input:focus {
   padding: 20px;
   border: 1px solid #888;
   width: 40%; /* Could be more or less, depending on screen size */
-  text-align: center;
 }
 
 .settingsclose {
@@ -3183,13 +3182,12 @@ input#event-search::placeholder {
 .logout-button {
   padding: 2% 3%;
   background-color: var(--text-primary);
-  color: var white;
+  color: var(--secondary-color);
   border: none;
   border-radius: 5px;
   cursor: pointer;
   width: 25%;
   text-align: center;
-  font-weight: bold;
 }
 
 .add-stats-form-container h2 {
