@@ -87,7 +87,7 @@ mysqli_stmt_close($stmt);
 $dates = [];
 $points = [];
 while ($log = mysqli_fetch_assoc($gameLogs)) {
-    $dates[] = $log['statDate'];
+    $dates[] = $log['statDate'] . " 00:00:00";  // Appending time to the date
     $points[] = $log['points'];
 }
 ?>
@@ -408,6 +408,11 @@ while ($log = mysqli_fetch_assoc($gameLogs)) {
             options: {
                 scales: {
                     x: {
+                        type: 'time',  // Use time scale for the x-axis
+                        time: {
+                            unit: 'day',  // If you just want to group by day
+                            tooltipFormat: 'll',  // Optional, adjusts the format of the tooltip
+                        }
                         title: {
                             display: true,
                             text: 'Date'
