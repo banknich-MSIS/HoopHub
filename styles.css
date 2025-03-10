@@ -2678,7 +2678,7 @@ input#event-search::placeholder {
 }
 
 .profile-settings {
-  margin-left: 20px; /* Adjust spacing from the left side */
+  margin-right: 20px; /* Adjust spacing from the right side */
 }
 
 .profile-actions {
