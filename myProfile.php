@@ -185,7 +185,72 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
             </ul>
         </nav>
     </header>
+
     <main class="main-content" id="profile-page">
+
+        <!-- ////////////////////////////// LOGIN AND SIGN UP CODE ///////////////////////////////// -->
+        <!-- Login Popup -->
+        <div id="loginPopup" class="popup">
+            <div class="popup-content">
+                <span class="close" onclick="closeLoginPopup();">&times;</span>
+                <h2 class="popup-header">Login Required</h2>
+                <form id="loginForm">
+                    <label for="email" class="popup-label">Email:</label>
+                    <input type="email" id="email" name="email" required class="popup-input">
+
+                    <label for="password" class="popup-label">Password:</label>
+                    <input type="password" id="password" name="password" required class="popup-input">
+
+                    <button type="submit" class="popup-button" style="margin-top: 45px;">Login</button>
+                </form>
+
+                <div class="separator">
+                    <span>Don't have an account?</span>
+                </div>
+                <!-- New Section: Sign Up Prompt -->
+                <div class="signup-prompt">
+                    <button onclick="openSignupPopup();" class="popup-button">Sign Up</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Signup Popup -->
+        <div id="signupPopup" class="popup">
+            <div class="popup-content">
+                <span class="close" onclick="closeSignupPopup();">&times;</span>
+                <h2 class="popup-header">Sign Up</h2>
+                <form id="signupForm">
+                    <label for="firstName" class="popup-label">First Name:</label>
+                    <input type="text" id="firstName" name="firstName" required class="popup-input">
+
+                    <label for="lastName" class="popup-label">Last Name:</label>
+                    <input type="text" id="lastName" name="lastName" required class="popup-input">
+
+                    <label for="email" class="popup-label">Email:</label>
+                    <input type="email" id="email" name="email" required class="popup-input">
+
+                    <label for="password" class="popup-label">Password:</label>
+                    <input type="password" id="password" name="password" required class="popup-input">
+
+                    <label for="phoneNumber" class="popup-label">Phone Number:</label>
+                    <input type="text" id="phoneNumber" name="phoneNumber" class="popup-input">
+
+                    <label for="dateOfBirth" class="popup-label">Date of Birth:</label>
+                    <input type="date" id="dateOfBirth" name="dateOfBirth" class="popup-input">
+
+                    <button type="submit" class="popup-button">Sign Up</button>
+                </form>
+
+                <div class="separator">
+                    <span>Already have an account?</span>
+                </div>
+                <div class="login-prompt">
+                    <button onclick="openLoginPopup();" class="popup-button">Login</button>
+                </div>
+            </div>
+        </div>
+
+
         <!-- Profile Container -->
         <div class="profile-container">
             <div class="profile-header">
@@ -235,18 +300,22 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                     <p><strong>Age:</strong> <span><?php echo htmlspecialchars($age); ?></span></p>
                 </div>
 
+                <a href="#" onclick="handleAddReviewClick()" class="review-btn">
+                    <i class="fas fa-plus"></i> Add a Review
+                </a>
+
                 <!-- Friends Section -->
                 <div class="friends-section">
                     <h2 style="color: var(--accent-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 5px; margin-bottom: 10px;">Friends</h2>
-                    <button onclick="window.location.href='friendsList.php'" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">See Friends</button>
-                    <button onclick="window.location.href='userSearch.php'" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">Add Friends</button>
+                    <button onclick="handleSeeFriends()" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">See Friends</button>
+                    <button onclick="handleAddFriends()" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">Add Friends</button>
                 </div>
 
                 <!-- Stats Section -->
                 <div class="stats-section">
                     <h2 style="color: var(--accent-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 5px; margin-bottom: 10px;">Stats</h2>
-                    <button onclick="window.location.href='viewStats.php?userID=<?php echo $loggedInUserID; ?>'" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">See Stats</button>
-                    <button onclick="window.location.href='addStats.php'" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">Add Stats</button>
+                    <button onclick="handleSeeStats()" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">See Stats</button>
+                    <button onclick="handleAddStats()" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">Add Stats</button>
                 </div>
 
 
@@ -403,7 +472,174 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
             <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
         </div>
     </footer>
+
+    <div class="overlay" id="popup-overlay"></div>
     <script>
+        function handleSeeFriends() {
+            requireLogin(function() {
+                // Redirect to friendsList.php
+                window.location.href = "friendsList.php";
+            });
+        }
+
+        function handleAddFriends() {
+            requireLogin(function() {
+                // Redirect to userSearch.php
+                window.location.href = "userSearch.php";
+            });
+        }
+
+        function handleSeeStats() {
+            requireLogin(function() {
+                // Redirect to viewStats.php with the logged-in user's ID
+                const userID = <?php echo json_encode($loggedInUserID); ?>;
+                window.location.href = `viewStats.php?userID=${userID}`;
+            });
+        }
+
+        function handleAddStats() {
+            requireLogin(function() {
+                // Redirect to addStats.php with the logged-in user's ID
+                const userID = <?php echo json_encode($loggedInUserID); ?>;
+                window.location.href = `addStats.php?userID=${userID}`;
+            });
+        }
+
+
+        function overlayLoginSignupVisible() {
+            const popupOverlay = document.getElementById("popup-overlay");
+            const body = document.body;
+            popupOverlay.style.display = "block"; // Show overlay
+            body.classList.add("nav-open"); // Prevent scrolling
+        }
+
+        // Function to hide the overlay
+        function overlayLoginSignupHidden() {
+            const popupOverlay = document.getElementById("popup-overlay");
+            const body = document.body;
+            popupOverlay.style.display = "none"; // Hide overlay
+            body.classList.remove("nav-open"); // Allow scrolling
+        }
+
+        // Function to open the login popup
+        function openLoginPopup() {
+            document.getElementById("loginPopup").style.display = "block";
+            document.getElementById("signupPopup").style.display = "none"; // Hide signup popup
+            overlayLoginSignupVisible(); // Show overlay
+        }
+
+        // Function to close the login popup
+        function closeLoginPopup() {
+            document.getElementById("loginPopup").style.display = "none";
+            overlayLoginSignupHidden(); // Hide overlay
+        }
+
+        // Function to open the signup popup
+        function openSignupPopup() {
+            document.getElementById("signupPopup").style.display = "block";
+            document.getElementById("loginPopup").style.display = "none"; // Hide login popup
+            overlayLoginSignupVisible(); // Keep overlay visible
+        }
+
+        // Function to close the signup popup
+        function closeSignupPopup() {
+            document.getElementById("signupPopup").style.display = "none";
+            overlayLoginSignupHidden(); // Hide overlay
+        }
+
+        // Add event listener to the overlay to close popups when clicking outside
+        document.addEventListener("DOMContentLoaded", function() {
+            const popupOverlay = document.getElementById("popup-overlay");
+            const loginPopup = document.getElementById("loginPopup");
+            const signupPopup = document.getElementById("signupPopup");
+
+            // Close login popup when clicking outside
+            popupOverlay.addEventListener("click", function(event) {
+                if (!loginPopup.contains(event.target) && !signupPopup.contains(event.target)) {
+                    closeLoginPopup();
+                    closeSignupPopup();
+                }
+            });
+        });
+
+        // Update the "Sign Up" button in the login popup
+        document.querySelector("#loginPopup .signup-prompt button").addEventListener("click", function() {
+            openSignupPopup(); // Open signup popup and keep overlay visible
+        });
+
+
+
+        /* ////////////////////////////// PROCESSING CODE FOR FORMS, LOGIN REQUIRED,  ///////////////////////////////// */
+
+        // Login Form Submission
+        document.getElementById("loginForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let formData = new FormData(this);
+
+            fetch("login.php", {
+                    method: "POST",
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert(data.message)
+                        setTimeout(() => {
+                            closeLoginPopup();
+                            overlayLoginSignupHidden();
+                            location.reload();
+                        }, 1000);
+                    } else {
+                        alert(data.message)
+                    }
+                })
+                .catch(error => console.error("Error:", error));
+
+        });
+
+        // Signup Form Submission
+        document.getElementById("signupForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let formData = new FormData(this);
+
+            fetch("signUp.php", {
+                    method: "POST",
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert(data.message)
+                        setTimeout(() => {
+                            closeSignupPopup();
+                            overlayLoginSignupHidden();
+                            openLoginPopup();
+                        }, 1000);
+                    } else {
+                        alert(data.message)
+                    }
+                })
+                .catch(error => console.error("Error:", error));
+        });
+
+        // Function to check if the user is logged in
+        function requireLogin(callback) {
+            // Check if the user is logged in (e.g., by checking a session variable or token)
+            const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
+
+            if (isLoggedIn) {
+                // If logged in, execute the callback
+                callback();
+            } else {
+                // If not logged in, show a login popup or redirect to the login page
+                openLoginPopup(); // Assuming you have a function to open the login popup
+            }
+        }
+
+
+
         document.addEventListener("DOMContentLoaded", function() {
             const hamburger = document.querySelector(".hamburger");
             const navLinks = document.getElementById("nav-links");

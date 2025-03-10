@@ -738,7 +738,7 @@ input#searchInput {
   height: 85%;
   background: none;
   border: none;
-  font-size: 2rem;
+  font-size: 1.5rem;
   margin-left: 5px;
 }
 
@@ -749,7 +749,7 @@ button#searchBtn {
 
 input#searchInput::placeholder {
   color: var(--text-secondary);
-  font-size: 2rem;
+  font-size: 1.5rem;
 }
 
 #map {
