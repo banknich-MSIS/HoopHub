@@ -721,6 +721,17 @@ nav ul li a img {
 }
 /*////////////////////////////////// COURT SEARCH PAGE /////////////////////////////////////////*/
 
+.court-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 10px;
+  font-size: 1.5rem;
+  border-radius: 8px;
+  border: none !important;
+  background-color: var(--secondary-color);
+}
+
 #map {
   height: 50vh; /* Changed from 650px to viewport height for responsiveness */
   width: 90%; /* Changed from 75% to percentage for responsiveness */

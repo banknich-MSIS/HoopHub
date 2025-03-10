@@ -122,8 +122,8 @@ mysqli_close($con);
 
         <!-- Search Bar -->
         <div class="search-container">
-            <input type="text" id="searchInput" placeholder="Search For Courts">
-            <button id="searchBtn"><img src="Images/Icons/searchIcon.svg" alt="searchIcon" style="width: 20px; height: 20px"></button>
+            <input type="text" id="searchInput" class="court-search-input" placeholder="Search For Courts">
+            <button id="searchBtn"><img src="Images/Icons/searchIcon.svg" alt="searchIcon" style="width: 50px; height: 50px"></button>
         </div>
 
         <!-- Map Container -->
