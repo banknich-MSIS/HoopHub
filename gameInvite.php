@@ -33,13 +33,8 @@ if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
     } else {
         die("Error: No user found with this email.");
     }
-} else {
-    die("Session error: Invalid session format.");
 }
 
-if (!$senderID) {
-    die("Error: Invalid user session.");
-}
 
 // Database connection
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
