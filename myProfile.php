@@ -471,13 +471,16 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
 
     <div class="overlay" id="popup-overlay"></div>
     <script>
-        // Function to show the login popup only once
+        // Function to show the login popup only once and only if the user is not logged in
         function showLoginPopupOnce() {
+            // Check if the user is logged in (using PHP session variable)
+            const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
+
             // Check if the popup has already been shown
             const popupShown = localStorage.getItem("loginPopupShown");
 
-            if (!popupShown) {
-                // Show the login popup
+            // Show the popup only if the user is not logged in and the popup hasn't been shown before
+            if (!isLoggedIn && !popupShown) {
                 openLoginPopup();
 
                 // Set the flag in localStorage to indicate the popup has been shown
