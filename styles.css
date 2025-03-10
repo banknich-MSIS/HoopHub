@@ -742,6 +742,11 @@ input#searchInput {
   margin-left: 5px;
 }
 
+button#searchBtn {
+  border: none;
+  background: none;
+}
+
 input#searchInput::placeholder {
   color: var(--text-secondary);
   font-size: 2rem;
