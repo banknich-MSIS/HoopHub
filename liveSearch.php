@@ -144,7 +144,6 @@ if (!empty($results)): ?>
                                 echo "</h3><h4 class='member-since'>Member since [Unknown]</h4>";
                             }
                         } elseif ($user['userTypeID'] == 2) {
-                            echo "Trainer";
                             if (!empty($user["specialty"])) {
                                 echo "</h3><h4 class='specialty-search'>" . htmlspecialchars($user["specialty"]) . "</h4>";
                             } else {
