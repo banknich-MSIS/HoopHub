@@ -724,7 +724,7 @@ nav ul li a img {
 .court-search-container {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: left;
   margin: 10px auto;
   height: 65px;
   width: 90%;
@@ -732,6 +732,17 @@ nav ul li a img {
   background-color: var(--secondary-color);
   border-radius: 10px;
   border: 2px solid var(--accent-color);
+}
+
+input#searchInput {
+  height: 85%;
+  background: none;
+  border: none;
+}
+
+input#searchInput::placeholder {
+  color: var(--text-secondary);
+  font-size: 2rem;
 }
 
 #map {

@@ -123,7 +123,7 @@ mysqli_close($con);
         <!-- Search Bar -->
         <div class="court-search-container">
             <input type="text" id="searchInput" placeholder="Search For Courts">
-            <button id="searchBtn"><img src="Images/Icons/searchIcon.svg" alt="searchIcon" style="width: 40px; height: 40px"></button>
+            <button id="searchBtn"><img src="Images/Icons/searchIcon.svg" alt="searchIcon" style="width: 40px; height: 40px; background: none; border:none;"></button>
         </div>
 
         <!-- Map Container -->
