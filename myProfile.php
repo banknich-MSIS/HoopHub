@@ -298,7 +298,18 @@ mysqli_stmt_close($stmt); */
                 </div>
             </div>
         </div>
-
+        
+        <!-- Settings Icon Popup -->
+        <div id="settingsPopup" class="popup">
+            <div class="popup-content">
+                <span class="close" onclick="closeSettingsPopup();">×</span>
+                <div class="profile-actions" style="margin-top: 20px;">
+                    <form method="POST" action="logout.php">
+                        <button type="submit" name="action" value="logout" class="logout-button">Logout</button>
+                    </form>
+                </div>
+            </div>
+        </div>
 
         <!-- Profile Container -->
         <div class="profile-container">
@@ -307,9 +318,7 @@ mysqli_stmt_close($stmt); */
                 <img src="<?php echo htmlspecialchars($user["profilePicture"] ?? 'Images/Icons/profileIcon.svg'); ?>" alt="Profile" class="profile-image">
                 <!-- setting button -->
                 <div class="profile-settings">
-                    <a href="settings.php">
-                        <img src="Images/Icons/settingsWheel.svg" alt="Settings" class="settings-icon">
-                    </a>
+                    <img src="Images/Icons/settingsWheel.svg" alt="Settings" class="settings-icon" onclick="openSettingsPopup()">
                 </div>
                 <!-- Profile Info -->
                 <div class="profile-info">
@@ -671,6 +680,22 @@ mysqli_stmt_close($stmt); */
         function closeSignupPopup() {
             document.getElementById("signupPopup").style.display = "none";
             overlayLoginSignupHidden(); // Hide overlay
+        }
+
+        function openSettingsPopup() {
+            document.getElementById("settingsPopup").style.display = "block";
+        }
+
+        function closeSettingsPopup() {
+            document.getElementById("settingsPopup").style.display = "none";
+        }
+
+        // Close the popup if the user clicks outside of it
+        window.onclick = function(event) {
+            var popup = document.getElementById("settingsPopup");
+            if (event.target == popup) {
+                popup.style.display = "none";
+            }
         }
 
         // Add event listener to the overlay to close popups when clicking outside
