@@ -84,6 +84,12 @@ mysqli_stmt_bind_param($stmt, "i", $userID);
 mysqli_stmt_execute($stmt);
 $gameLogs = mysqli_stmt_get_result($stmt);
 mysqli_stmt_close($stmt);
+$dates = [];
+$points = [];
+while ($log = mysqli_fetch_assoc($gameLogs)) {
+    $dates[] = $log['statDate'];
+    $points[] = $log['points'];
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -290,6 +296,11 @@ mysqli_stmt_close($stmt);
                         </table>
                     </div>
                 </div>
+                <!-- Line Chart Section -->
+                <div class="chart-container">
+                    <h2 style="color: var(--accent-color);">Points Per Game</h2>
+                    <canvas id="pointsChart"></canvas>
+                </div>
             </div>
         </div>
     </main>
@@ -376,6 +387,43 @@ mysqli_stmt_close($stmt);
             setOverlayTop();
             // Update the top value on window resize (in case the header height changes)
             window.addEventListener("resize", setOverlayTop);
+        });
+        // Chart.js setup
+        const ctx = document.getElementById('pointsChart').getContext('2d');
+        const pointsChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: <?php echo json_encode($dates); ?>,
+                datasets: [{
+                    label: 'Points Per Game',
+                    data: <?php echo json_encode($points); ?>,
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    borderWidth: 1,
+                    fill: true
+                }]
+            },
+            options: {
+                scales: {
+                    x: {
+                        type: 'time',
+                        time: {
+                            unit: 'day'
+                        },
+                        title: {
+                            display: true,
+                            text: 'Date'
+                        }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Points'
+                        }
+                    }
+                }
+            }
         });
     </script>
 </body>
