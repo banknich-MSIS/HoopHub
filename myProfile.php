@@ -324,23 +324,29 @@ mysqli_stmt_close($stmt); */
                 </div>
 
                 <!-- Profile Info -->
-                <div class="profile-info">
-                    <h2><?php echo htmlspecialchars($user["userName"] ?? "Unknown User"); ?></h2>
-                    <h3>
-                        <?php
-                        if ($user["userTypeID"] == 1) {
-                            echo "Player";
-                        } elseif ($user["userTypeID"] == 2) {
-                            echo "Trainer";
-                        } elseif ($user["userTypeID"] == 3) {
-                            echo "Admin";
-                        } else {
-                            echo "Unknown Role"; // Fallback for unexpected values
-                        }
-                        ?>
-                    </h3>
+                <div class="profileheader-container">
+                    <div class="profile-info">
+                        <h2><?php echo htmlspecialchars($user["userName"] ?? "Unknown User"); ?></h2>
+                        <h3>
+                            <?php
+                            if ($user["userTypeID"] == 1) {
+                                echo "Player";
+                            } elseif ($user["userTypeID"] == 2) {
+                                echo "Trainer";
+                            } elseif ($user["userTypeID"] == 3) {
+                                echo "Admin";
+                            } else {
+                                echo "Unknown Role"; // Fallback for unexpected values
+                            }
+                            ?>
+                        </h3>
+                    </div>
+                    <!-- Friends Section -->
+                    <div class="friends-section">
+                        <button class="see-friends-btn" onclick="handleSeeFriends()">See Friends</button>
+                        <button class="see-friends-btn" onclick="handleAddFriends()">Add Friends</button>
+                    </div>
                 </div>
-
 
 
             <!-- Profile Details (Bio & Info Section) -->
@@ -357,13 +363,6 @@ mysqli_stmt_close($stmt); */
                     <p><strong>First Name:</strong> <span><?php echo htmlspecialchars($user["firstName"] ?? "N/A"); ?></span></p>
                     <p><strong>Last Name:</strong> <span><?php echo htmlspecialchars($user["lastName"] ?? "N/A"); ?></span></p>
                     <p><strong>Age:</strong> <span><?php echo htmlspecialchars($age); ?></span></p>
-                </div>
-
-                <!-- Friends Section -->
-                <div class="friends-section">
-                    <h2 style="color: var(--accent-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 5px; margin-bottom: 10px;">Friends</h2>
-                        <button class="see-friends-btn" onclick="handleSeeFriends()">See Friends</button>
-                        <button class="see-friends-btn" onclick="handleAddFriends()">Add Friends</button>
                 </div>
 
                 <!-- Stats Section 

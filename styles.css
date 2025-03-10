@@ -2746,6 +2746,13 @@ input#event-search::placeholder {
   background-color: darken(var(--accent-color), 10%); /* Slightly darker on hover */
 }
 
+.friends-section {
+  display: flex;
+  flex-direction: column; /* Stacks buttons vertically */
+  align-items: flex-end; /* Aligns them to the right */
+  padding-right: 20px; /* Adds right spacing */
+}
+
 
 .follow-btn {
   background-color: var(--text-primary);
