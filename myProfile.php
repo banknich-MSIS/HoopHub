@@ -212,7 +212,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                     <input type="email" id="login-email" name="email" required class="popup-input">
 
                     <label for="password" class="popup-label">Password:</label>
-                    <input type="password" id="password" name="password" required class="popup-input">
+                    <input type="password" id="login-password" name="password" required class="popup-input">
 
                     <button type="submit" class="popup-button" style="margin-top: 45px;">Login</button>
                 </form>
@@ -243,7 +243,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                     <input type="email" id="signup-email" name="email" required class="popup-input">
 
                     <label for="password" class="popup-label">Password:</label>
-                    <input type="password" id="password" name="password" required class="popup-input">
+                    <input type="password" id="signup-password" name="password" required class="popup-input">
 
                     <label for="phoneNumber" class="popup-label">Phone Number:</label>
                     <input type="text" id="phoneNumber" name="phoneNumber" class="popup-input">
