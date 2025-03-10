@@ -999,7 +999,7 @@ form.user-search-request button[type="submit"] {
 .search-and-role {
   display: flex;
   flex-direction: row;
-  width: 70%;
+  width: 75%;
   margin: 20px auto;
   align-items: center;
 }
@@ -1017,6 +1017,7 @@ input#player-radio {
   align-items: center;
   justify-content: center;
   margin: 10px auto;
+  margin-right: 30px;
   height: 65px;
   width: 90%; /* Changed from 50% to percentage for responsiveness */
   max-width: 650px; /* Ensure it doesn't get too wide */
@@ -1037,6 +1038,7 @@ input#player-radio {
 }
 
 label {
+  display: block;
   font-size: 1.3rem;
 }
 
