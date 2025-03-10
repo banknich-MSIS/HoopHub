@@ -300,8 +300,8 @@ mysqli_stmt_close($stmt); */
         </div>
         
         <!-- Settings Icon Popup -->
-        <div id="settingsPopup" class="popup">
-            <div class="popup-content">
+        <div id="settingsPopup" class="settingspopup">
+            <div class="settingspopup-content">
                 <span class="close" onclick="closeSettingsPopup();">×</span>
                 <div class="profile-actions" style="margin-top: 20px;">
                     <form method="POST" action="logout.php">
