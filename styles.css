@@ -1037,6 +1037,10 @@ input#player-radio {
   background-color: var(--secondary-color);
 }
 
+.specialty-search {
+  margin-top: auto;
+}
+
 label {
   display: block;
   white-space: nowrap;

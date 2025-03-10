@@ -138,7 +138,12 @@ if (!empty($results)): ?>
                         if ($user['userTypeID'] == 1) {
                             echo "Player";
                         } elseif ($user['userTypeID'] == 2) {
-                            echo "Trainer - " . (!empty($user["specialty"]) ? htmlspecialchars($user["specialty"]) : "No Specialty Listed");
+                            echo "Trainer";
+                            if (!empty($user["specialty"])) {
+                                echo "</h3><h4 class='specialty-search'>" . htmlspecialchars($user["specialty"]) . "</h4>";
+                            } else {
+                                echo "</h3><h4 class='specialty-search'>No Specialty Listed</h4>";
+                            }
                         }
                         ?>
                     </h3>
