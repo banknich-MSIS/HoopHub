@@ -362,8 +362,8 @@ mysqli_stmt_close($stmt); */
                 <!-- Friends Section -->
                 <div class="friends-section">
                     <h2 style="color: var(--accent-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 5px; margin-bottom: 10px;">Friends</h2>
-                    <button onclick="handleSeeFriends()" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">See Friends</button>
-                    <button onclick="handleAddFriends()" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">Add Friends</button>
+                        <button class="see-friends-btn" onclick="handleSeeFriends()">See Friends</button>
+                        <button class="see-friends-btn" onclick="handleAddFriends()">Add Friends</button>
                 </div>
 
                 <!-- Stats Section 
