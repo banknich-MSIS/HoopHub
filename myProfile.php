@@ -153,44 +153,6 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
     <link rel="icon" type="image/x-icon" href="Images\Icons\hoopHubBallLogo.svg">
     <link rel="apple-touch-icon" href="Images\Icons\HoopHubBallIphoneIcon.png">
     <link href="styles.css" rel="stylesheet">
-    <style>
-        .game-logs-container {
-            max-width: 800px;
-            margin-top: 20px;
-        }
-
-        .game-logs-container h2 {
-            color: var(--primary-color);
-            border-bottom: 2px solid var(--accent-color);
-            padding-bottom: 5px;
-            margin-bottom: 10px;
-        }
-
-        .game-logs {
-            max-height: 250px;
-            overflow-y: auto;
-            border: 1px solid #ccc;
-            padding: 10px;
-        }
-
-        .game-logs table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .game-logs th,
-        .game-logs td {
-            border: 1px solid #ccc;
-            padding: 8px;
-            text-align: left;
-            white-space: nowrap;
-            /* Prevents text from wrapping */
-        }
-
-        .game-logs th {
-            background-color: #FFB481;
-        }
-    </style>
 </head>
 
 <body>
