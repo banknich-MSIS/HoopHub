@@ -471,10 +471,14 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
 
     <div class="overlay" id="popup-overlay"></div>
     <script>
-        // Function to show the login popup only once and only if the user is not logged in
         function showLoginPopupOnce() {
             // Check if the user is logged in (using PHP session variable)
             const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
+
+            // If the user is not logged in, clear the flag
+            if (!isLoggedIn) {
+                localStorage.removeItem("loginPopupShown");
+            }
 
             // Check if the popup has already been shown
             const popupShown = localStorage.getItem("loginPopupShown");
@@ -482,8 +486,6 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
             // Show the popup only if the user is not logged in and the popup hasn't been shown before
             if (!isLoggedIn && !popupShown) {
                 openLoginPopup();
-
-                // Set the flag in localStorage to indicate the popup has been shown
                 localStorage.setItem("loginPopupShown", "true");
             }
         }
@@ -495,6 +497,13 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
         function clearLoginPopupFlag() {
             localStorage.removeItem("loginPopupShown");
         }
+
+        /*  FOR WHEN LOGOUT IS ADDED
+        // Example: Call clearLoginPopupFlag() when the user logs out
+        document.querySelector(".logout-button").addEventListener("click", function() {
+            clearLoginPopupFlag();
+        });
+        */
 
         function handleSeeFriends() {
             requireLogin(function() {
