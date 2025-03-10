@@ -61,8 +61,7 @@ $sql = "SELECT COUNT(*) AS totalGames,
         COALESCE(SUM(assists), 0) AS totalAssists, COALESCE(AVG(assists), 0) AS avgAssists,
         COALESCE(SUM(steals), 0) AS totalSteals, COALESCE(AVG(steals), 0) AS avgSteals,
         COALESCE(SUM(blocks), 0) AS totalBlocks, COALESCE(AVG(blocks), 0) AS avgBlocks,
-        COALESCE(SUM(turnovers), 0) AS totalTurnovers, COALESCE(AVG(turnovers), 0) AS avgTurnovers,
-        COALESCE(SUM(minutesPlayed), 0) AS totalMinutes, COALESCE(AVG(minutesPlayed), 0) AS avgMinutes
+        COALESCE(SUM(turnovers), 0) AS totalTurnovers, COALESCE(AVG(turnovers), 0) AS avgTurnovers
         FROM PlayerStat
         WHERE userID = ?";
 $stmt = mysqli_prepare($con, $sql);
@@ -75,7 +74,7 @@ mysqli_stmt_close($stmt);
 $stats = array_map(fn($value) => $value ?? 0, $stats);
 
 // Fetch game logs
-$sql = "SELECT statDate, gameType, points, rebounds, assists, steals, blocks, turnovers, minutesPlayed, fieldGoalAttempts, fieldGoalsMade, threePointAttempts, threePointsMade, freeThrowAttempts, freeThrowsMade
+$sql = "SELECT statDate, gameType, points, rebounds, assists, steals, blocks, turnovers, fieldGoalAttempts, fieldGoalsMade, threePointAttempts, threePointsMade, freeThrowAttempts, freeThrowsMade
         FROM PlayerStat
         WHERE userID = ?
         ORDER BY statDate DESC";
@@ -233,12 +232,6 @@ mysqli_stmt_close($stmt);
                                 <td style="padding-right: 20px;"><strong>Average Turnovers:</strong></td>
                                 <td><?php echo number_format($stats['avgTurnovers'], 1); ?></td>
                             </tr>
-                            <tr>
-                                <td style="padding-right: 20px;"><strong>Total Minutes Played:</strong></td>
-                                <td style="padding-right: 20px;"><?php echo $stats['totalMinutes']; ?></td>
-                                <td style="padding-right: 20px;"><strong>Average Minutes Played:</strong></td>
-                                <td><?php echo number_format($stats['avgMinutes'], 1); ?></td>
-                            </tr>
                         </table>
                     </div>
                 <?php endif; ?>
@@ -257,7 +250,6 @@ mysqli_stmt_close($stmt);
                                     <th>Steals</th>
                                     <th>Blocks</th>
                                     <th>Turnovers</th>
-                                    <th>Minutes Played</th>
                                     <th>Field Goal Attempts</th>
                                     <th>Field Goals Made</th>
                                     <th>3-Point Attempts</th>
@@ -277,7 +269,6 @@ mysqli_stmt_close($stmt);
                                         <td><?php echo htmlspecialchars($log['steals']); ?></td>
                                         <td><?php echo htmlspecialchars($log['blocks']); ?></td>
                                         <td><?php echo htmlspecialchars($log['turnovers']); ?></td>
-                                        <td><?php echo htmlspecialchars($log['minutesPlayed']); ?></td>
                                         <td><?php echo htmlspecialchars($log['fieldGoalAttempts']); ?></td>
                                         <td><?php echo htmlspecialchars($log['fieldGoalsMade']); ?></td>
                                         <td><?php echo htmlspecialchars($log['threePointAttempts']); ?></td>
