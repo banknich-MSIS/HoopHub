@@ -192,6 +192,11 @@ while ($log = mysqli_fetch_assoc($gameLogs)) {
                     <h3><?php echo ($user["userTypeID"] == 1) ? "Player" : "Trainer"; ?></h3>
                 </div>
             </div>
+            <!-- Line Chart Section -->
+            <div class="chart-container">
+                    <h2 style="color: var(--accent-color);">Points Per Game</h2>
+                    <canvas id="pointsChart"></canvas>
+            </div>
 
             <div class="profile-details">
                 <!-- Player Stats Section -->
@@ -295,11 +300,6 @@ while ($log = mysqli_fetch_assoc($gameLogs)) {
                             </tbody>
                         </table>
                     </div>
-                </div>
-                <!-- Line Chart Section -->
-                <div class="chart-container">
-                    <h2 style="color: var(--accent-color);">Points Per Game</h2>
-                    <canvas id="pointsChart"></canvas>
                 </div>
             </div>
         </div>
