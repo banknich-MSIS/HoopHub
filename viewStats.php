@@ -408,10 +408,6 @@ while ($log = mysqli_fetch_assoc($gameLogs)) {
             options: {
                 scales: {
                     x: {
-                        type: 'time',
-                        time: {
-                            unit: 'day'
-                        },
                         title: {
                             display: true,
                             text: 'Date'
