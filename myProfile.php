@@ -459,6 +459,7 @@ mysqli_stmt_close($stmt);
                         </table>
                     </div>
                 </div>
+            </div>
 
             <!-- Add Stats Button -->
             <div class="stats-section">
