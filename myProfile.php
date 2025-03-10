@@ -471,6 +471,33 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
 
     <div class="overlay" id="popup-overlay"></div>
     <script>
+        // Function to show the login popup only once
+        function showLoginPopupOnce() {
+            // Check if the popup has already been shown
+            const popupShown = localStorage.getItem("loginPopupShown");
+
+            if (!popupShown) {
+                // Show the login popup
+                openLoginPopup();
+
+                // Set the flag in localStorage to indicate the popup has been shown
+                localStorage.setItem("loginPopupShown", "true");
+            }
+        }
+
+        // Call the function when the page loads
+        window.addEventListener("load", showLoginPopupOnce);
+
+        // Clear the flag when the user logs out
+        function clearLoginPopupFlag() {
+            localStorage.removeItem("loginPopupShown");
+        }
+
+        // Example: Call clearLoginPopupFlag() when the user logs out
+        document.querySelector(".logout-button").addEventListener("click", function() {
+            clearLoginPopupFlag();
+        });
+
         function handleSeeFriends() {
             requireLogin(function() {
                 // Redirect to friendsList.php
