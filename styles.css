@@ -3238,8 +3238,8 @@ input#event-search::placeholder {
 }
 
 .game-logs-container {
-  max-width: 800px;
   margin-top: 20px;
+  margin-bottom: 20px;
 }
 
 .game-logs-container h2 {
