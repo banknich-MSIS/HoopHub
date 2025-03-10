@@ -2694,9 +2694,8 @@ input#event-search::placeholder {
 
 .profile-header-content {
   display: flex;
-  gap: 30px;
-  background: var(--background-color);
-  border-radius: 10px;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .profile-image {
