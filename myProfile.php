@@ -109,7 +109,7 @@ if ($loggedInUserID) {
         mysqli_stmt_close($stmt);
     
         // Fetch game logs
-        $sql = "SELECT statDate, gameType, points, rebounds, assists, steals, blocks, turnovers, fieldGoalAttempts, fieldGoalsMade, threePointAttempts, threePointsMade
+        /*$sql = "SELECT statDate, gameType, points, rebounds, assists, steals, blocks, turnovers, fieldGoalAttempts, fieldGoalsMade, threePointAttempts, threePointsMade
                 FROM PlayerStat
                 WHERE userID = ?
                 ORDER BY statDate DESC";
@@ -117,7 +117,7 @@ if ($loggedInUserID) {
         mysqli_stmt_bind_param($stmt, "i", $loggedInUserID); // Use $loggedInUserID instead of $userID
         mysqli_stmt_execute($stmt);
         $gameLogs = mysqli_stmt_get_result($stmt);
-        mysqli_stmt_close($stmt);
+        mysqli_stmt_close($stmt);*/
         
 
         // Close the database connection
