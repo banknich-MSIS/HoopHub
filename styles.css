@@ -1030,7 +1030,7 @@ input#player-radio {
   border: none;
   outline: none;
   padding: 10px;
-  font-size: 2rem; /* Changed from 1rem to rem for responsiveness */
+  font-size: 1.5rem; /* Changed from 1rem to rem for responsiveness */
   border-radius: 8px;
   border: none !important;
   background-color: var(--secondary-color);
