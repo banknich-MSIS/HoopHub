@@ -89,28 +89,26 @@ if ($loggedInUserID) {
     $user = mysqli_fetch_assoc($result);
     mysqli_stmt_close($stmt);
 
-    // Fetch player stats
+
     if ($user && $user["userTypeID"] == 1) {
+        // Fetch player stats
         $sql = "SELECT COUNT(*) AS totalGames,
-                       COALESCE(SUM(points), 0) AS totalPoints, COALESCE(AVG(points), 0) AS avgPoints,
-                       COALESCE(SUM(rebounds), 0) AS totalRebounds, COALESCE(AVG(rebounds), 0) AS avgRebounds,
-                       COALESCE(SUM(assists), 0) AS totalAssists, COALESCE(AVG(assists), 0) AS avgAssists,
-                       COALESCE(SUM(steals), 0) AS totalSteals, COALESCE(AVG(steals), 0) AS avgSteals,
-                       COALESCE(SUM(blocks), 0) AS totalBlocks, COALESCE(AVG(blocks), 0) AS avgBlocks,
-                       COALESCE(SUM(turnovers), 0) AS totalTurnovers, COALESCE(AVG(turnovers), 0) AS avgTurnovers
+                        COALESCE(SUM(points), 0) AS totalPoints, COALESCE(AVG(points), 0) AS avgPoints,
+                        COALESCE(SUM(rebounds), 0) AS totalRebounds, COALESCE(AVG(rebounds), 0) AS avgRebounds,
+                        COALESCE(SUM(assists), 0) AS totalAssists, COALESCE(AVG(assists), 0) AS avgAssists,
+                        COALESCE(SUM(steals), 0) AS totalSteals, COALESCE(AVG(steals), 0) AS avgSteals,
+                        COALESCE(SUM(blocks), 0) AS totalBlocks, COALESCE(AVG(blocks), 0) AS avgBlocks,
+                        COALESCE(SUM(turnovers), 0) AS totalTurnovers, COALESCE(AVG(turnovers), 0) AS avgTurnovers
                 FROM PlayerStat
                 WHERE userID = ?";
-
         $stmt = mysqli_prepare($con, $sql);
         mysqli_stmt_bind_param($stmt, "i", $loggedInUserID);
         mysqli_stmt_execute($stmt);
         $result = mysqli_stmt_get_result($stmt);
         $stats = mysqli_fetch_assoc($result);
         mysqli_stmt_close($stmt);
-    }
-
-    // Fetch game logs
-    /*if ($user && $user["userTypeID"] == 1) {
+    
+        // Fetch game logs
         $sql = "SELECT statDate, gameType, points, rebounds, assists, steals, blocks, turnovers, fieldGoalAttempts, fieldGoalsMade, threePointAttempts, threePointsMade
                 FROM PlayerStat
                 WHERE userID = ?
@@ -120,10 +118,11 @@ if ($loggedInUserID) {
         mysqli_stmt_execute($stmt);
         $gameLogs = mysqli_stmt_get_result($stmt);
         mysqli_stmt_close($stmt);
+        
 
         // Close the database connection
         mysqli_close($con);
-    }*/
+    }
 }
 
 // Calculate age
@@ -368,7 +367,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
             <?php endif; ?>
             
             <!-- Game Logs Section -->
-            <!-- <div class="game-logs-container">
+            <div class="game-logs-container">
                     <h2 style="color: var(--accent-color); text-align: center;">Game Logs</h2>
                     <div class="game-logs">
                         <table>
@@ -409,7 +408,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                         </table>
                     </div>
                 </div>
-            </div> -->
+            </div>
 
             <!-- Add Stats Button -->
             <div class="stats-section">
