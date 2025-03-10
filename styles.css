@@ -2730,7 +2730,7 @@ input#event-search::placeholder {
 
 .profile-settings {
   margin-left: auto; /* Pushes settings icon to the right */
-  padding-right: 40px; /* Adds space from the right edge */
+  padding-right: 48px; /* Adds space from the right edge */
 }
 
 .profile-actions {
