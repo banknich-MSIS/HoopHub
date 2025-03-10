@@ -742,6 +742,7 @@ input#searchInput {
 
 input#searchInput::placeholder {
   color: var(--text-secondary);
+  font-size: 2rem;
 }
 
 #map {
