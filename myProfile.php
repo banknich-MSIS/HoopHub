@@ -365,53 +365,9 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                     </div>
                 </div>
             <?php endif; ?>
-            
-            <!-- Game Logs Section -->
-            <!--<div class="game-logs-container">
-                    <h2 style="color: var(--accent-color); text-align: center;">Game Logs</h2>
-                    <div class="game-logs">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Date</th>
-                                    <th>Game Type</th>
-                                    <th>Points</th>
-                                    <th>Rebounds</th>
-                                    <th>Assists</th>
-                                    <th>Steals</th>
-                                    <th>Blocks</th>
-                                    <th>Turnovers</th>
-                                    <th>Field Goal Attempts</th>
-                                    <th>Field Goals Made</th>
-                                    <th>3-Point Attempts</th>
-                                    <th>3-Points Made</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                < ?php while ($log = mysqli_fetch_assoc($gameLogs)): ?>
-                                    <tr>
-                                        <td>< ?php echo htmlspecialchars($log['statDate']); ?></td>
-                                        <td>< ?php echo htmlspecialchars($log['gameType']); ?></td>
-                                        <td>< ?php echo htmlspecialchars($log['points']); ?></td>
-                                        <td>< ?php echo htmlspecialchars($log['rebounds']); ?></td>
-                                        <td>< ?php echo htmlspecialchars($log['assists']); ?></td>
-                                        <td>< ?php echo htmlspecialchars($log['steals']); ?></td>
-                                        <td>< ?php echo htmlspecialchars($log['blocks']); ?></td>
-                                        <td>< ?php echo htmlspecialchars($log['turnovers']); ?></td>
-                                        <td>< ?php echo htmlspecialchars($log['fieldGoalAttempts']); ?></td>
-                                        <td>< ?php echo htmlspecialchars($log['fieldGoalsMade']); ?></td>
-                                        <td>< ?php echo htmlspecialchars($log['threePointAttempts']); ?></td>
-                                        <td>< ?php echo htmlspecialchars($log['threePointsMade']); ?></td>
-                                    </tr>
-                                < ?php endwhile; ?>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div> -->
  
             <!-- Game Logs Section -->
-            <div class="game-logs-container">
+            <!-- <div class="game-logs-container">
                 <h2 style="color: var(--accent-color); text-align: center;">Game Logs</h2>
                 <div class="game-logs">
                     <table>
@@ -432,32 +388,32 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                             </tr>
                         </thead>
                         <tbody>
-                            <?php if (mysqli_num_rows($gameLogs) == 0): ?>
+                            < ?php if (mysqli_num_rows($gameLogs) == 0): ?>
                             <tr>
                                 <td colspan="12">No games logged.</td>
                             </tr>
-                            <?php else: ?>
-                            <?php while ($log = mysqli_fetch_assoc($gameLogs)): ?>
+                            < ?php else: ?>
+                            < ?php while ($log = mysqli_fetch_assoc($gameLogs)): ?>
                             <tr>
-                                <td><?php echo htmlspecialchars($log['statDate']); ?></td>
-                                <td><?php echo htmlspecialchars($log['gameType']); ?></td>
-                                <td><?php echo htmlspecialchars($log['points']); ?></td>
-                                <td><?php echo htmlspecialchars($log['rebounds']); ?></td>
-                                <td><?php echo htmlspecialchars($log['assists']); ?></td>
-                                <td><?php echo htmlspecialchars($log['steals']); ?></td>
-                                <td><?php echo htmlspecialchars($log['blocks']); ?></td>
-                                <td><?php echo htmlspecialchars($log['turnovers']); ?></td>
-                                <td><?php echo htmlspecialchars($log['fieldGoalAttempts']); ?></td>
-                                <td><?php echo htmlspecialchars($log['fieldGoalsMade']); ?></td>
-                                <td><?php echo htmlspecialchars($log['threePointAttempts']); ?></td>
-                                <td><?php echo htmlspecialchars($log['threePointsMade']); ?></td>
+                                <td>< ?php echo htmlspecialchars($log['statDate']); ?></td>
+                                <td>< ?php echo htmlspecialchars($log['gameType']); ?></td>
+                                <td>< ?php echo htmlspecialchars($log['points']); ?></td>
+                                <td>< ?php echo htmlspecialchars($log['rebounds']); ?></td>
+                                <td>< ?php echo htmlspecialchars($log['assists']); ?></td>
+                                <td>< ?php echo htmlspecialchars($log['steals']); ?></td>
+                                <td>< ?php echo htmlspecialchars($log['blocks']); ?></td>
+                                <td>< ?php echo htmlspecialchars($log['turnovers']); ?></td>
+                                <td>< ?php echo htmlspecialchars($log['fieldGoalAttempts']); ?></td>
+                                <td>< ?php echo htmlspecialchars($log['fieldGoalsMade']); ?></td>
+                                <td>< ?php echo htmlspecialchars($log['threePointAttempts']); ?></td>
+                                <td>< ?php echo htmlspecialchars($log['threePointsMade']); ?></td>
                             </tr>
-                            <?php endwhile; ?>
-                            <?php endif; ?>
+                            < ?php endwhile; ?>
+                            < ?php endif; ?>
                         </tbody>
                     </table>
                 </div>
-            </div>
+            </div> -->
             <!-- Add Stats Button -->
             <div class="stats-section">
                 <button onclick="handleAddStats()" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">Add Stats</button>
