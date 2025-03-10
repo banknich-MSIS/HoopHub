@@ -136,7 +136,15 @@ if (!empty($results)): ?>
                     <h3 class="user-type-search">
                         <?php
                         if ($user['userTypeID'] == 1) {
-                            echo "Player";
+                            // Display full name
+                            echo htmlspecialchars($user['firstName'] . ' ' . $user['lastName']);
+                            // Display "Member since" and the year from accountCreatedDate
+                            if (!empty($user['accountCreatedDate'])) {
+                                $accountCreatedYear = date("Y", strtotime($user['accountCreatedDate'])); // Extract year
+                                echo "</h3><h4 class='member-since'>Member since " . $accountCreatedYear . "</h4>";
+                            } else {
+                                echo "</h3><h4 class='member-since'>Member since [Unknown]</h4>";
+                            }
                         } elseif ($user['userTypeID'] == 2) {
                             echo "Trainer";
                             if (!empty($user["specialty"])) {
