@@ -195,6 +195,7 @@ while ($log = mysqli_fetch_assoc($gameLogs)) {
             <!-- Line Chart Section -->
             <div class="chart-container">
                     <h2 style="color: var(--accent-color);">Points Per Game</h2>
+                    <pre><?php print_r($dates); print_r($points); ?></pre>
                     <canvas id="pointsChart"></canvas>
             </div>
 
