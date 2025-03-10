@@ -2697,7 +2697,7 @@ input#event-search::placeholder {
   align-items: center; /* Align items vertically */
   justify-content: space-between; /* Pushes elements apart */
   width: 100%; /* Ensures full width */
-  padding: 25px 20px; /* Adds padding around the container */
+  padding: 10px 40px; /* Adds padding around the container */
 }
 
 .profilefriends-container {
