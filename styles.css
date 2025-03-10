@@ -1009,8 +1009,8 @@ section.user-results-display p {
 form.user-search-request button[type="submit"] {
   height: 35px;
   width: 130px;
-  color: var(--background-color);
-  background-color: var(--primary-color);
+  color: var(--text-secondary);
+  background-color: var(--secondary-color);
   border: 1px solid var(--background-color);
   border-radius: 8px;
   cursor: pointer;
