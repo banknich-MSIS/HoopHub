@@ -135,7 +135,7 @@ $sql = "SELECT statDate, gameType, points, rebounds, assists, steals, blocks, tu
         WHERE userID = ?
         ORDER BY statDate DESC";
 $stmt = mysqli_prepare($con, $sql);
-mysqli_stmt_bind_param($stmt, "i", $userID);
+mysqli_stmt_bind_param($stmt, "i", $loggedInUserID); // Use $loggedInUserID instead of $userID
 mysqli_stmt_execute($stmt);
 $gameLogs = mysqli_stmt_get_result($stmt);
 mysqli_stmt_close($stmt);
