@@ -111,7 +111,7 @@ if ($loggedInUserID) {
 
     // Fetch game logs
     if ($user && $user["userTypeID"] == 1) {
-        $sql = "SELECT statDate, gameType, points, rebounds, assists, steals, blocks, turnovers, fieldGoalAttempts, fieldGoalsMade, threePointAttempts, threePointsMade, freeThrowAttempts, freeThrowsMade
+        $sql = "SELECT statDate, gameType, points, rebounds, assists, steals, blocks, turnovers, fieldGoalAttempts, fieldGoalsMade, threePointAttempts, threePointsMade
                 FROM PlayerStat
                 WHERE userID = ?
                 ORDER BY statDate DESC";
@@ -384,7 +384,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
             
             <!-- Game Logs Section -->
             <div class="game-logs-container">
-                    <h2 style="color: var(--accent-color);">Game Logs</h2>
+                    <h2 style="color: var(--accent-color); text-align: center;">Game Logs</h2>
                     <div class="game-logs">
                         <table>
                             <thead>
@@ -401,8 +401,6 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                                     <th>Field Goals Made</th>
                                     <th>3-Point Attempts</th>
                                     <th>3-Points Made</th>
-                                    <th>Free Throw Attempts</th>
-                                    <th>Free Throws Made</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -420,8 +418,6 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                                         <td><?php echo htmlspecialchars($log['fieldGoalsMade']); ?></td>
                                         <td><?php echo htmlspecialchars($log['threePointAttempts']); ?></td>
                                         <td><?php echo htmlspecialchars($log['threePointsMade']); ?></td>
-                                        <td><?php echo htmlspecialchars($log['freeThrowAttempts']); ?></td>
-                                        <td><?php echo htmlspecialchars($log['freeThrowsMade']); ?></td>
                                     </tr>
                                 <?php endwhile; ?>
                             </tbody>
