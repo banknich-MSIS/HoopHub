@@ -237,9 +237,12 @@ $zipCode = $_GET['zipCode'] ?? '';
                 $courtsResult = mysqli_query($con, $courtsQuery);
                 $courts = mysqli_fetch_all($courtsResult, MYSQLI_ASSOC);
 
+                $defaultImage = 'Images/Courts/standardCourtImage.png';
+
                 foreach ($courts as $court):
                     $fullAddress = htmlspecialchars("{$court['street']}, {$court['city']}, {$court['state']} {$court['zip']}");
                     $courtID = $court['courtID'];
+                    $courtImage = isset($court['imageURL']) ? htmlspecialchars($court['imageURL']) : $defaultImage;
 
                     // Check if the user is checked into this court
                     $isCheckedIn = false;
@@ -256,7 +259,7 @@ $zipCode = $_GET['zipCode'] ?? '';
                     }
                 ?>
                     <div class="court-card">
-                        <img src="Images/Courts/courtPlaceholder.jpg" alt="Court Image" class="court-image">
+                        <img src="<?php echo $courtImage; ?>" alt="Court Image" class="court-image">
                         <div class="court-banner">
                             <h2><?php echo htmlspecialchars($court['name']); ?></h2>
                             <p><?php echo $fullAddress; ?></p>
