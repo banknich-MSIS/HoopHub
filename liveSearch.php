@@ -120,7 +120,8 @@ if (!empty($results)): ?>
         ?>
         <div class="user-card" data-username="<?php echo htmlspecialchars(strtolower($user['userName'])); ?>">
             <!-- Profile Image (Left Column, Spanning Both Rows) -->
-            <img src="<?php echo htmlspecialchars($user['profilePicture']); ?>" alt="Profile" class="profile-pic-user-search">
+            <!-- <img src="< ?php echo htmlspecialchars($user['profilePicture']); ?>" alt="Profile" class="profile-pic-user-search"> -->
+            <img src="<?php echo !empty($user['profilePicture']) ? htmlspecialchars($user['profilePicture']) : 'Images/Icons/profileIcon.svg'; ?>" alt="Profile" class="profile-pic-user-search">
 
             <!-- Username (Top-Right Column) -->
             <div class="username-search">
