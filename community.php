@@ -242,7 +242,7 @@ $zipCode = $_GET['zipCode'] ?? '';
                 foreach ($courts as $court):
                     $fullAddress = htmlspecialchars("{$court['street']}, {$court['city']}, {$court['state']} {$court['zip']}");
                     $courtID = $court['courtID'];
-                    $courtImage = isset($court['iprofilePicture']) ? htmlspecialchars($court['profilePicture']) : $defaultImage;
+                    $courtImage = isset($court['profilePicture']) ? htmlspecialchars($court['profilePicture']) : $defaultImage;
 
                     // Check if the user is checked into this court
                     $isCheckedIn = false;
