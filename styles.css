@@ -1781,7 +1781,6 @@ input#event-search {
 /* Left Column */
 .left-column-events {
   display: flex;
-  height: 100%;
   flex-direction: column;
   gap: 20px; /* Space between content */
   padding: 1rem;

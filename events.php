@@ -384,18 +384,21 @@ if ($userID) {
             const rightColumn = document.querySelector(".right-column-events");
 
             function setRightColumnHeight() {
-                // Get the height of the left column
-                const leftColumnHeight = leftColumn.offsetHeight;
+                // Get the full height of the left column's content
+                const leftColumnHeight = leftColumn.scrollHeight;
 
-                // Set the height of the right column to match the left column
+                // Set the height of the right column to match the left column's content height
                 rightColumn.style.height = `${leftColumnHeight}px`;
             }
 
             // Set the height initially
             setRightColumnHeight();
 
-            // Update the height on window resize (in case the left column's height changes)
+            // Update the height on window resize or content changes
             window.addEventListener("resize", setRightColumnHeight);
+
+            // Optional: If content is dynamically added to the left column, call this function after the update
+            // Example: After an AJAX call or user interaction
         });
 
         document.addEventListener("DOMContentLoaded", function() {
