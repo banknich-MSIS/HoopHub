@@ -1,4 +1,8 @@
 <?php
+session_start();
+
+// Check if a user is logged in
+$userID = $_SESSION['userID'] ?? null;
 
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
@@ -12,16 +16,39 @@ if (!$con) {
 }
 
 // Fetch events for the calendar with filters
+// Fetch events for the calendar (only if a user is logged in)
 $calendarEventsQuery = "
-    SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
-    CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
-    c.latitude, c.longitude, e.eventType
-    FROM Event e
-    JOIN Location l ON e.locationID = l.locationID
-    JOIN Court c ON l.addressID = c.addressID
-    JOIN Address a ON c.addressID = a.addressID
-    WHERE 1=1
+    SELECT 
+        e.eventID, 
+        e.eventName, 
+        e.eventDate, 
+        e.eventTime, 
+        c.name AS courtName, 
+        CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
+        c.latitude, 
+        c.longitude, 
+        e.eventType
+    FROM 
+        Event e
+    JOIN 
+        Location l ON e.locationID = l.locationID
+    JOIN 
+        Court c ON l.addressID = c.addressID
+    JOIN 
+        Address a ON c.addressID = a.addressID
+    JOIN 
+        EventRegistration er ON e.eventID = er.eventID
 ";
+
+// Add user filter only if a user is logged in
+if ($userID) {
+    $calendarEventsQuery .= " WHERE er.userID = $userID";
+}
+
+$calendarEventsQuery .= " ORDER BY e.eventDate ASC;";
+
+$calendarEventsResult = mysqli_query($con, $calendarEventsQuery);
+$calendarEvents = mysqli_fetch_all($calendarEventsResult, MYSQLI_ASSOC);
 
 // Add event type filter
 if (!empty($eventType)) {
@@ -32,11 +59,6 @@ if (!empty($eventType)) {
 if (!empty($zipCode)) {
     $calendarEventsQuery .= " AND a.zip = '$zipCode'";
 }
-
-$calendarEventsQuery .= " ORDER BY e.eventDate ASC;";
-
-$calendarEventsResult = mysqli_query($con, $calendarEventsQuery);
-$calendarEvents = mysqli_fetch_all($calendarEventsResult, MYSQLI_ASSOC);
 
 ?>
 <!DOCTYPE html>
@@ -162,7 +184,11 @@ $calendarEvents = mysqli_fetch_all($calendarEventsResult, MYSQLI_ASSOC);
         <div class="grid-container-events">
             <!-- Left Column (2fr) -->
             <div class="left-column-events">
-                <div id="calendar-events"></div>
+                <div id="calendar-events">
+                    <?php if (!$userID): ?>
+                        <p>Please log in to view your events.</p>
+                    <?php endif; ?>
+                </div>
             </div>
 
             <!-- Right Column (1fr) -->
@@ -238,7 +264,9 @@ $calendarEvents = mysqli_fetch_all($calendarEventsResult, MYSQLI_ASSOC);
                                 <p><strong>Time:</strong> <?php echo date("h:i A", strtotime($event['eventTime'])); ?></p>
                                 <p><strong>Location:</strong> <?php echo htmlspecialchars($event['street'] . ', ' . $event['city'] . ', ' . $event['state'] . ' ' . $event['zip']); ?></p>
                                 <p><strong>Description:</strong> <?php echo htmlspecialchars($event['eventDescription']); ?></p>
-                                <button class="rsvp-button-events-page">RSVP</button>
+                                <button class="rsvp-button-events-page" data-event-id="<?php echo $event['eventID']; ?>" <?php echo !$userID ? 'disabled' : ''; ?>>
+                                    <?php echo $userID ? 'RSVP' : 'Log In to RSVP'; ?>
+                                </button>
                             </div>
                         </div>
                     <?php endforeach; ?>
@@ -293,7 +321,7 @@ $calendarEvents = mysqli_fetch_all($calendarEventsResult, MYSQLI_ASSOC);
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             // Fetch events from PHP for the calendar
-            var calendarEvents = <?php echo json_encode($calendarEvents); ?>;
+            var calendarEvents = <?php echo $userID ? json_encode($calendarEvents) : '[]'; ?>;
 
             // Format events for FullCalendar
             var formattedEvents = calendarEvents.map(function(event) {
