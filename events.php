@@ -1,14 +1,13 @@
 <?php
-session_start();
-
-// Check if a user is logged in
-$userID = $_SESSION['userID'] ?? null;
-
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
 session_start();
+
+// Check if a user is logged in
+$userID = $_SESSION['userID'] ?? null;
+
 
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
 if (!$con) {
