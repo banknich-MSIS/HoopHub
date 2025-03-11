@@ -225,12 +225,12 @@ $zipCode = $_GET['zipCode'] ?? '';
                 <?php
                 // Fetch the top 4 courts with the most players
                 $courtsQuery = "
-                SELECT c.courtID, c.name, a.street, a.city, a.state, a.zip, 
-                       COUNT(ap.userID) AS playerCount
+                SELECT c.courtID, c.name, c.profilePicture, a.street, a.city, a.state, a.zip, 
+                    COUNT(ap.userID) AS playerCount
                 FROM Court c
                 JOIN Address a ON c.addressID = a.addressID
                 LEFT JOIN ActivePlayers ap ON c.courtID = ap.courtID
-                GROUP BY c.courtID
+                GROUP BY c.courtID, c.profilePicture
                 ORDER BY playerCount DESC
                 LIMIT 4;
             ";
