@@ -1589,11 +1589,18 @@ input:focus {
 }
 
 .fc .fc-daygrid-day.fc-day-today {
-  background-color: var(--secondary-color); /* Light Yellow for today's cell */
+  background-color: rgba(
+    255,
+    220,
+    40,
+    0.35
+  ) !important; /* Light Yellow for today's cell */
 }
 
 .fc .fc-daygrid-day.fc-day-past {
-  background-color: #d3a8ec; /* Lighter purple for past days (custom color) */
+  background-color: var(
+    --background-color
+  ); /* Lighter purple for past days (custom color) */
 }
 
 .fc .fc-daygrid-day.fc-day-future {
@@ -1601,7 +1608,9 @@ input:focus {
 }
 
 .fc .fc-daygrid-day.fc-day-disabled {
-  background-color: #d3a8ec; /* Lighter purple for disabled days */
+  background-color: var(
+    --background-color
+  ); /* Lighter purple for disabled days */
   opacity: 0.6; /* Reduce opacity for disabled days */
 }
 
