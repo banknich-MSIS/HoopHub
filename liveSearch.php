@@ -164,5 +164,4 @@ if (!empty($results)): ?>
         </div>
     <?php endforeach; ?>
 <?php else: ?>
-    <p>No more users found.</p>
 <?php endif; ?>
