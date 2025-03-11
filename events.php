@@ -211,7 +211,6 @@ if ($userID) {
                 </select>
                 <button type="submit">Apply Filter</button>
             </form>
-            <button class="create-event-button" id="add-event-button">Create Event</button>
         </section>
 
         <!-- Grid Container (2fr 1fr Layout) -->
@@ -227,6 +226,7 @@ if ($userID) {
 
                 <!-- Your Upcoming Events Section -->
                 <div class="upcoming-events-section">
+                    <button class="create-event-button" id="add-event-button">Create Event</button>
                     <h2>Your Upcoming Events</h2>
                     <?php if ($userID): ?>
                         <?php if (!empty($upcomingEvents)): ?>
