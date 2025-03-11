@@ -210,11 +210,39 @@ $upcomingEvents = mysqli_fetch_all($upcomingEventsResult, MYSQLI_ASSOC);
         <div class="grid-container-events">
             <!-- Left Column (2fr) -->
             <div class="left-column-events">
+                <!-- Calendar -->
                 <div id="calendar-events">
                     <?php if (!$userID): ?>
                         <p>Please log in to view your events.</p>
                     <?php endif; ?>
                 </div>
+
+                <!-- Your Upcoming Events Section -->
+                <?php if ($userID && !empty($upcomingEvents)): ?>
+                    <div class="upcoming-events-section">
+                        <h2>Your Upcoming Events</h2>
+                        <div class="upcoming-events-list">
+                            <?php foreach ($upcomingEvents as $event): ?>
+                                <div class="upcoming-event-card">
+                                    <h3><?php echo htmlspecialchars($event['eventName']); ?></h3>
+                                    <p><strong>Date & Time:</strong> <?php echo htmlspecialchars(date("F j, Y g:i A", strtotime($event['eventDate'] . ' ' . $event['eventTime']))); ?></p>
+                                    <p><strong>Location:</strong> <?php echo htmlspecialchars($event['fullAddress']); ?></p>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                <?php elseif ($userID): ?>
+                    <div class="upcoming-events-section">
+                        <h2>Your Upcoming Events</h2>
+                        <p>No upcoming events in the next three weeks.</p>
+                    </div>
+                <?php endif; ?>
+                <?php if (!$userID): ?>
+                    <div class="upcoming-events-section">
+                        <h2>Your Upcoming Events</h2>
+                        <p>Please log in to view your upcoming events.</p>
+                    </div>
+                <?php endif; ?>
             </div>
 
             <!-- Right Column (1fr) -->
