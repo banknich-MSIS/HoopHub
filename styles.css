@@ -1782,6 +1782,7 @@ input#event-search {
 /* Left Column */
 .left-column-events {
   display: flex;
+  height: 100%;
   flex-direction: column;
   gap: 20px; /* Space between content */
 }
@@ -1795,7 +1796,7 @@ input#event-search {
 
 /* Right Column */
 .right-column-events {
-  height: 100%; /* Full height */
+  height: 100vh; /* Full height */
   overflow-y: auto; /* Make the column scrollable */
   border-left: 1px solid #ccc; /* Optional: Add a border to separate columns */
   padding-left: 20px; /* Optional: Add padding */
