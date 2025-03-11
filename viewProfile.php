@@ -396,7 +396,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
 
             <!-- Game Logs Section -->
             <div class="game-logs-container">
-                <h2 style="color: var(--accent-color);">Game Logs</h2>
+                <h2 style="color: var(--accent-color); text-align: center;">Game Logs</h2>
                 <div class="game-logs">
                     <table>
                         <thead>
