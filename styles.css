@@ -1579,7 +1579,101 @@ input:focus {
 }
 
 /* ///////////////////// EVENTS PAGE ///////////////////////// */
+/* calednar styling */
+/* Override FullCalendar styles */
+.fc .fc-daygrid-day {
+  background-color: var(
+    --background-color
+  ); /* Light Beige background for calendar cells */
+  border: 1px solid var(--primary-color); /* Dark Purple border for calendar cells */
+}
 
+.fc .fc-daygrid-day.fc-day-today {
+  background-color: var(--secondary-color); /* Light Yellow for today's cell */
+}
+
+.fc .fc-daygrid-day.fc-day-past {
+  background-color: #f8f0f8; /* Lighter purple for past days (custom color) */
+}
+
+.fc .fc-daygrid-day.fc-day-future {
+  background-color: var(--background-color); /* Light Beige for future days */
+}
+
+.fc .fc-daygrid-day.fc-day-disabled {
+  background-color: #f8f0f8; /* Lighter purple for disabled days */
+  opacity: 0.6; /* Reduce opacity for disabled days */
+}
+
+.fc .fc-daygrid-day-top {
+  color: var(--text-secondary); /* Dark Purple for day numbers */
+}
+
+.fc .fc-col-header-cell {
+  background-color: var(--primary-color); /* Dark Purple for column headers */
+  color: var(--text-light); /* Light Beige text for column headers */
+  border: 1px solid var(--primary-color); /* Dark Purple border for column headers */
+}
+
+.fc .fc-col-header-cell a {
+  color: var(--text-light); /* Light Beige text for column header links */
+}
+
+.fc .fc-daygrid-event {
+  background-color: var(--accent-color); /* Dark Orange for event blocks */
+  border-color: var(--accent-color2); /* Light Orange border for event blocks */
+  color: var(--text-light); /* Light Beige text for event blocks */
+}
+
+.fc .fc-daygrid-event:hover {
+  background-color: var(
+    --accent-color2
+  ); /* Light Orange on hover for event blocks */
+}
+
+.fc .fc-toolbar-title {
+  color: var(--text-secondary); /* Dark Purple for calendar title */
+}
+
+.fc .fc-button {
+  background-color: var(--primary-color); /* Dark Purple for buttons */
+  border-color: var(--primary-color); /* Dark Purple border for buttons */
+  color: var(--text-light); /* Light Beige text for buttons */
+}
+
+.fc .fc-button:hover {
+  background-color: var(
+    --button-hover-color
+  ); /* Darker Purple on hover for buttons */
+  border-color: var(
+    --button-hover-color
+  ); /* Darker Purple border on hover for buttons */
+}
+
+.fc .fc-button-primary:not(:disabled).fc-button-active {
+  background-color: var(
+    --button-hover-color
+  ); /* Darker Purple for active buttons */
+  border-color: var(
+    --button-hover-color
+  ); /* Darker Purple border for active buttons */
+}
+
+/* Event Type Colors */
+.fc-event-game {
+  background-color: var(--event-game-color); /* Blue for Games */
+  border-color: var(--event-game-color);
+}
+
+.fc-event-practice {
+  background-color: var(--event-practice-color); /* Teal for Practices */
+  border-color: var(--event-practice-color);
+}
+
+.fc-event-tournament {
+  background-color: var(--event-tournament-color); /* Pink for Tournaments */
+  border-color: var(--event-tournament-color);
+}
 main.events-main-content {
   flex-grow: 1;
 }
