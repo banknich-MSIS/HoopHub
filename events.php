@@ -319,6 +319,44 @@ if (!empty($zipCode)) {
     </footer>
     <script>
         document.addEventListener("DOMContentLoaded", function() {
+            const rsvpButtons = document.querySelectorAll(".rsvp-button-events-page");
+
+            rsvpButtons.forEach(button => {
+                button.addEventListener("click", function() {
+                    const eventID = this.getAttribute("data-event-id");
+                    const userID = <?php echo $userID ? $userID : 'null'; ?>; // Get the signed-in user's ID from PHP
+
+                    if (!userID) {
+                        alert("Please log in to RSVP for events.");
+                        return;
+                    }
+
+                    // Send an AJAX request to register the user for the event
+                    fetch("registerForEvent.php", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify({
+                                eventID: eventID,
+                                userID: userID
+                            })
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                alert("You have successfully RSVP'd for this event!");
+                                location.reload(); // Refresh the page to update the event list
+                            } else {
+                                alert("Error: " + data.message);
+                            }
+                        })
+                        .catch(error => console.error("Error:", error));
+                });
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", function() {
             // Fetch events from PHP for the calendar
             var calendarEvents = <?php echo $userID ? json_encode($calendarEvents) : '[]'; ?>;
 
