@@ -86,6 +86,13 @@ if (isset($_SESSION['user']['userID'])) { // Check for nested userID
 
 $isLoggedIn = isset($_SESSION['user']['userID']);
 
+// Update the profile picture for courtID=18
+$courtID = 18;
+$newProfilePicture = 'Images/Courts/billGarrettCourt.jpg';
+$sql = "UPDATE Court SET profilePicture = ? WHERE courtID = ?";
+$stmt = $con->prepare($sql);
+$stmt->bind_param("si", $newProfilePicture, $courtID);
+
 mysqli_close($con);
 ?>
 
