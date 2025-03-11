@@ -86,12 +86,9 @@ if (isset($_SESSION['user']['userID'])) { // Check for nested userID
 
 $isLoggedIn = isset($_SESSION['user']['userID']);
 
-// Update the profile picture for courtID=18
-$courtID = 18;
-$newProfilePicture = 'Images/Courts/billGarrettCourt.jpg';
-$sql = "UPDATE Court SET profilePicture = ? WHERE courtID = ?";
-$stmt = $con->prepare($sql);
-$stmt->bind_param("si", $newProfilePicture, $courtID);
+$defaultImage = 'Images/Courts/standardCourtImage.png';
+$courtImage = isset($court['profilePicture']) ? $court['profilePicture'] : $defaultImage;
+echo "Image path: " . $courtImage; // Debugging line
 
 mysqli_close($con);
 ?>
@@ -271,8 +268,8 @@ mysqli_close($con);
             </div>
 
             <div class="court-details-column-right">
-                <img src="<?php echo isset($court['profilePicture']) ? $court['profilePicture'] : 'Images/Courts/standardCourtImage.png'; ?>" alt="Court Image" class="court-image">
-
+                <!-- <img src="< ?php echo isset($court['profilePicture']) ? $court['profilePicture'] : 'Images/Courts/standardCourtImage.png'; ?>" alt="Court Image" class="court-image"> -->
+                <img src="<?php echo $courtImage; ?>" alt="Court Image" class="court-image">
                 <form id="checkInForm" method="POST" class="check-in-button-form">
                     <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
                     <input type="hidden" name="action" id="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>">
