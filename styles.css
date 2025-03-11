@@ -1795,6 +1795,13 @@ input#event-search {
   border-radius: 8px;
 }
 
+.upcoming-events-list {
+  background-color: var(--accent-color);
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--secondary-color);
+}
+
 /* Right Column */
 .right-column-events {
   overflow-y: auto; /* Make the column scrollable */
