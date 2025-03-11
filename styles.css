@@ -1589,18 +1589,18 @@ main.events-main-content {
 }
 
 .create-event-button {
-  position: absolute;
-  cursor: pointer;
-  padding: 10px 30px;
-  bottom: 20px;
-  right: 40px;
-  font-size: 1.25rem;
-  border-radius: 8px;
-  border: none;
-  background-color: var(--accent-color);
-  color: var(--text-light);
-  border: 2px solid var(--accent-color);
-  transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
+  position: absolute !important;
+  cursor: pointer !important;
+  padding: 10px 30px !important;
+  bottom: 20px !important;
+  right: 40px !important;
+  font-size: 1.25rem !important;
+  border-radius: 8px !important;
+  border: none !important;
+  background-color: var(--accent-color) !important;
+  color: var(--text-light) !important;
+  border: 2px solid var(--accent-color) !important;
+  transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out !important;
 }
 
 .create-event-button:hover {
