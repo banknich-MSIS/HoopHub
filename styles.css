@@ -1798,6 +1798,8 @@ input#event-search {
   overflow-y: auto; /* Make the column scrollable */
   border-left: 1px solid var(--primary-color);
   padding-left: 20px;
+  border-bottom: 1px solid var(--primary-color);
+  border-radius: 0px 8px;
 }
 
 option {
