@@ -6,7 +6,7 @@ error_reporting(E_ALL);
 session_start();
 
 // Check if a user is logged in
-$userID = $_SESSION['userID'] ?? null;
+$userID = $_SESSION['user']['userID'] ?? null;
 
 
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
