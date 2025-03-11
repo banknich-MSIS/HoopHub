@@ -11,6 +11,33 @@ if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
 
+// Fetch events for the calendar with filters
+$calendarEventsQuery = "
+    SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
+    CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
+    c.latitude, c.longitude, e.eventType
+    FROM Event e
+    JOIN Location l ON e.locationID = l.locationID
+    JOIN Court c ON l.addressID = c.addressID
+    JOIN Address a ON c.addressID = a.addressID
+    WHERE 1=1
+";
+
+// Add event type filter
+if (!empty($eventType)) {
+    $calendarEventsQuery .= " AND e.eventType = '$eventType'";
+}
+
+// Add zip code filter
+if (!empty($zipCode)) {
+    $calendarEventsQuery .= " AND a.zip = '$zipCode'";
+}
+
+$calendarEventsQuery .= " ORDER BY e.eventDate ASC;";
+
+$calendarEventsResult = mysqli_query($con, $calendarEventsQuery);
+$calendarEvents = mysqli_fetch_all($calendarEventsResult, MYSQLI_ASSOC);
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -135,8 +162,7 @@ if (!$con) {
         <div class="grid-container-events">
             <!-- Left Column (2fr) -->
             <div class="left-column-events">
-                <!-- Other Content (e.g., Map, Calendar, etc.) -->
-                <div id="map" style="display: none;"></div>
+                <div id="calendar-events"></div>
             </div>
 
             <!-- Right Column (1fr) -->
@@ -265,6 +291,57 @@ if (!$con) {
     </footer>
     <button class="create-event-button" id="add-event-button">Create Event</button>
     <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Fetch events from PHP for the calendar
+            var calendarEvents = <?php echo json_encode($calendarEvents); ?>;
+
+            // Format events for FullCalendar
+            var formattedEvents = calendarEvents.map(function(event) {
+                return {
+                    title: event.eventName,
+                    start: event.eventDate + 'T' + event.eventTime, // Combine date and time
+                    extendedProps: {
+                        description: event.courtName + ' - ' + event.fullAddress,
+                        url: '#', // Redirect to event page (replace with actual URL later)
+                        eventType: event.eventType // Add event type
+                    },
+                    className: 'fc-event-' + event.eventType.toLowerCase() // Add class for event type
+                };
+            });
+
+            // Initialize FullCalendar
+            var calendarEl = document.getElementById('calendar');
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek'
+                },
+                events: formattedEvents,
+                eventClick: function(info) {
+                    window.location.href = info.event.extendedProps.url;
+                },
+                eventMouseEnter: function(info) {
+                    var tooltip = document.createElement('div');
+                    tooltip.className = 'event-tooltip';
+                    tooltip.innerHTML = `<strong>${info.event.title}</strong><br>${info.event.extendedProps.description}`;
+                    document.body.appendChild(tooltip);
+
+                    var rect = info.el.getBoundingClientRect();
+                    tooltip.style.position = 'absolute';
+                    tooltip.style.top = rect.top + window.scrollY - tooltip.offsetHeight - 10 + 'px';
+                    tooltip.style.left = rect.left + window.scrollX + 'px';
+
+                    info.el.addEventListener('mouseleave', function() {
+                        tooltip.remove();
+                    });
+                }
+            });
+
+            calendar.render();
+        });
+
         document.addEventListener('DOMContentLoaded', function() {
             const loadMoreButton = document.getElementById('load-more-button');
 
