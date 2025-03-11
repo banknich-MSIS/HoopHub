@@ -208,6 +208,10 @@ mysqli_close($con);
 
         <section class="user-results-display" id="live-search-results">
         </section>
+
+        <div class="load-more-container">
+            <button id="load-more-button">Load More</button>
+        </div>
     </main>
 
     <footer>
@@ -257,6 +261,7 @@ mysqli_close($con);
             const playerRadio = document.getElementById("player-radio");
             const trainerRadio = document.getElementById("trainer-radio");
             const trainerFilter = document.getElementById("trainer-filter");
+            const loadMoreButton = document.getElementById("load-more-button");
             let currentPage = 1; // Track the current page for infinite scroll
             let isFetching = false; // Prevent multiple simultaneous fetches
 
@@ -303,6 +308,12 @@ mysqli_close($con);
                     } else {
                         liveSearchResults.innerHTML += data; // Append results for subsequent pages
                     }
+
+                    if (data.trim() === "") {
+                        loadMoreButton.style.display = "none";
+                    } else {
+                        loadMoreButton.style.display = "block";
+                    }
                 } catch (error) {
                     console.error("Error fetching live search results:", error);
                 } finally {
@@ -329,6 +340,7 @@ mysqli_close($con);
                     fetchLiveResults(query, currentPage);
                 } else {
                     liveSearchResults.innerHTML = "<p>No users found.</p>"; // Clear results if the query is too short
+                    loadMoreButton.style.display = "none";
                 }
             });
 
@@ -355,25 +367,12 @@ mysqli_close($con);
                 fetchLiveResults(query, currentPage);
             });
 
-            // Infinite scroll: Load more users when scrolling to the bottom
-            window.addEventListener("scroll", function() {
-                const {
-                    scrollTop,
-                    scrollHeight,
-                    clientHeight
-                } = document.documentElement;
-
-                // Debugging: Log scroll position
-                console.log(`Scroll Top: ${scrollTop}, Scroll Height: ${scrollHeight}, Client Height: ${clientHeight}`);
-
-                // Check if the user has scrolled to the bottom (with a small buffer)
-                if (scrollTop + clientHeight >= scrollHeight - 10 && !isFetching) {
-                    console.log("Loading more users..."); // Debugging
-                    currentPage++; // Increment the page
-                    const query = searchInput.value.trim();
-                    fetchLiveResults(query, currentPage);
-                }
+            loadMoreButton.addEventListener("click", function() {
+                currentPage++; // Increment the page
+                const query = searchInput.value.trim();
+                fetchLiveResults(query, currentPage);
             });
+
         });
 
         function handleFriendRequest(event, friendID) {
