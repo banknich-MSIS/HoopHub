@@ -60,31 +60,39 @@ if (!empty($zipCode)) {
 }
 
 // Fetch upcoming events for the logged-in user (within the next 3 weeks)
-$upcomingEventsQuery = "
-    SELECT 
-        e.eventID, 
-        e.eventName, 
-        e.eventDate, 
-        e.eventTime, 
-        CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress
-    FROM 
-        Event e
-    JOIN 
-        Location l ON e.locationID = l.locationID
-    JOIN 
-        Address a ON l.addressID = a.addressID
-    JOIN 
-        EventRegistration er ON e.eventID = er.eventID
-    WHERE 
-        er.userID = $userID
-        AND e.eventDate BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 21 DAY) -- Next 3 weeks
-    ORDER BY 
-        e.eventDate ASC;
-";
+if ($userID) {
+    $upcomingEventsQuery = "
+        SELECT 
+            e.eventID, 
+            e.eventName, 
+            e.eventDate, 
+            e.eventTime, 
+            CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress
+        FROM 
+            Event e
+        JOIN 
+            Location l ON e.locationID = l.locationID
+        JOIN 
+            Address a ON l.addressID = a.addressID
+        JOIN 
+            EventRegistration er ON e.eventID = er.eventID
+        WHERE 
+            er.userID = $userID
+            AND e.eventDate BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 21 DAY)
+        ORDER BY 
+            e.eventDate ASC;
+    ";
 
-$upcomingEventsResult = mysqli_query($con, $upcomingEventsQuery);
-$upcomingEvents = mysqli_fetch_all($upcomingEventsResult, MYSQLI_ASSOC);
+    $upcomingEventsResult = mysqli_query($con, $upcomingEventsQuery);
 
+    if (!$upcomingEventsResult) {
+        die("Error fetching upcoming events: " . mysqli_error($con));
+    }
+
+    $upcomingEvents = mysqli_fetch_all($upcomingEventsResult, MYSQLI_ASSOC);
+} else {
+    $upcomingEvents = []; // No events if user is not logged in
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -218,45 +226,39 @@ $upcomingEvents = mysqli_fetch_all($upcomingEventsResult, MYSQLI_ASSOC);
                 </div>
 
                 <!-- Your Upcoming Events Section -->
-                <?php if ($userID && !empty($upcomingEvents)): ?>
-                    <div class="upcoming-events-section">
-                        <h2>Your Upcoming Events</h2>
-                        <div class="upcoming-events-list">
-                            <?php foreach ($upcomingEvents as $event): ?>
-                                <div class="upcoming-event-card">
-                                    <h3><?php echo htmlspecialchars($event['eventName']); ?></h3>
-                                    <p><strong>Date & Time:</strong> <?php echo htmlspecialchars(date("F j, Y g:i A", strtotime($event['eventDate'] . ' ' . $event['eventTime']))); ?></p>
-                                    <p><strong>Location:</strong> <?php echo htmlspecialchars($event['fullAddress']); ?></p>
-                                </div>
-                            <?php endforeach; ?>
-                        </div>
-                    </div>
-                <?php elseif ($userID): ?>
-                    <div class="upcoming-events-section">
-                        <h2>Your Upcoming Events</h2>
-                        <p>No upcoming events in the next three weeks.</p>
-                    </div>
-                <?php endif; ?>
-                <?php if (!$userID): ?>
-                    <div class="upcoming-events-section">
-                        <h2>Your Upcoming Events</h2>
+                <div class="upcoming-events-section">
+                    <h2>Your Upcoming Events</h2>
+                    <?php if ($userID): ?>
+                        <?php if (!empty($upcomingEvents)): ?>
+                            <div class="upcoming-events-list">
+                                <?php foreach ($upcomingEvents as $event): ?>
+                                    <div class="upcoming-event-card">
+                                        <h3><?php echo htmlspecialchars($event['eventName']); ?></h3>
+                                        <p><strong>Date & Time:</strong> <?php echo htmlspecialchars(date("F j, Y g:i A", strtotime($event['eventDate'] . ' ' . $event['eventTime']))); ?></p>
+                                        <p><strong>Location:</strong> <?php echo htmlspecialchars($event['fullAddress']); ?></p>
+                                    </div>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php else: ?>
+                            <p>No upcoming events in the next three weeks.</p>
+                        <?php endif; ?>
+                    <?php else: ?>
                         <p>Please log in to view your upcoming events.</p>
-                    </div>
-                <?php endif; ?>
-            </div>
+                    <?php endif; ?>
+                </div>
 
-            <!-- Right Column (1fr) -->
-            <div class="right-column-events">
-                <!-- Events Display -->
-                <section class="events-display">
-                    <?php
-                    // Get the current page number from the query string
-                    $page = isset($_GET['page']) ? intval($_GET['page']) : 1;
-                    $limit = 10; // Number of events per page
-                    $offset = ($page - 1) * $limit; // Calculate the offset
+                <!-- Right Column (1fr) -->
+                <div class="right-column-events">
+                    <!-- Events Display -->
+                    <section class="events-display">
+                        <?php
+                        // Get the current page number from the query string
+                        $page = isset($_GET['page']) ? intval($_GET['page']) : 1;
+                        $limit = 10; // Number of events per page
+                        $offset = ($page - 1) * $limit; // Calculate the offset
 
-                    // Fetch events with pagination
-                    $eventsQuery = "
+                        // Fetch events with pagination
+                        $eventsQuery = "
     SELECT 
         e.eventID,
         e.eventName,
@@ -293,43 +295,43 @@ $upcomingEvents = mysqli_fetch_all($upcomingEventsResult, MYSQLI_ASSOC);
         User u ON er.userID = u.userID
 ";
 
-                    // Apply filters if any are selected
-                    if (isset($_GET['event-type']) && !empty($_GET['event-type'])) {
-                        $eventType = mysqli_real_escape_string($con, $_GET['event-type']);
-                        $eventsQuery .= " WHERE e.eventType = '$eventType'";
-                    }
+                        // Apply filters if any are selected
+                        if (isset($_GET['event-type']) && !empty($_GET['event-type'])) {
+                            $eventType = mysqli_real_escape_string($con, $_GET['event-type']);
+                            $eventsQuery .= " WHERE e.eventType = '$eventType'";
+                        }
 
-                    // Add pagination
-                    $eventsQuery .= " LIMIT $limit OFFSET $offset";
+                        // Add pagination
+                        $eventsQuery .= " LIMIT $limit OFFSET $offset";
 
-                    $eventsResult = mysqli_query($con, $eventsQuery);
-                    $events = mysqli_fetch_all($eventsResult, MYSQLI_ASSOC);
+                        $eventsResult = mysqli_query($con, $eventsQuery);
+                        $events = mysqli_fetch_all($eventsResult, MYSQLI_ASSOC);
 
-                    // Output the events
-                    foreach ($events as $event):
-                    ?>
-                        <div class="event-card-page" data-lat="<?php echo $event['latitude']; ?>" data-lng="<?php echo $event['longitude']; ?>">
-                            <div class="event-header">
-                                <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
-                                <p class="event-type"><?php echo htmlspecialchars($event['eventType']); ?></p>
+                        // Output the events
+                        foreach ($events as $event):
+                        ?>
+                            <div class="event-card-page" data-lat="<?php echo $event['latitude']; ?>" data-lng="<?php echo $event['longitude']; ?>">
+                                <div class="event-header">
+                                    <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
+                                    <p class="event-type"><?php echo htmlspecialchars($event['eventType']); ?></p>
+                                </div>
+                                <div class="event-details-page">
+                                    <p><strong>Date:</strong> <?php echo htmlspecialchars($event['eventDate']); ?></p>
+                                    <p><strong>Time:</strong> <?php echo date("h:i A", strtotime($event['eventTime'])); ?></p>
+                                    <p><strong>Location:</strong> <?php echo htmlspecialchars($event['street'] . ', ' . $event['city'] . ', ' . $event['state'] . ' ' . $event['zip']); ?></p>
+                                    <p><strong>Description:</strong> <?php echo htmlspecialchars($event['eventDescription']); ?></p>
+                                    <button class="rsvp-button-events-page" data-event-id="<?php echo $event['eventID']; ?>" <?php echo !$userID ? 'disabled' : ''; ?>>
+                                        <?php echo $userID ? 'RSVP' : 'Log In to RSVP'; ?>
+                                    </button>
+                                </div>
                             </div>
-                            <div class="event-details-page">
-                                <p><strong>Date:</strong> <?php echo htmlspecialchars($event['eventDate']); ?></p>
-                                <p><strong>Time:</strong> <?php echo date("h:i A", strtotime($event['eventTime'])); ?></p>
-                                <p><strong>Location:</strong> <?php echo htmlspecialchars($event['street'] . ', ' . $event['city'] . ', ' . $event['state'] . ' ' . $event['zip']); ?></p>
-                                <p><strong>Description:</strong> <?php echo htmlspecialchars($event['eventDescription']); ?></p>
-                                <button class="rsvp-button-events-page" data-event-id="<?php echo $event['eventID']; ?>" <?php echo !$userID ? 'disabled' : ''; ?>>
-                                    <?php echo $userID ? 'RSVP' : 'Log In to RSVP'; ?>
-                                </button>
-                            </div>
-                        </div>
-                    <?php endforeach; ?>
+                        <?php endforeach; ?>
 
-                    <!-- Load More Button -->
-                    <?php if (count($events) >= $limit): ?>
-                        <button id="load-more-button" data-page="<?php echo $page + 1; ?>">Load More</button>
-                    <?php endif; ?>
-                </section>
+                        <!-- Load More Button -->
+                        <?php if (count($events) >= $limit): ?>
+                            <button id="load-more-button" data-page="<?php echo $page + 1; ?>">Load More</button>
+                        <?php endif; ?>
+                    </section>
     </main>
 
     <footer>
