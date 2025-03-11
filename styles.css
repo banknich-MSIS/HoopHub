@@ -1786,6 +1786,13 @@ input#event-search {
   gap: 20px; /* Space between content */
 }
 
+.upcoming-events-section {
+  background-color: var(--primary-color);
+  color: var(--text-light);
+  padding: 3%;
+  border-radius: 8px;
+}
+
 /* Right Column */
 .right-column-events {
   height: 100%; /* Full height */
