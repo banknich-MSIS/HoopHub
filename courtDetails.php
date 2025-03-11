@@ -86,7 +86,7 @@ if (isset($_SESSION['user']['userID'])) { // Check for nested userID
 
 $isLoggedIn = isset($_SESSION['user']['userID']);
 
-$defaultImage = 'Images/Courts/standardCourtImage.png';
+$defaultImage = 'Images/Courts/basketballBackground.jpg';
 $courtImage = isset($court['profilePicture']) ? $court['profilePicture'] : $defaultImage;
 
 mysqli_close($con);

@@ -237,7 +237,7 @@ $zipCode = $_GET['zipCode'] ?? '';
                 $courtsResult = mysqli_query($con, $courtsQuery);
                 $courts = mysqli_fetch_all($courtsResult, MYSQLI_ASSOC);
 
-                $defaultImage = 'Images/Courts/standardCourtImage.png';
+                $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
                 foreach ($courts as $court):
                     $fullAddress = htmlspecialchars("{$court['street']}, {$court['city']}, {$court['state']} {$court['zip']}");
