@@ -342,10 +342,6 @@ h2.home-text {
   width: 45%;
 }
 
-.court-image {
-  border-radius: 10px;
-}
-
 @media (max-width: 768px) {
   .court-of-the-week {
     display: felx;
