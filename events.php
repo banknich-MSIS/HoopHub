@@ -25,6 +25,8 @@ if (!$con) {
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
     <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
 </head>
 
 <body>
@@ -108,8 +110,7 @@ if (!$con) {
     </div>
 
     <main class="events-main-content">
-        <div id="map" style="display: none;"></div>
-        <!-- Filter Bar -->
+        <!-- Filter Bar (Full Width, Above the Grid) -->
         <section class="filter-bar">
             <form id="event-filter-form">
                 <label for="event-type">Filter by Event Type:</label>
@@ -130,16 +131,26 @@ if (!$con) {
             </form>
         </section>
 
-        <!-- Events Display -->
-        <section class="events-display">
-            <?php
-            // Get the current page number from the query string
-            $page = isset($_GET['page']) ? intval($_GET['page']) : 1;
-            $limit = 10; // Number of events per page
-            $offset = ($page - 1) * $limit; // Calculate the offset
+        <!-- Grid Container (2fr 1fr Layout) -->
+        <div class="grid-container-events">
+            <!-- Left Column (2fr) -->
+            <div class="left-column-events">
+                <!-- Other Content (e.g., Map, Calendar, etc.) -->
+                <div id="map" style="display: none;"></div>
+            </div>
 
-            // Fetch events with pagination
-            $eventsQuery = "
+            <!-- Right Column (1fr) -->
+            <div class="right-column-events">
+                <!-- Events Display -->
+                <section class="events-display">
+                    <?php
+                    // Get the current page number from the query string
+                    $page = isset($_GET['page']) ? intval($_GET['page']) : 1;
+                    $limit = 10; // Number of events per page
+                    $offset = ($page - 1) * $limit; // Calculate the offset
+
+                    // Fetch events with pagination
+                    $eventsQuery = "
     SELECT 
         e.eventID,
         e.eventName,
@@ -176,41 +187,41 @@ if (!$con) {
         User u ON er.userID = u.userID
 ";
 
-            // Apply filters if any are selected
-            if (isset($_GET['event-type']) && !empty($_GET['event-type'])) {
-                $eventType = mysqli_real_escape_string($con, $_GET['event-type']);
-                $eventsQuery .= " WHERE e.eventType = '$eventType'";
-            }
+                    // Apply filters if any are selected
+                    if (isset($_GET['event-type']) && !empty($_GET['event-type'])) {
+                        $eventType = mysqli_real_escape_string($con, $_GET['event-type']);
+                        $eventsQuery .= " WHERE e.eventType = '$eventType'";
+                    }
 
-            // Add pagination
-            $eventsQuery .= " LIMIT $limit OFFSET $offset";
+                    // Add pagination
+                    $eventsQuery .= " LIMIT $limit OFFSET $offset";
 
-            $eventsResult = mysqli_query($con, $eventsQuery);
-            $events = mysqli_fetch_all($eventsResult, MYSQLI_ASSOC);
+                    $eventsResult = mysqli_query($con, $eventsQuery);
+                    $events = mysqli_fetch_all($eventsResult, MYSQLI_ASSOC);
 
-            // Output the events
-            foreach ($events as $event):
-            ?>
-                <div class="event-card-page" data-lat="<?php echo $event['latitude']; ?>" data-lng="<?php echo $event['longitude']; ?>">
-                    <div class="event-header">
-                        <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
-                        <p class="event-type"><?php echo htmlspecialchars($event['eventType']); ?></p>
-                    </div>
-                    <div class="event-details-page">
-                        <p><strong>Date:</strong> <?php echo htmlspecialchars($event['eventDate']); ?></p>
-                        <p><strong>Time:</strong> <?php echo date("h:i A", strtotime($event['eventTime'])); ?></p>
-                        <p><strong>Location:</strong> <?php echo htmlspecialchars($event['street'] . ', ' . $event['city'] . ', ' . $event['state'] . ' ' . $event['zip']); ?></p>
-                        <p><strong>Description:</strong> <?php echo htmlspecialchars($event['eventDescription']); ?></p>
-                        <button class="rsvp-button-events-page">RSVP</button>
-                    </div>
-                </div>
-            <?php endforeach; ?>
+                    // Output the events
+                    foreach ($events as $event):
+                    ?>
+                        <div class="event-card-page" data-lat="<?php echo $event['latitude']; ?>" data-lng="<?php echo $event['longitude']; ?>">
+                            <div class="event-header">
+                                <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
+                                <p class="event-type"><?php echo htmlspecialchars($event['eventType']); ?></p>
+                            </div>
+                            <div class="event-details-page">
+                                <p><strong>Date:</strong> <?php echo htmlspecialchars($event['eventDate']); ?></p>
+                                <p><strong>Time:</strong> <?php echo date("h:i A", strtotime($event['eventTime'])); ?></p>
+                                <p><strong>Location:</strong> <?php echo htmlspecialchars($event['street'] . ', ' . $event['city'] . ', ' . $event['state'] . ' ' . $event['zip']); ?></p>
+                                <p><strong>Description:</strong> <?php echo htmlspecialchars($event['eventDescription']); ?></p>
+                                <button class="rsvp-button-events-page">RSVP</button>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
 
-            <!-- Load More Button -->
-            <?php if (count($events) >= $limit): ?>
-                <button id="load-more-button" data-page="<?php echo $page + 1; ?>">Load More</button>
-            <?php endif; ?>
-        </section>
+                    <!-- Load More Button -->
+                    <?php if (count($events) >= $limit): ?>
+                        <button id="load-more-button" data-page="<?php echo $page + 1; ?>">Load More</button>
+                    <?php endif; ?>
+                </section>
     </main>
 
     <footer>

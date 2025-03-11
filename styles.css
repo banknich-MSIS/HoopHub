@@ -1555,8 +1555,8 @@ input:focus {
   width: 100%; /* Full width */
   height: 100%; /* Full height */
   overflow: auto; /* Enable scroll if needed */
-  background-color: rgb(0,0,0); /* Fallback color */
-  background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+  background-color: rgb(0, 0, 0); /* Fallback color */
+  background-color: rgba(0, 0, 0, 0.4); /* Black w/ opacity */
 }
 
 .settingspopup-content {
@@ -1673,6 +1673,30 @@ input#event-search {
   color: var(--text-secondary);
   border-radius: 4px;
   padding: 9px;
+}
+.grid-container-events {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* Left column (2fr), Right column (1fr) */
+  gap: 20px; /* Space between columns */
+  padding: 0 20px; /* Add padding to the sides */
+  height: calc(
+    100vh - 200px
+  ); /* Adjust height based on your header/footer and filter bar */
+}
+
+/* Left Column */
+.left-column-events {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Space between content */
+}
+
+/* Right Column */
+.right-column-events {
+  height: 100%; /* Full height */
+  overflow-y: auto; /* Make the column scrollable */
+  border-left: 1px solid #ccc; /* Optional: Add a border to separate columns */
+  padding-left: 20px; /* Optional: Add padding */
 }
 
 option {
@@ -2751,7 +2775,10 @@ input#event-search::placeholder {
 
 .see-friends-btn:hover,
 .see-friends-btn:hover {
-  background-color: darken(var(--accent-color), 10%); /* Slightly darker on hover */
+  background-color: darken(
+    var(--accent-color),
+    10%
+  ); /* Slightly darker on hover */
 }
 
 .friends-section {
@@ -2761,7 +2788,6 @@ input#event-search::placeholder {
   padding-right: 20px; /* Adds right spacing */
   gap: 5px; /* Adds a small gap between buttons */
 }
-
 
 .follow-btn {
   background-color: var(--text-primary);
@@ -3271,5 +3297,5 @@ input#event-search::placeholder {
 }
 
 .game-logs th {
-  background-color: #FFB481;
+  background-color: #ffb481;
 }
