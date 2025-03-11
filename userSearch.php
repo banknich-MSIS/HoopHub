@@ -184,7 +184,7 @@ mysqli_close($con);
                     </div>
                     <div class="search-and-role">
                         <div class="search-container">
-                            <input type="text" name="searchQuery" id="searchInput" placeholder="Search For Other Users" value="">
+                            <input type="text" name="searchQuery" autocomplete="off" id="searchInput" placeholder="Search For Other Users" value="">
                             <button type="submit">
                                 <img src="Images/Icons/searchIcon.svg" alt="searchIcon" style="width: 40px; height: 40px">
                             </button>
