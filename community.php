@@ -202,7 +202,7 @@ $zipCode = $_GET['zipCode'] ?? '';
                     foreach ($trainers as $trainer):
                     ?>
                         <div class="trainer-card">
-                            <img src="<?php echo htmlspecialchars($trainer['profilePicture'] ?? 'Images/Icons/profileIcon.svg'); ?>" alt="Profile Picture" class="trainer-image">
+                            <!--<img src="< ?php echo htmlspecialchars($trainer['profilePicture'] ?? 'Images/Icons/profileIcon.svg'); ?>" alt="Profile Picture" class="trainer-image"> -->
                             <div class="trainer-details">
                                 <h2><?php echo htmlspecialchars($trainer['firstName'] . ' ' . $trainer['lastName']); ?></h2>
                                 <h3><?php echo htmlspecialchars($trainer['specialty']); ?></h3>
