@@ -1784,6 +1784,7 @@ input#event-search {
   height: 100%;
   flex-direction: column;
   gap: 20px; /* Space between content */
+  padding: 1rem;
 }
 
 .upcoming-events-section {
@@ -1815,7 +1816,7 @@ input#event-search::placeholder {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
-  padding: 2rem;
+  padding: 2rem 2rem 2rem 1rem;
   overflow-y: auto;
   background-color: var(--background-color); /* Light Beige */
   z-index: 998;
