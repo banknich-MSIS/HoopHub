@@ -1795,6 +1795,17 @@ input#event-search {
   border-radius: 8px;
 }
 
+.upcoming-events-list {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(250px, 1fr)
+  ); /* Responsive grid layout */
+  gap: 20px; /* Space between cards */
+  margin-top: 20px; /* Space below the heading */
+  padding: 1rem;
+}
+
 .upcoming-event-card {
   background-color: var(--accent-color);
   padding: 1rem;
