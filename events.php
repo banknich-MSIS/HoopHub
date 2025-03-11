@@ -59,6 +59,32 @@ if (!empty($zipCode)) {
     $calendarEventsQuery .= " AND a.zip = '$zipCode'";
 }
 
+// Fetch upcoming events for the logged-in user (within the next 3 weeks)
+$upcomingEventsQuery = "
+    SELECT 
+        e.eventID, 
+        e.eventName, 
+        e.eventDate, 
+        e.eventTime, 
+        CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress
+    FROM 
+        Event e
+    JOIN 
+        Location l ON e.locationID = l.locationID
+    JOIN 
+        Address a ON l.addressID = a.addressID
+    JOIN 
+        EventRegistration er ON e.eventID = er.eventID
+    WHERE 
+        er.userID = $userID
+        AND e.eventDate BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 21 DAY) -- Next 3 weeks
+    ORDER BY 
+        e.eventDate ASC;
+";
+
+$upcomingEventsResult = mysqli_query($con, $upcomingEventsQuery);
+$upcomingEvents = mysqli_fetch_all($upcomingEventsResult, MYSQLI_ASSOC);
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -109,7 +135,7 @@ if (!empty($zipCode)) {
                 <li><a href="community.php">Community</a></li>
                 <li><a href="events.php">Events</a></li>
                 <li><a href="userSearch.php">User Search</a></li>
-                <li><a href="gameInvite.php">Game Invite</a></li>
+                <li><a href="gameInvite.php">Games</a></li>
                 <li><a href="friendsList.php">Friends List</a></li>
                 <li>
                     <a href="myProfile.php" class="user-account-button">
