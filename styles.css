@@ -1593,7 +1593,7 @@ input:focus {
 }
 
 .fc .fc-daygrid-day.fc-day-past {
-  background-color: #f8f0f8; /* Lighter purple for past days (custom color) */
+  background-color: #d3a8ec; /* Lighter purple for past days (custom color) */
 }
 
 .fc .fc-daygrid-day.fc-day-future {
@@ -1601,7 +1601,7 @@ input:focus {
 }
 
 .fc .fc-daygrid-day.fc-day-disabled {
-  background-color: #f8f0f8; /* Lighter purple for disabled days */
+  background-color: #d3a8ec; /* Lighter purple for disabled days */
   opacity: 0.6; /* Reduce opacity for disabled days */
 }
 
