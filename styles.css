@@ -1797,10 +1797,9 @@ input#event-search {
 
 .upcoming-events-list {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(250px, 1fr)
-  ); /* Responsive grid layout */
+  max-height: 350px;
+  overflow-y: auto;
+  grid-template-rows: auto;
   gap: 20px; /* Space between cards */
   margin-top: 20px; /* Space below the heading */
   padding: 1rem;
