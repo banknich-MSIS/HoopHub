@@ -310,7 +310,7 @@ $calendarEvents = mysqli_fetch_all($calendarEventsResult, MYSQLI_ASSOC);
             });
 
             // Initialize FullCalendar
-            var calendarEl = document.getElementById('calendar');
+            var calendarEl = document.getElementById('calendar-events');
             var calendar = new FullCalendar.Calendar(calendarEl, {
                 initialView: 'dayGridMonth',
                 headerToolbar: {
