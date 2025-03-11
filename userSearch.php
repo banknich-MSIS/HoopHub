@@ -264,6 +264,7 @@ mysqli_close($con);
             const loadMoreButton = document.getElementById("load-more-button");
             let currentPage = 1; // Track the current page for infinite scroll
             let isFetching = false; // Prevent multiple simultaneous fetches
+            let allUsersLoaded = false;
 
             function toggleTrainerFilters() {
                 if (trainerRadio.checked) {
@@ -287,9 +288,8 @@ mysqli_close($con);
                     timeout = setTimeout(() => func.apply(this, args), delay);
                 };
             }
-            // Fetch live search results
             const fetchLiveResults = debounce(async function(query, page = 1) {
-                if (isFetching) return; // Prevent multiple simultaneous fetches
+                if (isFetching || allUsersLoaded) return; // Prevent multiple simultaneous fetches or if all users are loaded
                 isFetching = true;
 
                 try {
@@ -303,16 +303,24 @@ mysqli_close($con);
                     });
                     const data = await response.text();
 
-                    if (page === 1) {
-                        liveSearchResults.innerHTML = data; // Replace results for the first page
-                    } else {
-                        liveSearchResults.innerHTML += data; // Append results for subsequent pages
-                    }
-
                     if (data.trim() === "") {
-                        loadMoreButton.style.display = "none";
+                        // No more users found
+                        if (page === 1) {
+                            liveSearchResults.innerHTML = "<p>No users found.</p>"; // Display message if no users are found on the first page
+                        } else {
+                            if (!allUsersLoaded) {
+                                liveSearchResults.innerHTML += "<p>No more users found.</p>"; // Append message only once
+                                allUsersLoaded = true; // Set the flag to true
+                            }
+                        }
+                        loadMoreButton.style.display = "none"; // Hide the Load More button
                     } else {
-                        loadMoreButton.style.display = "block";
+                        if (page === 1) {
+                            liveSearchResults.innerHTML = data; // Replace results for the first page
+                        } else {
+                            liveSearchResults.innerHTML += data; // Append results for subsequent pages
+                        }
+                        loadMoreButton.style.display = "block"; // Show the Load More button
                     }
                 } catch (error) {
                     console.error("Error fetching live search results:", error);
@@ -325,6 +333,7 @@ mysqli_close($con);
             function loadInitialUsers() {
                 const query = searchInput.value.trim();
                 currentPage = 1; // Reset to the first page
+                allUsersLoaded = false;
                 fetchLiveResults(query, currentPage);
             }
 
@@ -368,9 +377,11 @@ mysqli_close($con);
             });
 
             loadMoreButton.addEventListener("click", function() {
-                currentPage++; // Increment the page
-                const query = searchInput.value.trim();
-                fetchLiveResults(query, currentPage);
+                if (!allUsersLoaded) { // Only fetch more users if not all users are loaded
+                    currentPage++; // Increment the page
+                    const query = searchInput.value.trim();
+                    fetchLiveResults(query, currentPage);
+                }
             });
 
         });
