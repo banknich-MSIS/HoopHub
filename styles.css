@@ -1585,11 +1585,10 @@ main.events-main-content {
 }
 
 .create-event-button {
-  cursor: pointer !important;
-  padding: 10px 30px !important;
-  font-size: 1.25rem !important;
-  border-radius: 8px !important;
-  border: none !important;
+  font-weight: bold;
+  margin-right: 10%;
+  padding: 10px 50px;
+  text-wrap: nowrap;
   background-color: var(--accent-color) !important;
   color: var(--text-light) !important;
   border: 2px solid var(--accent-color) !important;
@@ -1606,6 +1605,7 @@ main.events-main-content {
 /* Filter Bar */
 .filter-bar {
   padding: 1rem;
+  display: flex;
   width: 100%;
   margin: auto;
   background-color: var(--background-color); /* Light Beige */
