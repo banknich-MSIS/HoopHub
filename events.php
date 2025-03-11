@@ -177,6 +177,7 @@ if (!empty($zipCode)) {
                 </select>
                 <button type="submit">Apply Filter</button>
             </form>
+            <button class="create-event-button" id="add-event-button">Create Event</button>
         </section>
 
         <!-- Grid Container (2fr 1fr Layout) -->
@@ -316,7 +317,6 @@ if (!empty($zipCode)) {
             <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
         </div>
     </footer>
-    <button class="create-event-button" id="add-event-button">Create Event</button>
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             // Fetch events from PHP for the calendar
