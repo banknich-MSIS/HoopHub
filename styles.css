@@ -92,6 +92,7 @@ footer {
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
+  z-index: 999;
   /* border: solid 2px green; TEST-BORDER */
 }
 
@@ -1555,8 +1556,8 @@ input:focus {
   width: 100%; /* Full width */
   height: 100%; /* Full height */
   overflow: auto; /* Enable scroll if needed */
-  background-color: rgb(0,0,0); /* Fallback color */
-  background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+  background-color: rgb(0, 0, 0); /* Fallback color */
+  background-color: rgba(0, 0, 0, 0.4); /* Black w/ opacity */
 }
 
 .settingspopup-content {
@@ -1588,18 +1589,15 @@ main.events-main-content {
 }
 
 .create-event-button {
-  position: absolute;
-  cursor: pointer;
-  padding: 10px 30px;
-  bottom: 20px;
-  right: 40px;
-  font-size: 1.25rem;
-  border-radius: 8px;
-  border: none;
-  background-color: var(--accent-color);
-  color: var(--text-light);
-  border: 2px solid var(--accent-color);
-  transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
+  cursor: pointer !important;
+  padding: 10px 30px !important;
+  font-size: 1.25rem !important;
+  border-radius: 8px !important;
+  border: none !important;
+  background-color: var(--accent-color) !important;
+  color: var(--text-light) !important;
+  border: 2px solid var(--accent-color) !important;
+  transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out !important;
 }
 
 .create-event-button:hover {
@@ -1674,6 +1672,30 @@ input#event-search {
   border-radius: 4px;
   padding: 9px;
 }
+.grid-container-events {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* Left column (2fr), Right column (1fr) */
+  gap: 20px; /* Space between columns */
+  padding: 0 20px; /* Add padding to the sides */
+  height: calc(
+    100vh - 200px
+  ); /* Adjust height based on your header/footer and filter bar */
+}
+
+/* Left Column */
+.left-column-events {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Space between content */
+}
+
+/* Right Column */
+.right-column-events {
+  height: 100%; /* Full height */
+  overflow-y: auto; /* Make the column scrollable */
+  border-left: 1px solid #ccc; /* Optional: Add a border to separate columns */
+  padding-left: 20px; /* Optional: Add padding */
+}
 
 option {
   background-color: var(--background-color);
@@ -1687,11 +1709,12 @@ input#event-search::placeholder {
 /* Events Display */
 .events-display {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 2rem;
   padding: 2rem;
   overflow-y: auto;
   background-color: var(--background-color); /* Light Beige */
+  z-index: 998;
 }
 
 .event-card-page {
@@ -2751,7 +2774,10 @@ input#event-search::placeholder {
 
 .see-friends-btn:hover,
 .see-friends-btn:hover {
-  background-color: darken(var(--accent-color), 10%); /* Slightly darker on hover */
+  background-color: darken(
+    var(--accent-color),
+    10%
+  ); /* Slightly darker on hover */
 }
 
 .friends-section {
@@ -2761,7 +2787,6 @@ input#event-search::placeholder {
   padding-right: 20px; /* Adds right spacing */
   gap: 5px; /* Adds a small gap between buttons */
 }
-
 
 .follow-btn {
   background-color: var(--text-primary);
@@ -3271,5 +3296,5 @@ input#event-search::placeholder {
 }
 
 .game-logs th {
-  background-color: #FFB481;
+  background-color: #ffb481;
 }

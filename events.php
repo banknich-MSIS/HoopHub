@@ -1,14 +1,62 @@
 <?php
-
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
 session_start();
 
+// Check if a user is logged in
+$userID = $_SESSION['userID'] ?? null;
+
+
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
 if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
+}
+
+// Fetch events for the calendar with filters
+// Fetch events for the calendar (only if a user is logged in)
+$calendarEventsQuery = "
+    SELECT 
+        e.eventID, 
+        e.eventName, 
+        e.eventDate, 
+        e.eventTime, 
+        c.name AS courtName, 
+        CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
+        c.latitude, 
+        c.longitude, 
+        e.eventType
+    FROM 
+        Event e
+    JOIN 
+        Location l ON e.locationID = l.locationID
+    JOIN 
+        Court c ON l.addressID = c.addressID
+    JOIN 
+        Address a ON c.addressID = a.addressID
+    JOIN 
+        EventRegistration er ON e.eventID = er.eventID
+";
+
+// Add user filter only if a user is logged in
+if ($userID) {
+    $calendarEventsQuery .= " WHERE er.userID = $userID";
+}
+
+$calendarEventsQuery .= " ORDER BY e.eventDate ASC;";
+
+$calendarEventsResult = mysqli_query($con, $calendarEventsQuery);
+$calendarEvents = mysqli_fetch_all($calendarEventsResult, MYSQLI_ASSOC);
+
+// Add event type filter
+if (!empty($eventType)) {
+    $calendarEventsQuery .= " AND e.eventType = '$eventType'";
+}
+
+// Add zip code filter
+if (!empty($zipCode)) {
+    $calendarEventsQuery .= " AND a.zip = '$zipCode'";
 }
 
 ?>
@@ -25,6 +73,8 @@ if (!$con) {
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
     <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
 </head>
 
 <body>
@@ -108,8 +158,7 @@ if (!$con) {
     </div>
 
     <main class="events-main-content">
-        <div id="map" style="display: none;"></div>
-        <!-- Filter Bar -->
+        <!-- Filter Bar (Full Width, Above the Grid) -->
         <section class="filter-bar">
             <form id="event-filter-form">
                 <label for="event-type">Filter by Event Type:</label>
@@ -128,18 +177,32 @@ if (!$con) {
                 </select>
                 <button type="submit">Apply Filter</button>
             </form>
+            <button class="create-event-button" id="add-event-button">Create Event</button>
         </section>
 
-        <!-- Events Display -->
-        <section class="events-display">
-            <?php
-            // Get the current page number from the query string
-            $page = isset($_GET['page']) ? intval($_GET['page']) : 1;
-            $limit = 10; // Number of events per page
-            $offset = ($page - 1) * $limit; // Calculate the offset
+        <!-- Grid Container (2fr 1fr Layout) -->
+        <div class="grid-container-events">
+            <!-- Left Column (2fr) -->
+            <div class="left-column-events">
+                <div id="calendar-events">
+                    <?php if (!$userID): ?>
+                        <p>Please log in to view your events.</p>
+                    <?php endif; ?>
+                </div>
+            </div>
 
-            // Fetch events with pagination
-            $eventsQuery = "
+            <!-- Right Column (1fr) -->
+            <div class="right-column-events">
+                <!-- Events Display -->
+                <section class="events-display">
+                    <?php
+                    // Get the current page number from the query string
+                    $page = isset($_GET['page']) ? intval($_GET['page']) : 1;
+                    $limit = 10; // Number of events per page
+                    $offset = ($page - 1) * $limit; // Calculate the offset
+
+                    // Fetch events with pagination
+                    $eventsQuery = "
     SELECT 
         e.eventID,
         e.eventName,
@@ -176,41 +239,43 @@ if (!$con) {
         User u ON er.userID = u.userID
 ";
 
-            // Apply filters if any are selected
-            if (isset($_GET['event-type']) && !empty($_GET['event-type'])) {
-                $eventType = mysqli_real_escape_string($con, $_GET['event-type']);
-                $eventsQuery .= " WHERE e.eventType = '$eventType'";
-            }
+                    // Apply filters if any are selected
+                    if (isset($_GET['event-type']) && !empty($_GET['event-type'])) {
+                        $eventType = mysqli_real_escape_string($con, $_GET['event-type']);
+                        $eventsQuery .= " WHERE e.eventType = '$eventType'";
+                    }
 
-            // Add pagination
-            $eventsQuery .= " LIMIT $limit OFFSET $offset";
+                    // Add pagination
+                    $eventsQuery .= " LIMIT $limit OFFSET $offset";
 
-            $eventsResult = mysqli_query($con, $eventsQuery);
-            $events = mysqli_fetch_all($eventsResult, MYSQLI_ASSOC);
+                    $eventsResult = mysqli_query($con, $eventsQuery);
+                    $events = mysqli_fetch_all($eventsResult, MYSQLI_ASSOC);
 
-            // Output the events
-            foreach ($events as $event):
-            ?>
-                <div class="event-card-page" data-lat="<?php echo $event['latitude']; ?>" data-lng="<?php echo $event['longitude']; ?>">
-                    <div class="event-header">
-                        <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
-                        <p class="event-type"><?php echo htmlspecialchars($event['eventType']); ?></p>
-                    </div>
-                    <div class="event-details-page">
-                        <p><strong>Date:</strong> <?php echo htmlspecialchars($event['eventDate']); ?></p>
-                        <p><strong>Time:</strong> <?php echo date("h:i A", strtotime($event['eventTime'])); ?></p>
-                        <p><strong>Location:</strong> <?php echo htmlspecialchars($event['street'] . ', ' . $event['city'] . ', ' . $event['state'] . ' ' . $event['zip']); ?></p>
-                        <p><strong>Description:</strong> <?php echo htmlspecialchars($event['eventDescription']); ?></p>
-                        <button class="rsvp-button-events-page">RSVP</button>
-                    </div>
-                </div>
-            <?php endforeach; ?>
+                    // Output the events
+                    foreach ($events as $event):
+                    ?>
+                        <div class="event-card-page" data-lat="<?php echo $event['latitude']; ?>" data-lng="<?php echo $event['longitude']; ?>">
+                            <div class="event-header">
+                                <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
+                                <p class="event-type"><?php echo htmlspecialchars($event['eventType']); ?></p>
+                            </div>
+                            <div class="event-details-page">
+                                <p><strong>Date:</strong> <?php echo htmlspecialchars($event['eventDate']); ?></p>
+                                <p><strong>Time:</strong> <?php echo date("h:i A", strtotime($event['eventTime'])); ?></p>
+                                <p><strong>Location:</strong> <?php echo htmlspecialchars($event['street'] . ', ' . $event['city'] . ', ' . $event['state'] . ' ' . $event['zip']); ?></p>
+                                <p><strong>Description:</strong> <?php echo htmlspecialchars($event['eventDescription']); ?></p>
+                                <button class="rsvp-button-events-page" data-event-id="<?php echo $event['eventID']; ?>" <?php echo !$userID ? 'disabled' : ''; ?>>
+                                    <?php echo $userID ? 'RSVP' : 'Log In to RSVP'; ?>
+                                </button>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
 
-            <!-- Load More Button -->
-            <?php if (count($events) >= $limit): ?>
-                <button id="load-more-button" data-page="<?php echo $page + 1; ?>">Load More</button>
-            <?php endif; ?>
-        </section>
+                    <!-- Load More Button -->
+                    <?php if (count($events) >= $limit): ?>
+                        <button id="load-more-button" data-page="<?php echo $page + 1; ?>">Load More</button>
+                    <?php endif; ?>
+                </section>
     </main>
 
     <footer>
@@ -252,8 +317,58 @@ if (!$con) {
             <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
         </div>
     </footer>
-    <button class="create-event-button" id="add-event-button">Create Event</button>
     <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Fetch events from PHP for the calendar
+            var calendarEvents = <?php echo $userID ? json_encode($calendarEvents) : '[]'; ?>;
+
+            // Format events for FullCalendar
+            var formattedEvents = calendarEvents.map(function(event) {
+                return {
+                    title: event.eventName,
+                    start: event.eventDate + 'T' + event.eventTime, // Combine date and time
+                    extendedProps: {
+                        description: event.courtName + ' - ' + event.fullAddress,
+                        url: '#', // Redirect to event page (replace with actual URL later)
+                        eventType: event.eventType // Add event type
+                    },
+                    className: 'fc-event-' + event.eventType.toLowerCase() // Add class for event type
+                };
+            });
+
+            // Initialize FullCalendar
+            var calendarEl = document.getElementById('calendar-events');
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek'
+                },
+                events: formattedEvents,
+                eventClick: function(info) {
+                    window.location.href = info.event.extendedProps.url;
+                },
+                eventMouseEnter: function(info) {
+                    var tooltip = document.createElement('div');
+                    tooltip.className = 'event-tooltip';
+                    tooltip.innerHTML = `<strong>${info.event.title}</strong><br>${info.event.extendedProps.description}`;
+                    document.body.appendChild(tooltip);
+
+                    var rect = info.el.getBoundingClientRect();
+                    tooltip.style.position = 'absolute';
+                    tooltip.style.top = rect.top + window.scrollY - tooltip.offsetHeight - 10 + 'px';
+                    tooltip.style.left = rect.left + window.scrollX + 'px';
+
+                    info.el.addEventListener('mouseleave', function() {
+                        tooltip.remove();
+                    });
+                }
+            });
+
+            calendar.render();
+        });
+
         document.addEventListener('DOMContentLoaded', function() {
             const loadMoreButton = document.getElementById('load-more-button');
 
