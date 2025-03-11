@@ -267,6 +267,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <div class="form-field">
                         <input type="submit" value="Add Court" class="cta-button">
                     </div>
+
+                    <p style="text-align: center; font-weight: bold; padding-top: 10px;">A Hoop Hub team member will add a court photo after reviewing your court!</p>
+
                 </form>
             </div>
         </section>
