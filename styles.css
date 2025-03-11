@@ -1711,7 +1711,7 @@ input#event-search::placeholder {
 /* Events Display */
 .events-display {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 2rem;
   padding: 2rem;
   overflow-y: auto;
