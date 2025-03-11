@@ -441,6 +441,11 @@ if ($userID) {
                     right: 'dayGridMonth,timeGridWeek'
                 },
                 events: formattedEvents,
+                views: {
+                    timeGridWeek: {
+                        allDaySlot: false
+                    }
+                },
                 eventClick: function(info) {
                     window.location.href = info.event.extendedProps.url;
                 },
