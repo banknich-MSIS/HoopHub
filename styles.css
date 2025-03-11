@@ -1689,12 +1689,12 @@ main.events-main-content {
 
 .create-event-button {
   font-weight: bold;
-  margin-right: 10%;
   padding: 10px 50px;
   text-wrap: nowrap;
   background-color: var(--accent-color) !important;
   color: var(--text-light) !important;
   border: 2px solid var(--accent-color) !important;
+  border-radius: 8px;
   transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out !important;
 }
 
@@ -1787,6 +1787,8 @@ input#event-search {
 }
 
 .upcoming-events-section {
+  display: flex;
+  flex-direction: column;
   background-color: var(--primary-color);
   color: var(--text-light);
   padding: 3%;
