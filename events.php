@@ -380,24 +380,14 @@ if ($userID) {
     </footer>
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-            const leftColumn = document.querySelector(".left-column-events");
             const rightColumn = document.querySelector(".right-column-events");
 
-            // Debugging: Check if elements are found
-            if (!leftColumn || !rightColumn) {
-                console.error("Left or right column not found!");
-                return;
-            }
-
             function setRightColumnHeight() {
-                // Get the full height of the left column's content
-                const leftColumnHeight = leftColumn.scrollHeight;
+                // Get the viewport height
+                const viewportHeight = window.innerHeight;
 
-                // Debugging: Log the calculated height
-                console.log("Left column height:", leftColumnHeight);
-
-                // Set the height of the right column to match the left column's content height
-                rightColumn.style.height = `${leftColumnHeight}px`;
+                // Set the height of the right column to match the viewport height
+                rightColumn.style.height = `${viewportHeight}px`;
 
                 // Debugging: Log the applied height
                 console.log("Right column height set to:", rightColumn.style.height);
@@ -406,11 +396,8 @@ if ($userID) {
             // Set the height initially
             setRightColumnHeight();
 
-            // Update the height on window resize or content changes
+            // Update the height on window resize
             window.addEventListener("resize", setRightColumnHeight);
-
-            // Optional: If content is dynamically added to the left column, call this function after the update
-            // Example: After an AJAX call or user interaction
         });
 
         document.addEventListener("DOMContentLoaded", function() {
