@@ -249,7 +249,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
     </header>
     <main class="main-content">
         <!-- Profile Container -->
-        < class="profile-container">
+        <div class="profile-container">
             <div class="profile-header">
                 <!-- Profile Image -->
                 <img src="<?php echo htmlspecialchars($user["profilePicture"] ?? 'Images/Icons/profileIcon.svg'); ?>" alt="Profile" class="profile-image">
