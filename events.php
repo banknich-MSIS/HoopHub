@@ -294,6 +294,8 @@ if ($userID) {
         EventRegistration er ON e.eventID = er.eventID
     LEFT JOIN 
         User u ON er.userID = u.userID
+    ORDER BY
+        e.eventDate ASC, e.eventTime ASC
 ";
 
                     // Apply filters if any are selected
