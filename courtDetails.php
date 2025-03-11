@@ -88,7 +88,6 @@ $isLoggedIn = isset($_SESSION['user']['userID']);
 
 $defaultImage = 'Images/Courts/standardCourtImage.png';
 $courtImage = isset($court['profilePicture']) ? $court['profilePicture'] : $defaultImage;
-echo "Image path: " . $courtImage; // Debugging line
 
 mysqli_close($con);
 ?>
