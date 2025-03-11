@@ -1795,7 +1795,7 @@ input#event-search {
   border-radius: 8px;
 }
 
-.upcoming-events-list {
+.upcoming-event-card {
   background-color: var(--accent-color);
   padding: 1rem;
   border-radius: 8px;
