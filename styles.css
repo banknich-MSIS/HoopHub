@@ -92,6 +92,7 @@ footer {
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
+  z-index: 999;
   /* border: solid 2px green; TEST-BORDER */
 }
 
@@ -1716,6 +1717,7 @@ input#event-search::placeholder {
   padding: 2rem;
   overflow-y: auto;
   background-color: var(--background-color); /* Light Beige */
+  z-index: 998;
 }
 
 .event-card-page {
