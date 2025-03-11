@@ -380,6 +380,29 @@ if ($userID) {
     </footer>
     <script>
         document.addEventListener("DOMContentLoaded", function() {
+            const rightColumn = document.querySelector(".right-column-events");
+            const footer = document.querySelector("footer");
+
+            function setRightColumnHeight() {
+                // Get the distance from the top of the right column to the top of the footer
+                const rightColumnTop = rightColumn.getBoundingClientRect().top;
+                const footerTop = footer.getBoundingClientRect().top;
+
+                // Calculate the height for the right column
+                const height = footerTop - rightColumnTop;
+
+                // Set the height of the right column
+                rightColumn.style.height = `${height}px`;
+            }
+
+            // Set the height initially
+            setRightColumnHeight();
+
+            // Update the height on window resize (in case the footer position changes)
+            window.addEventListener("resize", setRightColumnHeight);
+        });
+
+        document.addEventListener("DOMContentLoaded", function() {
             const rsvpButtons = document.querySelectorAll(".rsvp-button-events-page");
 
             rsvpButtons.forEach(button => {

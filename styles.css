@@ -1796,7 +1796,6 @@ input#event-search {
 
 /* Right Column */
 .right-column-events {
-  height: 100vh; /* Full height */
   overflow-y: auto; /* Make the column scrollable */
   border-left: 1px solid #ccc; /* Optional: Add a border to separate columns */
   padding-left: 20px; /* Optional: Add padding */
