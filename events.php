@@ -383,12 +383,24 @@ if ($userID) {
             const leftColumn = document.querySelector(".left-column-events");
             const rightColumn = document.querySelector(".right-column-events");
 
+            // Debugging: Check if elements are found
+            if (!leftColumn || !rightColumn) {
+                console.error("Left or right column not found!");
+                return;
+            }
+
             function setRightColumnHeight() {
                 // Get the full height of the left column's content
                 const leftColumnHeight = leftColumn.scrollHeight;
 
+                // Debugging: Log the calculated height
+                console.log("Left column height:", leftColumnHeight);
+
                 // Set the height of the right column to match the left column's content height
                 rightColumn.style.height = `${leftColumnHeight}px`;
+
+                // Debugging: Log the applied height
+                console.log("Right column height set to:", rightColumn.style.height);
             }
 
             // Set the height initially

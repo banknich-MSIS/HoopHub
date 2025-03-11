@@ -1796,8 +1796,8 @@ input#event-search {
 /* Right Column */
 .right-column-events {
   overflow-y: auto; /* Make the column scrollable */
-  border-left: 1px solid #ccc; /* Optional: Add a border to separate columns */
-  padding-left: 20px; /* Optional: Add padding */
+  border-left: 1px solid var(--primary-color);
+  padding-left: 20px;
 }
 
 option {
