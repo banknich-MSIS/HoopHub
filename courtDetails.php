@@ -688,19 +688,19 @@ mysqli_close($con);
             });
 
             // Use the fetched latitude and longitude
-            var lat = <?php echo $court['latitude']; ?>;
+            /*var lat = <?php echo $court['latitude']; ?>;
             var lon = <?php echo $court['longitude']; ?>;
             L.marker([lat, lon], {
                 icon: customIcon
             }).addTo(map);
-            map.setView([lat, lon], 16);
+            map.setView([lat, lon], 16);*/
 
-            /*getCoordinates("< ?php echo htmlspecialchars($court['full_address']); ?>", function(lat, lon) {
+            getCoordinates("<?php echo htmlspecialchars($court['full_address']); ?>", function(lat, lon) {
                 L.marker([lat, lon], {
                     icon: customIcon
                 }).addTo(map);
                 map.setView([lat, lon], 16);
-            });*/
+            });
         });
 
 
