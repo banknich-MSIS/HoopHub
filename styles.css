@@ -1940,7 +1940,7 @@ input#event-search::placeholder {
 /*////////////////////////////////// COMMUNITY PAGE /////////////////////////////////////////*/
 /* Events Section */
 .events-section {
-  padding: 5%;
+  padding: 3%;
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -1948,7 +1948,7 @@ input#event-search::placeholder {
 
 .events-container {
   display: grid;
-  grid-template-columns: 1fr 2fr;
+  grid-template-columns: 1fr 1fr;
   gap: 20px;
   align-items: start;
 }
