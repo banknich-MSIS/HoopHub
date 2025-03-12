@@ -573,205 +573,155 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
 
             // ==================== Map Initialization and Markers ====================
             document.addEventListener("DOMContentLoaded", function() {
-                const map = L.map('map-event-popup');
+                /*** Initialize Map ***/
+                var map = L.map("map").setView([39.1658, -86.5260], 13);
 
-                // Add tile layer
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                    attribution: '© OpenStreetMap contributors'
-                }).addTo(map).on('tileerror', function(error) {
-                    console.error("Tile layer error:", error);
-                });
+                L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                }).addTo(map);
 
-                // Add custom icon
-                const customIcon = L.icon({
+                /*** Geocoding & Database Functions ***/
+                function getCoordinates(address, callback) {
+                    var url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}`;
+
+                    fetch(url)
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data && data[0]) {
+                                callback(data[0].lat, data[0].lon);
+                            } else {
+                                console.error(`No results found for address: ${address}`);
+                            }
+                        })
+                        .catch(error => console.error("Error fetching data from Nominatim:", error));
+                }
+
+                function saveCoordinates(courtID, lat, lon) {
+                    fetch("save_coordinates.php", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/x-www-form-urlencoded"
+                        },
+                        body: `courtID=${courtID}&latitude=${lat}&longitude=${lon}`
+                    });
+                }
+
+                /*** Custom Map Marker ***/
+                var customIcon = L.icon({
                     iconUrl: "Images/Icons/basketballPingIcon.svg",
                     iconSize: [32, 32],
                     iconAnchor: [16, 32],
                     popupAnchor: [0, -32]
                 });
 
-                // Fetch locations from PHP
-                const locations = <?php echo json_encode($locations); ?>;
-                console.log("Locations from PHP:", locations); // Debugging
+                /*** Load Court Data & Add Markers ***/
+                var courts = <?php echo json_encode($courts); ?>;
+                var markers = []; // Store all markers
 
-                // Function to add markers to the map
-                function addMarkers(locations) {
-                    const bounds = L.latLngBounds();
-                    locations.forEach(location => {
-                        if (location.latitude && location.longitude) {
-                            const marker = L.marker([location.latitude, location.longitude], {
-                                icon: customIcon
-                            }).addTo(map);
-                            marker.bindPopup(`<b>${location.name}</b><br>${location.full_address}`);
-                            bounds.extend([location.latitude, location.longitude]);
-                        } else {
-                            console.warn("Missing latitude/longitude for location:", location);
-                        }
-                    });
-
-                    if (locations.length > 0) {
-                        map.fitBounds(bounds); // Fit map to markers
-                    }
-                }
-
-                // Function to center the map on the user's location
-                function centerMapOnUserLocation() {
-                    if ("geolocation" in navigator) {
-                        navigator.geolocation.getCurrentPosition(
-                            (position) => {
-                                const userLat = position.coords.latitude;
-                                const userLng = position.coords.longitude;
-                                map.setView([userLat, userLng], 13); // Zoom level 13
-                                console.log("Centered on user location:", userLat, userLng);
-                            },
-                            (error) => {
-                                console.warn("Geolocation error:", error);
-                                fallbackToZipCode(); // Fallback to zip code or default view
+                function addMarker(lat, lon, court) {
+                    var marker = L.marker([lat, lon], {
+                            icon: customIcon
+                        })
+                        .addTo(map)
+                        .bindPopup(
+                            `<b>${court.name}</b><br>${court.full_address}<br>
+                    <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`, {
+                                className: "custom-popup"
                             }
                         );
-                    } else {
-                        console.warn("Geolocation is not supported by this browser.");
-                        fallbackToZipCode(); // Fallback to zip code or default view
-                    }
+                    markers.push({
+                        marker,
+                        court
+                    }); // Store marker with court data
                 }
 
-                // Function to fallback to zip code or default view
-                function fallbackToZipCode() {
-                    const zipCode = prompt("Please enter your zip code to center the map:");
-                    if (zipCode) {
-                        getCoordinatesFromZipCode(zipCode)
-                            .then(coords => {
-                                map.setView([coords.lat, coords.lng], 13); // Zoom level 13
-                                console.log("Centered on zip code:", zipCode, coords);
-                            })
-                            .catch(error => {
-                                console.error("Error fetching coordinates for zip code:", error);
-                                setDefaultView(); // Fallback to default view
-                            });
-                    } else {
-                        setDefaultView(); // Fallback to default view
-                    }
+                function updateMarkers(searchText) {
+                    // Clear all markers from the map
+                    markers.forEach(({
+                        marker
+                    }) => map.removeLayer(marker));
+
+                    // Filter courts based on search text
+                    var filteredCourts = courts.filter(court =>
+                        court.name.toLowerCase().includes(searchText.toLowerCase()) ||
+                        court.full_address.toLowerCase().includes(searchText.toLowerCase())
+                    );
+
+                    // Add filtered markers back to the map
+                    filteredCourts.forEach(court => addMarker(court.latitude, court.longitude, court));
                 }
 
-                // Function to get coordinates from a zip code
-                async function getCoordinatesFromZipCode(zipCode) {
-                    const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&postalcode=${zipCode}&country=US`);
-                    const data = await response.json();
-                    if (data.length > 0) {
-                        return {
-                            lat: parseFloat(data[0].lat),
-                            lng: parseFloat(data[0].lon)
-                        };
-                    } else {
-                        throw new Error("No coordinates found for the provided zip code.");
-                    }
-                }
-
-                // Function to set a default view (center of the US)
-                function setDefaultView() {
-                    map.setView([39.8283, -98.5795], 4); // Center of the US
-                    console.log("Using default view.");
-                }
-
-                // Add markers to the map
-                addMarkers(locations);
-
-                // Center the map on the user's location or fallback
-                centerMapOnUserLocation();
-            });
-            // ==================== Event Filtering by Location ====================
-            const eventFilterForm = document.getElementById('event-filter-form');
-            if (eventFilterForm) {
-                eventFilterForm.addEventListener('submit', async function(e) {
-                    e.preventDefault();
-                    const zipCode = document.getElementById('location-search').value;
-                    const radius = parseFloat(document.getElementById('radius').value);
-                    if (zipCode) await filterEventsByLocation(zipCode, radius);
+                // Handle Search
+                document.getElementById("searchBtn").addEventListener("click", function() {
+                    var searchText = document.getElementById("searchInput").value.trim();
+                    updateMarkers(searchText);
                 });
 
-                async function filterEventsByLocation(zipCode, radius) {
-                    try {
-                        const userLocation = await getCoordinates(zipCode);
-                        const eventCards = document.querySelectorAll('.event-card-page');
+                document.getElementById("searchInput").addEventListener("keyup", function(event) {
+                    if (event.key === "Enter") {
+                        updateMarkers(event.target.value.trim());
+                    }
+                });
+
+                // Initialize all markers at first
+                courts.forEach(function(court) {
+                    if (court.needs_geocoding) {
+                        getCoordinates(court.full_address, function(lat, lon) {
+                            saveCoordinates(court.courtID, lat, lon);
+                            addMarker(lat, lon, court);
+                        });
+                    } else {
+                        addMarker(court.latitude, court.longitude, court);
+                    }
+                });
+
+                // ==================== Event Search Functionality ====================
+                const eventSearch = document.getElementById("event-search");
+                const eventCards = document.querySelectorAll(".event-card-page");
+                if (eventSearch && eventCards) {
+                    eventSearch.addEventListener("input", function() {
+                        const searchTerm = eventSearch.value.toLowerCase();
                         eventCards.forEach(card => {
-                            const eventLat = parseFloat(card.dataset.lat);
-                            const eventLng = parseFloat(card.dataset.lng);
-                            const distance = haversineDistance(userLocation.lat, userLocation.lng, eventLat, eventLng);
-                            card.style.display = distance <= radius ? 'block' : 'none';
+                            card.style.display = card.textContent.toLowerCase().includes(searchTerm) ? "block" : "none";
                         });
-                    } catch (error) {
-                        alert(error.message);
+                    });
+                }
+
+                // ==================== Hamburger Menu Functionality ====================
+                const hamburger = document.querySelector(".hamburger");
+                const navLinks = document.getElementById("nav-links");
+                const overlay = document.getElementById("overlay");
+                const body = document.body;
+                const header = document.querySelector("header");
+
+                if (hamburger && navLinks && overlay && header) {
+                    function openNav() {
+                        navLinks.classList.add("active");
+                        overlay.style.display = "block";
+                        body.classList.add("nav-open");
+                        setOverlayTop(overlay, header);
                     }
-                }
 
-                function haversineDistance(lat1, lon1, lat2, lon2) {
-                    const toRadians = degrees => degrees * (Math.PI / 180);
-                    const R = 3958.8; // Earth radius in miles
-                    const dLat = toRadians(lat2 - lat1);
-                    const dLon = toRadians(lon2 - lon1);
-                    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-                        Math.cos(toRadians(lat1)) * Math.cos(toRadians(lat2)) *
-                        Math.sin(dLon / 2) * Math.sin(dLon / 2);
-                    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-                    return R * c;
-                }
+                    function closeNav() {
+                        navLinks.classList.remove("active");
+                        overlay.style.display = "none";
+                        body.classList.remove("nav-open");
+                    }
 
-                async function getCoordinates(zipCode) {
-                    return new Promise((resolve, reject) => {
-                        L.Control.Geocoder.nominatim().geocode(zipCode, results => {
-                            if (results.length > 0) resolve(results[0].center);
-                            else reject(new Error('Invalid zip code.'));
-                        });
+                    hamburger.addEventListener("click", event => {
+                        event.stopPropagation();
+                        navLinks.classList.contains("active") ? closeNav() : openNav();
                     });
-                }
-            }
 
-            // ==================== Event Search Functionality ====================
-            const eventSearch = document.getElementById("event-search");
-            const eventCards = document.querySelectorAll(".event-card-page");
-            if (eventSearch && eventCards) {
-                eventSearch.addEventListener("input", function() {
-                    const searchTerm = eventSearch.value.toLowerCase();
-                    eventCards.forEach(card => {
-                        card.style.display = card.textContent.toLowerCase().includes(searchTerm) ? "block" : "none";
+                    overlay.addEventListener("click", closeNav);
+                    document.addEventListener("click", event => {
+                        if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) closeNav();
                     });
-                });
-            }
 
-            // ==================== Hamburger Menu Functionality ====================
-            const hamburger = document.querySelector(".hamburger");
-            const navLinks = document.getElementById("nav-links");
-            const overlay = document.getElementById("overlay");
-            const body = document.body;
-            const header = document.querySelector("header");
-
-            if (hamburger && navLinks && overlay && header) {
-                function openNav() {
-                    navLinks.classList.add("active");
-                    overlay.style.display = "block";
-                    body.classList.add("nav-open");
                     setOverlayTop(overlay, header);
+                    window.addEventListener("resize", () => setOverlayTop(overlay, header));
                 }
-
-                function closeNav() {
-                    navLinks.classList.remove("active");
-                    overlay.style.display = "none";
-                    body.classList.remove("nav-open");
-                }
-
-                hamburger.addEventListener("click", event => {
-                    event.stopPropagation();
-                    navLinks.classList.contains("active") ? closeNav() : openNav();
-                });
-
-                overlay.addEventListener("click", closeNav);
-                document.addEventListener("click", event => {
-                    if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) closeNav();
-                });
-
-                setOverlayTop(overlay, header);
-                window.addEventListener("resize", () => setOverlayTop(overlay, header));
-            }
+            });
         });
     </script>
 </body>
