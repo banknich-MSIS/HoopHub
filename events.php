@@ -205,7 +205,7 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
                     <div id="location-results"></div>
                     <input type="hidden" id="location-id" name="location-id"> <!-- Hidden field to store selected location ID -->
 
-                    <div id="map-event-popup"></div style="height 300px; width: 100%;">
+                    <div id="map-event-popup"></div>
                 </div>
 
                 <button type="submit" class="full-width-button">Create Event</button>
@@ -526,55 +526,10 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
             }
 
             // ==================== Event Popup and Location Search ====================
-            const eventPopup = document.getElementById("event-popup");
-            const openPopupButton = document.getElementById("add-event-button");
-            const closePopupButton = document.querySelector(".close-popup");
-            const locationSearch = document.getElementById("location-search");
-            const locationResults = document.getElementById("location-results");
-            const cantFindLocationButton = document.getElementById("cant-find-location");
-
-            if (eventPopup && openPopupButton && closePopupButton) {
-                openPopupButton.addEventListener("click", () => (eventPopup.style.display = "block"));
-                closePopupButton.addEventListener("click", () => (eventPopup.style.display = "none"));
-            }
-
-            if (cantFindLocationButton) {
-                cantFindLocationButton.addEventListener("click", () => (window.location.href = "addCourt.php"));
-            }
-
-            if (locationSearch && locationResults) {
-                locationSearch.addEventListener("input", function() {
-                    const query = locationSearch.value.trim();
-                    if (query.length >= 2) fetchLocations(query);
-                    else locationResults.innerHTML = "";
-                });
-
-                function fetchLocations(query) {
-                    fetch(`searchLocations.php?query=${encodeURIComponent(query)}`)
-                        .then(response => response.json())
-                        .then(data => {
-                            locationResults.innerHTML = "";
-                            data.forEach(location => {
-                                const locationItem = document.createElement("div");
-                                locationItem.className = "location-item";
-                                locationItem.textContent = `${location.street}, ${location.city}, ${location.state} ${location.zip}`;
-                                locationItem.addEventListener("click", () => {
-                                    locationSearch.value = `${location.street}, ${location.city}, ${location.state} ${location.zip}`;
-                                    document.getElementById("location-id").value = location.locationID;
-                                    locationResults.innerHTML = "";
-                                });
-                                locationResults.appendChild(locationItem);
-                            });
-                        })
-                        .catch(error => console.error("Error fetching locations:", error));
-                }
-            }
-
-            // ==================== Map Initialization and Markers ====================
             document.addEventListener("DOMContentLoaded", function() {
                 console.log("Initializing map...");
 
-                const map = L.map('map-event-popup');
+                const map = L.map('map');
                 console.log("Map initialized:", map);
 
                 // Add tile layer
@@ -702,54 +657,6 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
                             centerMapOnUserLocation();
                         });
                         */
-
-            // ==================== Event Filtering by Location ====================
-            const eventFilterForm = document.getElementById('event-filter-form');
-            if (eventFilterForm) {
-                eventFilterForm.addEventListener('submit', async function(e) {
-                    e.preventDefault();
-                    const zipCode = document.getElementById('location-search').value;
-                    const radius = parseFloat(document.getElementById('radius').value);
-                    if (zipCode) await filterEventsByLocation(zipCode, radius);
-                });
-
-                async function filterEventsByLocation(zipCode, radius) {
-                    try {
-                        const userLocation = await getCoordinates(zipCode);
-                        const eventCards = document.querySelectorAll('.event-card-page');
-                        eventCards.forEach(card => {
-                            const eventLat = parseFloat(card.dataset.lat);
-                            const eventLng = parseFloat(card.dataset.lng);
-                            const distance = haversineDistance(userLocation.lat, userLocation.lng, eventLat, eventLng);
-                            card.style.display = distance <= radius ? 'block' : 'none';
-                        });
-                    } catch (error) {
-                        alert(error.message);
-                    }
-                }
-
-                function haversineDistance(lat1, lon1, lat2, lon2) {
-                    const toRadians = degrees => degrees * (Math.PI / 180);
-                    const R = 3958.8; // Earth radius in miles
-                    const dLat = toRadians(lat2 - lat1);
-                    const dLon = toRadians(lon2 - lon1);
-                    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-                        Math.cos(toRadians(lat1)) * Math.cos(toRadians(lat2)) *
-                        Math.sin(dLon / 2) * Math.sin(dLon / 2);
-                    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-                    return R * c;
-                }
-
-                async function getCoordinates(zipCode) {
-                    return new Promise((resolve, reject) => {
-                        L.Control.Geocoder.nominatim().geocode(zipCode, results => {
-                            if (results.length > 0) resolve(results[0].center);
-                            else reject(new Error('Invalid zip code.'));
-                        });
-                    });
-                }
-            }
-
             // ==================== Event Search Functionality ====================
             const eventSearch = document.getElementById("event-search");
             const eventCards = document.querySelectorAll(".event-card-page");
