@@ -24,6 +24,11 @@
 
 /*////////////////////////////////// GENERAL STYLES /////////////////////////////////////////*/
 
+nav ul li a:hover {
+  color: var(--primary-color);
+  transform: scale(1.1);
+}
+
 .success {
   text-align: center;
   color: green;
