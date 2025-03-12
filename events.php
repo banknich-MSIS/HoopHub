@@ -160,33 +160,37 @@ if ($userID) {
             <span class="close-popup">&times;</span>
             <h2>Create Event</h2>
             <form id="event-form" action="addEvent.php" method="POST">
-                <label for="event-name">Event Name:</label>
-                <input type="text" id="event-name" name="event-name" required>
+                <div class="left-column">
+                    <label for="event-name">Event Name:</label>
+                    <input type="text" id="event-name" name="event-name" required>
 
-                <label for="event-date">Event Date:</label>
-                <input type="date" id="event-date" name="event-date" required>
+                    <label for="event-date">Event Date:</label>
+                    <input type="date" id="event-date" name="event-date" required>
 
-                <label for="event-time">Event Time:</label>
-                <input type="time" id="event-time" name="event-time" required>
+                    <label for="event-time">Event Time:</label>
+                    <input type="time" id="event-time" name="event-time" required>
 
-                <label for="event-type">Event Type:</label>
-                <select id="event-type-popup" name="event-type" required>
-                    <option value="Game">Game</option>
-                    <option value="Practice">Practice</option>
-                    <option value="Tournament">Tournament</option>
-                </select>
+                    <label for="event-type">Event Type:</label>
+                    <select id="event-type-popup" name="event-type" required>
+                        <option value="Game">Game</option>
+                        <option value="Practice">Practice</option>
+                        <option value="Tournament">Tournament</option>
+                    </select>
 
-                <label for="event-description">Event Description:</label>
-                <textarea id="event-description" name="event-description" rows="4"></textarea>
+                    <label for="event-description">Event Description:</label>
+                    <textarea id="event-description" name="event-description" rows="4"></textarea>
+                </div>
 
-                <label for="location-search">Location:</label>
-                <input type="text" id="location-search" name="location-search" placeholder="Search for a location..." required>
-                <div id="location-results"></div>
-                <input type="hidden" id="location-id" name="location-id"> <!-- Hidden field to store selected location ID -->
+                <div class="right-column">
+                    <label for="location-search">Location:</label>
+                    <input type="text" id="location-search" name="location-search" placeholder="Search for a location..." required>
+                    <div id="location-results"></div>
+                    <input type="hidden" id="location-id" name="location-id"> <!-- Hidden field to store selected location ID -->
 
-                <button type="button" id="cant-find-location">Can't find location? Add a new one</button>
+                    <div id="map" style="height: 300px; width: 100%; border-radius: 10px; border: 2px solid #AA3509;"></div>
+                </div>
 
-                <button type="submit">Create Event</button>
+                <button type="submit" class="full-width-button">Create Event</button>
             </form>
         </div>
     </div>
