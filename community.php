@@ -74,6 +74,74 @@ $userID = $_SESSION['userID'] ?? null;
         </nav>
     </header>
     <main class="main-content">
+
+        <!-- ////////////////////////////// LOGIN AND SIGN UP CODE ///////////////////////////////// -->
+        <!-- Login Popup -->
+        <div id="loginPopup" class="popup">
+            <div class="popup-content">
+                <span class="close" onclick="closeLoginPopup();">&times;</span>
+                <h2 class="popup-header">Login Required</h2>
+                <form id="loginForm">
+                    <label for="email" class="popup-label">Email:</label>
+                    <input type="email" id="email" name="email" required class="popup-input">
+
+                    <label for="password" class="popup-label">Password:</label>
+                    <input type="password" id="password" name="password" required class="popup-input">
+
+                    <button type="submit" class="popup-button" style="margin-top: 45px;">Login</button>
+                </form>
+
+                <div class="separator">
+                    <span>Don't have an account?</span>
+                </div>
+                <!-- New Section: Sign Up Prompt -->
+                <div class="signup-prompt">
+                    <button onclick="openSignupPopup();" class="popup-button">Sign Up</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Signup Popup -->
+        <div id="signupPopup" class="popup">
+            <div class="popup-content">
+                <span class="close" onclick="closeSignupPopup();">&times;</span>
+                <h2 class="popup-header">Sign Up</h2>
+                <form id="signupForm">
+                    <label for="firstName" class="popup-label">First Name:</label>
+                    <input type="text" id="firstName" name="firstName" required class="popup-input">
+
+                    <label for="lastName" class="popup-label">Last Name:</label>
+                    <input type="text" id="lastName" name="lastName" required class="popup-input">
+
+                    <label for="email" class="popup-label">Email:</label>
+                    <input type="email" id="email" name="email" required class="popup-input">
+
+                    <label for="password" class="popup-label">Password:</label>
+                    <input type="password" id="password" name="password" required class="popup-input">
+
+                    <label for="phoneNumber" class="popup-label">Phone Number:</label>
+                    <input type="text" id="phoneNumber" name="phoneNumber" class="popup-input">
+
+                    <label for="dateOfBirth" class="popup-label">Date of Birth:</label>
+                    <input type="date" id="dateOfBirth" name="dateOfBirth" class="popup-input">
+
+                    <button type="submit" class="popup-button">Sign Up</button>
+                </form>
+
+                <div class="separator">
+                    <span>Already have an account?</span>
+                </div>
+                <div class="login-prompt">
+                    <button onclick="openLoginPopup();" class="popup-button">Login</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ///////////////////////////////////////////////////////////////////////////////////// -->
+
+
+
+
         <!-- Events Near You Section -->
         <section class="events-section">
             <h1>Events Near You</h1>
@@ -361,7 +429,200 @@ $userID = $_SESSION['userID'] ?? null;
             <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
         </div>
     </footer>
+
+    <div class="overlay" id="popup-overlay"></div>
+
     <script>
+        /* ////////////////////////////// OVERLAY CODE, LOGIN ADN SIGN UP POPUP CODE, ///////////////////////////////// */
+
+        // Function to show the overlay
+        function overlayLoginSignupVisible() {
+            const popupOverlay = document.getElementById("popup-overlay");
+            const body = document.body;
+            popupOverlay.style.display = "block"; // Show overlay
+            body.classList.add("nav-open"); // Prevent scrolling
+        }
+
+        // Function to hide the overlay
+        function overlayLoginSignupHidden() {
+            const popupOverlay = document.getElementById("popup-overlay");
+            const body = document.body;
+            popupOverlay.style.display = "none"; // Hide overlay
+            body.classList.remove("nav-open"); // Allow scrolling
+        }
+
+        // Function to open the login popup
+        function openLoginPopup() {
+            document.getElementById("loginPopup").style.display = "block";
+            document.getElementById("signupPopup").style.display = "none"; // Hide signup popup
+            overlayLoginSignupVisible(); // Show overlay
+        }
+
+        // Function to close the login popup
+        function closeLoginPopup() {
+            document.getElementById("loginPopup").style.display = "none";
+            overlayLoginSignupHidden(); // Hide overlay
+        }
+
+        // Function to open the signup popup
+        function openSignupPopup() {
+            document.getElementById("signupPopup").style.display = "block";
+            document.getElementById("loginPopup").style.display = "none"; // Hide login popup
+            overlayLoginSignupVisible(); // Keep overlay visible
+        }
+
+        // Function to close the signup popup
+        function closeSignupPopup() {
+            document.getElementById("signupPopup").style.display = "none";
+            overlayLoginSignupHidden(); // Hide overlay
+        }
+
+        // Add event listener to the overlay to close popups when clicking outside
+        document.addEventListener("DOMContentLoaded", function() {
+            const popupOverlay = document.getElementById("popup-overlay");
+            const loginPopup = document.getElementById("loginPopup");
+            const signupPopup = document.getElementById("signupPopup");
+
+            // Close login popup when clicking outside
+            popupOverlay.addEventListener("click", function(event) {
+                if (!loginPopup.contains(event.target) && !signupPopup.contains(event.target)) {
+                    closeLoginPopup();
+                    closeSignupPopup();
+                }
+            });
+        });
+
+        // Update the "Sign Up" button in the login popup
+        document.querySelector("#loginPopup .signup-prompt button").addEventListener("click", function() {
+            openSignupPopup(); // Open signup popup and keep overlay visible
+        });
+
+        /* ////////////////////////////// PROCESSING CODE FOR FORMS, LOGIN REQUIRED,  ///////////////////////////////// */
+
+        // Login Form Submission
+        document.getElementById("loginForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let formData = new FormData(this);
+
+            fetch("login.php", {
+                    method: "POST",
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert(data.message)
+                        setTimeout(() => {
+                            closeLoginPopup();
+                            overlayLoginSignupHidden();
+                            location.reload();
+                        }, 1000);
+                    } else {
+                        alert(data.message)
+                    }
+                })
+                .catch(error => console.error("Error:", error));
+
+        });
+
+        // Signup Form Submission
+        document.getElementById("signupForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let formData = new FormData(this);
+
+            fetch("signUp.php", {
+                    method: "POST",
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert(data.message)
+                        setTimeout(() => {
+                            closeSignupPopup();
+                            overlayLoginSignupHidden();
+                            openLoginPopup();
+                        }, 1000);
+                    } else {
+                        alert(data.message)
+                    }
+                })
+                .catch(error => console.error("Error:", error));
+        });
+
+        // Function to check if the user is logged in
+        function requireLogin(callback) {
+            // Check if the user is logged in (e.g., by checking a session variable or token)
+            const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
+
+            if (isLoggedIn) {
+                // If logged in, execute the callback
+                callback();
+            } else {
+                // If not logged in, show a login popup or redirect to the login page
+                openLoginPopup(); // Assuming you have a function to open the login popup
+            }
+        }
+
+
+
+        /*  /////////////////////////    Handle RSVP carousel   ///////////////////   */
+
+        const rsvpButtons = document.querySelectorAll(".rsvp-button-events-page");
+        console.log("RSVP Buttons:", rsvpButtons); // Debugging
+
+        rsvpButtons.forEach((button) => {
+            button.addEventListener("click", function() {
+                const eventID = this.getAttribute("data-event-id");
+                const userID = <?php echo $userID ? $userID : 'null'; ?>;
+                console.log("RSVP Button Clicked - Event ID:", eventID, "User ID:", userID); // Debugging
+
+                // Check if the user is logged in
+                if (!userID) {
+                    console.log("User not logged in. Opening login popup..."); // Debugging
+                    requireLogin(() => {
+                        console.log("User logged in. Retrying RSVP..."); // Debugging
+                        rsvpForEvent(eventID);
+                    });
+                } else {
+                    console.log("User logged in. Proceeding with RSVP..."); // Debugging
+                    rsvpForEvent(eventID);
+                }
+            });
+        });
+
+        // Function to handle RSVP for an event
+        function rsvpForEvent(eventID) {
+            const userID = <?php echo $userID ? $userID : 'null'; ?>;
+
+            fetch("registerForEvent.php", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        eventID,
+                        userID,
+                    }),
+                })
+                .then((response) => response.json())
+                .then((data) => {
+                    if (data.success) {
+                        alert("You have successfully RSVP'd for this event!");
+                        location.reload();
+                    } else {
+                        alert("Error: " + data.message);
+                    }
+                })
+                .catch((error) => console.error("Error:", error));
+        }
+
+
+
+
+
         document.addEventListener("DOMContentLoaded", function() {
             const filterForm = document.getElementById("filterForm");
 
