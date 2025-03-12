@@ -2180,6 +2180,7 @@ input#event-search::placeholder {
 
 .events-calendar {
   margin: auto;
+  width: 100%;
 }
 
 .event-details p {
