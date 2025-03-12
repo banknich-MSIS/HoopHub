@@ -265,7 +265,7 @@ while ($row = mysqli_fetch_assoc($result)) {
         <!-- Login Popup -->
         <div id="loginPopup" class="popup">
             <div class="popup-content">
-                <span class="close" onclick="closeLoginPopup();">&times;</span>
+                <span class="close">&times;</span>
                 <h2 class="popup-header">Login Required</h2>
                 <form id="loginForm">
                     <label for="email" class="popup-label">Email:</label>
@@ -290,7 +290,7 @@ while ($row = mysqli_fetch_assoc($result)) {
         <!-- Signup Popup -->
         <div id="signupPopup" class="popup">
             <div class="popup-content">
-                <span class="close" onclick="closeSignupPopup();">&times;</span>
+                <span class="close">&times;</span>
                 <h2 class="popup-header">Sign Up</h2>
                 <form id="signupForm">
                     <label for="firstName" class="popup-label">First Name:</label>
