@@ -695,12 +695,12 @@ mysqli_close($con);
             }).addTo(map);
             map.setView([lat, lon], 16);
 
-            getCoordinates("<?php echo htmlspecialchars($court['full_address']); ?>", function(lat, lon) {
+            /*getCoordinates("< ?php echo htmlspecialchars($court['full_address']); ?>", function(lat, lon) {
                 L.marker([lat, lon], {
                     icon: customIcon
                 }).addTo(map);
                 map.setView([lat, lon], 16);
-            });
+            });*/
         });
 
 
