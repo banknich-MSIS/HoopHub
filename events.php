@@ -93,6 +93,24 @@ if ($userID) {
 } else {
     $upcomingEvents = []; // No events if user is not logged in
 }
+
+// Fetch locations from the database
+$locationsQuery = "
+    SELECT 
+        c.courtID, 
+        c.name, 
+        CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address, 
+        c.latitude, 
+        c.longitude
+    FROM 
+        Court c
+    JOIN 
+        Address a ON c.addressID = a.addressID
+    WHERE 
+        a.addressType = 'Court';
+";
+$locationsResult = mysqli_query($con, $locationsQuery);
+$locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -632,6 +650,14 @@ if ($userID) {
             }).addTo(map);
 
             const geocoder = L.Control.Geocoder.nominatim();
+            const locations = <?php echo json_encode($locations); ?>;
+
+            locations.forEach(location => {
+                if (location.latitude && location.longitude) {
+                    const marker = L.marker([location.latitude, location.longitude]).addTo(map);
+                    marker.bindPopup(`<b>${location.name}</b><br>${location.full_address}`);
+                }
+            });
 
             async function getCoordinates(zipCode) {
                 return new Promise((resolve, reject) => {
@@ -644,6 +670,38 @@ if ($userID) {
                         }
                     });
                 });
+            }
+
+            const locationSearch = document.getElementById("location-search");
+            const locationResults = document.getElementById("location-results");
+
+            locationSearch.addEventListener("input", function() {
+                const query = locationSearch.value.trim();
+                if (query.length >= 2) {
+                    fetchLocations(query);
+                } else {
+                    locationResults.innerHTML = ""; // Clear results if the query is too short
+                }
+            });
+
+            function fetchLocations(query) {
+                fetch(`searchLocations.php?query=${encodeURIComponent(query)}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        locationResults.innerHTML = ""; // Clear previous results
+                        data.forEach(location => {
+                            const locationItem = document.createElement("div");
+                            locationItem.className = "location-item";
+                            locationItem.textContent = `${location.street}, ${location.city}, ${location.state} ${location.zip}`;
+                            locationItem.addEventListener("click", function() {
+                                locationSearch.value = `${location.street}, ${location.city}, ${location.state} ${location.zip}`;
+                                document.getElementById("location-id").value = location.locationID; // Store locationID
+                                locationResults.innerHTML = ""; // Clear results after selection
+                            });
+                            locationResults.appendChild(locationItem);
+                        });
+                    })
+                    .catch(error => console.error("Error fetching locations:", error));
             }
 
             function haversineDistance(lat1, lon1, lat2, lon2) {
