@@ -119,14 +119,14 @@ $userID = $_SESSION['userID'] ?? null;
 
                         // Fetch events for the calendar with filters
                         $calendarEventsQuery = "
-                            SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
-                            CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
-                            c.latitude, c.longitude, e.eventType
-                            FROM Event e
-                            JOIN Location l ON e.locationID = l.locationID
-                            JOIN Court c ON l.addressID = c.addressID
-                            JOIN Address a ON c.addressID = a.addressID
-                            WHERE 1=1
+                        SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
+                               CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
+                               c.latitude, c.longitude, e.eventType
+                        FROM Event e
+                        JOIN Location l ON e.locationID = l.locationID
+                        JOIN Court c ON l.addressID = c.addressID
+                        JOIN Address a ON c.addressID = a.addressID
+                        WHERE 1=1
                         ";
 
                         if (!empty($eventType)) {
@@ -139,6 +139,7 @@ $userID = $_SESSION['userID'] ?? null;
                         $calendarEventsQuery .= " ORDER BY e.eventDate ASC;";
 
                         $stmt = $con->prepare($calendarEventsQuery);
+
                         if (!empty($eventType) && !empty($zipCode)) {
                             $stmt->bind_param("ss", $eventType, $zipCode);
                         } elseif (!empty($eventType)) {
@@ -146,16 +147,31 @@ $userID = $_SESSION['userID'] ?? null;
                         } elseif (!empty($zipCode)) {
                             $stmt->bind_param("s", $zipCode);
                         }
+
                         $stmt->execute();
                         $calendarEventsResult = $stmt->get_result();
                         $calendarEvents = $calendarEventsResult->fetch_all(MYSQLI_ASSOC);
 
-                        // Fetch only 4 events for the carousel with the same filters
-                        $carouselEventsQuery = str_replace(
-                            "ORDER BY e.eventDate ASC",
-                            "WHERE e.eventDate >= CURDATE() ORDER BY e.eventDate ASC LIMIT 4",
-                            $calendarEventsQuery
-                        );
+                        // New query specifically for the carousel
+                        $carouselEventsQuery = "
+                        SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
+                               CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
+                               c.latitude, c.longitude, e.eventType
+                        FROM Event e
+                        JOIN Location l ON e.locationID = l.locationID
+                        JOIN Court c ON l.addressID = c.addressID
+                        JOIN Address a ON c.addressID = a.addressID
+                        WHERE e.eventDate >= CURDATE()
+                        ";
+
+                        if (!empty($eventType)) {
+                            $carouselEventsQuery .= " AND e.eventType = ?";
+                        }
+                        if (!empty($zipCode)) {
+                            $carouselEventsQuery .= " AND a.zip = ?";
+                        }
+
+                        $carouselEventsQuery .= " ORDER BY e.eventDate ASC LIMIT 4;";
 
                         $stmt = $con->prepare($carouselEventsQuery);
 
@@ -171,7 +187,6 @@ $userID = $_SESSION['userID'] ?? null;
                         $carouselEventsResult = $stmt->get_result();
                         $carouselEvents = $carouselEventsResult->fetch_all(MYSQLI_ASSOC);
                         ?>
-
                         <?php
                         foreach ($carouselEvents as $event):
                             $eventDate = date("F j, Y", strtotime($event['eventDate']));
