@@ -541,29 +541,22 @@ mysqli_close($con);
                     method: 'POST',
                     body: formData
                 })
-                .then(response => response.text()) // Get raw response first
-                .then(text => {
-                    console.log("Raw Response:", text); // Log raw response for debugging
-                    return JSON.parse(text); // Try parsing JSON
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Network response was not ok");
+                    }
+                    return response.text();
                 })
                 .then(data => {
-                    console.log("Parsed Response:", data); // Debugging
-
-                    // Show appropriate alert based on success or failure
-                    if (data.success) {
-                        alert(data.message); // Show success message
-                        location.reload(); // Reload to update UI
-                    } else {
-                        alert("Error: " + data.message); // Show error message
-                    }
+                    console.log("Response:", data); // Debugging
+                    alert(data); // Show success or error message
+                    location.reload(); // Reload the page to update the UI
                 })
                 .catch(error => {
                     console.error('Error:', error);
                     alert("An error occurred. Please try again.");
                 });
         }
-
-
 
         // Function to handle "Add Review" button click
         function handleAddReviewClick(courtID) {
