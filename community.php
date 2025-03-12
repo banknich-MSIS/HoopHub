@@ -212,7 +212,6 @@ $zipCode = $_GET['zipCode'] ?? '';
                                 <?php echo $userID ? 'RSVP' : 'Log In to RSVP'; ?>
                             </button>
                         </div>
-                    <?php endforeach; ?>
                 </div>
                 <div class="trainers-img-column">
                     <img src="Images/trainingPhotoCommunityPageCropped.png" alt="Training Photo">
@@ -321,6 +320,7 @@ $zipCode = $_GET['zipCode'] ?? '';
         </div>
     </footer>
     <script>
+        /*
         document.addEventListener("DOMContentLoaded", function() {
             const rsvpButtons = document.querySelectorAll(".rsvp-button-events-page");
 
@@ -358,6 +358,7 @@ $zipCode = $_GET['zipCode'] ?? '';
                 });
             });
         });
+        */
 
         document.addEventListener("DOMContentLoaded", function() {
             const filterForm = document.getElementById("filterForm");
