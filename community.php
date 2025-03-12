@@ -581,6 +581,7 @@ $userID = $_SESSION['userID'] ?? null;
                 // Check if the user is logged in
                 if (!userID) {
                     console.log("User not logged in. Opening login popup..."); // Debugging
+                    console.log("User ID = ".$_SESSION['user']['userID']);
                     requireLogin(() => {
                         console.log("User logged in. Retrying RSVP..."); // Debugging
                         rsvpForEvent(eventID);
