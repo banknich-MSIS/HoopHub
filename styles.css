@@ -2252,13 +2252,11 @@ textarea#event-description {
   width: 50%;
   margin: 15px auto;
   font-size: 1.5vw;
-  transition: transform 0.3s ease;
 }
 
 .carousel-rsvp-button:hover {
   background-color: var(--secondary-color);
   color: var(--text-primary);
-  transform: scale(1.1);
   border: 1px solid var(--accent-color);
 }
 
@@ -2440,13 +2438,11 @@ button.trainer-rsvp-button {
   color: var(--text-light);
   border-radius: 8px;
   font-weight: bold;
-  transition: transform 0.3s ease;
 }
 
 button.trainer-rsvp-button:hover {
   background-color: var(--secondary-color);
   color: var(--text-primary);
-  transform: scale(1.1);
   border: 1px solid var(--accent-color);
 }
 
@@ -2569,13 +2565,11 @@ button.trainer-rsvp-button:hover {
   border-radius: 8px;
   font-weight: bold;
   font-size: 1.5vw; /* Responsive font size */
-  transition: transform 0.3s ease;
 }
 
 .see-more-button:hover {
   background-color: var(--secondary-color);
   color: var(--text-primary);
-  transform: scale(1.1);
   border: 1px solid var(--accent-color);
 }
 /*////////////////////////////////// GAME INVITE PAGE /////////////////////////////////////////*/
