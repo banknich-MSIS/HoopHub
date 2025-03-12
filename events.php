@@ -402,55 +402,53 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
     </footer>
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-            const rightColumn = document.querySelector(".right-column-events");
-
-            function setRightColumnHeight() {
-                // Get the viewport height
-                const viewportHeight = window.innerHeight;
-
-                // Set the height of the right column to match the viewport height
-                rightColumn.style.height = `${viewportHeight}px`;
-
-                // Debugging: Log the applied height
-                console.log("Right column height set to:", rightColumn.style.height);
+            // ==================== General Utility Functions ====================
+            function setElementHeight(element, height) {
+                element.style.height = `${height}px`;
+                console.log(`${element.className} height set to: ${height}px`);
             }
 
-            // Set the height initially
-            setRightColumnHeight();
+            function setOverlayTop(overlay, header) {
+                overlay.style.top = `${header.offsetHeight}px`;
+            }
 
-            // Update the height on window resize
-            window.addEventListener("resize", setRightColumnHeight);
-        });
+            // ==================== Right Column Height Adjustment ====================
+            const rightColumn = document.querySelector(".right-column-events");
+            if (rightColumn) {
+                function updateRightColumnHeight() {
+                    setElementHeight(rightColumn, window.innerHeight);
+                }
+                updateRightColumnHeight();
+                window.addEventListener("resize", updateRightColumnHeight);
+            }
 
-        document.addEventListener("DOMContentLoaded", function() {
+            // ==================== RSVP Button Functionality ====================
             const rsvpButtons = document.querySelectorAll(".rsvp-button-events-page");
-
             rsvpButtons.forEach(button => {
                 button.addEventListener("click", function() {
                     const eventID = this.getAttribute("data-event-id");
-                    const userID = <?php echo $userID ? $userID : 'null'; ?>; // Get the signed-in user's ID from PHP
+                    const userID = <?php echo $userID ? $userID : 'null'; ?>;
 
                     if (!userID) {
                         alert("Please log in to RSVP for events.");
                         return;
                     }
 
-                    // Send an AJAX request to register the user for the event
                     fetch("registerForEvent.php", {
                             method: "POST",
                             headers: {
                                 "Content-Type": "application/json"
                             },
                             body: JSON.stringify({
-                                eventID: eventID,
-                                userID: userID
+                                eventID,
+                                userID
                             })
                         })
                         .then(response => response.json())
                         .then(data => {
                             if (data.success) {
                                 alert("You have successfully RSVP'd for this event!");
-                                location.reload(); // Refresh the page to update the event list
+                                location.reload();
                             } else {
                                 alert("Error: " + data.message);
                             }
@@ -458,93 +456,76 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
                         .catch(error => console.error("Error:", error));
                 });
             });
-        });
 
-        document.addEventListener("DOMContentLoaded", function() {
-            // Fetch events from PHP for the calendar
-            var calendarEvents = <?php echo $userID ? json_encode($calendarEvents) : '[]'; ?>;
+            // ==================== FullCalendar Initialization ====================
+            const calendarEvents = <?php echo $userID ? json_encode($calendarEvents) : '[]'; ?>;
+            const formattedEvents = calendarEvents.map(event => ({
+                title: event.eventName,
+                start: event.eventDate + 'T' + event.eventTime,
+                extendedProps: {
+                    description: event.courtName + ' - ' + event.fullAddress,
+                    url: '#',
+                    eventType: event.eventType
+                },
+                className: 'fc-event-' + event.eventType.toLowerCase()
+            }));
 
-            // Format events for FullCalendar
-            var formattedEvents = calendarEvents.map(function(event) {
-                return {
-                    title: event.eventName,
-                    start: event.eventDate + 'T' + event.eventTime, // Combine date and time
-                    extendedProps: {
-                        description: event.courtName + ' - ' + event.fullAddress,
-                        url: '#', // Redirect to event page (replace with actual URL later)
-                        eventType: event.eventType // Add event type
+            const calendarEl = document.getElementById('calendar-events');
+            if (calendarEl) {
+                const calendar = new FullCalendar.Calendar(calendarEl, {
+                    initialView: 'dayGridMonth',
+                    headerToolbar: {
+                        left: 'prev,next today',
+                        center: 'title',
+                        right: 'dayGridMonth,timeGridWeek'
                     },
-                    className: 'fc-event-' + event.eventType.toLowerCase() // Add class for event type
-                };
-            });
+                    events: formattedEvents,
+                    views: {
+                        timeGridWeek: {
+                            allDaySlot: false
+                        }
+                    },
+                    eventClick: info => (window.location.href = info.event.extendedProps.url),
+                    eventMouseEnter: info => {
+                        const tooltip = document.createElement('div');
+                        tooltip.className = 'event-tooltip';
+                        tooltip.innerHTML = `<strong>${info.event.title}</strong><br>${info.event.extendedProps.description}`;
+                        document.body.appendChild(tooltip);
 
-            // Initialize FullCalendar
-            var calendarEl = document.getElementById('calendar-events');
-            var calendar = new FullCalendar.Calendar(calendarEl, {
-                initialView: 'dayGridMonth',
-                headerToolbar: {
-                    left: 'prev,next today',
-                    center: 'title',
-                    right: 'dayGridMonth,timeGridWeek'
-                },
-                events: formattedEvents,
-                views: {
-                    timeGridWeek: {
-                        allDaySlot: false
+                        const rect = info.el.getBoundingClientRect();
+                        tooltip.style.position = 'absolute';
+                        tooltip.style.top = `${rect.top + window.scrollY - tooltip.offsetHeight - 10}px`;
+                        tooltip.style.left = `${rect.left + window.scrollX}px`;
+
+                        info.el.addEventListener('mouseleave', () => tooltip.remove());
                     }
-                },
-                eventClick: function(info) {
-                    window.location.href = info.event.extendedProps.url;
-                },
-                eventMouseEnter: function(info) {
-                    var tooltip = document.createElement('div');
-                    tooltip.className = 'event-tooltip';
-                    tooltip.innerHTML = `<strong>${info.event.title}</strong><br>${info.event.extendedProps.description}`;
-                    document.body.appendChild(tooltip);
+                });
+                calendar.render();
+            }
 
-                    var rect = info.el.getBoundingClientRect();
-                    tooltip.style.position = 'absolute';
-                    tooltip.style.top = rect.top + window.scrollY - tooltip.offsetHeight - 10 + 'px';
-                    tooltip.style.left = rect.left + window.scrollX + 'px';
-
-                    info.el.addEventListener('mouseleave', function() {
-                        tooltip.remove();
-                    });
-                }
-            });
-
-            calendar.render();
-        });
-
-        document.addEventListener('DOMContentLoaded', function() {
+            // ==================== Load More Events ====================
             const loadMoreButton = document.getElementById('load-more-button');
-
             if (loadMoreButton) {
                 loadMoreButton.addEventListener('click', function() {
-                    const nextPage = this.getAttribute('data-page'); // Get the next page number
-                    const eventType = new URLSearchParams(window.location.search).get('event-type'); // Get the event type filter
+                    const nextPage = this.getAttribute('data-page');
+                    const eventType = new URLSearchParams(window.location.search).get('event-type');
 
-                    // Fetch the next set of events
                     fetch(`loadMoreEvents.php?page=${nextPage}&event-type=${eventType}`)
                         .then(response => response.text())
                         .then(data => {
-                            // Append the new events to the events container
                             document.querySelector('.events-display').insertAdjacentHTML('beforeend', data);
-
-                            // Update the "Load More" button
                             const newLoadMoreButton = document.querySelector('#load-more-button');
                             if (newLoadMoreButton) {
                                 newLoadMoreButton.setAttribute('data-page', parseInt(nextPage) + 1);
                             } else {
-                                loadMoreButton.remove(); // Remove the button if there are no more events
+                                loadMoreButton.remove();
                             }
                         })
                         .catch(error => console.error('Error loading more events:', error));
                 });
             }
-        });
 
-        document.addEventListener("DOMContentLoaded", function() {
+            // ==================== Event Popup and Location Search ====================
             const eventPopup = document.getElementById("event-popup");
             const openPopupButton = document.getElementById("add-event-button");
             const closePopupButton = document.querySelector(".close-popup");
@@ -552,283 +533,159 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
             const locationResults = document.getElementById("location-results");
             const cantFindLocationButton = document.getElementById("cant-find-location");
 
-            // Open the popup
-            openPopupButton.addEventListener("click", function() {
-                eventPopup.style.display = "block";
-            });
+            if (eventPopup && openPopupButton && closePopupButton) {
+                openPopupButton.addEventListener("click", () => (eventPopup.style.display = "block"));
+                closePopupButton.addEventListener("click", () => (eventPopup.style.display = "none"));
+            }
 
-            // Close the popup
-            closePopupButton.addEventListener("click", function() {
-                eventPopup.style.display = "none";
-            });
+            if (cantFindLocationButton) {
+                cantFindLocationButton.addEventListener("click", () => (window.location.href = "addCourt.php"));
+            }
 
-            // Redirect to addCourt.php if the user can't find a location
-            cantFindLocationButton.addEventListener("click", function() {
-                window.location.href = "addCourt.php";
-            });
+            if (locationSearch && locationResults) {
+                locationSearch.addEventListener("input", function() {
+                    const query = locationSearch.value.trim();
+                    if (query.length >= 2) fetchLocations(query);
+                    else locationResults.innerHTML = "";
+                });
 
-            // Handle location search input
-            locationSearch.addEventListener("input", function() {
-                const query = locationSearch.value.trim();
-                if (query.length >= 2) {
-                    fetchLocations(query);
-                } else {
-                    locationResults.innerHTML = ""; // Clear results if the query is too short
-                }
-            });
-
-            // Fetch locations from the backend
-            function fetchLocations(query) {
-                fetch(`searchLocations.php?query=${encodeURIComponent(query)}`)
-                    .then(response => response.json())
-                    .then(data => {
-                        locationResults.innerHTML = ""; // Clear previous results
-                        data.forEach(location => {
-                            const locationItem = document.createElement("div");
-                            locationItem.className = "location-item";
-                            locationItem.textContent = `${location.street}, ${location.city}, ${location.state} ${location.zip}`;
-                            locationItem.addEventListener("click", function() {
-                                locationSearch.value = `${location.street}, ${location.city}, ${location.state} ${location.zip}`;
-                                document.getElementById("location-id").value = location.locationID; // Store locationID
-                                locationResults.innerHTML = ""; // Clear results after selection
+                function fetchLocations(query) {
+                    fetch(`searchLocations.php?query=${encodeURIComponent(query)}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            locationResults.innerHTML = "";
+                            data.forEach(location => {
+                                const locationItem = document.createElement("div");
+                                locationItem.className = "location-item";
+                                locationItem.textContent = `${location.street}, ${location.city}, ${location.state} ${location.zip}`;
+                                locationItem.addEventListener("click", () => {
+                                    locationSearch.value = `${location.street}, ${location.city}, ${location.state} ${location.zip}`;
+                                    document.getElementById("location-id").value = location.locationID;
+                                    locationResults.innerHTML = "";
+                                });
+                                locationResults.appendChild(locationItem);
                             });
-                            locationResults.appendChild(locationItem);
-                        });
-                    })
-                    .catch(error => console.error("Error fetching locations:", error));
-            }
-        });
-
-        document.getElementById("event-form").addEventListener("submit", function(event) {
-            event.preventDefault(); // Prevent default form submission
-
-            const formData = new FormData(this);
-
-            fetch("addEvent.php", {
-                    method: "POST",
-                    body: formData
-                })
-                .then(response => response.text())
-                .then(data => {
-                    console.log("Server Response:", data); // Debugging
-                    if (data.startsWith("Error")) {
-                        alert(data); // Show error message
-                    } else {
-                        window.location.href = "events.php"; // Redirect on success
-                    }
-                })
-                .catch(error => console.error("Fetch Error:", error));
-        });
-
-
-        document.addEventListener("DOMContentLoaded", function() {
-            const addEvent = document.getElementById("add-event-button");
-            const footer = document.querySelector("footer");
-
-            function updateButtonPosition() {
-                const footerRect = footer.getBoundingClientRect();
-                const buttonRect = addEvent.getBoundingClientRect();
-
-                if (buttonRect.bottom > footerRect.top) {
-                    addEvent.style.bottom = `${footerRect.top - buttonRect.height - 20}px`;
-                } else {
-                    addEvent.style.bottom = "20px";
+                        })
+                        .catch(error => console.error("Error fetching locations:", error));
                 }
             }
 
-            window.addEventListener("scroll", updateButtonPosition);
-            window.addEventListener("resize", updateButtonPosition);
-
-            updateButtonPosition();
-        });
-
-
-        document.addEventListener("DOMContentLoaded", function() {
-            const map = L.map('map').setView([39.8283, -98.5795], 4); // Default view (center of the US)
+            // ==================== Map Initialization and Markers ====================
+            const map = L.map('map').setView([39.8283, -98.5795], 4);
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 attribution: '© OpenStreetMap contributors'
             }).addTo(map);
 
-            var customIcon = L.icon({
+            const customIcon = L.icon({
                 iconUrl: "Images/Icons/basketballPingIcon.svg",
                 iconSize: [32, 32],
                 iconAnchor: [16, 32],
                 popupAnchor: [0, -32]
             });
 
-            const geocoder = L.Control.Geocoder.nominatim();
             const locations = <?php echo json_encode($locations); ?>;
-
             locations.forEach(location => {
                 if (location.latitude && location.longitude) {
-                    const marker = L.marker([location.latitude, location.longitude]).addTo(map);
+                    const marker = L.marker([location.latitude, location.longitude], {
+                        icon: customIcon
+                    }).addTo(map);
                     marker.bindPopup(`<b>${location.name}</b><br>${location.full_address}`);
                 }
             });
 
-            async function getCoordinates(zipCode) {
-                return new Promise((resolve, reject) => {
-                    geocoder.geocode(zipCode, (results) => {
-                        console.log('Geocoding results:', results); // Debugging
-                        if (results.length > 0) {
-                            resolve(results[0].center); // { lat, lng }
-                        } else {
-                            reject(new Error('Invalid zip code.'));
-                        }
-                    });
+            // ==================== Event Filtering by Location ====================
+            const eventFilterForm = document.getElementById('event-filter-form');
+            if (eventFilterForm) {
+                eventFilterForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    const zipCode = document.getElementById('location-search').value;
+                    const radius = parseFloat(document.getElementById('radius').value);
+                    if (zipCode) await filterEventsByLocation(zipCode, radius);
                 });
-            }
 
-            const locationSearch = document.getElementById("location-search");
-            const locationResults = document.getElementById("location-results");
-
-            locationSearch.addEventListener("input", function() {
-                const query = locationSearch.value.trim();
-                if (query.length >= 2) {
-                    fetchLocations(query);
-                } else {
-                    locationResults.innerHTML = ""; // Clear results if the query is too short
-                }
-            });
-
-            function fetchLocations(query) {
-                fetch(`searchLocations.php?query=${encodeURIComponent(query)}`)
-                    .then(response => response.json())
-                    .then(data => {
-                        locationResults.innerHTML = ""; // Clear previous results
-                        data.forEach(location => {
-                            const locationItem = document.createElement("div");
-                            locationItem.className = "location-item";
-                            locationItem.textContent = `${location.street}, ${location.city}, ${location.state} ${location.zip}`;
-                            locationItem.addEventListener("click", function() {
-                                locationSearch.value = `${location.street}, ${location.city}, ${location.state} ${location.zip}`;
-                                document.getElementById("location-id").value = location.locationID; // Store locationID
-                                locationResults.innerHTML = ""; // Clear results after selection
-                            });
-                            locationResults.appendChild(locationItem);
+                async function filterEventsByLocation(zipCode, radius) {
+                    try {
+                        const userLocation = await getCoordinates(zipCode);
+                        const eventCards = document.querySelectorAll('.event-card-page');
+                        eventCards.forEach(card => {
+                            const eventLat = parseFloat(card.dataset.lat);
+                            const eventLng = parseFloat(card.dataset.lng);
+                            const distance = haversineDistance(userLocation.lat, userLocation.lng, eventLat, eventLng);
+                            card.style.display = distance <= radius ? 'block' : 'none';
                         });
-                    })
-                    .catch(error => console.error("Error fetching locations:", error));
-            }
+                    } catch (error) {
+                        alert(error.message);
+                    }
+                }
 
-            function haversineDistance(lat1, lon1, lat2, lon2) {
-                const toRadians = (degrees) => degrees * (Math.PI / 180);
-                const R = 3958.8; // Radius of the Earth in miles
-                const dLat = toRadians(lat2 - lat1);
-                const dLon = toRadians(lon2 - lon1);
-                const a =
-                    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-                    Math.cos(toRadians(lat1)) * Math.cos(toRadians(lat2)) *
-                    Math.sin(dLon / 2) * Math.sin(dLon / 2);
-                const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-                return R * c; // Distance in miles
-            }
+                function haversineDistance(lat1, lon1, lat2, lon2) {
+                    const toRadians = degrees => degrees * (Math.PI / 180);
+                    const R = 3958.8; // Earth radius in miles
+                    const dLat = toRadians(lat2 - lat1);
+                    const dLon = toRadians(lon2 - lon1);
+                    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                        Math.cos(toRadians(lat1)) * Math.cos(toRadians(lat2)) *
+                        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+                    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+                    return R * c;
+                }
 
-            async function filterEventsByLocation(zipCode, radius) {
-                try {
-                    const userLocation = await getCoordinates(zipCode);
-                    console.log('User location:', userLocation); // Debugging
-
-                    const eventCards = document.querySelectorAll('.event-card-page');
-                    eventCards.forEach(card => {
-                        const eventLat = parseFloat(card.dataset.lat);
-                        const eventLng = parseFloat(card.dataset.lng);
-                        const distance = haversineDistance(userLocation.lat, userLocation.lng, eventLat, eventLng);
-
-                        console.log(`Event: ${card.querySelector('h2').textContent}, Distance: ${distance} miles`); // Debugging
-
-                        if (distance <= radius) {
-                            card.style.display = 'block'; // Show event within radius
-                        } else {
-                            card.style.display = 'none'; // Hide event outside radius
-                        }
+                async function getCoordinates(zipCode) {
+                    return new Promise((resolve, reject) => {
+                        L.Control.Geocoder.nominatim().geocode(zipCode, results => {
+                            if (results.length > 0) resolve(results[0].center);
+                            else reject(new Error('Invalid zip code.'));
+                        });
                     });
-                } catch (error) {
-                    alert(error.message); // Show error if zip code is invalid
                 }
             }
 
-            document.getElementById('event-filter-form').addEventListener('submit', async function(e) {
-                e.preventDefault(); // Prevent form submission
-
-                const zipCode = document.getElementById('location-search').value;
-                const radius = parseFloat(document.getElementById('radius').value); // Get selected radius
-
-                if (zipCode) {
-                    await filterEventsByLocation(zipCode, radius);
-                }
-            });
-        });
-
-        document.addEventListener("DOMContentLoaded", function() {
+            // ==================== Event Search Functionality ====================
             const eventSearch = document.getElementById("event-search");
             const eventCards = document.querySelectorAll(".event-card-page");
-
-            eventSearch.addEventListener("input", function() {
-                const searchTerm = eventSearch.value.toLowerCase();
-
-                eventCards.forEach(card => {
-                    const cardText = card.textContent.toLowerCase();
-                    if (cardText.includes(searchTerm)) {
-                        card.style.display = "block"; // Show matching cards
-                    } else {
-                        card.style.display = "none"; // Hide non-matching cards
-                    }
+            if (eventSearch && eventCards) {
+                eventSearch.addEventListener("input", function() {
+                    const searchTerm = eventSearch.value.toLowerCase();
+                    eventCards.forEach(card => {
+                        card.style.display = card.textContent.toLowerCase().includes(searchTerm) ? "block" : "none";
+                    });
                 });
-            });
+            }
 
+            // ==================== Hamburger Menu Functionality ====================
             const hamburger = document.querySelector(".hamburger");
             const navLinks = document.getElementById("nav-links");
             const overlay = document.getElementById("overlay");
             const body = document.body;
             const header = document.querySelector("header");
 
-            // Function to open the navigation menu
-            function openNav() {
-                navLinks.classList.add("active");
-                overlay.style.display = "block"; // Show overlay
-                body.classList.add("nav-open"); // Prevent scrolling
-                setOverlayTop(); // Ensure overlay is positioned correctly
-            }
-
-            // Function to close the navigation menu
-            function closeNav() {
-                navLinks.classList.remove("active");
-                overlay.style.display = "none"; // Hide overlay
-                body.classList.remove("nav-open"); // Allow scrolling
-            }
-
-            // Function to set the overlay's top position
-            function setOverlayTop() {
-                const headerHeight = header.offsetHeight; // Get the height of the header
-                overlay.style.top = `${headerHeight}px`; // Set the overlay's top value
-            }
-
-            // Hamburger menu click event
-            hamburger.addEventListener("click", function(event) {
-                event.stopPropagation(); // Prevent the click from bubbling up to the overlay
-                if (navLinks.classList.contains("active")) {
-                    closeNav();
-                } else {
-                    openNav();
+            if (hamburger && navLinks && overlay && header) {
+                function openNav() {
+                    navLinks.classList.add("active");
+                    overlay.style.display = "block";
+                    body.classList.add("nav-open");
+                    setOverlayTop(overlay, header);
                 }
-            });
 
-            // Overlay click event
-            overlay.addEventListener("click", closeNav);
-
-            // Close the nav if clicking outside of it
-            document.addEventListener("click", function(event) {
-                if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) {
-                    closeNav();
+                function closeNav() {
+                    navLinks.classList.remove("active");
+                    overlay.style.display = "none";
+                    body.classList.remove("nav-open");
                 }
-            });
 
-            // Set the initial top value for the overlay
-            setOverlayTop();
+                hamburger.addEventListener("click", event => {
+                    event.stopPropagation();
+                    navLinks.classList.contains("active") ? closeNav() : openNav();
+                });
 
-            // Update the top value on window resize (in case the header height changes)
-            window.addEventListener("resize", setOverlayTop);
+                overlay.addEventListener("click", closeNav);
+                document.addEventListener("click", event => {
+                    if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) closeNav();
+                });
+
+                setOverlayTop(overlay, header);
+                window.addEventListener("resize", () => setOverlayTop(overlay, header));
+            }
         });
     </script>
 </body>
