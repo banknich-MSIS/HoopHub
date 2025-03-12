@@ -616,10 +616,16 @@ if (isset($_SESSION['user']['userID'])) { // Check for nested userID
                         "Content-Type": "application/json",
                     },
                     body: JSON.stringify({
-                        eventID: eventID, // Only send eventID
+                        eventID: eventID,
                     }),
                 })
-                .then((response) => response.json())
+                .then((response) => {
+                    // Log the raw response for debugging
+                    return response.text().then((text) => {
+                        console.log("Raw response:", text);
+                        return JSON.parse(text); // Attempt to parse the response as JSON
+                    });
+                })
                 .then((data) => {
                     if (data.success) {
                         alert("You have successfully RSVP'd for this event!");
@@ -628,7 +634,10 @@ if (isset($_SESSION['user']['userID'])) { // Check for nested userID
                         alert("Error: " + data.message);
                     }
                 })
-                .catch((error) => console.error("Error:", error));
+                .catch((error) => {
+                    console.error("Error:", error);
+                    alert("An error occurred. Please check the console for details.");
+                });
         }
 
 
