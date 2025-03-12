@@ -20,17 +20,17 @@ if (!$con) {
     exit;
 }
 
-// Get the event ID and user ID from the request
+// Get the event ID from the request
 $data = json_decode(file_get_contents("php://input"), true);
 
 // Validate the input data
-if (empty($data) || !isset($data['eventID']) || !isset($data['userID'])) {
+if (empty($data) || !isset($data['eventID'])) {
     echo json_encode(["success" => false, "message" => "Invalid input data."]);
     exit;
 }
 
 $eventID = $data['eventID'];
-$userID = $data['userID'];
+$userID = $_SESSION['userID']; // Use userID from session instead of request
 
 // Check if the user is already registered for the event
 $checkQuery = "SELECT * FROM EventRegistration WHERE eventID = ? AND userID = ?";
