@@ -2048,7 +2048,6 @@ input#event-search::placeholder {
 #calendar {
   height: 600px; /* Adjust height as needed */
   width: 100%;
-  background-color: #fff; /* Keep white for contrast */
   border-radius: 10px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   padding: 10px;
