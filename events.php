@@ -405,7 +405,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                         LEFT JOIN EventRegistration er ON e.eventID = er.eventID
                         LEFT JOIN User u ON er.userID = u.userID
                         WHERE e.eventDate >= CURDATE()
-                        ORDER BYe.eventDate ASC, e.eventTime ASC
+                        ORDER BY e.eventDate ASC, e.eventTime ASC
                     ";
 
                     // Apply filters if any are selected
