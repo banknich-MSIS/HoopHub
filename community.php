@@ -13,6 +13,22 @@ if (!$con) {
 $eventType = htmlspecialchars($_GET['eventType'] ?? '');
 $zipCode = htmlspecialchars($_GET['zipCode'] ?? '');
 $userID = $_SESSION['userID'] ?? null;
+
+
+
+$isCheckedIn = false;
+if (isset($_SESSION['user']['userID'])) { // Check for nested userID
+    $userID = $_SESSION['user']['userID']; // Access nested userID
+    $userTypeID = isset($_SESSION['user']['userTypeID']) ? $_SESSION['user']['userTypeID'] : null;
+    $checkQuery = "SELECT * FROM ActivePlayers WHERE userID = ? AND courtID = ?";
+    $stmt = $con->prepare($checkQuery);
+    $stmt->bind_param("ii", $userID, $courtID);
+    $stmt->execute();
+    $checkResult = $stmt->get_result();
+    if ($checkResult->num_rows > 0) {
+        $isCheckedIn = true;
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -620,6 +636,39 @@ $userID = $_SESSION['userID'] ?? null;
         }
 
 
+        // Function to handle check-in/check-out
+        function handleCheckIn() {
+            requireLogin(function() {
+                // Proceed with check-in/check-out
+                submitCheckInOut();
+            });
+        }
+
+        // Function to submit check-in/check-out
+        function submitCheckInOut() {
+            var form = document.getElementById('checkInForm');
+            var formData = new FormData(form);
+
+            fetch('activePlayer.php', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Network response was not ok");
+                    }
+                    return response.text();
+                })
+                .then(data => {
+                    console.log("Response:", data); // Debugging
+                    alert(data); // Show success or error message
+                    location.reload(); // Reload the page to update the UI
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert("An error occurred. Please try again.");
+                });
+        }
 
 
 

@@ -2491,12 +2491,12 @@ button.trainer-rsvp-button:hover {
 
 .court-image {
   width: 100%;
-  height: 70%; /* Image takes up 70% of the square */
+  height: 55%; /* Image takes up 70% of the square */
   object-fit: cover; /* Ensure the image covers the area */
 }
 
 .court-banner {
-  height: 30%; /* Banner takes up 30% of the square */
+  height: 45%; /* Banner takes up 30% of the square */
   padding: 3%;
   display: flex;
   flex-direction: column;
