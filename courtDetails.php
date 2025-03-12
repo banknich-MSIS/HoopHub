@@ -74,6 +74,7 @@ $playerCount = $playerCountData['playerCount'];
 $isCheckedIn = false;
 if (isset($_SESSION['user']['userID'])) { // Check for nested userID
     $userID = $_SESSION['user']['userID']; // Access nested userID
+    $userTypeID = isset($_SESSION['user']['userTypeID']) ? $_SESSION['user']['userTypeID'] : null;
     $checkQuery = "SELECT * FROM ActivePlayers WHERE userID = ? AND courtID = ?";
     $stmt = $con->prepare($checkQuery);
     $stmt->bind_param("ii", $userID, $courtID);
@@ -85,6 +86,7 @@ if (isset($_SESSION['user']['userID'])) { // Check for nested userID
 }
 
 $isLoggedIn = isset($_SESSION['user']['userID']);
+
 
 $defaultImage = 'Images/Courts/basketballBackground.jpg';
 $courtImage = isset($court['profilePicture']) ? $court['profilePicture'] : $defaultImage;
@@ -283,7 +285,7 @@ mysqli_close($con);
                     <button type="button" class="check-btn view-players-btn" onclick="openPlayerPopup()">View Players</button>
                 </form>
 
-                <?php if (isset($_SESSION['user']['userTypeID']) && $_SESSION['user']['userTypeID'] === 3): ?>
+                <?php if (isset($_SESSION['user']['userID']) && $userTypeID === 3): ?>
                     <!-- Edit Photo Button and Popup Form -->
                     <div class="edit-photo-container">
                         <!-- Edit Photo Button -->
