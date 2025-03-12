@@ -24,7 +24,7 @@ if (empty($email) || empty($password)) {
 }
 
 // Fetch user from the database
-$sql = "SELECT userID, userPassword FROM User WHERE email = ?";
+$sql = "SELECT userID, userTypeID, userPassword FROM User WHERE email = ?";
 $stmt = $con->prepare($sql);
 if (!$stmt) {
     echo json_encode(["success" => false, "message" => "Database query preparation failed."]);
@@ -51,6 +51,7 @@ if (!password_verify($password, $user['userPassword'])) {
 // Login successful
 $_SESSION['user'] = [
     'userID' => $user['userID'],
+    'userTypeID' => $user['userTypeID'],
     'email' => $email
 ];
 
