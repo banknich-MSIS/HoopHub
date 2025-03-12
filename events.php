@@ -715,19 +715,22 @@ while ($row = mysqli_fetch_assoc($result)) {
             // ==================== RSVP Button Functionality ====================
             const rsvpButtons = document.querySelectorAll(".rsvp-button-events-page");
             console.log("RSVP Buttons:", rsvpButtons); // Debugging
+
             rsvpButtons.forEach((button) => {
                 button.addEventListener("click", function() {
                     const eventID = this.getAttribute("data-event-id");
                     const userID = <?php echo $userID ? $userID : 'null'; ?>;
+                    console.log("RSVP Button Clicked - Event ID:", eventID, "User ID:", userID); // Debugging
 
                     // Check if the user is logged in
                     if (!userID) {
+                        console.log("User not logged in. Opening login popup..."); // Debugging
                         requireLogin(() => {
-                            // If the user logs in successfully, retry the RSVP action
+                            console.log("User logged in. Retrying RSVP..."); // Debugging
                             rsvpForEvent(eventID);
                         });
                     } else {
-                        // If the user is logged in, proceed with RSVP
+                        console.log("User logged in. Proceeding with RSVP..."); // Debugging
                         rsvpForEvent(eventID);
                     }
                 });
