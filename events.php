@@ -111,6 +111,17 @@ $locationsQuery = "
 ";
 $locationsResult = mysqli_query($con, $locationsQuery);
 $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
+
+$courts = [];
+while ($row = mysqli_fetch_assoc($result)) {
+    // If lat/lng is missing, queue for geocoding
+    if (empty($row['latitude']) || empty($row['longitude'])) {
+        $row['needs_geocoding'] = true;
+    } else {
+        $row['needs_geocoding'] = false;
+    }
+    $courts[] = $row;
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -425,7 +436,7 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
 
             // ==================== RSVP Button Functionality ====================
             const rsvpButtons = document.querySelectorAll(".rsvp-button-events-page");
-            rsvpButtons.forEach(button => {
+            rsvpButtons.forEach((button) => {
                 button.addEventListener("click", function() {
                     const eventID = this.getAttribute("data-event-id");
                     const userID = <?php echo $userID ? $userID : 'null'; ?>;
@@ -438,15 +449,15 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
                     fetch("registerForEvent.php", {
                             method: "POST",
                             headers: {
-                                "Content-Type": "application/json"
+                                "Content-Type": "application/json",
                             },
                             body: JSON.stringify({
                                 eventID,
-                                userID
-                            })
+                                userID,
+                            }),
                         })
-                        .then(response => response.json())
-                        .then(data => {
+                        .then((response) => response.json())
+                        .then((data) => {
                             if (data.success) {
                                 alert("You have successfully RSVP'd for this event!");
                                 location.reload();
@@ -454,75 +465,75 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
                                 alert("Error: " + data.message);
                             }
                         })
-                        .catch(error => console.error("Error:", error));
+                        .catch((error) => console.error("Error:", error));
                 });
             });
 
             // ==================== FullCalendar Initialization ====================
             const calendarEvents = <?php echo $userID ? json_encode($calendarEvents) : '[]'; ?>;
-            const formattedEvents = calendarEvents.map(event => ({
+            const formattedEvents = calendarEvents.map((event) => ({
                 title: event.eventName,
-                start: event.eventDate + 'T' + event.eventTime,
+                start: event.eventDate + "T" + event.eventTime,
                 extendedProps: {
-                    description: event.courtName + ' - ' + event.fullAddress,
-                    url: '#',
-                    eventType: event.eventType
+                    description: event.courtName + " - " + event.fullAddress,
+                    url: "#",
+                    eventType: event.eventType,
                 },
-                className: 'fc-event-' + event.eventType.toLowerCase()
+                className: "fc-event-" + event.eventType.toLowerCase(),
             }));
 
-            const calendarEl = document.getElementById('calendar-events');
+            const calendarEl = document.getElementById("calendar-events");
             if (calendarEl) {
                 const calendar = new FullCalendar.Calendar(calendarEl, {
-                    initialView: 'dayGridMonth',
+                    initialView: "dayGridMonth",
                     headerToolbar: {
-                        left: 'prev,next today',
-                        center: 'title',
-                        right: 'dayGridMonth,timeGridWeek'
+                        left: "prev,next today",
+                        center: "title",
+                        right: "dayGridMonth,timeGridWeek",
                     },
                     events: formattedEvents,
                     views: {
                         timeGridWeek: {
-                            allDaySlot: false
-                        }
+                            allDaySlot: false,
+                        },
                     },
-                    eventClick: info => (window.location.href = info.event.extendedProps.url),
-                    eventMouseEnter: info => {
-                        const tooltip = document.createElement('div');
-                        tooltip.className = 'event-tooltip';
+                    eventClick: (info) => (window.location.href = info.event.extendedProps.url),
+                    eventMouseEnter: (info) => {
+                        const tooltip = document.createElement("div");
+                        tooltip.className = "event-tooltip";
                         tooltip.innerHTML = `<strong>${info.event.title}</strong><br>${info.event.extendedProps.description}`;
                         document.body.appendChild(tooltip);
 
                         const rect = info.el.getBoundingClientRect();
-                        tooltip.style.position = 'absolute';
+                        tooltip.style.position = "absolute";
                         tooltip.style.top = `${rect.top + window.scrollY - tooltip.offsetHeight - 10}px`;
                         tooltip.style.left = `${rect.left + window.scrollX}px`;
 
-                        info.el.addEventListener('mouseleave', () => tooltip.remove());
-                    }
+                        info.el.addEventListener("mouseleave", () => tooltip.remove());
+                    },
                 });
                 calendar.render();
             }
 
             // ==================== Load More Events ====================
-            const loadMoreButton = document.getElementById('load-more-button');
+            const loadMoreButton = document.getElementById("load-more-button");
             if (loadMoreButton) {
-                loadMoreButton.addEventListener('click', function() {
-                    const nextPage = this.getAttribute('data-page');
-                    const eventType = new URLSearchParams(window.location.search).get('event-type');
+                loadMoreButton.addEventListener("click", function() {
+                    const nextPage = this.getAttribute("data-page");
+                    const eventType = new URLSearchParams(window.location.search).get("event-type");
 
                     fetch(`loadMoreEvents.php?page=${nextPage}&event-type=${eventType}`)
-                        .then(response => response.text())
-                        .then(data => {
-                            document.querySelector('.events-display').insertAdjacentHTML('beforeend', data);
-                            const newLoadMoreButton = document.querySelector('#load-more-button');
+                        .then((response) => response.text())
+                        .then((data) => {
+                            document.querySelector(".events-display").insertAdjacentHTML("beforeend", data);
+                            const newLoadMoreButton = document.querySelector("#load-more-button");
                             if (newLoadMoreButton) {
-                                newLoadMoreButton.setAttribute('data-page', parseInt(nextPage) + 1);
+                                newLoadMoreButton.setAttribute("data-page", parseInt(nextPage) + 1);
                             } else {
                                 loadMoreButton.remove();
                             }
                         })
-                        .catch(error => console.error('Error loading more events:', error));
+                        .catch((error) => console.error("Error loading more events:", error));
                 });
             }
 
@@ -532,15 +543,10 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
             const closePopupButton = document.querySelector(".close-popup");
             const locationSearch = document.getElementById("location-search");
             const locationResults = document.getElementById("location-results");
-            const cantFindLocationButton = document.getElementById("cant-find-location");
 
             if (eventPopup && openPopupButton && closePopupButton) {
                 openPopupButton.addEventListener("click", () => (eventPopup.style.display = "block"));
                 closePopupButton.addEventListener("click", () => (eventPopup.style.display = "none"));
-            }
-
-            if (cantFindLocationButton) {
-                cantFindLocationButton.addEventListener("click", () => (window.location.href = "addCourt.php"));
             }
 
             if (locationSearch && locationResults) {
@@ -552,10 +558,10 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
 
                 function fetchLocations(query) {
                     fetch(`searchLocations.php?query=${encodeURIComponent(query)}`)
-                        .then(response => response.json())
-                        .then(data => {
+                        .then((response) => response.json())
+                        .then((data) => {
                             locationResults.innerHTML = "";
-                            data.forEach(location => {
+                            data.forEach((location) => {
                                 const locationItem = document.createElement("div");
                                 locationItem.className = "location-item";
                                 locationItem.textContent = `${location.street}, ${location.city}, ${location.state} ${location.zip}`;
@@ -567,161 +573,69 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
                                 locationResults.appendChild(locationItem);
                             });
                         })
-                        .catch(error => console.error("Error fetching locations:", error));
+                        .catch((error) => console.error("Error fetching locations:", error));
                 }
             }
 
             // ==================== Map Initialization and Markers ====================
-            document.addEventListener("DOMContentLoaded", function() {
-                /*** Initialize Map ***/
-                var map = L.map("map").setView([39.1658, -86.5260], 13);
+            const map = L.map("map-event-popup").setView([39.1658, -86.5260], 13);
 
-                L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                }).addTo(map);
+            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            }).addTo(map);
 
-                /*** Geocoding & Database Functions ***/
-                function getCoordinates(address, callback) {
-                    var url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}`;
+            const locations = <?php echo json_encode($locations); ?>;
+            const customIcon = L.icon({
+                iconUrl: "Images/Icons/basketballPingIcon.svg",
+                iconSize: [32, 32],
+                iconAnchor: [16, 32],
+                popupAnchor: [0, -32],
+            });
 
-                    fetch(url)
-                        .then(response => response.json())
-                        .then(data => {
-                            if (data && data[0]) {
-                                callback(data[0].lat, data[0].lon);
-                            } else {
-                                console.error(`No results found for address: ${address}`);
-                            }
-                        })
-                        .catch(error => console.error("Error fetching data from Nominatim:", error));
-                }
-
-                function saveCoordinates(courtID, lat, lon) {
-                    fetch("save_coordinates.php", {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/x-www-form-urlencoded"
-                        },
-                        body: `courtID=${courtID}&latitude=${lat}&longitude=${lon}`
-                    });
-                }
-
-                /*** Custom Map Marker ***/
-                var customIcon = L.icon({
-                    iconUrl: "Images/Icons/basketballPingIcon.svg",
-                    iconSize: [32, 32],
-                    iconAnchor: [16, 32],
-                    popupAnchor: [0, -32]
-                });
-
-                /*** Load Court Data & Add Markers ***/
-                var courts = <?php echo json_encode($courts); ?>;
-                var markers = []; // Store all markers
-
-                function addMarker(lat, lon, court) {
-                    var marker = L.marker([lat, lon], {
+            locations.forEach((location) => {
+                if (location.latitude && location.longitude) {
+                    L.marker([location.latitude, location.longitude], {
                             icon: customIcon
                         })
                         .addTo(map)
-                        .bindPopup(
-                            `<b>${court.name}</b><br>${court.full_address}<br>
-                    <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`, {
-                                className: "custom-popup"
-                            }
-                        );
-                    markers.push({
-                        marker,
-                        court
-                    }); // Store marker with court data
-                }
-
-                function updateMarkers(searchText) {
-                    // Clear all markers from the map
-                    markers.forEach(({
-                        marker
-                    }) => map.removeLayer(marker));
-
-                    // Filter courts based on search text
-                    var filteredCourts = courts.filter(court =>
-                        court.name.toLowerCase().includes(searchText.toLowerCase()) ||
-                        court.full_address.toLowerCase().includes(searchText.toLowerCase())
-                    );
-
-                    // Add filtered markers back to the map
-                    filteredCourts.forEach(court => addMarker(court.latitude, court.longitude, court));
-                }
-
-                // Handle Search
-                document.getElementById("searchBtn").addEventListener("click", function() {
-                    var searchText = document.getElementById("searchInput").value.trim();
-                    updateMarkers(searchText);
-                });
-
-                document.getElementById("searchInput").addEventListener("keyup", function(event) {
-                    if (event.key === "Enter") {
-                        updateMarkers(event.target.value.trim());
-                    }
-                });
-
-                // Initialize all markers at first
-                courts.forEach(function(court) {
-                    if (court.needs_geocoding) {
-                        getCoordinates(court.full_address, function(lat, lon) {
-                            saveCoordinates(court.courtID, lat, lon);
-                            addMarker(lat, lon, court);
-                        });
-                    } else {
-                        addMarker(court.latitude, court.longitude, court);
-                    }
-                });
-
-                // ==================== Event Search Functionality ====================
-                const eventSearch = document.getElementById("event-search");
-                const eventCards = document.querySelectorAll(".event-card-page");
-                if (eventSearch && eventCards) {
-                    eventSearch.addEventListener("input", function() {
-                        const searchTerm = eventSearch.value.toLowerCase();
-                        eventCards.forEach(card => {
-                            card.style.display = card.textContent.toLowerCase().includes(searchTerm) ? "block" : "none";
-                        });
-                    });
-                }
-
-                // ==================== Hamburger Menu Functionality ====================
-                const hamburger = document.querySelector(".hamburger");
-                const navLinks = document.getElementById("nav-links");
-                const overlay = document.getElementById("overlay");
-                const body = document.body;
-                const header = document.querySelector("header");
-
-                if (hamburger && navLinks && overlay && header) {
-                    function openNav() {
-                        navLinks.classList.add("active");
-                        overlay.style.display = "block";
-                        body.classList.add("nav-open");
-                        setOverlayTop(overlay, header);
-                    }
-
-                    function closeNav() {
-                        navLinks.classList.remove("active");
-                        overlay.style.display = "none";
-                        body.classList.remove("nav-open");
-                    }
-
-                    hamburger.addEventListener("click", event => {
-                        event.stopPropagation();
-                        navLinks.classList.contains("active") ? closeNav() : openNav();
-                    });
-
-                    overlay.addEventListener("click", closeNav);
-                    document.addEventListener("click", event => {
-                        if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) closeNav();
-                    });
-
-                    setOverlayTop(overlay, header);
-                    window.addEventListener("resize", () => setOverlayTop(overlay, header));
+                        .bindPopup(`<b>${location.name}</b><br>${location.full_address}`);
                 }
             });
+
+            // ==================== Hamburger Menu Functionality ====================
+            const hamburger = document.querySelector(".hamburger");
+            const navLinks = document.getElementById("nav-links");
+            const overlay = document.getElementById("overlay");
+            const body = document.body;
+            const header = document.querySelector("header");
+
+            if (hamburger && navLinks && overlay && header) {
+                function openNav() {
+                    navLinks.classList.add("active");
+                    overlay.style.display = "block";
+                    body.classList.add("nav-open");
+                    setOverlayTop(overlay, header);
+                }
+
+                function closeNav() {
+                    navLinks.classList.remove("active");
+                    overlay.style.display = "none";
+                    body.classList.remove("nav-open");
+                }
+
+                hamburger.addEventListener("click", (event) => {
+                    event.stopPropagation();
+                    navLinks.classList.contains("active") ? closeNav() : openNav();
+                });
+
+                overlay.addEventListener("click", closeNav);
+                document.addEventListener("click", (event) => {
+                    if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) closeNav();
+                });
+
+                setOverlayTop(overlay, header);
+                window.addEventListener("resize", () => setOverlayTop(overlay, header));
+            }
         });
     </script>
 </body>
