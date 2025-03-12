@@ -29,6 +29,21 @@ nav ul li a:hover {
   transform: scale(1.1);
 }
 
+nav ul li a.hoop-hub-button,
+nav ul li a.user-account-button {
+  display: inline-block;
+  transition: transform 0.3s ease; /* Smooth scaling */
+}
+
+/* Scaling on hover */
+nav ul li a.hoop-hub-button:hover {
+  transform: scale(1.1);
+}
+
+nav ul li a.user-account-button:hover {
+  transform: scale(1.1);
+}
+
 .success {
   text-align: center;
   color: green;
