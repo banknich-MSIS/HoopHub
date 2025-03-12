@@ -94,7 +94,7 @@ mysqli_close($con);
 
 <script>
     console.log("Is Logged In: <?php echo $isLoggedIn ? 'Yes' : 'No'; ?>");
-    console.log("User Type = <?php echo $_SESSION['user']['userTypeID']; ?>");
+    console.log("User Type: <?php echo isset($_SESSION['user']['userTypeID']) ? json_encode($_SESSION['user']['userTypeID']) : 'Not set'; ?>");
 </script>
 
 <!DOCTYPE html>
