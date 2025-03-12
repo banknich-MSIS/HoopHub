@@ -119,15 +119,15 @@ $userID = $_SESSION['userID'] ?? null;
 
                         // Fetch events for the calendar with filters
                         $calendarEventsQuery = "
-    SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
-    CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
-    c.latitude, c.longitude, e.eventType
-    FROM Event e
-    JOIN Location l ON e.locationID = l.locationID
-    JOIN Court c ON l.addressID = c.addressID
-    JOIN Address a ON c.addressID = a.addressID
-    WHERE 1=1
-";
+                            SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
+                            CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
+                            c.latitude, c.longitude, e.eventType
+                            FROM Event e
+                            JOIN Location l ON e.locationID = l.locationID
+                            JOIN Court c ON l.addressID = c.addressID
+                            JOIN Address a ON c.addressID = a.addressID
+                            WHERE 1=1
+                        ";
 
                         if (!empty($eventType)) {
                             $calendarEventsQuery .= " AND e.eventType = ?";
@@ -151,8 +151,14 @@ $userID = $_SESSION['userID'] ?? null;
                         $calendarEvents = $calendarEventsResult->fetch_all(MYSQLI_ASSOC);
 
                         // Fetch only 4 events for the carousel with the same filters
-                        $carouselEventsQuery = str_replace("ORDER BY e.eventDate ASC", "ORDER BY e.eventDate ASC LIMIT 4", $calendarEventsQuery);
+                        $carouselEventsQuery = str_replace(
+                            "ORDER BY e.eventDate ASC",
+                            "WHERE e.eventDate >= CURDATE() ORDER BY e.eventDate ASC LIMIT 4",
+                            $calendarEventsQuery
+                        );
+
                         $stmt = $con->prepare($carouselEventsQuery);
+
                         if (!empty($eventType) && !empty($zipCode)) {
                             $stmt->bind_param("ss", $eventType, $zipCode);
                         } elseif (!empty($eventType)) {
@@ -160,6 +166,7 @@ $userID = $_SESSION['userID'] ?? null;
                         } elseif (!empty($zipCode)) {
                             $stmt->bind_param("s", $zipCode);
                         }
+
                         $stmt->execute();
                         $carouselEventsResult = $stmt->get_result();
                         $carouselEvents = $carouselEventsResult->fetch_all(MYSQLI_ASSOC);
@@ -253,7 +260,6 @@ $userID = $_SESSION['userID'] ?? null;
                 LEFT JOIN ActivePlayers ap ON c.courtID = ap.courtID
                 GROUP BY c.courtID, c.profilePicture
                 ORDER BY playerCount DESC
-                WHERE e.eventDate >= CURDATE()
                 LIMIT 4;
             ";
                 $courtsResult = mysqli_query($con, $courtsQuery);
