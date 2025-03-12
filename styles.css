@@ -2251,7 +2251,14 @@ textarea#event-description {
   cursor: pointer;
   font-weight: bold;
   font-size: 1.5vw;
-  transition: background-color 0.3s, color 0.3s;
+  transition: transform 0.3s ease;
+}
+
+.carousel-rsvp-button:hover {
+  background-color: var(--secondary-color);
+  color: var(--text-primary);
+  transform: scale(1.1);
+  border: 1px solid var(--accent-color);
 }
 
 .events-calendar {
@@ -2427,10 +2434,19 @@ textarea#event-description {
 button.trainer-rsvp-button {
   background: var(--accent-color);
   border: none;
+  cursor: pointer;
   padding: 2% 4%;
   color: var(--text-light);
   border-radius: 8px;
   font-weight: bold;
+  transition: transform 0.3s ease;
+}
+
+button.trainer-rsvp-button:hover {
+  background-color: var(--secondary-color);
+  color: var(--text-primary);
+  transform: scale(1.1);
+  border: 1px solid var(--accent-color);
 }
 
 .trainer-details h3 {
@@ -2551,11 +2567,14 @@ button.trainer-rsvp-button {
   text-decoration: none;
   border-radius: 8px;
   font-size: 1.5vw; /* Responsive font size */
+  transition: transform 0.3s ease;
 }
 
 .see-more-button:hover {
-  background-color: var(--primary-color);
-  transition: background-color 0.3s;
+  background-color: var(--secondary-color);
+  color: var(--text-primary);
+  transform: scale(1.1);
+  border: 1px solid var(--accent-color);
 }
 /*////////////////////////////////// GAME INVITE PAGE /////////////////////////////////////////*/
 
