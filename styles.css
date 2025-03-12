@@ -2483,7 +2483,7 @@ button.trainer-rsvp-button:hover {
   flex-direction: column;
   border: 1.5px solid var(--accent-color);
   border-radius: 8px;
-  height: 30vh;
+  height: 35vh;
   overflow: hidden; /* Ensure content stays within the card */
   background-color: var(--background-color);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
@@ -2507,7 +2507,7 @@ button.trainer-rsvp-button:hover {
 
 .court-banner h2 {
   margin: 0;
-  font-size: 2vw; /* Responsive font size */
+  font-size: x-large;
   border-bottom: 1.5px solid var(--accent-color);
   text-align: left;
   color: var(--text-light);
