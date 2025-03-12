@@ -24,7 +24,7 @@ if ($courtID <= 0) {
 $sql = "
     SELECT c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address,
            c.surfaceType, c.indoorOutdoor, c.courtCount, c.courtSize, c.lightingAvailable, c.courtCondition,
-           c.profilePicture
+           c.profilePicture, c.latitude, c.longitude
     FROM Court c
     JOIN Address a ON c.addressID = a.addressID
     WHERE c.courtID = $courtID;
@@ -687,12 +687,20 @@ mysqli_close($con);
                 popupAnchor: [0, -32]
             });
 
-            getCoordinates("<?php echo htmlspecialchars($court['full_address']); ?>", function(lat, lon) {
+            // Use the fetched latitude and longitude
+            var lat = <?php echo $court['latitude']; ?>;
+            var lon = <?php echo $court['longitude']; ?>;
+            L.marker([lat, lon], {
+                icon: customIcon
+            }).addTo(map);
+            map.setView([lat, lon], 16);
+
+            /*getCoordinates("< ?php echo htmlspecialchars($court['full_address']); ?>", function(lat, lon) {
                 L.marker([lat, lon], {
                     icon: customIcon
                 }).addTo(map);
                 map.setView([lat, lon], 16);
-            });
+            });*/
         });
 
 
