@@ -2149,6 +2149,7 @@ div#event-popup {
 
 input#event-name,
 input#event-date,
+input#location-search-popup,
 input#event-time,
 select#event-type-popup,
 textarea#event-description {

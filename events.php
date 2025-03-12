@@ -201,7 +201,7 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
 
                 <div class="right-column">
                     <label for="location-search">Location:</label>
-                    <input type="text" id="location-search" name="location-search" placeholder="Search for a location..." required>
+                    <input type="text" id="location-search-popup" name="location-search-popup" placeholder="Search for a location..." required>
                     <div id="location-results"></div>
                     <input type="hidden" id="location-id" name="location-id"> <!-- Hidden field to store selected location ID -->
 
