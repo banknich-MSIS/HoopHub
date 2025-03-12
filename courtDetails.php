@@ -74,7 +74,7 @@ $playerCount = $playerCountData['playerCount'];
 $isCheckedIn = false;
 if (isset($_SESSION['user']['userID'])) { // Check for nested userID
     $userID = $_SESSION['user']['userID']; // Access nested userID
-    $userTypeID = $_SESSION['user']['userTypeID'];
+    $userTypeID = isset($_SESSION['user']['userTypeID']) ? $_SESSION['user']['userTypeID'] : null;
     $checkQuery = "SELECT * FROM ActivePlayers WHERE userID = ? AND courtID = ?";
     $stmt = $con->prepare($checkQuery);
     $stmt->bind_param("ii", $userID, $courtID);
