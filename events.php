@@ -654,6 +654,7 @@ while ($row = mysqli_fetch_assoc($result)) {
             // Function to check if the user is logged in
             function requireLogin(callback) {
                 const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
+                console.log("Is Logged In:", <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>);
 
                 if (isLoggedIn) {
                     // If logged in, execute the callback
@@ -710,8 +711,10 @@ while ($row = mysqli_fetch_assoc($result)) {
                 window.addEventListener("resize", updateRightColumnHeight);
             }
 
+
             // ==================== RSVP Button Functionality ====================
             const rsvpButtons = document.querySelectorAll(".rsvp-button-events-page");
+            console.log("RSVP Buttons:", rsvpButtons); // Debugging
             rsvpButtons.forEach((button) => {
                 button.addEventListener("click", function() {
                     const eventID = this.getAttribute("data-event-id");
