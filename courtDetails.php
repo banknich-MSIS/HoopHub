@@ -541,14 +541,13 @@ mysqli_close($con);
                     method: 'POST',
                     body: formData
                 })
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error("Network response was not ok");
-                    }
-                    return response.json(); // Expecting JSON response
+                .then(response => response.text()) // Get raw response first
+                .then(text => {
+                    console.log("Raw Response:", text); // Log raw response for debugging
+                    return JSON.parse(text); // Try parsing JSON
                 })
                 .then(data => {
-                    console.log("Response:", data); // Debugging
+                    console.log("Parsed Response:", data); // Debugging
 
                     // Show appropriate alert based on success or failure
                     if (data.success) {
@@ -563,6 +562,7 @@ mysqli_close($con);
                     alert("An error occurred. Please try again.");
                 });
         }
+
 
 
         // Function to handle "Add Review" button click
