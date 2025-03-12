@@ -94,44 +94,6 @@ mysqli_stmt_close($stmt);
     <link rel="icon" type="image/x-icon" href="Images/Icons/hoopHubBallLogo.svg">
     <link rel="apple-touch-icon" href="Images/Icons/HoopHubBallIphoneIcon.png">
     <link href="styles.css" rel="stylesheet">
-    <style>
-        .game-logs-container {
-            max-width: 800px;
-            margin-top: 20px;
-        }
-
-        .game-logs-container h2 {
-            color: var(--primary-color);
-            border-bottom: 2px solid var(--accent-color);
-            padding-bottom: 5px;
-            margin-bottom: 10px;
-        }
-
-        .game-logs {
-            max-height: 250px;
-            overflow-y: auto;
-            border: 1px solid #ccc;
-            padding: 10px;
-        }
-
-        .game-logs table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .game-logs th,
-        .game-logs td {
-            border: 1px solid #ccc;
-            padding: 8px;
-            text-align: left;
-            white-space: nowrap;
-            /* Prevents text from wrapping */
-        }
-
-        .game-logs th {
-            background-color: #FFB481;
-        }
-    </style>
 </head>
 
 <body>
@@ -188,53 +150,53 @@ mysqli_stmt_close($stmt);
 
             <div class="profile-details">
                 <!-- Player Stats Section -->
-                <?php if ($user["userTypeID"] == 1): ?>
+                <!-- < ?php if ($user["userTypeID"] == 1): ?>
                     <div class="player-stats" style="color: black;">
                         <h2 style="color: var(--accent-color);">Player Stats</h2>
                         <table>
                             <tr>
                                 <td style="padding-right: 20px;"><strong>Total Games Played:</strong></td>
-                                <td style="padding-right: 20px;"><?php echo $stats['totalGames']; ?></td>
+                                <td style="padding-right: 20px;">< ?php echo $stats['totalGames']; ?></td>
                             </tr>
                             <tr>
                                 <td style="padding-right: 20px;"><strong>Total Points:</strong></td>
-                                <td style="padding-right: 20px;"><?php echo $stats['totalPoints']; ?></td>
+                                <td style="padding-right: 20px;">< ?php echo $stats['totalPoints']; ?></td>
                                 <td style="padding-right: 20px;"><strong>Average Points:</strong></td>
-                                <td><?php echo number_format($stats['avgPoints'], 1); ?></td>
+                                <td>< ?php echo number_format($stats['avgPoints'], 1); ?></td>
                             </tr>
                             <tr>
                                 <td style="padding-right: 20px;"><strong>Total Rebounds:</strong></td>
-                                <td style="padding-right: 20px;"><?php echo $stats['totalRebounds']; ?></td>
+                                <td style="padding-right: 20px;">< ?php echo $stats['totalRebounds']; ?></td>
                                 <td style="padding-right: 20px;"><strong>Average Rebounds:</strong></td>
-                                <td><?php echo number_format($stats['avgRebounds'], 1); ?></td>
+                                <td>< ?php echo number_format($stats['avgRebounds'], 1); ?></td>
                             </tr>
                             <tr>
                                 <td style="padding-right: 20px;"><strong>Total Assists:</strong></td>
-                                <td style="padding-right: 20px;"><?php echo $stats['totalAssists']; ?></td>
+                                <td style="padding-right: 20px;">< ?php echo $stats['totalAssists']; ?></td>
                                 <td style="padding-right: 20px;"><strong>Average Assists:</strong></td>
-                                <td><?php echo number_format($stats['avgAssists'], 1); ?></td>
+                                <td>< ?php echo number_format($stats['avgAssists'], 1); ?></td>
                             </tr>
                             <tr>
                                 <td style="padding-right: 20px;"><strong>Total Steals:</strong></td>
-                                <td style="padding-right: 20px;"><?php echo $stats['totalSteals']; ?></td>
+                                <td style="padding-right: 20px;">< ?php echo $stats['totalSteals']; ?></td>
                                 <td style="padding-right: 20px;"><strong>Average Steals:</strong></td>
-                                <td><?php echo number_format($stats['avgSteals'], 1); ?></td>
+                                <td>< ?php echo number_format($stats['avgSteals'], 1); ?></td>
                             </tr>
                             <tr>
                                 <td style="padding-right: 20px;"><strong>Total Blocks:</strong></td>
-                                <td style="padding-right: 20px;"><?php echo $stats['totalBlocks']; ?></td>
+                                <td style="padding-right: 20px;">< ?php echo $stats['totalBlocks']; ?></td>
                                 <td style="padding-right: 20px;"><strong>Average Blocks:</strong></td>
-                                <td><?php echo number_format($stats['avgBlocks'], 1); ?></td>
+                                <td>< ?php echo number_format($stats['avgBlocks'], 1); ?></td>
                             </tr>
                             <tr>
                                 <td style="padding-right: 20px;"><strong>Total Turnovers:</strong></td>
-                                <td style="padding-right: 20px;"><?php echo $stats['totalTurnovers']; ?></td>
+                                <td style="padding-right: 20px;">< ?php echo $stats['totalTurnovers']; ?></td>
                                 <td style="padding-right: 20px;"><strong>Average Turnovers:</strong></td>
-                                <td><?php echo number_format($stats['avgTurnovers'], 1); ?></td>
+                                <td>< ?php echo number_format($stats['avgTurnovers'], 1); ?></td>
                             </tr>
                         </table>
                     </div>
-                <?php endif; ?>
+                < ?php endif; ?> -->
                 <!-- Game Logs Section -->
                 <div class="game-logs-container">
                     <h2 style="color: var(--accent-color);">Game Logs</h2>

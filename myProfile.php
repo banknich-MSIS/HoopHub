@@ -417,6 +417,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                 <!-- Add Stats Button -->
                 <div class="stats-section">
                     <button onclick="handleAddStats()" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">Add Stats</button>
+                    <button onclick="handleSeeStats()" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">Game Log</button>
                 </div>
 
 
