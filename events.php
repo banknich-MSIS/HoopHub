@@ -649,6 +649,13 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
                 attribution: '© OpenStreetMap contributors'
             }).addTo(map);
 
+            var customIcon = L.icon({
+                iconUrl: "Images/Icons/basketballPingIcon.svg",
+                iconSize: [32, 32],
+                iconAnchor: [16, 32],
+                popupAnchor: [0, -32]
+            });
+
             const geocoder = L.Control.Geocoder.nominatim();
             const locations = <?php echo json_encode($locations); ?>;
 
