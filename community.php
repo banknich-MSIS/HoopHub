@@ -253,6 +253,7 @@ $userID = $_SESSION['userID'] ?? null;
                 LEFT JOIN ActivePlayers ap ON c.courtID = ap.courtID
                 GROUP BY c.courtID, c.profilePicture
                 ORDER BY playerCount DESC
+                WHERE e.eventDate >= CURDATE()
                 LIMIT 4;
             ";
                 $courtsResult = mysqli_query($con, $courtsQuery);

@@ -394,45 +394,19 @@ while ($row = mysqli_fetch_assoc($result)) {
 
                     // Fetch events with pagination
                     $eventsQuery = "
-    SELECT 
-        e.eventID,
-        e.eventName,
-        e.eventDate,
-        e.eventTime,
-        e.eventType,
-        e.eventDescription,
-        l.locationID,
-        l.accessType,
-        l.latitude,
-        l.longitude,
-        a.addressID,
-        a.addressType,
-        a.state,
-        a.zip,
-        a.city,
-        a.street,
-        u.userID,
-        u.userName,
-        u.firstName,
-        u.lastName,
-        u.email,
-        u.phoneNumber,
-        er.registrationDate
-    FROM 
-        Event e
-    JOIN 
-        Location l ON e.locationID = l.locationID
-    JOIN 
-        Address a ON l.addressID = a.addressID
-    LEFT JOIN 
-        EventRegistration er ON e.eventID = er.eventID
-    LEFT JOIN 
-        User u ON er.userID = u.userID
-    WHERE 
-        e.eventDate >= CURDATE()
-    ORDER BY
-        e.eventDate ASC, e.eventTime ASC
-";
+                        SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, 
+                        e.eventType, e.eventDescription, l.locationID, l.accessType, 
+                        l.latitude, l.longitude, a.addressID, a.addressType, a.state, 
+                        a.zip, a.city, a.street, u.userID, u.userName, u.firstName, 
+                        u.lastName, u.email, u.phoneNumber, er.registrationDate
+                        FROM Event e
+                        JOIN Location l ON e.locationID = l.locationID
+                        JOIN Address a ON l.addressID = a.addressID
+                        LEFT JOIN EventRegistration er ON e.eventID = er.eventID
+                        LEFT JOIN User u ON er.userID = u.userID
+                        WHERE e.eventDate >= CURDATE()
+                        ORDER BYe.eventDate ASC, e.eventTime ASC
+                    ";
 
                     // Apply filters if any are selected
                     if (isset($_GET['event-type']) && !empty($_GET['event-type'])) {
