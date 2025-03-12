@@ -162,7 +162,7 @@ $zipCode = $_GET['zipCode'] ?? '';
                                     <p><?php echo htmlspecialchars("$eventDate at $eventTime"); ?></p>
                                     <p><?php echo htmlspecialchars($event['courtName']); ?></p>
                                     <p><?php echo htmlspecialchars($event['fullAddress']); ?></p>
-                                    <button class="rsvp-button">RSVP</button>
+                                    <button class="carousel-rsvp-button">RSVP</button>
                                 </div>
                             </div>
                         <?php endforeach; ?>
