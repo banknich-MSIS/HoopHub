@@ -2129,6 +2129,13 @@ span.close-popup {
   color: var(--accent-color);
 }
 
+form#event-form {
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  color: var(--primary-color);
+}
+
 div#event-popup {
   color: var(--primary-color);
 }
@@ -2159,6 +2166,8 @@ textarea#event-description {
   border: 1px solid var(--accent-color);
   border-radius: 6px;
 }
+
+/* ///////////////////// */
 
 .event-tooltip {
   position: absolute;
