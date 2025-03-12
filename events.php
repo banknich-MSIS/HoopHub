@@ -112,6 +112,18 @@ $locationsQuery = "
 $locationsResult = mysqli_query($con, $locationsQuery);
 $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
 
+$courtQuery = "
+    SELECT c.courtID, c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address, c.latitude, c.longitude
+    FROM Court c
+    JOIN Address a ON c.addressID = a.addressID
+    WHERE a.addressType = 'Court';
+";
+$result = mysqli_query($con, $courtQuery);
+
+if (!$result) {
+    die("Error with SQL query: " . mysqli_error($con));
+}
+
 $courts = [];
 while ($row = mysqli_fetch_assoc($result)) {
     // If lat/lng is missing, queue for geocoding
