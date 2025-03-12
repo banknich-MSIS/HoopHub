@@ -562,6 +562,19 @@ while ($row = mysqli_fetch_assoc($result)) {
                 overlayLoginSignupHidden(); // Hide overlay
             }
 
+            // Attach event listeners to close buttons
+            const closeLoginButton = document.querySelector("#loginPopup .close");
+            const closeSignupButton = document.querySelector("#signupPopup .close");
+
+            if (closeLoginButton) {
+                closeLoginButton.addEventListener("click", closeLoginPopup);
+            }
+
+            if (closeSignupButton) {
+                closeSignupButton.addEventListener("click", closeSignupPopup);
+            }
+
+
             // Add event listener to the overlay to close popups when clicking outside
 
             const popupOverlay = document.getElementById("popup-overlay");
