@@ -29,6 +29,14 @@ nav ul li a:hover {
   transform: scale(1.1);
 }
 
+nav ul li a.hoop-hub-button,
+nav ul li a.user-account-button {
+  display: inline-block;
+  transition: transform 0.3s ease;
+  transform-origin: left center;
+  will-change: transform; /* Optimize for scaling */
+}
+
 .success {
   text-align: center;
   color: green;
@@ -436,7 +444,7 @@ nav ul {
 nav ul li a {
   color: var(--text-primary);
   display: inline-block;
-  transition: transform 0.3s ease-in-out;
+  transition: transform 0.3s ease;
   font-size: 1.375rem; /* Changed from 22px to rem for responsiveness */
   font-weight: bold;
   text-decoration: none;
