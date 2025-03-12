@@ -24,7 +24,7 @@ if ($courtID <= 0) {
 $sql = "
     SELECT c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address,
            c.surfaceType, c.indoorOutdoor, c.courtCount, c.courtSize, c.lightingAvailable, c.courtCondition,
-           c.profilePicture, c.latitude, c.longitude
+           c.profilePicture
     FROM Court c
     JOIN Address a ON c.addressID = a.addressID
     WHERE c.courtID = $courtID;
