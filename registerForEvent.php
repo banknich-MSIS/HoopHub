@@ -8,7 +8,7 @@ error_reporting(E_ALL);
 header('Content-Type: application/json');
 
 // Check if the user is logged in
-if (!isset($_SESSION['userID'])) {
+if (!isset($_SESSION['user']['userID'])) {
     echo json_encode(["success" => false, "message" => "User not logged in."]);
     exit;
 }
