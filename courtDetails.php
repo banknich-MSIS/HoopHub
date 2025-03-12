@@ -545,18 +545,25 @@ mysqli_close($con);
                     if (!response.ok) {
                         throw new Error("Network response was not ok");
                     }
-                    return response.text();
+                    return response.json(); // Expecting JSON response
                 })
                 .then(data => {
                     console.log("Response:", data); // Debugging
-                    alert(data); // Show success or error message
-                    location.reload(); // Reload the page to update the UI
+
+                    // Show appropriate alert based on success or failure
+                    if (data.success) {
+                        alert(data.message); // Show success message
+                        location.reload(); // Reload to update UI
+                    } else {
+                        alert("Error: " + data.message); // Show error message
+                    }
                 })
                 .catch(error => {
                     console.error('Error:', error);
                     alert("An error occurred. Please try again.");
                 });
         }
+
 
         // Function to handle "Add Review" button click
         function handleAddReviewClick(courtID) {
