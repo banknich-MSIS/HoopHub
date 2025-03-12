@@ -572,7 +572,10 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
 
             // ==================== Map Initialization and Markers ====================
             document.addEventListener("DOMContentLoaded", function() {
+                console.log("Initializing map...");
+
                 const map = L.map('map');
+                console.log("Map initialized:", map);
 
                 // Add tile layer
                 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -580,6 +583,8 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
                 }).addTo(map).on('tileerror', function(error) {
                     console.error("Tile layer error:", error);
                 });
+
+                console.log("Tile layer added.");
 
                 // Add custom icon
                 const customIcon = L.icon({
@@ -589,12 +594,15 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
                     popupAnchor: [0, -32]
                 });
 
+                console.log("Custom icon loaded:", customIcon);
+
                 // Fetch locations from PHP
                 const locations = <?php echo json_encode($locations); ?>;
                 console.log("Locations from PHP:", locations); // Debugging
 
                 // Function to add markers to the map
                 function addMarkers(locations) {
+                    console.log("Adding markers...");
                     const bounds = L.latLngBounds();
                     locations.forEach(location => {
                         if (location.latitude && location.longitude) {
@@ -603,6 +611,7 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
                             }).addTo(map);
                             marker.bindPopup(`<b>${location.name}</b><br>${location.full_address}`);
                             bounds.extend([location.latitude, location.longitude]);
+                            console.log("Marker added:", location);
                         } else {
                             console.warn("Missing latitude/longitude for location:", location);
                         }
@@ -610,11 +619,15 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
 
                     if (locations.length > 0) {
                         map.fitBounds(bounds); // Fit map to markers
+                        console.log("Map fitted to bounds.");
+                    } else {
+                        console.warn("No valid locations to add markers.");
                     }
                 }
 
                 // Function to center the map on the user's location
                 function centerMapOnUserLocation() {
+                    console.log("Requesting user location...");
                     if ("geolocation" in navigator) {
                         navigator.geolocation.getCurrentPosition(
                             (position) => {
@@ -636,6 +649,7 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
 
                 // Function to fallback to zip code or default view
                 function fallbackToZipCode() {
+                    console.log("Falling back to zip code...");
                     const zipCode = prompt("Please enter your zip code to center the map:");
                     if (zipCode) {
                         getCoordinatesFromZipCode(zipCode)
@@ -654,6 +668,7 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
 
                 // Function to get coordinates from a zip code
                 async function getCoordinatesFromZipCode(zipCode) {
+                    console.log("Fetching coordinates for zip code:", zipCode);
                     const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&postalcode=${zipCode}&country=US`);
                     const data = await response.json();
                     if (data.length > 0) {
@@ -668,6 +683,7 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
 
                 // Function to set a default view (center of the US)
                 function setDefaultView() {
+                    console.log("Setting default view...");
                     map.setView([39.8283, -98.5795], 4); // Center of the US
                     console.log("Using default view.");
                 }
