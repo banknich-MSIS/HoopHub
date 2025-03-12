@@ -208,9 +208,10 @@ $zipCode = $_GET['zipCode'] ?? '';
                                 <h3><?php echo htmlspecialchars($trainer['specialty']); ?></h3>
                                 <h3><?php echo htmlspecialchars($trainer['experienceYears'] . ' years experience'); ?></h3>
                             </div>
-                            <button class="trainer-button">RSVP</button>
+                            <button class="rsvp-button-events-page" data-event-id="<?php echo $event['eventID']; ?>" <?php echo !$userID ? 'disabled' : ''; ?>>
+                                <?php echo $userID ? 'RSVP' : 'Log In to RSVP'; ?>
+                            </button>
                         </div>
-                    <?php endforeach; ?>
                 </div>
                 <div class="trainers-img-column">
                     <img src="Images/trainingPhotoCommunityPageCropped.png" alt="Training Photo">
@@ -319,6 +320,7 @@ $zipCode = $_GET['zipCode'] ?? '';
         </div>
     </footer>
     <script>
+    
         document.addEventListener("DOMContentLoaded", function() {
             const filterForm = document.getElementById("filterForm");
 
