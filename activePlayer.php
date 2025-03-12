@@ -12,16 +12,17 @@ if (!$con) {
 // Debugging: Log received data
 error_log("Received courtID: " . ($_POST['courtID'] ?? 'NULL'));
 error_log("Received action: " . ($_POST['action'] ?? 'NULL'));
-error_log("Session userID: " . ($_SESSION['userID'] ?? 'NULL'));
+error_log("Session userID: " . ($_SESSION['user']['userID'] ?? 'NULL'));
 
-if (isset($_POST['courtID']) && isset($_POST['action']) && isset($_SESSION['userID'])) {
+if (isset($_POST['courtID']) && isset($_POST['action']) && isset($_SESSION['user']['userID'])) {
     $courtID = intval($_POST['courtID']);
-    $userID = intval($_SESSION['userID']);
+    $userID = intval($_SESSION['user']['userID']);
+
     $action = $_POST['action'];
 
     error_log("Received courtID: " . ($_POST['courtID'] ?? 'NULL'));
     error_log("Received action: " . ($_POST['action'] ?? 'NULL'));
-    error_log("Session userID: " . ($_SESSION['userID'] ?? 'NULL'));
+    error_log("Session userID: " . ($_SESSION['user']['userID'] ?? 'NULL'));
 
     if ($action == 'checkin') {
         // Step 1: Check if the user is already checked in to another court
