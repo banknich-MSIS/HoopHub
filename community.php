@@ -4,6 +4,7 @@ ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
 session_start();
+error_log("User ID in session: " . ($_SESSION['user']['userID'] ?? 'Not set'));
 
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
 if (!$con) {
@@ -284,23 +285,23 @@ if (isset($_SESSION['user']['userID'])) { // Check for nested userID
                                     <p><?php echo htmlspecialchars("$eventDate at $eventTime"); ?></p>
                                     <p><?php echo htmlspecialchars($event['courtName']); ?></p>
                                     <p><?php echo htmlspecialchars($event['fullAddress']); ?></p>
-                                    <button class="carousel-rsvp-button">RSVP</button>
+                                    <button class="carousel-rsvp-button" data-event-id="<?php echo $event['eventID']; ?>RSVP</button>
                                 </div>
                             </div>
                         <?php endforeach; ?>
                     </div>
 
                     <!-- Progress Bar -->
-                    <div class="carousel-progress">
-                        <?php for ($i = 0; $i < count($carouselEvents); $i++): ?>
-                            <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>" onclick="goToEvent(<?php echo $i; ?>)"></div>
-                        <?php endfor; ?>
-                    </div>
+                    <div class=" carousel-progress">
+                                        <?php for ($i = 0; $i < count($carouselEvents); $i++): ?>
+                                            <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>" onclick="goToEvent(<?php echo $i; ?>)"></div>
+                                        <?php endfor; ?>
+                                </div>
 
-                    <!-- See More Button -->
-                    <a href="events.php" class="see-more-button">See More Events</a>
-                </div>
-            </div>
+                                <!-- See More Button -->
+                                <a href="events.php" class="see-more-button">See More Events</a>
+                            </div>
+                    </div>
         </section>
         <!-- Connect with Trainers and Teams Section -->
         <section class="trainers-section">
@@ -590,44 +591,40 @@ if (isset($_SESSION['user']['userID'])) { // Check for nested userID
 
         carouselRSVPButtons.forEach((button) => {
             button.addEventListener("click", function() {
-                const eventID = this.getAttribute("data-event-id");
-                const userID = <?php echo $userID ? $userID : 'null'; ?>;
+                const eventID = this.getAttribute("data-event-id"); // Get the event ID from the button
+                const userID = <?php echo isset($_SESSION['user']['userID']) ? $_SESSION['user']['userID'] : 'null'; ?>; // Get the user ID from PHP session
+
                 console.log("RSVP Button Clicked - Event ID:", eventID, "User ID:", userID); // Debugging
 
                 // Check if the user is logged in
                 if (!userID) {
                     console.log("User not logged in. Opening login popup..."); // Debugging
-                    console.log("User ID = ".$_SESSION['user']['userID']);
-                    requireLogin(() => {
-                        console.log("User logged in. Retrying RSVP..."); // Debugging
-                        rsvpForEvent(eventID);
-                    });
+                    openLoginPopup(); // Open the login popup
                 } else {
                     console.log("User logged in. Proceeding with RSVP..."); // Debugging
-                    rsvpForEvent(eventID);
+                    rsvpForEvent(eventID, userID); // Call the RSVP function
                 }
             });
         });
 
-        // Function to handle RSVP for an event
-        function rsvpForEvent(eventID) {
-            const userID = <?php echo $userID ? $userID : 'null'; ?>;
 
+        // Function to handle RSVP for an event
+        function rsvpForEvent(eventID, userID) {
             fetch("registerForEvent.php", {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
                     },
                     body: JSON.stringify({
-                        eventID,
-                        userID,
+                        eventID: eventID,
+                        userID: userID,
                     }),
                 })
                 .then((response) => response.json())
                 .then((data) => {
                     if (data.success) {
                         alert("You have successfully RSVP'd for this event!");
-                        location.reload();
+                        location.reload(); // Reload the page to reflect the changes
                     } else {
                         alert("Error: " + data.message);
                     }
