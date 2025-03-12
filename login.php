@@ -51,6 +51,7 @@ if (!password_verify($password, $user['userPassword'])) {
 // Login successful
 $_SESSION['user'] = [
     'userID' => $user['userID'],
+    'userTypeID' => $user['userTypeID'],
     'email' => $email
 ];
 
