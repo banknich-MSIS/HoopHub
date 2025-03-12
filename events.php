@@ -571,28 +571,113 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
             }
 
             // ==================== Map Initialization and Markers ====================
-            const map = L.map('map').setView([39.8283, -98.5795], 4);
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '© OpenStreetMap contributors'
-            }).addTo(map);
+            document.addEventListener("DOMContentLoaded", function() {
+                const map = L.map('map');
 
-            const customIcon = L.icon({
-                iconUrl: "Images/Icons/basketballPingIcon.svg",
-                iconSize: [32, 32],
-                iconAnchor: [16, 32],
-                popupAnchor: [0, -32]
-            });
+                // Add tile layer
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '© OpenStreetMap contributors'
+                }).addTo(map).on('tileerror', function(error) {
+                    console.error("Tile layer error:", error);
+                });
 
-            const locations = <?php echo json_encode($locations); ?>;
-            locations.forEach(location => {
-                if (location.latitude && location.longitude) {
-                    const marker = L.marker([location.latitude, location.longitude], {
-                        icon: customIcon
-                    }).addTo(map);
-                    marker.bindPopup(`<b>${location.name}</b><br>${location.full_address}`);
+                // Add custom icon
+                const customIcon = L.icon({
+                    iconUrl: "Images/Icons/basketballPingIcon.svg",
+                    iconSize: [32, 32],
+                    iconAnchor: [16, 32],
+                    popupAnchor: [0, -32]
+                });
+
+                // Fetch locations from PHP
+                const locations = <?php echo json_encode($locations); ?>;
+                console.log("Locations from PHP:", locations); // Debugging
+
+                // Function to add markers to the map
+                function addMarkers(locations) {
+                    const bounds = L.latLngBounds();
+                    locations.forEach(location => {
+                        if (location.latitude && location.longitude) {
+                            const marker = L.marker([location.latitude, location.longitude], {
+                                icon: customIcon
+                            }).addTo(map);
+                            marker.bindPopup(`<b>${location.name}</b><br>${location.full_address}`);
+                            bounds.extend([location.latitude, location.longitude]);
+                        } else {
+                            console.warn("Missing latitude/longitude for location:", location);
+                        }
+                    });
+
+                    if (locations.length > 0) {
+                        map.fitBounds(bounds); // Fit map to markers
+                    }
                 }
-            });
 
+                // Function to center the map on the user's location
+                function centerMapOnUserLocation() {
+                    if ("geolocation" in navigator) {
+                        navigator.geolocation.getCurrentPosition(
+                            (position) => {
+                                const userLat = position.coords.latitude;
+                                const userLng = position.coords.longitude;
+                                map.setView([userLat, userLng], 13); // Zoom level 13
+                                console.log("Centered on user location:", userLat, userLng);
+                            },
+                            (error) => {
+                                console.warn("Geolocation error:", error);
+                                fallbackToZipCode(); // Fallback to zip code or default view
+                            }
+                        );
+                    } else {
+                        console.warn("Geolocation is not supported by this browser.");
+                        fallbackToZipCode(); // Fallback to zip code or default view
+                    }
+                }
+
+                // Function to fallback to zip code or default view
+                function fallbackToZipCode() {
+                    const zipCode = prompt("Please enter your zip code to center the map:");
+                    if (zipCode) {
+                        getCoordinatesFromZipCode(zipCode)
+                            .then(coords => {
+                                map.setView([coords.lat, coords.lng], 13); // Zoom level 13
+                                console.log("Centered on zip code:", zipCode, coords);
+                            })
+                            .catch(error => {
+                                console.error("Error fetching coordinates for zip code:", error);
+                                setDefaultView(); // Fallback to default view
+                            });
+                    } else {
+                        setDefaultView(); // Fallback to default view
+                    }
+                }
+
+                // Function to get coordinates from a zip code
+                async function getCoordinatesFromZipCode(zipCode) {
+                    const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&postalcode=${zipCode}&country=US`);
+                    const data = await response.json();
+                    if (data.length > 0) {
+                        return {
+                            lat: parseFloat(data[0].lat),
+                            lng: parseFloat(data[0].lon)
+                        };
+                    } else {
+                        throw new Error("No coordinates found for the provided zip code.");
+                    }
+                }
+
+                // Function to set a default view (center of the US)
+                function setDefaultView() {
+                    map.setView([39.8283, -98.5795], 4); // Center of the US
+                    console.log("Using default view.");
+                }
+
+                // Add markers to the map
+                addMarkers(locations);
+
+                // Center the map on the user's location or fallback
+                centerMapOnUserLocation();
+            });
             // ==================== Event Filtering by Location ====================
             const eventFilterForm = document.getElementById('event-filter-form');
             if (eventFilterForm) {
