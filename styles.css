@@ -24,17 +24,8 @@
 
 /*////////////////////////////////// GENERAL STYLES /////////////////////////////////////////*/
 
-nav ul li a:hover {
-  color: var(--primary-color);
+nav ul li a:not(.hoop-hub-button):not(.user-account-button):hover {
   transform: scale(1.1);
-}
-
-nav ul li a.hoop-hub-button,
-nav ul li a.user-account-button {
-  display: inline-block;
-  transition: transform 0.3s ease;
-  transform-origin: left center;
-  will-change: transform; /* Optimize for scaling */
 }
 
 .success {
@@ -441,7 +432,7 @@ nav ul {
   background-color: var(--secondary-color);
 }
 
-nav ul li a {
+nav ul li a:not(.hoop-hub-button):not(.user-account-button) {
   color: var(--text-primary);
   display: inline-block;
   transition: transform 0.3s ease;
