@@ -205,7 +205,7 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
                     <div id="location-results"></div>
                     <input type="hidden" id="location-id" name="location-id"> <!-- Hidden field to store selected location ID -->
 
-                    <div id="map" style="height: 300px; width: 100%; border-radius: 10px; border: 2px solid #AA3509;"></div>
+                    <div id="map-event-popup"></div>
                 </div>
 
                 <button type="submit" class="full-width-button">Create Event</button>
@@ -572,7 +572,7 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
 
             // ==================== Map Initialization and Markers ====================
             document.addEventListener("DOMContentLoaded", function() {
-                const map = L.map('map');
+                const map = L.map('map-event-popup');
 
                 // Add tile layer
                 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
