@@ -244,12 +244,14 @@ while ($row = mysqli_fetch_assoc($result)) {
                 </div>
 
                 <div class="right-column">
-                    <label for="location-search">Location:</label>
-                    <input type="text" id="location-search-popup" name="location-search-popup" placeholder="Search for a location..." required>
-                    <div id="location-results"></div>
-                    <input type="hidden" id="location-id" name="location-id"> <!-- Hidden field to store selected location ID -->
-
+                    <!-- Add this search input for filtering markers -->
+                    <div class="filter-bar">
+                        <input type="text" id="searchInput" placeholder="Search courts by name or address..." />
+                        <button id="searchBtn">Search</button>
+                    </div>
                     <div id="map-event-popup"></div>
+                    <!-- Add this "Select" button (initially hidden) -->
+                    <button id="selectCourtButton" style="display: none;">Select Court</button>
                 </div>
 
                 <button type="submit" class="full-width-button">Create Event</button>
@@ -638,20 +640,42 @@ while ($row = mysqli_fetch_assoc($result)) {
 
             // Function to check if the user is logged in
             function requireLogin(callback) {
-                // Check if the user is logged in (e.g., by checking a session variable or token)
                 const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
 
                 if (isLoggedIn) {
                     // If logged in, execute the callback
-                    callback();
+                    if (callback) callback();
                 } else {
-                    // If not logged in, show a login popup or redirect to the login page
-                    openLoginPopup(); // Assuming you have a function to open the login popup
+                    // If not logged in, show the login popup
+                    openLoginPopup();
+
+                    // Listen for successful login
+                    document.getElementById("loginForm").addEventListener("submit", function(event) {
+                        event.preventDefault();
+
+                        let formData = new FormData(this);
+
+                        fetch("login.php", {
+                                method: "POST",
+                                body: formData,
+                            })
+                            .then((response) => response.json())
+                            .then((data) => {
+                                if (data.success) {
+                                    alert(data.message);
+                                    setTimeout(() => {
+                                        closeLoginPopup();
+                                        overlayLoginSignupHidden();
+                                        if (callback) callback(); // Execute the callback after login
+                                    }, 1000);
+                                } else {
+                                    alert(data.message);
+                                }
+                            })
+                            .catch((error) => console.error("Error:", error));
+                    });
                 }
             }
-
-
-
 
             // ==================== General Utility Functions ====================
             function setElementHeight(element, height) {
@@ -680,32 +704,44 @@ while ($row = mysqli_fetch_assoc($result)) {
                     const eventID = this.getAttribute("data-event-id");
                     const userID = <?php echo $userID ? $userID : 'null'; ?>;
 
+                    // Check if the user is logged in
                     if (!userID) {
-                        requireLogin();
+                        requireLogin(() => {
+                            // If the user logs in successfully, retry the RSVP action
+                            rsvpForEvent(eventID);
+                        });
+                    } else {
+                        // If the user is logged in, proceed with RSVP
+                        rsvpForEvent(eventID);
                     }
-
-                    fetch("registerForEvent.php", {
-                            method: "POST",
-                            headers: {
-                                "Content-Type": "application/json",
-                            },
-                            body: JSON.stringify({
-                                eventID,
-                                userID,
-                            }),
-                        })
-                        .then((response) => response.json())
-                        .then((data) => {
-                            if (data.success) {
-                                alert("You have successfully RSVP'd for this event!");
-                                location.reload();
-                            } else {
-                                alert("Error: " + data.message);
-                            }
-                        })
-                        .catch((error) => console.error("Error:", error));
                 });
             });
+
+            // Function to handle RSVP for an event
+            function rsvpForEvent(eventID) {
+                const userID = <?php echo $userID ? $userID : 'null'; ?>;
+
+                fetch("registerForEvent.php", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({
+                            eventID,
+                            userID,
+                        }),
+                    })
+                    .then((response) => response.json())
+                    .then((data) => {
+                        if (data.success) {
+                            alert("You have successfully RSVP'd for this event!");
+                            location.reload();
+                        } else {
+                            alert("Error: " + data.message);
+                        }
+                    })
+                    .catch((error) => console.error("Error:", error));
+            }
 
             // ==================== FullCalendar Initialization ====================
             const calendarEvents = <?php echo $userID ? json_encode($calendarEvents) : '[]'; ?>;
@@ -779,41 +815,24 @@ while ($row = mysqli_fetch_assoc($result)) {
             const eventPopup = document.getElementById("event-popup");
             const openPopupButton = document.getElementById("add-event-button");
             const closePopupButton = document.querySelector(".close-popup");
-            const locationSearch = document.getElementById("location-search");
-            const locationResults = document.getElementById("location-results");
 
             if (eventPopup && openPopupButton && closePopupButton) {
-                openPopupButton.addEventListener("click", () => (eventPopup.style.display = "block"));
-                closePopupButton.addEventListener("click", () => (eventPopup.style.display = "none"));
-            }
-
-            if (locationSearch && locationResults) {
-                locationSearch.addEventListener("input", function() {
-                    const query = locationSearch.value.trim();
-                    if (query.length >= 2) fetchLocations(query);
-                    else locationResults.innerHTML = "";
+                openPopupButton.addEventListener("click", () => {
+                    const userID = <?php echo $userID ? $userID : 'null'; ?>;
+                    if (!userID) {
+                        requireLogin(() => {
+                            eventPopup.style.display = "block";
+                        });
+                    } else {
+                        eventPopup.style.display = "block";
+                    }
                 });
 
-                function fetchLocations(query) {
-                    fetch(`searchLocations.php?query=${encodeURIComponent(query)}`)
-                        .then((response) => response.json())
-                        .then((data) => {
-                            locationResults.innerHTML = "";
-                            data.forEach((location) => {
-                                const locationItem = document.createElement("div");
-                                locationItem.className = "location-item";
-                                locationItem.textContent = `${location.street}, ${location.city}, ${location.state} ${location.zip}`;
-                                locationItem.addEventListener("click", () => {
-                                    locationSearch.value = `${location.street}, ${location.city}, ${location.state} ${location.zip}`;
-                                    document.getElementById("location-id").value = location.locationID;
-                                    locationResults.innerHTML = "";
-                                });
-                                locationResults.appendChild(locationItem);
-                            });
-                        })
-                        .catch((error) => console.error("Error fetching locations:", error));
-                }
+                closePopupButton.addEventListener("click", () => {
+                    eventPopup.style.display = "none";
+                });
             }
+
 
             // ==================== Map Initialization and Markers ====================
             const map = L.map("map-event-popup").setView([39.1658, -86.5260], 13);
@@ -822,7 +841,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
             }).addTo(map);
 
-            const locations = <?php echo json_encode($locations); ?>;
+            /*** Custom Map Marker ***/
             const customIcon = L.icon({
                 iconUrl: "Images/Icons/basketballPingIcon.svg",
                 iconSize: [32, 32],
@@ -830,13 +849,80 @@ while ($row = mysqli_fetch_assoc($result)) {
                 popupAnchor: [0, -32],
             });
 
-            locations.forEach((location) => {
-                if (location.latitude && location.longitude) {
-                    L.marker([location.latitude, location.longitude], {
-                            icon: customIcon
-                        })
-                        .addTo(map)
-                        .bindPopup(`<b>${location.name}</b><br>${location.full_address}`);
+            /*** Load Court Data & Add Markers ***/
+            const courts = <?php echo json_encode($courts); ?>;
+            let markers = []; // Store all markers
+            let selectedCourt = null; // Store the selected court
+
+            // Function to add a marker to the map
+            function addMarker(lat, lon, court) {
+                const marker = L.marker([lat, lon], {
+                        icon: customIcon
+                    })
+                    .addTo(map)
+                    .bindPopup(
+                        `<b>${court.name}</b><br>${court.full_address}<br>
+                 <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`, {
+                            className: "custom-popup"
+                        }
+                    );
+
+                // Store marker with court data
+                markers.push({
+                    marker,
+                    court
+                });
+
+                // Add click event to select the court
+                marker.on("click", () => {
+                    selectedCourt = court; // Set the selected court
+                    document.getElementById("selectCourtButton").style.display = "block"; // Show the "Select" button
+                });
+            }
+
+            // Function to update markers based on search text
+            function updateMarkers(searchText) {
+                // Clear all markers from the map
+                markers.forEach(({
+                    marker
+                }) => map.removeLayer(marker));
+
+                // Filter courts based on search text
+                const filteredCourts = courts.filter(
+                    (court) =>
+                    court.name.toLowerCase().includes(searchText.toLowerCase()) ||
+                    court.full_address.toLowerCase().includes(searchText.toLowerCase())
+                );
+
+                // Add filtered markers back to the map
+                filteredCourts.forEach((court) => addMarker(court.latitude, court.longitude, court));
+            }
+            // Handle Search
+            document.getElementById("searchBtn").addEventListener("click", function() {
+                const searchText = document.getElementById("searchInput").value.trim();
+                updateMarkers(searchText);
+            });
+
+            document.getElementById("searchInput").addEventListener("keyup", function(event) {
+                if (event.key === "Enter") {
+                    updateMarkers(event.target.value.trim());
+                }
+            });
+
+            // Handle "Select Court" button click
+            document.getElementById("selectCourtButton").addEventListener("click", function() {
+                if (selectedCourt) {
+                    alert(`Selected Court: ${selectedCourt.name}`);
+                    // You can now use selectedCourt.courtID or other details for event creation
+                    document.getElementById("location-id").value = selectedCourt.courtID; // Store the selected court ID
+                    document.getElementById("selectCourtButton").style.display = "none"; // Hide the "Select" button
+                }
+            });
+
+            // Initialize all markers at first
+            courts.forEach((court) => {
+                if (court.latitude && court.longitude) {
+                    addMarker(court.latitude, court.longitude, court);
                 }
             });
 
