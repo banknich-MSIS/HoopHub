@@ -10,8 +10,9 @@ if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
 
-$eventType = $_GET['eventType'] ?? '';
-$zipCode = $_GET['zipCode'] ?? '';
+$eventType = htmlspecialchars($_GET['eventType'] ?? '');
+$zipCode = htmlspecialchars($_GET['zipCode'] ?? '');
+$userID = $_SESSION['userID'] ?? null;
 ?>
 
 <!DOCTYPE html>
@@ -128,25 +129,40 @@ $zipCode = $_GET['zipCode'] ?? '';
     WHERE 1=1
 ";
 
-                        // Add event type filter
                         if (!empty($eventType)) {
-                            $calendarEventsQuery .= " AND e.eventType = '$eventType'";
+                            $calendarEventsQuery .= " AND e.eventType = ?";
                         }
-
-                        // Add zip code filter
                         if (!empty($zipCode)) {
-                            $calendarEventsQuery .= " AND a.zip = '$zipCode'";
+                            $calendarEventsQuery .= " AND a.zip = ?";
                         }
 
                         $calendarEventsQuery .= " ORDER BY e.eventDate ASC;";
 
-                        $calendarEventsResult = mysqli_query($con, $calendarEventsQuery);
-                        $calendarEvents = mysqli_fetch_all($calendarEventsResult, MYSQLI_ASSOC);
+                        $stmt = $con->prepare($calendarEventsQuery);
+                        if (!empty($eventType) && !empty($zipCode)) {
+                            $stmt->bind_param("ss", $eventType, $zipCode);
+                        } elseif (!empty($eventType)) {
+                            $stmt->bind_param("s", $eventType);
+                        } elseif (!empty($zipCode)) {
+                            $stmt->bind_param("s", $zipCode);
+                        }
+                        $stmt->execute();
+                        $calendarEventsResult = $stmt->get_result();
+                        $calendarEvents = $calendarEventsResult->fetch_all(MYSQLI_ASSOC);
 
                         // Fetch only 4 events for the carousel with the same filters
                         $carouselEventsQuery = str_replace("ORDER BY e.eventDate ASC", "ORDER BY e.eventDate ASC LIMIT 4", $calendarEventsQuery);
-                        $carouselEventsResult = mysqli_query($con, $carouselEventsQuery);
-                        $carouselEvents = mysqli_fetch_all($carouselEventsResult, MYSQLI_ASSOC);
+                        $stmt = $con->prepare($carouselEventsQuery);
+                        if (!empty($eventType) && !empty($zipCode)) {
+                            $stmt->bind_param("ss", $eventType, $zipCode);
+                        } elseif (!empty($eventType)) {
+                            $stmt->bind_param("s", $eventType);
+                        } elseif (!empty($zipCode)) {
+                            $stmt->bind_param("s", $zipCode);
+                        }
+                        $stmt->execute();
+                        $carouselEventsResult = $stmt->get_result();
+                        $carouselEvents = $carouselEventsResult->fetch_all(MYSQLI_ASSOC);
                         ?>
 
                         <?php
@@ -197,6 +213,9 @@ $zipCode = $_GET['zipCode'] ?? '';
                     LIMIT 3;
                 ";
                     $trainersResult = mysqli_query($con, $trainersQuery);
+                    if (!$trainersResult) {
+                        die("Database error: " . mysqli_error($con));
+                    }
                     $trainers = mysqli_fetch_all($trainersResult, MYSQLI_ASSOC);
 
                     foreach ($trainers as $trainer):
@@ -208,15 +227,16 @@ $zipCode = $_GET['zipCode'] ?? '';
                                 <h3><?php echo htmlspecialchars($trainer['specialty']); ?></h3>
                                 <h3><?php echo htmlspecialchars($trainer['experienceYears'] . ' years experience'); ?></h3>
                             </div>
-                            <button class="rsvp-button-events-page" data-event-id="<?php echo $event['eventID']; ?>" <?php echo !$userID ? 'disabled' : ''; ?>>
-                                <?php echo $userID ? 'RSVP' : 'Log In to RSVP'; ?>
+                            <button class="trainer-rsvp-button" data-trainer-id="<?php echo $trainer['userID']; ?>" <?php echo !$userID ? 'disabled' : ''; ?>>
+                                <?php echo $userID ? 'Contact' : 'Log In to Contact'; ?>
                             </button>
                         </div>
-                </div>
+                    <?php endforeach; ?>
+                </div> <!-- Close the trainers-column div -->
                 <div class="trainers-img-column">
                     <img src="Images/trainingPhotoCommunityPageCropped.png" alt="Training Photo">
                 </div>
-            </div>
+            </div> <!-- Close the trainers-container div -->
         </section>
 
         <!-- Busy Courts Near You Section -->
@@ -320,33 +340,29 @@ $zipCode = $_GET['zipCode'] ?? '';
         </div>
     </footer>
     <script>
-    
         document.addEventListener("DOMContentLoaded", function() {
             const filterForm = document.getElementById("filterForm");
 
             // Handle form submission
             filterForm.addEventListener("submit", function(event) {
                 event.preventDefault(); // Prevent page reload
-
-                // Get filter values
                 const eventType = document.getElementById("eventType").value;
                 const zipCode = document.getElementById("zipCode").value;
-
-                // Reload the page with filters as query parameters
                 window.location.href = `community.php?eventType=${eventType}&zipCode=${zipCode}`;
             });
 
-            // Initialize FullCalendar with filtered events
+            // Initialize FullCalendar
             var calendarEvents = <?php echo json_encode($calendarEvents); ?>;
-
             var formattedEvents = calendarEvents.map(function(event) {
                 return {
                     title: event.eventName,
                     start: event.eventDate + 'T' + event.eventTime,
                     extendedProps: {
                         description: event.courtName + ' - ' + event.fullAddress,
-                        url: '#'
-                    }
+                        url: '#',
+                        eventType: event.eventType
+                    },
+                    className: 'fc-event-' + event.eventType.toLowerCase()
                 };
             });
 
@@ -400,77 +416,8 @@ $zipCode = $_GET['zipCode'] ?? '';
                 };
             });
 
-            // Initialize FullCalendar
-            var calendarEl = document.getElementById('calendar');
-            var calendar = new FullCalendar.Calendar(calendarEl, {
-                initialView: 'dayGridMonth',
-                headerToolbar: {
-                    left: '', // No buttons on the left
-                    center: 'title', // Title centered at the top
-                    right: '' // No buttons on the right
-                },
-                customButtons: {
-                    prev: {
-                        text: 'Prev',
-                        click: function() {
-                            calendar.prev();
-                        }
-                    },
-                    next: {
-                        text: 'Next',
-                        click: function() {
-                            calendar.next();
-                        }
-                    },
-                    today: {
-                        text: 'Today',
-                        click: function() {
-                            calendar.today();
-                        }
-                    },
-                    month: {
-                        text: 'Month',
-                        click: function() {
-                            calendar.changeView('dayGridMonth');
-                        }
-                    },
-                    week: {
-                        text: 'Week',
-                        click: function() {
-                            calendar.changeView('timeGridWeek');
-                        }
-                    }
-                },
-                footerToolbar: {
-                    left: 'prev,today,next', // Buttons on the left
-                    center: '', // No content in the center
-                    right: 'month,week' // Buttons on the right
-                },
-                events: formattedEvents,
-                eventClick: function(info) {
-                    window.location.href = info.event.extendedProps.url;
-                },
-                eventDidMount: function(info) {
-                    info.el.setAttribute('data-event-type', info.event.extendedProps.eventType);
-                },
-                eventMouseEnter: function(info) {
-                    var tooltip = document.createElement('div');
-                    tooltip.className = 'event-tooltip';
-                    tooltip.innerHTML = `<strong>${info.event.title}</strong><br>${info.event.extendedProps.description}`;
-                    document.body.appendChild(tooltip);
-
-                    var rect = info.el.getBoundingClientRect();
-                    tooltip.style.position = 'absolute';
-                    tooltip.style.top = rect.top + window.scrollY - tooltip.offsetHeight - 10 + 'px';
-                    tooltip.style.left = rect.left + window.scrollX + 'px';
-
-                    info.el.addEventListener('mouseleave', function() {
-                        tooltip.remove();
-                    });
-                }
-            });
-            calendar.render();
         });
+
         document.addEventListener("DOMContentLoaded", function() {
             // Define a custom icon for the map markers
             var customIcon = L.icon({
@@ -486,19 +433,17 @@ $zipCode = $_GET['zipCode'] ?? '';
                 var latitude = <?php echo $event['latitude']; ?>;
                 var longitude = <?php echo $event['longitude']; ?>;
 
-                // Initialize the map for this event
-                var map = L.map(`map-${eventID}`).setView([latitude, longitude], 17);
+                if (latitude && longitude) {
+                    var map = L.map(`map-${eventID}`).setView([latitude, longitude], 17);
+                    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                        detectRetina: true
+                    }).addTo(map);
 
-                // Add the tile layer
-                L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-                    detectRetina: true // Enable high-resolution tiles for retina displays
-                }).addTo(map);
-
-                // Add a marker for the event location
-                L.marker([latitude, longitude], {
-                    icon: customIcon
-                }).addTo(map);
+                    L.marker([latitude, longitude], {
+                        icon: customIcon
+                    }).addTo(map);
+                }
             <?php endforeach; ?>
         });
 
