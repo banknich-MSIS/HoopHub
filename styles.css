@@ -2141,7 +2141,7 @@ div#event-popup {
   width: 700px;
 }
 
-#map-event-popup {
+div#map-event-popup {
   height: 300px;
   width: 100%;
   border-radius: 6px;

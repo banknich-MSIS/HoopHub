@@ -400,6 +400,7 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
             <p>&copy; 2024 Hoop Hub. All rights reserved.</p>
         </div>
     </footer>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             // ==================== General Utility Functions ====================
