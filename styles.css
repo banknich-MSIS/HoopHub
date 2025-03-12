@@ -2152,16 +2152,19 @@ input#event-date,
 input#event-time {
   background-color: var(--background-color);
   border: 1px solid var(--accent-color);
-  border-radius: 6px;
+  padding: 2%;
+  border-radius: 5px;
 }
 
-select#event-type {
+select#event-type-popup {
   background-color: var(--background-color);
   border: 1px solid var(--accent-color);
-  border-radius: 6px;
+  padding: 2%;
+  border-radius: 5px;
 }
 
 textarea#event-description {
+  padding: 2%;
   background-color: var(--background-color);
   border: 1px solid var(--accent-color);
   border-radius: 6px;

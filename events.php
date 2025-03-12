@@ -170,7 +170,7 @@ if ($userID) {
                 <input type="time" id="event-time" name="event-time" required>
 
                 <label for="event-type">Event Type:</label>
-                <select id="event-type" name="event-type" required>
+                <select id="event-type-popup" name="event-type" required>
                     <option value="Game">Game</option>
                     <option value="Practice">Practice</option>
                     <option value="Tournament">Tournament</option>
