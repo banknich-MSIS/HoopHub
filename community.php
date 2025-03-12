@@ -278,14 +278,14 @@ if (isset($_SESSION['user']['userID'])) { // Check for nested userID
                             $eventTime = date("g:i A", strtotime($event['eventTime']));
                         ?>
                             <div class="event-card">
-                                <!-- Replace the image with a map container -->
+                                <!-- Map container -->
                                 <div id="map-<?php echo $event['eventID']; ?>" class="event-map"></div>
                                 <div class="event-details">
                                     <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
                                     <p><?php echo htmlspecialchars("$eventDate at $eventTime"); ?></p>
                                     <p><?php echo htmlspecialchars($event['courtName']); ?></p>
                                     <p><?php echo htmlspecialchars($event['fullAddress']); ?></p>
-                                    <button class="carousel-rsvp-button" data-event-id="<?php echo $event['eventID']; ?>RSVP</button>
+                                    <button class="carousel-rsvp-button" data-event-id="<?php echo $event['eventID']; ?>">RSVP</button>
                                 </div>
                             </div>
                         <?php endforeach; ?>
@@ -293,15 +293,15 @@ if (isset($_SESSION['user']['userID'])) { // Check for nested userID
 
                     <!-- Progress Bar -->
                     <div class=" carousel-progress">
-                                        <?php for ($i = 0; $i < count($carouselEvents); $i++): ?>
-                                            <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>" onclick="goToEvent(<?php echo $i; ?>)"></div>
-                                        <?php endfor; ?>
-                                </div>
-
-                                <!-- See More Button -->
-                                <a href="events.php" class="see-more-button">See More Events</a>
-                            </div>
+                        <?php for ($i = 0; $i < count($carouselEvents); $i++): ?>
+                            <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>" onclick="goToEvent(<?php echo $i; ?>)"></div>
+                        <?php endfor; ?>
                     </div>
+
+                    <!-- See More Button -->
+                    <a href="events.php" class="see-more-button">See More Events</a>
+                </div>
+            </div>
         </section>
         <!-- Connect with Trainers and Teams Section -->
         <section class="trainers-section">
