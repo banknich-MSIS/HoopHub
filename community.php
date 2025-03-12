@@ -570,10 +570,9 @@ $userID = $_SESSION['userID'] ?? null;
 
         /*  /////////////////////////    Handle RSVP carousel   ///////////////////   */
 
-        const rsvpButtons = document.querySelectorAll(".rsvp-button-events-page");
-        console.log("RSVP Buttons:", rsvpButtons); // Debugging
+        const carouselRSVPButtons = document.querySelectorAll(".carousel-rsvp-button");
 
-        rsvpButtons.forEach((button) => {
+        carouselRSVPButtons.forEach((button) => {
             button.addEventListener("click", function() {
                 const eventID = this.getAttribute("data-event-id");
                 const userID = <?php echo $userID ? $userID : 'null'; ?>;
