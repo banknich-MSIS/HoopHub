@@ -1963,7 +1963,7 @@ input#event-search::placeholder {
   position: relative;
   width: 75%;
   margin: 0 auto;
-  height: 40vh; /* Adjust height as needed */
+  height: 45vh; /* Adjust height as needed */
 }
 
 .event-card {
@@ -2226,11 +2226,10 @@ textarea#event-description {
 .event-details {
   height: 40%; /* Banner takes up 40% of the card */
   padding: 3%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2%;
   background-color: var(--primary-color);
-  position: relative;
 }
 
 .event-details h2 {
@@ -2250,6 +2249,8 @@ textarea#event-description {
   border-radius: 8px;
   cursor: pointer;
   font-weight: bold;
+  width: 50%;
+  margin: 15px auto;
   font-size: 1.5vw;
   transition: transform 0.3s ease;
 }
@@ -2566,6 +2567,7 @@ button.trainer-rsvp-button:hover {
   color: var(--text-light);
   text-decoration: none;
   border-radius: 8px;
+  font-weight: bold;
   font-size: 1.5vw; /* Responsive font size */
   transition: transform 0.3s ease;
 }
