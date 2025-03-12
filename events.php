@@ -205,7 +205,7 @@ $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
                     <div id="location-results"></div>
                     <input type="hidden" id="location-id" name="location-id"> <!-- Hidden field to store selected location ID -->
 
-                    <div id="map-event-popup"></div>
+                    <div id="map-event-popup"></div style="height 300px; width: 100%;">
                 </div>
 
                 <button type="submit" class="full-width-button">Create Event</button>
