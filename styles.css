@@ -2337,7 +2337,7 @@ textarea#event-description {
 
 /* Trainers Section */
 .trainers-section {
-  padding: 5%;
+  padding: 3%;
   background-color: var(--accent-color2);
 }
 
@@ -2468,7 +2468,7 @@ button.trainer-rsvp-button:hover {
 
 /* Courts Section */
 .courts-section {
-  padding: 5%;
+  padding: 3%;
   text-align: center;
 }
 
