@@ -65,7 +65,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hoop Hub - Court Search</title>
+    <title>Court Search</title>
     <link rel="icon" type="image/x-icon" href="Images\Icons\hoopHubBallLogo.svg">
     <link rel="apple-touch-icon" href="Images\Icons\HoopHubBallIphoneIcon.png">
     <link href="styles.css" rel="stylesheet">
@@ -150,7 +150,6 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             <form id="court-filter-form">
                 <div class="court-search-container">
                     <input type="text" id="searchInput" placeholder="Search courts ...">
-                    <button id="searchBtn"><img src="Images/Icons/searchIcon.svg" alt="searchIcon" style="width: 40px; height: 40px; background: none; border:none;"></button>
                 </div>
                 <label for="court-type">Filter by Court Type:</label>
                 <select id="court-type" name="court-type">
