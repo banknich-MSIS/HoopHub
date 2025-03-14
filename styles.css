@@ -781,7 +781,7 @@ nav ul li a img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 40px;
+  height: 35px;
   width: 90%;
   max-width: 550px;
   border-radius: 4px;
@@ -791,7 +791,6 @@ nav ul li a img {
 input#searchInput {
   width: 100%;
   color: var(--text-secondary);
-  height: 85%;
   padding: 9px;
   background: none;
   border: none;

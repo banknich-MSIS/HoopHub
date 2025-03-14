@@ -169,14 +169,15 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
         <!-- Filter Bar (Full Width, Above the Grid) -->
         <section class="filter-bar">
             <form id="court-filter-form" method="GET" action="">
+                <label for="court-search-container">Search Courts:</label>
                 <div class="court-search-container">
-                    <input type="text" id="searchInput" name="searchInput" placeholder="Search courts ..." value="<?php echo isset($_GET['searchInput']) ? htmlspecialchars($_GET['searchInput']) : ''; ?>">
+                    <input type="text" id="searchInput" name="searchInput" placeholder="Court name ..." value="<?php echo isset($_GET['searchInput']) ? htmlspecialchars($_GET['searchInput']) : ''; ?>">
                 </div>
                 <label for="court-type">Filter by Court Type:</label>
                 <select id="court-type" name="court-type">
                     <option value="">All</option>
-                    <option value="Indoor" <?php echo (isset($_GET['court-type']) && $_GET['court-type'] == 'Indoor') ? 'selected' : ''; ?>>Game</option>
-                    <option value="Outdoor" <?php echo (isset($_GET['court-type']) && $_GET['court-type'] == 'Outdoor') ? 'selected' : ''; ?>>Practice</option>
+                    <option value="Indoor" <?php echo (isset($_GET['court-type']) && $_GET['court-type'] == 'Indoor') ? 'selected' : ''; ?>>Indoor</option>
+                    <option value="Outdoor" <?php echo (isset($_GET['court-type']) && $_GET['court-type'] == 'Outdoor') ? 'selected' : ''; ?>>Outdoor</option>
                 </select>
                 <input type="text" id="location-search" name="location-search" placeholder="Enter Zip Code..." value="<?php echo isset($_GET['location-search']) ? htmlspecialchars($_GET['location-search']) : ''; ?>" />
                 <select id="radius" name="radius">
@@ -187,8 +188,6 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 <button type="submit">Apply Filter</button>
             </form>
         </section>
-
-        <h1 class="find-court-h1">Find the perfect court for your game!</h1>
 
         <div class="grid-container-court-search">
 
