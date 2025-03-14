@@ -458,13 +458,15 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             // Handle Search
             document.getElementById("court-filter-form").addEventListener("submit", function(event) {
                 event.preventDefault();
-                var searchText = document.getElementById("searchInput").value.trim();
-                updateMarkers(searchText);
+                const searchText = document.getElementById("searchInput").value.trim();
+                updateCourts(searchText);
             });
 
             document.getElementById("searchInput").addEventListener("keyup", function(event) {
                 if (event.key === "Enter") {
-                    updateMarkers(event.target.value.trim());
+                    event.preventDefault();
+                    const searchText = event.target.value.trim();
+                    updateCourts(searchText);
                 }
             });
 
