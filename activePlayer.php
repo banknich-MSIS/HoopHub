@@ -19,9 +19,19 @@ if (isset($_POST['courtID']) && isset($_POST['action']) && isset($_SESSION['user
     $userID = intval($_SESSION['user']['userID']);
     $action = $_POST['action'];
 
-    error_log("Received courtID: " . ($_POST['courtID'] ?? 'NULL'));
-    error_log("Received action: " . ($_POST['action'] ?? 'NULL'));
-    error_log("Session userID: " . ($_SESSION['user']['userID'] ?? 'NULL'));
+    // Fetch the court name
+    $courtNameQuery = "SELECT name FROM Court WHERE courtID = ?";
+    $stmt = $con->prepare($courtNameQuery);
+    $stmt->bind_param("i", $courtID);
+    $stmt->execute();
+    $courtNameResult = $stmt->get_result();
+
+    if ($courtNameResult->num_rows > 0) {
+        $court = $courtNameResult->fetch_assoc();
+        $courtName = $court['name'];
+    } else {
+        $courtName = "Unknown Court";
+    }
 
     if ($action == 'checkin') {
         // Step 1: Check if the user is already checked in to another court
@@ -36,14 +46,30 @@ if (isset($_POST['courtID']) && isset($_POST['action']) && isset($_SESSION['user
             $currentCourt = $currentCourtResult->fetch_assoc();
             $currentCourtID = intval($currentCourt['courtID']);
 
+            // Fetch the current court name
+            $currentCourtNameQuery = "SELECT name FROM Court WHERE courtID = ?";
+            $stmt = $con->prepare($currentCourtNameQuery);
+            $stmt->bind_param("i", $currentCourtID);
+            $stmt->execute();
+            $currentCourtNameResult = $stmt->get_result();
+
+            if ($currentCourtNameResult->num_rows > 0) {
+                $currentCourt = $currentCourtNameResult->fetch_assoc();
+                $currentCourtName = $currentCourt['name'];
+            } else {
+                $currentCourtName = "Unknown Court";
+            }
+
             // Remove user from the current court
             $removeUserQuery = "DELETE FROM ActivePlayers WHERE userID = ? AND courtID = ?";
             $stmt = $con->prepare($removeUserQuery);
             $stmt->bind_param("ii", $userID, $currentCourtID);
             if ($stmt->execute()) {
-                error_log("User $userID checked out from court $currentCourtID.");
+                error_log("User $userID checked out from court $currentCourtName.");
+                echo "Checked out from $currentCourtName successfully!";
             } else {
-                error_log("Error checking out from court $currentCourtID: " . $stmt->error);
+                error_log("Error checking out from court $currentCourtName: " . $stmt->error);
+                echo "Error checking out from $currentCourtName: " . $stmt->error;
             }
         }
 
@@ -52,11 +78,11 @@ if (isset($_POST['courtID']) && isset($_POST['action']) && isset($_SESSION['user
         $stmt = $con->prepare($insertQuery);
         $stmt->bind_param("ii", $courtID, $userID);
         if ($stmt->execute()) {
-            error_log("User $userID checked in to court $courtID.");
-            echo "Checked in successfully to court $courtID!";
+            error_log("User $userID checked in to court $courtName.");
+            echo "Checked in successfully to $courtName!";
         } else {
-            error_log("Error checking in to court $courtID: " . $stmt->error);
-            echo "Error checking in: " . $stmt->error;
+            error_log("Error checking in to court $courtName: " . $stmt->error);
+            echo "Error checking in to $courtName: " . $stmt->error;
         }
     } elseif ($action == 'checkout') {
         // Remove from ActivePlayers table if checking out
@@ -64,11 +90,11 @@ if (isset($_POST['courtID']) && isset($_POST['action']) && isset($_SESSION['user
         $stmt = $con->prepare($deleteQuery);
         $stmt->bind_param("ii", $userID, $courtID);
         if ($stmt->execute()) {
-            error_log("User $userID checked out from court $courtID.");
-            echo "Checked out successfully!";
+            error_log("User $userID checked out from court $courtName.");
+            echo "Checked out from $courtName successfully!";
         } else {
-            error_log("Error checking out from court $courtID: " . $stmt->error);
-            echo "Error checking out: " . $stmt->error;
+            error_log("Error checking out from court $courtName: " . $stmt->error);
+            echo "Error checking out from $courtName: " . $stmt->error;
         }
     } else {
         error_log("Invalid action: $action");
