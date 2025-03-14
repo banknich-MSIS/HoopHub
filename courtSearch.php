@@ -471,7 +471,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
             /*** Handle Search ***/
             document.getElementById("court-filter-form").addEventListener("submit", function(event) {
-                event.preventDefault();
+                event.preventDefault(); // Prevent form submission
                 const searchText = document.getElementById("searchInput").value.trim();
                 if (searchText === "") {
                     // Reset to show all courts
@@ -482,8 +482,9 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             });
 
             document.getElementById("searchInput").addEventListener("keyup", function(event) {
+                console.log("Keyup event triggered"); // Debugging
                 if (event.key === "Enter") {
-                    event.preventDefault();
+                    event.preventDefault(); // Prevent form submission
                     const searchText = event.target.value.trim();
                     if (searchText === "") {
                         // Reset to show all courts
