@@ -143,13 +143,32 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
     </header>
 
     <main class="main-content">
-        <h1 class="find-court-h1">Find the perfect court for your game!</h1>
 
-        <!-- Search Bar -->
-        <div class="court-search-container">
-            <input type="text" id="searchInput" placeholder="Search For Courts">
-            <button id="searchBtn"><img src="Images/Icons/searchIcon.svg" alt="searchIcon" style="width: 40px; height: 40px; background: none; border:none;"></button>
-        </div>
+
+        <!-- Filter Bar (Full Width, Above the Grid) -->
+        <section class="filter-bar">
+            <form id="court-filter-form">
+                <div class="court-search-container">
+                    <input type="text" id="searchInput" placeholder="Search courts ...">
+                    <button id="searchBtn"><img src="Images/Icons/searchIcon.svg" alt="searchIcon" style="width: 40px; height: 40px; background: none; border:none;"></button>
+                </div>
+                <label for="court-type">Filter by Court Type:</label>
+                <select id="court-type" name="court-type">
+                    <option value="">All</option>
+                    <option value="Indoor">Game</option>
+                    <option value="Outdoor">Practice</option>
+                </select>
+                <input type="text" id="location-search" placeholder="Enter Zip Code..." />
+                <select id="radius">
+                    <option value="5">5 miles</option>
+                    <option value="10">10 miles</option>
+                    <option value="25">25 miles</option>
+                </select>
+                <button type="submit">Apply Filter</button>
+            </form>
+        </section>
+
+        <h1 class="find-court-h1">Find the perfect court for your game!</h1>
 
         <div class="grid-container-court-search">
 
