@@ -10,31 +10,7 @@ if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
 
-// Fetch court details, including lat/lng if available
-$sql = "
-    SELECT c.courtID, c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address, c.latitude, c.longitude
-    FROM Court c
-    JOIN Address a ON c.addressID = a.addressID
-    WHERE a.addressType = 'Court';
-";
-$result = mysqli_query($con, $sql);
-
-if (!$result) {
-    die("Error with SQL query: " . mysqli_error($con));
-}
-
-$courts = [];
-while ($row = mysqli_fetch_assoc($result)) {
-    // If lat/lng is missing, queue for geocoding
-    if (empty($row['latitude']) || empty($row['longitude'])) {
-        $row['needs_geocoding'] = true;
-    } else {
-        $row['needs_geocoding'] = false;
-    }
-    $courts[] = $row;
-}
-
-// Fetch courts for the court window display
+// Fetch court details, including lat/lng if available, and player counts
 $page = isset($_GET['page']) ? intval($_GET['page']) : 1;
 $limit = 10; // Number of courts per page
 $offset = ($page - 1) * $limit; // Calculate the offset
@@ -43,39 +19,53 @@ $courtType = isset($_GET['court-type']) ? $_GET['court-type'] : '';
 $locationSearch = isset($_GET['location-search']) ? $_GET['location-search'] : '';
 $radius = isset($_GET['radius']) ? $_GET['radius'] : '';
 
-$courtsSQL = "
-    SELECT c.courtID, c.name, c.profilePicture, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address, 
-        COUNT(ap.userID) AS playerCount
+// Combined SQL query
+$combinedCourtsQuery = "
+    SELECT c.courtID, c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address, 
+           c.latitude, c.longitude, c.profilePicture, COUNT(ap.userID) AS playerCount
     FROM Court c
     JOIN Address a ON c.addressID = a.addressID
     LEFT JOIN ActivePlayers ap ON c.courtID = ap.courtID
-    WHERE 1=1
+    WHERE a.addressType = 'Court'
 ";
 
+// Apply filters
 if (!empty($searchTerm)) {
-    $courtsSQL .= " AND (c.name LIKE '%$searchTerm%' OR a.city LIKE '%$searchTerm%' OR a.state LIKE '%$searchTerm%')";
+    $combinedCourtsQuery .= " AND (c.name LIKE '%$searchTerm%' OR a.city LIKE '%$searchTerm%' OR a.state LIKE '%$searchTerm%')";
 }
 
 if (!empty($courtType)) {
-    $courtsSQL .= " AND c.type = '$courtType'";
+    $combinedCourtsQuery .= " AND c.type = '$courtType'";
 }
 
 if (!empty($locationSearch)) {
-    // Assuming you have a way to filter by location based on zip code
-    $courtsSQL .= " AND a.zip = '$locationSearch'";
+    $combinedCourtsQuery .= " AND a.zip = '$locationSearch'";
 }
 
-$courtsSQL .= "
-    GROUP BY c.courtID, c.name, c.profilePicture, a.street, a.city, a.state, a.zip
+// Group and paginate
+$combinedCourtsQuery .= "
+    GROUP BY c.courtID, c.name, a.street, a.city, a.state, a.zip, c.latitude, c.longitude, c.profilePicture
     ORDER BY playerCount DESC
     LIMIT $limit OFFSET $offset
 ";
 
-$courtsResult = mysqli_query($con, $courtsSQL);
-if (!$courtsResult) {
-    die("Database query failed: " . mysqli_error($con));
+$result = mysqli_query($con, $combinedCourtsQuery);
+if (!$result) {
+    die("Error with SQL query: " . mysqli_error($con));
 }
-$courtsWindow = mysqli_fetch_all($courtsResult, MYSQLI_ASSOC);
+
+$courts = [];
+$courtsWindow = [];
+while ($row = mysqli_fetch_assoc($result)) {
+    // If lat/lng is missing, queue for geocoding
+    if (empty($row['latitude']) || empty($row['longitude'])) {
+        $row['needs_geocoding'] = true;
+    } else {
+        $row['needs_geocoding'] = false;
+    }
+    $courts[] = $row; // For the map
+    $courtsWindow[] = $row; // For the right-hand scroll section
+}
 
 $defaultImage = 'Images/Courts/basketballBackground.jpg';
 ?>
