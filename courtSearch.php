@@ -486,6 +486,18 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 }
             });
 
+            // Initialize all markers at first
+            courts.forEach(function(court) {
+                if (court.needs_geocoding) {
+                    getCoordinates(court.full_address, function(lat, lon) {
+                        saveCoordinates(court.courtID, lat, lon);
+                        addMarker(lat, lon, court);
+                    });
+                } else {
+                    addMarker(court.latitude, court.longitude, court);
+                }
+            });
+
             /*** Navigation Menu ***/
             const hamburger = document.querySelector(".hamburger");
             const navLinks = document.getElementById("nav-links");
