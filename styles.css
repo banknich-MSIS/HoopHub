@@ -752,16 +752,21 @@ nav ul li a img {
 
 .grid-container-court-search {
   display: grid;
-  grid-template-columns: 1fr 2fr;
+  grid-template-columns: 2fr 1fr;
   gap: 20px;
-  padding: 0 20px;
+  padding: 20px;
 }
 
-.court-search-left {
+.court-card-image {
+  width: 100%;
+  height: 55%;
+  object-fit: cover;
+}
+
+.court-search-right {
   overflow-y: auto;
-  border-right: 1px solid var(--primary-color);
-  border-bottom: 1px solid var(--primary-color);
-  border-radius: 0px 8px;
+  background: var(--accent-color2);
+  border-radius: 8px;
 }
 
 .court-window-display {
@@ -769,6 +774,7 @@ nav ul li a img {
   grid-template-columns: 1fr;
   gap: 2rem;
   padding: 2rem;
+  height: 65vh;
 }
 
 .court-search-container {

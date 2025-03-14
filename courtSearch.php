@@ -153,8 +153,16 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
         <div class="grid-container-court-search">
 
-            <!-- court window left 1fr -->
+            <!-- court map left 2fr -->
             <div class="court-search-left">
+                <!-- Map Container -->
+                <div id="map">
+                    <button class="add-court-btn" onclick="location.href='addCourt.php'">+ Add a Court</button>
+                </div>
+            </div>
+
+            <!-- court window right 1fr -->
+            <div class="court-search-right">
                 <!-- court card Display -->
                 <section class="court-window-display">
                     <?php
@@ -176,7 +184,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                         }
                     ?>
                         <div class="court-card">
-                            <img src="<?php echo $courtImage; ?>" alt="Court Image" class="court-image">
+                            <img src="<?php echo $courtImage; ?>" alt="Court Image" class="court-card-image">
                             <div class="court-banner">
                                 <h2><?php echo htmlspecialchars($court['name']); ?></h2>
                                 <p><?php echo $fullAddress; ?></p>
