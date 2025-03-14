@@ -207,13 +207,6 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                     <?php endif; ?>
                 </section>
             </div>
-            <!-- court map right 2fr -->
-            <div class="court-search-right">
-                <!-- Map Container -->
-                <div id="map">
-                    <button class="add-court-btn" onclick="location.href='addCourt.php'">+ Add a Court</button>
-                </div>
-            </div>
 
         </div>
 
