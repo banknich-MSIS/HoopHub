@@ -353,13 +353,19 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             var markers = []; // Store all markers
 
             function addMarker(lat, lon, court) {
+                // Validate latitude and longitude
+                if (lat === null || lon === null || isNaN(lat) || isNaN(lon)) {
+                    console.error(`Invalid coordinates for court: ${court.name}`);
+                    return;
+                }
+
                 var marker = L.marker([lat, lon], {
                         icon: customIcon
                     })
                     .addTo(map)
                     .bindPopup(
                         `<b>${court.name}</b><br>${court.full_address}<br>
-                    <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`, {
+                <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`, {
                             className: "custom-popup"
                         }
                     );
@@ -455,30 +461,28 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 });
             }
 
-            // Handle Search
+            /*** Handle Search ***/
             document.getElementById("court-filter-form").addEventListener("submit", function(event) {
                 event.preventDefault();
                 const searchText = document.getElementById("searchInput").value.trim();
-                updateCourts(searchText);
+                if (searchText === "") {
+                    // Reset to show all courts
+                    updateCourts("");
+                } else {
+                    updateCourts(searchText);
+                }
             });
 
             document.getElementById("searchInput").addEventListener("keyup", function(event) {
                 if (event.key === "Enter") {
                     event.preventDefault();
                     const searchText = event.target.value.trim();
-                    updateCourts(searchText);
-                }
-            });
-
-            // Initialize all markers at first
-            courts.forEach(function(court) {
-                if (court.needs_geocoding) {
-                    getCoordinates(court.full_address, function(lat, lon) {
-                        saveCoordinates(court.courtID, lat, lon);
-                        addMarker(lat, lon, court);
-                    });
-                } else {
-                    addMarker(court.latitude, court.longitude, court);
+                    if (searchText === "") {
+                        // Reset to show all courts
+                        updateCourts("");
+                    } else {
+                        updateCourts(searchText);
+                    }
                 }
             });
 
