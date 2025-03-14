@@ -482,7 +482,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             });
 
             document.getElementById("searchInput").addEventListener("keyup", function(event) {
-                console.log("Keyup event triggered"); // Debugging
+                console.log("Key pressed:", event.key); // Debugging
                 if (event.key === "Enter") {
                     event.preventDefault(); // Prevent form submission
                     const searchText = event.target.value.trim();
