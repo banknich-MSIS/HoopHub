@@ -38,6 +38,10 @@ while ($row = mysqli_fetch_assoc($result)) {
 $page = isset($_GET['page']) ? intval($_GET['page']) : 1;
 $limit = 10; // Number of courts per page
 $offset = ($page - 1) * $limit; // Calculate the offset
+$searchTerm = isset($_GET['searchInput']) ? $_GET['searchInput'] : '';
+$courtType = isset($_GET['court-type']) ? $_GET['court-type'] : '';
+$locationSearch = isset($_GET['location-search']) ? $_GET['location-search'] : '';
+$radius = isset($_GET['radius']) ? $_GET['radius'] : '';
 
 $courtsSQL = "
     SELECT c.courtID, c.name, c.profilePicture, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address, 
@@ -45,6 +49,23 @@ $courtsSQL = "
     FROM Court c
     JOIN Address a ON c.addressID = a.addressID
     LEFT JOIN ActivePlayers ap ON c.courtID = ap.courtID
+    WHERE 1=1
+";
+
+if (!empty($searchTerm)) {
+    $courtsSQL .= " AND (c.name LIKE '%$searchTerm%' OR a.city LIKE '%$searchTerm%' OR a.state LIKE '%$searchTerm%')";
+}
+
+if (!empty($courtType)) {
+    $courtsSQL .= " AND c.type = '$courtType'";
+}
+
+if (!empty($locationSearch)) {
+    // Assuming you have a way to filter by location based on zip code
+    $courtsSQL .= " AND a.zip = '$locationSearch'";
+}
+
+$courtsSQL .= "
     GROUP BY c.courtID, c.name, c.profilePicture, a.street, a.city, a.state, a.zip
     ORDER BY playerCount DESC
     LIMIT $limit OFFSET $offset
@@ -147,21 +168,21 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
         <!-- Filter Bar (Full Width, Above the Grid) -->
         <section class="filter-bar">
-            <form id="court-filter-form">
+            <form id="court-filter-form" method="GET" action="">
                 <div class="court-search-container">
-                    <input type="text" id="searchInput" placeholder="Search courts ...">
+                    <input type="text" id="searchInput" name="searchInput" placeholder="Search courts ..." value="<?php echo isset($_GET['searchInput']) ? htmlspecialchars($_GET['searchInput']) : ''; ?>">
                 </div>
                 <label for="court-type">Filter by Court Type:</label>
                 <select id="court-type" name="court-type">
                     <option value="">All</option>
-                    <option value="Indoor">Game</option>
-                    <option value="Outdoor">Practice</option>
+                    <option value="Indoor" <?php echo (isset($_GET['court-type']) && $_GET['court-type'] == 'Indoor') ? 'selected' : ''; ?>>Game</option>
+                    <option value="Outdoor" <?php echo (isset($_GET['court-type']) && $_GET['court-type'] == 'Outdoor') ? 'selected' : ''; ?>>Practice</option>
                 </select>
-                <input type="text" id="location-search" placeholder="Enter Zip Code..." />
-                <select id="radius">
-                    <option value="5">5 miles</option>
-                    <option value="10">10 miles</option>
-                    <option value="25">25 miles</option>
+                <input type="text" id="location-search" name="location-search" placeholder="Enter Zip Code..." value="<?php echo isset($_GET['location-search']) ? htmlspecialchars($_GET['location-search']) : ''; ?>" />
+                <select id="radius" name="radius">
+                    <option value="5" <?php echo (isset($_GET['radius']) && $_GET['radius'] == '5') ? 'selected' : ''; ?>>5 miles</option>
+                    <option value="10" <?php echo (isset($_GET['radius']) && $_GET['radius'] == '10') ? 'selected' : ''; ?>>10 miles</option>
+                    <option value="25" <?php echo (isset($_GET['radius']) && $_GET['radius'] == '25') ? 'selected' : ''; ?>>25 miles</option>
                 </select>
                 <button type="submit">Apply Filter</button>
             </form>
@@ -357,7 +378,8 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             }
 
             // Handle Search
-            document.getElementById("searchBtn").addEventListener("click", function() {
+            document.getElementById("court-filter-form").addEventListener("submit", function(event) {
+                event.preventDefault();
                 var searchText = document.getElementById("searchInput").value.trim();
                 updateMarkers(searchText);
             });

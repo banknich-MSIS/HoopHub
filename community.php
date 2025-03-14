@@ -387,7 +387,7 @@ if (isset($_SESSION['user']['userID'])) { // Check for nested userID
                     }
                 ?>
                     <div class="court-card">
-                        <img src="<?php echo $courtImage; ?>" alt="Court Image" class="court-image">
+                        <img src="<?php echo $courtImage; ?>" alt="Court Image" class="court-card-image">
                         <div class="court-banner">
                             <h2><?php echo htmlspecialchars($court['name']); ?></h2>
                             <p><?php echo $fullAddress; ?></p>
