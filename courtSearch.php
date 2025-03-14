@@ -74,6 +74,60 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
     <style>
+        /* Flip the entire page */
+        html {
+            transform: scaleX(-1);
+            /* Flip horizontally */
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+        }
+
+        /* Flip the content back to normal */
+        body {
+            transform: scaleX(-1);
+            /* Flip back */
+            margin: 0;
+            padding: 0;
+            height: 200vh;
+            /* Make the page scrollable */
+            background: linear-gradient(45deg, #f3f3f3, #e0e0e0);
+        }
+
+        /* Custom scrollbar for WebKit browsers */
+        ::-webkit-scrollbar {
+            width: 12px;
+            /* Width of the scrollbar */
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            /* Color of the track */
+            border-radius: 6px;
+            /* Rounded corners for the track */
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            /* Color of the scrollbar thumb */
+            border-radius: 6px;
+            /* Rounded corners for the thumb */
+            border: 3px solid #f1f1f1;
+            /* Padding around the thumb */
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+            /* Color of the thumb on hover */
+        }
+
+        /* Content styling */
+        .content {
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+
         #map {
             height: 650px;
             width: 75%;
