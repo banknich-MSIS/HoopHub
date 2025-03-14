@@ -2,6 +2,8 @@
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
 
+session_start();
+
 // Database connection
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
 if (!$con) {
@@ -126,10 +128,89 @@ mysqli_close($con);
             <button id="searchBtn"><img src="Images/Icons/searchIcon.svg" alt="searchIcon" style="width: 40px; height: 40px; background: none; border:none;"></button>
         </div>
 
-        <!-- Map Container -->
-        <div id="map">
-            <button class="add-court-btn" onclick="location.href='addCourt.php'">+ Add a Court</button>
+        <div class="grid-container-court-search">
+
+            <!-- court window left 1fr -->
+            <div class="court-search-left">
+                <!-- Events Display -->
+                <section class="court-window-display">
+                    <?php
+                    // Get the current page number from the query string
+                    $page = isset($_GET['page']) ? intval($_GET['page']) : 1;
+                    $limit = 10; // Number of events per page
+                    $offset = ($page - 1) * $limit; // Calculate the offset
+
+                    // Fetch events with pagination
+                    $courtsSQL = "
+            SELECT c.courtID, c.name, c.profilePicture, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address, 
+                COUNT(ap.userID) AS playerCount
+            FROM Court c
+            JOIN Address a ON c.addressID = a.addressID
+            LEFT JOIN ActivePlayers ap ON c.courtID = ap.courtID
+            GROUP BY c.courtID, c.name, c.profilePicture, a.street, a.city, a.state, a.zip
+            ORDER BY playerCount DESC
+            LIMIT $limit OFFSET $offset
+        ";
+
+                    $courtsResult = mysqli_query($con, $courtsSQL);
+                    if (!$courtsResult) {
+                        die("Database query failed: " . mysqli_error($con));
+                    }
+                    $courtsWindow = mysqli_fetch_all($courtsResult, MYSQLI_ASSOC);
+
+                    $defaultImage = 'Images/Courts/basketballBackground.jpg';
+
+                    // Output the events
+                    foreach ($courtsWindow as $court):
+                        $fullAddress = isset($court['full_address']) ? htmlspecialchars($court['full_address']) : 'Address not available';
+                        $courtImage = isset($court['profilePicture']) ? htmlspecialchars($court['profilePicture']) : $defaultImage;
+                        $courtID = isset($court['courtID']) ? $court['courtID'] : null;
+
+                        // Check if the current user is checked in
+                        $isCheckedIn = false;
+                        if (isset($_SESSION['userID'])) {
+                            $userID = $_SESSION['userID'];
+                            $checkInSQL = "SELECT * FROM ActivePlayers WHERE courtID = $courtID AND userID = $userID";
+                            $checkInResult = mysqli_query($con, $checkInSQL);
+                            if ($checkInResult) {
+                                $isCheckedIn = mysqli_num_rows($checkInResult) > 0;
+                            }
+                        }
+                    ?>
+                        <div class="court-card">
+                            <img src="<?php echo $courtImage; ?>" alt="Court Image" class="court-image">
+                            <div class="court-banner">
+                                <h2><?php echo htmlspecialchars($court['name']); ?></h2>
+                                <p><?php echo $fullAddress; ?></p>
+                                <p><strong>Players:</strong> <?php echo $court['playerCount']; ?></p>
+                                <?php if (isset($_SESSION['userID'])): ?>
+                                    <form id="checkInForm" action="activePlayer.php" method="POST">
+                                        <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
+                                        <button type="submit" name="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>" class="check-btn">
+                                            <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
+                                        </button>
+                                    </form>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+
+                    <!-- Load More Button -->
+                    <?php if (count($courtsWindow) >= $limit): ?>
+                        <button id="load-more-button" data-page="<?php echo $page + 1; ?>">Load More</button>
+                    <?php endif; ?>
+                </section>
+            </div>
+            <!-- court map right 2fr -->
+            <div class="court-search-right">
+                <!-- Map Container -->
+                <div id="map">
+                    <button class="add-court-btn" onclick="location.href='addCourt.php'">+ Add a Court</button>
+                </div>
+            </div>
+
         </div>
+
     </main>
     <footer>
         <div class="banner"></div>
@@ -174,6 +255,11 @@ mysqli_close($con);
     <!-- Leaflet JS (Must be after the map container) -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
+        document.getElementById('load-more-button').addEventListener('click', function() {
+            var page = this.getAttribute('data-page');
+            window.location.href = window.location.pathname + '?page=' + page;
+        });
+
         document.addEventListener("DOMContentLoaded", function() {
             /*** Initialize Map ***/
             var map = L.map("map").setView([39.1658, -86.5260], 13);

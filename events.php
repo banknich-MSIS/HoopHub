@@ -445,6 +445,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                         <button id="load-more-button" data-page="<?php echo $page + 1; ?>">Load More</button>
                     <?php endif; ?>
                 </section>
+            </div>
     </main>
 
     <footer>

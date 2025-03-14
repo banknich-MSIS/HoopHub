@@ -724,6 +724,11 @@ nav ul li a img {
 }
 /*////////////////////////////////// COURT SEARCH PAGE /////////////////////////////////////////*/
 
+.grid-container-court-search {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+}
+
 .court-search-container {
   display: flex;
   align-items: center;
@@ -2493,6 +2498,8 @@ button.trainer-rsvp-button:hover {
   width: 100%;
   height: 55%; /* Image takes up 70% of the square */
   object-fit: cover; /* Ensure the image covers the area */
+  border: 1px solid var(--accent-color);
+  border-radius: 8px;
 }
 
 .court-banner {
