@@ -389,6 +389,8 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
             /*** Update Map Markers and Scroll Wheel ***/
             function updateCourts(searchText) {
+                console.log("Updating courts with search term:", searchText); // Debugging
+
                 // Clear all markers from the map
                 markers.forEach(({
                     marker
@@ -397,8 +399,14 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
                 // Fetch filtered courts from the server
                 fetch(`filterCourts.php?searchInput=${encodeURIComponent(searchText)}`)
-                    .then(response => response.json())
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error("Network response was not ok");
+                        }
+                        return response.json();
+                    })
                     .then(data => {
+                        console.log("Fetched courts:", data); // Debugging
                         // Update map markers
                         data.forEach(court => {
                             if (court.needs_geocoding) {

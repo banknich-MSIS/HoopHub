@@ -55,6 +55,9 @@ while ($row = mysqli_fetch_assoc($result)) {
     $filteredCourts[] = $row;
 }
 
+// Debugging: Log the fetched data
+error_log("Fetched courts: " . print_r($filteredCourts, true));
+
 // Return JSON response
 header('Content-Type: application/json');
 echo json_encode($filteredCourts);
