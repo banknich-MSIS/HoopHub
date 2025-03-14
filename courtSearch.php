@@ -155,7 +155,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
             <!-- court window left 1fr -->
             <div class="court-search-left">
-                <!-- Events Display -->
+                <!-- court card Display -->
                 <section class="court-window-display">
                     <?php
                     // Output the courts

@@ -727,6 +727,22 @@ nav ul li a img {
 .grid-container-court-search {
   display: grid;
   grid-template-columns: 1fr 2fr;
+  gap: 20px;
+  padding: 0 20px;
+}
+
+.court-search-left {
+  overflow-y: auto;
+  border-right: 1px solid var(--primary-color);
+  border-bottom: 1px solid var(--primary-color);
+  border-radius: 0px 8px;
+}
+
+.court-window-display {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding: 2rem;
 }
 
 .court-search-container {
@@ -1847,7 +1863,6 @@ input#event-search::placeholder {
   grid-template-columns: 1fr;
   gap: 2rem;
   padding: 2rem 2rem 2rem 1rem;
-  overflow-y: auto;
   background-color: var(--background-color); /* Light Beige */
   z-index: 998;
 }
