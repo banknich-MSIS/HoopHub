@@ -381,20 +381,78 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 }
             });
 
-            function updateMarkers(searchText) {
+            /*** Update Map Markers and Scroll Wheel ***/
+            function updateCourts(searchText) {
                 // Clear all markers from the map
                 markers.forEach(({
                     marker
                 }) => map.removeLayer(marker));
+                markers = [];
 
-                // Filter courts based on search text
-                var filteredCourts = courts.filter(court =>
-                    court.name.toLowerCase().includes(searchText.toLowerCase()) ||
-                    court.full_address.toLowerCase().includes(searchText.toLowerCase())
-                );
+                // Fetch filtered courts from the server
+                fetch(`filterCourts.php?searchInput=${encodeURIComponent(searchText)}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        // Update map markers
+                        data.forEach(court => {
+                            if (court.needs_geocoding) {
+                                getCoordinates(court.full_address, function(lat, lon) {
+                                    saveCoordinates(court.courtID, lat, lon);
+                                    addMarker(lat, lon, court);
+                                });
+                            } else {
+                                addMarker(court.latitude, court.longitude, court);
+                            }
+                        });
 
-                // Add filtered markers back to the map
-                filteredCourts.forEach(court => addMarker(court.latitude, court.longitude, court));
+                        // Update scroll wheel section
+                        updateScrollWheel(data);
+                    })
+                    .catch(error => console.error("Error fetching filtered courts:", error));
+            }
+
+            /*** Update Scroll Wheel Section ***/
+            function updateScrollWheel(courts) {
+                const scrollWheelSection = document.querySelector(".court-window-display");
+                scrollWheelSection.innerHTML = ""; // Clear existing content
+
+                courts.forEach(court => {
+                    const fullAddress = court.full_address || 'Address not available';
+                    const courtImage = court.profilePicture || 'Images/Courts/basketballBackground.jpg';
+                    const courtID = court.courtID;
+
+                    // Check if the current user is checked in
+                    let isCheckedIn = false;
+                    if (<?php echo isset($_SESSION['userID']) ? 'true' : 'false'; ?>) {
+                        const userID = <?php echo isset($_SESSION['userID']) ? $_SESSION['userID'] : 'null'; ?>;
+                        fetch(`checkInStatus.php?courtID=${courtID}&userID=${userID}`)
+                            .then(response => response.json())
+                            .then(data => {
+                                isCheckedIn = data.isCheckedIn;
+                            });
+                    }
+
+                    // Create court card
+                    const courtCard = document.createElement("div");
+                    courtCard.className = "court-card";
+                    courtCard.innerHTML = `
+                <img src="${courtImage}" alt="Court Image" class="court-card-image">
+                <div class="court-banner">
+                    <h2>${court.name}</h2>
+                    <p>${fullAddress}</p>
+                    <p><strong>Players:</strong> ${court.playerCount}</p>
+                    <?php if (isset($_SESSION['userID'])): ?>
+                        <form id="checkInForm" action="activePlayer.php" method="POST">
+                            <input type="hidden" name="courtID" value="${courtID}">
+                            <button type="submit" name="action" value="${isCheckedIn ? 'checkout' : 'checkin'}" class="check-btn">
+                                ${isCheckedIn ? 'Check Out' : 'Check In'}
+                            </button>
+                        </form>
+                    <?php endif; ?>
+                </div>
+            `;
+                    scrollWheelSection.appendChild(courtCard);
+                });
             }
 
             // Handle Search
