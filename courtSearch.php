@@ -10,7 +10,35 @@ if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
 
-// Fetch court details, including lat/lng if available, and player counts
+// Fetch all courts for the map (no pagination)
+$mapCourtsQuery = "
+    SELECT c.courtID, c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address, 
+           c.latitude, c.longitude, c.profilePicture, COUNT(ap.userID) AS playerCount
+    FROM Court c
+    JOIN Address a ON c.addressID = a.addressID
+    LEFT JOIN ActivePlayers ap ON c.courtID = ap.courtID
+    WHERE a.addressType = 'Court'
+    GROUP BY c.courtID, c.name, a.street, a.city, a.state, a.zip, c.latitude, c.longitude, c.profilePicture
+    ORDER BY playerCount DESC
+";
+
+$mapResult = mysqli_query($con, $mapCourtsQuery);
+if (!$mapResult) {
+    die("Error with SQL query: " . mysqli_error($con));
+}
+
+$courts = [];
+while ($row = mysqli_fetch_assoc($mapResult)) {
+    // If lat/lng is missing, queue for geocoding
+    if (empty($row['latitude']) || empty($row['longitude'])) {
+        $row['needs_geocoding'] = true;
+    } else {
+        $row['needs_geocoding'] = false;
+    }
+    $courts[] = $row; // For the map
+}
+
+// Fetch limited courts for the scroll wheel (with pagination)
 $page = isset($_GET['page']) ? intval($_GET['page']) : 1;
 $limit = 10; // Number of courts per page
 $offset = ($page - 1) * $limit; // Calculate the offset
@@ -19,8 +47,7 @@ $courtType = isset($_GET['court-type']) ? $_GET['court-type'] : '';
 $locationSearch = isset($_GET['location-search']) ? $_GET['location-search'] : '';
 $radius = isset($_GET['radius']) ? $_GET['radius'] : '';
 
-// Combined SQL query
-$combinedCourtsQuery = "
+$scrollCourtsQuery = "
     SELECT c.courtID, c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address, 
            c.latitude, c.longitude, c.profilePicture, COUNT(ap.userID) AS playerCount
     FROM Court c
@@ -31,40 +58,32 @@ $combinedCourtsQuery = "
 
 // Apply filters
 if (!empty($searchTerm)) {
-    $combinedCourtsQuery .= " AND (c.name LIKE '%$searchTerm%' OR a.city LIKE '%$searchTerm%' OR a.state LIKE '%$searchTerm%')";
+    $scrollCourtsQuery .= " AND (c.name LIKE '%$searchTerm%' OR a.city LIKE '%$searchTerm%' OR a.state LIKE '%$searchTerm%')";
 }
 
 if (!empty($courtType)) {
-    $combinedCourtsQuery .= " AND c.type = '$courtType'";
+    $scrollCourtsQuery .= " AND c.type = '$courtType'";
 }
 
 if (!empty($locationSearch)) {
-    $combinedCourtsQuery .= " AND a.zip = '$locationSearch'";
+    $scrollCourtsQuery .= " AND a.zip = '$locationSearch'";
 }
 
 // Group and paginate
-$combinedCourtsQuery .= "
+$scrollCourtsQuery .= "
     GROUP BY c.courtID, c.name, a.street, a.city, a.state, a.zip, c.latitude, c.longitude, c.profilePicture
     ORDER BY playerCount DESC
     LIMIT $limit OFFSET $offset
 ";
 
-$result = mysqli_query($con, $combinedCourtsQuery);
-if (!$result) {
+$scrollResult = mysqli_query($con, $scrollCourtsQuery);
+if (!$scrollResult) {
     die("Error with SQL query: " . mysqli_error($con));
 }
 
-$courts = [];
 $courtsWindow = [];
-while ($row = mysqli_fetch_assoc($result)) {
-    // If lat/lng is missing, queue for geocoding
-    if (empty($row['latitude']) || empty($row['longitude'])) {
-        $row['needs_geocoding'] = true;
-    } else {
-        $row['needs_geocoding'] = false;
-    }
-    $courts[] = $row; // For the map
-    $courtsWindow[] = $row; // For the right-hand scroll section
+while ($row = mysqli_fetch_assoc($scrollResult)) {
+    $courtsWindow[] = $row; // For the scroll wheel
 }
 
 $defaultImage = 'Images/Courts/basketballBackground.jpg';
@@ -349,6 +368,18 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                     court
                 }); // Store marker with court data
             }
+
+            // Initialize all markers at first
+            courts.forEach(function(court) {
+                if (court.needs_geocoding) {
+                    getCoordinates(court.full_address, function(lat, lon) {
+                        saveCoordinates(court.courtID, lat, lon);
+                        addMarker(lat, lon, court);
+                    });
+                } else {
+                    addMarker(court.latitude, court.longitude, court);
+                }
+            });
 
             function updateMarkers(searchText) {
                 // Clear all markers from the map
