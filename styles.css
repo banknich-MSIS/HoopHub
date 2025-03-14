@@ -24,6 +24,32 @@
 
 /*////////////////////////////////// GENERAL STYLES /////////////////////////////////////////*/
 
+/* Custom Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 12px; /* Width of the scrollbar */
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background-color); /* Light Beige */
+  border-radius: 6px; /* Rounded corners for the track */
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-color); /* Dark Purple */
+  border-radius: 6px; /* Rounded corners for the thumb */
+  border: 3px solid var(--background-color); /* Padding around the thumb */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--button-hover-color); /* Darker Purple */
+}
+
+/* For Firefox */
+html {
+  scrollbar-width: thin; /* "auto" or "thin" */
+  scrollbar-color: var(--primary-color) var(--background-color); /* thumb and track color */
+}
+
 nav ul li a:not(.hoop-hub-button):not(.user-account-button):hover {
   transform: scale(1.1);
 }
