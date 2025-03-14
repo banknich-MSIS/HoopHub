@@ -180,7 +180,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             <form id="court-filter-form" method="GET" action="">
                 <label for="court-search-container">Search Courts:</label>
                 <div class="court-search-container">
-                    <input type="text" id="searchInput" name="searchInput" placeholder="Court name ..." value="<?php echo isset($_GET['searchInput']) ? htmlspecialchars($_GET['searchInput']) : ''; ?>">
+                    <input type="text" autocomplete="off" id="searchInput" name="searchInput" placeholder="Court name ..." value="<?php echo isset($_GET['searchInput']) ? htmlspecialchars($_GET['searchInput']) : ''; ?>">
                 </div>
                 <label for="court-type">Filter by Court Type:</label>
                 <select id="court-type" name="court-type">
