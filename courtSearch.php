@@ -1,8 +1,8 @@
 <?php
+// Start session and enable error reporting
+session_start();
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
-
-session_start();
 
 // Database connection
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
@@ -33,7 +33,30 @@ while ($row = mysqli_fetch_assoc($result)) {
     }
     $courts[] = $row;
 }
-mysqli_close($con);
+
+// Fetch courts for the court window display
+$page = isset($_GET['page']) ? intval($_GET['page']) : 1;
+$limit = 10; // Number of courts per page
+$offset = ($page - 1) * $limit; // Calculate the offset
+
+$courtsSQL = "
+    SELECT c.courtID, c.name, c.profilePicture, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address, 
+        COUNT(ap.userID) AS playerCount
+    FROM Court c
+    JOIN Address a ON c.addressID = a.addressID
+    LEFT JOIN ActivePlayers ap ON c.courtID = ap.courtID
+    GROUP BY c.courtID, c.name, c.profilePicture, a.street, a.city, a.state, a.zip
+    ORDER BY playerCount DESC
+    LIMIT $limit OFFSET $offset
+";
+
+$courtsResult = mysqli_query($con, $courtsSQL);
+if (!$courtsResult) {
+    die("Database query failed: " . mysqli_error($con));
+}
+$courtsWindow = mysqli_fetch_all($courtsResult, MYSQLI_ASSOC);
+
+$defaultImage = 'Images/Courts/basketballBackground.jpg';
 ?>
 
 <!DOCTYPE html>
@@ -135,32 +158,7 @@ mysqli_close($con);
                 <!-- Events Display -->
                 <section class="court-window-display">
                     <?php
-                    // Get the current page number from the query string
-                    $page = isset($_GET['page']) ? intval($_GET['page']) : 1;
-                    $limit = 10; // Number of events per page
-                    $offset = ($page - 1) * $limit; // Calculate the offset
-
-                    // Fetch events with pagination
-                    $courtsSQL = "
-            SELECT c.courtID, c.name, c.profilePicture, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address, 
-                COUNT(ap.userID) AS playerCount
-            FROM Court c
-            JOIN Address a ON c.addressID = a.addressID
-            LEFT JOIN ActivePlayers ap ON c.courtID = ap.courtID
-            GROUP BY c.courtID, c.name, c.profilePicture, a.street, a.city, a.state, a.zip
-            ORDER BY playerCount DESC
-            LIMIT $limit OFFSET $offset
-        ";
-
-                    $courtsResult = mysqli_query($con, $courtsSQL);
-                    if (!$courtsResult) {
-                        die("Database query failed: " . mysqli_error($con));
-                    }
-                    $courtsWindow = mysqli_fetch_all($courtsResult, MYSQLI_ASSOC);
-
-                    $defaultImage = 'Images/Courts/basketballBackground.jpg';
-
-                    // Output the events
+                    // Output the courts
                     foreach ($courtsWindow as $court):
                         $fullAddress = isset($court['full_address']) ? htmlspecialchars($court['full_address']) : 'Address not available';
                         $courtImage = isset($court['profilePicture']) ? htmlspecialchars($court['profilePicture']) : $defaultImage;
