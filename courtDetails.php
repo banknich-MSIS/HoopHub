@@ -366,7 +366,7 @@ mysqli_close($con);
             </div>
 
             <!-- See All Reviews Popup -->
-            <div id="seeAllReviewsPopup" class="popup">
+            <div id="seeAllReviewsPopup" class="popup" style="padding:30px;">
                 <div class="popup-content">
                     <span class="close">&times;</span>
                     <h2>All Reviews</h2>
@@ -697,7 +697,7 @@ mysqli_close($con);
                 // Add review details
                 reviewElement.innerHTML = `
             <p><strong>${review.firstName} ${review.lastName}</strong> - ${review.rating}/5</p>
-            <p style="margin-top: 0;">${reviewDate}</p>
+            <p>${reviewDate}</p>
             <p class="review-text">${review.description.replace(/\n/g, '<br>')}</p>
         `;
 
