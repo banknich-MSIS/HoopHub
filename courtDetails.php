@@ -338,7 +338,7 @@ mysqli_close($con);
             <div id="reviewPopup" class="popup">
                 <div class="popup-content">
                     <span class="close">&times;</span>
-                    <h2 class="add-review-popup-h2">Add a Review</h2>
+                    <h2 class="review-popup-h2">Add a Review</h2>
                     <form id="reviewForm">
                         <!-- Hidden input for courtID (can be dynamically set via JavaScript) -->
                         <input type="hidden" id="courtID" name="courtID" value="">
@@ -362,7 +362,7 @@ mysqli_close($con);
             <div id="alreadyReviewedPopup" class="popup">
                 <div class="popup-content">
                     <span class="close">&times;</span>
-                    <h2>Review Already Exists</h2>
+                    <h2 class="review-popup-h2">Review Already Exists</h2>
                     <p>You have already submitted a review for this court.</p>
                 </div>
             </div>
@@ -371,7 +371,7 @@ mysqli_close($con);
             <div id="seeAllReviewsPopup" class="popup" style="padding:30px;">
                 <div class="popup-content">
                     <span class="close">&times;</span>
-                    <h2>All Reviews</h2>
+                    <h2 class="review-popup-h2">All Reviews</h2>
                     <div id="reviewsContainer" class="reviews-container">
                         <!-- Reviews will be dynamically loaded here -->
                     </div>
