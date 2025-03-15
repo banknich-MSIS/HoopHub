@@ -475,8 +475,16 @@ mysqli_close($con);
             }
 
             // Function to open a specific popup (requires login)
-            function openPopupAuth(popupElement) {
+            function openPopupAuth(popupElement, courtID = null) {
                 requireLogin(function() {
+                    if (courtID) {
+                        console.log("Court ID:", courtID); // Log the courtID for debugging
+                        // Set the courtID in the hidden input field (if applicable)
+                        const courtIDInput = popupElement.querySelector("#courtID");
+                        if (courtIDInput) {
+                            courtIDInput.value = courtID;
+                        }
+                    }
                     openPopup(popupElement);
                 });
             }
@@ -502,7 +510,6 @@ mysqli_close($con);
                 }
             }
 
-            // Handle form submissions
             // Handle form submissions
             function handleFormSubmission(formId, url, successCallback) {
                 const form = document.getElementById(formId); // Get the form element by ID
@@ -579,6 +586,7 @@ mysqli_close($con);
             handleFormSubmission("reviewForm", "addReview.php", function() {
                 alert("Review successful!");
                 closePopup(addReviewPopup);
+                toggleOverlay();
                 location.reload();
             });
 
@@ -591,6 +599,11 @@ mysqli_close($con);
                     }
                 }
             });
+
+            function getCourtIDFromURL() {
+                const urlParams = new URLSearchParams(window.location.search);
+                return urlParams.get('courtID'); // Returns the courtID as a string (or null if not found)
+            }
 
             // Event listeners for buttons
             document.getElementById("signupButton")?.addEventListener("click", function() {
@@ -610,7 +623,12 @@ mysqli_close($con);
             });
 
             document.getElementById("addReview")?.addEventListener("click", function() {
-                openPopupAuth(addReviewPopup);
+                const courtID = getCourtIDFromURL();
+                if (courtID) {
+                    openPopupAuth(addReviewPopup, corutID);
+                } else {
+                    alert("Court ID not found in the URL.");
+                }
             });
         });
 
