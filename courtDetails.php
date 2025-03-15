@@ -625,7 +625,7 @@ mysqli_close($con);
             document.getElementById("addReview")?.addEventListener("click", function() {
                 const courtID = getCourtIDFromURL();
                 if (courtID) {
-                    openPopupAuth(addReviewPopup, corutID);
+                    openPopupAuth(addReviewPopup, courtID);
                 } else {
                     alert("Court ID not found in the URL.");
                 }
