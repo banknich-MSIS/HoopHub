@@ -443,7 +443,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             <div class="footer-column">
                 <h3>Legal</h3>
                 <ul>
-                    <li><a href="#">Terms</a></li>
+                    <li><a href="termsAndConditions.php">Terms</a></li>
                     <li><a href="#">Privacy</a></li>
                 </ul>
             </div>
