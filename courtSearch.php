@@ -56,26 +56,37 @@ $scrollCourtsQuery = "
     WHERE a.addressType = 'Court'
 ";
 
-// Apply filters
 if (!empty($searchTerm)) {
-    $scrollCourtsQuery .= " AND (c.name LIKE '%$searchTerm%' OR a.city LIKE '%$searchTerm%' OR a.state LIKE '%$searchTerm%')";
+    $scrollCourtsQuery .= " AND (c.name LIKE ? OR a.city LIKE ? OR a.state LIKE ?)";
 }
 
 if (!empty($courtType)) {
-    $scrollCourtsQuery .= " AND c.type = '$courtType'";
+    $scrollCourtsQuery .= " AND c.type = ?";
 }
 
 if (!empty($locationSearch)) {
-    $scrollCourtsQuery .= " AND a.zip = '$locationSearch'";
+    $scrollCourtsQuery .= " AND a.zip = ?";
 }
 
-// Group and paginate
 $scrollCourtsQuery .= "
     GROUP BY c.courtID, c.name, a.street, a.city, a.state, a.zip, c.latitude, c.longitude, c.profilePicture
     ORDER BY playerCount DESC
-    LIMIT $limit OFFSET $offset
+    LIMIT ? OFFSET ?
 ";
 
+$stmt = mysqli_prepare($con, $scrollCourtsQuery);
+
+// Bind parameters
+$searchTermParam = "%$searchTerm%";
+$courtTypeParam = $courtType;
+$locationSearchParam = $locationSearch;
+$limitParam = $limit;
+$offsetParam = $offset;
+
+mysqli_stmt_bind_param($stmt, "ssssii", $searchTermParam, $searchTermParam, $searchTermParam, $courtTypeParam, $locationSearchParam, $limitParam, $offsetParam);
+
+mysqli_stmt_execute($stmt);
+$scrollResult = mysqli_stmt_get_result($stmt);
 $scrollResult = mysqli_query($con, $scrollCourtsQuery);
 if (!$scrollResult) {
     die("Error with SQL query: " . mysqli_error($con));
