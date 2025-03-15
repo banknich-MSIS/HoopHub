@@ -370,7 +370,7 @@ mysqli_close($con);
                 <div class="popup-content">
                     <span class="close">&times;</span>
                     <h2>All Reviews</h2>
-                    <div id="reviewsContainer">
+                    <div id="reviewsContainer" class="reviews-container">
                         <!-- Reviews will be dynamically loaded here -->
                     </div>
                 </div>
@@ -681,27 +681,24 @@ mysqli_close($con);
             reviewsContainer.innerHTML = ""; // Clear previous content
 
             if (reviews.length === 0) {
-                reviewsContainer.innerHTML = "<p>No reviews found.</p>";
+                reviewsContainer.innerHTML = "<h2 class='no-reviews'>No reviews currently</h2>";
                 return;
             }
-
-            reviews.forEach((review) => {
+            limitedReviews.forEach((review) => {
                 const reviewElement = document.createElement("div");
-                reviewElement.classList.add("review");
+                reviewElement.classList.add("review-box");
+
+                // Format the date
+                const reviewDate = new Date(review.time).toLocaleString();
 
                 // Add review details
                 reviewElement.innerHTML = `
-            <p><strong>Rating:</strong> ${review.rating}/5.0</p>
-            <p><strong>Review:</strong> ${review.description}</p>
-            <p><strong>Reviewed by:</strong> ${review.username}</p>
-            <p><strong>Date:</strong> ${new Date(review.time).toLocaleString()}</p>
-            <hr>
+            <p><strong>${review.firstName} ${review.lastName}</strong> - ${review.rating}/5 <em>(${reviewDate})</em></p>
+            <p class="review-text">${review.description.replace(/\n/g, '<br>')}</p>
         `;
-
                 reviewsContainer.appendChild(reviewElement);
             });
         }
-
 
 
         // Function to toggle the edit photo form

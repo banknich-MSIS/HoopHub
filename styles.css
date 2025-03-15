@@ -1275,6 +1275,12 @@ label {
 
 /*              /////////////   REVIEWS SECTION - COURT DETAILS    /////////////            */
 
+div#reviewsContainer {
+  height: 600px;
+  width: auto;
+  overflow-y: auto;
+}
+
 .reviews-section {
   margin-top: 1%;
   padding: 1%;
