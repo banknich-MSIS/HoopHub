@@ -684,18 +684,19 @@ mysqli_close($con);
                 reviewsContainer.innerHTML = "<h2 class='no-reviews'>No reviews currently</h2>";
                 return;
             }
-            limitedReviews.forEach((review) => {
+
+            // Iterate over all reviews
+            reviews.forEach((review) => {
                 const reviewElement = document.createElement("div");
                 reviewElement.classList.add("review-box");
-
                 // Format the date
                 const reviewDate = new Date(review.time).toLocaleString();
-
                 // Add review details
                 reviewElement.innerHTML = `
             <p><strong>${review.firstName} ${review.lastName}</strong> - ${review.rating}/5 <em>(${reviewDate})</em></p>
             <p class="review-text">${review.description.replace(/\n/g, '<br>')}</p>
         `;
+
                 reviewsContainer.appendChild(reviewElement);
             });
         }
