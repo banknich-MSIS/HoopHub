@@ -777,6 +777,10 @@ nav ul li a img {
   text-align: center; /* Center the button */
 }
 
+.add-court-content .popup-input {
+  width: 200px;
+}
+
 .grid-container-court-search {
   display: grid;
   grid-template-columns: 2fr 1fr;
