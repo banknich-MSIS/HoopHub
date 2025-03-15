@@ -408,8 +408,27 @@ mysqli_close($con);
                     console.error("Overlay element not found!");
                     return;
                 }
+
+                // Show or hide the overlay based on the number of open popups
                 popupOverlay.style.display = openPopups.length > 0 ? "block" : "none";
                 document.body.classList.toggle("nav-open", openPopups.length > 0);
+
+                // Add event listener to close popups when the overlay is clicked
+                popupOverlay.addEventListener("click", function(event) {
+                    // Ensure the click is on the overlay itself, not its children
+                    if (event.target === popupOverlay) {
+                        // Close all open popups
+                        openPopups.forEach(popup => {
+                            popup.style.display = "none";
+                        });
+
+                        // Clear the list of open popups
+                        openPopups = [];
+
+                        // Hide the overlay
+                        toggleOverlay();
+                    }
+                });
             }
 
             // Function to open a specific popup (general use)
