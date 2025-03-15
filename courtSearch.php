@@ -106,7 +106,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
     <style>
         #map {
             height: 650px;
-            width: 75%;
+            width: 90%;
             margin: 3% auto;
             border-radius: 10px;
             border: 2px solid #AA3509;
