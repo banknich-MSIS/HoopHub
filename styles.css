@@ -750,6 +750,23 @@ nav ul li a img {
 }
 /*////////////////////////////////// COURT SEARCH PAGE /////////////////////////////////////////*/
 
+.popup-add-court {
+  display: none; /* Hidden by default */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--background-color);
+  padding: 20px;
+  border-radius: 10px;
+  border: 2px solid var(--accent-color);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  z-index: 1002; /* Ensure it's above other content */
+  width: 600px; /* Default width */
+  height: auto;
+  text-align: center;
+}
+
 /* Grid Layout for the Form */
 .add-court-content {
   display: grid;
@@ -778,7 +795,7 @@ nav ul li a img {
 }
 
 .add-court-content .popup-input {
-  width: 200px;
+  width: 250px;
 }
 
 .grid-container-court-search {
