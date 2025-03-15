@@ -1282,6 +1282,7 @@ label {
   gap: 15px; /* Space between rows */
   max-width: 500px; /* Adjust as needed */
   margin: 0 auto; /* Center the form */
+  color: var(--text-primary);
 }
 
 /* Style the rating container */
@@ -1297,7 +1298,8 @@ label {
   width: 100%; /* Full width */
   height: 150px; /* Adjust height as needed */
   padding: 10px;
-  border: 1px solid var(--background-color);
+  border: 1px solid var(--accent-color);
+  background-color: var(--background-color);
   border-radius: 5px;
   font-family: Arial, sans-serif;
   resize: vertical; /* Allow vertical resizing */
