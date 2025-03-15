@@ -111,7 +111,7 @@ if (!$con) {
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            background-color: #f5f5f5;
+            background-color: #fff0bf;
             padding: 20px;
             border-radius: 10px;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
@@ -133,7 +133,7 @@ if (!$con) {
         }
 
         .popup button {
-            background-color: #d35400;
+            background-color: #aa3509;
             color: white;
             border: none;
             padding: 10px 20px;
@@ -155,7 +155,7 @@ if (!$con) {
             width: 100%;
             height: 100%;
             background-color: rgba(0, 0, 0, 0.5);
-            z-index: 999;
+            z-index: 1001;
         }
     </style>
 </head>
