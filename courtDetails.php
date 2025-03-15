@@ -384,7 +384,7 @@ mysqli_close($con);
         </div>
     </footer>
 
-    <div class="overlay" id="popup-overlay"></div>
+    <div class="overlay" id="popupOverlay"></div>
 
     <script>
         /* ///////////////////// ALL POPUP & FORM SUBMISSION LOGIC //////////////////// */
