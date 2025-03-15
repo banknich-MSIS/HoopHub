@@ -427,6 +427,27 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                     return distance <= radius;
                 });
             }
+
+
+            function getCoordinatesFromZip(zipCode, callback) {
+                const url = `https://nominatim.openstreetmap.org/search?format=json&postalcode=${encodeURIComponent(zipCode)}&country=US`;
+
+                fetch(url)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data && data[0]) {
+                            callback(parseFloat(data[0].lat), parseFloat(data[0].lon));
+                        } else {
+                            console.error(`No results found for zip code: ${zipCode}`);
+                            callback(null, null);
+                        }
+                    })
+                    .catch(error => {
+                        console.error("Error fetching coordinates:", error);
+                        callback(null, null);
+                    });
+            }
+
             /*** Update Map Markers and Scroll Wheel ***/
             function updateCourts(searchText, zipCode, radius) {
                 console.log("Updating courts with search term:", searchText); // Debugging
