@@ -664,7 +664,9 @@ mysqli_close($con);
                 })
                 .then((data) => {
                     if (data.success) {
-                        displayReviews(data.reviews);
+                        // Pass the logged-in user's ID to displayReviews
+                        const loggedInUserID = <?php echo isset($_SESSION['user']['userID']) ? $_SESSION['user']['userID'] : 'null'; ?>;
+                        displayReviews(data.reviews, loggedInUserID);
                     } else {
                         alert(data.message);
                     }
@@ -676,8 +678,7 @@ mysqli_close($con);
         }
 
         // Function to display reviews in the popup
-        // Function to display reviews in the popup
-        function displayReviews(reviews) {
+        function displayReviews(reviews, loggedInUserID) {
             const reviewsContainer = document.getElementById("reviewsContainer");
             reviewsContainer.innerHTML = ""; // Clear previous content
 
@@ -685,7 +686,6 @@ mysqli_close($con);
                 reviewsContainer.innerHTML = "<h2 class='no-reviews'>No reviews currently</h2>";
                 return;
             }
-
             // Iterate over all reviews
             reviews.forEach((review) => {
                 const reviewElement = document.createElement("div");
@@ -700,11 +700,45 @@ mysqli_close($con);
             <p>${reviewDate}</p>
             <p class="review-text">${review.description.replace(/\n/g, '<br>')}</p>
         `;
+                // Add delete button if the review belongs to the logged-in user
+                if (review.userID === loggedInUserID) {
+                    const deleteButton = document.createElement("button");
+                    deleteButton.innerText = "Delete Review";
+                    deleteButton.classList.add("delete-review-button");
+                    deleteButton.addEventListener("click", () => deleteReview(review.reviewID));
+                    reviewElement.appendChild(deleteButton);
+                }
 
                 reviewsContainer.appendChild(reviewElement);
             });
         }
 
+        // Function to delete a review
+        function deleteReview(reviewID) {
+            if (confirm("Are you sure you want to delete this review?")) {
+                fetch(`deleteReview.php?reviewID=${reviewID}`, {
+                        method: "DELETE",
+                    })
+                    .then((response) => {
+                        if (!response.ok) {
+                            throw new Error("Network response was not ok");
+                        }
+                        return response.json();
+                    })
+                    .then((data) => {
+                        if (data.success) {
+                            alert("Review deleted successfully!");
+                            location.reload(); // Reload the page to reflect the changes
+                        } else {
+                            alert(data.message);
+                        }
+                    })
+                    .catch((error) => {
+                        console.error("Error deleting review:", error);
+                        alert("An error occurred while deleting the review.");
+                    });
+            }
+        }
 
         // Function to toggle the edit photo form
         function toggleEditPhotoForm() {
