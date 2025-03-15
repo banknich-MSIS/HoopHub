@@ -203,7 +203,73 @@ if (!$con) {
         </nav>
     </header>
 
+    <!-- ////////////////////////////// LOGIN AND SIGN UP CODE ///////////////////////////////// -->
+    <!-- Login Popup -->
+    <div id="loginPopup" class="popup">
+        <div class="popup-content">
+            <span class="close" onclick="closeLoginPopup();">&times;</span>
+            <h2 class="popup-header">Login Required</h2>
+            <form id="loginForm">
+                <label for="email" class="popup-label">Email:</label>
+                <input type="email" id="email" name="email" required class="popup-input">
+
+                <label for="password" class="popup-label">Password:</label>
+                <input type="password" id="password" name="password" required class="popup-input">
+
+                <button type="submit" class="popup-button" style="margin-top: 45px;">Login</button>
+            </form>
+
+            <div class="separator">
+                <span>Don't have an account?</span>
+            </div>
+            <!-- New Section: Sign Up Prompt -->
+            <div class="signup-prompt">
+                <button onclick="openSignupPopup();" class="popup-button">Sign Up</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Popup -->
+    <div id="signupPopup" class="popup">
+        <div class="popup-content">
+            <span class="close" onclick="closeSignupPopup();">&times;</span>
+            <h2 class="popup-header">Sign Up</h2>
+            <form id="signupForm">
+                <label for="firstName" class="popup-label">First Name:</label>
+                <input type="text" id="firstName" name="firstName" required class="popup-input">
+
+                <label for="lastName" class="popup-label">Last Name:</label>
+                <input type="text" id="lastName" name="lastName" required class="popup-input">
+
+                <label for="email" class="popup-label">Email:</label>
+                <input type="email" id="email" name="email" required class="popup-input">
+
+                <label for="password" class="popup-label">Password:</label>
+                <input type="password" id="password" name="password" required class="popup-input">
+
+                <label for="phoneNumber" class="popup-label">Phone Number:</label>
+                <input type="text" id="phoneNumber" name="phoneNumber" class="popup-input">
+
+                <label for="dateOfBirth" class="popup-label">Date of Birth:</label>
+                <input type="date" id="dateOfBirth" name="dateOfBirth" class="popup-input">
+
+                <button type="submit" class="popup-button">Sign Up</button>
+            </form>
+
+            <div class="separator">
+                <span>Already have an account?</span>
+            </div>
+            <div class="login-prompt">
+                <button onclick="openLoginPopup();" class="popup-button">Login</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ///////////////////////////////////////////////////////////////////////////////////// -->
     <main>
+
+
+
         <div class="support-container">
             <h1>Support</h1>
 
