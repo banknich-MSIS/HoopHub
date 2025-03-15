@@ -401,49 +401,48 @@ if (!$con) {
                 form.addEventListener("submit", function(event) {
                     event.preventDefault(); // Prevent the default form submission behavior
 
-                    // Check if the user is logged in
-                    requireLogin(function() {
-                        const formData = new FormData(form); // Collect form data
+                    const formData = new FormData(form); // Collect form data
 
-                        // Log form data for debugging
-                        for (let [key, value] of formData.entries()) {
-                            console.log(key, value); // Debugging
-                        }
+                    // Log form data for debugging
+                    for (let [key, value] of formData.entries()) {
+                        console.log(key, value); // Debugging
+                    }
 
-                        // Send the form data to the server using fetch
-                        fetch(url, {
-                                method: "POST",
-                                body: formData,
-                            })
-                            .then((response) => {
-                                console.log("Raw response:", response); // Debugging
-                                if (!response.ok) {
-                                    throw new Error("Network response was not ok");
+                    // Send the form data to the server using fetch
+                    fetch(url, {
+                            method: "POST",
+                            body: formData,
+                        })
+                        .then((response) => {
+                            console.log("Raw response:", response); // Debugging
+                            if (!response.ok) {
+                                throw new Error("Network response was not ok");
+                            }
+                            return response.text(); // Use .text() for debugging
+                        })
+                        .then((data) => {
+                            console.log("Response data:", data); // Debugging
+                            try {
+                                const jsonData = JSON.parse(data); // Parse the response as JSON
+                                if (jsonData.success) {
+                                    alert(jsonData.message);
+                                    if (successCallback) successCallback();
+                                } else {
+                                    alert(jsonData.message);
                                 }
-                                return response.text(); // Use .text() for debugging
-                            })
-                            .then((data) => {
-                                console.log("Response data:", data); // Debugging
-                                try {
-                                    const jsonData = JSON.parse(data); // Parse the response as JSON
-                                    if (jsonData.success) {
-                                        alert(jsonData.message);
-                                        if (successCallback) successCallback();
-                                    } else {
-                                        alert(jsonData.message);
-                                    }
-                                } catch (error) {
-                                    console.error("Error parsing JSON:", error);
-                                    alert("An unexpected error occurred. Please try again.");
-                                }
-                            })
-                            .catch((error) => {
-                                console.error("Error:", error);
-                                alert("An error occurred. Please try again.");
-                            });
-                    });
+                            } catch (error) {
+                                console.error("Error parsing JSON:", error);
+                                alert("An unexpected error occurred. Please try again.");
+                            }
+                        })
+                        .catch((error) => {
+                            console.error("Error:", error);
+                            alert("An error occurred. Please try again.");
+                        });
                 });
             }
+
+
             // Handle login form submission
             handleFormSubmission("loginForm", "login.php", function() {
                 closePopup(loginPopup);
