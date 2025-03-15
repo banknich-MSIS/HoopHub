@@ -317,7 +317,7 @@ if (!$con) {
                 document.body.classList.toggle("nav-open", show);
             }
 
-            // Function to open a popup
+            // Function to open a specific popup
             function openPopup(popupElement) {
                 if (!popupElement) {
                     console.error("Popup element not found!");
@@ -327,7 +327,7 @@ if (!$con) {
                 toggleOverlay(true);
             }
 
-            // Function to close a popup
+            // Function to close a specific popup
             function closePopup(popupElement) {
                 if (!popupElement) {
                     console.error("Popup element not found!");
@@ -337,38 +337,11 @@ if (!$con) {
                 toggleOverlay(false);
             }
 
-            // Open login popup
-            function openLoginPopup() {
-                openPopup(loginPopup);
-                closePopup(signupPopup); // Ensure signup popup is closed
-            }
-
-            // Close login popup
-            function closeLoginPopup() {
-                closePopup(loginPopup);
-            }
-
-            // Open signup popup
-            function openSignupPopup() {
-                openPopup(signupPopup);
-                closePopup(loginPopup); // Ensure login popup is closed
-            }
-
-            // Close signup popup
-            function closeSignupPopup() {
-                closePopup(signupPopup);
-            }
-
             // Open support popup (requires login)
             function openSupportPopup() {
                 requireLogin(function() {
                     openPopup(supportPopup);
                 });
-            }
-
-            // Close support popup
-            function closeSupportPopup() {
-                closePopup(supportPopup);
             }
 
             // Check if the user is logged in
@@ -377,7 +350,7 @@ if (!$con) {
                 if (isLoggedIn) {
                     callback();
                 } else {
-                    openLoginPopup();
+                    openPopup(loginPopup);
                 }
             }
 
@@ -415,21 +388,21 @@ if (!$con) {
 
             // Handle login form submission
             handleFormSubmission("loginForm", "login.php", function() {
-                closeLoginPopup();
+                closePopup(loginPopup);
                 toggleOverlay(false);
                 location.reload();
             });
 
             // Handle signup form submission
             handleFormSubmission("signupForm", "signUp.php", function() {
-                closeSignupPopup();
+                closePopup(signupPopup);
                 toggleOverlay(false);
-                openLoginPopup();
+                openPopup(loginPopup);
             });
 
             // Handle support form submission
             handleFormSubmission("supportForm", "submitSupportTicket.php", function() {
-                closeSupportPopup();
+                closePopup(supportPopup);
             });
 
             // Event delegation for popup close buttons
@@ -444,7 +417,9 @@ if (!$con) {
 
             // Event listeners for buttons
             document.querySelector(".support-container button")?.addEventListener("click", openSupportPopup);
-            document.querySelector("#loginPopup .signup-prompt button")?.addEventListener("click", openSignupPopup);
+            document.querySelector("#loginPopup .signup-prompt button")?.addEventListener("click", function() {
+                openPopup(signupPopup);
+            });
         });
     </script>
 </body>
