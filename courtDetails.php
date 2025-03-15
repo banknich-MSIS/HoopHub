@@ -693,7 +693,8 @@ mysqli_close($con);
                 const reviewDate = new Date(review.time).toLocaleString();
                 // Add review details
                 reviewElement.innerHTML = `
-            <p><strong>${review.firstName} ${review.lastName}</strong> - ${review.rating}/5 <em>(${reviewDate})</em></p>
+            <p><strong>${review.firstName} ${review.lastName}</strong> - ${review.rating}/5 </p>
+            <p>(${reviewDate})</p>
             <p class="review-text">${review.description.replace(/\n/g, '<br>')}</p>
         `;
 
