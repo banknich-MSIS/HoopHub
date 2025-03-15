@@ -26,11 +26,11 @@
         /* Container for the T&C content */
         .terms-container {
             max-width: 800px;
-            margin: 20px auto;
+            margin: 60px auto;
             padding: 20px;
-            background-color: #f4f1ea;
+            background-color: #f0d57d;
             /* Light tan background */
-            color: #d35400;
+            color: #aa3509;
             /* Dark orange text color */
             border-radius: 10px;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
