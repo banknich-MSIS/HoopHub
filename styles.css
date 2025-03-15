@@ -1297,17 +1297,23 @@ label {
   width: 100%; /* Full width */
   height: 150px; /* Adjust height as needed */
   padding: 10px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--background-color);
   border-radius: 5px;
   font-family: Arial, sans-serif;
   resize: vertical; /* Allow vertical resizing */
+}
+
+input#rating {
+  background: var(--background-color);
+  border: 1px solid var(--accent-color);
+  border-radius: 4px;
 }
 
 /* Style the submit button */
 #submitReview {
   width: 100%; /* Full width */
   padding: 10px;
-  background-color: #d35400;
+  background-color: var(--accent-color);
   color: white;
   border: none;
   border-radius: 5px;
@@ -1316,7 +1322,7 @@ label {
 }
 
 #submitReview:hover {
-  background-color: #a84300;
+  background-color: #902a05;
 }
 
 div#reviewsContainer {
