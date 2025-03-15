@@ -721,7 +721,7 @@ mysqli_close($con);
                     })
                     .then((response) => {
                         if (!response.ok) {
-                            throw new Error("Network response was not ok");
+                            throw new Error(`Network response was not ok. Status: ${response.status}`);
                         }
                         return response.json();
                     })
