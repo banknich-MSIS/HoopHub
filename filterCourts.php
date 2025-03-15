@@ -12,11 +12,8 @@ if (!$con) {
 
 // Get search term and filters from the request
 $searchTerm = isset($_GET['searchInput']) ? $_GET['searchInput'] : '';
-$courtType = isset($_GET['court-type']) ? $_GET['court-type'] : '';
-$locationSearch = isset($_GET['location-search']) ? $_GET['location-search'] : '';
-$radius = isset($_GET['radius']) ? $_GET['radius'] : '';
 
-// Fetch filtered courts
+// Fetch all courts
 $filteredCourtsQuery = "
     SELECT c.courtID, c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address, 
            c.latitude, c.longitude, c.profilePicture, COUNT(ap.userID) AS playerCount
@@ -26,17 +23,9 @@ $filteredCourtsQuery = "
     WHERE a.addressType = 'Court'
 ";
 
-// Apply filters
+// Apply search term filter
 if (!empty($searchTerm)) {
     $filteredCourtsQuery .= " AND (c.name LIKE '%$searchTerm%' OR a.city LIKE '%$searchTerm%' OR a.state LIKE '%$searchTerm%')";
-}
-
-if (!empty($courtType)) {
-    $filteredCourtsQuery .= " AND c.type = '$courtType'";
-}
-
-if (!empty($locationSearch)) {
-    $filteredCourtsQuery .= " AND a.zip = '$locationSearch'";
 }
 
 // Group and order
@@ -54,9 +43,6 @@ $filteredCourts = [];
 while ($row = mysqli_fetch_assoc($result)) {
     $filteredCourts[] = $row;
 }
-
-// Debugging: Log the fetched data
-error_log("Fetched courts: " . print_r($filteredCourts, true));
 
 // Return JSON response
 header('Content-Type: application/json');

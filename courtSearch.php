@@ -387,8 +387,48 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 }
             });
 
+            function haversineDistance(lat1, lon1, lat2, lon2) {
+                const toRadians = (degrees) => degrees * (Math.PI / 180);
+                const R = 3959; // Earth's radius in miles
+
+                const dLat = toRadians(lat2 - lat1);
+                const dLon = toRadians(lon2 - lon1);
+
+                const a =
+                    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                    Math.cos(toRadians(lat1)) * Math.cos(toRadians(lat2)) *
+                    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+
+                const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+                const distance = R * c; // Distance in miles
+
+                return distance;
+            }
+
+            function filterCourtsByRadius(courts, centerLat, centerLon, radius) {
+                return courts.filter(court => {
+                    const courtLat = parseFloat(court.latitude);
+                    const courtLon = parseFloat(court.longitude);
+
+                    // Check for invalid latitude or longitude
+                    if (isNaN(courtLat)) {
+                        console.error(`Invalid latitude for court: ${court.name}`);
+                        return false;
+                    }
+                    if (isNaN(courtLon)) {
+                        console.error(`Invalid longitude for court: ${court.name}`);
+                        return false;
+                    }
+
+                    // Calculate distance using the Haversine formula
+                    const distance = haversineDistance(centerLat, centerLon, courtLat, courtLon);
+
+                    // Return true if the court is within the specified radius
+                    return distance <= radius;
+                });
+            }
             /*** Update Map Markers and Scroll Wheel ***/
-            function updateCourts(searchText) {
+            function updateCourts(searchText, zipCode, radius) {
                 console.log("Updating courts with search term:", searchText); // Debugging
 
                 // Clear all markers from the map
@@ -397,32 +437,74 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 }) => map.removeLayer(marker));
                 markers = [];
 
-                // Fetch filtered courts from the server
-                fetch(`filterCourts.php?searchInput=${encodeURIComponent(searchText)}`)
-                    .then(response => {
-                        if (!response.ok) {
-                            throw new Error("Network response was not ok");
+                if (zipCode && radius) {
+                    // Get coordinates for the zip code
+                    getCoordinatesFromZip(zipCode, (centerLat, centerLon) => {
+                        if (centerLat === null || centerLon === null) {
+                            console.error("Invalid zip code or no results found.");
+                            return;
                         }
-                        return response.json();
-                    })
-                    .then(data => {
-                        console.log("Fetched courts:", data); // Debugging
-                        // Update map markers
-                        data.forEach(court => {
-                            if (court.needs_geocoding) {
-                                getCoordinates(court.full_address, function(lat, lon) {
-                                    saveCoordinates(court.courtID, lat, lon);
-                                    addMarker(lat, lon, court);
-                                });
-                            } else {
-                                addMarker(court.latitude, court.longitude, court);
-                            }
-                        });
 
-                        // Update scroll wheel section
-                        updateScrollWheel(data);
-                    })
-                    .catch(error => console.error("Error fetching filtered courts:", error));
+                        // Fetch all courts from the server
+                        fetch(`filterCourts.php?searchInput=${encodeURIComponent(searchText)}`)
+                            .then(response => {
+                                if (!response.ok) {
+                                    throw new Error("Network response was not ok");
+                                }
+                                return response.json();
+                            })
+                            .then(data => {
+                                console.log("Fetched courts:", data); // Debugging
+
+                                // Filter courts by radius
+                                const filteredCourts = filterCourtsByRadius(data, centerLat, centerLon, radius);
+
+                                // Update map markers
+                                filteredCourts.forEach(court => {
+                                    if (court.needs_geocoding) {
+                                        getCoordinates(court.full_address, function(lat, lon) {
+                                            saveCoordinates(court.courtID, lat, lon);
+                                            addMarker(lat, lon, court);
+                                        });
+                                    } else {
+                                        addMarker(court.latitude, court.longitude, court);
+                                    }
+                                });
+
+                                // Update scroll wheel section
+                                updateScrollWheel(filteredCourts);
+                            })
+                            .catch(error => console.error("Error fetching filtered courts:", error));
+                    });
+                } else {
+                    // Fetch courts without radius filtering
+                    fetch(`filterCourts.php?searchInput=${encodeURIComponent(searchText)}`)
+                        .then(response => {
+                            if (!response.ok) {
+                                throw new Error("Network response was not ok");
+                            }
+                            return response.json();
+                        })
+                        .then(data => {
+                            console.log("Fetched courts:", data); // Debugging
+
+                            // Update map markers
+                            data.forEach(court => {
+                                if (court.needs_geocoding) {
+                                    getCoordinates(court.full_address, function(lat, lon) {
+                                        saveCoordinates(court.courtID, lat, lon);
+                                        addMarker(lat, lon, court);
+                                    });
+                                } else {
+                                    addMarker(court.latitude, court.longitude, court);
+                                }
+                            });
+
+                            // Update scroll wheel section
+                            updateScrollWheel(data);
+                        })
+                        .catch(error => console.error("Error fetching filtered courts:", error));
+                }
             }
 
             /*** Update Scroll Wheel Section ***/
@@ -473,9 +555,11 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             document.getElementById("court-filter-form").addEventListener("submit", function(event) {
                 event.preventDefault(); // Prevent form submission
                 const searchText = document.getElementById("searchInput").value.trim();
-                if (searchText === "") {
-                    // Reset to show all courts
-                    updateCourts("");
+                const zipCode = document.getElementById("location-search").value.trim();
+                const radius = document.getElementById("radius").value;
+
+                if (zipCode && radius) {
+                    updateCourts(searchText, zipCode, parseInt(radius));
                 } else {
                     updateCourts(searchText);
                 }
