@@ -750,9 +750,31 @@ nav ul li a img {
 }
 /*////////////////////////////////// COURT SEARCH PAGE /////////////////////////////////////////*/
 
+/* Grid Layout for the Form */
 .add-court-content {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr; /* Two equal columns */
+  gap: 15px; /* Space between rows and columns */
+}
+
+/* Style for Each Form Field */
+.add-court-content .form-field {
+  display: flex;
+  flex-direction: column; /* Stack label above input */
+}
+
+/* Alternate Fields Between Columns */
+.add-court-content .form-field:nth-child(odd) {
+  grid-column: 1; /* Place odd-numbered fields in the first column */
+}
+
+.add-court-content .form-field:nth-child(even) {
+  grid-column: 2; /* Place even-numbered fields in the second column */
+}
+
+.add-court-content .form-field:last-child {
+  grid-column: 1 / -1; /* Span across all columns */
+  text-align: center; /* Center the button */
 }
 
 .grid-container-court-search {
