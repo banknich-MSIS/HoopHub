@@ -483,12 +483,14 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             const popupOverlay = document.getElementById("popup-overlay");
             const loginPopup = document.getElementById("loginPopup");
             const signupPopup = document.getElementById("signupPopup");
+            const addCourtPopup = document.getElementById("addCourtPopup");
 
             // Close login popup when clicking outside
             popupOverlay.addEventListener("click", function(event) {
-                if (!loginPopup.contains(event.target) && !signupPopup.contains(event.target)) {
+                if (!loginPopup.contains(event.target) && !signupPopup.contains(event.target) && !addCourtPopup.contains(event.target)) {
                     closeLoginPopup();
                     closeSignupPopup();
+                    closeAddCourtPopup();
                 }
             });
         });
