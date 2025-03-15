@@ -172,6 +172,137 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
         </nav>
     </header>
 
+    <!-- Add Court Popup -->
+    <div id="addCourtPopup" class="popup">
+        <div class="popup-content">
+            <span class="close" onclick="closeAddCourtPopup();">&times;</span>
+            <h2 class="popup-header">Add a Basketball Court</h2>
+            <form method="post" action="addCourt.php">
+                <!-- Address Fields -->
+                <label for="street" class="popup-label">Street Address<span style="color:red">*</span></label>
+                <input type="text" id="street" name="street" required class="popup-input" pattern="[A-Za-z0-9\s\.\-#]+" title="Enter a valid street address.">
+
+                <label for="city" class="popup-label">City<span style="color:red">*</span></label>
+                <input type="text" id="city" name="city" required class="popup-input" pattern="[A-Za-z\s]+" title="Enter only letters and spaces.">
+
+                <label for="state" class="popup-label">State<span style="color:red">*</span></label>
+                <input type="text" id="state" name="state" required class="popup-input" pattern="[A-Za-z\s]+" title="Enter only letters and spaces.">
+
+                <label for="zip" class="popup-label">ZIP Code<span style="color:red">*</span></label>
+                <input type="text" id="zip" name="zip" required class="popup-input" pattern="\d{5}(-\d{4})?" title="Enter a 5-digit ZIP or 5+4 digits (e.g., 12345 or 12345-6789).">
+
+                <label for="courtName" class="popup-label">Court/Facility Name<span style="color:red">*</span></label>
+                <input type="text" id="courtName" name="courtName" required class="popup-input" pattern="[A-Za-z0-9\s\.\-&,]+" title="Enter a valid court name.">
+
+                <!-- Court Details -->
+                <label for="surfaceType" class="popup-label">Surface Type<span style="color:red">*</span></label>
+                <select id="surfaceType" name="surfaceType" required class="popup-input">
+                    <option value="wooden">Wooden</option>
+                    <option value="blacktop">Blacktop</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <label for="indoorOutdoor" class="popup-label">Indoor/Outdoor<span style="color:red">*</span></label>
+                <select id="indoorOutdoor" name="indoorOutdoor" required class="popup-input">
+                    <option value="indoor">Indoor</option>
+                    <option value="outdoor">Outdoor</option>
+                </select>
+
+                <label for="courtSize" class="popup-label">Court Size<span style="color:red">*</span></label>
+                <select id="courtSize" name="courtSize" required class="popup-input">
+                    <option value="full">Full</option>
+                    <option value="half">Half</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <label for="lightingAvailable" class="popup-label">Lighting Available<span style="color:red">*</span></label>
+                <select id="lightingAvailable" name="lightingAvailable" required class="popup-input">
+                    <option value="none">None</option>
+                    <option value="some">Some</option>
+                    <option value="full">Full</option>
+                </select>
+
+                <label for="courtCondition" class="popup-label">Court Condition:</label>
+                <input type="text" id="courtCondition" name="courtCondition" class="popup-input" placeholder="e.g., Good, Fair, Poor">
+
+                <label for="court-count" class="popup-label">Number of Courts<span style="color:red">*</span></label>
+                <input type="text" id="court-count" name="court-count" required class="popup-input" pattern="^\d+(\.5)?$" title="Please enter a whole number (e.g., 1) or a number ending with .5 (e.g., 1.5)." placeholder="e.g., 1, 1.5, 2">
+
+                <!-- Submit Button -->
+                <button type="submit" class="popup-button">Add Court</button>
+            </form>
+        </div>
+    </div>
+
+
+
+    <!-- ////////////////////////////// LOGIN AND SIGN UP CODE ///////////////////////////////// -->
+    <!-- Login Popup -->
+    <div id="loginPopup" class="popup">
+        <div class="popup-content">
+            <span class="close">&times;</span>
+            <h2 class="popup-header">Login Required</h2>
+            <form id="loginForm">
+                <label for="email" class="popup-label">Email:</label>
+                <input type="email" id="email" name="email" required class="popup-input">
+
+                <label for="password" class="popup-label">Password:</label>
+                <input type="password" id="password" name="password" required class="popup-input">
+
+                <button type="submit" class="popup-button" style="margin-top: 45px;">Login</button>
+            </form>
+
+            <div class="separator">
+                <span>Don't have an account?</span>
+            </div>
+            <!-- New Section: Sign Up Prompt -->
+            <div class="signup-prompt">
+                <button onclick="openSignupPopup();" class="popup-button">Sign Up</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Popup -->
+    <div id="signupPopup" class="popup">
+        <div class="popup-content">
+            <span class="close">&times;</span>
+            <h2 class="popup-header">Sign Up</h2>
+            <form id="signupForm">
+                <label for="firstName" class="popup-label">First Name:</label>
+                <input type="text" id="firstName" name="firstName" required class="popup-input">
+
+                <label for="lastName" class="popup-label">Last Name:</label>
+                <input type="text" id="lastName" name="lastName" required class="popup-input">
+
+                <label for="email" class="popup-label">Email:</label>
+                <input type="email" id="email" name="email" required class="popup-input">
+
+                <label for="password" class="popup-label">Password:</label>
+                <input type="password" id="password" name="password" required class="popup-input">
+
+                <label for="phoneNumber" class="popup-label">Phone Number:</label>
+                <input type="text" id="phoneNumber" name="phoneNumber" class="popup-input">
+
+                <label for="dateOfBirth" class="popup-label">Date of Birth:</label>
+                <input type="date" id="dateOfBirth" name="dateOfBirth" class="popup-input">
+
+                <button type="submit" class="popup-button">Sign Up</button>
+            </form>
+
+            <div class="separator">
+                <span>Already have an account?</span>
+            </div>
+            <div class="login-prompt">
+                <button onclick="openLoginPopup();" class="popup-button">Login</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ///////////////////////////////////////////////////////////////////////////////////// -->
+
+
+
+
     <main class="main-content">
 
 
@@ -204,7 +335,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             <div class="court-search-left">
                 <!-- Map Container -->
                 <div id="map">
-                    <button class="add-court-btn" onclick="location.href='addCourt.php'">+ Add a Court</button>
+                    <button class="add-court-btn" onclick="openAddCourtPopup();">+ Add a Court</button>
                 </div>
             </div>
 
@@ -301,6 +432,165 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
     <!-- Leaflet JS (Must be after the map container) -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
+        /* ////////////////////////////// OVERLAY CODE, LOGIN ADN SIGN UP POPUP CODE, ///////////////////////////////// */
+
+        // Function to show the overlay
+        function overlayLoginSignupVisible() {
+            const popupOverlay = document.getElementById("popup-overlay");
+            const body = document.body;
+            popupOverlay.style.display = "block"; // Show overlay
+            body.classList.add("nav-open"); // Prevent scrolling
+        }
+
+        // Function to hide the overlay
+        function overlayLoginSignupHidden() {
+            const popupOverlay = document.getElementById("popup-overlay");
+            const body = document.body;
+            popupOverlay.style.display = "none"; // Hide overlay
+            body.classList.remove("nav-open"); // Allow scrolling
+        }
+
+        // Function to open the login popup
+        function openLoginPopup() {
+            document.getElementById("loginPopup").style.display = "block";
+            document.getElementById("signupPopup").style.display = "none"; // Hide signup popup
+            overlayLoginSignupVisible(); // Show overlay
+        }
+
+        // Function to close the login popup
+        function closeLoginPopup() {
+            document.getElementById("loginPopup").style.display = "none";
+            overlayLoginSignupHidden(); // Hide overlay
+        }
+
+        // Function to open the signup popup
+        function openSignupPopup() {
+            document.getElementById("signupPopup").style.display = "block";
+            document.getElementById("loginPopup").style.display = "none"; // Hide login popup
+            overlayLoginSignupVisible(); // Keep overlay visible
+        }
+
+        // Function to close the signup popup
+        function closeSignupPopup() {
+            document.getElementById("signupPopup").style.display = "none";
+            overlayLoginSignupHidden(); // Hide overlay
+        }
+
+        // Add event listener to the overlay to close popups when clicking outside
+        document.addEventListener("DOMContentLoaded", function() {
+            const popupOverlay = document.getElementById("popup-overlay");
+            const loginPopup = document.getElementById("loginPopup");
+            const signupPopup = document.getElementById("signupPopup");
+
+            // Close login popup when clicking outside
+            popupOverlay.addEventListener("click", function(event) {
+                if (!loginPopup.contains(event.target) && !signupPopup.contains(event.target)) {
+                    closeLoginPopup();
+                    closeSignupPopup();
+                }
+            });
+        });
+
+        // Update the "Sign Up" button in the login popup
+        document.querySelector("#loginPopup .signup-prompt button").addEventListener("click", function() {
+            openSignupPopup(); // Open signup popup and keep overlay visible
+        });
+
+
+
+
+        /* ////////////////////////////// PROCESSING CODE FOR FORMS, LOGIN REQUIRED,  ///////////////////////////////// */
+
+        // Login Form Submission
+        document.getElementById("loginForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let formData = new FormData(this);
+
+            fetch("login.php", {
+                    method: "POST",
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert(data.message)
+                        setTimeout(() => {
+                            closeLoginPopup();
+                            overlayLoginSignupHidden();
+                            location.reload();
+                        }, 1000);
+                    } else {
+                        alert(data.message)
+                    }
+                })
+                .catch(error => console.error("Error:", error));
+
+        });
+
+        // Signup Form Submission
+        document.getElementById("signupForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let formData = new FormData(this);
+
+            fetch("signUp.php", {
+                    method: "POST",
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert(data.message)
+                        setTimeout(() => {
+                            closeSignupPopup();
+                            overlayLoginSignupHidden();
+                            openLoginPopup();
+                        }, 1000);
+                    } else {
+                        alert(data.message)
+                    }
+                })
+                .catch(error => console.error("Error:", error));
+        });
+
+        // Function to check if the user is logged in
+        function requireLogin(callback) {
+            // Check if the user is logged in (e.g., by checking a session variable or token)
+            const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
+
+            if (isLoggedIn) {
+                // If logged in, execute the callback
+                callback();
+            } else {
+                // If not logged in, show a login popup or redirect to the login page
+                openLoginPopup(); // Assuming you have a function to open the login popup
+            }
+        }
+
+
+        // Function to open the Add Court Popup
+        function openAddCourtPopup() {
+            requireLogin(function() {
+                document.getElementById("addCourtPopup").style.display = "flex";
+            });
+        }
+
+        // Function to close the Add Court Popup
+        function closeAddCourtPopup() {
+            document.getElementById("addCourtPopup").style.display = "none";
+        }
+
+        // Function to handle "Add Review" button click
+        function handleAddReviewClick(courtID) {
+            requireLogin(function() {
+                // Proceed to add review
+                window.location.href = `addReview.php?courtID=${courtID}`;
+            });
+        }
+
+
+
         document.getElementById('load-more-button').addEventListener('click', function() {
             var page = this.getAttribute('data-page');
             window.location.href = window.location.pathname + '?page=' + page;
