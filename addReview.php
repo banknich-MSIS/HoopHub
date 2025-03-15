@@ -155,7 +155,7 @@ echo "<pre>Type: $type, Entity ID: $entityID</pre>";
             <div class="footer-column">
                 <h3>Legal</h3>
                 <ul>
-                    <li><a href="termsAndConditions.php">Terms</a></li>
+                    <li><a target="_blank" href="termsAndConditions.php">Terms</a></li>
                     <li><a href="#">Privacy</a></li>
                 </ul>
             </div>
