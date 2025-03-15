@@ -338,7 +338,7 @@ mysqli_close($con);
             <div id="reviewPopup" class="popup">
                 <div class="popup-content">
                     <span class="close">&times;</span>
-                    <h2>Add a Review</h2 style="color: var(--accent-color);">
+                    <h2 class="add-review-popup-h2">Add a Review</h2>
                     <form id="reviewForm">
                         <!-- Hidden input for courtID (can be dynamically set via JavaScript) -->
                         <input type="hidden" id="courtID" name="courtID" value="">
