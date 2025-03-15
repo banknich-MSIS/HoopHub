@@ -483,6 +483,9 @@ mysqli_close($con);
                         const courtIDInput = popupElement.querySelector("#courtID");
                         if (courtIDInput) {
                             courtIDInput.value = courtID;
+                            console.log("Hidden input value set to:", courtIDInput.value); // Debugging
+                        } else {
+                            console.error("Hidden input for courtID not found!"); // Debugging
                         }
                     }
                     openPopup(popupElement);
