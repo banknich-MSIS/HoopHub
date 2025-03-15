@@ -300,6 +300,8 @@ if (!$con) {
     <!-- Overlay for popups -->
     <div class="overlay" id="popupOverlay"></div>
     <script>
+        /* ///////////////////// ALL POPUP & FORM SUBMISSION LOGIC //////////////////// */
+
         document.addEventListener("DOMContentLoaded", function() {
             // Constants for DOM elements
             const popupOverlay = document.getElementById("popupOverlay");
@@ -370,33 +372,41 @@ if (!$con) {
 
             // Handle form submissions
             function handleFormSubmission(formId, url, successCallback) {
-                const form = document.getElementById(formId);
+                const form = document.getElementById(formId); // Get the form element by ID
                 if (!form) {
                     console.error(`Form with ID ${formId} not found!`);
                     return;
                 }
 
+                // Attach an event listener to the form's submit event
                 form.addEventListener("submit", function(event) {
-                    event.preventDefault();
-                    const formData = new FormData(form);
+                    event.preventDefault(); // Prevent the default form submission behavior
 
-                    fetch(url, {
-                            method: "POST",
-                            body: formData,
-                        })
-                        .then((response) => response.json())
-                        .then((data) => {
-                            if (data.success) {
-                                alert(data.message);
-                                if (successCallback) successCallback();
-                            } else {
-                                alert(data.message);
-                            }
-                        })
-                        .catch((error) => {
-                            console.error("Error:", error);
-                            alert("An error occurred. Please try again.");
-                        });
+                    // Check if the user is logged in
+                    requireLogin(function() {
+                        const formData = new FormData(form); // Collect form data
+
+                        // Send the form data to the server using fetch
+                        fetch(url, {
+                                method: "POST",
+                                body: formData,
+                            })
+                            .then((response) => {
+                                if (!response.ok) {
+                                    throw new Error("Network response was not ok");
+                                }
+                                return response.text(); // Parse the response as text
+                            })
+                            .then((data) => {
+                                console.log("Response:", data); // Debugging
+                                alert(data); // Show success or error message
+                                if (successCallback) successCallback(); // Execute the success callback
+                            })
+                            .catch((error) => {
+                                console.error("Error:", error); // Log the error
+                                alert("An error occurred. Please try again."); // Show a generic error message
+                            });
+                    });
                 });
             }
 
@@ -443,6 +453,9 @@ if (!$con) {
                 openPopup(loginPopup); // Opens the login popup
             });
         });
+
+
+        /* ///////////////////////////////////////////////////////// */
     </script>
 </body>
 

@@ -166,7 +166,7 @@ mysqli_close($con);
         <!-- Login Popup -->
         <div id="loginPopup" class="popup">
             <div class="popup-content">
-                <span class="close" onclick="closeLoginPopup();">&times;</span>
+                <span class="close">&times;</span>
                 <h2 class="popup-header">Login Required</h2>
                 <form id="loginForm">
                     <label for="email" class="popup-label">Email:</label>
@@ -175,7 +175,7 @@ mysqli_close($con);
                     <label for="password" class="popup-label">Password:</label>
                     <input type="password" id="password" name="password" required class="popup-input">
 
-                    <button type="submit" class="popup-button" style="margin-top: 45px;">Login</button>
+                    <button type="submit" class="popup-button" id="submitLogin" style="margin-top: 45px;">Login</button>
                 </form>
 
                 <div class="separator">
@@ -183,7 +183,7 @@ mysqli_close($con);
                 </div>
                 <!-- New Section: Sign Up Prompt -->
                 <div class="signup-prompt">
-                    <button onclick="openSignupPopup();" class="popup-button">Sign Up</button>
+                    <button id="signupButton" class="popup-button">Sign Up</button>
                 </div>
             </div>
         </div>
@@ -191,7 +191,7 @@ mysqli_close($con);
         <!-- Signup Popup -->
         <div id="signupPopup" class="popup">
             <div class="popup-content">
-                <span class="close" onclick="closeSignupPopup();">&times;</span>
+                <span class="close">&times;</span>
                 <h2 class="popup-header">Sign Up</h2>
                 <form id="signupForm">
                     <label for="firstName" class="popup-label">First Name:</label>
@@ -212,14 +212,14 @@ mysqli_close($con);
                     <label for="dateOfBirth" class="popup-label">Date of Birth:</label>
                     <input type="date" id="dateOfBirth" name="dateOfBirth" class="popup-input">
 
-                    <button type="submit" class="popup-button">Sign Up</button>
+                    <button type="submit" id="submitSignup" class="popup-button">Sign Up</button>
                 </form>
 
                 <div class="separator">
                     <span>Already have an account?</span>
                 </div>
                 <div class="login-prompt">
-                    <button onclick="openLoginPopup();" class="popup-button">Login</button>
+                    <button id="loginButton" class="popup-button">Login</button>
                 </div>
             </div>
         </div>
@@ -255,16 +255,6 @@ mysqli_close($con);
                     </p>
                     <p class="player-count"><strong>Players Currently Here:</strong> <?php echo $playerCount; ?></p>
 
-                    <!-- Popup Modal -->
-                    <div id="playerPopup" class="popup">
-                        <div class="popup-content">
-                            <span class="close" onclick="closePlayerPopup()">&times;</span>
-                            <h2>Players Currently at Court</h2>
-                            <ul id="playerList">
-                                <!-- Players will be inserted dynamically -->
-                            </ul>
-                        </div>
-                    </div>
                 </div>
                 <div id="map"></div>
             </div>
@@ -272,17 +262,27 @@ mysqli_close($con);
             <div class="court-details-column-right">
                 <!-- <img src="< ?php echo isset($court['profilePicture']) ? $court['profilePicture'] : 'Images/Courts/standardCourtImage.png'; ?>" alt="Court Image" class="court-image"> -->
                 <img src="<?php echo $courtImage; ?>" alt="Court Image" class="court-image">
-                <form id="checkInForm" method="POST" class="check-in-button-form">
+                <form id="checkinForm" method="POST" class="check-in-button-form">
                     <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
                     <input type="hidden" name="action" id="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>">
 
                     <!-- Check-in / Check-out Button -->
-                    <button type="button" onclick="handleCheckIn()" class="check-btn">
+                    <button type="button" id="checkinButton" class="check-btn">
                         <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
                     </button>
 
+                    <!-- Popup Modal -->
+                    <div id="playerPopup" class="popup">
+                        <div class="popup-content">
+                            <span class="close">&times;</span>
+                            <h2>Players Currently at Court</h2>
+                            <ul id="playerList">
+                                <!-- Players will be inserted dynamically -->
+                            </ul>
+                        </div>
+                    </div>
                     <!-- View Players Button -->
-                    <button type="button" class="check-btn view-players-btn" onclick="openPlayerPopup()">View Players</button>
+                    <button type="button" id="viewPlayers" class="check-btn view-players-btn">View Players</button>
                 </form>
 
                 <?php if (isset($_SESSION['user']['userID']) && $userTypeID === 3): ?>
@@ -314,11 +314,11 @@ mysqli_close($con);
         <section class="reviews-section">
             <!-- Buttons for adding a review and viewing all reviews -->
             <div class="review-buttons">
-                <a href="#" onclick="handleAddReviewClick(<?php echo $courtID; ?>)" class="review-btn">
+                <a href="#" id="addReview" class="review-btn">
                     <i class="fas fa-plus"></i> Add a Review
                 </a>
 
-                <a href="allReviews.php?courtID=<?php echo $courtID; ?>" class="review-btn">View All Reviews</a>
+                <button id="seeAllReviews" class="review-btn">View All Reviews</button>
             </div>
             <div class="reviews-container">
                 <?php if (count($reviews) > 0): ?>
@@ -336,7 +336,7 @@ mysqli_close($con);
             <!-- Already Reviewed Popup -->
             <div id="alreadyReviewedPopup" class="popup">
                 <div class="popup-content">
-                    <span class="close" onclick="closeAlreadyReviewedPopup()">&times;</span>
+                    <span class="close">&times;</span>
                     <h2>Review Already Exists</h2>
                     <p>You have already submitted a review for this court.</p>
                 </div>
@@ -387,215 +387,178 @@ mysqli_close($con);
     <div class="overlay" id="popup-overlay"></div>
 
     <script>
-        /* ////////////////////////////// OVERLAY CODE, LOGIN ADN SIGN UP POPUP CODE, ///////////////////////////////// */
+        /* ///////////////////// ALL POPUP & FORM SUBMISSION LOGIC //////////////////// */
 
-        // Function to show the overlay
-        function overlayLoginSignupVisible() {
-            const popupOverlay = document.getElementById("popup-overlay");
-            const body = document.body;
-            popupOverlay.style.display = "block"; // Show overlay
-            body.classList.add("nav-open"); // Prevent scrolling
-        }
-
-        // Function to hide the overlay
-        function overlayLoginSignupHidden() {
-            const popupOverlay = document.getElementById("popup-overlay");
-            const body = document.body;
-            popupOverlay.style.display = "none"; // Hide overlay
-            body.classList.remove("nav-open"); // Allow scrolling
-        }
-
-        // Function to open the login popup
-        function openLoginPopup() {
-            document.getElementById("loginPopup").style.display = "block";
-            document.getElementById("signupPopup").style.display = "none"; // Hide signup popup
-            overlayLoginSignupVisible(); // Show overlay
-        }
-
-        // Function to close the login popup
-        function closeLoginPopup() {
-            document.getElementById("loginPopup").style.display = "none";
-            overlayLoginSignupHidden(); // Hide overlay
-        }
-
-        // Function to open the signup popup
-        function openSignupPopup() {
-            document.getElementById("signupPopup").style.display = "block";
-            document.getElementById("loginPopup").style.display = "none"; // Hide login popup
-            overlayLoginSignupVisible(); // Keep overlay visible
-        }
-
-        // Function to close the signup popup
-        function closeSignupPopup() {
-            document.getElementById("signupPopup").style.display = "none";
-            overlayLoginSignupHidden(); // Hide overlay
-        }
-
-        // Add event listener to the overlay to close popups when clicking outside
         document.addEventListener("DOMContentLoaded", function() {
-            const popupOverlay = document.getElementById("popup-overlay");
+            // Constants for DOM elements
+            const popupOverlay = document.getElementById("popupOverlay");
             const loginPopup = document.getElementById("loginPopup");
             const signupPopup = document.getElementById("signupPopup");
+            const playersPopup = document.getElementById("playerPopup");
+            const addReviewPopup = document.getElementById("addReview");
+            const seeReviewPopup = document.getElementById("seeAllReviews");
+            const alreadyReviewed = document.getElementById("alreadyReviewedPopup");
 
-            // Close login popup when clicking outside
-            popupOverlay.addEventListener("click", function(event) {
-                if (!loginPopup.contains(event.target) && !signupPopup.contains(event.target)) {
-                    closeLoginPopup();
-                    closeSignupPopup();
+            // Track open popups
+            let openPopups = [];
+
+            // Function to toggle overlay visibility
+            function toggleOverlay() {
+                if (!popupOverlay) {
+                    console.error("Overlay element not found!");
+                    return;
+                }
+                popupOverlay.style.display = openPopups.length > 0 ? "block" : "none";
+                document.body.classList.toggle("nav-open", openPopups.length > 0);
+            }
+
+            // Function to open a specific popup (general use)
+            function openPopup(popupElement) {
+                if (!popupElement) {
+                    console.error("Popup element not found!");
+                    return;
+                }
+
+                // Close all other popups
+                openPopups.forEach(popup => {
+                    if (popup !== popupElement) {
+                        popup.style.display = "none";
+                    }
+                });
+
+                // Open the requested popup
+                popupElement.style.display = "block";
+                openPopups = [popupElement]; // Reset the list of open popups
+                toggleOverlay();
+            }
+
+            // Function to open a specific popup (requires login)
+            function openPopupAuth(popupElement) {
+                requireLogin(function() {
+                    openPopup(popupElement);
+                });
+            }
+
+            // Function to close a specific popup
+            function closePopup(popupElement) {
+                if (!popupElement) {
+                    console.error("Popup element not found!");
+                    return;
+                }
+                popupElement.style.display = "none";
+                openPopups = openPopups.filter(popup => popup !== popupElement);
+                toggleOverlay();
+            }
+
+            // Check if the user is logged in
+            function requireLogin(callback) {
+                const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
+                if (isLoggedIn) {
+                    callback();
+                } else {
+                    openPopup(loginPopup); // Open login popup if not logged in
+                }
+            }
+
+            // Handle form submissions
+            function handleFormSubmission(formId, url, successCallback) {
+                const form = document.getElementById(formId); // Get the form element by ID
+                if (!form) {
+                    console.error(`Form with ID ${formId} not found!`);
+                    return;
+                }
+
+                // Attach an event listener to the form's submit event
+                form.addEventListener("submit", function(event) {
+                    event.preventDefault(); // Prevent the default form submission behavior
+
+                    // Check if the user is logged in
+                    requireLogin(function() {
+                        const formData = new FormData(form); // Collect form data
+
+                        // Send the form data to the server using fetch
+                        fetch(url, {
+                                method: "POST",
+                                body: formData,
+                            })
+                            .then((response) => {
+                                if (!response.ok) {
+                                    throw new Error("Network response was not ok");
+                                }
+                                return response.text(); // Parse the response as text
+                            })
+                            .then((data) => {
+                                console.log("Response:", data); // Debugging
+                                alert(data); // Show success or error message
+                                if (successCallback) successCallback(); // Execute the success callback
+                            })
+                            .catch((error) => {
+                                console.error("Error:", error); // Log the error
+                                alert("An error occurred. Please try again."); // Show a generic error message
+                            });
+                    });
+                });
+            }
+            // Handle login form submission
+            handleFormSubmission("loginForm", "login.php", function() {
+                closePopup(loginPopup);
+                toggleOverlay();
+                location.reload();
+            });
+
+            // Handle signup form submission
+            handleFormSubmission("signupForm", "signUp.php", function() {
+                closePopup(signupPopup);
+                toggleOverlay();
+                openPopup(loginPopup);
+            });
+
+            // Handle check-in form submission
+            handleFormSubmission("checkinForm", "activePlayer.php", function() {
+                alert("Check-in successful!");
+                location.reload();
+            });
+
+            handleFormSubmission("addReviewForm", "addReview.php", function() {
+                alert("Review successful!");
+                closePopup(addReviewPopup);
+                location.reload();
+            });
+
+            // Event delegation for popup close buttons
+            document.addEventListener("click", function(event) {
+                if (event.target.classList.contains("close")) {
+                    const popup = event.target.closest(".popup");
+                    if (popup) {
+                        closePopup(popup);
+                    }
                 }
             });
-        });
 
-        // Update the "Sign Up" button in the login popup
-        document.querySelector("#loginPopup .signup-prompt button").addEventListener("click", function() {
-            openSignupPopup(); // Open signup popup and keep overlay visible
-        });
-
-
-
-        /* ////////////////////////////// PROCESSING CODE FOR FORMS, LOGIN REQUIRED,  ///////////////////////////////// */
-
-        // Login Form Submission
-        document.getElementById("loginForm").addEventListener("submit", function(event) {
-            event.preventDefault();
-
-            let formData = new FormData(this);
-
-            fetch("login.php", {
-                    method: "POST",
-                    body: formData
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        alert(data.message)
-                        setTimeout(() => {
-                            closeLoginPopup();
-                            overlayLoginSignupHidden();
-                            location.reload();
-                        }, 1000);
-                    } else {
-                        alert(data.message)
-                    }
-                })
-                .catch(error => console.error("Error:", error));
-
-        });
-
-        // Signup Form Submission
-        document.getElementById("signupForm").addEventListener("submit", function(event) {
-            event.preventDefault();
-
-            let formData = new FormData(this);
-
-            fetch("signUp.php", {
-                    method: "POST",
-                    body: formData
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        alert(data.message)
-                        setTimeout(() => {
-                            closeSignupPopup();
-                            overlayLoginSignupHidden();
-                            openLoginPopup();
-                        }, 1000);
-                    } else {
-                        alert(data.message)
-                    }
-                })
-                .catch(error => console.error("Error:", error));
-        });
-
-        // Function to check if the user is logged in
-        function requireLogin(callback) {
-            // Check if the user is logged in (e.g., by checking a session variable or token)
-            const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
-
-            if (isLoggedIn) {
-                // If logged in, execute the callback
-                callback();
-            } else {
-                // If not logged in, show a login popup or redirect to the login page
-                openLoginPopup(); // Assuming you have a function to open the login popup
-            }
-        }
-
-        /* ///////////////////////////////    VARIOUS BUTTON HANDLING ACROSS PAGE    ////////////////////////////// */
-
-        // Function to handle check-in/check-out
-        function handleCheckIn() {
-            requireLogin(function() {
-                // Proceed with check-in/check-out
-                submitCheckInOut();
+            // Event listeners for buttons
+            document.getElementById("signupButton")?.addEventListener("click", function() {
+                openPopup(signupPopup); // Does not require login
             });
-        }
 
-        // Function to submit check-in/check-out
-        function submitCheckInOut() {
-            var form = document.getElementById('checkInForm');
-            var formData = new FormData(form);
-
-            fetch('activePlayer.php', {
-                    method: 'POST',
-                    body: formData
-                })
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error("Network response was not ok");
-                    }
-                    return response.text();
-                })
-                .then(data => {
-                    console.log("Response:", data); // Debugging
-                    alert(data); // Show success or error message
-                    location.reload(); // Reload the page to update the UI
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                    alert("An error occurred. Please try again.");
-                });
-        }
-
-        // Function to handle "Add Review" button click
-        function handleAddReviewClick(courtID) {
-            requireLogin(function() {
-                // Proceed to add review
-                window.location.href = `addReview.php?courtID=${courtID}`;
+            document.getElementById("loginButton")?.addEventListener("click", function() {
+                openPopup(loginPopup); // Opens the login popup
             });
-        }
 
-        // Function to open the player popup
-        function openPlayerPopup() {
-            // Fetch players via AJAX
-            fetch(`getPlayers.php?courtID=<?php echo $courtID; ?>`)
-                .then(response => response.json())
-                .then(data => {
-                    const playerList = document.getElementById("playerList");
-                    playerList.innerHTML = ""; // Clear previous data
+            document.getElementById("viewPlayers")?.addEventListener("click", function() {
+                openPopup(playersPopup);
+            });
 
-                    if (data.length > 0) {
-                        data.forEach(player => {
-                            const li = document.createElement("li");
-                            li.textContent = player.name; // Assuming 'name' is a field in the response
-                            playerList.appendChild(li);
-                        });
-                    } else {
-                        playerList.innerHTML = "<li>No players checked in.</li>";
-                    }
+            document.getElementById("viewAllReviews")?.addEventListener("click", function() {
+                openPopup(seeReviewPopup);
+            });
 
-                    document.getElementById("playerPopup").style.display = "flex"; // Show popup
-                })
-                .catch(error => console.error("Error fetching players:", error));
-        };
-
-        // Function to close the player popup
-        function closePlayerPopup() {
-            document.getElementById("playerPopup").style.display = "none"; // Hide popup
-        }
+            document.getElementById("addReview")?.addEventListener("click", function() {
+                openPopupAuth(addReviewPopup);
+            });
+        });
 
 
+        /* ///////////////////////////////////////////////////////// */
 
         // Function to toggle the edit photo form
         function toggleEditPhotoForm() {
