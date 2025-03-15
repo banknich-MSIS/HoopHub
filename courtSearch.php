@@ -174,10 +174,10 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
     <!-- Add Court Popup -->
     <div id="addCourtPopup" class="popup">
-        <div class="popup-content-add-court">
+        <div class="popup-content">
             <span class="close" onclick="closeAddCourtPopup();">&times;</span>
             <h2 class="popup-header">Add a Basketball Court</h2>
-            <form method="post" action="addCourt.php">
+            <form method="post" action="addCourt.php" class="add-court-content">
                 <!-- Address Fields -->
                 <label for="street" class="popup-label">Street Address<span style="color:red">*</span></label>
                 <input type="text" id="street" name="street" required class="popup-input" pattern="[A-Za-z0-9\s\.\-#]+" title="Enter a valid street address.">

@@ -750,7 +750,7 @@ nav ul li a img {
 }
 /*////////////////////////////////// COURT SEARCH PAGE /////////////////////////////////////////*/
 
-.popup-content-add-court {
+.add-court-content {
   display: grid;
   grid-template-columns: 1fr 1fr;
 }
