@@ -344,8 +344,10 @@ mysqli_close($con);
                         <input type="hidden" id="courtID" name="courtID" value="">
 
                         <!-- Rating Input -->
-                        <label for="rating">Rating (1.0 - 5.0):</label>
-                        <input type="number" id="rating" name="rating" min="1.0" max="5.0" step="0.1" required>
+                        <div class="rating-container">
+                            <label for="rating">Rating (1.0 - 5.0):</label>
+                            <input type="number" id="rating" name="rating" min="1.0" max="5.0" step="0.1" required>
+                        </div>
 
                         <!-- Review Description -->
                         <textarea id="reviewDescription" name="description" placeholder="Write your review here..." required></textarea>

@@ -1275,6 +1275,50 @@ label {
 
 /*              /////////////   REVIEWS SECTION - COURT DETAILS    /////////////            */
 
+/* Style the form container */
+#reviewForm {
+  display: grid;
+  grid-template-columns: 1fr; /* Single column by default */
+  gap: 15px; /* Space between rows */
+  max-width: 500px; /* Adjust as needed */
+  margin: 0 auto; /* Center the form */
+}
+
+/* Style the rating container */
+.rating-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Two columns */
+  gap: 10px; /* Space between label and input */
+  align-items: center; /* Vertically align label and input */
+}
+
+/* Style the textarea */
+#reviewDescription {
+  width: 100%; /* Full width */
+  height: 150px; /* Adjust height as needed */
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-family: Arial, sans-serif;
+  resize: vertical; /* Allow vertical resizing */
+}
+
+/* Style the submit button */
+#submitReview {
+  width: 100%; /* Full width */
+  padding: 10px;
+  background-color: #d35400;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1em;
+  cursor: pointer;
+}
+
+#submitReview:hover {
+  background-color: #a84300;
+}
+
 div#reviewsContainer {
   height: 600px;
   width: auto;
