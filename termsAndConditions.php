@@ -34,6 +34,7 @@
         /* Headings */
         .terms-container h1 {
             text-align: center;
+            color: rgb(23, 22, 22);
             font-size: 2.5em;
             margin-bottom: 20px;
         }
