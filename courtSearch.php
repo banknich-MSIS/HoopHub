@@ -572,21 +572,15 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
         // Function to open the Add Court Popup
         function openAddCourtPopup() {
             requireLogin(function() {
+                overlayLoginSignupVisible();
                 document.getElementById("addCourtPopup").style.display = "flex";
             });
         }
 
         // Function to close the Add Court Popup
         function closeAddCourtPopup() {
+            overlayLoginSignupHidden();
             document.getElementById("addCourtPopup").style.display = "none";
-        }
-
-        // Function to handle "Add Review" button click
-        function handleAddReviewClick(courtID) {
-            requireLogin(function() {
-                // Proceed to add review
-                window.location.href = `addReview.php?courtID=${courtID}`;
-            });
         }
 
 
