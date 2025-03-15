@@ -14,13 +14,10 @@
     <style>
         /* General body styling */
         body {
-            background-color: #551144;
-            /* Dark background for contrast */
+            background-color: #f0d57d;
             margin: 0;
             padding: 0;
             font-family: Arial, sans-serif;
-            color: #333;
-            /* Default text color */
         }
 
         /* Container for the T&C content */
@@ -28,10 +25,8 @@
             max-width: 800px;
             margin: 60px auto;
             padding: 20px;
-            background-color: #f0d57d;
-            /* Light tan background */
-            color: #aa3509;
-            /* Dark orange text color */
+            background-color: #f5f5f5;
+            color: rgb(23, 22, 22);
             border-radius: 10px;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
         }
