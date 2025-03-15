@@ -14,7 +14,7 @@
     <style>
         /* General body styling */
         body {
-            background-color: #f0d57d;
+            background-color: #fff0bf;
             margin: 0;
             padding: 0;
             font-family: Arial, sans-serif;
