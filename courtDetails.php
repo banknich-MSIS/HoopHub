@@ -343,12 +343,12 @@ mysqli_close($con);
                         <!-- Hidden input for courtID (can be dynamically set via JavaScript) -->
                         <input type="hidden" id="courtID" name="courtID" value="">
 
-                        <!-- Review Description -->
-                        <textarea id="reviewDescription" name="description" placeholder="Write your review here..." required></textarea>
-
                         <!-- Rating Input -->
                         <label for="rating">Rating (1.0 - 5.0):</label>
                         <input type="number" id="rating" name="rating" min="1.0" max="5.0" step="0.1" required>
+
+                        <!-- Review Description -->
+                        <textarea id="reviewDescription" name="description" placeholder="Write your review here..." required></textarea>
 
                         <!-- Submit Button -->
                         <button id="submitReview" type="submit">Submit Review</button>
