@@ -716,8 +716,12 @@ mysqli_close($con);
         // Function to delete a review
         function deleteReview(reviewID) {
             if (confirm("Are you sure you want to delete this review?")) {
-                fetch(`deleteReview.php?reviewID=${reviewID}`, {
-                        method: "DELETE",
+                fetch(`deleteReview.php`, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/x-www-form-urlencoded",
+                        },
+                        body: `reviewID=${reviewID}`,
                     })
                     .then((response) => {
                         if (!response.ok) {
