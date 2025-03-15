@@ -676,6 +676,7 @@ mysqli_close($con);
         }
 
         // Function to display reviews in the popup
+        // Function to display reviews in the popup
         function displayReviews(reviews) {
             const reviewsContainer = document.getElementById("reviewsContainer");
             reviewsContainer.innerHTML = ""; // Clear previous content
@@ -689,12 +690,14 @@ mysqli_close($con);
             reviews.forEach((review) => {
                 const reviewElement = document.createElement("div");
                 reviewElement.classList.add("review-box");
-                // Format the date
-                const reviewDate = new Date(review.time).toLocaleString();
+
+                // Format the date (without time)
+                const reviewDate = new Date(review.time).toLocaleDateString();
+
                 // Add review details
                 reviewElement.innerHTML = `
-            <p><strong>${review.firstName} ${review.lastName}</strong> - ${review.rating}/5 </p>
-            <p>(${reviewDate})</p>
+            <p><strong>${review.firstName} ${review.lastName}</strong> - ${review.rating}/5</p>
+            <p style="margin-top: 0;">${reviewDate}</p>
             <p class="review-text">${review.description.replace(/\n/g, '<br>')}</p>
         `;
 
