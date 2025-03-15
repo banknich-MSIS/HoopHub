@@ -254,8 +254,6 @@ if (!$con) {
             </div>
         </div>
 
-        <!-- Overlay for popups -->
-        <div class="overlay" id="popupOverlay"></div>
     </main>
 
     <footer>
@@ -298,141 +296,156 @@ if (!$con) {
         </div>
     </footer>
 
+
+    <!-- Overlay for popups -->
+    <div class="overlay" id="popupOverlay"></div>
     <script>
-        function toggleOverlay(show) {
-            const popupOverlay = document.getElementById("popup-overlay");
-            const body = document.body;
-            popupOverlay.style.display = show ? "block" : "none";
-            body.classList.toggle("nav-open", show);
-        }
-
-        // Function to open the login popup
-        function openLoginPopup() {
-            document.getElementById("loginPopup").style.display = "block";
-            document.getElementById("signupPopup").style.display = "none"; // Hide signup popup
-            toggleOverlay(true);
-        }
-
-        // Function to close the login popup
-        function closeLoginPopup() {
-            document.getElementById("loginPopup").style.display = "none";
-            toggleOverlay(false);
-        }
-
-        // Function to open the signup popup
-        function openSignupPopup() {
-            document.getElementById("signupPopup").style.display = "block";
-            document.getElementById("loginPopup").style.display = "none"; // Hide login popup
-            toggleOverlay(true);
-        }
-
-        // Function to close the signup popup
-        function closeSignupPopup() {
-            document.getElementById("signupPopup").style.display = "none";
-            toggleOverlay(false);
-        }
-
-        // Add event listener to the overlay to close popups when clicking outside
         document.addEventListener("DOMContentLoaded", function() {
-            const popupOverlay = document.getElementById("popup-overlay");
+            // Constants for DOM elements
+            const popupOverlay = document.getElementById("popupOverlay");
             const loginPopup = document.getElementById("loginPopup");
             const signupPopup = document.getElementById("signupPopup");
-            const $supportPopup = document.getElementById("supportPopup")
+            const supportPopup = document.getElementById("supportPopup");
 
-            // Close login popup when clicking outside
-            popupOverlay.addEventListener("click", function(event) {
-                if (!loginPopup.contains(event.target) && !signupPopup.contains(event.target)) {
-                    closeLoginPopup();
-                    closeSignupPopup();
+            // Function to toggle overlay visibility
+            function toggleOverlay(show) {
+                if (!popupOverlay) {
+                    console.error("Overlay element not found!");
+                    return;
+                }
+                popupOverlay.style.display = show ? "block" : "none";
+                document.body.classList.toggle("nav-open", show);
+            }
+
+            // Function to open a popup
+            function openPopup(popupElement) {
+                if (!popupElement) {
+                    console.error("Popup element not found!");
+                    return;
+                }
+                popupElement.style.display = "block";
+                toggleOverlay(true);
+            }
+
+            // Function to close a popup
+            function closePopup(popupElement) {
+                if (!popupElement) {
+                    console.error("Popup element not found!");
+                    return;
+                }
+                popupElement.style.display = "none";
+                toggleOverlay(false);
+            }
+
+            // Open login popup
+            function openLoginPopup() {
+                openPopup(loginPopup);
+                closePopup(signupPopup); // Ensure signup popup is closed
+            }
+
+            // Close login popup
+            function closeLoginPopup() {
+                closePopup(loginPopup);
+            }
+
+            // Open signup popup
+            function openSignupPopup() {
+                openPopup(signupPopup);
+                closePopup(loginPopup); // Ensure login popup is closed
+            }
+
+            // Close signup popup
+            function closeSignupPopup() {
+                closePopup(signupPopup);
+            }
+
+            // Open support popup (requires login)
+            function openSupportPopup() {
+                requireLogin(function() {
+                    openPopup(supportPopup);
+                });
+            }
+
+            // Close support popup
+            function closeSupportPopup() {
+                closePopup(supportPopup);
+            }
+
+            // Check if the user is logged in
+            function requireLogin(callback) {
+                const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
+                if (isLoggedIn) {
+                    callback();
+                } else {
+                    openLoginPopup();
+                }
+            }
+
+            // Handle form submissions
+            function handleFormSubmission(formId, url, successCallback) {
+                const form = document.getElementById(formId);
+                if (!form) {
+                    console.error(`Form with ID ${formId} not found!`);
+                    return;
+                }
+
+                form.addEventListener("submit", function(event) {
+                    event.preventDefault();
+                    const formData = new FormData(form);
+
+                    fetch(url, {
+                            method: "POST",
+                            body: formData,
+                        })
+                        .then((response) => response.json())
+                        .then((data) => {
+                            if (data.success) {
+                                alert(data.message);
+                                if (successCallback) successCallback();
+                            } else {
+                                alert(data.message);
+                            }
+                        })
+                        .catch((error) => {
+                            console.error("Error:", error);
+                            alert("An error occurred. Please try again.");
+                        });
+                });
+            }
+
+            // Handle login form submission
+            handleFormSubmission("loginForm", "login.php", function() {
+                closeLoginPopup();
+                toggleOverlay(false);
+                location.reload();
+            });
+
+            // Handle signup form submission
+            handleFormSubmission("signupForm", "signUp.php", function() {
+                closeSignupPopup();
+                toggleOverlay(false);
+                openLoginPopup();
+            });
+
+            // Handle support form submission
+            handleFormSubmission("supportForm", "submitSupportTicket.php", function() {
+                closeSupportPopup();
+            });
+
+            // Event delegation for popup close buttons
+            document.addEventListener("click", function(event) {
+                if (event.target.classList.contains("close")) {
+                    const popup = event.target.closest(".popup");
+                    if (popup) {
+                        closePopup(popup);
+                    }
                 }
             });
+
+            // Event listeners for buttons
+            document.querySelector(".support-container button")?.addEventListener("click", openSupportPopup);
+            document.querySelector("#loginPopup .signup-prompt button")?.addEventListener("click", openSignupPopup);
         });
-
-        // Update the "Sign Up" button in the login popup
-        document.querySelector("#loginPopup .signup-prompt button").addEventListener("click", function() {
-            openSignupPopup(); // Open signup popup and keep overlay visible
-        });
-
-
-
-        /* ////////////////////////////// PROCESSING CODE FOR FORMS, LOGIN REQUIRED,  ///////////////////////////////// */
-
-        // Login Form Submission
-        document.getElementById("loginForm").addEventListener("submit", function(event) {
-            event.preventDefault();
-
-            let formData = new FormData(this);
-
-            fetch("login.php", {
-                    method: "POST",
-                    body: formData
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        alert(data.message)
-                        setTimeout(() => {
-                            closeLoginPopup();
-                            overlayLoginSignupHidden();
-                            location.reload();
-                        }, 1000);
-                    } else {
-                        alert(data.message)
-                    }
-                })
-                .catch(error => console.error("Error:", error));
-
-        });
-
-        // Signup Form Submission
-        document.getElementById("signupForm").addEventListener("submit", function(event) {
-            event.preventDefault();
-
-            let formData = new FormData(this);
-
-            fetch("signUp.php", {
-                    method: "POST",
-                    body: formData
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        alert(data.message)
-                        setTimeout(() => {
-                            closeSignupPopup();
-                            overlayLoginSignupHidden();
-                            openLoginPopup();
-                        }, 1000);
-                    } else {
-                        alert(data.message)
-                    }
-                })
-                .catch(error => console.error("Error:", error));
-        });
-
-        // Function to check if the user is logged in
-        function requireLogin(callback) {
-            const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
-            if (isLoggedIn) {
-                callback();
-            } else {
-                openLoginPopup();
-            }
-        }
-
-        // Function to open the support ticket popup
-        function openSupportPopup() {
-            requireLogin(function() {
-                document.getElementById("supportPopup").style.display = "block";
-                toggleOverlay(true);
-            });
-        }
-
-        // Function to close the support ticket popup
-        function closeSupportPopup() {
-            toggleOverlay(false);
-            document.getElementById("supportPopup").style.display = "none";
-        }
     </script>
 </body>
 
