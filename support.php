@@ -153,7 +153,7 @@ if (!$con) {
     <!-- Login Popup -->
     <div id="loginPopup" class="popup">
         <div class="popup-content">
-            <span class="close" onclick="closeLoginPopup();">&times;</span>
+            <span class="close" onclick="closePopup(loginPopup);">&times;</span>
             <h2 class="popup-header">Login Required</h2>
             <form id="loginForm">
                 <label for="email" class="popup-label">Email:</label>
@@ -170,7 +170,7 @@ if (!$con) {
             </div>
             <!-- New Section: Sign Up Prompt -->
             <div class="signup-prompt">
-                <button onclick="openSignupPopup();" class="popup-button">Sign Up</button>
+                <button onclick="openPopup(signupPopup);" class="popup-button">Sign Up</button>
             </div>
         </div>
     </div>
@@ -178,7 +178,7 @@ if (!$con) {
     <!-- Signup Popup -->
     <div id="signupPopup" class="popup">
         <div class="popup-content">
-            <span class="close" onclick="closeSignupPopup();">&times;</span>
+            <span class="close" onclick="closePopup(signupPopup);">&times;</span>
             <h2 class="popup-header">Sign Up</h2>
             <form id="signupForm">
                 <label for="firstName" class="popup-label">First Name:</label>
@@ -206,7 +206,7 @@ if (!$con) {
                 <span>Already have an account?</span>
             </div>
             <div class="login-prompt">
-                <button onclick="openLoginPopup();" class="popup-button">Login</button>
+                <button onclick="openPopup(loginPopup);" class="popup-button">Login</button>
             </div>
         </div>
     </div>
