@@ -364,6 +364,17 @@ mysqli_close($con);
                     <p>You have already submitted a review for this court.</p>
                 </div>
             </div>
+
+            <!-- See All Reviews Popup -->
+            <div id="seeAllReviewsPopup" class="popup">
+                <div class="popup-content">
+                    <span class="close">&times;</span>
+                    <h2>All Reviews</h2>
+                    <div id="reviewsContainer">
+                        <!-- Reviews will be dynamically loaded here -->
+                    </div>
+                </div>
+            </div>
         </section>
     </main>
 
@@ -419,7 +430,7 @@ mysqli_close($con);
             const signupPopup = document.getElementById("signupPopup");
             const playersPopup = document.getElementById("playerPopup");
             const addReviewPopup = document.getElementById("reviewPopup");
-            const seeReviewPopup = document.getElementById("seeAllReviews");
+            const seeReviewPopup = document.getElementById("seeAllReviewsPopup");
             const alreadyReviewed = document.getElementById("alreadyReviewedPopup");
 
             // Track open popups
@@ -587,7 +598,6 @@ mysqli_close($con);
             });
 
             handleFormSubmission("reviewForm", "addReview.php", function() {
-                alert("Review successful!");
                 closePopup(addReviewPopup);
                 toggleOverlay();
                 location.reload();
@@ -622,7 +632,13 @@ mysqli_close($con);
             });
 
             document.getElementById("viewAllReviews")?.addEventListener("click", function() {
-                openPopup(seeReviewPopup);
+                const courtID = getCourtIDFromURL();
+                if (courtID) {
+                    fetchReviews(courtID);
+                    openPopup(seeReviewPopup);
+                } else {
+                    alert("Court ID not found in the URL.");
+                }
             });
 
             document.getElementById("addReview")?.addEventListener("click", function() {
@@ -637,6 +653,56 @@ mysqli_close($con);
 
 
         /* ///////////////////////////////////////////////////////// */
+        // Function to fetch reviews for a specific courtID
+        function fetchReviews(courtID) {
+            fetch(`getReviews.php?courtID=${courtID}`)
+                .then((response) => {
+                    if (!response.ok) {
+                        throw new Error("Network response was not ok");
+                    }
+                    return response.json();
+                })
+                .then((data) => {
+                    if (data.success) {
+                        displayReviews(data.reviews);
+                    } else {
+                        alert(data.message);
+                    }
+                })
+                .catch((error) => {
+                    console.error("Error fetching reviews:", error);
+                    alert("An error occurred while fetching reviews.");
+                });
+        }
+
+        // Function to display reviews in the popup
+        function displayReviews(reviews) {
+            const reviewsContainer = document.getElementById("reviewsContainer");
+            reviewsContainer.innerHTML = ""; // Clear previous content
+
+            if (reviews.length === 0) {
+                reviewsContainer.innerHTML = "<p>No reviews found.</p>";
+                return;
+            }
+
+            reviews.forEach((review) => {
+                const reviewElement = document.createElement("div");
+                reviewElement.classList.add("review");
+
+                // Add review details
+                reviewElement.innerHTML = `
+            <p><strong>Rating:</strong> ${review.rating}/5.0</p>
+            <p><strong>Review:</strong> ${review.description}</p>
+            <p><strong>Reviewed by:</strong> ${review.username}</p>
+            <p><strong>Date:</strong> ${new Date(review.time).toLocaleString()}</p>
+            <hr>
+        `;
+
+                reviewsContainer.appendChild(reviewElement);
+            });
+        }
+
+
 
         // Function to toggle the edit photo form
         function toggleEditPhotoForm() {
