@@ -631,7 +631,7 @@ mysqli_close($con);
                 openPopup(playersPopup);
             });
 
-            document.getElementById("viewAllReviews")?.addEventListener("click", function() {
+            document.getElementById("seeAllReviews")?.addEventListener("click", function() {
                 const courtID = getCourtIDFromURL();
                 if (courtID) {
                     fetchReviews(courtID);
