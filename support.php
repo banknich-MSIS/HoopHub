@@ -345,6 +345,7 @@ if (!$con) {
             const popupOverlay = document.getElementById("popup-overlay");
             const loginPopup = document.getElementById("loginPopup");
             const signupPopup = document.getElementById("signupPopup");
+            const $supportPopup = document.getElementById("supportPopup")
 
             // Close login popup when clicking outside
             popupOverlay.addEventListener("click", function(event) {
@@ -433,18 +434,15 @@ if (!$con) {
 
         // Function to open the support ticket popup
         function openSupportPopup() {
-            <?php if (isset($_SESSION['userID'])): ?>
-                showOverlay();
-                document.getElementById("supportPopup").style.display = "block";
-            <?php else: ?>
-                alert("You must be logged in to submit a support ticket.");
-                openLoginPopup();
-            <?php endif; ?>
+            requireLogin();
+            document.getElementById("supportPopup").style.display = "block";
+            overlayLoginSignupVisible();
+
         }
 
         // Function to close the support ticket popup
         function closeSupportPopup() {
-            hideOverlay();
+            overlayLoginSignupHidden();
             document.getElementById("supportPopup").style.display = "none";
         }
     </script>
