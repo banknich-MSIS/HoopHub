@@ -12,13 +12,13 @@ if (!isset($_SESSION['user']['userID'])) {
     exit();
 }
 
-// Retrieve the courtID or trainerID from the query parameters
-if (isset($_GET['courtID'])) {
+// Retrieve the courtID or trainerID from the POST data
+if (isset($_POST['courtID'])) {
     $type = 'court';
-    $entityID = intval($_GET['courtID']);
-} elseif (isset($_GET['trainerID'])) {
+    $entityID = intval($_POST['courtID']);
+} elseif (isset($_POST['trainerID'])) {
     $type = 'trainer';
-    $entityID = intval($_GET['trainerID']);
+    $entityID = intval($_POST['trainerID']);
 } else {
     echo json_encode(["success" => false, "message" => "Invalid request. Missing courtID or trainerID."]);
     exit();
@@ -43,7 +43,12 @@ if ($rating < 1.0 || $rating > 5.0) {
 }
 
 // Insert the review into the database
-$query = "INSERT INTO Review (userID, courtID, description, rating) VALUES (?, ?, ?, ?)";
+if ($type === 'court') {
+    $query = "INSERT INTO Review (userID, courtID, description, rating) VALUES (?, ?, ?, ?)";
+} else {
+    $query = "INSERT INTO Review (userID, trainerID, description, rating) VALUES (?, ?, ?, ?)";
+}
+
 $stmt = mysqli_prepare($con, $query);
 mysqli_stmt_bind_param($stmt, "iisd", $userID, $entityID, $description, $rating);
 
