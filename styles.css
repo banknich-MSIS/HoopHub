@@ -757,7 +757,7 @@ nav ul li a img {
   left: 50%;
   transform: translate(-50%, -50%);
   background-color: var(--background-color);
-  padding: 20px;
+  padding: 35px;
   border-radius: 10px;
   border: 2px solid var(--accent-color);
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
@@ -767,11 +767,25 @@ nav ul li a img {
   text-align: center;
 }
 
+.popup-label-add-court {
+  text-align: left;
+  margin-left: 6%;
+  margin-top: 3%;
+  color: var(--accent-color);
+  font-weight: bold;
+}
+
+.popup-content-add-court {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
 /* Grid Layout for the Form */
 .add-court-content {
   display: grid;
   grid-template-columns: 1fr 1fr; /* Two equal columns */
-  gap: 15px; /* Space between rows and columns */
+  gap: 0px 25px; /* Space between rows and columns */
 }
 
 /* Style for Each Form Field */
@@ -795,7 +809,7 @@ nav ul li a img {
 }
 
 .add-court-content .popup-input {
-  width: 250px;
+  width: 100%;
 }
 
 .grid-container-court-search {

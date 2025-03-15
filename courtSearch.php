@@ -174,39 +174,39 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
     <!-- Add Court Popup -->
     <div id="addCourtPopup" class="popup-add-court">
-        <div class="popup-content">
+        <div class="popup-content-add-court">
             <span class="close" onclick="closeAddCourtPopup();">&times;</span>
             <h2 class="popup-header">Add a Basketball Court</h2>
             <form method="post" action="addCourt.php" class="add-court-content">
                 <!-- Address Fields -->
                 <div class="form-field">
-                    <label for="street" class="popup-label">Street Address<span style="color:red">*</span></label>
+                    <label for="street" class="popup-label-add-court">Street Address<span style="color:red">*</span></label>
                     <input type="text" id="street" name="street" required class="popup-input" pattern="[A-Za-z0-9\s\.\-#]+" title="Enter a valid street address.">
                 </div>
 
                 <div class="form-field">
-                    <label for="city" class="popup-label">City<span style="color:red">*</span></label>
+                    <label for="city" class="popup-label-add-court">City<span style="color:red">*</span></label>
                     <input type="text" id="city" name="city" required class="popup-input" pattern="[A-Za-z\s]+" title="Enter only letters and spaces.">
                 </div>
 
                 <div class="form-field">
-                    <label for="state" class="popup-label">State<span style="color:red">*</span></label>
+                    <label for="state" class="popup-label-add-court">State<span style="color:red">*</span></label>
                     <input type="text" id="state" name="state" required class="popup-input" pattern="[A-Za-z\s]+" title="Enter only letters and spaces.">
                 </div>
 
                 <div class="form-field">
-                    <label for="zip" class="popup-label">ZIP Code<span style="color:red">*</span></label>
+                    <label for="zip" class="popup-label-add-court">ZIP Code<span style="color:red">*</span></label>
                     <input type="text" id="zip" name="zip" required class="popup-input" pattern="\d{5}(-\d{4})?" title="Enter a 5-digit ZIP or 5+4 digits (e.g., 12345 or 12345-6789).">
                 </div>
 
                 <div class="form-field">
-                    <label for="courtName" class="popup-label">Court/Facility Name<span style="color:red">*</span></label>
+                    <label for="courtName" class="popup-label-add-court">Court/Facility Name<span style="color:red">*</span></label>
                     <input type="text" id="courtName" name="courtName" required class="popup-input" pattern="[A-Za-z0-9\s\.\-&,]+" title="Enter a valid court name.">
                 </div>
 
                 <!-- Court Details -->
                 <div class="form-field">
-                    <label for="surfaceType" class="popup-label">Surface Type<span style="color:red">*</span></label>
+                    <label for="surfaceType" class="popup-label-add-court">Surface Type<span style="color:red">*</span></label>
                     <select id="surfaceType" name="surfaceType" required class="popup-input">
                         <option value="wooden">Wooden</option>
                         <option value="blacktop">Blacktop</option>
@@ -215,7 +215,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 </div>
 
                 <div class="form-field">
-                    <label for="indoorOutdoor" class="popup-label">Indoor/Outdoor<span style="color:red">*</span></label>
+                    <label for="indoorOutdoor" class="popup-label-add-court">Indoor/Outdoor<span style="color:red">*</span></label>
                     <select id="indoorOutdoor" name="indoorOutdoor" required class="popup-input">
                         <option value="indoor">Indoor</option>
                         <option value="outdoor">Outdoor</option>
@@ -223,7 +223,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 </div>
 
                 <div class="form-field">
-                    <label for="courtSize" class="popup-label">Court Size<span style="color:red">*</span></label>
+                    <label for="courtSize" class="popup-label-add-court">Court Size<span style="color:red">*</span></label>
                     <select id="courtSize" name="courtSize" required class="popup-input">
                         <option value="full">Full</option>
                         <option value="half">Half</option>
@@ -232,7 +232,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 </div>
 
                 <div class="form-field">
-                    <label for="lightingAvailable" class="popup-label">Lighting Available<span style="color:red">*</span></label>
+                    <label for="lightingAvailable" class="popup-label-add-court">Lighting Available<span style="color:red">*</span></label>
                     <select id="lightingAvailable" name="lightingAvailable" required class="popup-input">
                         <option value="none">None</option>
                         <option value="some">Some</option>
@@ -241,12 +241,12 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 </div>
 
                 <div class="form-field">
-                    <label for="courtCondition" class="popup-label">Court Condition:</label>
+                    <label for="courtCondition" class="popup-label-add-court">Court Condition:</label>
                     <input type="text" id="courtCondition" name="courtCondition" class="popup-input" placeholder="e.g., Good, Fair, Poor">
                 </div>
 
                 <div class="form-field">
-                    <label for="court-count" class="popup-label">Number of Courts<span style="color:red">*</span></label>
+                    <label for="court-count" class="popup-label-add-court">Number of Courts<span style="color:red">*</span></label>
                     <input type="text" id="court-count" name="court-count" required class="popup-input" pattern="^\d+(\.5)?$" title="Please enter a whole number (e.g., 1) or a number ending with .5 (e.g., 1.5)." placeholder="e.g., 1, 1.5, 2">
                 </div>
 
