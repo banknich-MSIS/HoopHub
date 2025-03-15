@@ -429,6 +429,8 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
         </div>
     </footer>
 
+    <div class="overlay" id="popup-overlay"></div>
+
     <!-- Leaflet JS (Must be after the map container) -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
