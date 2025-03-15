@@ -312,14 +312,14 @@ mysqli_close($con);
 
         <!-- Reviews Section -->
         <section class="reviews-section">
+
             <!-- Buttons for adding a review and viewing all reviews -->
             <div class="review-buttons">
-                <a href="#" id="addReview" class="review-btn">
-                    <i class="fas fa-plus"></i> Add a Review
-                </a>
-
+                <button id="addReview" class="review-btn">Add a Review</button>
                 <button id="seeAllReviews" class="review-btn">View All Reviews</button>
             </div>
+
+            <!-- first three reviews -->
             <div class="reviews-container">
                 <?php if (count($reviews) > 0): ?>
                     <?php foreach (array_slice($reviews, 0, 3) as $review): ?>
@@ -333,6 +333,29 @@ mysqli_close($con);
                     <h2 class="no-reviews">No reviews currently</h2>
                 <?php endif; ?>
             </div>
+
+            <!-- Add Review Popup -->
+            <div id="reviewPopup" class="popup">
+                <div class="popup-content">
+                    <span class="close">&times;</span>
+                    <h2>Add a Review</h2>
+                    <form id="reviewForm">
+                        <!-- Hidden input for courtID (can be dynamically set via JavaScript) -->
+                        <input type="hidden" id="courtID" name="courtID" value="">
+
+                        <!-- Review Description -->
+                        <textarea id="reviewDescription" name="description" placeholder="Write your review here..." required></textarea>
+
+                        <!-- Rating Input -->
+                        <label for="rating">Rating (1.0 - 5.0):</label>
+                        <input type="number" id="rating" name="rating" min="1.0" max="5.0" step="0.1" required>
+
+                        <!-- Submit Button -->
+                        <button id="submitReview" type="submit">Submit Review</button>
+                    </form>
+                </div>
+            </div>
+
             <!-- Already Reviewed Popup -->
             <div id="alreadyReviewedPopup" class="popup">
                 <div class="popup-content">
@@ -395,7 +418,7 @@ mysqli_close($con);
             const loginPopup = document.getElementById("loginPopup");
             const signupPopup = document.getElementById("signupPopup");
             const playersPopup = document.getElementById("playerPopup");
-            const addReviewPopup = document.getElementById("addReview");
+            const addReviewPopup = document.getElementById("reviewPopup");
             const seeReviewPopup = document.getElementById("seeAllReviews");
             const alreadyReviewed = document.getElementById("alreadyReviewedPopup");
 
@@ -553,7 +576,7 @@ mysqli_close($con);
                 location.reload();
             });
 
-            handleFormSubmission("addReviewForm", "addReview.php", function() {
+            handleFormSubmission("reviewForm", "addReview.php", function() {
                 alert("Review successful!");
                 closePopup(addReviewPopup);
                 location.reload();
