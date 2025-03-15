@@ -179,57 +179,81 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             <h2 class="popup-header">Add a Basketball Court</h2>
             <form method="post" action="addCourt.php" class="add-court-content">
                 <!-- Address Fields -->
-                <label for="street" class="popup-label">Street Address<span style="color:red">*</span></label>
-                <input type="text" id="street" name="street" required class="popup-input" pattern="[A-Za-z0-9\s\.\-#]+" title="Enter a valid street address.">
+                <div class="form-field">
+                    <label for="street" class="popup-label">Street Address<span style="color:red">*</span></label>
+                    <input type="text" id="street" name="street" required class="popup-input" pattern="[A-Za-z0-9\s\.\-#]+" title="Enter a valid street address.">
+                </div>
 
-                <label for="city" class="popup-label">City<span style="color:red">*</span></label>
-                <input type="text" id="city" name="city" required class="popup-input" pattern="[A-Za-z\s]+" title="Enter only letters and spaces.">
+                <div class="form-field">
+                    <label for="city" class="popup-label">City<span style="color:red">*</span></label>
+                    <input type="text" id="city" name="city" required class="popup-input" pattern="[A-Za-z\s]+" title="Enter only letters and spaces.">
+                </div>
 
-                <label for="state" class="popup-label">State<span style="color:red">*</span></label>
-                <input type="text" id="state" name="state" required class="popup-input" pattern="[A-Za-z\s]+" title="Enter only letters and spaces.">
+                <div class="form-field">
+                    <label for="state" class="popup-label">State<span style="color:red">*</span></label>
+                    <input type="text" id="state" name="state" required class="popup-input" pattern="[A-Za-z\s]+" title="Enter only letters and spaces.">
+                </div>
 
-                <label for="zip" class="popup-label">ZIP Code<span style="color:red">*</span></label>
-                <input type="text" id="zip" name="zip" required class="popup-input" pattern="\d{5}(-\d{4})?" title="Enter a 5-digit ZIP or 5+4 digits (e.g., 12345 or 12345-6789).">
+                <div class="form-field">
+                    <label for="zip" class="popup-label">ZIP Code<span style="color:red">*</span></label>
+                    <input type="text" id="zip" name="zip" required class="popup-input" pattern="\d{5}(-\d{4})?" title="Enter a 5-digit ZIP or 5+4 digits (e.g., 12345 or 12345-6789).">
+                </div>
 
-                <label for="courtName" class="popup-label">Court/Facility Name<span style="color:red">*</span></label>
-                <input type="text" id="courtName" name="courtName" required class="popup-input" pattern="[A-Za-z0-9\s\.\-&,]+" title="Enter a valid court name.">
+                <div class="form-field">
+                    <label for="courtName" class="popup-label">Court/Facility Name<span style="color:red">*</span></label>
+                    <input type="text" id="courtName" name="courtName" required class="popup-input" pattern="[A-Za-z0-9\s\.\-&,]+" title="Enter a valid court name.">
+                </div>
 
                 <!-- Court Details -->
-                <label for="surfaceType" class="popup-label">Surface Type<span style="color:red">*</span></label>
-                <select id="surfaceType" name="surfaceType" required class="popup-input">
-                    <option value="wooden">Wooden</option>
-                    <option value="blacktop">Blacktop</option>
-                    <option value="other">Other</option>
-                </select>
+                <div class="form-field">
+                    <label for="surfaceType" class="popup-label">Surface Type<span style="color:red">*</span></label>
+                    <select id="surfaceType" name="surfaceType" required class="popup-input">
+                        <option value="wooden">Wooden</option>
+                        <option value="blacktop">Blacktop</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
 
-                <label for="indoorOutdoor" class="popup-label">Indoor/Outdoor<span style="color:red">*</span></label>
-                <select id="indoorOutdoor" name="indoorOutdoor" required class="popup-input">
-                    <option value="indoor">Indoor</option>
-                    <option value="outdoor">Outdoor</option>
-                </select>
+                <div class="form-field">
+                    <label for="indoorOutdoor" class="popup-label">Indoor/Outdoor<span style="color:red">*</span></label>
+                    <select id="indoorOutdoor" name="indoorOutdoor" required class="popup-input">
+                        <option value="indoor">Indoor</option>
+                        <option value="outdoor">Outdoor</option>
+                    </select>
+                </div>
 
-                <label for="courtSize" class="popup-label">Court Size<span style="color:red">*</span></label>
-                <select id="courtSize" name="courtSize" required class="popup-input">
-                    <option value="full">Full</option>
-                    <option value="half">Half</option>
-                    <option value="other">Other</option>
-                </select>
+                <div class="form-field">
+                    <label for="courtSize" class="popup-label">Court Size<span style="color:red">*</span></label>
+                    <select id="courtSize" name="courtSize" required class="popup-input">
+                        <option value="full">Full</option>
+                        <option value="half">Half</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
 
-                <label for="lightingAvailable" class="popup-label">Lighting Available<span style="color:red">*</span></label>
-                <select id="lightingAvailable" name="lightingAvailable" required class="popup-input">
-                    <option value="none">None</option>
-                    <option value="some">Some</option>
-                    <option value="full">Full</option>
-                </select>
+                <div class="form-field">
+                    <label for="lightingAvailable" class="popup-label">Lighting Available<span style="color:red">*</span></label>
+                    <select id="lightingAvailable" name="lightingAvailable" required class="popup-input">
+                        <option value="none">None</option>
+                        <option value="some">Some</option>
+                        <option value="full">Full</option>
+                    </select>
+                </div>
 
-                <label for="courtCondition" class="popup-label">Court Condition:</label>
-                <input type="text" id="courtCondition" name="courtCondition" class="popup-input" placeholder="e.g., Good, Fair, Poor">
+                <div class="form-field">
+                    <label for="courtCondition" class="popup-label">Court Condition:</label>
+                    <input type="text" id="courtCondition" name="courtCondition" class="popup-input" placeholder="e.g., Good, Fair, Poor">
+                </div>
 
-                <label for="court-count" class="popup-label">Number of Courts<span style="color:red">*</span></label>
-                <input type="text" id="court-count" name="court-count" required class="popup-input" pattern="^\d+(\.5)?$" title="Please enter a whole number (e.g., 1) or a number ending with .5 (e.g., 1.5)." placeholder="e.g., 1, 1.5, 2">
+                <div class="form-field">
+                    <label for="court-count" class="popup-label">Number of Courts<span style="color:red">*</span></label>
+                    <input type="text" id="court-count" name="court-count" required class="popup-input" pattern="^\d+(\.5)?$" title="Please enter a whole number (e.g., 1) or a number ending with .5 (e.g., 1.5)." placeholder="e.g., 1, 1.5, 2">
+                </div>
 
                 <!-- Submit Button -->
-                <button type="submit" class="popup-button">Add Court</button>
+                <div class="form-field">
+                    <button type="submit" class="popup-button">Add Court</button>
+                </div>
             </form>
         </div>
     </div>
