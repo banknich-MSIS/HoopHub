@@ -153,7 +153,7 @@ if (!$con) {
     <!-- Login Popup -->
     <div id="loginPopup" class="popup">
         <div class="popup-content">
-            <span class="close" onclick="closePopup(loginPopup);">&times;</span>
+            <span class="close">&times;</span>
             <h2 class="popup-header">Login Required</h2>
             <form id="loginForm">
                 <label for="email" class="popup-label">Email:</label>
@@ -162,7 +162,7 @@ if (!$con) {
                 <label for="password" class="popup-label">Password:</label>
                 <input type="password" id="password" name="password" required class="popup-input">
 
-                <button type="submit" class="popup-button" style="margin-top: 45px;">Login</button>
+                <button type="submit" id="submitLogin" class="popup-button" style="margin-top: 45px;">Login</button>
             </form>
 
             <div class="separator">
@@ -170,7 +170,7 @@ if (!$con) {
             </div>
             <!-- New Section: Sign Up Prompt -->
             <div class="signup-prompt">
-                <button onclick="openPopup(signupPopup);" class="popup-button">Sign Up</button>
+                <button id="signupButton" class="popup-button">Sign Up</button>
             </div>
         </div>
     </div>
@@ -178,7 +178,7 @@ if (!$con) {
     <!-- Signup Popup -->
     <div id="signupPopup" class="popup">
         <div class="popup-content">
-            <span class="close" onclick="closePopup(signupPopup);">&times;</span>
+            <span class="close">&times;</span>
             <h2 class="popup-header">Sign Up</h2>
             <form id="signupForm">
                 <label for="firstName" class="popup-label">First Name:</label>
@@ -199,14 +199,14 @@ if (!$con) {
                 <label for="dateOfBirth" class="popup-label">Date of Birth:</label>
                 <input type="date" id="dateOfBirth" name="dateOfBirth" class="popup-input">
 
-                <button type="submit" class="popup-button">Sign Up</button>
+                <button type="submit" id="submitSignup" class="popup-button">Sign Up</button>
             </form>
 
             <div class="separator">
                 <span>Already have an account?</span>
             </div>
             <div class="login-prompt">
-                <button onclick="openPopup(loginPopup);" class="popup-button">Login</button>
+                <button id="loginButton" class="popup-button">Login</button>
             </div>
         </div>
     </div>
@@ -239,17 +239,17 @@ if (!$con) {
 
             <h2>Submit a Support Ticket</h2>
             <p>If you need further assistance, please submit a support ticket. Our team will review your request and respond as soon as possible.</p>
-            <button onclick="openSupportPopup()">Submit a Support Ticket</button>
+            <button id="openSupport">Submit a Support Ticket</button>
         </div>
 
         <!-- Support Ticket Popup -->
         <div id="supportPopup" class="popup">
             <div class="popup-content">
-                <span class="close" onclick="closeSupportPopup()">&times;</span>
+                <span class="close">&times;</span>
                 <h2>Submit a Support Ticket</h2>
                 <form id="supportForm">
                     <textarea placeholder="Describe your issue here..." required></textarea>
-                    <button type="submit">Submit</button>
+                    <button id="submitSupport" type="submit">Submit</button>
                 </form>
             </div>
         </div>
@@ -307,24 +307,44 @@ if (!$con) {
             const signupPopup = document.getElementById("signupPopup");
             const supportPopup = document.getElementById("supportPopup");
 
+            // Track open popups
+            let openPopups = [];
+
             // Function to toggle overlay visibility
-            function toggleOverlay(show) {
+            function toggleOverlay() {
                 if (!popupOverlay) {
                     console.error("Overlay element not found!");
                     return;
                 }
-                popupOverlay.style.display = show ? "block" : "none";
-                document.body.classList.toggle("nav-open", show);
+                popupOverlay.style.display = openPopups.length > 0 ? "block" : "none";
+                document.body.classList.toggle("nav-open", openPopups.length > 0);
             }
 
-            // Function to open a specific popup
+            // Function to open a specific popup (general use)
             function openPopup(popupElement) {
                 if (!popupElement) {
                     console.error("Popup element not found!");
                     return;
                 }
+
+                // Close all other popups
+                openPopups.forEach(popup => {
+                    if (popup !== popupElement) {
+                        popup.style.display = "none";
+                    }
+                });
+
+                // Open the requested popup
                 popupElement.style.display = "block";
-                toggleOverlay(true);
+                openPopups = [popupElement]; // Reset the list of open popups
+                toggleOverlay();
+            }
+
+            // Function to open a specific popup (requires login)
+            function openPopupAuth(popupElement) {
+                requireLogin(function() {
+                    openPopup(popupElement);
+                });
             }
 
             // Function to close a specific popup
@@ -334,14 +354,8 @@ if (!$con) {
                     return;
                 }
                 popupElement.style.display = "none";
-                toggleOverlay(false);
-            }
-
-            // Open support popup (requires login)
-            function openSupportPopup() {
-                requireLogin(function() {
-                    openPopup(supportPopup);
-                });
+                openPopups = openPopups.filter(popup => popup !== popupElement);
+                toggleOverlay();
             }
 
             // Check if the user is logged in
@@ -350,7 +364,7 @@ if (!$con) {
                 if (isLoggedIn) {
                     callback();
                 } else {
-                    openPopup(loginPopup);
+                    openPopup(loginPopup); // Open login popup if not logged in
                 }
             }
 
@@ -403,6 +417,7 @@ if (!$con) {
             // Handle support form submission
             handleFormSubmission("supportForm", "submitSupportTicket.php", function() {
                 closePopup(supportPopup);
+                toggleOverlay(false);
             });
 
             // Event delegation for popup close buttons
@@ -416,9 +431,16 @@ if (!$con) {
             });
 
             // Event listeners for buttons
-            document.querySelector(".support-container button")?.addEventListener("click", openSupportPopup);
-            document.querySelector("#loginPopup .signup-prompt button")?.addEventListener("click", function() {
-                openPopup(signupPopup);
+            document.getElementById("openSupport")?.addEventListener("click", function() {
+                openPopupAuth(supportPopup); // Requires login
+            });
+
+            document.getElementById("signupButton")?.addEventListener("click", function() {
+                openPopup(signupPopup); // Does not require login
+            });
+
+            document.getElementById("loginButton")?.addEventListener("click", function() {
+                openPopup(loginPopup); // Opens the login popup
             });
         });
     </script>
