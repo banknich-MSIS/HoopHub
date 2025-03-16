@@ -175,8 +175,8 @@ mysqli_close($con);
                 <h3>Company</h3>
                 <ul>
                     <li><a href="aboutUs.php">About Us</a></li>
-                    <li><a href="#">Careers</a></li>
-                    <li><a href="#">Partnerships</a></li>
+                    <li><a href="careers.php">Careers</a></li>
+                    <li><a href="partnerships.php">Partnerships</a></li>
                 </ul>
             </div>
             <div class="footer-column">
