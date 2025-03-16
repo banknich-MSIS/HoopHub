@@ -721,6 +721,46 @@ mysqli_close($con);
                 });
         }
 
+
+        function fetchPlayers(courtID) {
+            fetch(`getPlayers.php?courtID=${courtID}`)
+                .then((response) => {
+                    if (!response.ok) {
+                        throw new Error("Network response was not ok");
+                    }
+                    return response.json();
+                })
+                .then((data) => {
+                    if (data.success) {
+                        displayPlayers(data.players, courtID); // Display players in the popup
+                    } else {
+                        alert(data.message); // Show error message
+                    }
+                })
+                .catch((error) => {
+                    console.error("Error fetching players:", error);
+                    alert("An error occurred while fetching players.");
+                });
+        }
+
+        function displayPlayers(players, courtID) {
+            const playerList = document.getElementById(`playerList-${courtID}`);
+            playerList.innerHTML = ""; // Clear previous content
+
+            if (players.length === 0) {
+                playerList.innerHTML = "<li>No players currently at this court.</li>";
+                return;
+            }
+
+            // Add each player to the list
+            players.forEach((player) => {
+                const playerElement = document.createElement("li");
+                playerElement.textContent = `${player.firstName} ${player.lastName}`;
+                playerList.appendChild(playerElement);
+            });
+        }
+
+
         // Function to fetch reviews for a specific courtID
         function fetchReviews(courtID) {
             fetch(`getReviews.php?courtID=${courtID}`)
