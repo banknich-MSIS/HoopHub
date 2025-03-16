@@ -599,12 +599,6 @@ mysqli_close($con);
                 openPopup(loginPopup);
             });
 
-            // Handle check-in form submission
-            handleFormSubmission("checkinForm", "activePlayer.php", function() {
-                alert("Check-in successful!");
-                location.reload();
-            });
-
             handleFormSubmission("reviewForm", "addReview.php", function() {
                 closePopup(addReviewPopup);
                 toggleOverlay();
