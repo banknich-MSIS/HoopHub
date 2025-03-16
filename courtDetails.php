@@ -272,7 +272,7 @@ mysqli_close($con);
                     <!-- View Players Button -->
                     <button type="button" id="viewPlayers-<?php echo $courtID; ?>" class="check-btn view-players-btn" data-court-id="<?php echo $courtID; ?>">View Players</button>
                 </div>
-                <!-- Popup Modal -->
+                <!-- View Players Popup -->
                 <div id="playerPopup-<?php echo $courtID; ?>" class="popup-view-players">
                     <div class="popup-content">
                         <span class="close">&times;</span>
@@ -756,6 +756,12 @@ mysqli_close($con);
                 const playerCard = document.createElement("div");
                 playerCard.classList.add("user-card");
 
+                // Add a click event listener to the player card
+                playerCard.addEventListener("click", () => {
+                    // Redirect to the viewProfile page with the player's userID
+                    window.location.href = `viewProfile.php?userID=${player.userID}`;
+                });
+
                 // Profile Picture
                 const profilePicture = document.createElement("img");
                 profilePicture.src = player.profilePicture || "Images/Icons/blackpfp.svg"; // Use default if no picture
@@ -812,7 +818,6 @@ mysqli_close($con);
                 playerList.appendChild(playerCard);
             });
         }
-
 
         // Function to fetch reviews for a specific courtID
         function fetchReviews(courtID) {
