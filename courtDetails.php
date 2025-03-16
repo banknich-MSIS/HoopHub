@@ -439,7 +439,7 @@ mysqli_close($con);
             const loginButton = document.getElementById("loginButton");
             const viewPlayersButton = document.getElementById("viewPlayers");
             const submitReviewButton = document.getElementById("submitReview");
-            const seeAllReviews = document.getElementById("seeAllReviews");
+            const seeAllReviewsButton = document.getElementById("seeAllReviews");
 
             // Track open popups
             let openPopups = [];
