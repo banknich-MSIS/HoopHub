@@ -395,12 +395,6 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                     <span>Account Actions</span>
                 </div>
 
-                <!-- Logout Button -->
-                <div class="account-actions">
-                    <form method="POST" action="logout.php">
-                        <button type="submit" name="action" value="logout" class="popup-button logout-button">Logout</button>
-                    </form>
-                </div>
             </div>
         </div>
 
