@@ -296,7 +296,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
         <!-- Settings Icon Popup -->
         <div id="settingsPopup" class="settingspopup">
             <div class="settingspopup-content">
-                <span class="settingsclose" onclick="closeSettingsPopup();">×</span>
+                <span class="close">×</span>
                 <div class="profile-actions" style="margin-top: 20px;">
                     <form method="POST" action="logout.php">
                         <button type="submit" name="action" value="logout" class="logout-button">Logout</button>
