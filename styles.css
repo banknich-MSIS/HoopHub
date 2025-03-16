@@ -960,6 +960,12 @@ input#searchInput::placeholder {
   border-radius: 5px;
 }
 
+.under-img-buttons {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr 1fr;
+}
+
 /* Media Queries for Court Details */
 @media (max-width: 768px) {
   .court-details-container {

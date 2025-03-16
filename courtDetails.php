@@ -263,14 +263,15 @@ mysqli_close($con);
                 <!-- Court Image -->
                 <img src="<?php echo $courtImage; ?>" alt="<?php echo htmlspecialchars($court['name']); ?> Court Image" class="court-image">
 
-                <!-- Check-in / Check-out Button -->
-                <button type="button" id="checkinButton-<?php echo $courtID; ?>" class="check-btn" data-court-id="<?php echo $courtID; ?>" data-action="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>">
-                    <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
-                </button>
+                <div class="under-img-buttons">
+                    <!-- Check-in / Check-out Button -->
+                    <button type="button" id="checkinButton-<?php echo $courtID; ?>" class="check-btn" data-court-id="<?php echo $courtID; ?>" data-action="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>">
+                        <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
+                    </button>
 
-                <!-- View Players Button -->
-                <button type="button" id="viewPlayers-<?php echo $courtID; ?>" class="check-btn view-players-btn" data-court-id="<?php echo $courtID; ?>">View Players</button>
-
+                    <!-- View Players Button -->
+                    <button type="button" id="viewPlayers-<?php echo $courtID; ?>" class="check-btn view-players-btn" data-court-id="<?php echo $courtID; ?>">View Players</button>
+                </div>
                 <!-- Popup Modal -->
                 <div id="playerPopup-<?php echo $courtID; ?>" class="popup">
                     <div class="popup-content">
