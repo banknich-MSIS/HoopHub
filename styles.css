@@ -1765,16 +1765,8 @@ input:focus {
   text-decoration: underline; /* Underline on hover */
 }
 
-.settingspopup-content {
-  background-color: var(--background-color);
-  margin: 15% auto; /* 15% from the top and centered */
-  padding: 20px;
-  border: 1px solid #888;
-  width: 40%; /* Could be more or less, depending on screen size */
-}
-
 /* ///////////////////// EVENTS PAGE ///////////////////////// */
-/* calednar styling */
+
 /* Override FullCalendar styles */
 .fc .fc-daygrid-day {
   background-color: var(
