@@ -433,14 +433,6 @@ mysqli_close($con);
             const seeReviewPopup = document.getElementById("seeAllReviewsPopup");
             const alreadyReviewed = document.getElementById("alreadyReviewedPopup");
 
-            // Constants for buttons
-            const checkinButton = document.getElementById("checkinButton");
-            const signupButton = document.getElementById("signupButton");
-            const loginButton = document.getElementById("loginButton");
-            const viewPlayersButton = document.getElementById("viewPlayers");
-            const submitReviewButton = document.getElementById("submitReview");
-            const seeAllReviewsButton = document.getElementById("seeAllReviews");
-
             // Track open popups
             let openPopups = [];
 
@@ -620,25 +612,25 @@ mysqli_close($con);
                 return urlParams.get('courtID'); // Returns the courtID as a string (or null if not found)
             }
 
-            checkinButton?.addEventListener("click", function() {
+            // Event listeners for buttons
+            document.getElementById("checkinButton")?.addEventListener("click", function() {
                 handleCheckIn();
             });
 
-            // Event listeners for buttons
-            signupButton?.addEventListener("click", function() {
+            document.getElementById("signupButton")?.addEventListener("click", function() {
                 openPopup(signupPopup); // Does not require login
             });
 
-            loginButton?.addEventListener("click", function() {
+            document.getElementById("loginButton")?.addEventListener("click", function() {
                 openPopup(loginPopup); // Opens the login popup
             });
 
-            viewPlayersButton?.addEventListener("click", function() {
+            document.getElementById("viewPlayers")?.addEventListener("click", function() {
                 openPopup(playersPopup);
             });
 
             // Event listener for "See All Reviews" button
-            seeAllReviewsButton?.addEventListener("click", function() {
+            document.getElementById("seeAllReviews")?.addEventListener("click", function() {
                 const courtID = getCourtIDFromURL();
                 if (courtID) {
                     fetchReviews(courtID);
@@ -648,7 +640,7 @@ mysqli_close($con);
                 }
             });
 
-            submitReviewButton?.addEventListener("click", function() {
+            document.getElementById("addReview")?.addEventListener("click", function() {
                 const courtID = getCourtIDFromURL();
                 if (courtID) {
                     openPopupAuth(addReviewPopup, courtID);
