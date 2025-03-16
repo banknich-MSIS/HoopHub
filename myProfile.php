@@ -1,6 +1,12 @@
 <?php
 session_start();
 
+// Database connection
+$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+if (!$con) {
+    die("Couldn't connect to database: " . mysqli_connect_error());
+}
+
 // Initialize default values for the profile and stats
 $loggedInUserID = 0; // Default to 0 if no user is logged in
 $user = [
@@ -839,6 +845,16 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                 });
             }
 
+            // Check if the user is logged in
+            function requireLogin(callback) {
+                const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
+                if (isLoggedIn) {
+                    callback();
+                } else {
+                    openPopup(loginPopup); // Open login popup if not logged in
+                }
+            }
+
             // Function to close a specific popup
             function closePopup(popupElement) {
                 if (!popupElement) {
@@ -972,6 +988,13 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
             }
 
 
+            document.getElementById("addStatsButton")?.addEventListener("click", function() {
+                openPopup(addStats);
+            });
+
+            document.getElementById("seeGameLog")?.addEventListener("click", function() {
+                window.location.href = "gameLog.php"; // Example
+            });
 
             document.getElementById("signupButton")?.addEventListener("click", function() {
                 openPopup(signupPopup); // Does not require login
@@ -985,10 +1008,6 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
 
             document.getElementById("settingsButton")?.addEventListener("click", function() {
                 openPopup(settingsPage);
-            });
-
-            document.getElementById("addStatsButton")?.addEventListener("click", function() {
-                openPopup(addStats);
             });
 
             // Event listener for "See All Reviews" button
