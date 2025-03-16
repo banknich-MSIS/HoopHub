@@ -268,7 +268,7 @@ mysqli_stmt_close($stmt);
                 <ul>
                     <li><a href="#">Blog</a></li>
                     <li><a href="#">FAQ's</a></li>
-                    <li><a href="#">Support</a></li>
+                    <li><a href="support.php">Support</a></li>
                 </ul>
             </div>
             <div class="footer-column">
