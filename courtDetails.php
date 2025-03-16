@@ -433,6 +433,14 @@ mysqli_close($con);
             const seeReviewPopup = document.getElementById("seeAllReviewsPopup");
             const alreadyReviewed = document.getElementById("alreadyReviewedPopup");
 
+            // Constants for buttons
+            const checkinButton = document.getElementById("checkinButton");
+            const signupButton = document.getElementById("signupButton");
+            const loginButton = document.getElementById("loginButton");
+            const viewPlayersButton = document.getElementById("viewPlayers");
+            const submitReviewButton = document.getElementById("submitReview");
+            const seeAllReviews = document.getElementById("seeAllReviews");
+
             // Track open popups
             let openPopups = [];
 
@@ -618,24 +626,25 @@ mysqli_close($con);
                 return urlParams.get('courtID'); // Returns the courtID as a string (or null if not found)
             }
 
-            document.getElementById("checkinButton")?.addEventListener("click", function() {
+            checkinButton?.addEventListener("click", function() {
                 handleCheckIn();
             });
 
             // Event listeners for buttons
-            document.getElementById("signupButton")?.addEventListener("click", function() {
+            signupButton?.addEventListener("click", function() {
                 openPopup(signupPopup); // Does not require login
             });
 
-            document.getElementById("loginButton")?.addEventListener("click", function() {
+            loginButton?.addEventListener("click", function() {
                 openPopup(loginPopup); // Opens the login popup
             });
 
-            document.getElementById("viewPlayers")?.addEventListener("click", function() {
+            viewPlayersButton?.addEventListener("click", function() {
                 openPopup(playersPopup);
             });
 
-            document.getElementById("seeAllReviews")?.addEventListener("click", function() {
+            // Event listener for "See All Reviews" button
+            seeAllReviewsButton?.addEventListener("click", function() {
                 const courtID = getCourtIDFromURL();
                 if (courtID) {
                     fetchReviews(courtID);
@@ -645,7 +654,7 @@ mysqli_close($con);
                 }
             });
 
-            document.getElementById("addReview")?.addEventListener("click", function() {
+            submitReviewButton?.addEventListener("click", function() {
                 const courtID = getCourtIDFromURL();
                 if (courtID) {
                     openPopupAuth(addReviewPopup, courtID);
@@ -657,40 +666,53 @@ mysqli_close($con);
 
 
         /* ///////////////////////////////////////////////////////// */
+
         // Function to handle check-in/check-out
-        function handleCheckIn() {
+        function handleCheckIn(event) {
+            event.preventDefault();
+            // Get the clicked button
+            const button = event.target;
+
+            // Get the courtID and action from the button's data attributes
+            const courtID = button.getAttribute('data-court-id');
+            const action = button.getAttribute('data-action');
+
+            // Ensure the user is logged in before proceeding
             requireLogin(function() {
                 // Proceed with check-in/check-out
-                submitCheckInOut();
+                submitCheckInOut(courtID, action);
             });
         }
 
         // Function to submit check-in/check-out
-        function submitCheckInOut() {
-            var form = document.getElementById('checkInForm');
-            var formData = new FormData(form);
+        function submitCheckInOut(courtID, action) {
+            // Construct the request body
+            const body = `courtID=${courtID}&action=${action}`;
 
+            // Send the request to the server
             fetch('activePlayer.php', {
                     method: 'POST',
-                    body: formData
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: body,
                 })
-                .then(response => {
+                .then((response) => {
                     if (!response.ok) {
                         throw new Error("Network response was not ok");
                     }
                     return response.text();
                 })
-                .then(data => {
+                .then((data) => {
                     console.log("Response:", data); // Debugging
                     alert(data); // Show success or error message
                     location.reload(); // Reload the page to update the UI
                 })
-                .catch(error => {
+                .catch((error) => {
                     console.error('Error:', error);
                     alert("An error occurred. Please try again.");
                 });
         }
-
 
         // Function to fetch reviews for a specific courtID
         function fetchReviews(courtID) {
