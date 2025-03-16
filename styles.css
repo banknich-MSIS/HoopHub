@@ -1289,6 +1289,19 @@ label {
   color: var(--accent-color);
 }
 
+button.delete-review-button {
+  width: 100%;
+  padding: 2%;
+  background-color: var(--accent-color);
+  border: none;
+  border-radius: 4px;
+  color: white;
+}
+
+button.delete-review-button:hover {
+  background-color: #902a05;
+}
+
 /* Style the rating container */
 .rating-container {
   display: grid;

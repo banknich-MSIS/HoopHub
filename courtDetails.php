@@ -275,7 +275,7 @@ mysqli_close($con);
                     <div id="playerPopup" class="popup">
                         <div class="popup-content">
                             <span class="close">&times;</span>
-                            <h2>Players Currently at Court</h2>
+                            <h2 class="review-popup-h2">Players Currently at Court</h2>
                             <ul id="playerList">
                                 <!-- Players will be inserted dynamically -->
                             </ul>
@@ -294,7 +294,7 @@ mysqli_close($con);
                         <div id="editPhotoPopup" class="popup">
                             <div class="popup-content">
                                 <span class="close" onclick="toggleEditPhotoForm()">&times;</span>
-                                <h2>Edit Court Photo</h2>
+                                <h2 class="review-popup-h2">Edit Court Photo</h2>
                                 <form id="editPhotoForm" method="POST" enctype="multipart/form-data" action="addCourtPhoto.php">
                                     <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
                                     <label for="courtPhoto">Upload New Photo:</label>
