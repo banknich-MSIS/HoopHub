@@ -1097,8 +1097,6 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                 openPopup(signupPopup); // Does not require login
             });
 
-            document.getElementById
-
             document.getElementById("loginButton")?.addEventListener("click", function() {
                 openPopup(loginPopup); // Opens the login popup
             });
