@@ -786,38 +786,35 @@ mysqli_close($con);
         }
 
         // Function to display reviews in the popup
-        function displayReviews(reviews, loggedInUserID) {
-            const reviewsContainer = document.getElementById("reviewsContainer");
-            reviewsContainer.innerHTML = ""; // Clear previous content
+        function displayPlayers(players, courtID) {
+            const playerList = document.getElementById(`playerList-${courtID}`);
+            playerList.innerHTML = ""; // Clear previous content
 
-            if (reviews.length === 0) {
-                reviewsContainer.innerHTML = "<h2 class='no-reviews'>No reviews currently</h2>";
+            if (players.length === 0) {
+                playerList.innerHTML = "<li>No players currently at this court.</li>";
                 return;
             }
-            // Iterate over all reviews
-            reviews.forEach((review) => {
-                const reviewElement = document.createElement("div");
-                reviewElement.classList.add("review-box");
 
-                // Format the date (without time)
-                const reviewDate = new Date(review.time).toLocaleDateString();
+            // Add each player to the list
+            players.forEach((player) => {
+                const playerElement = document.createElement("li");
 
-                // Add review details
-                reviewElement.innerHTML = `
-            <p><strong>${review.firstName} ${review.lastName}</strong> - ${review.rating}/5</p>
-            <p>${reviewDate}</p>
-            <p class="review-text">${review.description.replace(/\n/g, '<br>')}</p>
-        `;
-                // Add delete button if the review belongs to the logged-in user
-                if (review.userID === loggedInUserID) {
-                    const deleteButton = document.createElement("button");
-                    deleteButton.innerText = "Delete Review";
-                    deleteButton.classList.add("delete-review-button");
-                    deleteButton.addEventListener("click", () => deleteReview(review.reviewID));
-                    reviewElement.appendChild(deleteButton);
-                }
+                // Create an image element for the profile picture
+                const profilePicture = document.createElement("img");
+                profilePicture.src = player.profilePicture || "Images/Icons/defaultProfilePicture.svg"; // Use default if no picture
+                profilePicture.alt = `${player.firstName} ${player.lastName}`;
+                profilePicture.classList.add("player-profile-picture");
 
-                reviewsContainer.appendChild(reviewElement);
+                // Create a span for the player's name
+                const playerName = document.createElement("span");
+                playerName.textContent = `${player.firstName} ${player.lastName}`;
+
+                // Append the profile picture and name to the list item
+                playerElement.appendChild(profilePicture);
+                playerElement.appendChild(playerName);
+
+                // Append the list item to the player list
+                playerList.appendChild(playerElement);
             });
         }
 
