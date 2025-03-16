@@ -260,30 +260,27 @@ mysqli_close($con);
             </div>
 
             <div class="court-details-column-right">
-                <!-- <img src="< ?php echo isset($court['profilePicture']) ? $court['profilePicture'] : 'Images/Courts/standardCourtImage.png'; ?>" alt="Court Image" class="court-image"> -->
-                <img src="<?php echo $courtImage; ?>" alt="Court Image" class="court-image">
-                <form id="checkinForm" method="POST" class="check-in-button-form">
-                    <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
-                    <input type="hidden" name="action" id="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>">
+                <!-- Court Image -->
+                <img src="<?php echo $courtImage; ?>" alt="<?php echo htmlspecialchars($court['name']); ?> Court Image" class="court-image">
 
-                    <!-- Check-in / Check-out Button -->
-                    <button type="button" id="checkinButton" class="check-btn">
-                        <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
-                    </button>
+                <!-- Check-in / Check-out Button -->
+                <button type="button" id="checkinButton-<?php echo $courtID; ?>" class="check-btn" data-court-id="<?php echo $courtID; ?>" data-action="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>">
+                    <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
+                </button>
 
-                    <!-- Popup Modal -->
-                    <div id="playerPopup" class="popup">
-                        <div class="popup-content">
-                            <span class="close">&times;</span>
-                            <h2 class="review-popup-h2">Players Currently at Court</h2>
-                            <ul id="playerList">
-                                <!-- Players will be inserted dynamically -->
-                            </ul>
-                        </div>
+                <!-- View Players Button -->
+                <button type="button" id="viewPlayers-<?php echo $courtID; ?>" class="check-btn view-players-btn" data-court-id="<?php echo $courtID; ?>">View Players</button>
+
+                <!-- Popup Modal -->
+                <div id="playerPopup-<?php echo $courtID; ?>" class="popup">
+                    <div class="popup-content">
+                        <span class="close">&times;</span>
+                        <h2 class="review-popup-h2">Players Currently at Court</h2>
+                        <ul id="playerList-<?php echo $courtID; ?>">
+                            <!-- Players will be inserted dynamically -->
+                        </ul>
                     </div>
-                    <!-- View Players Button -->
-                    <button type="button" id="viewPlayers" class="check-btn view-players-btn">View Players</button>
-                </form>
+                </div>
 
                 <?php if (isset($_SESSION['user']['userID']) && $userTypeID === 3): ?>
                     <!-- Edit Photo Button and Popup Form -->
@@ -619,6 +616,10 @@ mysqli_close($con);
                 const urlParams = new URLSearchParams(window.location.search);
                 return urlParams.get('courtID'); // Returns the courtID as a string (or null if not found)
             }
+
+            document.getElementById("checkinButton")?.addEventListener("click", function() {
+
+            });
 
             // Event listeners for buttons
             document.getElementById("signupButton")?.addEventListener("click", function() {
