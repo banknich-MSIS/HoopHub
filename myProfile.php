@@ -299,13 +299,106 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
             </div>
         </div>
 
-        <!-- Settings Icon Popup -->
-        <div id="settingsPopup" class="settingspopup">
-            <div class="settingspopup-content">
+        <!-- Settings Icon Button -->
+        <button type="submit" name="action" value="logout" class="logout-button">Logout</button>
+
+        <!-- Settings Popup -->
+        <div id="settingsPopup" class="popup">
+            <div class="popup-content">
+                <!-- Close Button -->
                 <span class="close">&times;</span>
-                <div class="profile-actions" style="margin-top: 20px;">
+
+                <!-- Popup Header -->
+                <h2 class="popup-header">Settings</h2>
+
+                <!-- Settings Form -->
+                <form id="settingsForm" method="POST" action="updateProfile.php">
+                    <!-- User Information Section -->
+                    <div class="settings-section">
+                        <h3>Profile Information</h3>
+
+                        <!-- Username -->
+                        <label for="userName" class="popup-label">Username:</label>
+                        <input type="text" id="userName" name="userName" class="popup-input" value="<?php echo htmlspecialchars($user['userName'] ?? ''); ?>" required>
+
+                        <!-- First Name -->
+                        <label for="firstName" class="popup-label">First Name:</label>
+                        <input type="text" id="firstName" name="firstName" class="popup-input" value="<?php echo htmlspecialchars($user['firstName'] ?? ''); ?>" required>
+
+                        <!-- Last Name -->
+                        <label for="lastName" class="popup-label">Last Name:</label>
+                        <input type="text" id="lastName" name="lastName" class="popup-input" value="<?php echo htmlspecialchars($user['lastName'] ?? ''); ?>" required>
+
+                        <!-- Email -->
+                        <label for="email" class="popup-label">Email:</label>
+                        <input type="email" id="email" name="email" class="popup-input" value="<?php echo htmlspecialchars($user['email'] ?? ''); ?>" required>
+
+                        <!-- Phone Number -->
+                        <label for="phoneNumber" class="popup-label">Phone Number:</label>
+                        <input type="text" id="phoneNumber" name="phoneNumber" class="popup-input" value="<?php echo htmlspecialchars($user['phoneNumber'] ?? ''); ?>">
+
+                        <!-- Date of Birth -->
+                        <label for="dateOfBirth" class="popup-label">Date of Birth:</label>
+                        <input type="date" id="dateOfBirth" name="dateOfBirth" class="popup-input" value="<?php echo htmlspecialchars($user['dateOfBirth'] ?? ''); ?>">
+
+                        <!-- Bio -->
+                        <label for="userBio" class="popup-label">Bio:</label>
+                        <textarea id="userBio" name="userBio" class="popup-input" rows="4"><?php echo htmlspecialchars($user['userBio'] ?? ''); ?></textarea>
+
+                        <!-- Profile Picture -->
+                        <label for="profilePicture" class="popup-label">Profile Picture URL:</label>
+                        <input type="text" id="profilePicture" name="profilePicture" class="popup-input" value="<?php echo htmlspecialchars($user['profilePicture'] ?? ''); ?>">
+                    </div>
+
+                    <!-- Password Section -->
+                    <div class="settings-section">
+                        <h3>Change Password</h3>
+
+                        <!-- Current Password -->
+                        <label for="currentPassword" class="popup-label">Current Password:</label>
+                        <input type="password" id="currentPassword" name="currentPassword" class="popup-input">
+
+                        <!-- New Password -->
+                        <label for="newPassword" class="popup-label">New Password:</label>
+                        <input type="password" id="newPassword" name="newPassword" class="popup-input">
+
+                        <!-- Confirm New Password -->
+                        <label for="confirmNewPassword" class="popup-label">Confirm New Password:</label>
+                        <input type="password" id="confirmNewPassword" name="confirmNewPassword" class="popup-input">
+                    </div>
+
+                    <!-- Additional Settings Section -->
+                    <div class="settings-section">
+                        <h3>Preferences</h3>
+
+                        <!-- Theme -->
+                        <label for="theme" class="popup-label">Theme:</label>
+                        <select id="theme" name="theme" class="popup-input">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                        </select>
+
+                        <!-- Notifications -->
+                        <label for="notifications" class="popup-label">Notifications:</label>
+                        <select id="notifications" name="notifications" class="popup-input">
+                            <option value="enabled">Enabled</option>
+                            <option value="disabled">Disabled</option>
+                        </select>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="popup-button" id="submitSettings">Save Changes</button>
+                </form>
+
+                <!-- Separator -->
+                <div class="separator">
+                    <span>Account Actions</span>
+                </div>
+
+                <!-- Logout Button -->
+                <div class="account-actions">
                     <form method="POST" action="logout.php">
-                        <button type="submit" name="action" value="logout" class="logout-button">Logout</button>
+                        <button type="submit" name="action" value="logout" class="popup-button logout-button">Logout</button>
                     </form>
                 </div>
             </div>
