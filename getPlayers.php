@@ -17,7 +17,7 @@ if ($courtID <= 0) {
 
 // Fetch players currently at the court
 $query = "
-    SELECT u.firstName, u.lastName, u.profilePicture, u.username
+    SELECT u.firstName, u.lastName, u.profilePicture, u.username, u.accountCreatedDate
     FROM ActivePlayers ap
     JOIN User u ON ap.userID = u.userID
     WHERE ap.courtID = ?
