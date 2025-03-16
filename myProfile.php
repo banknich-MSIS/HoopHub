@@ -937,6 +937,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
 
         /* ///////////////////////////////////////////////////////// */
 
+        /* /////////////////// LOGIN POPUP INTITALLY CODE /////////////// */
 
         function showLoginPopupOnce() {
             // Check if the user is logged in (using PHP session variable)
@@ -952,7 +953,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
 
             // Show the popup only if the user is not logged in and the popup hasn't been shown before
             if (!isLoggedIn && !popupShown) {
-                openLoginPopup();
+                openPopup(loginPopup)
                 localStorage.setItem("loginPopupShown", "true");
             }
         }
@@ -964,6 +965,8 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
         function clearLoginPopupFlag() {
             localStorage.removeItem("loginPopupShown");
         }
+
+        /* /////////////////////////////////////////////////////////////////// */
 
 
         function handleSeeFriends() {
