@@ -613,6 +613,76 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                         </div>
                     </div>
 
+
+                    <!-- Reviews Section -->
+                    <section class="reviews-section">
+
+                        <!-- Buttons for adding a review and viewing all reviews -->
+                        <div class="review-buttons">
+                            <button id="addReview" class="review-btn">Add a Review</button>
+                            <button id="seeAllReviews" class="review-btn">View All Reviews</button>
+                        </div>
+
+                        <!-- first three reviews -->
+                        <div class="reviews-container">
+                            <?php if (count($reviews) > 0): ?>
+                                <?php foreach (array_slice($reviews, 0, 3) as $review): ?>
+                                    <div class="review-box">
+                                        <p><strong><?php echo htmlspecialchars($review['firstName']) . ' ' . htmlspecialchars($review['lastName']); ?></strong> -
+                                            <?php echo htmlspecialchars($review['rating']); ?>/5</p>
+                                        <p class="review-text"><?php echo nl2br(htmlspecialchars($review['description'])); ?></p>
+                                    </div>
+                                <?php endforeach; ?>
+                            <?php else: ?>
+                                <h2 class="no-reviews">No reviews currently</h2>
+                            <?php endif; ?>
+                        </div>
+
+                        <!-- Add Review Popup -->
+                        <div id="reviewPopup" class="popup">
+                            <div class="popup-content">
+                                <span class="close">&times;</span>
+                                <h2 class="review-popup-h2">Add a Review</h2>
+                                <form id="reviewForm">
+                                    <!-- Hidden input for trainerID (can be dynamically set via JavaScript) -->
+                                    <input type="hidden" id="trainerID" name="trainerID" value="">
+
+                                    <!-- Rating Input -->
+                                    <div class="rating-container">
+                                        <label for="rating">Rating (1.0 - 5.0):</label>
+                                        <input type="number" id="rating" name="rating" min="1.0" max="5.0" step="0.1" required>
+                                    </div>
+
+                                    <!-- Review Description -->
+                                    <textarea id="reviewDescription" name="description" placeholder="Write your review here..." required></textarea>
+
+                                    <!-- Submit Button -->
+                                    <button id="submitReview" type="submit">Submit Review</button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Already Reviewed Popup -->
+                        <div id="alreadyReviewedPopup" class="popup">
+                            <div class="popup-content">
+                                <span class="close">&times;</span>
+                                <h2 class="review-popup-h2">Review Already Exists</h2>
+                                <p>You have already submitted a review for this trainer.</p>
+                            </div>
+                        </div>
+
+                        <!-- See All Reviews Popup -->
+                        <div id="seeAllReviewsPopup" class="popup" style="padding:30px;">
+                            <div class="popup-content">
+                                <span class="close">&times;</span>
+                                <h2 class="review-popup-h2">All Reviews</h2>
+                                <div id="reviewsContainer" class="reviews-container">
+                                    <!-- Reviews will be dynamically loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
                     <!-- Trainer Reviews Section -->
                     <div class="trainer-reviews">
                         <h2>Trainer Reviews</h2>
@@ -752,17 +822,17 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
             }
 
             // Function to open a specific popup (requires login)
-            function openPopupAuth(popupElement, courtID = null) {
+            function openPopupAuth(popupElement, trainerID = null) {
                 requireLogin(function() {
-                    if (courtID) {
-                        console.log("Court ID:", courtID); // Log the courtID for debugging
-                        // Set the courtID in the hidden input field (if applicable)
-                        const courtIDInput = popupElement.querySelector("#courtID");
-                        if (courtIDInput) {
-                            courtIDInput.value = courtID;
-                            console.log("Hidden input value set to:", courtIDInput.value); // Debugging
+                    if (trainerID) {
+                        console.log("trainer ID:", trainerID); // Log the trainerID for debugging
+                        // Set the trainerID in the hidden input field (if applicable)
+                        const trainerIDInput = popupElement.querySelector("#trainerID");
+                        if (trainerIDInput) {
+                            trainerIDInput.value = trainerID;
+                            console.log("Hidden input value set to:", trainerIDInput.value); // Debugging
                         } else {
-                            console.error("Hidden input for courtID not found!"); // Debugging
+                            console.error("Hidden input for trainerID not found!"); // Debugging
                         }
                     }
                     openPopup(popupElement);
@@ -864,22 +934,6 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
             });
 
 
-            // event delegation for check in check out
-            document.addEventListener("click", function(event) {
-                // Check if the clicked element is a check-in/check-out button
-                if (event.target.classList.contains("check-btn") && event.target.getAttribute("data-action")) {
-                    event.preventDefault(); // Prevent default behavior
-                    const button = event.target; // Get the clicked button
-                    const courtID = button.getAttribute("data-court-id"); // Get courtID from data attribute
-                    const action = button.getAttribute("data-action"); // Get action (checkin/checkout)
-
-                    // Ensure the user is logged in before proceeding
-                    requireLogin(function() {
-                        submitCheckInOut(courtID, action); // Call the check-in/check-out function
-                    });
-                }
-            });
-
             // Event delegation for popup close buttons
             document.addEventListener("click", function(event) {
                 if (event.target.classList.contains("close")) {
@@ -890,14 +944,40 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                 }
             });
 
-            function getCourtIDFromURL() {
+            function getTrainerIDFromURL() {
                 const urlParams = new URLSearchParams(window.location.search);
-                return urlParams.get('courtID'); // Returns the courtID as a string (or null if not found)
+                return urlParams.get('trainerID'); // Returns the trainerID as a string (or null if not found)
             }
+
+            function handleSeeFriends() {
+                requireLogin(function() {
+                    // Redirect to friendsList.php
+                    window.location.href = "friendsList.php";
+                });
+            }
+
+            function handleAddFriends() {
+                requireLogin(function() {
+                    // Redirect to userSearch.php
+                    window.location.href = "userSearch.php";
+                });
+            }
+
+            function handleSeeStats() {
+                requireLogin(function() {
+                    // Redirect to viewStats.php with the logged-in user's ID
+                    const userID = <?php echo json_encode($loggedInUserID); ?>;
+                    window.location.href = `viewStats.php?userID=${userID}`;
+                });
+            }
+
+
 
             document.getElementById("signupButton")?.addEventListener("click", function() {
                 openPopup(signupPopup); // Does not require login
             });
+
+            document.getElementById
 
             document.getElementById("loginButton")?.addEventListener("click", function() {
                 openPopup(loginPopup); // Opens the login popup
@@ -913,83 +993,121 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
 
             // Event listener for "See All Reviews" button
             document.getElementById("seeAllReviews")?.addEventListener("click", function() {
-                const courtID = getCourtIDFromURL();
-                if (courtID) {
-                    fetchReviews(courtID);
+                const trainerID = gettrainerIDFromURL();
+                if (trainerID) {
+                    fetchReviews(trainerID);
                     openPopup(seeReviewPopup);
                 } else {
-                    alert("Court ID not found in the URL.");
+                    alert("trainer ID not found in the URL.");
                 }
             });
 
             document.getElementById("addReview")?.addEventListener("click", function() {
-                const courtID = getCourtIDFromURL();
-                if (courtID) {
-                    openPopupAuth(addReviewPopup, courtID);
+                const trainerID = gettrainerIDFromURL();
+                if (trainerID) {
+                    openPopupAuth(addReviewPopup, trainerID);
                 } else {
-                    alert("Court ID not found in the URL.");
+                    alert("trainer ID not found in the URL.");
                 }
             });
 
 
         });
 
-
         /* ///////////////////////////////////////////////////////// */
 
-        /* /////////////////// LOGIN POPUP INTITALLY CODE /////////////// */
 
-        function showLoginPopupOnce() {
-            // Check if the user is logged in (using PHP session variable)
-            const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
+        // Function to fetch reviews for a specific trainerID
+        function fetchReviews(trainerID) {
+            fetch(`getReviews.php?trainerID=${trainerID}`)
+                .then((response) => {
+                    if (!response.ok) {
+                        throw new Error("Network response was not ok");
+                    }
+                    return response.json();
+                })
+                .then((data) => {
+                    if (data.success) {
+                        // Pass the logged-in user's ID to displayReviews
+                        const loggedInUserID = <?php echo isset($_SESSION['user']['userID']) ? $_SESSION['user']['userID'] : 'null'; ?>;
+                        displayReviews(data.reviews, loggedInUserID);
+                    } else {
+                        alert(data.message);
+                    }
+                })
+                .catch((error) => {
+                    console.error("Error fetching reviews:", error);
+                    alert("An error occurred while fetching reviews.");
+                });
+        }
 
-            // If the user is not logged in, clear the flag
-            if (!isLoggedIn) {
-                localStorage.removeItem("loginPopupShown");
+        // Function to display reviews in the popup
+        function displayReviews(reviews, loggedInUserID) {
+            const reviewsContainer = document.getElementById("reviewsContainer");
+            reviewsContainer.innerHTML = ""; // Clear previous content
+
+            if (reviews.length === 0) {
+                reviewsContainer.innerHTML = "<h2 class='no-reviews'>No reviews currently</h2>";
+                return;
             }
+            // Iterate over all reviews
+            reviews.forEach((review) => {
+                const reviewElement = document.createElement("div");
+                reviewElement.classList.add("review-box");
 
-            // Check if the popup has already been shown
-            const popupShown = localStorage.getItem("loginPopupShown");
+                // Format the date (without time)
+                const reviewDate = new Date(review.time).toLocaleDateString();
 
-            // Show the popup only if the user is not logged in and the popup hasn't been shown before
-            if (!isLoggedIn && !popupShown) {
-                openPopup(loginPopup)
-                localStorage.setItem("loginPopupShown", "true");
+                // Add review details
+                reviewElement.innerHTML = `
+            <p><strong>${review.firstName} ${review.lastName}</strong> - ${review.rating}/5</p>
+            <p>${reviewDate}</p>
+            <p class="review-text">${review.description.replace(/\n/g, '<br>')}</p>
+        `;
+                // Add delete button if the review belongs to the logged-in user
+                if (review.userID === loggedInUserID) {
+                    const deleteButton = document.createElement("button");
+                    deleteButton.innerText = "Delete Review";
+                    deleteButton.classList.add("delete-review-button");
+                    deleteButton.addEventListener("click", () => deleteReview(review.reviewID));
+                    reviewElement.appendChild(deleteButton);
+                }
+
+                reviewsContainer.appendChild(reviewElement);
+            });
+        }
+
+        // Function to delete a review
+        function deleteReview(reviewID) {
+            if (confirm("Are you sure you want to delete this review?")) {
+                fetch(`deleteReview.php`, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/x-www-form-urlencoded",
+                        },
+                        body: `reviewID=${reviewID}`,
+                    })
+                    .then((response) => {
+                        if (!response.ok) {
+                            throw new Error(`Network response was not ok. Status: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then((data) => {
+                        if (data.success) {
+                            alert("Review deleted successfully!");
+                            location.reload(); // Reload the page to reflect the changes
+                        } else {
+                            alert(data.message);
+                        }
+                    })
+                    .catch((error) => {
+                        console.error("Error deleting review:", error);
+                        alert("An error occurred while deleting the review.");
+                    });
             }
         }
 
-        // Call the function when the page loads
-        window.addEventListener("load", showLoginPopupOnce);
-
-        // Clear the flag when the user logs out
-        function clearLoginPopupFlag() {
-            localStorage.removeItem("loginPopupShown");
-        }
-
-        /* /////////////////////////////////////////////////////////////////// */
-
-
-        function handleSeeFriends() {
-            requireLogin(function() {
-                // Redirect to friendsList.php
-                window.location.href = "friendsList.php";
-            });
-        }
-
-        function handleAddFriends() {
-            requireLogin(function() {
-                // Redirect to userSearch.php
-                window.location.href = "userSearch.php";
-            });
-        }
-
-        function handleSeeStats() {
-            requireLogin(function() {
-                // Redirect to viewStats.php with the logged-in user's ID
-                const userID = <?php echo json_encode($loggedInUserID); ?>;
-                window.location.href = `viewStats.php?userID=${userID}`;
-            });
-        }
 
 
         document.addEventListener("DOMContentLoaded", function() {
