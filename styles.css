@@ -961,9 +961,11 @@ input#searchInput::placeholder {
 }
 
 .under-img-buttons {
-  display: grid;
+  display: flex;
   width: 100%;
-  grid-template-columns: 1fr 1fr;
+  margin: 0 auto;
+  justify-content: center;
+  gap: 10%;
 }
 
 /* Media Queries for Court Details */
