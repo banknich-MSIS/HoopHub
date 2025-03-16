@@ -291,7 +291,7 @@ mysqli_close($con);
                         <!-- Edit Photo Popup -->
                         <div id="editPhotoPopup" class="popup">
                             <div class="popup-content">
-                                <span class="close" onclick="toggleEditPhotoForm()">&times;</span>
+                                <span class="close">&times;</span>
                                 <h2 class="review-popup-h2">Edit Court Photo</h2>
                                 <form id="editPhotoForm" method="POST" enctype="multipart/form-data" action="addCourtPhoto.php">
                                     <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
@@ -944,34 +944,55 @@ mysqli_close($con);
 
                     const file = fileInput.files[0];
 
-                    if (file.size <= maxSizeMB * 1024 * 1024) {
-                        event.target.submit();
-                        return;
+                    if (file.size > maxSizeMB * 1024 * 1024) {
+                        try {
+                            const options = {
+                                maxSizeMB: maxSizeMB,
+                                maxWidthOrHeight: maxWidthOrHeight,
+                                useWebWorker: true,
+                                fileType: 'image/jpeg',
+                            };
+
+                            const compressedFile = await imageCompression(file, options);
+                            const compressedFileObject = new File([compressedFile], file.name, {
+                                type: compressedFile.type,
+                                lastModified: Date.now(),
+                            });
+
+                            const dataTransfer = new DataTransfer();
+                            dataTransfer.items.add(compressedFileObject);
+                            fileInput.files = dataTransfer.files;
+                        } catch (error) {
+                            fileError.textContent = 'Error compressing image. Please try again.';
+                            console.error('Compression error:', error);
+                            return;
+                        }
                     }
 
-                    try {
-                        const options = {
-                            maxSizeMB: maxSizeMB,
-                            maxWidthOrHeight: maxWidthOrHeight,
-                            useWebWorker: true,
-                            fileType: 'image/jpeg',
-                        };
+                    const formData = new FormData(editPhotoForm);
 
-                        const compressedFile = await imageCompression(file, options);
-                        const compressedFileObject = new File([compressedFile], file.name, {
-                            type: compressedFile.type,
-                            lastModified: Date.now(),
+                    fetch('addCourtPhoto.php', {
+                            method: 'POST',
+                            body: formData,
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                alert(data.message);
+                                // Update the image source dynamically
+                                const courtImage = document.querySelector('.court-image');
+                                if (courtImage) {
+                                    courtImage.src = data.filePath;
+                                }
+                                toggleEditPhotoForm(); // Close the popup
+                            } else {
+                                alert(data.message);
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                            alert('An error occurred. Please try again.');
                         });
-
-                        const dataTransfer = new DataTransfer();
-                        dataTransfer.items.add(compressedFileObject);
-                        fileInput.files = dataTransfer.files;
-
-                        event.target.submit();
-                    } catch (error) {
-                        fileError.textContent = 'Error compressing image. Please try again.';
-                        console.error('Compression error:', error);
-                    }
                 });
             }
         });
