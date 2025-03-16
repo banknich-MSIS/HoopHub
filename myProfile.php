@@ -334,54 +334,42 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                         <label for="phoneNumber" class="popup-label">Phone Number:</label>
                         <input type="text" id="phoneNumber" name="phoneNumber" class="popup-input" value="<?php echo htmlspecialchars($user['phoneNumber'] ?? ''); ?>">
 
-                        <!-- Date of Birth -->
-                        <label for="dateOfBirth" class="popup-label">Date of Birth:</label>
-                        <input type="date" id="dateOfBirth" name="dateOfBirth" class="popup-input" value="<?php echo htmlspecialchars($user['dateOfBirth'] ?? ''); ?>">
-
                         <!-- Bio -->
                         <label for="userBio" class="popup-label">Bio:</label>
                         <textarea id="userBio" name="userBio" class="popup-input" rows="4"><?php echo htmlspecialchars($user['userBio'] ?? ''); ?></textarea>
 
                         <!-- Profile Picture -->
-                        <label for="profilePicture" class="popup-label">Profile Picture URL:</label>
-                        <input type="text" id="profilePicture" name="profilePicture" class="popup-input" value="<?php echo htmlspecialchars($user['profilePicture'] ?? ''); ?>">
+                        <label for="profilePicture" class="popup-label">Profile Picture:</label>
+                        <div class="profile-picture-upload">
+                            <input type="file" id="profilePictureUpload" name="profilePictureUpload" accept="image/*" style="display: none;">
+                            <button type="button" id="uploadPhotoButton" class="popup-button">Upload Photo</button>
+                            <span id="profilePictureFileName"></span>
+                        </div>
+                        <input type="hidden" id="profilePicture" name="profilePicture" value="<?php echo htmlspecialchars($user['profilePicture'] ?? ''); ?>">
                     </div>
 
-                    <!-- Password Section -->
-                    <div class="settings-section">
-                        <h3>Change Password</h3>
+                    <!-- Parent ID Section (Only for users under 18) -->
+                    <?php if ($age < 18): ?>
+                        <div class="settings-section">
+                            <h3>Parent/Guardian</h3>
 
-                        <!-- Current Password -->
-                        <label for="currentPassword" class="popup-label">Current Password:</label>
-                        <input type="password" id="currentPassword" name="currentPassword" class="popup-input">
-
-                        <!-- New Password -->
-                        <label for="newPassword" class="popup-label">New Password:</label>
-                        <input type="password" id="newPassword" name="newPassword" class="popup-input">
-
-                        <!-- Confirm New Password -->
-                        <label for="confirmNewPassword" class="popup-label">Confirm New Password:</label>
-                        <input type="password" id="confirmNewPassword" name="confirmNewPassword" class="popup-input">
-                    </div>
-
-                    <!-- Additional Settings Section -->
-                    <div class="settings-section">
-                        <h3>Preferences</h3>
-
-                        <!-- Theme -->
-                        <label for="theme" class="popup-label">Theme:</label>
-                        <select id="theme" name="theme" class="popup-input">
-                            <option value="light">Light</option>
-                            <option value="dark">Dark</option>
-                        </select>
-
-                        <!-- Notifications -->
-                        <label for="notifications" class="popup-label">Notifications:</label>
-                        <select id="notifications" name="notifications" class="popup-input">
-                            <option value="enabled">Enabled</option>
-                            <option value="disabled">Disabled</option>
-                        </select>
-                    </div>
+                            <!-- Parent ID Selection -->
+                            <label for="parentID" class="popup-label">Select Parent/Guardian:</label>
+                            <select id="parentID" name="parentID" class="popup-input">
+                                <option value="">-- Select a Parent/Guardian --</option>
+                                <?php
+                                // Fetch users over 21 from the database
+                                $sql = "SELECT userID, userName, firstName, lastName FROM User WHERE TIMESTAMPDIFF(YEAR, dateOfBirth, CURDATE()) > 21";
+                                $result = mysqli_query($con, $sql);
+                                while ($row = mysqli_fetch_assoc($result)) {
+                                    $selected = ($row['userID'] == $user['parentID']) ? "selected" : "";
+                                    echo "<option value='{$row['userID']}' $selected>{$row['firstName']} {$row['lastName']} (@{$row['userName']})</option>";
+                                }
+                                ?>
+                            </select>
+                            <p class="note">An invite will be sent to the selected user to confirm.</p>
+                        </div>
+                    <?php endif; ?>
 
                     <!-- Submit Button -->
                     <button type="submit" class="popup-button" id="submitSettings">Save Changes</button>
@@ -390,6 +378,11 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                 <!-- Separator -->
                 <div class="separator">
                     <span>Account Actions</span>
+                </div>
+
+                <!-- Change Password Button -->
+                <div class="account-actions">
+                    <button id="changePasswordButton" class="popup-button">Change Password</button>
                 </div>
 
                 <!-- Logout Button -->
@@ -401,6 +394,29 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
             </div>
         </div>
 
+        <!-- Change Password Popup -->
+        <div id="changePasswordPopup" class="popup">
+            <div class="popup-content">
+                <span class="close">&times;</span>
+                <h2 class="popup-header">Change Password</h2>
+                <form id="changePasswordForm" method="POST" action="changePassword.php">
+                    <!-- Current Password -->
+                    <label for="currentPassword" class="popup-label">Current Password:</label>
+                    <input type="password" id="currentPassword" name="currentPassword" class="popup-input" required>
+
+                    <!-- New Password -->
+                    <label for="newPassword" class="popup-label">New Password:</label>
+                    <input type="password" id="newPassword" name="newPassword" class="popup-input" required>
+
+                    <!-- Confirm New Password -->
+                    <label for="confirmNewPassword" class="popup-label">Confirm New Password:</label>
+                    <input type="password" id="confirmNewPassword" name="confirmNewPassword" class="popup-input" required>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="popup-button">Change Password</button>
+                </form>
+            </div>
+        </div>
         <!-- Profile Container -->
         <div class="profile-container">
             <div class="profile-header">
@@ -863,6 +879,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
             const alreadyReviewed = document.getElementById("alreadyReviewedPopup");
             const settingsPage = document.getElementById("settingsPopup");
             const addStats = document.getElementById("addStatsPopup");
+            const changePassword = document.getElementById("changePasswordPopup");
 
 
             // Track open popups
@@ -1083,6 +1100,19 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                 });
             }
 
+            document.getElementById("uploadPhotoButton")?.addEventListener("click", function() {
+                document.getElementById("profilePictureUpload").click();
+            });
+
+            document.getElementById("profilePictureUpload")?.addEventListener("change", function() {
+                const fileName = this.files[0]?.name || "No file selected";
+                document.getElementById("profilePictureFileName").textContent = fileName;
+            });
+
+            document.getElementById("changePasswordButton")?.addEventListener("click", function() {
+                openPopup(changePassword);
+            })
+
             document.getElementById("addFriendsButton")?.addEventListener("click", function() {
                 window.location.href = "userSearch.php";
             });
@@ -1227,6 +1257,40 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                     });
             }
         }
+
+
+        // Handle change password form submission
+        document.getElementById("changePasswordForm")?.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const newPassword = document.getElementById("newPassword").value;
+            const confirmNewPassword = document.getElementById("confirmNewPassword").value;
+
+            if (newPassword !== confirmNewPassword) {
+                alert("New passwords do not match.");
+                return;
+            }
+
+            const formData = new FormData(this);
+
+            fetch("changePassword.php", {
+                    method: "POST",
+                    body: formData,
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert("Password changed successfully!");
+                        closePopup(document.getElementById("changePasswordPopup"));
+                    } else {
+                        alert(data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error("Error:", error);
+                    alert("An error occurred. Please try again.");
+                });
+        });
 
 
 

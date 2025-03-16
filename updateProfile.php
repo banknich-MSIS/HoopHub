@@ -20,27 +20,17 @@ $firstName = $_POST['firstName'] ?? '';
 $lastName = $_POST['lastName'] ?? '';
 $email = $_POST['email'] ?? '';
 $phoneNumber = $_POST['phoneNumber'] ?? '';
-$dateOfBirth = $_POST['dateOfBirth'] ?? '';
 $userBio = $_POST['userBio'] ?? '';
 $profilePicture = $_POST['profilePicture'] ?? '';
-$newPassword = $_POST['newPassword'] ?? '';
+$parentID = $_POST['parentID'] ?? null;
 
 // Update user information
 $sql = "UPDATE User 
-        SET userName = ?, firstName = ?, lastName = ?, email = ?, phoneNumber = ?, dateOfBirth = ?, userBio = ?, profilePicture = ?
+        SET userName = ?, firstName = ?, lastName = ?, email = ?, phoneNumber = ?, userBio = ?, profilePicture = ?, parentID = ?
         WHERE userID = ?";
 $stmt = mysqli_prepare($con, $sql);
-mysqli_stmt_bind_param($stmt, "ssssssssi", $userName, $firstName, $lastName, $email, $phoneNumber, $dateOfBirth, $userBio, $profilePicture, $loggedInUserID);
+mysqli_stmt_bind_param($stmt, "sssssssii", $userName, $firstName, $lastName, $email, $phoneNumber, $userBio, $profilePicture, $parentID, $loggedInUserID);
 mysqli_stmt_execute($stmt);
-
-// Update password if provided
-if (!empty($newPassword)) {
-    $hashedPassword = password_hash($newPassword, PASSWORD_DEFAULT);
-    $sql = "UPDATE User SET userPassword = ? WHERE userID = ?";
-    $stmt = mysqli_prepare($con, $sql);
-    mysqli_stmt_bind_param($stmt, "si", $hashedPassword, $loggedInUserID);
-    mysqli_stmt_execute($stmt);
-}
 
 // Return success response
 echo json_encode(["success" => true, "message" => "Profile updated successfully."]);
