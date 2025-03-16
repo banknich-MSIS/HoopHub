@@ -991,25 +991,6 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
             });
         }
 
-        // Add event listener to the overlay to close popups when clicking outside
-        document.addEventListener("DOMContentLoaded", function() {
-            const popupOverlay = document.getElementById("popup-overlay");
-            const loginPopup = document.getElementById("loginPopup");
-            const signupPopup = document.getElementById("signupPopup");
-
-            // Close login popup when clicking outside
-            popupOverlay.addEventListener("click", function(event) {
-                if (!loginPopup.contains(event.target) && !signupPopup.contains(event.target)) {
-                    closeLoginPopup();
-                    closeSignupPopup();
-                }
-            });
-        });
-
-        // Update the "Sign Up" button in the login popup
-        document.querySelector("#loginPopup .signup-prompt button").addEventListener("click", function() {
-            openSignupPopup(); // Open signup popup and keep overlay visible
-        });
 
         document.addEventListener("DOMContentLoaded", function() {
             const hamburger = document.querySelector(".hamburger");
