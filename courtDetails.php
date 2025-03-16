@@ -597,6 +597,23 @@ mysqli_close($con);
                 location.reload();
             });
 
+
+            // event delegation for check in check out
+            document.addEventListener("click", function(event) {
+                // Check if the clicked element is a check-in/check-out button
+                if (event.target.classList.contains("check-btn") && event.target.getAttribute("data-action")) {
+                    event.preventDefault(); // Prevent default behavior
+                    const button = event.target; // Get the clicked button
+                    const courtID = button.getAttribute("data-court-id"); // Get courtID from data attribute
+                    const action = button.getAttribute("data-action"); // Get action (checkin/checkout)
+
+                    // Ensure the user is logged in before proceeding
+                    requireLogin(function() {
+                        submitCheckInOut(courtID, action); // Call the check-in/check-out function
+                    });
+                }
+            });
+
             // Event delegation for popup close buttons
             document.addEventListener("click", function(event) {
                 if (event.target.classList.contains("close")) {
@@ -611,11 +628,6 @@ mysqli_close($con);
                 const urlParams = new URLSearchParams(window.location.search);
                 return urlParams.get('courtID'); // Returns the courtID as a string (or null if not found)
             }
-
-            // Event listeners for buttons
-            document.getElementById("checkinButton")?.addEventListener("click", function() {
-                handleCheckIn();
-            });
 
             document.getElementById("signupButton")?.addEventListener("click", function() {
                 openPopup(signupPopup); // Does not require login
