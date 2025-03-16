@@ -614,6 +614,19 @@ mysqli_close($con);
                 }
             });
 
+            // event delgation for viewing players
+            document.addEventListener("click", function(event) {
+                // Check if the clicked element is a view players button
+                if (event.target.classList.contains("view-players-btn")) {
+                    event.preventDefault(); // Prevent default behavior
+                    const courtID = event.target.getAttribute("data-court-id"); // Get courtID from data attribute
+
+                    // Fetch players and open the popup
+                    fetchPlayers(courtID);
+                    openPopup(document.getElementById(`playerPopup-${courtID}`));
+                }
+            });
+
             // Event delegation for popup close buttons
             document.addEventListener("click", function(event) {
                 if (event.target.classList.contains("close")) {
@@ -635,10 +648,6 @@ mysqli_close($con);
 
             document.getElementById("loginButton")?.addEventListener("click", function() {
                 openPopup(loginPopup); // Opens the login popup
-            });
-
-            document.getElementById("viewPlayers")?.addEventListener("click", function() {
-                openPopup(playersPopup);
             });
 
             // Event listener for "See All Reviews" button
