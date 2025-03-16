@@ -758,8 +758,12 @@ mysqli_close($con);
 
                 // Add a click event listener to the player card
                 playerCard.addEventListener("click", () => {
-                    // Redirect to the viewProfile page with the player's userID
-                    window.location.href = `viewProfile.php?userID=${player.userID}`;
+                    if (player.userID && !isNaN(player.userID)) {
+                        window.location.href = `viewProfile.php?userID=${player.userID}`;
+                    } else {
+                        console.error("Invalid userID:", player.userID);
+                        alert("Error: Invalid user ID.");
+                    }
                 });
 
                 // Profile Picture
