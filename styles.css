@@ -3196,11 +3196,13 @@ button.trainer-rsvp-button:hover {
   font-size: 1.2rem; /* Changed from 1.2rem to rem for responsiveness */
 }
 
-.profile-settings {
-  margin-left: auto; /* Pushes settings icon to the right */
-  padding-right: 50px; /* Adds space from the right edge */
+.profile-settings-button {
+  margin-left: auto;
+  margin-right: 50px;
+  background: none;
+  border: none;
+  cursor: pointer;
 }
-
 .profile-actions {
   margin-left: auto;
 }

@@ -313,7 +313,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                     <img src="<?php echo htmlspecialchars($user["profilePicture"] ?? 'Images/Icons/profileIcon.svg'); ?>" alt="Profile" class="profile-image">
 
                     <!-- setting button -->
-                    <button class="profile-settings" id="settingsButton">
+                    <button class="profile-settings-button" id="settingsButton">
                         <img src="Images/Icons/settingsWheel.svg" alt="Settings" class="settings-icon">
                     </button>
                 </div>
