@@ -988,14 +988,6 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
             });
         }
 
-        // Close the popup if the user clicks outside of it
-        window.onclick = function(event) {
-            var popup = document.getElementById("settingsPopup");
-            if (event.target == popup) {
-                popup.style.display = "none";
-            }
-        }
-
         // Add event listener to the overlay to close popups when clicking outside
         document.addEventListener("DOMContentLoaded", function() {
             const popupOverlay = document.getElementById("popup-overlay");
