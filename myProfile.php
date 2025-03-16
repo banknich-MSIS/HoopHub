@@ -37,6 +37,37 @@ $stats = [
     "avgMinutes" => 0
 ];
 
+// Handle adding new game stats
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["addStats"])) {
+    $gameType = $_POST['gameType'] ?? '';
+    $points = $_POST['points'] ?? 0;
+    $rebounds = $_POST['rebounds'] ?? 0;
+    $assists = $_POST['assists'] ?? 0;
+    $steals = $_POST['steals'] ?? 0;
+    $blocks = $_POST['blocks'] ?? 0;
+    $turnovers = $_POST['turnovers'] ?? 0;
+    $fieldGoalAttempts = $_POST['fieldGoalAttempts'] ?? 0;
+    $fieldGoalsMade = $_POST['fieldGoalsMade'] ?? 0;
+    $threePointAttempts = $_POST['threePointAttempts'] ?? 0;
+    $threePointsMade = $_POST['threePointsMade'] ?? 0;
+    $freeThrowAttempts = $_POST['freeThrowAttempts'] ?? 0;
+    $freeThrowsMade = $_POST['freeThrowsMade'] ?? 0;
+    $statDate = $_POST['statDate'] ?? date('Y-m-d');
+
+    // Insert the new game stats into the PlayerStat table
+    $insertSql = "INSERT INTO PlayerStat (userID, gameType, points, rebounds, assists, steals, blocks, turnovers, fieldGoalAttempts, fieldGoalsMade, threePointAttempts, threePointsMade, freeThrowAttempts, freeThrowsMade, statDate)
+                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+    $stmt = mysqli_prepare($con, $insertSql);
+    mysqli_stmt_bind_param($stmt, "isiiiiiiiiiiiss", $loggedInUserID, $gameType, $points, $rebounds, $assists, $steals, $blocks, $turnovers, $fieldGoalAttempts, $fieldGoalsMade, $threePointAttempts, $threePointsMade, $freeThrowAttempts, $freeThrowsMade, $statDate);
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_close($stmt);
+
+    // Redirect back to the profile page after adding stats
+    header("Location: myProfile.php");
+    exit();
+}
+
+
 // Check if a user is logged in
 if (isset($_SESSION['user'])) {
     if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
@@ -280,10 +311,11 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                 <div class="profileheader-container">
                     <!-- Profile Image -->
                     <img src="<?php echo htmlspecialchars($user["profilePicture"] ?? 'Images/Icons/profileIcon.svg'); ?>" alt="Profile" class="profile-image">
+
                     <!-- setting button -->
-                    <div class="profile-settings">
-                        <img src="Images/Icons/settingsWheel.svg" alt="Settings" class="settings-icon" onclick="openSettingsPopup()">
-                    </div>
+                    <button class="profile-settings" id="settingsButton">
+                        <img src="Images/Icons/settingsWheel.svg" alt="Settings" class="settings-icon">
+                    </button>
                 </div>
 
                 <!-- Profile Info -->
@@ -414,10 +446,139 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                     </table>
                 </div>
             </div> -->
+
+                <!-- Popup Container -->
+                <div id="addStatsPopup" class="popup" style="display: none;">
+                    <div class="popup-content">
+                        <!-- Close Button -->
+                        <span class="close" onclick="hideAddStatsPopup()">&times;</span>
+
+                        <!-- Popup Title -->
+                        <h2 class="add-h2">Add Stats</h2>
+
+                        <!-- Form -->
+                        <div class="form-wrapper">
+                            <form method="post" action="addPlayerStats.php">
+                                <!-- Date -->
+                                <div class="form-field">
+                                    <label for="statDate">Stat Date: <span style="color:red">*</span></label>
+                                    <input type="date" name="statDate" id="statDate" required class="date-input" title="Enter the date of the game.">
+                                </div>
+
+                                <!-- Game Type -->
+                                <div class="form-field">
+                                    <label for="gameType">Game Type: <span style="color:red">*</span></label>
+                                    <select name="gameType" id="gameType" required>
+                                        <option value="1v1">1v1</option>
+                                        <option value="2v2">2v2</option>
+                                        <option value="3v3">3v3</option>
+                                        <option value="4v4">4v4</option>
+                                        <option value="5v5">5v5</option>
+                                        <option value="shootaround">Shootaround</option>
+                                    </select>
+                                </div>
+
+                                <!-- Player Stats Section -->
+                                <div class="grid-container">
+                                    <!-- Points -->
+                                    <div class="form-field">
+                                        <label for="points">Points Scored: <span style="color:red">*</span></label>
+                                        <input type="number" name="points" id="points" required min="0" class="whole-number-input"
+                                            title="Enter the total points scored (e.g., 25). Must be a whole number.">
+                                    </div>
+
+                                    <!-- Assists -->
+                                    <div class="form-field">
+                                        <label for="assists">Assists: <span style="color:red">*</span></label>
+                                        <input type="number" name="assists" id="assists" required min="0" class="whole-number-input"
+                                            title="Enter the total assists (e.g., 10). Must be a whole number.">
+                                    </div>
+
+                                    <!-- Rebounds -->
+                                    <div class="form-field">
+                                        <label for="rebounds">Rebounds: <span style="color:red">*</span></label>
+                                        <input type="number" name="rebounds" id="rebounds" required min="0" class="whole-number-input"
+                                            title="Enter the total rebounds (e.g., 12). Must be a whole number.">
+                                    </div>
+
+                                    <!-- Turnovers -->
+                                    <div class="form-field">
+                                        <label for="turnovers">Turnovers: <span style="color:red">*</span></label>
+                                        <input type="number" name="turnovers" id="turnovers" required min="0" class="whole-number-input"
+                                            title="Enter the total turnovers (e.g., 3). Must be a whole number.">
+                                    </div>
+
+                                    <!-- Steals -->
+                                    <div class="form-field">
+                                        <label for="steals">Steals: <span style="color:red">*</span></label>
+                                        <input type="number" name="steals" id="steals" required min="0" class="whole-number-input"
+                                            title="Enter the total steals (e.g., 5). Must be a whole number.">
+                                    </div>
+
+                                    <!-- Blocks -->
+                                    <div class="form-field">
+                                        <label for="blocks">Blocks: <span style="color:red">*</span></label>
+                                        <input type="number" name="blocks" id="blocks" required min="0" class="whole-number-input"
+                                            title="Enter the total blocks (e.g., 2). Must be a whole number.">
+                                    </div>
+
+                                    <!-- Field Goal Attempts -->
+                                    <div class="form-field">
+                                        <label for="fieldGoalAttempts">Field Goal Attempts: <span style="color:red">*</span></label>
+                                        <input type="number" name="fieldGoalAttempts" id="fieldGoalAttempts" required min="0" class="whole-number-input"
+                                            title="Enter the total field goal attempts (e.g., 15). Must be a whole number.">
+                                    </div>
+
+                                    <!-- Field Goals Made -->
+                                    <div class="form-field">
+                                        <label for="fieldGoalsMade">Field Goals Made: <span style="color:red">*</span></label>
+                                        <input type="number" name="fieldGoalsMade" id="fieldGoalsMade" required min="0" class="whole-number-input"
+                                            title="Enter the total field goals made (e.g., 10). Must be a whole number.">
+                                    </div>
+
+                                    <!-- 3-Point Attempts -->
+                                    <div class="form-field">
+                                        <label for="threePointAttempts">3-Point Attempts: <span style="color:red">*</span></label>
+                                        <input type="number" name="threePointAttempts" id="threePointAttempts" required min="0" class="whole-number-input"
+                                            title="Enter the total 3-point attempts (e.g., 5). Must be a whole number.">
+                                    </div>
+
+                                    <!-- 3-Points Made -->
+                                    <div class="form-field">
+                                        <label for="threePointsMade">3-Points Made: <span style="color:red">*</span></label>
+                                        <input type="number" name="threePointsMade" id="threePointsMade" required min="0" class="whole-number-input"
+                                            title="Enter the total 3-points made (e.g., 3). Must be a whole number.">
+                                    </div>
+
+                                    <!-- Free Throw Attempts -->
+                                    <div class="form-field">
+                                        <label for="freeThrowAttempts">Free Throw Attempts: <span style="color:red">*</span></label>
+                                        <input type="number" name="freeThrowAttempts" id="freeThrowAttempts" required min="0" class="whole-number-input"
+                                            title="Enter the total free throw attempts (e.g., 5). Must be a whole number.">
+                                    </div>
+
+                                    <!-- Free Throws Made -->
+                                    <div class="form-field">
+                                        <label for="freeThrowsMade">Free Throws Made: <span style="color:red">*</span></label>
+                                        <input type="number" name="freeThrowsMade" id="freeThrowsMade" required min="0" class="whole-number-input"
+                                            title="Enter the total free throws made (e.g., 4). Must be a whole number.">
+                                    </div>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <div class="form-field">
+                                    <input type="submit" value="Add Stats" class="cta-button" name="addStats">
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+
                 <!-- Add Stats Button -->
                 <div class="stats-section">
-                    <button onclick="handleAddStats()" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">Add Stats</button>
-                    <button onclick="handleSeeStats()" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">Game Log</button>
+                    <button id="addStats" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">Add Stats</button>
+                    <button id="seeGameLog" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">Game Log</button>
                 </div>
 
 
@@ -526,6 +687,257 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
 
     <div class="overlay" id="popup-overlay"></div>
     <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Constants for DOM elements
+            const popupOverlay = document.getElementById("popupOverlay");
+            const loginPopup = document.getElementById("loginPopup");
+            const signupPopup = document.getElementById("signupPopup");
+            const addReviewPopup = document.getElementById("reviewPopup");
+            const seeReviewPopup = document.getElementById("seeAllReviewsPopup");
+            const alreadyReviewed = document.getElementById("alreadyReviewedPopup");
+            const settingsPage = document.getElementById("settingsPopup");
+            const addStats = document.getElementById("addStatsPopup");
+
+
+            // Track open popups
+            let openPopups = [];
+
+            // Function to toggle overlay visibility
+            function toggleOverlay() {
+                if (!popupOverlay) {
+                    console.error("Overlay element not found!");
+                    return;
+                }
+
+                // Show or hide the overlay based on the number of open popups
+                popupOverlay.style.display = openPopups.length > 0 ? "block" : "none";
+                document.body.classList.toggle("nav-open", openPopups.length > 0);
+
+                // Add event listener to close popups when the overlay is clicked
+                popupOverlay.addEventListener("click", function(event) {
+                    // Ensure the click is on the overlay itself, not its children
+                    if (event.target === popupOverlay) {
+                        // Close all open popups
+                        openPopups.forEach(popup => {
+                            popup.style.display = "none";
+                        });
+
+                        // Clear the list of open popups
+                        openPopups = [];
+
+                        // Hide the overlay
+                        toggleOverlay();
+                    }
+                });
+            }
+
+            // Function to open a specific popup (general use)
+            function openPopup(popupElement) {
+                if (!popupElement) {
+                    console.error("Popup element not found!");
+                    return;
+                }
+
+                // Close all other popups
+                openPopups.forEach(popup => {
+                    if (popup !== popupElement) {
+                        popup.style.display = "none";
+                    }
+                });
+
+                // Open the requested popup
+                popupElement.style.display = "block";
+                openPopups = [popupElement]; // Reset the list of open popups
+                toggleOverlay();
+            }
+
+            // Function to open a specific popup (requires login)
+            function openPopupAuth(popupElement, courtID = null) {
+                requireLogin(function() {
+                    if (courtID) {
+                        console.log("Court ID:", courtID); // Log the courtID for debugging
+                        // Set the courtID in the hidden input field (if applicable)
+                        const courtIDInput = popupElement.querySelector("#courtID");
+                        if (courtIDInput) {
+                            courtIDInput.value = courtID;
+                            console.log("Hidden input value set to:", courtIDInput.value); // Debugging
+                        } else {
+                            console.error("Hidden input for courtID not found!"); // Debugging
+                        }
+                    }
+                    openPopup(popupElement);
+                });
+            }
+
+            // Function to close a specific popup
+            function closePopup(popupElement) {
+                if (!popupElement) {
+                    console.error("Popup element not found!");
+                    return;
+                }
+                popupElement.style.display = "none";
+                openPopups = openPopups.filter(popup => popup !== popupElement);
+                toggleOverlay();
+            }
+
+            // Check if the user is logged in
+            function requireLogin(callback) {
+                const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
+                if (isLoggedIn) {
+                    callback();
+                } else {
+                    openPopup(loginPopup); // Open login popup if not logged in
+                }
+            }
+
+            // Handle form submissions
+            function handleFormSubmission(formId, url, successCallback) {
+                const form = document.getElementById(formId); // Get the form element by ID
+                if (!form) {
+                    console.error(`Form with ID ${formId} not found!`);
+                    return;
+                }
+
+                // Attach an event listener to the form's submit event
+                form.addEventListener("submit", function(event) {
+                    event.preventDefault(); // Prevent the default form submission behavior
+
+                    const formData = new FormData(form); // Collect form data
+
+                    // Log form data for debugging
+                    for (let [key, value] of formData.entries()) {
+                        console.log(key, value); // Debugging
+                    }
+
+                    // Send the form data to the server using fetch
+                    fetch(url, {
+                            method: "POST",
+                            body: formData,
+                        })
+                        .then((response) => {
+                            console.log("Raw response:", response); // Debugging
+                            if (!response.ok) {
+                                throw new Error("Network response was not ok");
+                            }
+                            return response.text(); // Use .text() for debugging
+                        })
+                        .then((data) => {
+                            console.log("Response data:", data); // Debugging
+                            try {
+                                const jsonData = JSON.parse(data); // Parse the response as JSON
+                                if (jsonData.success) {
+                                    alert(jsonData.message);
+                                    if (successCallback) successCallback();
+                                } else {
+                                    alert(jsonData.message);
+                                }
+                            } catch (error) {
+                                console.error("Error parsing JSON:", error);
+                                alert("An unexpected error occurred. Please try again.");
+                            }
+                        })
+                        .catch((error) => {
+                            console.error("Error:", error);
+                            alert("An error occurred. Please try again.");
+                        });
+                });
+            }
+
+            // Handle login form submission
+            handleFormSubmission("loginForm", "login.php", function() {
+                closePopup(loginPopup);
+                toggleOverlay();
+                location.reload();
+            });
+
+            // Handle signup form submission
+            handleFormSubmission("signupForm", "signUp.php", function() {
+                closePopup(signupPopup);
+                toggleOverlay();
+                openPopup(loginPopup);
+            });
+
+            handleFormSubmission("reviewForm", "addReview.php", function() {
+                closePopup(addReviewPopup);
+                toggleOverlay();
+                location.reload();
+            });
+
+
+            // event delegation for check in check out
+            document.addEventListener("click", function(event) {
+                // Check if the clicked element is a check-in/check-out button
+                if (event.target.classList.contains("check-btn") && event.target.getAttribute("data-action")) {
+                    event.preventDefault(); // Prevent default behavior
+                    const button = event.target; // Get the clicked button
+                    const courtID = button.getAttribute("data-court-id"); // Get courtID from data attribute
+                    const action = button.getAttribute("data-action"); // Get action (checkin/checkout)
+
+                    // Ensure the user is logged in before proceeding
+                    requireLogin(function() {
+                        submitCheckInOut(courtID, action); // Call the check-in/check-out function
+                    });
+                }
+            });
+
+            // Event delegation for popup close buttons
+            document.addEventListener("click", function(event) {
+                if (event.target.classList.contains("close")) {
+                    const popup = event.target.closest(".popup");
+                    if (popup) {
+                        closePopup(popup);
+                    }
+                }
+            });
+
+            function getCourtIDFromURL() {
+                const urlParams = new URLSearchParams(window.location.search);
+                return urlParams.get('courtID'); // Returns the courtID as a string (or null if not found)
+            }
+
+            document.getElementById("signupButton")?.addEventListener("click", function() {
+                openPopup(signupPopup); // Does not require login
+            });
+
+            document.getElementById("loginButton")?.addEventListener("click", function() {
+                openPopup(loginPopup); // Opens the login popup
+            });
+
+            document.getElementById("settingsButton")?.addEventListener("click", function() {
+                openPopup(settingsPage);
+            });
+
+            document.getElementById("addStatsButton")?.addEventListener("click", function() {
+                openPopup(addStats);
+            });
+
+            // Event listener for "See All Reviews" button
+            document.getElementById("seeAllReviews")?.addEventListener("click", function() {
+                const courtID = getCourtIDFromURL();
+                if (courtID) {
+                    fetchReviews(courtID);
+                    openPopup(seeReviewPopup);
+                } else {
+                    alert("Court ID not found in the URL.");
+                }
+            });
+
+            document.getElementById("addReview")?.addEventListener("click", function() {
+                const courtID = getCourtIDFromURL();
+                if (courtID) {
+                    openPopupAuth(addReviewPopup, courtID);
+                } else {
+                    alert("Court ID not found in the URL.");
+                }
+            });
+
+
+        });
+
+
+        /* ///////////////////////////////////////////////////////// */
+
+
         function showLoginPopupOnce() {
             // Check if the user is logged in (using PHP session variable)
             const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
@@ -574,64 +986,6 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                 const userID = <?php echo json_encode($loggedInUserID); ?>;
                 window.location.href = `viewStats.php?userID=${userID}`;
             });
-        }
-
-        function handleAddStats() {
-            requireLogin(function() {
-                // Redirect to addStats.php with the logged-in user's ID
-                const userID = <?php echo json_encode($loggedInUserID); ?>;
-                window.location.href = `addStats.php?userID=${userID}`;
-            });
-        }
-
-
-        function overlayLoginSignupVisible() {
-            const popupOverlay = document.getElementById("popup-overlay");
-            const body = document.body;
-            popupOverlay.style.display = "block"; // Show overlay
-            body.classList.add("nav-open"); // Prevent scrolling
-        }
-
-        // Function to hide the overlay
-        function overlayLoginSignupHidden() {
-            const popupOverlay = document.getElementById("popup-overlay");
-            const body = document.body;
-            popupOverlay.style.display = "none"; // Hide overlay
-            body.classList.remove("nav-open"); // Allow scrolling
-        }
-
-        // Function to open the login popup
-        function openLoginPopup() {
-            document.getElementById("loginPopup").style.display = "block";
-            document.getElementById("signupPopup").style.display = "none"; // Hide signup popup
-            overlayLoginSignupVisible(); // Show overlay
-        }
-
-        // Function to close the login popup
-        function closeLoginPopup() {
-            document.getElementById("loginPopup").style.display = "none";
-            overlayLoginSignupHidden(); // Hide overlay
-        }
-
-        // Function to open the signup popup
-        function openSignupPopup() {
-            document.getElementById("signupPopup").style.display = "block";
-            document.getElementById("loginPopup").style.display = "none"; // Hide login popup
-            overlayLoginSignupVisible(); // Keep overlay visible
-        }
-
-        // Function to close the signup popup
-        function closeSignupPopup() {
-            document.getElementById("signupPopup").style.display = "none";
-            overlayLoginSignupHidden(); // Hide overlay
-        }
-
-        function openSettingsPopup() {
-            document.getElementById("settingsPopup").style.display = "block";
-        }
-
-        function closeSettingsPopup() {
-            document.getElementById("settingsPopup").style.display = "none";
         }
 
         // Close the popup if the user clicks outside of it
