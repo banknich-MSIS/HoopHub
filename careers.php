@@ -153,9 +153,8 @@
             <div class="footer-column">
                 <h3>Social</h3>
                 <ul>
-                    <li><a href="#">Twitter</a></li>
-
-                    <li><a href="#">Instagram</a></li>
+                    <li><a href="https://x.com/OfficialHoopHub">Twitter</a></li>
+                    <li><a href="https://www.instagram.com/officialhoophub/">Instagram</a></li>
                 </ul>
             </div>
             <div class="footer-column">
