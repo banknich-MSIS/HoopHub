@@ -277,9 +277,9 @@ mysqli_close($con);
                     <div class="popup-content">
                         <span class="close">&times;</span>
                         <h2 class="review-popup-h2">Players Currently at Court</h2>
-                        <ul id="playerList-<?php echo $courtID; ?>">
-                            <!-- Players will be inserted dynamically -->
-                        </ul>
+                        <div id="playerList-<?php echo $courtID; ?>" class="player-list">
+                            <!-- Player cards will be inserted here dynamically -->
+                        </div>
                     </div>
                 </div>
 
@@ -754,9 +754,63 @@ mysqli_close($con);
 
             // Add each player to the list
             players.forEach((player) => {
-                const playerElement = document.createElement("li");
-                playerElement.textContent = `${player.firstName} ${player.lastName}`;
-                playerList.appendChild(playerElement);
+                const playerCard = document.createElement("div");
+                playerCard.classList.add("user-card");
+
+                // Profile Picture
+                const profilePicture = document.createElement("img");
+                profilePicture.src = player.profilePicture || "Images/Icons/blackpfp.svg"; // Use default if no picture
+                profilePicture.alt = "Profile";
+                profilePicture.classList.add("profile-pic-user-search");
+
+                // Username
+                const username = document.createElement("div");
+                username.classList.add("username-search");
+                username.textContent = player.userName || "Unknown User";
+
+                // Bottom Row Container
+                const bottomRow = document.createElement("div");
+                bottomRow.classList.add("bottom-row");
+
+                // User Info
+                const userInfo = document.createElement("div");
+                userInfo.classList.add("user-info-search");
+
+                const userType = document.createElement("h4");
+                userType.classList.add("user-type-search");
+
+                // Display full name and member since year
+                if (player.firstName && player.lastName) {
+                    userType.textContent = `${player.firstName} ${player.lastName}`;
+                } else {
+                    userType.textContent = "Unknown User";
+                }
+
+                if (player.accountCreatedDate) {
+                    const accountCreatedYear = new Date(player.accountCreatedDate).getFullYear();
+                    const memberSince = document.createElement("h4");
+                    memberSince.classList.add("member-since");
+                    memberSince.textContent = `Member since ${accountCreatedYear}`;
+                    userInfo.appendChild(userType);
+                    userInfo.appendChild(memberSince);
+                } else {
+                    const memberSince = document.createElement("h4");
+                    memberSince.classList.add("member-since");
+                    memberSince.textContent = "Member since [Unknown]";
+                    userInfo.appendChild(userType);
+                    userInfo.appendChild(memberSince);
+                }
+
+                // Append elements to the bottom row
+                bottomRow.appendChild(userInfo);
+
+                // Append elements to the player card
+                playerCard.appendChild(profilePicture);
+                playerCard.appendChild(username);
+                playerCard.appendChild(bottomRow);
+
+                // Append the player card to the player list
+                playerList.appendChild(playerCard);
             });
         }
 
@@ -786,35 +840,38 @@ mysqli_close($con);
         }
 
         // Function to display reviews in the popup
-        function displayPlayers(players, courtID) {
-            const playerList = document.getElementById(`playerList-${courtID}`);
-            playerList.innerHTML = ""; // Clear previous content
+        function displayReviews(reviews, loggedInUserID) {
+            const reviewsContainer = document.getElementById("reviewsContainer");
+            reviewsContainer.innerHTML = ""; // Clear previous content
 
-            if (players.length === 0) {
-                playerList.innerHTML = "<li>No players currently at this court.</li>";
+            if (reviews.length === 0) {
+                reviewsContainer.innerHTML = "<h2 class='no-reviews'>No reviews currently</h2>";
                 return;
             }
+            // Iterate over all reviews
+            reviews.forEach((review) => {
+                const reviewElement = document.createElement("div");
+                reviewElement.classList.add("review-box");
 
-            // Add each player to the list
-            players.forEach((player) => {
-                const playerElement = document.createElement("li");
+                // Format the date (without time)
+                const reviewDate = new Date(review.time).toLocaleDateString();
 
-                // Create an image element for the profile picture
-                const profilePicture = document.createElement("img");
-                profilePicture.src = player.profilePicture || "Images/Icons/defaultProfilePicture.svg"; // Use default if no picture
-                profilePicture.alt = `${player.firstName} ${player.lastName}`;
-                profilePicture.classList.add("player-profile-picture");
+                // Add review details
+                reviewElement.innerHTML = `
+            <p><strong>${review.firstName} ${review.lastName}</strong> - ${review.rating}/5</p>
+            <p>${reviewDate}</p>
+            <p class="review-text">${review.description.replace(/\n/g, '<br>')}</p>
+        `;
+                // Add delete button if the review belongs to the logged-in user
+                if (review.userID === loggedInUserID) {
+                    const deleteButton = document.createElement("button");
+                    deleteButton.innerText = "Delete Review";
+                    deleteButton.classList.add("delete-review-button");
+                    deleteButton.addEventListener("click", () => deleteReview(review.reviewID));
+                    reviewElement.appendChild(deleteButton);
+                }
 
-                // Create a span for the player's name
-                const playerName = document.createElement("span");
-                playerName.textContent = `${player.firstName} ${player.lastName}`;
-
-                // Append the profile picture and name to the list item
-                playerElement.appendChild(profilePicture);
-                playerElement.appendChild(playerName);
-
-                // Append the list item to the player list
-                playerList.appendChild(playerElement);
+                reviewsContainer.appendChild(reviewElement);
             });
         }
 
