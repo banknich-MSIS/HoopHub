@@ -1039,6 +1039,12 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                 location.reload();
             });
 
+            handleFormSubmission("settingsForm", "updateProfile.php", function() {
+                closePopup(settingsPage);
+                toggleOverlay();
+                location.reload();
+            })
+
 
             // Event delegation for popup close buttons
             document.addEventListener("click", function(event) {
