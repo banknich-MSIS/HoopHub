@@ -123,7 +123,7 @@
 </header>
 
 <body>
-    <main>
+    <main style="flex: 1;">
         <div class="partnerships-container">
             <h1>Partnership Opportunities</h1>
 

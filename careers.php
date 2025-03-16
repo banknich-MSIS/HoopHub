@@ -123,7 +123,7 @@
 </header>
 
 <body>
-    <main>
+    <main style="flex: 1;">
         <div class="careers-container">
             <h1>Careers at HoopHub</h1>
 
