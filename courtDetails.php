@@ -409,7 +409,7 @@ mysqli_close($con);
                 <h3>Legal</h3>
                 <ul>
                     <li><a target="_blank" href="termsAndConditions.php">Terms</a></li>
-                    <li><a href="#">Privacy</a></li>
+                    <li><a target="_blank" href="privacyPolicy.php">Privacy</a></li>
                 </ul>
             </div>
         </div>
