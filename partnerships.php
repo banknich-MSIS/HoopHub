@@ -160,8 +160,8 @@
             <div class="footer-column">
                 <h3>Resources</h3>
                 <ul>
-                    <li><a href="#">Blog</a></li>
-                    <li><a href="#">FAQ's</a></li>
+                    <li><a href="blog.php">Blog</a></li>
+                    <li><a href="FAQ.php">FAQ's</a></li>
                     <li><a href="support.php">Support</a></li>
                 </ul>
             </div>
