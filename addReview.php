@@ -42,6 +42,25 @@ if ($rating < 1.0 || $rating > 5.0) {
     exit();
 }
 
+// Check if the user has already submitted a review for this court or trainer
+if ($type === 'court') {
+    $checkQuery = "SELECT reviewID FROM Review WHERE userID = ? AND courtID = ?";
+} else {
+    $checkQuery = "SELECT reviewID FROM Review WHERE userID = ? AND trainerID = ?";
+}
+
+$checkStmt = mysqli_prepare($con, $checkQuery);
+mysqli_stmt_bind_param($checkStmt, "ii", $userID, $entityID);
+mysqli_stmt_execute($checkStmt);
+mysqli_stmt_store_result($checkStmt);
+
+if (mysqli_stmt_num_rows($checkStmt) > 0) {
+    echo json_encode(["success" => false, "message" => "You have already submitted a review for this " . ($type === 'court' ? 'court' : 'trainer') . "."]);
+    exit();
+}
+
+mysqli_stmt_close($checkStmt);
+
 // Insert the review into the database
 if ($type === 'court') {
     $query = "INSERT INTO Review (userID, courtID, description, rating) VALUES (?, ?, ?, ?)";
