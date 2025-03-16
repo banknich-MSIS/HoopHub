@@ -1060,8 +1060,13 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                 closePopup(settingsPage);
                 toggleOverlay();
                 location.reload();
-            })
+            });
 
+            handleFormSubmission("changePasswordForm", "changePassword.php", function() {
+                closePopup(changePassword);
+                toggleOverlay();
+                location.reload();
+            });
 
             // Event delegation for popup close buttons
             document.addEventListener("click", function(event) {
@@ -1257,40 +1262,6 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                     });
             }
         }
-
-
-        // Handle change password form submission
-        document.getElementById("changePasswordForm")?.addEventListener("submit", function(event) {
-            event.preventDefault();
-
-            const newPassword = document.getElementById("newPassword").value;
-            const confirmNewPassword = document.getElementById("confirmNewPassword").value;
-
-            if (newPassword !== confirmNewPassword) {
-                alert("New passwords do not match.");
-                return;
-            }
-
-            const formData = new FormData(this);
-
-            fetch("changePassword.php", {
-                    method: "POST",
-                    body: formData,
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        alert("Password changed successfully!");
-                        closePopup(document.getElementById("changePasswordPopup"));
-                    } else {
-                        alert(data.message);
-                    }
-                })
-                .catch(error => {
-                    console.error("Error:", error);
-                    alert("An error occurred. Please try again.");
-                });
-        });
 
 
 
