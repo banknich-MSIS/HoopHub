@@ -619,7 +619,7 @@ mysqli_close($con);
             }
 
             document.getElementById("checkinButton")?.addEventListener("click", function() {
-
+                handleCheckIn();
             });
 
             // Event listeners for buttons
@@ -657,6 +657,41 @@ mysqli_close($con);
 
 
         /* ///////////////////////////////////////////////////////// */
+        // Function to handle check-in/check-out
+        function handleCheckIn() {
+            requireLogin(function() {
+                // Proceed with check-in/check-out
+                submitCheckInOut();
+            });
+        }
+
+        // Function to submit check-in/check-out
+        function submitCheckInOut() {
+            var form = document.getElementById('checkInForm');
+            var formData = new FormData(form);
+
+            fetch('activePlayer.php', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Network response was not ok");
+                    }
+                    return response.text();
+                })
+                .then(data => {
+                    console.log("Response:", data); // Debugging
+                    alert(data); // Show success or error message
+                    location.reload(); // Reload the page to update the UI
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert("An error occurred. Please try again.");
+                });
+        }
+
+
         // Function to fetch reviews for a specific courtID
         function fetchReviews(courtID) {
             fetch(`getReviews.php?courtID=${courtID}`)
