@@ -1086,7 +1086,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
             });
 
             document.getElementById("addStatsButton")?.addEventListener("click", function() {
-                openPopup(addStats);
+                openPopupAuth(addStats);
             });
 
             document.getElementById("seeGameLog")?.addEventListener("click", function() {
@@ -1102,7 +1102,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
             });
 
             document.getElementById("settingsButton")?.addEventListener("click", function() {
-                openPopup(settingsPage);
+                openPopupAuth(settingsPage);
             });
 
             // Event listener for "See All Reviews" button
