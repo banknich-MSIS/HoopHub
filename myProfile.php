@@ -344,8 +344,8 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                     </div>
                     <!-- Friends Section -->
                     <div class="friends-section">
-                        <button class="see-friends-btn" onclick="handleSeeFriends()">See Friends</button>
-                        <button class="see-friends-btn" onclick="handleAddFriends()">Add Friends</button>
+                        <button class="see-friends-btn" id="seeFriendsButton">See Friends</button>
+                        <button class="see-friends-btn" id="addFriendsButton">Add Friends</button>
                     </div>
                 </div>
 
@@ -987,6 +987,13 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                 });
             }
 
+            document.getElementById("addFriendsButton")?.addEventListener("click", function() {
+                window.location.href = "userSearch.php";
+            });
+
+            document.getElementById("seeFriendsButton")?.addEventListener("click", function() {
+                window.location.href = "friendsList.php";
+            });
 
             document.getElementById("addStatsButton")?.addEventListener("click", function() {
                 openPopup(addStats);
