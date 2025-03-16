@@ -750,6 +750,25 @@ nav ul li a img {
 }
 /*////////////////////////////////// COURT SEARCH PAGE /////////////////////////////////////////*/
 
+.popup-view-players {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--background-color);
+  padding: 20px;
+  border-radius: 10px;
+  border: 2px solid var(--accent-color);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  z-index: 1002;
+  width: 650px;
+  height: auto;
+  max-height: 800px;
+  overflow-y: auto;
+  text-align: left;
+}
+
 .popup-add-court {
   display: none; /* Hidden by default */
   position: fixed;

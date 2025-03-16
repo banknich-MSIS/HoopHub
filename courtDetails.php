@@ -273,7 +273,7 @@ mysqli_close($con);
                     <button type="button" id="viewPlayers-<?php echo $courtID; ?>" class="check-btn view-players-btn" data-court-id="<?php echo $courtID; ?>">View Players</button>
                 </div>
                 <!-- Popup Modal -->
-                <div id="playerPopup-<?php echo $courtID; ?>" class="popup">
+                <div id="playerPopup-<?php echo $courtID; ?>" class="popup-view-players">
                     <div class="popup-content">
                         <span class="close">&times;</span>
                         <h2 class="review-popup-h2">Players Currently at Court</h2>
