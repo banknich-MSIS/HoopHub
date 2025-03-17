@@ -750,6 +750,20 @@ nav ul li a img {
 }
 /*////////////////////////////////// COURT SEARCH PAGE /////////////////////////////////////////*/
 
+.load-more {
+  padding: 10px;
+  color: var(--text-light);
+  background: var(--accent-color);
+  transition: var(--background-color) 0.3s ease;
+  border: none;
+  border-radius: 6px;
+  font-size: x-large;
+}
+
+.load-more:hover {
+  background: #902a05;
+}
+
 .popup-view-players {
   display: none;
   position: fixed;
