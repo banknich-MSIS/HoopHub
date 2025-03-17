@@ -45,7 +45,7 @@ $page = isset($_GET['page']) ? intval($_GET['page']) : 1;
 $limit = 10; // Number of courts per page
 $offset = ($page - 1) * $limit; // Calculate the offset
 $searchTerm = isset($_GET['searchInput']) ? $_GET['searchInput'] : '';
-$courtType = isset($_GET['court-type']) ? $_GET['court-type'] : '';
+$courtType = isset($_GET['indoorOutdoor']) ? $_GET['indoorOutdoor'] : '';
 $locationSearch = isset($_GET['location-search']) ? $_GET['location-search'] : '';
 $radius = isset($_GET['radius']) ? $_GET['radius'] : '';
 
@@ -64,7 +64,7 @@ if (!empty($searchTerm)) {
 }
 
 if (!empty($courtType)) {
-    $scrollCourtsQuery .= " AND c.type = '$courtType'";
+    $scrollCourtsQuery .= " AND c.type = '$indoorOutdoor'";
 }
 
 if (!empty($locationSearch)) {
@@ -342,8 +342,8 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 <label for="court-type">Filter by Court Type:</label>
                 <select id="court-type" name="court-type">
                     <option value="">All</option>
-                    <option value="Indoor" <?php echo (isset($_GET['court-type']) && $_GET['court-type'] == 'Indoor') ? 'selected' : ''; ?>>Indoor</option>
-                    <option value="Outdoor" <?php echo (isset($_GET['court-type']) && $_GET['court-type'] == 'Outdoor') ? 'selected' : ''; ?>>Outdoor</option>
+                    <option value="indoor" <?php echo (isset($_GET['court-type']) && $_GET['court-type'] == 'indoor') ? 'selected' : ''; ?>>Indoor</option>
+                    <option value="outdoor" <?php echo (isset($_GET['court-type']) && $_GET['court-type'] == 'outdoor') ? 'selected' : ''; ?>>Outdoor</option>
                 </select>
                 <input type="text" id="location-search" name="location-search" placeholder="Enter Zip Code..." value="<?php echo isset($_GET['location-search']) ? htmlspecialchars($_GET['location-search']) : ''; ?>" />
                 <select id="radius" name="radius">
@@ -867,19 +867,33 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 });
             }
 
-            /*** Handle Search ***/
-            document.getElementById("court-filter-form").addEventListener("submit", function(event) {
-                event.preventDefault(); // Prevent form submission
-                const searchText = document.getElementById("searchInput").value.trim();
-                const zipCode = document.getElementById("location-search").value.trim();
-                const radius = document.getElementById("radius").value;
 
-                if (zipCode && radius) {
-                    updateCourts(searchText, zipCode, parseInt(radius));
-                } else {
-                    updateCourts(searchText);
+            /*** Handle Search ***/
+            document.getElementById('court-filter-form').addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                const searchText = document.getElementById('searchInput').value.trim();
+                const courtType = document.getElementById('court-type').value;
+                const locationSearch = document.getElementById('location-search').value.trim();
+                const radius = document.getElementById('radius').value;
+
+                if (locationSearch) {
+                    focusMapOnZip(locationSearch);
                 }
+
+                updateCourts(searchText, locationSearch, radius);
             });
+
+            /*** Focus Map on Zip Code ***/
+            function focusMapOnZip(zipCode) {
+                getCoordinatesFromZip(zipCode, (lat, lon) => {
+                    if (lat && lon) {
+                        map.setView([lat, lon], 13);
+                    } else {
+                        console.error('Invalid zip code or no results found.');
+                    }
+                });
+            }
 
             document.getElementById("searchInput").addEventListener("keyup", function(event) {
                 console.log("Key pressed:", event.key); // Debugging
