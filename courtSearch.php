@@ -397,7 +397,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                                     <p><strong>Players:</strong> <?php echo $court['playerCount']; ?></p>
                                     <?php if (isset($_SESSION['userID'])): ?>
                                         <!-- Check-In Form -->
-                                        <form id="checkInForm" action="activePlayer.php" method="POST" onclick="event.stopPropagation();">
+                                        <form class="checkInForm" action="activePlayer.php" method="POST" data-court-id="<?php echo $courtID; ?>" data-user-id="<?php echo $_SESSION['userID']; ?>">
                                             <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
                                             <input type="hidden" name="userID" value="<?php echo $_SESSION['userID']; ?>">
                                             <button type="submit" name="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>" class="check-btn">
@@ -418,6 +418,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                     <?php endif; ?>
                 </section>
             </div>
+
         </div>
 
     </main>
@@ -623,16 +624,15 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             const loggedInUserID = <?php echo json_encode($loggedInUserID); ?>;
 
             // Handle check-in form submission
-            document.querySelectorAll("#checkInForm").forEach(form => {
+            document.querySelectorAll(".checkInForm").forEach(form => {
                 form.addEventListener("submit", function(event) {
+                    event.preventDefault(); // Prevent default form submission
+
                     if (!loggedInUserID) {
-                        event.preventDefault(); // Prevent form submission
                         alert("You must be logged in to check in/out.");
                         openLoginPopup(); // Open the login popup
                         return;
                     }
-
-                    event.preventDefault(); // Prevent default form submission
 
                     const formData = new FormData(form);
 
@@ -643,8 +643,16 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                         .then(response => response.json())
                         .then(data => {
                             if (data.success) {
+                                // Update the button text and action without refreshing the page
+                                const button = form.querySelector(".check-btn");
+                                if (form.querySelector('input[name="action"]').value === "checkin") {
+                                    button.textContent = "Check Out";
+                                    form.querySelector('input[name="action"]').value = "checkout";
+                                } else {
+                                    button.textContent = "Check In";
+                                    form.querySelector('input[name="action"]').value = "checkin";
+                                }
                                 alert(data.message);
-                                location.reload(); // Refresh the page to update the UI
                             } else {
                                 alert(data.message);
                             }
@@ -653,6 +661,11 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                             console.error("Error:", error);
                             alert("An error occurred. Please try again.");
                         });
+                });
+
+                // Prevent click event propagation from the form to the card
+                form.addEventListener("click", function(event) {
+                    event.stopPropagation();
                 });
             });
         });
