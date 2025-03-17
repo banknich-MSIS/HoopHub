@@ -1332,6 +1332,7 @@ label {
 
 .review-popup-h2 {
   color: var(--accent-color);
+  text-align: center;
 }
 
 button.delete-review-button {
