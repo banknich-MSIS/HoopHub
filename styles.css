@@ -2668,6 +2668,8 @@ button.trainer-rsvp-button:hover {
   display: flex;
   flex-direction: column;
   border: 1.5px solid var(--accent-color);
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out,
+    background-color 0.3s ease-in-out; /* Smooth transitions */
   border-radius: 8px;
   height: 40vh;
   overflow: hidden; /* Ensure content stays within the card */
