@@ -385,22 +385,26 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                             }
                         }
                     ?>
-                        <div class="court-card">
-                            <img src="<?php echo $courtImage; ?>" alt="Court Image" class="court-card-image">
-                            <div class="court-banner">
-                                <h2><?php echo htmlspecialchars($court['name']); ?></h2>
-                                <p><?php echo $fullAddress; ?></p>
-                                <p><strong>Players:</strong> <?php echo $court['playerCount']; ?></p>
-                                <?php if (isset($_SESSION['userID'])): ?>
-                                    <form id="checkInForm" action="activePlayer.php" method="POST">
-                                        <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
-                                        <button type="submit" name="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>" class="check-btn">
-                                            <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
-                                        </button>
-                                    </form>
-                                <?php endif; ?>
+                        <!-- Wrap the court card in an anchor tag -->
+                        <a href="courtDetails.php?courtID=<?php echo $courtID; ?>" class="court-card-link">
+                            <div class="court-card">
+                                <img src="<?php echo $courtImage; ?>" alt="Court Image" class="court-card-image">
+                                <div class="court-banner">
+                                    <h2><?php echo htmlspecialchars($court['name']); ?></h2>
+                                    <p><?php echo $fullAddress; ?></p>
+                                    <p><strong>Players:</strong> <?php echo $court['playerCount']; ?></p>
+                                    <?php if (isset($_SESSION['userID'])): ?>
+                                        <!-- Prevent the form from bubbling up the click event -->
+                                        <form id="checkInForm" action="activePlayer.php" method="POST" onclick="event.stopPropagation();">
+                                            <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
+                                            <button type="submit" name="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>" class="check-btn">
+                                                <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
+                                            </button>
+                                        </form>
+                                    <?php endif; ?>
+                                </div>
                             </div>
-                        </div>
+                        </a>
                     <?php endforeach; ?>
 
                     <!-- Load More Button -->
@@ -409,7 +413,6 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                     <?php endif; ?>
                 </section>
             </div>
-
         </div>
 
     </main>
