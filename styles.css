@@ -2692,6 +2692,7 @@ button.trainer-rsvp-button:hover {
 }
 
 .court-banner {
+  transition: background-color 0.3s ease-in-out; /* Smooth transitions */
   height: 45%; /* Banner takes up 30% of the square */
   padding: 3%;
   display: flex;
@@ -2699,6 +2700,10 @@ button.trainer-rsvp-button:hover {
   justify-content: space-between;
   background-color: var(--primary-color);
   position: relative;
+}
+
+.court-banner:hover {
+  background-color: var(--button-hover-color);
 }
 
 .court-banner h2 {
