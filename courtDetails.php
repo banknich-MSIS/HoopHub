@@ -274,9 +274,9 @@ mysqli_close($con);
                 </div>
                 <!-- View Players Popup -->
                 <div id="playerPopup-<?php echo $courtID; ?>" class="popup popup-view-players">
+                    <h2 class="review-popup-h2">Players Currently at Court</h2>
                     <div class="popup-content popup-content-view-players">
                         <span class="close">&times;</span>
-                        <h2 class="review-popup-h2">Players Currently at Court</h2>
                         <div id="playerList-<?php echo $courtID; ?>" class="player-list">
                             <!-- Player cards will be inserted here dynamically -->
                         </div>
