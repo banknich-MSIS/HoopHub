@@ -375,17 +375,6 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                         $fullAddress = isset($court['full_address']) ? htmlspecialchars($court['full_address']) : 'Address not available';
                         $courtImage = isset($court['profilePicture']) ? htmlspecialchars($court['profilePicture']) : $defaultImage;
                         $courtID = isset($court['courtID']) ? $court['courtID'] : null;
-
-                        // Check if the current user is checked in
-                        $isCheckedIn = false;
-                        if (isset($_SESSION['userID'])) {
-                            $userID = $_SESSION['userID'];
-                            $checkInSQL = "SELECT * FROM ActivePlayers WHERE courtID = $courtID AND userID = $userID";
-                            $checkInResult = mysqli_query($con, $checkInSQL);
-                            if ($checkInResult) {
-                                $isCheckedIn = mysqli_num_rows($checkInResult) > 0;
-                            }
-                        }
                     ?>
                         <!-- Wrap the court card in an anchor tag -->
                         <a href="courtDetails.php?courtID=<?php echo $courtID; ?>" class="court-card-link">
@@ -395,19 +384,18 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                                     <h2><?php echo htmlspecialchars($court['name']); ?></h2>
                                     <p><?php echo $fullAddress; ?></p>
                                     <p><strong>Players:</strong> <?php echo $court['playerCount']; ?></p>
-                                    <?php if (isset($_SESSION['userID'])): ?>
-                                        <!-- Check-In Form -->
-                                        <form class="checkInForm" action="activePlayer.php" method="POST" data-court-id="<?php echo $courtID; ?>" data-user-id="<?php echo $_SESSION['userID']; ?>">
-                                            <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
-                                            <input type="hidden" name="userID" value="<?php echo $_SESSION['userID']; ?>">
-                                            <button type="submit" name="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>" class="check-btn">
+                                    <!-- Placeholder for the check-in button -->
+                                    <div class="check-in-container" data-court-id="<?php echo $courtID; ?>">
+                                        <?php if (isset($_SESSION['userID'])): ?>
+                                            <!-- Check-In Button (will be dynamically updated) -->
+                                            <button class="check-btn" data-action="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>">
                                                 <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
                                             </button>
-                                        </form>
-                                    <?php else: ?>
-                                        <!-- Show a message or button to log in -->
-                                        <button class="check-btn" onclick="openLoginPopup();">Log In to Check In</button>
-                                    <?php endif; ?>
+                                        <?php else: ?>
+                                            <!-- Show a message or button to log in -->
+                                            <button class="check-btn" onclick="openLoginPopup();">Log In to Check In</button>
+                                        <?php endif; ?>
+                                    </div>
                                 </div>
                             </div>
                         </a>
@@ -618,57 +606,6 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             overlayLoginSignupHidden();
             document.getElementById("addCourtPopup").style.display = "none";
         }
-
-
-        document.addEventListener("DOMContentLoaded", function() {
-            const loggedInUserID = <?php echo json_encode($loggedInUserID); ?>;
-
-            // Handle check-in form submission
-            document.querySelectorAll(".checkInForm").forEach(form => {
-                form.addEventListener("submit", function(event) {
-                    event.preventDefault(); // Prevent default form submission
-
-                    if (!loggedInUserID) {
-                        alert("You must be logged in to check in/out.");
-                        openLoginPopup(); // Open the login popup
-                        return;
-                    }
-
-                    const formData = new FormData(form);
-
-                    fetch("activePlayer.php", {
-                            method: "POST",
-                            body: formData,
-                        })
-                        .then(response => response.json())
-                        .then(data => {
-                            if (data.success) {
-                                // Update the button text and action without refreshing the page
-                                const button = form.querySelector(".check-btn");
-                                if (form.querySelector('input[name="action"]').value === "checkin") {
-                                    button.textContent = "Check Out";
-                                    form.querySelector('input[name="action"]').value = "checkout";
-                                } else {
-                                    button.textContent = "Check In";
-                                    form.querySelector('input[name="action"]').value = "checkin";
-                                }
-                                alert(data.message);
-                            } else {
-                                alert(data.message);
-                            }
-                        })
-                        .catch(error => {
-                            console.error("Error:", error);
-                            alert("An error occurred. Please try again.");
-                        });
-                });
-
-                // Prevent click event propagation from the form to the card
-                form.addEventListener("click", function(event) {
-                    event.stopPropagation();
-                });
-            });
-        });
 
 
         document.getElementById('load-more-button').addEventListener('click', function() {
