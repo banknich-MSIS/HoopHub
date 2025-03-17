@@ -2675,6 +2675,12 @@ button.trainer-rsvp-button:hover {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
+.court-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  background-color: var(--button-hover-color);
+}
+
 .court-image {
   width: 100%;
   height: 55%; /* Image takes up 70% of the square */
