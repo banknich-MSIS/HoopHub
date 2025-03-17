@@ -763,9 +763,9 @@ nav ul li a img {
   border: 2px solid var(--accent-color);
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
   z-index: 1002;
-  width: 650px;
+  width: 550px !important;
   height: auto;
-  text-align: left;
+  text-align: left !important;
 }
 
 .popup-content-view-players {
@@ -1072,6 +1072,7 @@ section.user-results-display p {
   height: 80px;
   border-radius: 50%; /* Circular profile picture */
   object-fit: cover; /* Crop the image to fill the circle without distortion */
+  margin: 0 auto;
 }
 
 /* Username (Top-Right Column) */
