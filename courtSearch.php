@@ -596,9 +596,29 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
         }
 
 
-        document.getElementById('load-more-button').addEventListener('click', function() {
-            var page = this.getAttribute('data-page');
-            window.location.href = window.location.pathname + '?page=' + page;
+        document.addEventListener('DOMContentLoaded', function() {
+            const loadMoreButton = document.getElementById('load-more-button');
+
+            if (loadMoreButton) {
+                loadMoreButton.addEventListener('click', function() {
+                    const page = this.getAttribute('data-page');
+                    const searchTerm = document.getElementById('searchInput').value.trim();
+                    const courtType = document.getElementById('court-type').value;
+
+                    // Fetch the next set of courts with filters
+                    fetch(`loadMoreCourts.php?page=${page}&searchInput=${encodeURIComponent(searchTerm)}&court-type=${courtType}`)
+                        .then(response => response.text())
+                        .then(data => {
+                            // Append the new courts to the existing list
+                            const courtWindowDisplay = document.querySelector('.court-window-display');
+                            courtWindowDisplay.insertAdjacentHTML('beforeend', data);
+
+                            // Update the page number for the next fetch
+                            this.setAttribute('data-page', parseInt(page) + 1);
+                        })
+                        .catch(error => console.error('Error loading more courts:', error));
+                });
+            }
         });
 
         document.addEventListener("DOMContentLoaded", function() {
