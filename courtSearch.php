@@ -1,10 +1,6 @@
 <?php
 // Start session and enable error reporting
 session_start();
-if (!isset($_SESSION['userID'])) {
-    // Handle the case where the user is not logged in
-    die("User is not logged in.");
-}
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
 
@@ -13,6 +9,8 @@ $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds"
 if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
+
+$loggedInUserID = isset($_SESSION['userID']) ? $_SESSION['userID'] : null;
 
 // Fetch all courts for the map (no pagination)
 $mapCourtsQuery = "
@@ -398,19 +396,22 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                                     <p><?php echo $fullAddress; ?></p>
                                     <p><strong>Players:</strong> <?php echo $court['playerCount']; ?></p>
                                     <?php if (isset($_SESSION['userID'])): ?>
-                                        <!-- Prevent the form from bubbling up the click event -->
+                                        <!-- Check-In Form -->
                                         <form id="checkInForm" action="activePlayer.php" method="POST" onclick="event.stopPropagation();">
                                             <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
+                                            <input type="hidden" name="userID" value="<?php echo $_SESSION['userID']; ?>">
                                             <button type="submit" name="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>" class="check-btn">
                                                 <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
                                             </button>
                                         </form>
+                                    <?php else: ?>
+                                        <!-- Show a message or button to log in -->
+                                        <button class="check-btn" onclick="openLoginPopup();">Log In to Check In</button>
                                     <?php endif; ?>
                                 </div>
                             </div>
                         </a>
                     <?php endforeach; ?>
-
                     <!-- Load More Button -->
                     <?php if (count($courtsWindow) >= $limit): ?>
                         <button id="load-more-button" data-page="<?php echo $page + 1; ?>">Load More</button>
@@ -617,6 +618,44 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             document.getElementById("addCourtPopup").style.display = "none";
         }
 
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const loggedInUserID = <?php echo json_encode($loggedInUserID); ?>;
+
+            // Handle check-in form submission
+            document.querySelectorAll("#checkInForm").forEach(form => {
+                form.addEventListener("submit", function(event) {
+                    if (!loggedInUserID) {
+                        event.preventDefault(); // Prevent form submission
+                        alert("You must be logged in to check in/out.");
+                        openLoginPopup(); // Open the login popup
+                        return;
+                    }
+
+                    event.preventDefault(); // Prevent default form submission
+
+                    const formData = new FormData(form);
+
+                    fetch("activePlayer.php", {
+                            method: "POST",
+                            body: formData,
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                alert(data.message);
+                                location.reload(); // Refresh the page to update the UI
+                            } else {
+                                alert(data.message);
+                            }
+                        })
+                        .catch(error => {
+                            console.error("Error:", error);
+                            alert("An error occurred. Please try again.");
+                        });
+                });
+            });
+        });
 
 
         document.getElementById('load-more-button').addEventListener('click', function() {
