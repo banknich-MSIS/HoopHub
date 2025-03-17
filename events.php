@@ -349,64 +349,92 @@ while ($row = mysqli_fetch_assoc($result)) {
 
         <!-- Grid Container (2fr 1fr Layout) -->
         <div class="grid-container-events">
-            <!-- Left Column (2fr) -->
-            <div class="left-column-events">
-                <!-- Calendar -->
-                <div id="calendar-events">
-                    <?php if (!$userID): ?>
-                        <p>Please log in to view your events.</p>
-                    <?php endif; ?>
-                </div>
+    <!-- Left Column (2fr) -->
+    <div class="left-column-events">
+        <!-- Calendar -->
+        <div id="calendar-events">
+            <?php if (!$userID): ?>
+                <p>Please log in to view your events.</p>
+            <?php endif; ?>
+        </div>
 
-                <!-- Your Upcoming Events Section -->
-                <div class="upcoming-events-section">
-                    <button class="create-event-button" id="add-event-button">Create Event</button>
-                    <h2>Your Upcoming Events</h2>
-                    <?php if ($userID): ?>
-                        <?php if (!empty($upcomingEvents)): ?>
-                            <div class="upcoming-events-list">
-                            <?php foreach ($upcomingEvents as $event): ?>
-    <div class="upcoming-event-card" data-event-id="<?php echo $event['eventID']; ?>">
-        <h3><?php echo htmlspecialchars($event['eventName']); ?></h3>
-        <p><strong>Date & Time:</strong> <?php echo htmlspecialchars(date("F j, Y g:i A", strtotime($event['eventDate'] . ' ' . $event['eventTime']))); ?></p>
-        <p><strong>Location:</strong> <?php echo htmlspecialchars($event['fullAddress']); ?></p>
-    </div>
+        <!-- Your Upcoming Events Section -->
+        <div class="upcoming-events-section">
+            <!-- Create Event Button -->
+            <button class="create-event-button" id="add-event-button">Create Event</button>
+            <h2>Your Upcoming Events</h2>
 
-    <!-- Popup for Event Details -->
-    <div id="eventPopup-<?php echo $event['eventID']; ?>" class="popup">
-        <div class="popup-content">
-            <span class="close" onclick="closePopup(<?php echo $event['eventID']; ?>)">&times;</span>
-            <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
-            <p><strong>Date & Time:</strong> <?php echo htmlspecialchars(date("F j, Y g:i A", strtotime($event['eventDate'] . ' ' . $event['eventTime']))); ?></p>
-            <p><strong>Location:</strong> <?php echo htmlspecialchars($event['fullAddress']); ?></p>
-            <p><strong>Description:</strong> <?php echo htmlspecialchars($event['eventDescription']); ?></p>
+            <?php if ($userID): ?>
+                <?php if (!empty($upcomingEvents)): ?>
+                    <div class="upcoming-events-list">
+                        <?php foreach ($upcomingEvents as $event): ?>
+                            <div class="upcoming-event-card" data-event-id="<?php echo $event['eventID']; ?>">
+                                <h3><?php echo htmlspecialchars($event['eventName']); ?></h3>
+                                <p><strong>Date & Time:</strong> <?php echo htmlspecialchars(date("F j, Y g:i A", strtotime($event['eventDate'] . ' ' . $event['eventTime']))); ?></p>
+                                <p><strong>Location:</strong> <?php echo htmlspecialchars($event['fullAddress']); ?></p>
+                                <p><strong>Status:</strong> <?php echo htmlspecialchars($event['status']); ?></p>
+                                <p><strong>Participants:</strong> <?php echo htmlspecialchars($event['registeredUsers']); ?>/<?php echo htmlspecialchars($event['maxParticipants']); ?></p>
 
-            <!-- Map Container -->
-            <div id="eventMap-<?php echo $event['eventID']; ?>" class="event-map" style="height: 200px; margin: 20px 0;"></div>
-
-            <!-- Users Signed Up Section -->
-            <h3>Users Signed Up</h3>
-            <div id="userList-<?php echo $event['eventID']; ?>" class="user-list">
-                <!-- Users will be dynamically loaded here -->
-            </div>
-
-            <!-- Delete Event Button (Visible only to the creator) -->
-            <?php if (isset($_SESSION['user']['userID']) && $_SESSION['user']['userID'] == $event['createdByUserID']): ?>
-                <button class="delete-event-button" data-event-id="<?php echo $event['eventID']; ?>">Delete Event</button>
+                                <!-- Action Buttons -->
+                                <div class="event-actions">
+                                    <button class="view-details-button" data-event-id="<?php echo $event['eventID']; ?>">View Details</button>
+                                    <?php if ($event['createdByUserID'] == $userID): ?>
+                                        <button class="edit-event-button" data-event-id="<?php echo $event['eventID']; ?>">Edit</button>
+                                        <button class="delete-event-button" data-event-id="<?php echo $event['eventID']; ?>">Delete</button>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                <?php else: ?>
+                    <p>No upcoming events found.</p>
+                <?php endif; ?>
             <?php endif; ?>
         </div>
     </div>
-<?php endforeach; ?>
-                            </div>
-                        <?php else: ?>
-                            <p>No upcoming events in the next three weeks.</p>
-                        <?php endif; ?>
-                    <?php else: ?>
-                        <p>Please log in to view your upcoming events.</p>
-                    <?php endif; ?>
-                </div>
-            </div>
+</div>
 
+<!-- Create Event Popup -->
+<div id="createEventPopup" class="popup">
+    <div class="popup-content">
+        <span class="close" onclick="closeCreateEventPopup()">&times;</span>
+        <h2>Create Event</h2>
+        <form id="createEventForm">
+            <label for="eventName">Event Name:</label>
+            <input type="text" id="eventName" name="eventName" required>
+
+            <label for="eventDate">Event Date:</label>
+            <input type="date" id="eventDate" name="eventDate" required>
+
+            <label for="eventTime">Event Time:</label>
+            <input type="time" id="eventTime" name="eventTime" required>
+
+            <label for="eventType">Event Type:</label>
+            <select id="eventType" name="eventType" required>
+                <option value="Game">Game</option>
+                <option value="Practice">Practice</option>
+                <option value="Tournament">Tournament</option>
+            </select>
+
+            <label for="eventDescription">Description:</label>
+            <textarea id="eventDescription" name="eventDescription"></textarea>
+
+            <label for="maxParticipants">Max Participants:</label>
+            <input type="number" id="maxParticipants" name="maxParticipants" min="1">
+
+            <label for="isPublic">Public Event:</label>
+            <input type="checkbox" id="isPublic" name="isPublic" checked>
+
+            <label for="registrationDeadline">Registration Deadline:</label>
+            <input type="datetime-local" id="registrationDeadline" name="registrationDeadline">
+
+            <button type="submit">Create Event</button>
+        </form>
+    </div>
+</div>
+
+<!-- Overlay for Popups -->
+<div id="overlay" class="overlay"></div>
             <!-- Right Column (1fr) -->
             <div class="right-column-events">
                 <!-- Events Display -->
