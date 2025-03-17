@@ -800,6 +800,12 @@ nav ul li a img {
   width: 100%;
 }
 
+.court-card-link {
+  text-decoration: none; /* Remove underline */
+  color: inherit; /* Inherit text color */
+  display: block; /* Make the link fill the container */
+}
+
 /* Grid Layout for the Form */
 .add-court-content {
   display: grid;
