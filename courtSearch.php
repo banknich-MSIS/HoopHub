@@ -384,18 +384,6 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                                     <h2><?php echo htmlspecialchars($court['name']); ?></h2>
                                     <p><?php echo $fullAddress; ?></p>
                                     <p><strong>Players:</strong> <?php echo $court['playerCount']; ?></p>
-                                    <!-- Placeholder for the check-in button -->
-                                    <div class="check-in-container" data-court-id="<?php echo $courtID; ?>">
-                                        <?php if (isset($_SESSION['userID'])): ?>
-                                            <!-- Check-In Button (will be dynamically updated) -->
-                                            <button class="check-btn" data-action="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>">
-                                                <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
-                                            </button>
-                                        <?php else: ?>
-                                            <!-- Show a message or button to log in -->
-                                            <button class="check-btn" onclick="openLoginPopup();">Log In to Check In</button>
-                                        <?php endif; ?>
-                                    </div>
                                 </div>
                             </div>
                         </a>
