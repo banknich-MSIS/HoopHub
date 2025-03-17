@@ -274,7 +274,7 @@ mysqli_close($con);
                 </div>
                 <!-- View Players Popup -->
                 <div id="playerPopup-<?php echo $courtID; ?>" class="popup popup-view-players">
-                    <div class="popup-content">
+                    <div class="popup-content popup-content-view-players">
                         <span class="close">&times;</span>
                         <h2 class="review-popup-h2">Players Currently at Court</h2>
                         <div id="playerList-<?php echo $courtID; ?>" class="player-list">

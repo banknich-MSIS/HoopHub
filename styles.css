@@ -764,9 +764,19 @@ nav ul li a img {
   z-index: 1002;
   width: 650px;
   height: auto;
-  max-height: 800px;
-  overflow-y: auto;
   text-align: left;
+}
+
+.popup-content-view-players {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  max-height: 700px;
+}
+
+div#playerList-18 {
+  gap: 15px;
+  display: grid;
 }
 
 .popup-add-court {
