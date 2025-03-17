@@ -1,6 +1,10 @@
 <?php
 // Start session and enable error reporting
 session_start();
+if (!isset($_SESSION['userID'])) {
+    // Handle the case where the user is not logged in
+    die("User is not logged in.");
+}
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
 
