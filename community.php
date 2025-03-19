@@ -3,7 +3,11 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-session_start();
+session_start([
+    'cookie_secure' => true, // Only send cookies over HTTPS
+    'cookie_httponly' => true, // Prevent JavaScript access to cookies
+    'use_strict_mode' => true // Prevent session fixation attacks
+]);
 error_log("User ID in session: " . ($_SESSION['user']['userID'] ?? 'Not set'));
 
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
@@ -184,8 +188,19 @@ $userID = $_SESSION['userID'] ?? null;
                     <div class="events-carousel">
                         <?php
                         // Get filters from the form submission
-                        $eventType = $_GET['eventType'] ?? '';
-                        $zipCode = $_GET['zipCode'] ?? '';
+                        $eventType = filter_input(INPUT_GET, 'eventType', FILTER_SANITIZE_STRING);
+$zipCode = filter_input(INPUT_GET, 'zipCode', FILTER_SANITIZE_STRING);
+
+// Validate zip code format (5 digits)
+if ($zipCode && !preg_match('/^\d{5}$/', $zipCode)) {
+    die("Invalid zip code format.");
+}
+
+// Validate event type (only allow specific values)
+$allowedEventTypes = ['Game', 'Practice', 'Tournament', ''];
+if (!in_array($eventType, $allowedEventTypes)) {
+    die("Invalid event type.");
+}
 
                         // Fetch events for the calendar with filters
                         $calendarEventsQuery = "
@@ -336,19 +351,22 @@ $userID = $_SESSION['userID'] ?? null;
             <h1>Busy Courts Near You</h1>
             <div class="courts-grid">
                 <?php
+
                 // Fetch the top 4 courts with the most players
                 $courtsQuery = "
-                SELECT c.courtID, c.name, c.profilePicture, a.street, a.city, a.state, a.zip, 
-                    COUNT(ap.userID) AS playerCount
-                FROM Court c
-                JOIN Address a ON c.addressID = a.addressID
-                LEFT JOIN ActivePlayers ap ON c.courtID = ap.courtID
-                GROUP BY c.courtID, c.profilePicture
-                ORDER BY playerCount DESC
-                LIMIT 4;
-            ";
-                $courtsResult = mysqli_query($con, $courtsQuery);
-                $courts = mysqli_fetch_all($courtsResult, MYSQLI_ASSOC);
+    SELECT c.courtID, c.name, c.profilePicture, a.street, a.city, a.state, a.zip, 
+        COUNT(ap.userID) AS playerCount
+    FROM Court c
+    JOIN Address a ON c.addressID = a.addressID
+    LEFT JOIN ActivePlayers ap ON c.courtID = ap.courtID
+    GROUP BY c.courtID, c.profilePicture
+    ORDER BY playerCount DESC
+    LIMIT 4;
+";
+$stmt = $con->prepare($courtsQuery);
+$stmt->execute();
+$courtsResult = $stmt->get_result();
+$courts = $courtsResult->fetch_all(MYSQLI_ASSOC);
 
                 $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
