@@ -655,14 +655,6 @@ document.addEventListener("DOMContentLoaded", function() {
                 return urlParams.get('courtID'); // Returns the courtID as a string (or null if not found)
             }
 
-            document.getElementById("trainerRSVP")?.addEventListener("click", function(event) {
-    event.preventDefault(); // Prevent default behavior
-    requireLogin(function() {
-        // Add your logic here for contacting the trainer
-        alert("You are now contacting the trainer!");
-    });
-});
-
             document.getElementById("signupButton")?.addEventListener("click", function() {
                 openPopup(signupPopup); // Does not require login
             });
