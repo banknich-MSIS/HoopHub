@@ -15,21 +15,6 @@ $eventType = htmlspecialchars($_GET['eventType'] ?? '');
 $zipCode = htmlspecialchars($_GET['zipCode'] ?? '');
 $userID = $_SESSION['userID'] ?? null;
 
-
-
-$isCheckedIn = false;
-if (isset($_SESSION['user']['userID'])) { // Check for nested userID
-    $userID = $_SESSION['user']['userID']; // Access nested userID
-    $userTypeID = isset($_SESSION['user']['userTypeID']) ? $_SESSION['user']['userTypeID'] : null;
-    $checkQuery = "SELECT * FROM ActivePlayers WHERE userID = ? AND courtID = ?";
-    $stmt = $con->prepare($checkQuery);
-    $stmt->bind_param("ii", $userID, $courtID);
-    $stmt->execute();
-    $checkResult = $stmt->get_result();
-    if ($checkResult->num_rows > 0) {
-        $isCheckedIn = true;
-    }
-}
 ?>
 
 <!DOCTYPE html>
@@ -668,20 +653,16 @@ document.addEventListener("DOMContentLoaded", function() {
         /*  /////////////////////////    Handle RSVP carousel   ///////////////////   */
 
     // Add event listeners to each button
-    trainerRSVPButtons.forEach(button => {
-        button.addEventListener("click", function(event) {
-            event.preventDefault(); // Prevent default behavior (e.g., form submission)
-
-            // Check if the user is logged in
-            requireLogin(function() {
-                // If logged in, proceed with the RSVP logic
-                const trainerID = button.getAttribute("data-trainer-id");
-                console.log("Trainer ID:", trainerID); // Debugging
-                // Add your RSVP logic here (e.g., send a request to the server)
-                alert("You are now contacting the trainer!");
-            });
+    document.addEventListener("click", function(event) {
+    if (event.target.classList.contains("trainer-rsvp-button")) {
+        event.preventDefault();
+        requireLogin(function() {
+            const trainerID = event.target.getAttribute("data-trainer-id");
+            console.log("Trainer ID:", trainerID);
+            alert("You are now contacting the trainer!");
         });
-    });
+    }
+});
 
         const carouselRSVPButtons = document.querySelectorAll(".carousel-rsvp-button");
 
