@@ -335,8 +335,8 @@ if (isset($_SESSION['user']['userID'])) { // Check for nested userID
                                 <h3><?php echo htmlspecialchars($trainer['experienceYears'] . ' years experience'); ?></h3>
                             </div>
                             <button id="trainerRSVP" class="trainer-rsvp-button" data-trainer-id="<?php echo $trainer['userID']; ?>" <?php echo !$userID ? 'disabled' : ''; ?>>
-                                <?php echo $userID ? 'Contact' : 'Log In to Contact'; ?>
-                            </button>
+    <?php echo $userID ? 'Contact' : 'Log In to Contact'; ?>
+</button>
                         </div>
                     <?php endforeach; ?>
                 </div> <!-- Close the trainers-column div -->
@@ -449,6 +449,8 @@ document.addEventListener("DOMContentLoaded", function() {
             const popupOverlay = document.getElementById("popupOverlay");
             const loginPopup = document.getElementById("loginPopup");
             const signupPopup = document.getElementById("signupPopup");
+        const trainerRSVPButtons = document.querySelectorAll(".trainer-rsvp-button");
+
 
             // Track open popups
             let openPopups = [];
@@ -637,6 +639,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 }
             });
 
+
             // Event delegation for popup close buttons
             document.addEventListener("click", function(event) {
                 if (event.target.classList.contains("close")) {
@@ -656,15 +659,33 @@ document.addEventListener("DOMContentLoaded", function() {
                 openPopup(signupPopup); // Does not require login
             });
 
+            document.getElementByID("trainerRSVP")?.addEventListener("click", function(){
+                if (['user']['userID'] !== $_SET )
+            })
+
             document.getElementById("loginButton")?.addEventListener("click", function() {
                 openPopup(loginPopup); // Opens the login popup
             });
 
             });
 
-
-        /* ////////////////////////////// OVERLAY CODE, LOGIN ADN SIGN UP POPUP CODE, ///////////////////////////////// */
         /*  /////////////////////////    Handle RSVP carousel   ///////////////////   */
+
+    // Add event listeners to each button
+    trainerRSVPButtons.forEach(button => {
+        button.addEventListener("click", function(event) {
+            event.preventDefault(); // Prevent default behavior (e.g., form submission)
+
+            // Check if the user is logged in
+            requireLogin(function() {
+                // If logged in, proceed with the RSVP logic
+                const trainerID = button.getAttribute("data-trainer-id");
+                console.log("Trainer ID:", trainerID); // Debugging
+                // Add your RSVP logic here (e.g., send a request to the server)
+                alert("You are now contacting the trainer!");
+            });
+        });
+    });
 
         const carouselRSVPButtons = document.querySelectorAll(".carousel-rsvp-button");
 
