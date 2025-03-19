@@ -659,10 +659,6 @@ document.addEventListener("DOMContentLoaded", function() {
                 openPopup(signupPopup); // Does not require login
             });
 
-            document.getElementByID("trainerRSVP")?.addEventListener("click", function(){
-                if (['user']['userID'] !== $_SET )
-            })
-
             document.getElementById("loginButton")?.addEventListener("click", function() {
                 openPopup(loginPopup); // Opens the login popup
             });
