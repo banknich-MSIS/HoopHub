@@ -741,6 +741,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
                 console.log("RSVP Button Clicked - Event ID:", eventID, "User ID:", userID); // Debugging
 
+openPopupAuth(eventRSVPPopup);
+
                 // Check if the user is logged in
                 if (!userID) {
                     console.log("User not logged in. Opening login popup..."); // Debugging
