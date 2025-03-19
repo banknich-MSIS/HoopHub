@@ -143,6 +143,51 @@ $userID = $_SESSION['userID'] ?? null;
             </div>
         </div>
 
+
+        <!-- Event RSVP Popup -->
+<div id="eventRSVPPopup" class="popup">
+    <div class="popup-content">
+        <span class="close" onclick="closeEventRSVPPopup();">&times;</span>
+        <h2 class="popup-header">Event RSVP</h2>
+        <form id="eventRSVPForm">
+            <!-- Event Name -->
+            <label for="eventName" class="popup-label">Event Name:</label>
+            <input type="text" id="eventName" name="eventName" readonly class="popup-input">
+
+            <!-- Event Date -->
+            <label for="eventDate" class="popup-label">Event Date:</label>
+            <input type="date" id="eventDate" name="eventDate" readonly class="popup-input">
+
+            <!-- Event Time -->
+            <label for="eventTime" class="popup-label">Event Time:</label>
+            <input type="time" id="eventTime" name="eventTime" readonly class="popup-input">
+
+            <!-- Event Type -->
+            <label for="eventType" class="popup-label">Event Type:</label>
+            <input type="text" id="eventType" name="eventType" readonly class="popup-input">
+
+            <!-- Event Description -->
+            <label for="eventDescription" class="popup-label">Description:</label>
+            <textarea id="eventDescription" name="eventDescription" readonly class="popup-input" rows="4"></textarea>
+
+            <!-- Max Participants -->
+            <label for="maxParticipants" class="popup-label">Max Participants:</label>
+            <input type="number" id="maxParticipants" name="maxParticipants" readonly class="popup-input">
+
+            <!-- Status -->
+            <label for="status" class="popup-label">Status:</label>
+            <input type="text" id="status" name="status" readonly class="popup-input">
+
+            <!-- Registration Deadline -->
+            <label for="registrationDeadline" class="popup-label">Registration Deadline:</label>
+            <input type="datetime-local" id="registrationDeadline" name="registrationDeadline" readonly class="popup-input">
+
+            <!-- Submit Button -->
+            <button type="submit" class="popup-button">RSVP</button>
+        </form>
+    </div>
+</div>
+
         <!-- ///////////////////////////////////////////////////////////////////////////////////// -->
 
 
@@ -285,7 +330,7 @@ if (!in_array($eventType, $allowedEventTypes)) {
                                     <p><?php echo htmlspecialchars("$eventDate at $eventTime"); ?></p>
                                     <p><?php echo htmlspecialchars($event['courtName']); ?></p>
                                     <p><?php echo htmlspecialchars($event['fullAddress']); ?></p>
-                                    <button class="carousel-rsvp-button" data-event-id="<?php echo $event['eventID']; ?>">RSVP</button>
+                                    <button id="carouselRSVP" class="carousel-rsvp-button" data-event-id="<?php echo $event['eventID']; ?>">RSVP</button>
                                 </div>
                             </div>
                         <?php endforeach; ?>
@@ -335,8 +380,8 @@ if (!in_array($eventType, $allowedEventTypes)) {
                                 <h3><?php echo htmlspecialchars($trainer['experienceYears'] . ' years experience'); ?></h3>
                             </div>
                             <button id="trainerRSVP" class="trainer-rsvp-button" data-trainer-id="<?php echo $trainer['userID']; ?>" <?php echo !$userID ? 'disabled' : ''; ?>>
-    <?php echo $userID ? 'Contact' : 'Log In to Contact'; ?>
-</button>
+                                <?php echo $userID ? 'Contact' : 'Log In to Contact'; ?>
+                            </button>
                         </div>
                     <?php endforeach; ?>
                 </div> <!-- Close the trainers-column div -->
@@ -452,6 +497,7 @@ document.addEventListener("DOMContentLoaded", function() {
             const popupOverlay = document.getElementById("popupOverlay");
             const loginPopup = document.getElementById("loginPopup");
             const signupPopup = document.getElementById("signupPopup");
+            const eventRSVPPopup = document.getElementById("eventRSVPPopup");
         const trainerRSVPButtons = document.querySelectorAll(".trainer-rsvp-button");
 
 
@@ -657,6 +703,10 @@ document.addEventListener("DOMContentLoaded", function() {
                 const urlParams = new URLSearchParams(window.location.search);
                 return urlParams.get('courtID'); // Returns the courtID as a string (or null if not found)
             }
+
+            document.getElementById("carouselRSVP")?.addEventListener("click", function(){
+                openPopupAuth(eventRSVPPopup);
+            });
 
             document.getElementById("signupButton")?.addEventListener("click", function() {
                 openPopup(signupPopup); // Does not require login
