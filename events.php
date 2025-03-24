@@ -526,6 +526,7 @@ while ($row = mysqli_fetch_assoc($result)) {
             const popupOverlay = document.getElementById("popupOverlay");
             const loginPopup = document.getElementById("loginPopup");
             const signupPopup = document.getElementById("signupPopup");
+            const eventCards = document.querySelectorAll(".upcoming-event-card");
             const playersPopup = document.getElementById("playerPopup");
             const addReviewPopup = document.getElementById("reviewPopup");
             const seeReviewPopup = document.getElementById("seeAllReviewsPopup");
@@ -691,13 +692,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                 openPopup(loginPopup);
             });
 
-            handleFormSubmission("reviewForm", "addReview.php", function() {
-                closePopup(addReviewPopup);
-                toggleOverlay();
-                location.reload();
-            });
-
-
             // event delegation for check in check out
             document.addEventListener("click", function(event) {
                 // Check if the clicked element is a check-in/check-out button
@@ -737,11 +731,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                 }
             });
 
-            function getCourtIDFromURL() {
-                const urlParams = new URLSearchParams(window.location.search);
-                return urlParams.get('courtID'); // Returns the courtID as a string (or null if not found)
-            }
-
             document.getElementById("signupButton")?.addEventListener("click", function() {
                 openPopup(signupPopup); // Does not require login
             });
@@ -749,28 +738,6 @@ while ($row = mysqli_fetch_assoc($result)) {
             document.getElementById("loginButton")?.addEventListener("click", function() {
                 openPopup(loginPopup); // Opens the login popup
             });
-
-            // Event listener for "See All Reviews" button
-            document.getElementById("seeAllReviews")?.addEventListener("click", function() {
-                const courtID = getCourtIDFromURL();
-                if (courtID) {
-                    fetchReviews(courtID);
-                    openPopup(seeReviewPopup);
-                } else {
-                    alert("Court ID not found in the URL.");
-                }
-            });
-
-            document.getElementById("addReview")?.addEventListener("click", function() {
-                const courtID = getCourtIDFromURL();
-                if (courtID) {
-                    openPopupAuth(addReviewPopup, courtID);
-                } else {
-                    alert("Court ID not found in the URL.");
-                }
-            });
-
-
 
             /* ///////////////////////////////////////////////////////// */
 
@@ -794,68 +761,62 @@ while ($row = mysqli_fetch_assoc($result)) {
                 window.addEventListener("resize", updateRightColumnHeight);
             }
 
-
-            document.addEventListener("DOMContentLoaded", function() {
-                const eventCards = document.querySelectorAll(".upcoming-event-card");
-                const overlay = document.getElementById("overlay");
-
-                eventCards.forEach(card => {
-                    card.addEventListener("click", function() {
-                        const eventID = this.getAttribute("data-event-id");
-                        const popup = document.getElementById(`eventPopup-${eventID}`);
-
-                        // Show the popup and overlay
-                        popup.style.display = "block";
-                        overlay.style.display = "block";
-
-                        // Load registered users
-                        fetchRegisteredUsers(eventID);
-
-                        // Initialize the map
-                        initializeMap(eventID, <?php echo $event['latitude']; ?>, <?php echo $event['longitude']; ?>);
-                    });
-                });
-
-                // Close the popup
-                window.closePopup = function(eventID) {
+            eventCards.forEach(card => {
+                card.addEventListener("click", function() {
+                    const eventID = this.getAttribute("data-event-id");
                     const popup = document.getElementById(`eventPopup-${eventID}`);
+
+                    // Show the popup and overlay
+                    popup.style.display = "block";
+                    popupOverlay.style.display = "block";
+
+                    // Load registered users
+                    fetchRegisteredUsers(eventID);
+
+                    // Initialize the map
+                    initializeMap(eventID, <?php echo $event['latitude']; ?>, <?php echo $event['longitude']; ?>);
+                });
+            });
+
+            // Close the popup
+            window.closePopup = function(eventID) {
+                const popup = document.getElementById(`eventPopup-${eventID}`);
+                popup.style.display = "none";
+                overlay.style.display = "none";
+            };
+
+            // Close the popup when clicking outside of it
+            overlay.addEventListener("click", function() {
+                document.querySelectorAll(".popup").forEach(popup => {
                     popup.style.display = "none";
-                    overlay.style.display = "none";
-                };
-
-                // Close the popup when clicking outside of it
-                overlay.addEventListener("click", function() {
-                    document.querySelectorAll(".popup").forEach(popup => {
-                        popup.style.display = "none";
-                    });
-                    overlay.style.display = "none";
                 });
+                overlay.style.display = "none";
+            });
 
-                // Handle delete event button
-                document.querySelectorAll(".delete-event-button").forEach(button => {
-                    button.addEventListener("click", function() {
-                        const eventID = this.getAttribute("data-event-id");
-                        if (confirm("Are you sure you want to delete this event?")) {
-                            deleteEvent(eventID);
-                        }
-                    });
+            // Handle delete event button
+            document.querySelectorAll(".delete-event-button").forEach(button => {
+                button.addEventListener("click", function() {
+                    const eventID = this.getAttribute("data-event-id");
+                    if (confirm("Are you sure you want to delete this event?")) {
+                        deleteEvent(eventID);
+                    }
                 });
+            });
 
-                // Set up click handlers for upcoming event cards
-                document.querySelectorAll(".upcoming-event-card").forEach(card => {
-                    card.addEventListener("click", function() {
-                        const eventID = this.getAttribute("data-event-id");
-                        fetchEventDetails(eventID);
-                    });
+            // Set up click handlers for upcoming event cards
+            document.querySelectorAll(".upcoming-event-card").forEach(card => {
+                card.addEventListener("click", function() {
+                    const eventID = this.getAttribute("data-event-id");
+                    fetchEventDetails(eventID);
                 });
+            });
 
-                // Set up click handlers for RSVP buttons on event cards
-                document.querySelectorAll(".rsvp-button-events-page").forEach(button => {
-                    button.addEventListener("click", function(e) {
-                        e.stopPropagation(); // Prevent card click if needed
-                        const eventID = this.getAttribute("data-event-id");
-                        fetchEventDetails(eventID);
-                    });
+            // Set up click handlers for RSVP buttons on event cards
+            document.querySelectorAll(".rsvp-button-events-page").forEach(button => {
+                button.addEventListener("click", function(e) {
+                    e.stopPropagation(); // Prevent card click if needed
+                    const eventID = this.getAttribute("data-event-id");
+                    fetchEventDetails(eventID);
                 });
             });
 
