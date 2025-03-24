@@ -530,6 +530,8 @@ while ($row = mysqli_fetch_assoc($result)) {
             const addReviewPopup = document.getElementById("reviewPopup");
             const seeReviewPopup = document.getElementById("seeAllReviewsPopup");
             const alreadyReviewed = document.getElementById("alreadyReviewedPopup");
+            const eventDetailsPopup = document.getElementById("eventDetailsPopup");
+            const rsvpButton = document.getElementById("eventDetailsRsvpButton");
 
             // Track open popups
             let openPopups = [];
@@ -888,6 +890,23 @@ while ($row = mysqli_fetch_assoc($result)) {
                         }
                     });
                 });
+
+                // Set up click handlers for upcoming event cards
+                document.querySelectorAll(".upcoming-event-card").forEach(card => {
+                    card.addEventListener("click", function() {
+                        const eventID = this.getAttribute("data-event-id");
+                        fetchEventDetails(eventID);
+                    });
+                });
+
+                // Set up click handlers for RSVP buttons on event cards
+                document.querySelectorAll(".rsvp-button-events-page").forEach(button => {
+                    button.addEventListener("click", function(e) {
+                        e.stopPropagation(); // Prevent card click if needed
+                        const eventID = this.getAttribute("data-event-id");
+                        fetchEventDetails(eventID);
+                    });
+                });
             });
 
             // Fetch registered users for the event
@@ -914,6 +933,151 @@ while ($row = mysqli_fetch_assoc($result)) {
                     })
                     .catch(error => console.error("Error fetching users:", error));
             }
+
+
+
+            function openEventDetailsPopup(eventData) {
+                // Set the event details in the popup
+                document.getElementById("eventDetailsTitle").textContent = eventData.eventName;
+                document.getElementById("eventDetailsDateTime").textContent =
+                    `${new Date(eventData.eventDate + ' ' + eventData.eventTime).toLocaleString()}`;
+                document.getElementById("eventDetailsLocation").textContent = eventData.fullAddress ||
+                    `${eventData.street}, ${eventData.city}, ${eventData.state} ${eventData.zip}`;
+                document.getElementById("eventDetailsDescription").textContent = eventData.eventDescription || "No description provided";
+                document.getElementById("eventDetailsType").textContent = eventData.eventType;
+
+                // Initialize map
+                initEventMap(eventData.latitude, eventData.longitude);
+
+                // Load attendees
+                fetchEventAttendees(eventData.eventID);
+
+                // Set up RSVP button
+                rsvpButton.onclick = function() {
+                    rsvpForEvent(eventData.eventID);
+                };
+
+                // Show delete button if user is the creator
+                const deleteButton = document.getElementById("eventDetailsDeleteButton");
+                deleteButton.style.display = (<?php echo $userID; ?> === eventData.createdByUserID) ? "block" : "none";
+                deleteButton.onclick = function() {
+                    if (confirm("Are you sure you want to delete this event?")) {
+                        deleteEvent(eventData.eventID);
+                    }
+                };
+
+                // Use your existing openPopup function
+                openPopup(eventDetailsPopup);
+            }
+
+
+            // Function to initialize event map
+            function initEventMap(lat, lng) {
+                const mapContainer = document.getElementById('eventDetailsMap');
+                mapContainer.innerHTML = ''; // Clear previous map
+
+                const map = L.map(mapContainer).setView([lat, lng], 15);
+                L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                }).addTo(map);
+
+                L.marker([lat, lng], {
+                    icon: customIcon
+                }).addTo(map);
+            }
+
+            // Function to fetch event attendees
+            function fetchEventAttendees(eventID) {
+                fetch(`getRegisteredUsers.php?eventID=${eventID}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        const attendeesContainer = document.getElementById("eventDetailsAttendees");
+                        attendeesContainer.innerHTML = "";
+
+                        if (data.success && data.users.length > 0) {
+                            data.users.forEach(user => {
+                                const userElement = document.createElement("div");
+                                userElement.className = "attendee";
+                                userElement.innerHTML = `
+                            <p><strong>${user.firstName} ${user.lastName}</strong> (${user.userName})</p>
+                        `;
+                                attendeesContainer.appendChild(userElement);
+                            });
+                        } else {
+                            attendeesContainer.innerHTML = "<p>No attendees yet.</p>";
+                        }
+                    })
+                    .catch(error => console.error("Error fetching attendees:", error));
+            }
+
+
+            // Function to fetch event details
+            function fetchEventDetails(eventID) {
+                fetch(`getEventDetails.php?eventID=${eventID}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            openEventDetailsPopup(data.event);
+                        } else {
+                            alert("Error loading event details: " + data.message);
+                        }
+                    })
+                    .catch(error => console.error("Error fetching event details:", error));
+            }
+
+            // Modified rsvpForEvent to use your handleFormSubmission
+            function rsvpForEvent(eventID) {
+                const userID = <?php echo $userID ? $userID : 'null'; ?>;
+
+                if (!userID) {
+                    openPopupAuth(document.getElementById("loginPopup"), function() {
+                        rsvpForEvent(eventID); // Retry after login
+                    });
+                    return;
+                }
+
+                // Use your existing handleFormSubmission function
+                const formData = new FormData();
+                formData.append('eventID', eventID);
+                formData.append('userID', userID);
+
+                fetch("registerForEvent.php", {
+                        method: "POST",
+                        body: formData,
+                    })
+                    .then((response) => response.json())
+                    .then((data) => {
+                        if (data.success) {
+                            alert("You have successfully RSVP'd for this event!");
+                            // Refresh attendees list
+                            fetchEventAttendees(eventID);
+                        } else {
+                            alert("Error: " + data.message);
+                        }
+                    })
+                    .catch((error) => console.error("Error:", error));
+            }
+
+
+            function deleteEvent(eventID) {
+                if (confirm("Are you sure you want to delete this event?")) {
+                    fetch(`deleteEvent.php?eventID=${eventID}`, {
+                            method: "DELETE",
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                alert("Event deleted successfully.");
+                                closePopup(eventDetailsPopup);
+                                location.reload();
+                            } else {
+                                alert("Failed to delete event: " + data.message);
+                            }
+                        })
+                        .catch(error => console.error("Error deleting event:", error));
+                }
+            }
+
 
             // Initialize the map
             function initializeMap(eventID, latitude, longitude) {
