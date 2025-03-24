@@ -815,39 +815,6 @@ $userID = $_SESSION['userID'] ?? null;
             }
         });
 
-        // Function to handle RSVP for an event
-        function rsvpForEvent(eventID) {
-            fetch("registerForEvent.php", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify({
-                        eventID: eventID,
-                    }),
-                })
-                .then((response) => {
-                    // Log the raw response for debugging
-                    return response.text().then((text) => {
-                        console.log("Raw response:", text);
-                        return JSON.parse(text); // Attempt to parse the response as JSON
-                    });
-                })
-                .then((data) => {
-                    if (data.success) {
-                        alert("You have successfully RSVP'd for this event!");
-                        location.reload();
-                    } else {
-                        alert("Error: " + data.message);
-                    }
-                })
-                .catch((error) => {
-                    console.error("Error:", error);
-                    alert("An error occurred. Please check the console for details.");
-                });
-        }
-
-
         // Function to handle check-in/check-out
         function handleCheckIn() {
             requireLogin(function() {
