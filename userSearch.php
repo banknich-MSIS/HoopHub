@@ -159,7 +159,7 @@ mysqli_close($con);
     <main class="user-search-main-content">
         <!-- Filter Bar -->
         <section class="filter-bar-user">
-            <form method="POST" id="user-search-form">
+            <form method="POST" id="user-search-form" onsubmit="event.preventDefault();">
                 <!-- Specialty Filters -->
                 <div class="filters">
                     <div id="trainer-filter" class="trainer-filter" style="display: none;">
@@ -261,6 +261,7 @@ mysqli_close($con);
             const trainerRadio = document.getElementById("trainer-radio");
             const trainerFilter = document.getElementById("trainer-filter");
             const loadMoreButton = document.getElementById("load-more-button");
+            const specialtyCheckboxes = document.querySelectorAll('input[name="specialty[]"]');
             let currentPage = 1; // Track the current page for infinite scroll
             let isFetching = false; // Prevent multiple simultaneous fetches
             let allUsersLoaded = false;
@@ -278,6 +279,13 @@ mysqli_close($con);
             playerRadio.addEventListener("change", toggleTrainerFilters);
             trainerRadio.addEventListener("change", toggleTrainerFilters);
 
+            specialtyCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener("change", function() {
+                    const query = searchInput.value.trim();
+                    currentPage = 1; // Reset to first page
+                    fetchLiveResults(query, currentPage);
+                });
+            });
 
             // Debounce function to limit API calls
             function debounce(func, delay) {
@@ -349,16 +357,6 @@ mysqli_close($con);
                 } else {
                     liveSearchResults.innerHTML = "<p>No users found.</p>"; // Clear results if the query is too short
                     loadMoreButton.style.display = "none";
-                }
-            });
-
-            // Listen for Enter key press
-            searchInput.addEventListener("keypress", function(event) {
-                if (event.key === "Enter") {
-                    event.preventDefault(); // Prevent form submission
-                    const query = searchInput.value.trim();
-                    currentPage = 1; // Reset to the first page
-                    fetchLiveResults(query, currentPage);
                 }
             });
 
