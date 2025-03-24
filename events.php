@@ -797,13 +797,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                 });
             });
 
-            document.querySelectorAll(".upcoming-event-card, .event-card-page").forEach(card => {
-                card.addEventListener("click", function() {
-                    const eventID = this.getAttribute("data-event-id");
-                    fetchEventDetails(eventID);
-                });
-            });
-
             // Set up click handlers for upcoming event cards
             document.querySelectorAll(".upcoming-event-card").forEach(card => {
                 card.addEventListener("click", function() {
@@ -815,9 +808,18 @@ while ($row = mysqli_fetch_assoc($result)) {
             // Set up click handlers for RSVP buttons on event cards
             document.querySelectorAll(".rsvp-button-events-page").forEach(button => {
                 button.addEventListener("click", function(e) {
-                    e.stopPropagation(); // Prevent card click if needed
+                    e.preventDefault();
+                    e.stopPropagation();
                     const eventID = this.getAttribute("data-event-id");
-                    fetchEventDetails(eventID);
+                    const userID = <?php echo $userID ? $userID : 'null'; ?>;
+
+                    if (!userID) {
+                        openPopupAuth(document.getElementById("loginPopup"), function() {
+                            fetchEventDetails(eventID);
+                        });
+                    } else {
+                        fetchEventDetails(eventID);
+                    }
                 });
             });
 
