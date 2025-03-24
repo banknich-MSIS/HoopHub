@@ -533,6 +533,7 @@ while ($row = mysqli_fetch_assoc($result)) {
             const alreadyReviewed = document.getElementById("alreadyReviewedPopup");
             const eventDetailsPopup = document.getElementById("eventDetailsPopup");
             const rsvpButton = document.getElementById("eventDetailsRsvpButton");
+            const deleteButton = document.getElementById("eventDetailsDeleteButton");
 
             // Track open popups
             let openPopups = [];
@@ -869,13 +870,14 @@ while ($row = mysqli_fetch_assoc($result)) {
                 };
 
                 // Show delete button if user is the creator
-                const deleteButton = document.getElementById("eventDetailsDeleteButton");
-                deleteButton.style.display = (<?php echo $userID; ?> === eventData.createdByUserID) ? "block" : "none";
-                deleteButton.onclick = function() {
-                    if (confirm("Are you sure you want to delete this event?")) {
-                        deleteEvent(eventData.eventID);
-                    }
-                };
+                if (deleteButton) {
+                    deleteButton.style.display = (<?php echo $userID; ?> === eventData.createdByUserID) ? "block" : "none";
+                    deleteButton.onclick = function() {
+                        if (confirm("Are you sure you want to delete this event?")) {
+                            deleteEvent(eventData.eventID);
+                        }
+                    };
+                }
 
                 // Use your existing openPopup function
                 openPopup(eventDetailsPopup);
@@ -925,15 +927,22 @@ while ($row = mysqli_fetch_assoc($result)) {
             // Function to fetch event details
             function fetchEventDetails(eventID) {
                 fetch(`getEventDetails.php?eventID=${eventID}`)
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.success) {
-                            openEventDetailsPopup(data.event);
-                        } else {
-                            alert("Error loading event details: " + data.message);
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
                         }
+                        return response.json();
                     })
-                    .catch(error => console.error("Error fetching event details:", error));
+                    .then(data => {
+                        if (!data || !data.success) {
+                            throw new Error(data?.message || "Invalid response from server");
+                        }
+                        openEventDetailsPopup(data.event);
+                    })
+                    .catch(error => {
+                        console.error("Error fetching event details:", error);
+                        alert("Failed to load event details. Please try again.");
+                    });
             }
 
             // Modified rsvpForEvent to use your handleFormSubmission
@@ -968,27 +977,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                     })
                     .catch((error) => console.error("Error:", error));
             }
-
-
-            function deleteEvent(eventID) {
-                if (confirm("Are you sure you want to delete this event?")) {
-                    fetch(`deleteEvent.php?eventID=${eventID}`, {
-                            method: "DELETE",
-                        })
-                        .then(response => response.json())
-                        .then(data => {
-                            if (data.success) {
-                                alert("Event deleted successfully.");
-                                closePopup(eventDetailsPopup);
-                                location.reload();
-                            } else {
-                                alert("Failed to delete event: " + data.message);
-                            }
-                        })
-                        .catch(error => console.error("Error deleting event:", error));
-                }
-            }
-
 
             // Initialize the map
             function initializeMap(eventID, latitude, longitude) {

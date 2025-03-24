@@ -1,47 +1,68 @@
 <?php
-session_start();
-require_once 'db_connect.php';
+header('Content-Type: application/json');
 
-$eventID = $_GET['eventID'] ?? null;
+try {
+    // Database connection
+    $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+    if (!$con) {
+        throw new Exception("Database connection failed: " . mysqli_connect_error());
+    }
 
-if (!$eventID) {
-    echo json_encode(['success' => false, 'message' => 'Event ID is required']);
-    exit;
+    // Get event ID
+    $eventID = $_GET['eventID'] ?? null;
+    if (!$eventID || !is_numeric($eventID)) {
+        throw new Exception("Invalid event ID");
+    }
+
+    // Prepare and execute query
+    $query = "
+        SELECT 
+            e.*, 
+            CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
+            a.latitude, 
+            a.longitude,
+            c.name AS courtName,
+            e.createdByUserID
+        FROM 
+            Event e
+        JOIN 
+            Location l ON e.locationID = l.locationID
+        JOIN 
+            Address a ON l.addressID = a.addressID
+        LEFT JOIN
+            Court c ON a.addressID = c.addressID
+        WHERE 
+            e.eventID = ?
+    ";
+
+    $stmt = $con->prepare($query);
+    if (!$stmt) {
+        throw new Exception("Prepare failed: " . $con->error);
+    }
+
+    $stmt->bind_param("i", $eventID);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    if ($result->num_rows === 0) {
+        throw new Exception("Event not found");
+    }
+
+    $event = $result->fetch_assoc();
+
+    // Return success response
+    echo json_encode([
+        'success' => true,
+        'event' => $event
+    ]);
+} catch (Exception $e) {
+    // Return error response
+    echo json_encode([
+        'success' => false,
+        'message' => $e->getMessage()
+    ]);
+} finally {
+    if (isset($con)) {
+        $con->close();
+    }
 }
-
-// Fetch event details
-$query = "
-    SELECT 
-        e.*, 
-        CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
-        a.latitude, 
-        a.longitude,
-        c.name AS courtName
-    FROM 
-        Event e
-    JOIN 
-        Location l ON e.locationID = l.locationID
-    JOIN 
-        Address a ON l.addressID = a.addressID
-    LEFT JOIN
-        Court c ON a.addressID = c.addressID
-    WHERE 
-        e.eventID = ?
-";
-
-$stmt = $con->prepare($query);
-$stmt->bind_param("i", $eventID);
-$stmt->execute();
-$result = $stmt->get_result();
-
-if ($result->num_rows === 0) {
-    echo json_encode(['success' => false, 'message' => 'Event not found']);
-    exit;
-}
-
-$event = $result->fetch_assoc();
-
-echo json_encode([
-    'success' => true,
-    'event' => $event
-]);
