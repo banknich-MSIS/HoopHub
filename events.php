@@ -1226,7 +1226,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                     navLinks.classList.add("active");
                     overlay.style.display = "block";
                     body.classList.add("nav-open");
-                    setOverlayTop(overlay, header);
                 }
 
                 function closeNav() {
@@ -1244,9 +1243,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                 document.addEventListener("click", (event) => {
                     if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) closeNav();
                 });
-
-                setOverlayTop(overlay, header);
-                window.addEventListener("resize", () => setOverlayTop(overlay, header));
             }
         });
     </script>
