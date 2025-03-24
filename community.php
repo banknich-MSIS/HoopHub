@@ -145,52 +145,51 @@ $userID = $_SESSION['userID'] ?? null;
 
 
         <!-- Event RSVP Popup -->
-<div id="eventRSVPPopup" class="popup">
-    <div class="popup-content">
-        <span class="close" onclick="closeEventRSVPPopup();">&times;</span>
-        <h2 class="popup-header">Event RSVP</h2>
-        <form id="eventRSVPForm">
-            <!-- Event Name -->
-            <label for="eventName" class="popup-label">Event Name:</label>
-            <input type="text" id="eventName" name="eventName" readonly class="popup-input">
+        <div id="eventRSVPPopup" class="popup">
+            <div class="popup-content">
+                <span class="close" onclick="closeEventRSVPPopup();">&times;</span>
+                <h2 class="popup-header">Event RSVP</h2>
+                <form id="eventRSVPForm" class="popup-form">
+                    <input type="hidden" id="eventID" name="eventID" value="">
+                    <!-- Event Name -->
+                    <label for="eventName" class="popup-label">Event Name:</label>
+                    <input type="text" id="eventName" name="eventName" readonly class="popup-input">
 
-            <!-- Event Date -->
-            <label for="eventDate" class="popup-label">Event Date:</label>
-            <input type="date" id="eventDate" name="eventDate" readonly class="popup-input">
+                    <!-- Event Date -->
+                    <label for="eventDate" class="popup-label">Event Date:</label>
+                    <input type="date" id="eventDate" name="eventDate" readonly class="popup-input">
 
-            <!-- Event Time -->
-            <label for="eventTime" class="popup-label">Event Time:</label>
-            <input type="time" id="eventTime" name="eventTime" readonly class="popup-input">
+                    <!-- Event Time -->
+                    <label for="eventTime" class="popup-label">Event Time:</label>
+                    <input type="time" id="eventTime" name="eventTime" readonly class="popup-input">
 
-            <!-- Event Type -->
-            <label for="eventType" class="popup-label">Event Type:</label>
-            <input type="text" id="eventType" name="eventType" readonly class="popup-input">
+                    <!-- Event Type -->
+                    <label for="eventType" class="popup-label">Event Type:</label>
+                    <input type="text" id="eventType" name="eventType" readonly class="popup-input">
 
-            <!-- Event Description -->
-            <label for="eventDescription" class="popup-label">Description:</label>
-            <textarea id="eventDescription" name="eventDescription" readonly class="popup-input" rows="4"></textarea>
+                    <!-- Event Description -->
+                    <label for="eventDescription" class="popup-label">Description:</label>
+                    <textarea id="eventDescription" name="eventDescription" readonly class="popup-input" rows="4"></textarea>
 
-            <!-- Max Participants -->
-            <label for="maxParticipants" class="popup-label">Max Participants:</label>
-            <input type="number" id="maxParticipants" name="maxParticipants" readonly class="popup-input">
+                    <!-- Max Participants -->
+                    <label for="maxParticipants" class="popup-label">Max Participants:</label>
+                    <input type="number" id="maxParticipants" name="maxParticipants" readonly class="popup-input">
 
-            <!-- Status -->
-            <label for="status" class="popup-label">Status:</label>
-            <input type="text" id="status" name="status" readonly class="popup-input">
+                    <!-- Status -->
+                    <label for="status" class="popup-label">Status:</label>
+                    <input type="text" id="status" name="status" readonly class="popup-input">
 
-            <!-- Registration Deadline -->
-            <label for="registrationDeadline" class="popup-label">Registration Deadline:</label>
-            <input type="datetime-local" id="registrationDeadline" name="registrationDeadline" readonly class="popup-input">
+                    <!-- Registration Deadline -->
+                    <label for="registrationDeadline" class="popup-label">Registration Deadline:</label>
+                    <input type="datetime-local" id="registrationDeadline" name="registrationDeadline" readonly class="popup-input">
 
-            <!-- Submit Button -->
-            <button type="submit" class="popup-button">RSVP</button>
-        </form>
-    </div>
-</div>
+                    <!-- Submit Button -->
+                    <button type="submit" class="popup-button">RSVP</button>
+                </form>
+            </div>
+        </div>
 
         <!-- ///////////////////////////////////////////////////////////////////////////////////// -->
-
-
 
 
         <!-- Events Near You Section -->
@@ -234,18 +233,18 @@ $userID = $_SESSION['userID'] ?? null;
                         <?php
                         // Get filters from the form submission
                         $eventType = filter_input(INPUT_GET, 'eventType', FILTER_SANITIZE_STRING);
-$zipCode = filter_input(INPUT_GET, 'zipCode', FILTER_SANITIZE_STRING);
+                        $zipCode = filter_input(INPUT_GET, 'zipCode', FILTER_SANITIZE_STRING);
 
-// Validate zip code format (5 digits)
-if ($zipCode && !preg_match('/^\d{5}$/', $zipCode)) {
-    die("Invalid zip code format.");
-}
+                        // Validate zip code format (5 digits)
+                        if ($zipCode && !preg_match('/^\d{5}$/', $zipCode)) {
+                            die("Invalid zip code format.");
+                        }
 
-// Validate event type (only allow specific values)
-$allowedEventTypes = ['Game', 'Practice', 'Tournament', ''];
-if (!in_array($eventType, $allowedEventTypes)) {
-    die("Invalid event type.");
-}
+                        // Validate event type (only allow specific values)
+                        $allowedEventTypes = ['Game', 'Practice', 'Tournament', ''];
+                        if (!in_array($eventType, $allowedEventTypes)) {
+                            die("Invalid event type.");
+                        }
 
                         // Fetch events for the calendar with filters
                         $calendarEventsQuery = "
@@ -408,10 +407,10 @@ if (!in_array($eventType, $allowedEventTypes)) {
     ORDER BY playerCount DESC
     LIMIT 4;
 ";
-$stmt = $con->prepare($courtsQuery);
-$stmt->execute();
-$courtsResult = $stmt->get_result();
-$courts = $courtsResult->fetch_all(MYSQLI_ASSOC);
+                $stmt = $con->prepare($courtsQuery);
+                $stmt->execute();
+                $courtsResult = $stmt->get_result();
+                $courts = $courtsResult->fetch_all(MYSQLI_ASSOC);
 
                 $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
@@ -435,16 +434,16 @@ $courts = $courtsResult->fetch_all(MYSQLI_ASSOC);
                     }
                 ?>
 
-                        <a href="courtDetails.php?courtID=<?php echo $courtID; ?>" class="court-card-link">
-                            <div class="court-card">
-                                <img src="<?php echo $courtImage; ?>" alt="Court Image" class="court-card-image">
-                                <div class="court-banner">
-                                    <h2><?php echo htmlspecialchars($court['name']); ?></h2>
-                                    <p><?php echo $fullAddress; ?></p>
-                                    <p><strong>Players:</strong> <?php echo $court['playerCount']; ?></p>
-                                </div>
+                    <a href="courtDetails.php?courtID=<?php echo $courtID; ?>" class="court-card-link">
+                        <div class="court-card">
+                            <img src="<?php echo $courtImage; ?>" alt="Court Image" class="court-card-image">
+                            <div class="court-banner">
+                                <h2><?php echo htmlspecialchars($court['name']); ?></h2>
+                                <p><?php echo $fullAddress; ?></p>
+                                <p><strong>Players:</strong> <?php echo $court['playerCount']; ?></p>
                             </div>
-                        </a>
+                        </div>
+                    </a>
                 <?php endforeach; ?>
             </div>
             <a href="courtSearch.php" class="see-more-button">See More Courts</a>
@@ -492,13 +491,13 @@ $courts = $courtsResult->fetch_all(MYSQLI_ASSOC);
     <div class="overlay" id="popup-overlay"></div>
 
     <script>
-document.addEventListener("DOMContentLoaded", function() {
+        document.addEventListener("DOMContentLoaded", function() {
             // Constants for DOM elements
             const popupOverlay = document.getElementById("popupOverlay");
             const loginPopup = document.getElementById("loginPopup");
             const signupPopup = document.getElementById("signupPopup");
             const eventRSVPPopup = document.getElementById("eventRSVPPopup");
-        const trainerRSVPButtons = document.querySelectorAll(".trainer-rsvp-button");
+            const trainerRSVPButtons = document.querySelectorAll(".trainer-rsvp-button");
 
 
             // Track open popups
@@ -594,51 +593,47 @@ document.addEventListener("DOMContentLoaded", function() {
 
             // Handle form submissions
             function handleFormSubmission(formId, url, successCallback) {
-                const form = document.getElementById(formId); // Get the form element by ID
+                const form = document.getElementById(formId);
                 if (!form) {
                     console.error(`Form with ID ${formId} not found!`);
                     return;
                 }
 
-                // Attach an event listener to the form's submit event
                 form.addEventListener("submit", function(event) {
-                    event.preventDefault(); // Prevent the default form submission behavior
+                    event.preventDefault();
 
-                    const formData = new FormData(form); // Collect form data
-
-                    // Log form data for debugging
-                    for (let [key, value] of formData.entries()) {
-                        console.log(key, value); // Debugging
+                    // Check if user is logged in (for forms that require authentication)
+                    const userID = <?php echo isset($_SESSION['user']['userID']) ? $_SESSION['user']['userID'] : 'null'; ?>;
+                    if (!userID) {
+                        openPopup(loginPopup);
+                        return;
                     }
 
-                    // Send the form data to the server using fetch
+                    // Create FormData and convert to JSON
+                    const formData = new FormData(form);
+                    const jsonData = {};
+                    formData.forEach((value, key) => jsonData[key] = value);
+
+                    // Add userID from session to the data
+                    jsonData.userID = userID;
+
                     fetch(url, {
                             method: "POST",
-                            body: formData,
+                            headers: {
+                                "Content-Type": "application/json",
+                            },
+                            body: JSON.stringify(jsonData)
                         })
-                        .then((response) => {
-                            console.log("Raw response:", response); // Debugging
+                        .then(response => {
                             if (!response.ok) {
                                 throw new Error("Network response was not ok");
                             }
-                            return response.text(); // Use .text() for debugging
+                            return response.json();
                         })
-                        .then((data) => {
-                            console.log("Response data:", data); // Debugging
-                            try {
-                                const jsonData = JSON.parse(data); // Parse the response as JSON
-                                if (jsonData.success) {
-                                    alert(jsonData.message);
-                                    if (successCallback) successCallback();
-                                } else {
-                                    alert(jsonData.message);
-                                }
-                            } catch (error) {
-                                console.error("Error parsing JSON:", error);
-                                alert("An unexpected error occurred. Please try again.");
-                            }
+                        .then(data => {
+                            if (successCallback) successCallback(data);
                         })
-                        .catch((error) => {
+                        .catch(error => {
                             console.error("Error:", error);
                             alert("An error occurred. Please try again.");
                         });
@@ -688,6 +683,98 @@ document.addEventListener("DOMContentLoaded", function() {
                 }
             });
 
+            document.addEventListener("click", function(event) {
+                if (event.target.classList.contains("carousel-rsvp-button")) {
+                    event.preventDefault();
+                    const eventID = event.target.getAttribute("data-event-id");
+                    fetchEventDetails(eventID);
+                }
+            });
+
+            function fetchEventDetails(eventID) {
+                fetch(`getEventDetails.php?eventID=${eventID}`)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Network response was not ok');
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (data.success) {
+                            const event = data.event;
+
+                            // Format the date and time for display
+                            const eventDate = new Date(event.eventDate);
+                            const formattedDate = eventDate.toISOString().split('T')[0];
+                            const eventTime = event.eventTime.substring(0, 5); // Get HH:MM format
+
+                            // Populate the popup form with event details
+                            document.getElementById("eventName").value = event.eventName;
+                            document.getElementById("eventDate").value = formattedDate;
+                            document.getElementById("eventID").value = eventID;
+                            document.getElementById("eventRSVPForm").setAttribute("data-event-id", eventID);
+                            document.getElementById("eventTime").value = eventTime;
+                            document.getElementById("eventType").value = event.eventType;
+                            document.getElementById("eventDescription").value = event.description || 'No description provided';
+                            document.getElementById("maxParticipants").value = event.maxParticipants || 'No limit';
+                            document.getElementById("status").value = event.status || 'Open';
+
+                            // Format registration deadline if it exists
+                            if (event.registrationDeadline) {
+                                const deadline = new Date(event.registrationDeadline);
+                                const formattedDeadline = deadline.toISOString().slice(0, 16); // YYYY-MM-DDTHH:MM
+                                document.getElementById("registrationDeadline").value = formattedDeadline;
+                            } else {
+                                document.getElementById("registrationDeadline").value = 'No deadline';
+                            }
+
+                            // Store the event ID in a hidden field or data attribute
+                            document.getElementById("eventRSVPForm").setAttribute("data-event-id", eventID);
+
+                            // Open the popup
+                            openPopupAuth(eventRSVPPopup);
+                        } else {
+                            throw new Error(data.message || 'Failed to fetch event details');
+                        }
+                    })
+                    .catch(error => {
+                        console.error("Error fetching event details:", error);
+                        alert("Error fetching event details: " + error.message);
+                    });
+            }
+
+            // Set up the form submission handler
+            handleFormSubmission("eventRSVPForm", "registerForEvent.php", function(response) {
+                if (response.success) {
+                    alert("You have successfully RSVP'd for this event!");
+                    closePopup(eventRSVPPopup);
+
+                    // Optional: Update the UI to reflect the RSVP
+                    const eventID = document.getElementById("eventRSVPForm").getAttribute("data-event-id");
+                    const rsvpButtons = document.querySelectorAll(`[data-event-id="${eventID}"]`);
+                    rsvpButtons.forEach(button => {
+                        button.textContent = "Registered";
+                        button.disabled = true;
+                    });
+                } else {
+                    alert("Error: " + response.message);
+                }
+            });
+
+            // When populating the form, set the hidden eventID field
+            function fetchEventDetails(eventID) {
+                fetch(`getEventDetails.php?eventID=${eventID}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            // Populate form fields as before...
+                            document.getElementById("eventID").value = eventID;
+                            document.getElementById("eventRSVPForm").setAttribute("data-event-id", eventID);
+                            openPopupAuth(eventRSVPPopup);
+                        }
+                    });
+            }
+
 
             // Event delegation for popup close buttons
             document.addEventListener("click", function(event) {
@@ -704,7 +791,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 return urlParams.get('courtID'); // Returns the courtID as a string (or null if not found)
             }
 
-            document.getElementById("carouselRSVP")?.addEventListener("click", function(){
+            document.getElementById("carouselRSVP")?.addEventListener("click", function() {
                 openPopupAuth(eventRSVPPopup);
             });
 
@@ -716,44 +803,19 @@ document.addEventListener("DOMContentLoaded", function() {
                 openPopup(loginPopup); // Opens the login popup
             });
 
-            });
-
-        /*  /////////////////////////    Handle RSVP carousel   ///////////////////   */
-
-    // Add event listeners to each button
-    document.addEventListener("click", function(event) {
-    if (event.target.classList.contains("trainer-rsvp-button")) {
-        event.preventDefault();
-        requireLogin(function() {
-            const trainerID = event.target.getAttribute("data-trainer-id");
-            console.log("Trainer ID:", trainerID);
-            alert("You are now contacting the trainer!");
-        });
-    }
-});
-
-        const carouselRSVPButtons = document.querySelectorAll(".carousel-rsvp-button");
-
-        carouselRSVPButtons.forEach((button) => {
-            button.addEventListener("click", function() {
-                const eventID = this.getAttribute("data-event-id"); // Get the event ID from the button
-                const userID = <?php echo isset($_SESSION['user']['userID']) ? $_SESSION['user']['userID'] : 'null'; ?>; // Get the user ID from PHP session
-
-                console.log("RSVP Button Clicked - Event ID:", eventID, "User ID:", userID); // Debugging
-
-openPopupAuth(eventRSVPPopup);
-
-                // Check if the user is logged in
-                if (!userID) {
-                    console.log("User not logged in. Opening login popup..."); // Debugging
-                    openLoginPopup(); // Open the login popup
-                } else {
-                    console.log("User logged in. Proceeding with RSVP..."); // Debugging
-                    rsvpForEvent(eventID, userID); // Call the RSVP function
-                }
-            });
         });
 
+        // Add event listeners to each button
+        document.addEventListener("click", function(event) {
+            if (event.target.classList.contains("trainer-rsvp-button")) {
+                event.preventDefault();
+                requireLogin(function() {
+                    const trainerID = event.target.getAttribute("data-trainer-id");
+                    console.log("Trainer ID:", trainerID);
+                    alert("You are now contacting the trainer!");
+                });
+            }
+        });
 
         // Function to handle RSVP for an event
         function rsvpForEvent(eventID) {
