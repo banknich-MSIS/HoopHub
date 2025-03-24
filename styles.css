@@ -1040,12 +1040,6 @@ input#searchInput::placeholder {
 
 /*////////////////////////////////// USER SEARCH PAGE /////////////////////////////////////////*/
 
-.results-container {
-  position: relative;
-  min-height: 300px; /* Ensure space for absolute positioned button */
-  padding-bottom: 100px; /* Space for button above footer */
-}
-
 /* Load More button wrapper */
 .load-more-wrapper {
   position: absolute;
