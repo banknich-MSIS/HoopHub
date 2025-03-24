@@ -454,7 +454,7 @@ $userID = $_SESSION['userID'] ?? null;
         </div>
     </footer>
 
-    <div class="overlay" id="popup-overlay"></div>
+    <div class="overlay" id="popupOverlay"></div>
 
     <script>
         document.addEventListener("DOMContentLoaded", function() {
