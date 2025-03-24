@@ -748,7 +748,7 @@ while ($row = mysqli_fetch_assoc($result)) {
             }
 
             function setOverlayTop(overlay, header) {
-                overlay.style.top = `${header.offsetHeight}px`;
+                popupOverlay.style.top = `${header.offsetHeight}px`;
             }
 
             // ==================== Right Column Height Adjustment ====================
@@ -782,15 +782,15 @@ while ($row = mysqli_fetch_assoc($result)) {
             window.closePopup = function(eventID) {
                 const popup = document.getElementById(`eventPopup-${eventID}`);
                 popup.style.display = "none";
-                overlay.style.display = "none";
+                popupOverlay.style.display = "none";
             };
 
             // Close the popup when clicking outside of it
-            overlay.addEventListener("click", function() {
+            popupOverlay.addEventListener("click", function() {
                 document.querySelectorAll(".popup").forEach(popup => {
                     popup.style.display = "none";
                 });
-                overlay.style.display = "none";
+                popupOverlay.style.display = "none";
             });
 
             // Handle delete event button
