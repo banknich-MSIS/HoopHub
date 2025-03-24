@@ -1040,32 +1040,29 @@ input#searchInput::placeholder {
 
 /*////////////////////////////////// USER SEARCH PAGE /////////////////////////////////////////*/
 
+button#load-more-button {
+  padding: 10px;
+  color: var(--text-light);
+  background: var(--accent-color);
+  transition: var(--background-color) 0.3s ease;
+  border: none;
+  border-radius: 6px;
+  font-size: x-large;
+}
+
+button#load-more-button:hover {
+  background: #902a05;
+}
+
 /* Load More button wrapper */
 .load-more-wrapper {
   position: absolute;
   bottom: 0;
   width: 100%;
   text-align: center;
-  padding: 20px 0;
+  padding: 20px 30px;
 }
 
-/* Button styles (modified from yours) */
-button#load-more-button {
-  padding: 10px 20px;
-  font-size: x-large;
-  background-color: var(--accent-color);
-  color: var(--text-light);
-  border-radius: 6px;
-  border: 1px solid var(--accent-color);
-  transition: background-color 0.3s ease-in-out;
-  position: relative; /* Changed from absolute */
-  display: inline-block; /* Allows centering */
-}
-
-button#load-more-button:hover {
-  background-color: var(--secondary-color);
-  border-color: var(--secondary-color);
-}
 section.user-results-display {
   display: grid;
   grid-template-columns: 1fr 1fr;
