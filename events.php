@@ -795,56 +795,6 @@ while ($row = mysqli_fetch_assoc($result)) {
             }
 
 
-            // ==================== RSVP Button Functionality ====================
-            const rsvpButtons = document.querySelectorAll(".rsvp-button-events-page");
-            console.log("RSVP Buttons:", rsvpButtons); // Debugging
-
-            rsvpButtons.forEach((button) => {
-                button.addEventListener("click", function() {
-                    const eventID = this.getAttribute("data-event-id");
-                    const userID = <?php echo $userID ? $userID : 'null'; ?>;
-                    console.log("RSVP Button Clicked - Event ID:", eventID, "User ID:", userID); // Debugging
-
-                    // Check if the user is logged in
-                    if (!userID) {
-                        console.log("User not logged in. Opening login popup..."); // Debugging
-                        requireLogin(() => {
-                            console.log("User logged in. Retrying RSVP..."); // Debugging
-                            rsvpForEvent(eventID);
-                        });
-                    } else {
-                        console.log("User logged in. Proceeding with RSVP..."); // Debugging
-                        rsvpForEvent(eventID);
-                    }
-                });
-            });
-
-            // Function to handle RSVP for an event
-            function rsvpForEvent(eventID) {
-                const userID = <?php echo $userID ? $userID : 'null'; ?>;
-
-                fetch("registerForEvent.php", {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json",
-                        },
-                        body: JSON.stringify({
-                            eventID,
-                            userID,
-                        }),
-                    })
-                    .then((response) => response.json())
-                    .then((data) => {
-                        if (data.success) {
-                            alert("You have successfully RSVP'd for this event!");
-                            location.reload();
-                        } else {
-                            alert("Error: " + data.message);
-                        }
-                    })
-                    .catch((error) => console.error("Error:", error));
-            }
-
             document.addEventListener("DOMContentLoaded", function() {
                 const eventCards = document.querySelectorAll(".upcoming-event-card");
                 const overlay = document.getElementById("overlay");
