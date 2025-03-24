@@ -219,7 +219,7 @@ while ($row = mysqli_fetch_assoc($result)) {
     <!-- Popup for Event Creation -->
     <div id="event-popup" class="popup">
         <div class="popup-content">
-            <span class="close-popup">&times;</span>
+            <span class="close">&times;</span>
             <h2>Create Event</h2>
             <form id="event-form" action="addEvent.php" method="POST">
                 <div class="left-column">
@@ -388,7 +388,7 @@ while ($row = mysqli_fetch_assoc($result)) {
 
                 <!-- Your Upcoming Events Section -->
                 <div class="upcoming-events-section">
-                    <button class="create-event-button" id="add-event-button">Create Event</button>
+                    <button class="create-event-button" id="addEventButton">Create Event</button>
                     <h2>Your Upcoming Events</h2>
                     <?php if ($userID): ?>
                         <?php if (!empty($upcomingEvents)): ?>
@@ -534,6 +534,7 @@ while ($row = mysqli_fetch_assoc($result)) {
             const eventDetailsPopup = document.getElementById("eventDetailsPopup");
             const rsvpButton = document.getElementById("eventDetailsRsvpButton");
             const deleteButton = document.getElementById("eventDetailsDeleteButton");
+            const createEvent = document.getElementById("event-popup");
 
             // Track open popups
             let openPopups = [];
@@ -749,6 +750,10 @@ while ($row = mysqli_fetch_assoc($result)) {
 
             document.getElementById("loginButton")?.addEventListener("click", function() {
                 openPopup(loginPopup); // Opens the login popup
+            });
+
+            document.getElementById("addEventButton")?.addEventListener("click", function() {
+                openPopup(createEvent);
             });
 
             /* ///////////////////////////////////////////////////////// */
@@ -1054,7 +1059,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                 calendar.render();
             }
 
-            // ==================== Load More Events ====================
             // ==================== Load More Events ====================
             const loadMoreButton = document.getElementById("load-more-button");
             if (loadMoreButton) {
