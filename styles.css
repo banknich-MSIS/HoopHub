@@ -1040,7 +1040,7 @@ input#searchInput::placeholder {
 
 /*////////////////////////////////// USER SEARCH PAGE /////////////////////////////////////////*/
 
-.load-more-button {
+button#load-more-button {
   position: absolute;
   bottom: 50px;
   right: 50px;
@@ -1053,7 +1053,7 @@ input#searchInput::placeholder {
   transition: background-color 0.3s ease-in-out;
 }
 
-.load-more-button:hover {
+button#load-more-button:hover {
   background-color: var(--secondary-color);
   border: var(--secondary-color);
 }
