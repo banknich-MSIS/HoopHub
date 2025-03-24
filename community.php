@@ -649,11 +649,45 @@ $userID = $_SESSION['userID'] ?? null;
                 }
             });
 
-            document.addEventListener("click", function(event) {
-                if (event.target.classList.contains("carousel-rsvp-button")) {
-                    event.preventDefault();
-                    const eventID = event.target.getAttribute("data-event-id");
+            document.addEventListener("click", function(e) {
+                if (e.target.classList.contains("carousel-rsvp-button")) {
+                    const eventID = e.target.getAttribute("data-event-id");
                     fetchEventDetails(eventID);
+                }
+
+                if (e.target.id === "confirmRSVP") {
+                    const eventID = e.target.getAttribute("data-event-id");
+                    const userID = <?php echo isset($_SESSION['user']['userID']) ? $_SESSION['user']['userID'] : 'null'; ?>;
+
+                    if (!userID) {
+                        openPopup(loginPopup);
+                        return;
+                    }
+
+                    fetch("registerForEvent.php", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify({
+                                eventID,
+                                userID
+                            })
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                alert(data.message);
+                                closePopup(eventRSVPPopup);
+                                // Update UI
+                                document.querySelectorAll(`[data-event-id="${eventID}"]`).forEach(btn => {
+                                    btn.textContent = "Registered";
+                                    btn.disabled = true;
+                                });
+                            } else {
+                                alert(data.message);
+                            }
+                        });
                 }
             });
 
@@ -699,65 +733,6 @@ $userID = $_SESSION['userID'] ?? null;
                         alert("Error loading event details: " + error.message);
                     });
             }
-
-            // Set up the form submission handler
-            handleFormSubmission("eventRSVPForm", "registerForEvent.php", function(response) {
-                if (response.success) {
-                    alert("You have successfully RSVP'd for this event!");
-                    closePopup(eventRSVPPopup);
-
-                    // Optional: Update the UI to reflect the RSVP
-                    const eventID = document.getElementById("eventRSVPForm").getAttribute("data-event-id");
-                    const rsvpButtons = document.querySelectorAll(`[data-event-id="${eventID}"]`);
-                    rsvpButtons.forEach(button => {
-                        button.textContent = "Registered";
-                        button.disabled = true;
-                    });
-                } else {
-                    alert("Error: " + response.message);
-                }
-            });
-
-            document.getElementById("confirmRSVP").addEventListener("click", function() {
-                const eventID = this.getAttribute("data-event-id");
-                const userID = <?php echo isset($_SESSION['user']['userID']) ? $_SESSION['user']['userID'] : 'null'; ?>;
-
-                if (!userID) {
-                    openPopup(loginPopup);
-                    return;
-                }
-
-                fetch("registerForEvent.php", {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json",
-                        },
-                        body: JSON.stringify({
-                            eventID: eventID,
-                            userID: userID
-                        }),
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.success) {
-                            alert(data.message);
-                            closePopup(eventRSVPPopup);
-
-                            // Update any RSVP buttons on the page
-                            const rsvpButtons = document.querySelectorAll(`[data-event-id="${eventID}"]`);
-                            rsvpButtons.forEach(button => {
-                                button.textContent = "Registered";
-                                button.disabled = true;
-                            });
-                        } else {
-                            alert(data.message);
-                        }
-                    })
-                    .catch(error => {
-                        console.error("Error:", error);
-                        alert("An error occurred. Please try again.");
-                    });
-            });
 
             // When populating the form, set the hidden eventID field
             function fetchEventDetails(eventID) {
