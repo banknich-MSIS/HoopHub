@@ -753,6 +753,12 @@ while ($row = mysqli_fetch_assoc($result)) {
 
             /* ///////////////////////////////////////////////////////// */
 
+            // ==================== General Utility Functions ====================
+            function setElementHeight(element, height) {
+                element.style.height = `${height}px`;
+                console.log(`${element.className} height set to: ${height}px`);
+            }
+
             // ==================== Right Column Height Adjustment ====================
             const rightColumn = document.querySelector(".right-column-events");
             if (rightColumn) {
