@@ -80,8 +80,3 @@ foreach ($courts as $court):
         </div>
     </a>
 <?php endforeach; ?>
-
-<!-- Load More Button -->
-<?php if (count($courts) >= $limit): ?>
-    <button id="load-more-button" data-page="<?php echo $page + 1; ?>">Load More</button>
-<?php endif; ?>
