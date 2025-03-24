@@ -1915,13 +1915,12 @@ main.events-main-content {
   color: var(--text-light) !important;
   border: 2px solid var(--accent-color) !important;
   border-radius: 8px;
-  transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out !important;
+  transition: background-color 0.3s ease-in-out;
 }
 
 .create-event-button:hover {
-  background-color: var(--secondary-color);
+  background-color: #902a05;
   color: var(--text-primary);
-  transform: scale(1.1);
   border: 2px solid var(--accent-color);
 }
 

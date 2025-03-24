@@ -3,7 +3,11 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-session_start();
+session_start([
+    'cookie_secure' => true, // Only send cookies over HTTPS
+    'cookie_httponly' => true, // Prevent JavaScript access to cookies
+    'use_strict_mode' => true // Prevent session fixation attacks
+]);
 error_log("User ID in session: " . ($_SESSION['user']['userID'] ?? 'Not set'));
 
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
@@ -15,21 +19,6 @@ $eventType = htmlspecialchars($_GET['eventType'] ?? '');
 $zipCode = htmlspecialchars($_GET['zipCode'] ?? '');
 $userID = $_SESSION['userID'] ?? null;
 
-
-
-$isCheckedIn = false;
-if (isset($_SESSION['user']['userID'])) { // Check for nested userID
-    $userID = $_SESSION['user']['userID']; // Access nested userID
-    $userTypeID = isset($_SESSION['user']['userTypeID']) ? $_SESSION['user']['userTypeID'] : null;
-    $checkQuery = "SELECT * FROM ActivePlayers WHERE userID = ? AND courtID = ?";
-    $stmt = $con->prepare($checkQuery);
-    $stmt->bind_param("ii", $userID, $courtID);
-    $stmt->execute();
-    $checkResult = $stmt->get_result();
-    if ($checkResult->num_rows > 0) {
-        $isCheckedIn = true;
-    }
-}
 ?>
 
 <!DOCTYPE html>
@@ -154,6 +143,51 @@ if (isset($_SESSION['user']['userID'])) { // Check for nested userID
             </div>
         </div>
 
+
+        <!-- Event RSVP Popup -->
+<div id="eventRSVPPopup" class="popup">
+    <div class="popup-content">
+        <span class="close" onclick="closeEventRSVPPopup();">&times;</span>
+        <h2 class="popup-header">Event RSVP</h2>
+        <form id="eventRSVPForm">
+            <!-- Event Name -->
+            <label for="eventName" class="popup-label">Event Name:</label>
+            <input type="text" id="eventName" name="eventName" readonly class="popup-input">
+
+            <!-- Event Date -->
+            <label for="eventDate" class="popup-label">Event Date:</label>
+            <input type="date" id="eventDate" name="eventDate" readonly class="popup-input">
+
+            <!-- Event Time -->
+            <label for="eventTime" class="popup-label">Event Time:</label>
+            <input type="time" id="eventTime" name="eventTime" readonly class="popup-input">
+
+            <!-- Event Type -->
+            <label for="eventType" class="popup-label">Event Type:</label>
+            <input type="text" id="eventType" name="eventType" readonly class="popup-input">
+
+            <!-- Event Description -->
+            <label for="eventDescription" class="popup-label">Description:</label>
+            <textarea id="eventDescription" name="eventDescription" readonly class="popup-input" rows="4"></textarea>
+
+            <!-- Max Participants -->
+            <label for="maxParticipants" class="popup-label">Max Participants:</label>
+            <input type="number" id="maxParticipants" name="maxParticipants" readonly class="popup-input">
+
+            <!-- Status -->
+            <label for="status" class="popup-label">Status:</label>
+            <input type="text" id="status" name="status" readonly class="popup-input">
+
+            <!-- Registration Deadline -->
+            <label for="registrationDeadline" class="popup-label">Registration Deadline:</label>
+            <input type="datetime-local" id="registrationDeadline" name="registrationDeadline" readonly class="popup-input">
+
+            <!-- Submit Button -->
+            <button type="submit" class="popup-button">RSVP</button>
+        </form>
+    </div>
+</div>
+
         <!-- ///////////////////////////////////////////////////////////////////////////////////// -->
 
 
@@ -199,8 +233,19 @@ if (isset($_SESSION['user']['userID'])) { // Check for nested userID
                     <div class="events-carousel">
                         <?php
                         // Get filters from the form submission
-                        $eventType = $_GET['eventType'] ?? '';
-                        $zipCode = $_GET['zipCode'] ?? '';
+                        $eventType = filter_input(INPUT_GET, 'eventType', FILTER_SANITIZE_STRING);
+$zipCode = filter_input(INPUT_GET, 'zipCode', FILTER_SANITIZE_STRING);
+
+// Validate zip code format (5 digits)
+if ($zipCode && !preg_match('/^\d{5}$/', $zipCode)) {
+    die("Invalid zip code format.");
+}
+
+// Validate event type (only allow specific values)
+$allowedEventTypes = ['Game', 'Practice', 'Tournament', ''];
+if (!in_array($eventType, $allowedEventTypes)) {
+    die("Invalid event type.");
+}
 
                         // Fetch events for the calendar with filters
                         $calendarEventsQuery = "
@@ -285,7 +330,7 @@ if (isset($_SESSION['user']['userID'])) { // Check for nested userID
                                     <p><?php echo htmlspecialchars("$eventDate at $eventTime"); ?></p>
                                     <p><?php echo htmlspecialchars($event['courtName']); ?></p>
                                     <p><?php echo htmlspecialchars($event['fullAddress']); ?></p>
-                                    <button class="carousel-rsvp-button" data-event-id="<?php echo $event['eventID']; ?>">RSVP</button>
+                                    <button id="carouselRSVP" class="carousel-rsvp-button" data-event-id="<?php echo $event['eventID']; ?>">RSVP</button>
                                 </div>
                             </div>
                         <?php endforeach; ?>
@@ -334,7 +379,7 @@ if (isset($_SESSION['user']['userID'])) { // Check for nested userID
                                 <h3><?php echo htmlspecialchars($trainer['specialty']); ?></h3>
                                 <h3><?php echo htmlspecialchars($trainer['experienceYears'] . ' years experience'); ?></h3>
                             </div>
-                            <button class="trainer-rsvp-button" data-trainer-id="<?php echo $trainer['userID']; ?>" <?php echo !$userID ? 'disabled' : ''; ?>>
+                            <button id="trainerRSVP" class="trainer-rsvp-button" data-trainer-id="<?php echo $trainer['userID']; ?>" <?php echo !$userID ? 'disabled' : ''; ?>>
                                 <?php echo $userID ? 'Contact' : 'Log In to Contact'; ?>
                             </button>
                         </div>
@@ -351,19 +396,22 @@ if (isset($_SESSION['user']['userID'])) { // Check for nested userID
             <h1>Busy Courts Near You</h1>
             <div class="courts-grid">
                 <?php
+
                 // Fetch the top 4 courts with the most players
                 $courtsQuery = "
-                SELECT c.courtID, c.name, c.profilePicture, a.street, a.city, a.state, a.zip, 
-                    COUNT(ap.userID) AS playerCount
-                FROM Court c
-                JOIN Address a ON c.addressID = a.addressID
-                LEFT JOIN ActivePlayers ap ON c.courtID = ap.courtID
-                GROUP BY c.courtID, c.profilePicture
-                ORDER BY playerCount DESC
-                LIMIT 4;
-            ";
-                $courtsResult = mysqli_query($con, $courtsQuery);
-                $courts = mysqli_fetch_all($courtsResult, MYSQLI_ASSOC);
+    SELECT c.courtID, c.name, c.profilePicture, a.street, a.city, a.state, a.zip, 
+        COUNT(ap.userID) AS playerCount
+    FROM Court c
+    JOIN Address a ON c.addressID = a.addressID
+    LEFT JOIN ActivePlayers ap ON c.courtID = ap.courtID
+    GROUP BY c.courtID, c.profilePicture
+    ORDER BY playerCount DESC
+    LIMIT 4;
+";
+$stmt = $con->prepare($courtsQuery);
+$stmt->execute();
+$courtsResult = $stmt->get_result();
+$courts = $courtsResult->fetch_all(MYSQLI_ASSOC);
 
                 $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
@@ -386,22 +434,17 @@ if (isset($_SESSION['user']['userID'])) { // Check for nested userID
                         }
                     }
                 ?>
-                    <div class="court-card">
-                        <img src="<?php echo $courtImage; ?>" alt="Court Image" class="court-card-image">
-                        <div class="court-banner">
-                            <h2><?php echo htmlspecialchars($court['name']); ?></h2>
-                            <p><?php echo $fullAddress; ?></p>
-                            <p><strong>Players:</strong> <?php echo $court['playerCount']; ?></p>
-                            <?php if (isset($_SESSION['userID'])): ?>
-                                <form id="checkInForm" action="activePlayer.php" method="POST">
-                                    <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
-                                    <button type="submit" name="action" value="<?php echo $isCheckedIn ? 'checkout' : 'checkin'; ?>" class="check-btn">
-                                        <?php echo $isCheckedIn ? 'Check Out' : 'Check In'; ?>
-                                    </button>
-                                </form>
-                            <?php endif; ?>
-                        </div>
-                    </div>
+
+                        <a href="courtDetails.php?courtID=<?php echo $courtID; ?>" class="court-card-link">
+                            <div class="court-card">
+                                <img src="<?php echo $courtImage; ?>" alt="Court Image" class="court-card-image">
+                                <div class="court-banner">
+                                    <h2><?php echo htmlspecialchars($court['name']); ?></h2>
+                                    <p><?php echo $fullAddress; ?></p>
+                                    <p><strong>Players:</strong> <?php echo $court['playerCount']; ?></p>
+                                </div>
+                            </div>
+                        </a>
                 <?php endforeach; ?>
             </div>
             <a href="courtSearch.php" class="see-more-button">See More Courts</a>
@@ -449,142 +492,245 @@ if (isset($_SESSION['user']['userID'])) { // Check for nested userID
     <div class="overlay" id="popup-overlay"></div>
 
     <script>
-        /* ////////////////////////////// OVERLAY CODE, LOGIN ADN SIGN UP POPUP CODE, ///////////////////////////////// */
-
-        // Function to show the overlay
-        function overlayLoginSignupVisible() {
-            const popupOverlay = document.getElementById("popup-overlay");
-            const body = document.body;
-            popupOverlay.style.display = "block"; // Show overlay
-            body.classList.add("nav-open"); // Prevent scrolling
-        }
-
-        // Function to hide the overlay
-        function overlayLoginSignupHidden() {
-            const popupOverlay = document.getElementById("popup-overlay");
-            const body = document.body;
-            popupOverlay.style.display = "none"; // Hide overlay
-            body.classList.remove("nav-open"); // Allow scrolling
-        }
-
-        // Function to open the login popup
-        function openLoginPopup() {
-            document.getElementById("loginPopup").style.display = "block";
-            document.getElementById("signupPopup").style.display = "none"; // Hide signup popup
-            overlayLoginSignupVisible(); // Show overlay
-        }
-
-        // Function to close the login popup
-        function closeLoginPopup() {
-            document.getElementById("loginPopup").style.display = "none";
-            overlayLoginSignupHidden(); // Hide overlay
-        }
-
-        // Function to open the signup popup
-        function openSignupPopup() {
-            document.getElementById("signupPopup").style.display = "block";
-            document.getElementById("loginPopup").style.display = "none"; // Hide login popup
-            overlayLoginSignupVisible(); // Keep overlay visible
-        }
-
-        // Function to close the signup popup
-        function closeSignupPopup() {
-            document.getElementById("signupPopup").style.display = "none";
-            overlayLoginSignupHidden(); // Hide overlay
-        }
-
-        // Add event listener to the overlay to close popups when clicking outside
-        document.addEventListener("DOMContentLoaded", function() {
-            const popupOverlay = document.getElementById("popup-overlay");
+document.addEventListener("DOMContentLoaded", function() {
+            // Constants for DOM elements
+            const popupOverlay = document.getElementById("popupOverlay");
             const loginPopup = document.getElementById("loginPopup");
             const signupPopup = document.getElementById("signupPopup");
+            const eventRSVPPopup = document.getElementById("eventRSVPPopup");
+        const trainerRSVPButtons = document.querySelectorAll(".trainer-rsvp-button");
 
-            // Close login popup when clicking outside
-            popupOverlay.addEventListener("click", function(event) {
-                if (!loginPopup.contains(event.target) && !signupPopup.contains(event.target)) {
-                    closeLoginPopup();
-                    closeSignupPopup();
+
+            // Track open popups
+            let openPopups = [];
+
+            // Function to toggle overlay visibility
+            function toggleOverlay() {
+                if (!popupOverlay) {
+                    console.error("Overlay element not found!");
+                    return;
+                }
+
+                // Show or hide the overlay based on the number of open popups
+                popupOverlay.style.display = openPopups.length > 0 ? "block" : "none";
+                document.body.classList.toggle("nav-open", openPopups.length > 0);
+
+                // Add event listener to close popups when the overlay is clicked
+                popupOverlay.addEventListener("click", function(event) {
+                    // Ensure the click is on the overlay itself, not its children
+                    if (event.target === popupOverlay) {
+                        // Close all open popups
+                        openPopups.forEach(popup => {
+                            popup.style.display = "none";
+                        });
+
+                        // Clear the list of open popups
+                        openPopups = [];
+
+                        // Hide the overlay
+                        toggleOverlay();
+                    }
+                });
+            }
+
+            // Function to open a specific popup (general use)
+            function openPopup(popupElement) {
+                if (!popupElement) {
+                    console.error("Popup element not found!");
+                    return;
+                }
+
+                // Close all other popups
+                openPopups.forEach(popup => {
+                    if (popup !== popupElement) {
+                        popup.style.display = "none";
+                    }
+                });
+
+                // Open the requested popup
+                popupElement.style.display = "block";
+                openPopups = [popupElement]; // Reset the list of open popups
+                toggleOverlay();
+            }
+
+            // Function to open a specific popup (requires login)
+            function openPopupAuth(popupElement, courtID = null) {
+                requireLogin(function() {
+                    if (courtID) {
+                        console.log("Court ID:", courtID); // Log the courtID for debugging
+                        // Set the courtID in the hidden input field (if applicable)
+                        const courtIDInput = popupElement.querySelector("#courtID");
+                        if (courtIDInput) {
+                            courtIDInput.value = courtID;
+                            console.log("Hidden input value set to:", courtIDInput.value); // Debugging
+                        } else {
+                            console.error("Hidden input for courtID not found!"); // Debugging
+                        }
+                    }
+                    openPopup(popupElement);
+                });
+            }
+
+            // Function to close a specific popup
+            function closePopup(popupElement) {
+                if (!popupElement) {
+                    console.error("Popup element not found!");
+                    return;
+                }
+                popupElement.style.display = "none";
+                openPopups = openPopups.filter(popup => popup !== popupElement);
+                toggleOverlay();
+            }
+
+            // Check if the user is logged in
+            function requireLogin(callback) {
+                const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
+                if (isLoggedIn) {
+                    callback();
+                } else {
+                    openPopup(loginPopup); // Open login popup if not logged in
+                }
+            }
+
+            // Handle form submissions
+            function handleFormSubmission(formId, url, successCallback) {
+                const form = document.getElementById(formId); // Get the form element by ID
+                if (!form) {
+                    console.error(`Form with ID ${formId} not found!`);
+                    return;
+                }
+
+                // Attach an event listener to the form's submit event
+                form.addEventListener("submit", function(event) {
+                    event.preventDefault(); // Prevent the default form submission behavior
+
+                    const formData = new FormData(form); // Collect form data
+
+                    // Log form data for debugging
+                    for (let [key, value] of formData.entries()) {
+                        console.log(key, value); // Debugging
+                    }
+
+                    // Send the form data to the server using fetch
+                    fetch(url, {
+                            method: "POST",
+                            body: formData,
+                        })
+                        .then((response) => {
+                            console.log("Raw response:", response); // Debugging
+                            if (!response.ok) {
+                                throw new Error("Network response was not ok");
+                            }
+                            return response.text(); // Use .text() for debugging
+                        })
+                        .then((data) => {
+                            console.log("Response data:", data); // Debugging
+                            try {
+                                const jsonData = JSON.parse(data); // Parse the response as JSON
+                                if (jsonData.success) {
+                                    alert(jsonData.message);
+                                    if (successCallback) successCallback();
+                                } else {
+                                    alert(jsonData.message);
+                                }
+                            } catch (error) {
+                                console.error("Error parsing JSON:", error);
+                                alert("An unexpected error occurred. Please try again.");
+                            }
+                        })
+                        .catch((error) => {
+                            console.error("Error:", error);
+                            alert("An error occurred. Please try again.");
+                        });
+                });
+            }
+
+            // Handle login form submission
+            handleFormSubmission("loginForm", "login.php", function() {
+                closePopup(loginPopup);
+                toggleOverlay();
+                location.reload();
+            });
+
+            // Handle signup form submission
+            handleFormSubmission("signupForm", "signUp.php", function() {
+                closePopup(signupPopup);
+                toggleOverlay();
+                openPopup(loginPopup);
+            });
+
+            // event delegation for check in check out
+            document.addEventListener("click", function(event) {
+                // Check if the clicked element is a check-in/check-out button
+                if (event.target.classList.contains("check-btn") && event.target.getAttribute("data-action")) {
+                    event.preventDefault(); // Prevent default behavior
+                    const button = event.target; // Get the clicked button
+                    const courtID = button.getAttribute("data-court-id"); // Get courtID from data attribute
+                    const action = button.getAttribute("data-action"); // Get action (checkin/checkout)
+
+                    // Ensure the user is logged in before proceeding
+                    requireLogin(function() {
+                        submitCheckInOut(courtID, action); // Call the check-in/check-out function
+                    });
                 }
             });
-        });
 
-        // Update the "Sign Up" button in the login popup
-        document.querySelector("#loginPopup .signup-prompt button").addEventListener("click", function() {
-            openSignupPopup(); // Open signup popup and keep overlay visible
-        });
+            // event delgation for viewing players
+            document.addEventListener("click", function(event) {
+                // Check if the clicked element is a view players button
+                if (event.target.classList.contains("view-players-btn")) {
+                    event.preventDefault(); // Prevent default behavior
+                    const courtID = event.target.getAttribute("data-court-id"); // Get courtID from data attribute
 
-        /* ////////////////////////////// PROCESSING CODE FOR FORMS, LOGIN REQUIRED,  ///////////////////////////////// */
+                    // Fetch players and open the popup
+                    fetchPlayers(courtID);
+                    openPopup(document.getElementById(`playerPopup-${courtID}`));
+                }
+            });
 
-        // Login Form Submission
-        document.getElementById("loginForm").addEventListener("submit", function(event) {
-            event.preventDefault();
 
-            let formData = new FormData(this);
-
-            fetch("login.php", {
-                    method: "POST",
-                    body: formData
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        alert(data.message)
-                        setTimeout(() => {
-                            closeLoginPopup();
-                            overlayLoginSignupHidden();
-                            location.reload();
-                        }, 1000);
-                    } else {
-                        alert(data.message)
+            // Event delegation for popup close buttons
+            document.addEventListener("click", function(event) {
+                if (event.target.classList.contains("close")) {
+                    const popup = event.target.closest(".popup");
+                    if (popup) {
+                        closePopup(popup);
                     }
-                })
-                .catch(error => console.error("Error:", error));
+                }
+            });
 
-        });
-
-        // Signup Form Submission
-        document.getElementById("signupForm").addEventListener("submit", function(event) {
-            event.preventDefault();
-
-            let formData = new FormData(this);
-
-            fetch("signUp.php", {
-                    method: "POST",
-                    body: formData
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        alert(data.message)
-                        setTimeout(() => {
-                            closeSignupPopup();
-                            overlayLoginSignupHidden();
-                            openLoginPopup();
-                        }, 1000);
-                    } else {
-                        alert(data.message)
-                    }
-                })
-                .catch(error => console.error("Error:", error));
-        });
-
-        // Function to check if the user is logged in
-        function requireLogin(callback) {
-            // Check if the user is logged in (e.g., by checking a session variable or token)
-            const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
-
-            if (isLoggedIn) {
-                // If logged in, execute the callback
-                callback();
-            } else {
-                // If not logged in, show a login popup or redirect to the login page
-                openLoginPopup(); // Assuming you have a function to open the login popup
+            function getCourtIDFromURL() {
+                const urlParams = new URLSearchParams(window.location.search);
+                return urlParams.get('courtID'); // Returns the courtID as a string (or null if not found)
             }
-        }
 
+            document.getElementById("carouselRSVP")?.addEventListener("click", function(){
+                openPopupAuth(eventRSVPPopup);
+            });
 
+            document.getElementById("signupButton")?.addEventListener("click", function() {
+                openPopup(signupPopup); // Does not require login
+            });
+
+            document.getElementById("loginButton")?.addEventListener("click", function() {
+                openPopup(loginPopup); // Opens the login popup
+            });
+
+            });
 
         /*  /////////////////////////    Handle RSVP carousel   ///////////////////   */
+
+    // Add event listeners to each button
+    document.addEventListener("click", function(event) {
+    if (event.target.classList.contains("trainer-rsvp-button")) {
+        event.preventDefault();
+        requireLogin(function() {
+            const trainerID = event.target.getAttribute("data-trainer-id");
+            console.log("Trainer ID:", trainerID);
+            alert("You are now contacting the trainer!");
+        });
+    }
+});
 
         const carouselRSVPButtons = document.querySelectorAll(".carousel-rsvp-button");
 
@@ -594,6 +740,8 @@ if (isset($_SESSION['user']['userID'])) { // Check for nested userID
                 const userID = <?php echo isset($_SESSION['user']['userID']) ? $_SESSION['user']['userID'] : 'null'; ?>; // Get the user ID from PHP session
 
                 console.log("RSVP Button Clicked - Event ID:", eventID, "User ID:", userID); // Debugging
+
+openPopupAuth(eventRSVPPopup);
 
                 // Check if the user is logged in
                 if (!userID) {

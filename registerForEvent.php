@@ -29,8 +29,14 @@ if (empty($data) || !isset($data['eventID'])) {
     exit;
 }
 
-$eventID = $data['eventID'];
-$userID = $_SESSION['userID']; // Use userID from session instead of request
+$eventID = intval($data['eventID']); // Ensure eventID is an integer
+$userID = $_SESSION['user']['userID']; // Access userID from session
+
+// Validate eventID
+if ($eventID <= 0) {
+    echo json_encode(["success" => false, "message" => "Invalid event ID."]);
+    exit;
+}
 
 // Check if the user is already registered for the event
 $checkQuery = "SELECT * FROM EventRegistration WHERE eventID = ? AND userID = ?";
@@ -75,3 +81,4 @@ if ($stmt->execute()) {
 // Close the statement and database connection
 $stmt->close();
 $con->close();
+?>

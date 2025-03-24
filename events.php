@@ -365,13 +365,38 @@ while ($row = mysqli_fetch_assoc($result)) {
                     <?php if ($userID): ?>
                         <?php if (!empty($upcomingEvents)): ?>
                             <div class="upcoming-events-list">
-                                <?php foreach ($upcomingEvents as $event): ?>
-                                    <div class="upcoming-event-card">
-                                        <h3><?php echo htmlspecialchars($event['eventName']); ?></h3>
-                                        <p><strong>Date & Time:</strong> <?php echo htmlspecialchars(date("F j, Y g:i A", strtotime($event['eventDate'] . ' ' . $event['eventTime']))); ?></p>
-                                        <p><strong>Location:</strong> <?php echo htmlspecialchars($event['fullAddress']); ?></p>
-                                    </div>
-                                <?php endforeach; ?>
+                            <?php foreach ($upcomingEvents as $event): ?>
+    <div class="upcoming-event-card" data-event-id="<?php echo $event['eventID']; ?>">
+        <h3><?php echo htmlspecialchars($event['eventName']); ?></h3>
+        <p><strong>Date & Time:</strong> <?php echo htmlspecialchars(date("F j, Y g:i A", strtotime($event['eventDate'] . ' ' . $event['eventTime']))); ?></p>
+        <p><strong>Location:</strong> <?php echo htmlspecialchars($event['fullAddress']); ?></p>
+    </div>
+
+    <!-- Popup for Event Details -->
+    <div id="eventPopup-<?php echo $event['eventID']; ?>" class="popup">
+        <div class="popup-content">
+            <span class="close" onclick="closePopup(<?php echo $event['eventID']; ?>)">&times;</span>
+            <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
+            <p><strong>Date & Time:</strong> <?php echo htmlspecialchars(date("F j, Y g:i A", strtotime($event['eventDate'] . ' ' . $event['eventTime']))); ?></p>
+            <p><strong>Location:</strong> <?php echo htmlspecialchars($event['fullAddress']); ?></p>
+            <p><strong>Description:</strong> <?php echo htmlspecialchars($event['eventDescription']); ?></p>
+
+            <!-- Map Container -->
+            <div id="eventMap-<?php echo $event['eventID']; ?>" class="event-map" style="height: 200px; margin: 20px 0;"></div>
+
+            <!-- Users Signed Up Section -->
+            <h3>Users Signed Up</h3>
+            <div id="userList-<?php echo $event['eventID']; ?>" class="user-list">
+                <!-- Users will be dynamically loaded here -->
+            </div>
+
+            <!-- Delete Event Button (Visible only to the creator) -->
+            <?php if (isset($_SESSION['user']['userID']) && $_SESSION['user']['userID'] == $event['createdByUserID']): ?>
+                <button class="delete-event-button" data-event-id="<?php echo $event['eventID']; ?>">Delete Event</button>
+            <?php endif; ?>
+        </div>
+    </div>
+<?php endforeach; ?>
                             </div>
                         <?php else: ?>
                             <p>No upcoming events in the next three weeks.</p>
@@ -735,6 +760,106 @@ while ($row = mysqli_fetch_assoc($result)) {
                     })
                     .catch((error) => console.error("Error:", error));
             }
+
+            document.addEventListener("DOMContentLoaded", function() {
+    const eventCards = document.querySelectorAll(".upcoming-event-card");
+    const overlay = document.getElementById("overlay");
+
+    eventCards.forEach(card => {
+        card.addEventListener("click", function() {
+            const eventID = this.getAttribute("data-event-id");
+            const popup = document.getElementById(`eventPopup-${eventID}`);
+
+            // Show the popup and overlay
+            popup.style.display = "block";
+            overlay.style.display = "block";
+
+            // Load registered users
+            fetchRegisteredUsers(eventID);
+
+            // Initialize the map
+            initializeMap(eventID, <?php echo $event['latitude']; ?>, <?php echo $event['longitude']; ?>);
+        });
+    });
+
+    // Close the popup
+    window.closePopup = function(eventID) {
+        const popup = document.getElementById(`eventPopup-${eventID}`);
+        popup.style.display = "none";
+        overlay.style.display = "none";
+    };
+
+    // Close the popup when clicking outside of it
+    overlay.addEventListener("click", function() {
+        document.querySelectorAll(".popup").forEach(popup => {
+            popup.style.display = "none";
+        });
+        overlay.style.display = "none";
+    });
+
+    // Handle delete event button
+    document.querySelectorAll(".delete-event-button").forEach(button => {
+        button.addEventListener("click", function() {
+            const eventID = this.getAttribute("data-event-id");
+            if (confirm("Are you sure you want to delete this event?")) {
+                deleteEvent(eventID);
+            }
+        });
+    });
+});
+
+// Fetch registered users for the event
+function fetchRegisteredUsers(eventID) {
+    fetch(`getRegisteredUsers.php?eventID=${eventID}`)
+        .then(response => response.json())
+        .then(data => {
+            const userList = document.getElementById(`userList-${eventID}`);
+            userList.innerHTML = ""; // Clear existing content
+
+            if (data.success) {
+                data.users.forEach(user => {
+                    const userCard = document.createElement("div");
+                    userCard.className = "user-card";
+                    userCard.innerHTML = `
+                        <p><strong>Name:</strong> ${user.firstName} ${user.lastName}</p>
+                        <p><strong>Email:</strong> ${user.email}</p>
+                    `;
+                    userList.appendChild(userCard);
+                });
+            } else {
+                userList.innerHTML = "<p>No users registered yet.</p>";
+            }
+        })
+        .catch(error => console.error("Error fetching users:", error));
+}
+
+// Initialize the map
+function initializeMap(eventID, latitude, longitude) {
+    const map = L.map(`eventMap-${eventID}`).setView([latitude, longitude], 15);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    }).addTo(map);
+
+    L.marker([latitude, longitude]).addTo(map);
+}
+
+// Delete event
+function deleteEvent(eventID) {
+    fetch(`deleteEvent.php?eventID=${eventID}`, {
+        method: "DELETE",
+    })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert("Event deleted successfully.");
+                location.reload(); // Refresh the page
+            } else {
+                alert("Failed to delete event: " + data.message);
+            }
+        })
+        .catch(error => console.error("Error deleting event:", error));
+}
+
 
             // ==================== FullCalendar Initialization ====================
             const calendarEvents = <?php echo $userID ? json_encode($calendarEvents) : '[]'; ?>;
