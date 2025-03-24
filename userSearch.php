@@ -260,8 +260,11 @@ mysqli_close($con);
             const playerRadio = document.getElementById("player-radio");
             const trainerRadio = document.getElementById("trainer-radio");
             const trainerFilter = document.getElementById("trainer-filter");
-            const loadMoreButton = document.getElementById("load-more-button");
             const specialtyCheckboxes = document.querySelectorAll('input[name="specialty[]"]');
+            let loadMoreButton = document.getElementById("load-more-button");
+            const loadMoreContainer = document.querySelector(".load-more-container");
+            loadMoreButton.addEventListener("click", loadMoreHandler);
+
             let currentPage = 1; // Track the current page for infinite scroll
             let isFetching = false; // Prevent multiple simultaneous fetches
             let allUsersLoaded = false;
@@ -295,8 +298,9 @@ mysqli_close($con);
                     timeout = setTimeout(() => func.apply(this, args), delay);
                 };
             }
+
             const fetchLiveResults = debounce(async function(query, page = 1) {
-                if (isFetching || allUsersLoaded) return; // Prevent multiple simultaneous fetches or if all users are loaded
+                if (isFetching || allUsersLoaded) return;
                 isFetching = true;
 
                 try {
@@ -313,28 +317,49 @@ mysqli_close($con);
                     if (data.trim() === "") {
                         // No more users found
                         if (page === 1) {
-                            liveSearchResults.innerHTML = "<p>No users found.</p>"; // Display message if no users are found on the first page
+                            liveSearchResults.innerHTML = "<p>No users found.</p><div class='load-more-container'><button id='load-more-button' style='display:none'>Load More</button></div>";
                         } else {
                             if (!allUsersLoaded) {
-                                liveSearchResults.innerHTML += "<p>No more users found.</p>"; // Append message only once
-                                allUsersLoaded = true; // Set the flag to true
+                                const noMoreResults = document.createElement("p");
+                                noMoreResults.textContent = "No more users found.";
+                                liveSearchResults.insertBefore(noMoreResults, loadMoreContainer);
+                                allUsersLoaded = true;
                             }
                         }
-                        loadMoreButton.style.display = "none"; // Hide the Load More button
+                        loadMoreButton.style.display = "none";
                     } else {
                         if (page === 1) {
-                            liveSearchResults.innerHTML = data; // Replace results for the first page
+                            // For first page, replace everything including the load more button
+                            liveSearchResults.innerHTML = data + '<div class="load-more-container"><button id="load-more-button">Load More</button></div>';
+                            // Re-get the button reference since we replaced it
+                            loadMoreButton = document.getElementById("load-more-button");
+                            // Re-add event listener
+                            loadMoreButton.addEventListener("click", loadMoreHandler);
                         } else {
-                            liveSearchResults.innerHTML += data; // Append results for subsequent pages
+                            // For subsequent pages, insert before the load more button
+                            const tempDiv = document.createElement("div");
+                            tempDiv.innerHTML = data;
+                            while (tempDiv.firstChild) {
+                                liveSearchResults.insertBefore(tempDiv.firstChild, loadMoreContainer);
+                            }
                         }
-                        loadMoreButton.style.display = "block"; // Show the Load More button
+                        loadMoreButton.style.display = "block";
                     }
                 } catch (error) {
                     console.error("Error fetching live search results:", error);
                 } finally {
                     isFetching = false;
                 }
-            }, 100); // 300ms delay
+            }, 100);
+
+            // Separate handler for load more
+            function loadMoreHandler() {
+                if (!allUsersLoaded) {
+                    currentPage++;
+                    const query = searchInput.value.trim();
+                    fetchLiveResults(query, currentPage);
+                }
+            }
 
             // Load initial users when the page loads
             function loadInitialUsers() {
