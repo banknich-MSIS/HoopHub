@@ -180,7 +180,7 @@ $reviewCount = $avgReviewData['reviewCount'];
                 </div>
 
                 <div class="court-image-column">
-                    <img src="Images/Courts/standardCourtImage.png" alt="Court Image" class="court-image">
+                    <img src="Images/Courts/standardCourtImage.png" alt="Court Image" class="court-image-home">
                 </div>
             </div>
         </section>

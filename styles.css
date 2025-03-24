@@ -2753,6 +2753,14 @@ button.trainer-rsvp-button:hover {
   object-fit: cover; /* Ensure the image covers the area */
 }
 
+.court-image-home {
+  width: 100%;
+  height: 55%; /* Image takes up 70% of the square */
+  object-fit: cover; /* Ensure the image covers the area */
+  border: 1px solid var(--accent-color);
+  border-radius: 8px;
+}
+
 .court-card-image:hover ~ .court-banner {
   background-color: var(
     --button-hover-color
