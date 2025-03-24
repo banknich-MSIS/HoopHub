@@ -1108,7 +1108,7 @@ while ($row = mysqli_fetch_assoc($result)) {
             const eventPopup = document.getElementById("event-popup");
             const openPopupButton = document.getElementById("add-event-button");
 
-            if (eventPopup && openPopupButton && closePopupButton) {
+            if (eventPopup && openPopupButton) {
                 openPopupButton.addEventListener("click", () => {
                     const userID = <?php echo $userID ? $userID : 'null'; ?>;
                     if (!userID) {
@@ -1118,10 +1118,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                     } else {
                         eventPopup.style.display = "block";
                     }
-                });
-
-                closePopupButton.addEventListener("click", () => {
-                    eventPopup.style.display = "none";
                 });
             }
 
