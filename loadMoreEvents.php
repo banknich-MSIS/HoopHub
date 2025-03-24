@@ -54,17 +54,15 @@ $eventsQuery = "
         User u ON er.userID = u.userID
     WHERE 
         e.eventDate >= CURDATE()
-    ORDER BY
-        e.eventDate ASC, e.eventTime ASC
 ";
 
 // Apply filters if any are selected
 if (!empty($eventType)) {
-    $eventsQuery .= " WHERE e.eventType = '$eventType'";
+    $eventsQuery .= " AND e.eventType = '$eventType'";
 }
 
-// Add pagination
-$eventsQuery .= " LIMIT $limit OFFSET $offset";
+// Add pagination and ordering
+$eventsQuery .= " ORDER BY e.eventDate ASC, e.eventTime ASC LIMIT $limit OFFSET $offset";
 
 $eventsResult = mysqli_query($con, $eventsQuery);
 $events = mysqli_fetch_all($eventsResult, MYSQLI_ASSOC);
@@ -85,4 +83,24 @@ foreach ($events as $event):
             <button class="rsvp-button-events-page">RSVP</button>
         </div>
     </div>
-<?php endforeach; ?>
+<?php endforeach;
+
+// Check if there are more events to load
+$nextPageQuery = "
+    SELECT COUNT(*) as total 
+    FROM Event e
+    WHERE e.eventDate >= CURDATE()
+";
+
+if (!empty($eventType)) {
+    $nextPageQuery .= " AND e.eventType = '$eventType'";
+}
+
+$nextPageResult = mysqli_query($con, $nextPageQuery);
+$totalEvents = mysqli_fetch_assoc($nextPageResult)['total'];
+$hasMoreEvents = ($totalEvents > ($page * $limit));
+
+// Output load more button if there are more events
+if ($hasMoreEvents): ?>
+    <button id="load-more-button" data-page="<?php echo $page + 1; ?>">Load More</button>
+<?php endif; ?>
