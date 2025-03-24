@@ -143,49 +143,15 @@ $userID = $_SESSION['userID'] ?? null;
             </div>
         </div>
 
-
         <!-- Event RSVP Popup -->
         <div id="eventRSVPPopup" class="popup">
             <div class="popup-content">
                 <span class="close" onclick="closeEventRSVPPopup();">&times;</span>
-                <h2 class="popup-header">Event RSVP</h2>
-                <form id="eventRSVPForm" class="popup-form">
-                    <input type="hidden" id="eventID" name="eventID" value="">
-                    <!-- Event Name -->
-                    <label for="eventName" class="popup-label">Event Name:</label>
-                    <input type="text" id="eventName" name="eventName" readonly class="popup-input">
-
-                    <!-- Event Date -->
-                    <label for="eventDate" class="popup-label">Event Date:</label>
-                    <input type="date" id="eventDate" name="eventDate" readonly class="popup-input">
-
-                    <!-- Event Time -->
-                    <label for="eventTime" class="popup-label">Event Time:</label>
-                    <input type="time" id="eventTime" name="eventTime" readonly class="popup-input">
-
-                    <!-- Event Type -->
-                    <label for="eventType" class="popup-label">Event Type:</label>
-                    <input type="text" id="eventType" name="eventType" readonly class="popup-input">
-
-                    <!-- Event Description -->
-                    <label for="eventDescription" class="popup-label">Description:</label>
-                    <textarea id="eventDescription" name="eventDescription" readonly class="popup-input" rows="4"></textarea>
-
-                    <!-- Max Participants -->
-                    <label for="maxParticipants" class="popup-label">Max Participants:</label>
-                    <input type="number" id="maxParticipants" name="maxParticipants" readonly class="popup-input">
-
-                    <!-- Status -->
-                    <label for="status" class="popup-label">Status:</label>
-                    <input type="text" id="status" name="status" readonly class="popup-input">
-
-                    <!-- Registration Deadline -->
-                    <label for="registrationDeadline" class="popup-label">Registration Deadline:</label>
-                    <input type="datetime-local" id="registrationDeadline" name="registrationDeadline" readonly class="popup-input">
-
-                    <!-- Submit Button -->
-                    <button type="submit" class="popup-button">RSVP</button>
-                </form>
+                <h2 class="popup-header">Event Details</h2>
+                <div id="eventDetailsContainer" class="event-details-container">
+                    <!-- Event details will be inserted here -->
+                </div>
+                <button id="confirmRSVP" class="popup-button">RSVP Now</button>
             </div>
         </div>
 
@@ -693,53 +659,44 @@ $userID = $_SESSION['userID'] ?? null;
 
             function fetchEventDetails(eventID) {
                 fetch(`getEventDetails.php?eventID=${eventID}`)
-                    .then(response => {
-                        if (!response.ok) {
-                            throw new Error('Network response was not ok');
-                        }
-                        return response.json();
-                    })
+                    .then(response => response.json())
                     .then(data => {
                         if (data.success) {
                             const event = data.event;
+                            const detailsContainer = document.getElementById("eventDetailsContainer");
 
-                            // Format the date and time for display
-                            const eventDate = new Date(event.eventDate);
-                            const formattedDate = eventDate.toISOString().split('T')[0];
+                            // Format date and time
+                            const eventDate = new Date(event.eventDate).toLocaleDateString();
                             const eventTime = event.eventTime.substring(0, 5); // Get HH:MM format
 
-                            // Populate the popup form with event details
-                            document.getElementById("eventName").value = event.eventName;
-                            document.getElementById("eventDate").value = formattedDate;
-                            document.getElementById("eventID").value = eventID;
-                            document.getElementById("eventRSVPForm").setAttribute("data-event-id", eventID);
-                            document.getElementById("eventTime").value = eventTime;
-                            document.getElementById("eventType").value = event.eventType;
-                            document.getElementById("eventDescription").value = event.description || 'No description provided';
-                            document.getElementById("maxParticipants").value = event.maxParticipants || 'No limit';
-                            document.getElementById("status").value = event.status || 'Open';
+                            // Create HTML for event details
+                            detailsContainer.innerHTML = `
+                    <div class="event-detail">
+                        <h3>${event.eventName}</h3>
+                        <p><strong>Date:</strong> ${eventDate}</p>
+                        <p><strong>Time:</strong> ${eventTime}</p>
+                        <p><strong>Type:</strong> ${event.eventType}</p>
+                        <p><strong>Location:</strong> ${event.courtName || 'Not specified'}</p>
+                        <p><strong>Address:</strong> ${event.fullAddress}</p>
+                        <p><strong>Description:</strong> ${event.description || 'No description provided'}</p>
+                        <p><strong>Status:</strong> ${event.status || 'Open'}</p>
+                        ${event.maxParticipants ? `<p><strong>Max Participants:</strong> ${event.maxParticipants}</p>` : ''}
+                        ${event.registrationDeadline ? `<p><strong>Registration Deadline:</strong> ${new Date(event.registrationDeadline).toLocaleString()}</p>` : ''}
+                    </div>
+                `;
 
-                            // Format registration deadline if it exists
-                            if (event.registrationDeadline) {
-                                const deadline = new Date(event.registrationDeadline);
-                                const formattedDeadline = deadline.toISOString().slice(0, 16); // YYYY-MM-DDTHH:MM
-                                document.getElementById("registrationDeadline").value = formattedDeadline;
-                            } else {
-                                document.getElementById("registrationDeadline").value = 'No deadline';
-                            }
-
-                            // Store the event ID in a hidden field or data attribute
-                            document.getElementById("eventRSVPForm").setAttribute("data-event-id", eventID);
+                            // Store event ID on the RSVP button
+                            document.getElementById("confirmRSVP").setAttribute("data-event-id", eventID);
 
                             // Open the popup
-                            openPopupAuth(eventRSVPPopup);
+                            openPopup(eventRSVPPopup);
                         } else {
                             throw new Error(data.message || 'Failed to fetch event details');
                         }
                     })
                     .catch(error => {
-                        console.error("Error fetching event details:", error);
-                        alert("Error fetching event details: " + error.message);
+                        console.error("Error:", error);
+                        alert("Error loading event details: " + error.message);
                     });
             }
 
@@ -759,6 +716,47 @@ $userID = $_SESSION['userID'] ?? null;
                 } else {
                     alert("Error: " + response.message);
                 }
+            });
+
+            document.getElementById("confirmRSVP").addEventListener("click", function() {
+                const eventID = this.getAttribute("data-event-id");
+                const userID = <?php echo isset($_SESSION['user']['userID']) ? $_SESSION['user']['userID'] : 'null'; ?>;
+
+                if (!userID) {
+                    openPopup(loginPopup);
+                    return;
+                }
+
+                fetch("registerForEvent.php", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({
+                            eventID: eventID,
+                            userID: userID
+                        }),
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            alert(data.message);
+                            closePopup(eventRSVPPopup);
+
+                            // Update any RSVP buttons on the page
+                            const rsvpButtons = document.querySelectorAll(`[data-event-id="${eventID}"]`);
+                            rsvpButtons.forEach(button => {
+                                button.textContent = "Registered";
+                                button.disabled = true;
+                            });
+                        } else {
+                            alert(data.message);
+                        }
+                    })
+                    .catch(error => {
+                        console.error("Error:", error);
+                        alert("An error occurred. Please try again.");
+                    });
             });
 
             // When populating the form, set the hidden eventID field
