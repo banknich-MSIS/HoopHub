@@ -413,7 +413,7 @@ while ($row = mysqli_fetch_assoc($result)) {
             <!-- Right Column (1fr) -->
             <div class="right-column-events">
                 <!-- Events Display -->
-                <section class="events-display">
+                <section class="events-display" id="events-container">
                     <?php
                     // Get the current page number from the query string
                     $page = isset($_GET['page']) ? intval($_GET['page']) : 1;
@@ -473,6 +473,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                         <button id="load-more-button" data-page="<?php echo $page + 1; ?>">Load More</button>
                     <?php endif; ?>
                 </section>
+                <div id="load-more-container"></div>
             </div>
     </main>
 
@@ -1060,53 +1061,71 @@ while ($row = mysqli_fetch_assoc($result)) {
             }
 
             // ==================== Load More Events ====================
-            const loadMoreButton = document.getElementById("load-more-button");
-            if (loadMoreButton) {
-                loadMoreButton.addEventListener("click", function() {
-                    const nextPage = this.getAttribute("data-page");
-                    const eventType = new URLSearchParams(window.location.search).get("event-type");
-                    const button = this;
+            const loadMoreContainer = document.getElementById("load-more-container");
+            let currentPage = 1;
+            const eventType = new URLSearchParams(window.location.search).get("event-type") || '';
 
-                    // Disable button during loading
-                    button.disabled = true;
-                    button.textContent = "Loading...";
+            function loadMoreEvents() {
+                currentPage++;
+                const url = `loadMoreEvents.php?page=${currentPage}&event-type=${eventType}`;
 
-                    fetch(`loadMoreEvents.php?page=${nextPage}&event-type=${eventType}`)
-                        .then((response) => response.text())
-                        .then((data) => {
-                            // Create a temporary container to hold the new content
-                            const tempDiv = document.createElement('div');
-                            tempDiv.innerHTML = data;
+                // Create and show loading indicator
+                const loadingIndicator = document.createElement('div');
+                loadingIndicator.className = 'loading-indicator';
+                loadingIndicator.textContent = 'Loading...';
+                loadMoreContainer.innerHTML = '';
+                loadMoreContainer.appendChild(loadingIndicator);
 
-                            // Get the new events and the new load more button (if any)
-                            const newEvents = tempDiv.querySelectorAll('.event-card-page');
-                            const newLoadMoreButton = tempDiv.querySelector('#load-more-button');
+                fetch(url)
+                    .then(response => response.text())
+                    .then(data => {
+                        if (data.trim() === '') {
+                            // No more events to load
+                            loadMoreContainer.innerHTML = '<p class="no-more-events">No more events to load</p>';
+                            return;
+                        }
 
-                            // Insert the new events before the current load more button
-                            const eventsDisplay = document.querySelector(".events-display");
-                            newEvents.forEach(event => {
-                                eventsDisplay.insertBefore(event, button);
-                            });
+                        // Create temporary container to parse the HTML
+                        const tempDiv = document.createElement('div');
+                        tempDiv.innerHTML = data;
 
-                            // Update or remove the load more button
-                            if (newLoadMoreButton) {
-                                button.setAttribute("data-page", newLoadMoreButton.getAttribute("data-page"));
-                                button.textContent = "Load More";
-                            } else {
-                                button.remove();
-                            }
-                        })
-                        .catch((error) => {
-                            console.error("Error loading more events:", error);
-                            button.disabled = false;
-                            button.textContent = "Load More";
-                            alert("Failed to load more events. Please try again.");
-                        })
-                        .finally(() => {
-                            button.disabled = false;
+                        // Append new events to the container
+                        const eventsContainer = document.getElementById('events-container');
+                        const newEvents = tempDiv.querySelectorAll('.event-card-page');
+                        newEvents.forEach(event => {
+                            eventsContainer.appendChild(event);
                         });
-                });
+
+                        // Check if there's a load more button in the response
+                        const responseLoadMoreBtn = tempDiv.querySelector('#load-more-button');
+                        if (responseLoadMoreBtn) {
+                            // Update the load more button
+                            loadMoreContainer.innerHTML = '';
+                            const loadMoreBtn = document.createElement('button');
+                            loadMoreBtn.id = 'load-more-button';
+                            loadMoreBtn.textContent = 'Load More';
+                            loadMoreBtn.addEventListener('click', loadMoreEvents);
+                            loadMoreContainer.appendChild(loadMoreBtn);
+                        } else {
+                            // No more events to load
+                            loadMoreContainer.innerHTML = '<p class="no-more-events">No more events to load</p>';
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error loading more events:', error);
+                        loadMoreContainer.innerHTML = '<p class="load-error">Error loading events. Please try again.</p>';
+                    });
             }
+
+            // Initial load more button
+            if (document.querySelectorAll('.event-card-page').length >= 10) {
+                const loadMoreBtn = document.createElement('button');
+                loadMoreBtn.id = 'load-more-button';
+                loadMoreBtn.textContent = 'Load More';
+                loadMoreBtn.addEventListener('click', loadMoreEvents);
+                loadMoreContainer.appendChild(loadMoreBtn);
+            }
+
 
             // ==================== Event Popup and Location Search ====================
             const eventPopup = document.getElementById("event-popup");
