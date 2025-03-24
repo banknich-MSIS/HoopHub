@@ -1811,6 +1811,7 @@ input:focus {
 
 #load-more-container {
   text-align: center;
+  padding: 0rem 2rem 2rem 1rem;
   margin: 20px 0;
 }
 
@@ -2090,7 +2091,7 @@ input#event-search::placeholder {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
-  padding: 2rem 2rem 2rem 1rem;
+  padding: 2rem 2rem 0rem 1rem;
   background-color: var(--background-color); /* Light Beige */
   z-index: 998;
 }
