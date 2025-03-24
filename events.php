@@ -351,7 +351,7 @@ while ($row = mysqli_fetch_assoc($result)) {
         <!-- Popup for Event Details -->
         <div id="eventDetailsPopup" class="popup">
             <div class="popup-content">
-                <span class="close-popup">&times;</span>
+                <span class="close">&times;</span>
                 <h2 id="eventDetailsTitle"></h2>
                 <p><strong>Date & Time:</strong> <span id="eventDetailsDateTime"></span></p>
                 <p><strong>Location:</strong> <span id="eventDetailsLocation"></span></p>
