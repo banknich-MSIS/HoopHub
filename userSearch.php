@@ -205,12 +205,16 @@ mysqli_close($con);
         </section>
 
         <!-- Search Results -->
+        <div class="results-container">
+            <section class="user-results-display" id="live-search-results">
+            </section>
 
-        <section class="user-results-display" id="live-search-results">
-        </section>
 
-        <div class="load-more-container">
-            <button id="load-more-button">Load More</button>
+
+            <div class="load-more-container">
+                <button id="load-more-button">Load More</button>
+            </div>
+
         </div>
     </main>
 
