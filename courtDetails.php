@@ -117,6 +117,7 @@ mysqli_close($con);
 <body>
 
     <!-- //////////////////////////////////// MOBILE NAVIGATION CODE /////////////////////////////// -->
+    <div class="overlay" id="overlay"></div>
     <header>
         <nav>
             <!-- Mobile-Specific Elements -->

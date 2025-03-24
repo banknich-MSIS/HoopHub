@@ -512,7 +512,7 @@ while ($row = mysqli_fetch_assoc($result)) {
         </div>
     </footer>
 
-    <div class="overlay" id="popup-overlay"></div>
+    <div class="overlay" id="popupOverlay"></div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
