@@ -606,11 +606,22 @@ while ($row = mysqli_fetch_assoc($result)) {
             }
 
             // Function to close a specific popup
+            // Modify your closePopup function
             function closePopup(popupElement) {
                 if (!popupElement) {
                     console.error("Popup element not found!");
                     return;
                 }
+
+                // Clean up map if this is the event details popup
+                if (popupElement.id === 'eventDetailsPopup') {
+                    const mapContainer = document.getElementById('eventDetailsMap');
+                    if (mapContainer && mapContainer._map) {
+                        mapContainer._map.remove();
+                        mapContainer._map = null;
+                    }
+                }
+
                 popupElement.style.display = "none";
                 openPopups = openPopups.filter(popup => popup !== popupElement);
                 toggleOverlay();
@@ -876,16 +887,30 @@ while ($row = mysqli_fetch_assoc($result)) {
             // Function to initialize event map
             function initEventMap(lat, lng) {
                 const mapContainer = document.getElementById('eventDetailsMap');
-                mapContainer.innerHTML = ''; // Clear previous map
 
-                const map = L.map(mapContainer).setView([lat, lng], 15);
+                // Clear any existing map instance
+                if (mapContainer._map) {
+                    mapContainer._map.remove();
+                }
+
+                // Clear the container HTML
+                mapContainer.innerHTML = '';
+
+                // Create new map instance
+                const map = L.map(mapContainer).setView([lat || 39.1653, lng || -86.5264], 15);
+
+                // Store reference to the map on the container
+                mapContainer._map = map;
+
                 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
                     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
                 }).addTo(map);
 
-                L.marker([lat, lng], {
-                    icon: customIcon
-                }).addTo(map);
+                if (lat && lng) {
+                    L.marker([lat, lng], {
+                        icon: customIcon
+                    }).addTo(map);
+                }
             }
 
             // Function to fetch event attendees
@@ -965,32 +990,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                         }
                     })
                     .catch((error) => console.error("Error:", error));
-            }
-
-            // Initialize the map
-            function initializeMap(eventID, latitude, longitude) {
-                const mapContainer = document.getElementById(`eventMap-${eventID}`);
-                if (!mapContainer) return;
-
-                mapContainer.innerHTML = ''; // Clear previous map
-
-                // Default to Indiana University coordinates if not provided
-                const defaultLat = 39.1653;
-                const defaultLng = -86.5264;
-
-                const map = L.map(mapContainer).setView([
-                    latitude || defaultLat,
-                    longitude || defaultLng
-                ], 15);
-
-                L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-                }).addTo(map);
-
-                // Only add marker if we have coordinates
-                if (latitude && longitude) {
-                    L.marker([latitude, longitude]).addTo(map);
-                }
             }
 
             // Delete event
