@@ -347,6 +347,34 @@ while ($row = mysqli_fetch_assoc($result)) {
             </form>
         </section>
 
+
+        <!-- Popup for Event Details -->
+        <div id="eventDetailsPopup" class="popup">
+            <div class="popup-content">
+                <span class="close-popup">&times;</span>
+                <h2 id="eventDetailsTitle"></h2>
+                <p><strong>Date & Time:</strong> <span id="eventDetailsDateTime"></span></p>
+                <p><strong>Location:</strong> <span id="eventDetailsLocation"></span></p>
+                <p><strong>Description:</strong> <span id="eventDetailsDescription"></span></p>
+                <p><strong>Type:</strong> <span id="eventDetailsType"></span></p>
+
+                <!-- Map Container -->
+                <div id="eventDetailsMap" style="height: 200px; margin: 20px 0;"></div>
+
+                <!-- Users Signed Up Section -->
+                <h3>Attendees</h3>
+                <div id="eventDetailsAttendees" class="user-list">
+                    <!-- Attendees will be loaded here -->
+                </div>
+
+                <!-- RSVP Button -->
+                <button id="eventDetailsRsvpButton" class="rsvp-button">RSVP for this Event</button>
+
+                <!-- Delete Button (only shown for event creator) -->
+                <button id="eventDetailsDeleteButton" class="delete-button" style="display: none;">Delete Event</button>
+            </div>
+        </div>
+
         <!-- Grid Container (2fr 1fr Layout) -->
         <div class="grid-container-events">
             <!-- Left Column (2fr) -->
@@ -370,31 +398,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                                         <h3><?php echo htmlspecialchars($event['eventName']); ?></h3>
                                         <p><strong>Date & Time:</strong> <?php echo htmlspecialchars(date("F j, Y g:i A", strtotime($event['eventDate'] . ' ' . $event['eventTime']))); ?></p>
                                         <p><strong>Location:</strong> <?php echo htmlspecialchars($event['fullAddress']); ?></p>
-                                    </div>
-
-                                    <!-- Popup for Event Details -->
-                                    <div id="eventPopup-<?php echo $event['eventID']; ?>" class="popup">
-                                        <div class="popup-content">
-                                            <span class="close" onclick="closePopup(<?php echo $event['eventID']; ?>)">&times;</span>
-                                            <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
-                                            <p><strong>Date & Time:</strong> <?php echo htmlspecialchars(date("F j, Y g:i A", strtotime($event['eventDate'] . ' ' . $event['eventTime']))); ?></p>
-                                            <p><strong>Location:</strong> <?php echo htmlspecialchars($event['fullAddress']); ?></p>
-                                            <p><strong>Description:</strong> <?php echo htmlspecialchars($event['eventDescription']); ?></p>
-
-                                            <!-- Map Container -->
-                                            <div id="eventMap-<?php echo $event['eventID']; ?>" class="event-map" style="height: 200px; margin: 20px 0;"></div>
-
-                                            <!-- Users Signed Up Section -->
-                                            <h3>Users Signed Up</h3>
-                                            <div id="userList-<?php echo $event['eventID']; ?>" class="user-list">
-                                                <!-- Users will be dynamically loaded here -->
-                                            </div>
-
-                                            <!-- Delete Event Button (Visible only to the creator) -->
-                                            <?php if (isset($_SESSION['user']['userID']) && $_SESSION['user']['userID'] == $event['createdByUserID']): ?>
-                                                <button class="delete-event-button" data-event-id="<?php echo $event['eventID']; ?>">Delete Event</button>
-                                            <?php endif; ?>
-                                        </div>
                                     </div>
                                 <?php endforeach; ?>
                             </div>
