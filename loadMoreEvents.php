@@ -86,8 +86,3 @@ foreach ($events as $event):
         </div>
     </div>
 <?php endforeach; ?>
-
-<!-- Load More Button -->
-<?php if (count($events) >= $limit): ?>
-    <button id="load-more-button" data-page="<?php echo $page + 1; ?>">Load More</button>
-<?php endif; ?>

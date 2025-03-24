@@ -1055,31 +1055,58 @@ while ($row = mysqli_fetch_assoc($result)) {
             }
 
             // ==================== Load More Events ====================
+            // ==================== Load More Events ====================
             const loadMoreButton = document.getElementById("load-more-button");
             if (loadMoreButton) {
                 loadMoreButton.addEventListener("click", function() {
                     const nextPage = this.getAttribute("data-page");
                     const eventType = new URLSearchParams(window.location.search).get("event-type");
+                    const button = this;
+
+                    // Disable button during loading
+                    button.disabled = true;
+                    button.textContent = "Loading...";
 
                     fetch(`loadMoreEvents.php?page=${nextPage}&event-type=${eventType}`)
                         .then((response) => response.text())
                         .then((data) => {
-                            document.querySelector(".events-display").insertAdjacentHTML("beforeend", data);
-                            const newLoadMoreButton = document.querySelector("#load-more-button");
+                            // Create a temporary container to hold the new content
+                            const tempDiv = document.createElement('div');
+                            tempDiv.innerHTML = data;
+
+                            // Get the new events and the new load more button (if any)
+                            const newEvents = tempDiv.querySelectorAll('.event-card-page');
+                            const newLoadMoreButton = tempDiv.querySelector('#load-more-button');
+
+                            // Insert the new events before the current load more button
+                            const eventsDisplay = document.querySelector(".events-display");
+                            newEvents.forEach(event => {
+                                eventsDisplay.insertBefore(event, button);
+                            });
+
+                            // Update or remove the load more button
                             if (newLoadMoreButton) {
-                                newLoadMoreButton.setAttribute("data-page", parseInt(nextPage) + 1);
+                                button.setAttribute("data-page", newLoadMoreButton.getAttribute("data-page"));
+                                button.textContent = "Load More";
                             } else {
-                                loadMoreButton.remove();
+                                button.remove();
                             }
                         })
-                        .catch((error) => console.error("Error loading more events:", error));
+                        .catch((error) => {
+                            console.error("Error loading more events:", error);
+                            button.disabled = false;
+                            button.textContent = "Load More";
+                            alert("Failed to load more events. Please try again.");
+                        })
+                        .finally(() => {
+                            button.disabled = false;
+                        });
                 });
             }
 
             // ==================== Event Popup and Location Search ====================
             const eventPopup = document.getElementById("event-popup");
             const openPopupButton = document.getElementById("add-event-button");
-            const closePopupButton = document.querySelector(".close-popup");
 
             if (eventPopup && openPopupButton && closePopupButton) {
                 openPopupButton.addEventListener("click", () => {
