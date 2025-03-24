@@ -604,19 +604,55 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                     const page = this.getAttribute('data-page');
                     const searchTerm = document.getElementById('searchInput').value.trim();
                     const courtType = document.getElementById('court-type').value;
+                    const locationSearch = document.getElementById('location-search').value.trim();
+                    const radius = document.getElementById('radius').value;
+
+                    // Disable button during load
+                    this.disabled = true;
+                    this.textContent = 'Loading...';
 
                     // Fetch the next set of courts with filters
-                    fetch(`loadMoreCourts.php?page=${page}&searchInput=${encodeURIComponent(searchTerm)}&court-type=${courtType}`)
-                        .then(response => response.text())
+                    fetch(`loadMoreCourts.php?page=${page}&searchInput=${encodeURIComponent(searchTerm)}&court-type=${courtType}&location-search=${locationSearch}&radius=${radius}`)
+                        .then(response => {
+                            if (!response.ok) {
+                                throw new Error('Network response was not ok');
+                            }
+                            return response.text();
+                        })
                         .then(data => {
-                            // Append the new courts to the existing list
+                            if (data.trim() === '') {
+                                // No more courts to load
+                                loadMoreButton.style.display = 'none';
+                                return;
+                            }
+
+                            // Create a temporary container to parse the HTML
+                            const tempDiv = document.createElement('div');
+                            tempDiv.innerHTML = data;
+
+                            // Get all the court cards from the response
+                            const newCourtCards = tempDiv.querySelectorAll('.court-card-link');
+
+                            // Get the container and the load more button
                             const courtWindowDisplay = document.querySelector('.court-window-display');
-                            courtWindowDisplay.insertAdjacentHTML('beforeend', data);
+
+                            // Insert new courts before the load more button
+                            newCourtCards.forEach(card => {
+                                courtWindowDisplay.insertBefore(card, loadMoreButton);
+                            });
 
                             // Update the page number for the next fetch
-                            this.setAttribute('data-page', parseInt(page) + 1);
+                            loadMoreButton.setAttribute('data-page', parseInt(page) + 1);
+
+                            // Re-enable the button
+                            loadMoreButton.disabled = false;
+                            loadMoreButton.textContent = 'Load More';
                         })
-                        .catch(error => console.error('Error loading more courts:', error));
+                        .catch(error => {
+                            console.error('Error loading more courts:', error);
+                            loadMoreButton.disabled = false;
+                            loadMoreButton.textContent = 'Load More';
+                        });
                 });
             }
         });
