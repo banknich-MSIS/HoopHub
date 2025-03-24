@@ -740,12 +740,35 @@ $userID = $_SESSION['userID'] ?? null;
                     .then(response => response.json())
                     .then(data => {
                         if (data.success) {
-                            // Populate form fields as before...
-                            document.getElementById("eventID").value = eventID;
-                            document.getElementById("eventRSVPForm").setAttribute("data-event-id", eventID);
-                            openPopupAuth(eventRSVPPopup);
+                            const event = data.event;
+                            const container = document.getElementById("eventDetailsContainer");
+
+                            if (!container) {
+                                console.error("Event details container not found");
+                                return;
+                            }
+
+                            // Format dates
+                            const eventDate = new Date(event.eventDate).toLocaleDateString();
+                            const eventTime = event.eventTime.substring(0, 5);
+                            const deadline = event.registrationDeadline ?
+                                new Date(event.registrationDeadline).toLocaleString() : 'None';
+
+                            container.innerHTML = `
+                    <h3>${event.eventName}</h3>
+                    <p><strong>Date:</strong> ${eventDate}</p>
+                    <p><strong>Time:</strong> ${eventTime}</p>
+                    <!-- Add other fields as needed -->
+                `;
+
+                            const rsvpBtn = document.getElementById("confirmRSVP");
+                            if (rsvpBtn) {
+                                rsvpBtn.setAttribute("data-event-id", eventID);
+                                openPopup(eventRSVPPopup);
+                            }
                         }
-                    });
+                    })
+                    .catch(console.error);
             }
 
 
