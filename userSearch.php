@@ -207,11 +207,11 @@ mysqli_close($con);
         <!-- Search Results -->
 
         <section class="user-results-display" id="live-search-results">
-
-            <div class="load-more-container">
-                <button id="load-more-button">Load More</button>
-            </div>
         </section>
+
+        <div class="load-more-container">
+            <button id="load-more-button">Load More</button>
+        </div>
     </main>
 
     <footer>

@@ -1040,6 +1040,24 @@ input#searchInput::placeholder {
 
 /*////////////////////////////////// USER SEARCH PAGE /////////////////////////////////////////*/
 
+.load-more-button {
+  position: absolute;
+  bottom: 50px;
+  right: 50px;
+  padding: 10px 20px;
+  font-size: x-large;
+  background-color: var(--accent-color);
+  color: var(--text-light);
+  border-radius: 6px;
+  border: 1px solid var(--accent-color);
+  transition: background-color 0.3s ease-in-out;
+}
+
+.load-more-button:hover {
+  background-color: var(--secondary-color);
+  border: var(--secondary-color);
+}
+
 section.user-results-display {
   display: grid;
   grid-template-columns: 1fr 1fr;
