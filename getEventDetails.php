@@ -19,8 +19,8 @@ try {
         SELECT 
             e.*, 
             CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
-            a.latitude, 
-            a.longitude,
+            l.latitude, 
+            l.longitude,
             c.name AS courtName,
             e.createdByUserID
         FROM 

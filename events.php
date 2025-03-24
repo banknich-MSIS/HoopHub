@@ -761,24 +761,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                 updateRightColumnHeight();
                 window.addEventListener("resize", updateRightColumnHeight);
             }
-
-            eventCards.forEach(card => {
-                card.addEventListener("click", function() {
-                    const eventID = this.getAttribute("data-event-id");
-                    const popup = document.getElementById(`eventPopup-${eventID}`);
-
-                    // Show the popup and overlay
-                    popup.style.display = "block";
-                    popupOverlay.style.display = "block";
-
-                    // Load registered users
-                    fetchRegisteredUsers(eventID);
-
-                    // Initialize the map
-                    initializeMap(eventID, <?php echo $event['latitude']; ?>, <?php echo $event['longitude']; ?>);
-                });
-            });
-
             // Close the popup
             window.closePopup = function(eventID) {
                 const popup = document.getElementById(`eventPopup-${eventID}`);
@@ -801,6 +783,13 @@ while ($row = mysqli_fetch_assoc($result)) {
                     if (confirm("Are you sure you want to delete this event?")) {
                         deleteEvent(eventID);
                     }
+                });
+            });
+
+            document.querySelectorAll(".upcoming-event-card, .event-card-page").forEach(card => {
+                card.addEventListener("click", function() {
+                    const eventID = this.getAttribute("data-event-id");
+                    fetchEventDetails(eventID);
                 });
             });
 
@@ -980,12 +969,28 @@ while ($row = mysqli_fetch_assoc($result)) {
 
             // Initialize the map
             function initializeMap(eventID, latitude, longitude) {
-                const map = L.map(`eventMap-${eventID}`).setView([latitude, longitude], 15);
+                const mapContainer = document.getElementById(`eventMap-${eventID}`);
+                if (!mapContainer) return;
+
+                mapContainer.innerHTML = ''; // Clear previous map
+
+                // Default to Indiana University coordinates if not provided
+                const defaultLat = 39.1653;
+                const defaultLng = -86.5264;
+
+                const map = L.map(mapContainer).setView([
+                    latitude || defaultLat,
+                    longitude || defaultLng
+                ], 15);
+
                 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
                     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
                 }).addTo(map);
 
-                L.marker([latitude, longitude]).addTo(map);
+                // Only add marker if we have coordinates
+                if (latitude && longitude) {
+                    L.marker([latitude, longitude]).addTo(map);
+                }
             }
 
             // Delete event
