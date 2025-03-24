@@ -365,38 +365,38 @@ while ($row = mysqli_fetch_assoc($result)) {
                     <?php if ($userID): ?>
                         <?php if (!empty($upcomingEvents)): ?>
                             <div class="upcoming-events-list">
-                            <?php foreach ($upcomingEvents as $event): ?>
-    <div class="upcoming-event-card" data-event-id="<?php echo $event['eventID']; ?>">
-        <h3><?php echo htmlspecialchars($event['eventName']); ?></h3>
-        <p><strong>Date & Time:</strong> <?php echo htmlspecialchars(date("F j, Y g:i A", strtotime($event['eventDate'] . ' ' . $event['eventTime']))); ?></p>
-        <p><strong>Location:</strong> <?php echo htmlspecialchars($event['fullAddress']); ?></p>
-    </div>
+                                <?php foreach ($upcomingEvents as $event): ?>
+                                    <div class="upcoming-event-card" data-event-id="<?php echo $event['eventID']; ?>">
+                                        <h3><?php echo htmlspecialchars($event['eventName']); ?></h3>
+                                        <p><strong>Date & Time:</strong> <?php echo htmlspecialchars(date("F j, Y g:i A", strtotime($event['eventDate'] . ' ' . $event['eventTime']))); ?></p>
+                                        <p><strong>Location:</strong> <?php echo htmlspecialchars($event['fullAddress']); ?></p>
+                                    </div>
 
-    <!-- Popup for Event Details -->
-    <div id="eventPopup-<?php echo $event['eventID']; ?>" class="popup">
-        <div class="popup-content">
-            <span class="close" onclick="closePopup(<?php echo $event['eventID']; ?>)">&times;</span>
-            <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
-            <p><strong>Date & Time:</strong> <?php echo htmlspecialchars(date("F j, Y g:i A", strtotime($event['eventDate'] . ' ' . $event['eventTime']))); ?></p>
-            <p><strong>Location:</strong> <?php echo htmlspecialchars($event['fullAddress']); ?></p>
-            <p><strong>Description:</strong> <?php echo htmlspecialchars($event['eventDescription']); ?></p>
+                                    <!-- Popup for Event Details -->
+                                    <div id="eventPopup-<?php echo $event['eventID']; ?>" class="popup">
+                                        <div class="popup-content">
+                                            <span class="close" onclick="closePopup(<?php echo $event['eventID']; ?>)">&times;</span>
+                                            <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
+                                            <p><strong>Date & Time:</strong> <?php echo htmlspecialchars(date("F j, Y g:i A", strtotime($event['eventDate'] . ' ' . $event['eventTime']))); ?></p>
+                                            <p><strong>Location:</strong> <?php echo htmlspecialchars($event['fullAddress']); ?></p>
+                                            <p><strong>Description:</strong> <?php echo htmlspecialchars($event['eventDescription']); ?></p>
 
-            <!-- Map Container -->
-            <div id="eventMap-<?php echo $event['eventID']; ?>" class="event-map" style="height: 200px; margin: 20px 0;"></div>
+                                            <!-- Map Container -->
+                                            <div id="eventMap-<?php echo $event['eventID']; ?>" class="event-map" style="height: 200px; margin: 20px 0;"></div>
 
-            <!-- Users Signed Up Section -->
-            <h3>Users Signed Up</h3>
-            <div id="userList-<?php echo $event['eventID']; ?>" class="user-list">
-                <!-- Users will be dynamically loaded here -->
-            </div>
+                                            <!-- Users Signed Up Section -->
+                                            <h3>Users Signed Up</h3>
+                                            <div id="userList-<?php echo $event['eventID']; ?>" class="user-list">
+                                                <!-- Users will be dynamically loaded here -->
+                                            </div>
 
-            <!-- Delete Event Button (Visible only to the creator) -->
-            <?php if (isset($_SESSION['user']['userID']) && $_SESSION['user']['userID'] == $event['createdByUserID']): ?>
-                <button class="delete-event-button" data-event-id="<?php echo $event['eventID']; ?>">Delete Event</button>
-            <?php endif; ?>
-        </div>
-    </div>
-<?php endforeach; ?>
+                                            <!-- Delete Event Button (Visible only to the creator) -->
+                                            <?php if (isset($_SESSION['user']['userID']) && $_SESSION['user']['userID'] == $event['createdByUserID']): ?>
+                                                <button class="delete-event-button" data-event-id="<?php echo $event['eventID']; ?>">Delete Event</button>
+                                            <?php endif; ?>
+                                        </div>
+                                    </div>
+                                <?php endforeach; ?>
                             </div>
                         <?php else: ?>
                             <p>No upcoming events in the next three weeks.</p>
@@ -517,178 +517,257 @@ while ($row = mysqli_fetch_assoc($result)) {
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-            /* ////////////////////////////// OVERLAY CODE, LOGIN ADN SIGN UP POPUP CODE, ///////////////////////////////// */
+            /* ///////////////////// ALL POPUP & FORM SUBMISSION LOGIC //////////////////// */
 
-            // Function to show the overlay
-            function overlayLoginSignupVisible() {
-                const popupOverlay = document.getElementById("popup-overlay");
-                const body = document.body;
-                popupOverlay.style.display = "block"; // Show overlay
-                body.classList.add("nav-open"); // Prevent scrolling
-            }
-
-            // Function to hide the overlay
-            function overlayLoginSignupHidden() {
-                const popupOverlay = document.getElementById("popup-overlay");
-                const body = document.body;
-                popupOverlay.style.display = "none"; // Hide overlay
-                body.classList.remove("nav-open"); // Allow scrolling
-            }
-
-            // Function to open the login popup
-            function openLoginPopup() {
-                document.getElementById("loginPopup").style.display = "block";
-                document.getElementById("signupPopup").style.display = "none"; // Hide signup popup
-                overlayLoginSignupVisible(); // Show overlay
-            }
-
-            // Function to close the login popup
-            function closeLoginPopup() {
-                document.getElementById("loginPopup").style.display = "none";
-                overlayLoginSignupHidden(); // Hide overlay
-            }
-
-            // Function to open the signup popup
-            function openSignupPopup() {
-                document.getElementById("signupPopup").style.display = "block";
-                document.getElementById("loginPopup").style.display = "none"; // Hide login popup
-                overlayLoginSignupVisible(); // Keep overlay visible
-            }
-
-            // Function to close the signup popup
-            function closeSignupPopup() {
-                document.getElementById("signupPopup").style.display = "none";
-                overlayLoginSignupHidden(); // Hide overlay
-            }
-
-            // Attach event listeners to close buttons
-            const closeLoginButton = document.querySelector("#loginPopup .close");
-            const closeSignupButton = document.querySelector("#signupPopup .close");
-
-            if (closeLoginButton) {
-                closeLoginButton.addEventListener("click", closeLoginPopup);
-            }
-
-            if (closeSignupButton) {
-                closeSignupButton.addEventListener("click", closeSignupPopup);
-            }
-
-
-            // Add event listener to the overlay to close popups when clicking outside
-
-            const popupOverlay = document.getElementById("popup-overlay");
+            // Constants for DOM elements
+            const popupOverlay = document.getElementById("popupOverlay");
             const loginPopup = document.getElementById("loginPopup");
             const signupPopup = document.getElementById("signupPopup");
+            const playersPopup = document.getElementById("playerPopup");
+            const addReviewPopup = document.getElementById("reviewPopup");
+            const seeReviewPopup = document.getElementById("seeAllReviewsPopup");
+            const alreadyReviewed = document.getElementById("alreadyReviewedPopup");
 
-            // Close login popup when clicking outside
-            popupOverlay.addEventListener("click", function(event) {
-                if (!loginPopup.contains(event.target) && !signupPopup.contains(event.target)) {
-                    closeLoginPopup();
-                    closeSignupPopup();
+            // Track open popups
+            let openPopups = [];
+
+            // Function to toggle overlay visibility
+            function toggleOverlay() {
+                if (!popupOverlay) {
+                    console.error("Overlay element not found!");
+                    return;
                 }
-            });
 
-            // Update the "Sign Up" button in the login popup
-            document.querySelector("#loginPopup .signup-prompt button").addEventListener("click", function() {
-                openSignupPopup(); // Open signup popup and keep overlay visible
-            });
+                // Show or hide the overlay based on the number of open popups
+                popupOverlay.style.display = openPopups.length > 0 ? "block" : "none";
+                document.body.classList.toggle("nav-open", openPopups.length > 0);
 
+                // Add event listener to close popups when the overlay is clicked
+                popupOverlay.addEventListener("click", function(event) {
+                    // Ensure the click is on the overlay itself, not its children
+                    if (event.target === popupOverlay) {
+                        // Close all open popups
+                        openPopups.forEach(popup => {
+                            popup.style.display = "none";
+                        });
 
+                        // Clear the list of open popups
+                        openPopups = [];
 
-            /* ////////////////////////////// PROCESSING CODE FOR FORMS, LOGIN REQUIRED,  ///////////////////////////////// */
+                        // Hide the overlay
+                        toggleOverlay();
+                    }
+                });
+            }
 
-            // Login Form Submission
-            document.getElementById("loginForm").addEventListener("submit", function(event) {
-                event.preventDefault();
+            // Function to open a specific popup (general use)
+            function openPopup(popupElement) {
+                if (!popupElement) {
+                    console.error("Popup element not found!");
+                    return;
+                }
 
-                let formData = new FormData(this);
+                // Close all other popups
+                openPopups.forEach(popup => {
+                    if (popup !== popupElement) {
+                        popup.style.display = "none";
+                    }
+                });
 
-                fetch("login.php", {
-                        method: "POST",
-                        body: formData
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.success) {
-                            alert(data.message)
-                            setTimeout(() => {
-                                closeLoginPopup();
-                                overlayLoginSignupHidden();
-                                location.reload();
-                            }, 1000);
+                // Open the requested popup
+                popupElement.style.display = "block";
+                openPopups = [popupElement]; // Reset the list of open popups
+                toggleOverlay();
+            }
+
+            // Function to open a specific popup (requires login)
+            function openPopupAuth(popupElement, courtID = null) {
+                requireLogin(function() {
+                    if (courtID) {
+                        console.log("Court ID:", courtID); // Log the courtID for debugging
+                        // Set the courtID in the hidden input field (if applicable)
+                        const courtIDInput = popupElement.querySelector("#courtID");
+                        if (courtIDInput) {
+                            courtIDInput.value = courtID;
+                            console.log("Hidden input value set to:", courtIDInput.value); // Debugging
                         } else {
-                            alert(data.message)
+                            console.error("Hidden input for courtID not found!"); // Debugging
                         }
-                    })
-                    .catch(error => console.error("Error:", error));
+                    }
+                    openPopup(popupElement);
+                });
+            }
 
-            });
+            // Function to close a specific popup
+            function closePopup(popupElement) {
+                if (!popupElement) {
+                    console.error("Popup element not found!");
+                    return;
+                }
+                popupElement.style.display = "none";
+                openPopups = openPopups.filter(popup => popup !== popupElement);
+                toggleOverlay();
+            }
 
-            // Signup Form Submission
-            document.getElementById("signupForm").addEventListener("submit", function(event) {
-                event.preventDefault();
-
-                let formData = new FormData(this);
-
-                fetch("signUp.php", {
-                        method: "POST",
-                        body: formData
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.success) {
-                            alert(data.message)
-                            setTimeout(() => {
-                                closeSignupPopup();
-                                overlayLoginSignupHidden();
-                                openLoginPopup();
-                            }, 1000);
-                        } else {
-                            alert(data.message)
-                        }
-                    })
-                    .catch(error => console.error("Error:", error));
-            });
-
-            // Function to check if the user is logged in
+            // Check if the user is logged in
             function requireLogin(callback) {
                 const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
-                console.log("Is Logged In:", <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>);
-
                 if (isLoggedIn) {
-                    // If logged in, execute the callback
-                    if (callback) callback();
+                    callback();
                 } else {
-                    // If not logged in, show the login popup
-                    openLoginPopup();
-
-                    // Listen for successful login
-                    document.getElementById("loginForm").addEventListener("submit", function(event) {
-                        event.preventDefault();
-
-                        let formData = new FormData(this);
-
-                        fetch("login.php", {
-                                method: "POST",
-                                body: formData,
-                            })
-                            .then((response) => response.json())
-                            .then((data) => {
-                                if (data.success) {
-                                    alert(data.message);
-                                    setTimeout(() => {
-                                        closeLoginPopup();
-                                        overlayLoginSignupHidden();
-                                        if (callback) callback(); // Execute the callback after login
-                                    }, 1000);
-                                } else {
-                                    alert(data.message);
-                                }
-                            })
-                            .catch((error) => console.error("Error:", error));
-                    });
+                    openPopup(loginPopup); // Open login popup if not logged in
                 }
             }
+
+            // Handle form submissions
+            function handleFormSubmission(formId, url, successCallback) {
+                const form = document.getElementById(formId); // Get the form element by ID
+                if (!form) {
+                    console.error(`Form with ID ${formId} not found!`);
+                    return;
+                }
+
+                // Attach an event listener to the form's submit event
+                form.addEventListener("submit", function(event) {
+                    event.preventDefault(); // Prevent the default form submission behavior
+
+                    const formData = new FormData(form); // Collect form data
+
+                    // Log form data for debugging
+                    for (let [key, value] of formData.entries()) {
+                        console.log(key, value); // Debugging
+                    }
+
+                    // Send the form data to the server using fetch
+                    fetch(url, {
+                            method: "POST",
+                            body: formData,
+                        })
+                        .then((response) => {
+                            console.log("Raw response:", response); // Debugging
+                            if (!response.ok) {
+                                throw new Error("Network response was not ok");
+                            }
+                            return response.text(); // Use .text() for debugging
+                        })
+                        .then((data) => {
+                            console.log("Response data:", data); // Debugging
+                            try {
+                                const jsonData = JSON.parse(data); // Parse the response as JSON
+                                if (jsonData.success) {
+                                    alert(jsonData.message);
+                                    if (successCallback) successCallback();
+                                } else {
+                                    alert(jsonData.message);
+                                }
+                            } catch (error) {
+                                console.error("Error parsing JSON:", error);
+                                alert("An unexpected error occurred. Please try again.");
+                            }
+                        })
+                        .catch((error) => {
+                            console.error("Error:", error);
+                            alert("An error occurred. Please try again.");
+                        });
+                });
+            }
+
+            // Handle login form submission
+            handleFormSubmission("loginForm", "login.php", function() {
+                closePopup(loginPopup);
+                toggleOverlay();
+                location.reload();
+            });
+
+            // Handle signup form submission
+            handleFormSubmission("signupForm", "signUp.php", function() {
+                closePopup(signupPopup);
+                toggleOverlay();
+                openPopup(loginPopup);
+            });
+
+            handleFormSubmission("reviewForm", "addReview.php", function() {
+                closePopup(addReviewPopup);
+                toggleOverlay();
+                location.reload();
+            });
+
+
+            // event delegation for check in check out
+            document.addEventListener("click", function(event) {
+                // Check if the clicked element is a check-in/check-out button
+                if (event.target.classList.contains("check-btn") && event.target.getAttribute("data-action")) {
+                    event.preventDefault(); // Prevent default behavior
+                    const button = event.target; // Get the clicked button
+                    const courtID = button.getAttribute("data-court-id"); // Get courtID from data attribute
+                    const action = button.getAttribute("data-action"); // Get action (checkin/checkout)
+
+                    // Ensure the user is logged in before proceeding
+                    requireLogin(function() {
+                        submitCheckInOut(courtID, action); // Call the check-in/check-out function
+                    });
+                }
+            });
+
+            // event delgation for viewing players
+            document.addEventListener("click", function(event) {
+                // Check if the clicked element is a view players button
+                if (event.target.classList.contains("view-players-btn")) {
+                    event.preventDefault(); // Prevent default behavior
+                    const courtID = event.target.getAttribute("data-court-id"); // Get courtID from data attribute
+
+                    // Fetch players and open the popup
+                    fetchPlayers(courtID);
+                    openPopup(document.getElementById(`playerPopup-${courtID}`));
+                }
+            });
+
+            // Event delegation for popup close buttons
+            document.addEventListener("click", function(event) {
+                if (event.target.classList.contains("close")) {
+                    const popup = event.target.closest(".popup");
+                    if (popup) {
+                        closePopup(popup);
+                    }
+                }
+            });
+
+            function getCourtIDFromURL() {
+                const urlParams = new URLSearchParams(window.location.search);
+                return urlParams.get('courtID'); // Returns the courtID as a string (or null if not found)
+            }
+
+            document.getElementById("signupButton")?.addEventListener("click", function() {
+                openPopup(signupPopup); // Does not require login
+            });
+
+            document.getElementById("loginButton")?.addEventListener("click", function() {
+                openPopup(loginPopup); // Opens the login popup
+            });
+
+            // Event listener for "See All Reviews" button
+            document.getElementById("seeAllReviews")?.addEventListener("click", function() {
+                const courtID = getCourtIDFromURL();
+                if (courtID) {
+                    fetchReviews(courtID);
+                    openPopup(seeReviewPopup);
+                } else {
+                    alert("Court ID not found in the URL.");
+                }
+            });
+
+            document.getElementById("addReview")?.addEventListener("click", function() {
+                const courtID = getCourtIDFromURL();
+                if (courtID) {
+                    openPopupAuth(addReviewPopup, courtID);
+                } else {
+                    alert("Court ID not found in the URL.");
+                }
+            });
+
+
+
+            /* ///////////////////////////////////////////////////////// */
 
             // ==================== General Utility Functions ====================
             function setElementHeight(element, height) {
@@ -762,103 +841,103 @@ while ($row = mysqli_fetch_assoc($result)) {
             }
 
             document.addEventListener("DOMContentLoaded", function() {
-    const eventCards = document.querySelectorAll(".upcoming-event-card");
-    const overlay = document.getElementById("overlay");
+                const eventCards = document.querySelectorAll(".upcoming-event-card");
+                const overlay = document.getElementById("overlay");
 
-    eventCards.forEach(card => {
-        card.addEventListener("click", function() {
-            const eventID = this.getAttribute("data-event-id");
-            const popup = document.getElementById(`eventPopup-${eventID}`);
+                eventCards.forEach(card => {
+                    card.addEventListener("click", function() {
+                        const eventID = this.getAttribute("data-event-id");
+                        const popup = document.getElementById(`eventPopup-${eventID}`);
 
-            // Show the popup and overlay
-            popup.style.display = "block";
-            overlay.style.display = "block";
+                        // Show the popup and overlay
+                        popup.style.display = "block";
+                        overlay.style.display = "block";
 
-            // Load registered users
-            fetchRegisteredUsers(eventID);
+                        // Load registered users
+                        fetchRegisteredUsers(eventID);
 
-            // Initialize the map
-            initializeMap(eventID, <?php echo $event['latitude']; ?>, <?php echo $event['longitude']; ?>);
-        });
-    });
+                        // Initialize the map
+                        initializeMap(eventID, <?php echo $event['latitude']; ?>, <?php echo $event['longitude']; ?>);
+                    });
+                });
 
-    // Close the popup
-    window.closePopup = function(eventID) {
-        const popup = document.getElementById(`eventPopup-${eventID}`);
-        popup.style.display = "none";
-        overlay.style.display = "none";
-    };
+                // Close the popup
+                window.closePopup = function(eventID) {
+                    const popup = document.getElementById(`eventPopup-${eventID}`);
+                    popup.style.display = "none";
+                    overlay.style.display = "none";
+                };
 
-    // Close the popup when clicking outside of it
-    overlay.addEventListener("click", function() {
-        document.querySelectorAll(".popup").forEach(popup => {
-            popup.style.display = "none";
-        });
-        overlay.style.display = "none";
-    });
+                // Close the popup when clicking outside of it
+                overlay.addEventListener("click", function() {
+                    document.querySelectorAll(".popup").forEach(popup => {
+                        popup.style.display = "none";
+                    });
+                    overlay.style.display = "none";
+                });
 
-    // Handle delete event button
-    document.querySelectorAll(".delete-event-button").forEach(button => {
-        button.addEventListener("click", function() {
-            const eventID = this.getAttribute("data-event-id");
-            if (confirm("Are you sure you want to delete this event?")) {
-                deleteEvent(eventID);
-            }
-        });
-    });
-});
+                // Handle delete event button
+                document.querySelectorAll(".delete-event-button").forEach(button => {
+                    button.addEventListener("click", function() {
+                        const eventID = this.getAttribute("data-event-id");
+                        if (confirm("Are you sure you want to delete this event?")) {
+                            deleteEvent(eventID);
+                        }
+                    });
+                });
+            });
 
-// Fetch registered users for the event
-function fetchRegisteredUsers(eventID) {
-    fetch(`getRegisteredUsers.php?eventID=${eventID}`)
-        .then(response => response.json())
-        .then(data => {
-            const userList = document.getElementById(`userList-${eventID}`);
-            userList.innerHTML = ""; // Clear existing content
+            // Fetch registered users for the event
+            function fetchRegisteredUsers(eventID) {
+                fetch(`getRegisteredUsers.php?eventID=${eventID}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        const userList = document.getElementById(`userList-${eventID}`);
+                        userList.innerHTML = ""; // Clear existing content
 
-            if (data.success) {
-                data.users.forEach(user => {
-                    const userCard = document.createElement("div");
-                    userCard.className = "user-card";
-                    userCard.innerHTML = `
+                        if (data.success) {
+                            data.users.forEach(user => {
+                                const userCard = document.createElement("div");
+                                userCard.className = "user-card";
+                                userCard.innerHTML = `
                         <p><strong>Name:</strong> ${user.firstName} ${user.lastName}</p>
                         <p><strong>Email:</strong> ${user.email}</p>
                     `;
-                    userList.appendChild(userCard);
-                });
-            } else {
-                userList.innerHTML = "<p>No users registered yet.</p>";
+                                userList.appendChild(userCard);
+                            });
+                        } else {
+                            userList.innerHTML = "<p>No users registered yet.</p>";
+                        }
+                    })
+                    .catch(error => console.error("Error fetching users:", error));
             }
-        })
-        .catch(error => console.error("Error fetching users:", error));
-}
 
-// Initialize the map
-function initializeMap(eventID, latitude, longitude) {
-    const map = L.map(`eventMap-${eventID}`).setView([latitude, longitude], 15);
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    }).addTo(map);
+            // Initialize the map
+            function initializeMap(eventID, latitude, longitude) {
+                const map = L.map(`eventMap-${eventID}`).setView([latitude, longitude], 15);
+                L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                }).addTo(map);
 
-    L.marker([latitude, longitude]).addTo(map);
-}
-
-// Delete event
-function deleteEvent(eventID) {
-    fetch(`deleteEvent.php?eventID=${eventID}`, {
-        method: "DELETE",
-    })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                alert("Event deleted successfully.");
-                location.reload(); // Refresh the page
-            } else {
-                alert("Failed to delete event: " + data.message);
+                L.marker([latitude, longitude]).addTo(map);
             }
-        })
-        .catch(error => console.error("Error deleting event:", error));
-}
+
+            // Delete event
+            function deleteEvent(eventID) {
+                fetch(`deleteEvent.php?eventID=${eventID}`, {
+                        method: "DELETE",
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            alert("Event deleted successfully.");
+                            location.reload(); // Refresh the page
+                        } else {
+                            alert("Failed to delete event: " + data.message);
+                        }
+                    })
+                    .catch(error => console.error("Error deleting event:", error));
+            }
 
 
             // ==================== FullCalendar Initialization ====================
