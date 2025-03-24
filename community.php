@@ -85,7 +85,7 @@ $userID = $_SESSION['userID'] ?? null;
         <!-- Login Popup -->
         <div id="loginPopup" class="popup">
             <div class="popup-content">
-                <span class="close" onclick="closeLoginPopup();">&times;</span>
+                <span class="close">&times;</span>
                 <h2 class="popup-header">Login Required</h2>
                 <form id="loginForm">
                     <label for="email" class="popup-label">Email:</label>
@@ -102,7 +102,7 @@ $userID = $_SESSION['userID'] ?? null;
                 </div>
                 <!-- New Section: Sign Up Prompt -->
                 <div class="signup-prompt">
-                    <button onclick="openSignupPopup();" class="popup-button">Sign Up</button>
+                    <button class="popup-button">Sign Up</button>
                 </div>
             </div>
         </div>
@@ -110,7 +110,7 @@ $userID = $_SESSION['userID'] ?? null;
         <!-- Signup Popup -->
         <div id="signupPopup" class="popup">
             <div class="popup-content">
-                <span class="close" onclick="closeSignupPopup();">&times;</span>
+                <span class="close">&times;</span>
                 <h2 class="popup-header">Sign Up</h2>
                 <form id="signupForm">
                     <label for="firstName" class="popup-label">First Name:</label>
@@ -146,7 +146,7 @@ $userID = $_SESSION['userID'] ?? null;
         <!-- Event RSVP Popup -->
         <div id="eventRSVPPopup" class="popup">
             <div class="popup-content">
-                <span class="close" onclick="closeEventRSVPPopup();">&times;</span>
+                <span class="close">&times;</span>
                 <h2 class="popup-header">Event Details</h2>
                 <div id="eventDetailsContainer" class="event-details-container">
                     <!-- Event details will be inserted here -->
