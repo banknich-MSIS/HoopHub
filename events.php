@@ -467,11 +467,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                             </div>
                         </div>
                     <?php endforeach; ?>
-
-                    <!-- Load More Button -->
-                    <?php if (count($events) >= $limit): ?>
-                        <button id="load-more-button" data-page="<?php echo $page + 1; ?>">Load More</button>
-                    <?php endif; ?>
                 </section>
                 <div id="load-more-container"></div>
             </div>
