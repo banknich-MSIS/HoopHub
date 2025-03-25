@@ -2610,6 +2610,7 @@ textarea#event-description {
   height: 100%;
   width: auto;
   position: absolute;
+  border-radius: 8px;
   right: 0;
   max-width: none !important; /* Remove any forced width restrictions */
   max-height: 100%;

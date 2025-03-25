@@ -72,7 +72,7 @@ mysqli_close($con);
     <div id="addStatsPopup" class="popup" style="display: none;">
         <div class="popup-content">
             <!-- Close Button -->
-            <span class="close" onclick="hideAddStatsPopup()">&times;</span>
+            <span class="close">&times;</span>
 
             <!-- Popup Title -->
             <h2 class="add-h2">Add Stats</h2>

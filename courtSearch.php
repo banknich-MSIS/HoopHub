@@ -889,38 +889,37 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                     const courtImage = court.profilePicture || 'Images/Courts/basketballBackground.jpg';
                     const courtID = court.courtID;
 
-                    // Check if the current user is checked in
-                    let isCheckedIn = false;
-                    if (<?php echo isset($_SESSION['userID']) ? 'true' : 'false'; ?>) {
-                        const userID = <?php echo isset($_SESSION['userID']) ? $_SESSION['userID'] : 'null'; ?>;
-                        fetch(`checkInStatus.php?courtID=${courtID}&userID=${userID}`)
-                            .then(response => response.json())
-                            .then(data => {
-                                isCheckedIn = data.isCheckedIn;
-                            });
-                    }
+                    // Create anchor tag that links to the court details
+                    const courtLink = document.createElement("a");
+                    courtLink.href = `courtDetails.php?courtID=${courtID}`;
+                    courtLink.className = "court-card-link";
 
                     // Create court card
                     const courtCard = document.createElement("div");
                     courtCard.className = "court-card";
                     courtCard.innerHTML = `
-                <img src="${courtImage}" alt="Court Image" class="court-card-image">
-                <div class="court-banner">
-                    <h2>${court.name}</h2>
-                    <p>${fullAddress}</p>
-                    <p><strong>Players:</strong> ${court.playerCount}</p>
-                    <?php if (isset($_SESSION['userID'])): ?>
-                        <form id="checkInForm" action="activePlayer.php" method="POST">
-                            <input type="hidden" name="courtID" value="${courtID}">
-                            <button type="submit" name="action" value="${isCheckedIn ? 'checkout' : 'checkin'}" class="check-btn">
-                                ${isCheckedIn ? 'Check Out' : 'Check In'}
-                            </button>
-                        </form>
-                    <?php endif; ?>
-                </div>
-            `;
-                    scrollWheelSection.appendChild(courtCard);
+            <img src="${courtImage}" alt="Court Image" class="court-card-image">
+            <div class="court-banner">
+                <h2>${court.name}</h2>
+                <p>${fullAddress}</p>
+                <p><strong>Players:</strong> ${court.playerCount}</p>
+            </div>
+        `;
+
+                    // Append card to link, then link to section
+                    courtLink.appendChild(courtCard);
+                    scrollWheelSection.appendChild(courtLink);
                 });
+
+                // Add Load More button if needed
+                if (courts.length >= <?php echo $limit; ?>) {
+                    const loadMoreButton = document.createElement("button");
+                    loadMoreButton.className = "load-more";
+                    loadMoreButton.id = "load-more-button";
+                    loadMoreButton.textContent = "Load More";
+                    loadMoreButton.setAttribute("data-page", "2");
+                    scrollWheelSection.appendChild(loadMoreButton);
+                }
             }
 
 
