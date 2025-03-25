@@ -515,6 +515,54 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
         }
 
         /* ////////////////////////////// COURT SEARCH FUNCTIONALITY ///////////////////////////////// */
+        let map;
+        let courtMarkers = [];
+
+        // Initialize map with all courts
+        function initMap() {
+            map = L.map("map").setView([39.1658, -86.5260], 13);
+            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+
+            // Add initial court markers
+            updateMapMarkers(<?php echo json_encode($courts); ?>);
+        }
+
+        // Update map markers
+        function updateMapMarkers(courts) {
+            // Clear existing markers
+            courtMarkers.forEach(marker => map.removeLayer(marker));
+            courtMarkers = [];
+
+            // Custom icon
+            const customIcon = L.icon({
+                iconUrl: "Images/Icons/basketballPingIcon.svg",
+                iconSize: [32, 32],
+                iconAnchor: [16, 32],
+                popupAnchor: [0, -32]
+            });
+
+            // Add new markers
+            courts.forEach(court => {
+                if (court.latitude && court.longitude) {
+                    const marker = L.marker([court.latitude, court.longitude], {
+                        icon: customIcon
+                    }).addTo(map).bindPopup(
+                        `<b>${court.name}</b><br>${court.full_address}<br>
+                    <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`
+                    );
+                    courtMarkers.push(marker);
+                }
+            });
+
+            // Zoom to show all markers if we have any
+            if (courtMarkers.length > 0) {
+                const markerGroup = new L.featureGroup(courtMarkers);
+                map.fitBounds(markerGroup.getBounds());
+            }
+        }
+
         // Load courts from API
         async function loadCourts(page = 1, filters = {}) {
             const params = new URLSearchParams({
@@ -526,7 +574,13 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             try {
                 const response = await fetch(`filterCourts.php?${params}`);
                 if (!response.ok) throw new Error('Network response was not ok');
-                return await response.json();
+                const data = await response.json();
+
+                if (data.error) {
+                    console.error('API Error:', data.error);
+                    return [];
+                }
+                return data;
             } catch (error) {
                 console.error('Error loading courts:', error);
                 return [];
@@ -563,6 +617,11 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             const container = document.querySelector(".court-window-display");
             container.innerHTML = '';
 
+            if (courts.length === 0) {
+                container.innerHTML = '<p class="no-results">No courts found matching your criteria</p>';
+                return;
+            }
+
             courts.forEach(court => {
                 container.appendChild(createCourtCard(court));
             });
@@ -579,57 +638,30 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
         // Initialize the page
         document.addEventListener("DOMContentLoaded", async function() {
-            // Initialize map
-            var map = L.map("map").setView([39.1658, -86.5260], 13);
-            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-            }).addTo(map);
-
-            // Custom map marker
-            var customIcon = L.icon({
-                iconUrl: "Images/Icons/basketballPingIcon.svg",
-                iconSize: [32, 32],
-                iconAnchor: [16, 32],
-                popupAnchor: [0, -32]
-            });
-
-            // Add markers for all courts
-            <?php foreach ($courts as $court): ?>
-                <?php if (!$court['needs_geocoding']): ?>
-                    var marker = L.marker([<?php echo $court['latitude']; ?>, <?php echo $court['longitude']; ?>], {
-                        icon: customIcon
-                    }).addTo(map).bindPopup(
-                        `<b><?php echo addslashes($court['name']); ?></b><br>
-                    <?php echo addslashes($court['full_address']); ?><br>
-                    <a href="courtDetails.php?courtID=<?php echo $court['courtID']; ?>">View Details</a>`
-                    );
-                <?php endif; ?>
-            <?php endforeach; ?>
+            initMap();
 
             // Load initial courts
-            const initialCourts = await loadCourts(1, {
-                searchInput: document.getElementById('searchInput').value,
-                'court-type': document.getElementById('court-type').value,
-                'location-search': document.getElementById('location-search').value,
-                radius: document.getElementById('radius').value
-            });
-
+            const initialCourts = await loadCourts(1, getCurrentFilters());
             updateScrollWheel(initialCourts);
         });
 
-        // Handle filter form submission
-        document.getElementById('court-filter-form').addEventListener('submit', async function(e) {
-            e.preventDefault();
-
-            const filters = {
+        // Get current filter values
+        function getCurrentFilters() {
+            return {
                 searchInput: document.getElementById('searchInput').value.trim(),
                 'court-type': document.getElementById('court-type').value,
                 'location-search': document.getElementById('location-search').value.trim(),
                 radius: document.getElementById('radius').value
             };
+        }
 
-            const courts = await loadCourts(1, filters);
+        // Handle filter form submission
+        document.getElementById('court-filter-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const courts = await loadCourts(1, getCurrentFilters());
             updateScrollWheel(courts);
+            updateMapMarkers(courts);
         });
 
         // Handle load more button
@@ -638,14 +670,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 const btn = e.target;
                 const page = parseInt(btn.getAttribute('data-page'));
 
-                const filters = {
-                    searchInput: document.getElementById('searchInput').value.trim(),
-                    'court-type': document.getElementById('court-type').value,
-                    'location-search': document.getElementById('location-search').value.trim(),
-                    radius: document.getElementById('radius').value
-                };
-
-                loadCourts(page, filters).then(courts => {
+                loadCourts(page, getCurrentFilters()).then(courts => {
                     courts.forEach(court => {
                         document.querySelector('.court-window-display')
                             .insertBefore(createCourtCard(court), btn);
@@ -659,6 +684,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 });
             }
         });
+
 
         /* ////////////////////////////// NAVIGATION MENU ///////////////////////////////// */
         const hamburger = document.querySelector(".hamburger");
