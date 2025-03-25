@@ -535,7 +535,6 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             courtMarkers.forEach(marker => map.removeLayer(marker));
             courtMarkers = [];
 
-            // Custom icon
             const customIcon = L.icon({
                 iconUrl: "Images/Icons/basketballPingIcon.svg",
                 iconSize: [32, 32],
@@ -543,7 +542,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 popupAnchor: [0, -32]
             });
 
-            // Add markers for all received courts
+            // Just display whatever courts are passed in
             courts.forEach(court => {
                 if (court.latitude && court.longitude) {
                     const marker = L.marker([court.latitude, court.longitude], {
@@ -556,13 +555,10 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 }
             });
 
-            // Fit bounds if we have markers
-            if (courtMarkers.length > 0) {
+            // Auto-zoom only if we didn't get specific coordinates
+            if (courtMarkers.length > 0 && !(filters['location-search'] && filters.radius > 0)) {
                 const markerGroup = new L.featureGroup(courtMarkers);
                 map.fitBounds(markerGroup.getBounds());
-            } else {
-                // Default to Bloomington if no courts
-                map.setView([39.1658, -86.5260], 13);
             }
         }
 
@@ -696,9 +692,17 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
         document.getElementById('court-filter-form').addEventListener('submit', async function(e) {
             e.preventDefault();
 
-            const filters = getCurrentFilters();
+            // Clear existing markers immediately
+            courtMarkers.forEach(marker => map.removeLayer(marker));
+            courtMarkers = [];
 
-            // If zip code is provided, center map on it
+            const filters = getCurrentFilters();
+            const courts = await loadCourts(1, filters);
+
+            // Only update map after we have filtered results
+            updateMapMarkers(courts);
+
+            // Center map if zip code provided
             if (filters['location-search'] && filters.radius > 0) {
                 geocodeZipCode(filters['location-search']).then(coords => {
                     if (coords) {
@@ -706,11 +710,6 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                     }
                 });
             }
-
-            // Load and display filtered courts
-            const courts = await loadCourts(1, filters);
-            updateScrollWheel(courts);
-            updateMapMarkers(courts);
         });
 
         // Update getCurrentFilters() to clean inputs
