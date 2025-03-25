@@ -138,7 +138,7 @@ CREATE TABLE Court (
     name VARCHAR(100) NOT NULL,
     addressID INT,
     surfaceType ENUM('wooden','blacktop','other'),
-    indoorOutdoor ENUM('indoor', 'outdoor'),
+    courtType ENUM('indoor', 'outdoor'),
     rimSize ENUM('standard', 'non-standard'),
     courtSize ENUM('full', 'half', 'other'),
     lightingAvailable ENUM('none', 'some', 'full'),
@@ -595,7 +595,7 @@ INSERT INTO Members (userID, teamID, role, joinedAt) VALUES
 (29, 8, 'Captain', '2022-01-23'),
 (30, 8, 'Player', '2022-02-26');
 
-INSERT INTO Court (name, addressID, surfaceType, indoorOutdoor, rimSize, courtSize, lightingAvailable, courtCondition) VALUES
+INSERT INTO Court (name, addressID, surfaceType, courtType, rimSize, courtSize, lightingAvailable, courtCondition) VALUES
 ('Twin Lakes Recreation Center', 1, 'wooden', 'indoor', 'standard', 'full', 'full', 'Good'),
 ('Bryan Park Basketball Court', 2, 'blacktop', 'outdoor', 'standard', 'full', 'some', 'Fair'),
 ('Sherwood Oaks Park Court', 3, 'other', 'outdoor', 'standard', 'half', 'none', 'Fair'),

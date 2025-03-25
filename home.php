@@ -18,7 +18,7 @@ $courtID = $courtOfTheWeek['courtID'];
 // Fetch court details based on courtID
 $sql = "
     SELECT c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address,
-           c.surfaceType, c.indoorOutdoor, c.courtCount, c.courtSize, c.lightingAvailable, c.courtCondition
+           c.surfaceType, c.courtType, c.courtCount, c.courtSize, c.lightingAvailable, c.courtCondition
     FROM Court c
     JOIN Address a ON c.addressID = a.addressID
     WHERE c.courtID = $courtID;
@@ -151,7 +151,7 @@ $reviewCount = $avgReviewData['reviewCount'];
                         <p><strong>Details:</strong>
                             <?php
                             $details = [];
-                            $details[] = ($courtOfTheWeek['indoorOutdoor'] === 'indoor') ? 'Indoors' : 'Outdoors';
+                            $details[] = ($courtOfTheWeek['courtType'] === 'indoor') ? 'Indoors' : 'Outdoors';
                             $courtOfTheWeekSize = ($courtOfTheWeek['courtSize'] === 'full') ? 'Full Court' : (($courtOfTheWeek['courtSize'] === 'half') ? 'Half Court' : $courtOfTheWeek['courtSize']);
 
                             // Handle surfaceType
@@ -165,7 +165,7 @@ $reviewCount = $avgReviewData['reviewCount'];
                             }
 
                             $details[] = $courtOfTheWeekSize . " - " . $surfaceType . ", " . $courtOfTheWeek['courtCount'] . " Courts"; // Fixed: Use $courtOfTheWeek['courtCount']
-                            if ($courtOfTheWeek['indoorOutdoor'] === 'outdoor' && !empty($courtOfTheWeek['lightingAvailable'])) {
+                            if ($courtOfTheWeek['courtType'] === 'outdoor' && !empty($courtOfTheWeek['lightingAvailable'])) {
                                 $details[] = "Lighting Available";
                             }
                             echo htmlspecialchars(implode(", ", $details));

@@ -23,7 +23,7 @@ if ($courtID <= 0) {
 // Fetch court details based on courtID
 $sql = "
     SELECT c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address,
-           c.surfaceType, c.indoorOutdoor, c.courtCount, c.courtSize, c.lightingAvailable, c.courtCondition,
+           c.surfaceType, c.courtType, c.courtCount, c.courtSize, c.lightingAvailable, c.courtCondition,
            c.profilePicture, c.latitude, c.longitude
     FROM Court c
     JOIN Address a ON c.addressID = a.addressID
@@ -243,11 +243,11 @@ mysqli_close($con);
                     <p><strong>Details:</strong>
                         <?php
                         $details = [];
-                        $details[] = ($court['indoorOutdoor'] === 'indoor') ? 'Indoors' : 'Outdoors';
+                        $details[] = ($court['courtType'] === 'indoor') ? 'Indoors' : 'Outdoors';
                         $courtSize = ($court['courtSize'] === 'full') ? 'Full Court' : (($court['courtSize'] === 'half') ? 'Half Court' : $court['courtSize']);
                         $surfaceType = ($court['surfaceType'] === 'wooden') ? 'Wood Floors' : $court['courtCondition'];
                         $details[] = $courtSize . " - " . $surfaceType . ", " . $court['courtCount'] . " Courts";
-                        if ($court['indoorOutdoor'] === 'outdoor' && !empty($court['lightingAvailable'])) {
+                        if ($court['courtType'] === 'outdoor' && !empty($court['lightingAvailable'])) {
                             $details[] = "Lighting Available";
                         }
                         echo htmlspecialchars(implode(", ", $details));

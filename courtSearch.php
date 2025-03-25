@@ -45,7 +45,7 @@ $page = isset($_GET['page']) ? intval($_GET['page']) : 1;
 $limit = 10; // Number of courts per page
 $offset = ($page - 1) * $limit; // Calculate the offset
 $searchTerm = isset($_GET['searchInput']) ? $_GET['searchInput'] : '';
-$courtType = isset($_GET['indoorOutdoor']) ? $_GET['indoorOutdoor'] : '';
+$courtType = isset($_GET['courtType']) ? $_GET['courtType'] : '';
 $locationSearch = isset($_GET['location-search']) ? $_GET['location-search'] : '';
 $radius = isset($_GET['radius']) ? $_GET['radius'] : '';
 
@@ -64,7 +64,7 @@ if (!empty($searchTerm)) {
 }
 
 if (!empty($courtType)) {
-    $scrollCourtsQuery .= " AND c.type = '$indoorOutdoor'";
+    $scrollCourtsQuery .= " AND c.type = '$courtType'";
 }
 
 if (!empty($locationSearch)) {
@@ -217,8 +217,8 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 </div>
 
                 <div class="form-field">
-                    <label for="indoorOutdoor" class="popup-label-add-court">Indoor/Outdoor<span style="color:red">*</span></label>
-                    <select id="indoorOutdoor" name="indoorOutdoor" required class="popup-input">
+                    <label for="courtType" class="popup-label-add-court">Indoor/Outdoor<span style="color:red">*</span></label>
+                    <select id="courtType" name="courtType" required class="popup-input">
                         <option value="indoor">Indoor</option>
                         <option value="outdoor">Outdoor</option>
                     </select>
@@ -884,7 +884,11 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 const scrollWheelSection = document.querySelector(".court-window-display");
                 scrollWheelSection.innerHTML = ""; // Clear existing content
 
-                courts.forEach(court => {
+                // Only show first 10 courts initially
+                const courtsToShow = courts.slice(0, 10);
+                const hasMoreCourts = courts.length > 10;
+
+                courtsToShow.forEach(court => {
                     const fullAddress = court.full_address || 'Address not available';
                     const courtImage = court.profilePicture || 'Images/Courts/basketballBackground.jpg';
                     const courtID = court.courtID;
@@ -911,34 +915,64 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                     scrollWheelSection.appendChild(courtLink);
                 });
 
-                // Add Load More button if needed
-                if (courts.length >= <?php echo $limit; ?>) {
+                // Add Load More button if there are more courts to show
+                if (hasMoreCourts) {
                     const loadMoreButton = document.createElement("button");
                     loadMoreButton.className = "load-more";
                     loadMoreButton.id = "load-more-button";
                     loadMoreButton.textContent = "Load More";
                     loadMoreButton.setAttribute("data-page", "2");
+
+                    // Store all courts data for pagination
+                    loadMoreButton.dataset.allCourts = JSON.stringify(courts);
+
                     scrollWheelSection.appendChild(loadMoreButton);
+
+                    // Add click handler for Load More
+                    loadMoreButton.addEventListener("click", function() {
+                        const allCourts = JSON.parse(this.dataset.allCourts);
+                        const currentPage = parseInt(this.getAttribute("data-page"));
+                        const courtsPerPage = 10;
+                        const startIndex = (currentPage - 1) * courtsPerPage;
+                        const endIndex = startIndex + courtsPerPage;
+
+                        // Get next set of courts
+                        const nextCourts = allCourts.slice(startIndex, endIndex);
+
+                        // Append new courts
+                        nextCourts.forEach(court => {
+                            const fullAddress = court.full_address || 'Address not available';
+                            const courtImage = court.profilePicture || 'Images/Courts/basketballBackground.jpg';
+                            const courtID = court.courtID;
+
+                            const courtLink = document.createElement("a");
+                            courtLink.href = `courtDetails.php?courtID=${courtID}`;
+                            courtLink.className = "court-card-link";
+
+                            const courtCard = document.createElement("div");
+                            courtCard.className = "court-card";
+                            courtCard.innerHTML = `
+                    <img src="${courtImage}" alt="Court Image" class="court-card-image">
+                    <div class="court-banner">
+                        <h2>${court.name}</h2>
+                        <p>${fullAddress}</p>
+                        <p><strong>Players:</strong> ${court.playerCount}</p>
+                    </div>
+                `;
+
+                            courtLink.appendChild(courtCard);
+                            scrollWheelSection.insertBefore(courtLink, this);
+                        });
+
+                        // Update page number or hide button if no more courts
+                        if (endIndex >= allCourts.length) {
+                            this.style.display = 'none';
+                        } else {
+                            this.setAttribute("data-page", currentPage + 1);
+                        }
+                    });
                 }
             }
-
-
-            /*** Handle Search ***/
-            document.getElementById('court-filter-form').addEventListener('submit', function(event) {
-                event.preventDefault();
-
-                const searchText = document.getElementById('searchInput').value.trim();
-                const courtType = document.getElementById('court-type').value;
-                const locationSearch = document.getElementById('location-search').value.trim();
-                const radius = document.getElementById('radius').value;
-
-                if (locationSearch) {
-                    focusMapOnZip(locationSearch);
-                }
-
-                updateCourts(searchText, locationSearch, radius);
-            });
-
             /*** Focus Map on Zip Code ***/
             function focusMapOnZip(zipCode) {
                 getCoordinatesFromZip(zipCode, (lat, lon) => {

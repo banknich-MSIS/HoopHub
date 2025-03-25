@@ -41,7 +41,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Collect Court fields
     $courtName         = mysqli_real_escape_string($con, $_POST['courtName']);
     $surfaceType       = mysqli_real_escape_string($con, $_POST['surfaceType']);       // Allowed: 'wooden', 'blacktop', 'other'
-    $indoorOutdoor     = mysqli_real_escape_string($con, $_POST['indoorOutdoor']);     // Allowed: 'indoor', 'outdoor'
+    $courtType     = mysqli_real_escape_string($con, $_POST['courtType']);     // Allowed: 'indoor', 'outdoor'
     $courtSize         = mysqli_real_escape_string($con, $_POST['courtSize']);         // Allowed: 'full', 'half', 'other'
     $lightingAvailable = mysqli_real_escape_string($con, $_POST['lightingAvailable']); // Allowed: 'none', 'some', 'full'
     $courtCondition    = mysqli_real_escape_string($con, $_POST['courtCondition']);    // Expected: Good, Fair, or Poor
@@ -55,8 +55,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (!in_array($surfaceType, $allowedSurfaceTypes)) {
         $errors[] = "Invalid surface type.";
     }
-    $allowedIndoorOutdoor = ['indoor', 'outdoor'];
-    if (!in_array($indoorOutdoor, $allowedIndoorOutdoor)) {
+    $allowedcourtType = ['indoor', 'outdoor'];
+    if (!in_array($courtType, $allowedcourtType)) {
         $errors[] = "Invalid indoor/outdoor value.";
     }
     $allowedCourtSizes = ['full', 'half', 'other'];
@@ -91,12 +91,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         mysqli_stmt_close($stmt);
 
         // --- Insert into Court table ---
-        $courtQuery = "INSERT INTO Court (name, addressID, surfaceType, indoorOutdoor, courtSize, lightingAvailable, courtCondition, courtCount) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        $courtQuery = "INSERT INTO Court (name, addressID, surfaceType, courtType, courtSize, lightingAvailable, courtCondition, courtCount) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         $stmt = mysqli_prepare($con, $courtQuery);
         if (!$stmt) {
             die("Prepare failed (Court): " . mysqli_error($con));
         }
-        mysqli_stmt_bind_param($stmt, "sisssssd", $courtName, $addressID, $surfaceType, $indoorOutdoor, $courtSize, $lightingAvailable, $courtCondition, $courtCount);
+        mysqli_stmt_bind_param($stmt, "sisssssd", $courtName, $addressID, $surfaceType, $courtType, $courtSize, $lightingAvailable, $courtCondition, $courtCount);
         mysqli_stmt_execute($stmt);
         mysqli_stmt_close($stmt);
 
