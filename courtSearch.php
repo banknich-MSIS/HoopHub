@@ -543,40 +543,26 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 popupAnchor: [0, -32]
             });
 
-            // Get current filters
-            const filters = getCurrentFilters();
-            let filteredCourts = courts;
-
-            // Apply radius filter if zip code provided
-            if (filters['location-search'] && filters.radius > 0) {
-                geocodeZipCode(filters['location-search']).then(coords => {
-                    if (coords) {
-                        filteredCourts = courts.filter(court => {
-                            if (!court.latitude || !court.longitude) return false;
-                            const distance = haversineDistance(
-                                coords.lat,
-                                coords.lon,
-                                court.latitude,
-                                court.longitude
-                            );
-                            return distance <= filters.radius;
-                        });
-
-                        // Add markers for filtered courts
-                        addMarkers(filteredCourts, customIcon);
-
-                        // Center map on the zip code
-                        map.setView([coords.lat, coords.lon], getZoomLevel(filters.radius));
-                    }
-                });
-            } else {
-                // Add all courts if no radius filter
-                addMarkers(courts, customIcon);
-
-                // Default to Bloomington if no courts
-                if (courtMarkers.length === 0) {
-                    map.setView([39.1658, -86.5260], 13);
+            // Add markers for all received courts
+            courts.forEach(court => {
+                if (court.latitude && court.longitude) {
+                    const marker = L.marker([court.latitude, court.longitude], {
+                        icon: customIcon
+                    }).addTo(map).bindPopup(
+                        `<b>${court.name}</b><br>${court.full_address}<br>
+                <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`
+                    );
+                    courtMarkers.push(marker);
                 }
+            });
+
+            // Fit bounds if we have markers
+            if (courtMarkers.length > 0) {
+                const markerGroup = new L.featureGroup(courtMarkers);
+                map.fitBounds(markerGroup.getBounds());
+            } else {
+                // Default to Bloomington if no courts
+                map.setView([39.1658, -86.5260], 13);
             }
         }
 
@@ -712,12 +698,16 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
             const filters = getCurrentFilters();
 
-            // If zip code is empty, remove radius filter
-            if (!filters['location-search']) {
-                filters.radius = 0;
-                document.getElementById('radius').value = 0;
+            // If zip code is provided, center map on it
+            if (filters['location-search'] && filters.radius > 0) {
+                geocodeZipCode(filters['location-search']).then(coords => {
+                    if (coords) {
+                        map.setView([coords.lat, coords.lon], getZoomLevel(filters.radius));
+                    }
+                });
             }
 
+            // Load and display filtered courts
             const courts = await loadCourts(1, filters);
             updateScrollWheel(courts);
             updateMapMarkers(courts);
