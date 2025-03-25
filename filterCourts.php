@@ -1,5 +1,5 @@
 <?php
-// filterCourts.php
+header('Content-Type: application/json');
 session_start();
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
@@ -9,6 +9,10 @@ $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds"
 if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
+
+$page = isset($_GET['page']) ? intval($_GET['page']) : 1;
+$limit = isset($_GET['limit']) ? intval($_GET['limit']) : 10;
+$offset = ($page - 1) * $limit;
 
 // Get all filter parameters from the request
 $searchTerm = isset($_GET['searchInput']) ? mysqli_real_escape_string($con, $_GET['searchInput']) : '';
@@ -53,6 +57,7 @@ if (!empty($locationSearch)) {
 $filteredCourtsQuery .= "
     GROUP BY c.courtID, c.name, a.street, a.city, a.state, a.zip, c.latitude, c.longitude, c.profilePicture
     ORDER BY playerCount DESC
+    LIMIT $limit OFFSET $offset
 ";
 
 error_log("Executing query: " . $filteredCourtsQuery);
