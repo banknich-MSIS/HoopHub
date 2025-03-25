@@ -525,8 +525,8 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             }).addTo(map);
 
-            // Load initial courts
-            loadAndDisplayCourts();
+            // Add initial court markers
+            updateMapMarkers(<?php echo json_encode($courts); ?>);
         }
 
         // Update map markers
