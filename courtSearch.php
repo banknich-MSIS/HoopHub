@@ -42,8 +42,8 @@ while ($row = mysqli_fetch_assoc($mapResult)) {
 
 // Fetch limited courts for the scroll wheel (with pagination)
 $page = isset($_GET['page']) ? intval($_GET['page']) : 1;
-$limit = 10; // Number of courts per page
-$offset = ($page - 1) * $limit; // Calculate the offset
+$limit = 10;
+$offset = ($page - 1) * $limit;
 $searchTerm = isset($_GET['searchInput']) ? $_GET['searchInput'] : '';
 $courtType = isset($_GET['courtType']) ? $_GET['courtType'] : '';
 $locationSearch = isset($_GET['location-search']) ? $_GET['location-search'] : '';
@@ -60,17 +60,21 @@ $scrollCourtsQuery = "
 
 // Apply filters
 if (!empty($searchTerm)) {
-    $scrollCourtsQuery .= " AND (c.name LIKE '%$searchTerm%' OR a.city LIKE '%$searchTerm%' OR a.state LIKE '%$searchTerm%')";
+    $scrollCourtsQuery .= " AND (c.name LIKE '%" . mysqli_real_escape_string($con, $searchTerm) . "%' 
+                          OR a.city LIKE '%" . mysqli_real_escape_string($con, $searchTerm) . "%' 
+                          OR a.state LIKE '%" . mysqli_real_escape_string($con, $searchTerm) . "%')";
 }
 
 if (!empty($courtType)) {
-    $scrollCourtsQuery .= " AND c.courtType = '$courtType'";
+    $scrollCourtsQuery .= " AND c.courtType = '" . mysqli_real_escape_string($con, $courtType) . "'";
 }
 
 if (!empty($locationSearch)) {
-    $scrollCourtsQuery .= " AND a.zip = '$locationSearch'";
+    $scrollCourtsQuery .= " AND a.zip = '" . mysqli_real_escape_string($con, $locationSearch) . "'";
 }
 
+// Debug output
+error_log("Final Query: " . $scrollCourtsQuery);
 // Debugging output
 error_log("Filter Parameters:");
 error_log("Search Term: " . $searchTerm);
