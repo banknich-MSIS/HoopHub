@@ -800,8 +800,9 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             }
 
             /*** Update Map Markers and Scroll Wheel ***/
+            // Replace your current updateCourts function with this improved version
             function updateCourts(searchText, zipCode, radius) {
-                console.log("Updating courts with search term:", searchText); // Debugging
+                console.log("Updating courts with search term:", searchText, "zip:", zipCode, "radius:", radius);
 
                 // Clear all markers from the map
                 markers.forEach(({
@@ -817,7 +818,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                             return;
                         }
 
-                        // Fetch all courts from the server
+                        // First fetch all courts (or use the existing courts data if already loaded)
                         fetch(`filterCourts.php?searchInput=${encodeURIComponent(searchText)}`)
                             .then(response => {
                                 if (!response.ok) {
@@ -826,10 +827,11 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                                 return response.json();
                             })
                             .then(data => {
-                                console.log("Fetched courts:", data); // Debugging
+                                console.log("Fetched courts:", data);
 
                                 // Filter courts by radius
                                 const filteredCourts = filterCourtsByRadius(data, centerLat, centerLon, radius);
+                                console.log("Filtered courts:", filteredCourts);
 
                                 // Update map markers
                                 filteredCourts.forEach(court => {
@@ -845,11 +847,24 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
                                 // Update scroll wheel section
                                 updateScrollWheel(filteredCourts);
+
+                                // Adjust map view to show all filtered courts
+                                if (filteredCourts.length > 0) {
+                                    const group = new L.featureGroup(
+                                        filteredCourts.map(court =>
+                                            L.marker([court.latitude || 0, court.longitude || 0])
+                                        )
+                                    );
+                                    map.fitBounds(group.getBounds().pad(0.2)); // Add 20% padding
+                                } else {
+                                    // If no courts found, center on the zip code
+                                    map.setView([centerLat, centerLon], 12);
+                                }
                             })
                             .catch(error => console.error("Error fetching filtered courts:", error));
                     });
                 } else {
-                    // Fetch courts without radius filtering
+                    // Original non-radius filtering code
                     fetch(`filterCourts.php?searchInput=${encodeURIComponent(searchText)}`)
                         .then(response => {
                             if (!response.ok) {
@@ -858,7 +873,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                             return response.json();
                         })
                         .then(data => {
-                            console.log("Fetched courts:", data); // Debugging
+                            console.log("Fetched courts:", data);
 
                             // Update map markers
                             data.forEach(court => {
@@ -874,6 +889,16 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
                             // Update scroll wheel section
                             updateScrollWheel(data);
+
+                            // Adjust map view to show all courts if there are any
+                            if (data.length > 0) {
+                                const group = new L.featureGroup(
+                                    data.map(court =>
+                                        L.marker([court.latitude || 0, court.longitude || 0])
+                                    )
+                                );
+                                map.fitBounds(group.getBounds().pad(0.2)); // Add 20% padding
+                            }
                         })
                         .catch(error => console.error("Error fetching filtered courts:", error));
                 }
