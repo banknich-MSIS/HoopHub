@@ -45,7 +45,7 @@ $page = isset($_GET['page']) ? intval($_GET['page']) : 1;
 $limit = 10; // Number of courts per page
 $offset = ($page - 1) * $limit; // Calculate the offset
 $searchTerm = isset($_GET['searchInput']) ? $_GET['searchInput'] : '';
-$courtType = isset($_GET['courtType']) ? $_GET['courtType'] : '';
+$courtType = isset($_GET['indoorOutdoor']) ? $_GET['indoorOutdoor'] : '';
 $locationSearch = isset($_GET['location-search']) ? $_GET['location-search'] : '';
 $radius = isset($_GET['radius']) ? $_GET['radius'] : '';
 
@@ -64,20 +64,12 @@ if (!empty($searchTerm)) {
 }
 
 if (!empty($courtType)) {
-    $scrollCourtsQuery .= " AND c.courtType = '$courtType'";
+    $scrollCourtsQuery .= " AND c.type = '$indoorOutdoor'";
 }
 
 if (!empty($locationSearch)) {
     $scrollCourtsQuery .= " AND a.zip = '$locationSearch'";
 }
-
-// Debugging output
-error_log("Filter Parameters:");
-error_log("Search Term: " . $searchTerm);
-error_log("Court Type: " . $courtType);
-error_log("Location: " . $locationSearch);
-error_log("Radius: " . $radius);
-error_log("Full Query: " . $scrollCourtsQuery);
 
 // Group and paginate
 $scrollCourtsQuery .= "
@@ -225,8 +217,8 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 </div>
 
                 <div class="form-field">
-                    <label for="courtType" class="popup-label-add-court">Indoor/Outdoor<span style="color:red">*</span></label>
-                    <select id="courtType" name="courtType" required class="popup-input">
+                    <label for="indoorOutdoor" class="popup-label-add-court">Indoor/Outdoor<span style="color:red">*</span></label>
+                    <select id="indoorOutdoor" name="indoorOutdoor" required class="popup-input">
                         <option value="indoor">Indoor</option>
                         <option value="outdoor">Outdoor</option>
                     </select>
@@ -348,10 +340,10 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                     <input type="text" autocomplete="off" id="searchInput" name="searchInput" placeholder="Court name ..." value="<?php echo isset($_GET['searchInput']) ? htmlspecialchars($_GET['searchInput']) : ''; ?>">
                 </div>
                 <label for="court-type">Filter by Court Type:</label>
-                <select id="court-type" name="courtType">
+                <select id="court-type" name="court-type">
                     <option value="">All</option>
-                    <option value="indoor" <?php echo (isset($_GET['courtType']) && $_GET['courtType'] == 'indoor') ? 'selected' : ''; ?>>Indoor</option>
-                    <option value="outdoor" <?php echo (isset($_GET['courtType']) && $_GET['courtType'] == 'outdoor') ? 'selected' : ''; ?>>Outdoor</option>
+                    <option value="indoor" <?php echo (isset($_GET['court-type']) && $_GET['court-type'] == 'indoor') ? 'selected' : ''; ?>>Indoor</option>
+                    <option value="outdoor" <?php echo (isset($_GET['court-type']) && $_GET['court-type'] == 'outdoor') ? 'selected' : ''; ?>>Outdoor</option>
                 </select>
                 <input type="text" id="location-search" name="location-search" placeholder="Enter Zip Code..." value="<?php echo isset($_GET['location-search']) ? htmlspecialchars($_GET['location-search']) : ''; ?>" />
                 <select id="radius" name="radius">
@@ -611,7 +603,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 loadMoreButton.addEventListener('click', function() {
                     const page = this.getAttribute('data-page');
                     const searchTerm = document.getElementById('searchInput').value.trim();
-                    const courtType = document.getElementById('courtType').value;
+                    const courtType = document.getElementById('court-type').value;
                     const locationSearch = document.getElementById('location-search').value.trim();
                     const radius = document.getElementById('radius').value;
 
@@ -809,12 +801,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
             /*** Update Map Markers and Scroll Wheel ***/
             function updateCourts(searchText, zipCode, radius) {
-                console.log("Updating courts with:", {
-                    searchText: searchText,
-                    zipCode: zipCode,
-                    radius: radius,
-                    courtType: document.getElementById('court-type').value
-                });
+                console.log("Updating courts with search term:", searchText); // Debugging
 
                 // Clear all markers from the map
                 markers.forEach(({
@@ -897,95 +884,62 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 const scrollWheelSection = document.querySelector(".court-window-display");
                 scrollWheelSection.innerHTML = ""; // Clear existing content
 
-                // Only show first 10 courts initially
-                const courtsToShow = courts.slice(0, 10);
-                const hasMoreCourts = courts.length > 10;
-
-                courtsToShow.forEach(court => {
+                courts.forEach(court => {
                     const fullAddress = court.full_address || 'Address not available';
                     const courtImage = court.profilePicture || 'Images/Courts/basketballBackground.jpg';
                     const courtID = court.courtID;
 
-                    // Create anchor tag that links to the court details
-                    const courtLink = document.createElement("a");
-                    courtLink.href = `courtDetails.php?courtID=${courtID}`;
-                    courtLink.className = "court-card-link";
+                    // Check if the current user is checked in
+                    let isCheckedIn = false;
+                    if (<?php echo isset($_SESSION['userID']) ? 'true' : 'false'; ?>) {
+                        const userID = <?php echo isset($_SESSION['userID']) ? $_SESSION['userID'] : 'null'; ?>;
+                        fetch(`checkInStatus.php?courtID=${courtID}&userID=${userID}`)
+                            .then(response => response.json())
+                            .then(data => {
+                                isCheckedIn = data.isCheckedIn;
+                            });
+                    }
 
                     // Create court card
                     const courtCard = document.createElement("div");
                     courtCard.className = "court-card";
                     courtCard.innerHTML = `
-            <img src="${courtImage}" alt="Court Image" class="court-card-image">
-            <div class="court-banner">
-                <h2>${court.name}</h2>
-                <p>${fullAddress}</p>
-                <p><strong>Players:</strong> ${court.playerCount}</p>
-            </div>
-        `;
-
-                    // Append card to link, then link to section
-                    courtLink.appendChild(courtCard);
-                    scrollWheelSection.appendChild(courtLink);
+                <img src="${courtImage}" alt="Court Image" class="court-card-image">
+                <div class="court-banner">
+                    <h2>${court.name}</h2>
+                    <p>${fullAddress}</p>
+                    <p><strong>Players:</strong> ${court.playerCount}</p>
+                    <?php if (isset($_SESSION['userID'])): ?>
+                        <form id="checkInForm" action="activePlayer.php" method="POST">
+                            <input type="hidden" name="courtID" value="${courtID}">
+                            <button type="submit" name="action" value="${isCheckedIn ? 'checkout' : 'checkin'}" class="check-btn">
+                                ${isCheckedIn ? 'Check Out' : 'Check In'}
+                            </button>
+                        </form>
+                    <?php endif; ?>
+                </div>
+            `;
+                    scrollWheelSection.appendChild(courtCard);
                 });
-
-                // Add Load More button if there are more courts to show
-                if (hasMoreCourts) {
-                    const loadMoreButton = document.createElement("button");
-                    loadMoreButton.className = "load-more";
-                    loadMoreButton.id = "load-more-button";
-                    loadMoreButton.textContent = "Load More";
-                    loadMoreButton.setAttribute("data-page", "2");
-
-                    // Store all courts data for pagination
-                    loadMoreButton.dataset.allCourts = JSON.stringify(courts);
-
-                    scrollWheelSection.appendChild(loadMoreButton);
-
-                    // Add click handler for Load More
-                    loadMoreButton.addEventListener("click", function() {
-                        const allCourts = JSON.parse(this.dataset.allCourts);
-                        const currentPage = parseInt(this.getAttribute("data-page"));
-                        const courtsPerPage = 10;
-                        const startIndex = (currentPage - 1) * courtsPerPage;
-                        const endIndex = startIndex + courtsPerPage;
-
-                        // Get next set of courts
-                        const nextCourts = allCourts.slice(startIndex, endIndex);
-
-                        // Append new courts
-                        nextCourts.forEach(court => {
-                            const fullAddress = court.full_address || 'Address not available';
-                            const courtImage = court.profilePicture || 'Images/Courts/basketballBackground.jpg';
-                            const courtID = court.courtID;
-
-                            const courtLink = document.createElement("a");
-                            courtLink.href = `courtDetails.php?courtID=${courtID}`;
-                            courtLink.className = "court-card-link";
-
-                            const courtCard = document.createElement("div");
-                            courtCard.className = "court-card";
-                            courtCard.innerHTML = `
-                    <img src="${courtImage}" alt="Court Image" class="court-card-image">
-                    <div class="court-banner">
-                        <h2>${court.name}</h2>
-                        <p>${fullAddress}</p>
-                        <p><strong>Players:</strong> ${court.playerCount}</p>
-                    </div>
-                `;
-
-                            courtLink.appendChild(courtCard);
-                            scrollWheelSection.insertBefore(courtLink, this);
-                        });
-
-                        // Update page number or hide button if no more courts
-                        if (endIndex >= allCourts.length) {
-                            this.style.display = 'none';
-                        } else {
-                            this.setAttribute("data-page", currentPage + 1);
-                        }
-                    });
-                }
             }
+
+
+            /*** Handle Search ***/
+            document.getElementById('court-filter-form').addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                const searchText = document.getElementById('searchInput').value.trim();
+                const courtType = document.getElementById('court-type').value;
+                const locationSearch = document.getElementById('location-search').value.trim();
+                const radius = document.getElementById('radius').value;
+
+                if (locationSearch) {
+                    focusMapOnZip(locationSearch);
+                }
+
+                updateCourts(searchText, locationSearch, radius);
+            });
+
             /*** Focus Map on Zip Code ***/
             function focusMapOnZip(zipCode) {
                 getCoordinatesFromZip(zipCode, (lat, lon) => {
