@@ -559,24 +559,33 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             // Get current filters
             const filters = getCurrentFilters();
 
-            if (filters['location-search']) {
-                // If zip code filter is set, center on that zip
+            if (filters['location-search'] && filters.radius > 0) {
+                // Center on zip code with appropriate zoom
                 geocodeZipCode(filters['location-search']).then(coords => {
                     if (coords) {
-                        map.setView([coords.lat, coords.lon], 13);
-                    } else {
-                        // If geocoding fails, fall back to Bloomington
-                        map.setView([39.1658, -86.5260], 13);
+                        map.setView([coords.lat, coords.lon], getZoomLevel(filters.radius));
+                        if (courtMarkers.length > 0) {
+                            const markerGroup = new L.featureGroup(courtMarkers);
+                            map.fitBounds(markerGroup.getBounds());
+                        }
                     }
                 });
             } else if (courtMarkers.length > 0) {
-                // If no zip filter but we have markers, fit bounds
+                // Show all courts
                 const markerGroup = new L.featureGroup(courtMarkers);
                 map.fitBounds(markerGroup.getBounds());
             } else {
                 // Default to Bloomington
                 map.setView([39.1658, -86.5260], 13);
             }
+        }
+
+        // Helper to determine zoom level based on radius
+        function getZoomLevel(radius) {
+            if (radius <= 5) return 13;
+            if (radius <= 10) return 12;
+            if (radius <= 25) return 11;
+            return 10;
         }
 
         // Helper function to geocode zip code
@@ -676,29 +685,33 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             updateScrollWheel(initialCourts);
         });
 
-        // Modify your filter form submission handler
+        // Modify your filter handling to ensure proper parameter passing
         document.getElementById('court-filter-form').addEventListener('submit', async function(e) {
             e.preventDefault();
 
-            // Reset to first page when applying new filters
             const filters = getCurrentFilters();
+
+            // If zip code is empty, remove radius filter
+            if (!filters['location-search']) {
+                filters.radius = 0;
+                document.getElementById('radius').value = 0;
+            }
+
             const courts = await loadCourts(1, filters);
-
-            // Clear any existing load more button
-            document.getElementById('load-more-button')?.remove();
-
             updateScrollWheel(courts);
             updateMapMarkers(courts);
         });
 
-        // Update getCurrentFilters() to ensure consistent values
+        // Update getCurrentFilters() to clean inputs
         function getCurrentFilters() {
-            const courtTypeSelect = document.getElementById('court-type');
+            let zipInput = document.getElementById('location-search').value.trim();
+            zipInput = zipInput.replace(/\D/g, '').substring(0, 5); // Clean zip code
+
             return {
                 searchInput: document.getElementById('searchInput').value.trim(),
-                'court-type': courtTypeSelect.value,
-                'location-search': document.getElementById('location-search').value.trim(),
-                radius: document.getElementById('radius').value
+                'court-type': document.getElementById('court-type').value,
+                'location-search': zipInput,
+                radius: zipInput ? document.getElementById('radius').value : 0
             };
         }
 
