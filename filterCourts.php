@@ -12,7 +12,7 @@ if (!$con) {
     die(json_encode(['error' => "Database connection failed"]));
 }
 
-// Get parameters with validation
+// Get parameters
 $page = isset($_GET['page']) ? max(1, intval($_GET['page'])) : 1;
 $limit = isset($_GET['limit']) ? max(1, min(100, intval($_GET['limit']))) : 10;
 $offset = ($page - 1) * $limit;
@@ -21,10 +21,7 @@ $courtType = isset($_GET['court-type']) ? mysqli_real_escape_string($con, $_GET[
 $locationSearch = isset($_GET['location-search']) ? preg_replace('/[^0-9]/', '', $_GET['location-search']) : '';
 $radius = isset($_GET['radius']) ? max(0, min(100, intval($_GET['radius']))) : 0;
 
-// Benchmarking
-$startTime = microtime(true);
-
-// Base query using prepared statements
+// Base query
 $query = "SELECT c.courtID, c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address, 
           c.latitude, c.longitude, c.profilePicture, COUNT(ap.userID) AS playerCount
           FROM Court c
@@ -55,7 +52,7 @@ if (!empty($conditions)) {
 $query .= " GROUP BY c.courtID, c.name, a.street, a.city, a.state, a.zip, c.latitude, c.longitude, c.profilePicture
             ORDER BY playerCount DESC";
 
-// Execute with prepared statement
+// Execute query
 $stmt = $con->prepare($query);
 if (!empty($params)) {
     $stmt->bind_param($types, ...$params);
@@ -63,69 +60,69 @@ if (!empty($params)) {
 $stmt->execute();
 $result = $stmt->get_result();
 
-if (!$result) {
-    die(json_encode(['error' => "Query failed: " . $con->error]));
-}
-
 $courts = [];
 while ($row = $result->fetch_assoc()) {
-    $row['needs_geocoding'] = !isValidCoordinate($row['latitude'], $row['longitude']);
-    $courts[] = $row;
+    if (isValidCoordinate($row['latitude'], $row['longitude'])) {
+        $row['needs_geocoding'] = false;
+        $courts[] = $row;
+    }
 }
 
 // Apply radius filter if valid zip and radius provided
 if (!empty($locationSearch) && $radius > 0) {
-    $filteredCourts = filterByRadius($courts, $locationSearch, $radius);
-    // Apply pagination after radius filtering
-    $courts = array_slice($filteredCourts, $offset, $limit);
-} else {
-    // Apply pagination without radius filtering
-    $courts = array_slice($courts, $offset, $limit);
+    $center = getZipCoordinates($locationSearch);
+    if ($center) {
+        $courts = array_filter($courts, function ($court) use ($center, $radius) {
+            $distance = haversineDistance(
+                $center['lat'],
+                $center['lon'],
+                (float)$court['latitude'],
+                (float)$court['longitude']
+            );
+            return $distance <= $radius;
+        });
+    }
 }
 
-// Log performance
-error_log("Court filtering completed in " . round((microtime(true) - $startTime) * 1000, 2) . "ms");
+// Apply pagination
+$courts = array_slice($courts, $offset, $limit);
 
 echo json_encode($courts);
 
 /**
- * Filters courts by radius from a zip code center point
+ * Gets coordinates for a zip code
  */
-function filterByRadius($courts, $zip, $radiusMiles)
+function getZipCoordinates($zip)
 {
-    if (empty($zip) || $radiusMiles <= 0) {
-        return $courts;
-    }
+    if (empty($zip)) return null;
 
-    $centerCoords = getZipCoordinates($zip);
-    if (!$centerCoords) {
-        error_log("Geocoding failed for ZIP: $zip");
-        return $courts;
-    }
+    $url = "https://nominatim.openstreetmap.org/search?format=json&postalcode="
+        . urlencode($zip) . "&country=US";
 
-    return array_filter($courts, function ($court) use ($centerCoords, $radiusMiles) {
-        if (!isValidCoordinate($court['latitude'], $court['longitude'])) {
-            return false;
-        }
+    $options = [
+        'http' => [
+            'header' => "User-Agent: HoopHub Basketball App\r\n"
+        ]
+    ];
 
-        $distance = haversineDistance(
-            $centerCoords['lat'],
-            $centerCoords['lon'],
-            (float)$court['latitude'],
-            (float)$court['longitude']
-        );
+    $context = stream_context_create($options);
+    $response = @file_get_contents($url, false, $context);
 
-        return $distance <= $radiusMiles;
-    });
+    if (!$response) return null;
+
+    $data = json_decode($response, true);
+    return empty($data) ? null : [
+        'lat' => (float)$data[0]['lat'],
+        'lon' => (float)$data[0]['lon']
+    ];
 }
 
 /**
- * Calculates distance between two coordinates using Haversine formula
+ * Calculates distance between coordinates
  */
 function haversineDistance($lat1, $lon1, $lat2, $lon2)
 {
     $earthRadius = 3958.8; // miles
-
     $lat1 = deg2rad($lat1);
     $lon1 = deg2rad($lon1);
     $lat2 = deg2rad($lat2);
@@ -144,46 +141,7 @@ function haversineDistance($lat1, $lon1, $lat2, $lon2)
 }
 
 /**
- * Gets coordinates for a zip code using Nominatim
- */
-function getZipCoordinates($zip)
-{
-    if (empty($zip)) return null;
-
-    // Rate limiting delay (1 second)
-    usleep(1000000);
-
-    $url = "https://nominatim.openstreetmap.org/search?format=json&postalcode="
-        . urlencode($zip) . "&country=US";
-
-    $options = [
-        'http' => [
-            'header' => "User-Agent: HoopHub Basketball App\r\n"
-        ]
-    ];
-
-    $context = stream_context_create($options);
-    $response = @file_get_contents($url, false, $context);
-
-    if (!$response) {
-        error_log("Geocoding API request failed for ZIP: $zip");
-        return null;
-    }
-
-    $data = json_decode($response, true);
-    if (empty($data)) {
-        error_log("No geocoding results for ZIP: $zip");
-        return null;
-    }
-
-    return [
-        'lat' => (float)$data[0]['lat'],
-        'lon' => (float)$data[0]['lon']
-    ];
-}
-
-/**
- * Validates geographic coordinates
+ * Validates coordinates
  */
 function isValidCoordinate($lat, $lon)
 {
