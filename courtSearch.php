@@ -525,8 +525,8 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             }).addTo(map);
 
-            // Add initial court markers
-            updateMapMarkers(<?php echo json_encode($courts); ?>);
+            // Load initial courts
+            loadAndDisplayCourts();
         }
 
         // Update map markers
@@ -535,6 +535,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             courtMarkers.forEach(marker => map.removeLayer(marker));
             courtMarkers = [];
 
+            // Custom icon
             const customIcon = L.icon({
                 iconUrl: "Images/Icons/basketballPingIcon.svg",
                 iconSize: [32, 32],
@@ -542,7 +543,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 popupAnchor: [0, -32]
             });
 
-            // Just display whatever courts are passed in
+            // Add markers for all received courts
             courts.forEach(court => {
                 if (court.latitude && court.longitude) {
                     const marker = L.marker([court.latitude, court.longitude], {
@@ -555,10 +556,13 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 }
             });
 
-            // Auto-zoom only if we didn't get specific coordinates
-            if (courtMarkers.length > 0 && !(filters['location-search'] && filters.radius > 0)) {
+            // Fit bounds if we have markers
+            if (courtMarkers.length > 0) {
                 const markerGroup = new L.featureGroup(courtMarkers);
                 map.fitBounds(markerGroup.getBounds());
+            } else {
+                // Default to Bloomington if no courts
+                map.setView([39.1658, -86.5260], 13);
             }
         }
 
@@ -688,21 +692,54 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             updateScrollWheel(initialCourts);
         });
 
-        // Modify your filter handling to ensure proper parameter passing
-        document.getElementById('court-filter-form').addEventListener('submit', async function(e) {
-            e.preventDefault();
+        // Load and display courts based on current filters
+        async function loadAndDisplayCourts() {
+            const courts = await loadCourts(1, getCurrentFilters());
+            updateMapMarkers(courts);
+            updateScrollWheel(courts);
+        }
 
-            // Clear existing markers immediately
+        // Update map markers (just displays what it receives)
+        function updateMapMarkers(courts) {
+            // Clear existing markers
             courtMarkers.forEach(marker => map.removeLayer(marker));
             courtMarkers = [];
 
+            // Custom icon
+            const customIcon = L.icon({
+                iconUrl: "Images/Icons/basketballPingIcon.svg",
+                iconSize: [32, 32],
+                iconAnchor: [16, 32],
+                popupAnchor: [0, -32]
+            });
+
+            // Add markers
+            courts.forEach(court => {
+                if (court.latitude && court.longitude) {
+                    const marker = L.marker([court.latitude, court.longitude], {
+                        icon: customIcon
+                    }).addTo(map).bindPopup(
+                        `<b>${court.name}</b><br>${court.full_address}<br>
+                <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`
+                    );
+                    courtMarkers.push(marker);
+                }
+            });
+
+            // Auto-zoom if we have markers
+            if (courtMarkers.length > 0) {
+                const markerGroup = new L.featureGroup(courtMarkers);
+                map.fitBounds(markerGroup.getBounds());
+            }
+        }
+
+        // Filter submission handler
+        document.getElementById('court-filter-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            await loadAndDisplayCourts();
+
+            // Center on zip if provided
             const filters = getCurrentFilters();
-            const courts = await loadCourts(1, filters);
-
-            // Only update map after we have filtered results
-            updateMapMarkers(courts);
-
-            // Center map if zip code provided
             if (filters['location-search'] && filters.radius > 0) {
                 geocodeZipCode(filters['location-search']).then(coords => {
                     if (coords) {
@@ -715,7 +752,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
         // Update getCurrentFilters() to clean inputs
         function getCurrentFilters() {
             let zipInput = document.getElementById('location-search').value.trim();
-            zipInput = zipInput.replace(/\D/g, '').substring(0, 5); // Clean zip code
+            zipInput = zipInput.replace(/\D/g, '').substring(0, 5);
 
             return {
                 searchInput: document.getElementById('searchInput').value.trim(),
@@ -723,6 +760,28 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 'location-search': zipInput,
                 radius: zipInput ? document.getElementById('radius').value : 0
             };
+        }
+
+        function getZoomLevel(radius) {
+            if (radius <= 5) return 13;
+            if (radius <= 10) return 12;
+            if (radius <= 25) return 11;
+            return 10;
+        }
+
+        function geocodeZipCode(zip) {
+            return fetch(`https://nominatim.openstreetmap.org/search?format=json&postalcode=${zip}&country=US&limit=1`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data && data.length > 0) {
+                        return {
+                            lat: parseFloat(data[0].lat),
+                            lon: parseFloat(data[0].lon)
+                        };
+                    }
+                    return null;
+                })
+                .catch(() => null);
         }
 
         // Handle load more button

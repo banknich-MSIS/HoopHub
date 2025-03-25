@@ -94,38 +94,44 @@ $courts = array_slice($courts, $offset, $limit);
 
 echo json_encode($courts);
 
-/**
- * Gets coordinates for a zip code (no caching)
- */
+/* Gets coordinates for a zip code (no caching) */
 function getZipCoordinates($zip)
 {
     if (empty($zip) || strlen($zip) !== 5) return null;
 
-    // Rate limit to 1 request per second
-    usleep(1000000);
+    try {
+        $url = "https://nominatim.openstreetmap.org/search?format=json&postalcode="
+            . urlencode($zip) . "&country=US";
 
-    $url = "https://nominatim.openstreetmap.org/search?format=json&postalcode="
-        . urlencode($zip) . "&country=US";
+        $options = [
+            'http' => [
+                'header' => "User-Agent: HoopHub Basketball App\r\n",
+                'timeout' => 5 // 5 second timeout
+            ]
+        ];
 
-    $options = [
-        'http' => [
-            'header' => "User-Agent: HoopHub Basketball App\r\n"
-        ]
-    ];
+        $context = stream_context_create($options);
+        $response = file_get_contents($url, false, $context);
 
-    $context = stream_context_create($options);
-    $response = @file_get_contents($url, false, $context);
+        if (!$response) {
+            error_log("Geocoding failed for ZIP: $zip - Empty response");
+            return null;
+        }
 
-    if (!$response) {
-        error_log("Geocoding failed for ZIP: $zip");
+        $data = json_decode($response, true);
+        if (empty($data)) {
+            error_log("No geocoding results for ZIP: $zip");
+            return null;
+        }
+
+        return [
+            'lat' => (float)$data[0]['lat'],
+            'lon' => (float)$data[0]['lon']
+        ];
+    } catch (Exception $e) {
+        error_log("Geocoding error for ZIP $zip: " . $e->getMessage());
         return null;
     }
-
-    $data = json_decode($response, true);
-    return empty($data) ? null : [
-        'lat' => (float)$data[0]['lat'],
-        'lon' => (float)$data[0]['lon']
-    ];
 }
 
 /**
