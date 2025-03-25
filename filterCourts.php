@@ -12,7 +12,7 @@ if (!$con) {
     die(json_encode(['error' => "Database connection failed"]));
 }
 
-// Get parameters
+// Get and validate parameters
 $page = isset($_GET['page']) ? max(1, intval($_GET['page'])) : 1;
 $limit = isset($_GET['limit']) ? max(1, min(100, intval($_GET['limit']))) : 10;
 $offset = ($page - 1) * $limit;
@@ -21,7 +21,7 @@ $courtType = isset($_GET['court-type']) ? mysqli_real_escape_string($con, $_GET[
 $locationSearch = isset($_GET['location-search']) ? preg_replace('/[^0-9]/', '', $_GET['location-search']) : '';
 $radius = isset($_GET['radius']) ? max(0, min(100, intval($_GET['radius']))) : 0;
 
-// Base query
+// Base query - NO ZIP CODE FILTERING
 $query = "SELECT c.courtID, c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address, 
           c.latitude, c.longitude, c.profilePicture, COUNT(ap.userID) AS playerCount
           FROM Court c
@@ -68,19 +68,24 @@ while ($row = $result->fetch_assoc()) {
     }
 }
 
-// Apply radius filter if valid zip and radius provided
+// PURE GEOGRAPHIC FILTERING
 if (!empty($locationSearch) && $radius > 0) {
     $center = getZipCoordinates($locationSearch);
     if ($center) {
-        $courts = array_filter($courts, function ($court) use ($center, $radius) {
+        $filtered = [];
+        foreach ($courts as $court) {
             $distance = haversineDistance(
                 $center['lat'],
                 $center['lon'],
                 (float)$court['latitude'],
                 (float)$court['longitude']
             );
-            return $distance <= $radius;
-        });
+            if ($distance <= $radius) {
+                $court['distance'] = round($distance, 2);
+                $filtered[] = $court;
+            }
+        }
+        $courts = $filtered;
     }
 }
 
@@ -90,11 +95,14 @@ $courts = array_slice($courts, $offset, $limit);
 echo json_encode($courts);
 
 /**
- * Gets coordinates for a zip code
+ * Gets coordinates for a zip code (no caching)
  */
 function getZipCoordinates($zip)
 {
-    if (empty($zip)) return null;
+    if (empty($zip) || strlen($zip) !== 5) return null;
+
+    // Rate limit to 1 request per second
+    usleep(1000000);
 
     $url = "https://nominatim.openstreetmap.org/search?format=json&postalcode="
         . urlencode($zip) . "&country=US";
@@ -108,7 +116,10 @@ function getZipCoordinates($zip)
     $context = stream_context_create($options);
     $response = @file_get_contents($url, false, $context);
 
-    if (!$response) return null;
+    if (!$response) {
+        error_log("Geocoding failed for ZIP: $zip");
+        return null;
+    }
 
     $data = json_decode($response, true);
     return empty($data) ? null : [
@@ -118,15 +129,16 @@ function getZipCoordinates($zip)
 }
 
 /**
- * Calculates distance between coordinates
+ * Accurate haversine distance calculation
  */
 function haversineDistance($lat1, $lon1, $lat2, $lon2)
 {
     $earthRadius = 3958.8; // miles
-    $lat1 = deg2rad($lat1);
-    $lon1 = deg2rad($lon1);
-    $lat2 = deg2rad($lat2);
-    $lon2 = deg2rad($lon2);
+
+    $lat1 = deg2rad((float)$lat1);
+    $lon1 = deg2rad((float)$lon1);
+    $lat2 = deg2rad((float)$lat2);
+    $lon2 = deg2rad((float)$lon2);
 
     $dLat = $lat2 - $lat1;
     $dLon = $lon2 - $lon1;
