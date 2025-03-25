@@ -739,6 +739,11 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             });
 
             function haversineDistance(lat1, lon1, lat2, lon2) {
+                // Validate inputs
+                if (isNaN(lat1) || isNaN(lon1) || isNaN(lat2) || isNaN(lon2)) {
+                    return Infinity; // Return large distance for invalid coordinates
+                }
+
                 const toRadians = (degrees) => degrees * (Math.PI / 180);
                 const R = 3959; // Earth's radius in miles
 
@@ -751,9 +756,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                     Math.sin(dLon / 2) * Math.sin(dLon / 2);
 
                 const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-                const distance = R * c; // Distance in miles
-
-                return distance;
+                return R * c; // Distance in miles
             }
 
             function filterCourtsByRadius(courts, centerLat, centerLon, radius) {
