@@ -1,4 +1,7 @@
 <?php
+header('Cache-Control: no-cache, no-store, must-revalidate');
+header('Pragma: no-cache');
+header('Expires: 0');
 header('Content-Type: application/json');
 ini_set('display_errors', 0); // Turn off error display to prevent HTML in JSON
 error_reporting(E_ALL);
@@ -30,8 +33,8 @@ if (!empty($searchTerm)) {
     $query .= " AND (c.name LIKE '%$searchTerm%' OR a.city LIKE '%$searchTerm%' OR a.state LIKE '%$searchTerm%')";
 }
 
-if (!empty($courtType)) {
-    $query .= " AND c.courtType = '$courtType'";
+if (!empty($courtType) && in_array(strtolower($courtType), ['indoor', 'outdoor'])) {
+    $query .= " AND LOWER(c.courtType) = LOWER('$courtType')";
 }
 
 if (!empty($locationSearch)) {

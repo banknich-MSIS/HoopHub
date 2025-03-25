@@ -550,19 +550,50 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                         icon: customIcon
                     }).addTo(map).bindPopup(
                         `<b>${court.name}</b><br>${court.full_address}<br>
-                    <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`
+                <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`
                     );
                     courtMarkers.push(marker);
                 }
             });
 
-            // Zoom to show all markers if we have any
-            if (courtMarkers.length > 0) {
+            // Get current filters
+            const filters = getCurrentFilters();
+
+            if (filters['location-search']) {
+                // If zip code filter is set, center on that zip
+                geocodeZipCode(filters['location-search']).then(coords => {
+                    if (coords) {
+                        map.setView([coords.lat, coords.lon], 13);
+                    } else {
+                        // If geocoding fails, fall back to Bloomington
+                        map.setView([39.1658, -86.5260], 13);
+                    }
+                });
+            } else if (courtMarkers.length > 0) {
+                // If no zip filter but we have markers, fit bounds
                 const markerGroup = new L.featureGroup(courtMarkers);
                 map.fitBounds(markerGroup.getBounds());
+            } else {
+                // Default to Bloomington
+                map.setView([39.1658, -86.5260], 13);
             }
         }
 
+        // Helper function to geocode zip code
+        function geocodeZipCode(zip) {
+            return fetch(`https://nominatim.openstreetmap.org/search?format=json&postalcode=${zip}&country=US&limit=1`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data && data.length > 0) {
+                        return {
+                            lat: parseFloat(data[0].lat),
+                            lon: parseFloat(data[0].lon)
+                        };
+                    }
+                    return null;
+                })
+                .catch(() => null);
+        }
         // Load courts from API
         async function loadCourts(page = 1, filters = {}) {
             const params = new URLSearchParams({
@@ -645,24 +676,31 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             updateScrollWheel(initialCourts);
         });
 
-        // Get current filter values
+        // Modify your filter form submission handler
+        document.getElementById('court-filter-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Reset to first page when applying new filters
+            const filters = getCurrentFilters();
+            const courts = await loadCourts(1, filters);
+
+            // Clear any existing load more button
+            document.getElementById('load-more-button')?.remove();
+
+            updateScrollWheel(courts);
+            updateMapMarkers(courts);
+        });
+
+        // Update getCurrentFilters() to ensure consistent values
         function getCurrentFilters() {
+            const courtTypeSelect = document.getElementById('court-type');
             return {
                 searchInput: document.getElementById('searchInput').value.trim(),
-                'court-type': document.getElementById('court-type').value,
+                'court-type': courtTypeSelect.value,
                 'location-search': document.getElementById('location-search').value.trim(),
                 radius: document.getElementById('radius').value
             };
         }
-
-        // Handle filter form submission
-        document.getElementById('court-filter-form').addEventListener('submit', async function(e) {
-            e.preventDefault();
-
-            const courts = await loadCourts(1, getCurrentFilters());
-            updateScrollWheel(courts);
-            updateMapMarkers(courts);
-        });
 
         // Handle load more button
         document.addEventListener('click', function(e) {
