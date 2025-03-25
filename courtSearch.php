@@ -64,12 +64,20 @@ if (!empty($searchTerm)) {
 }
 
 if (!empty($courtType)) {
-    $scrollCourtsQuery .= " AND c.type = '$courtType'";
+    $scrollCourtsQuery .= " AND c.courtType = '$courtType'";
 }
 
 if (!empty($locationSearch)) {
     $scrollCourtsQuery .= " AND a.zip = '$locationSearch'";
 }
+
+// Debugging output
+error_log("Filter Parameters:");
+error_log("Search Term: " . $searchTerm);
+error_log("Court Type: " . $courtType);
+error_log("Location: " . $locationSearch);
+error_log("Radius: " . $radius);
+error_log("Full Query: " . $scrollCourtsQuery);
 
 // Group and paginate
 $scrollCourtsQuery .= "
@@ -340,10 +348,10 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                     <input type="text" autocomplete="off" id="searchInput" name="searchInput" placeholder="Court name ..." value="<?php echo isset($_GET['searchInput']) ? htmlspecialchars($_GET['searchInput']) : ''; ?>">
                 </div>
                 <label for="court-type">Filter by Court Type:</label>
-                <select id="court-type" name="court-type">
+                <select id="court-type" name="courtType">
                     <option value="">All</option>
-                    <option value="indoor" <?php echo (isset($_GET['court-type']) && $_GET['court-type'] == 'indoor') ? 'selected' : ''; ?>>Indoor</option>
-                    <option value="outdoor" <?php echo (isset($_GET['court-type']) && $_GET['court-type'] == 'outdoor') ? 'selected' : ''; ?>>Outdoor</option>
+                    <option value="indoor" <?php echo (isset($_GET['courtType']) && $_GET['courtType'] == 'indoor') ? 'selected' : ''; ?>>Indoor</option>
+                    <option value="outdoor" <?php echo (isset($_GET['courtType']) && $_GET['courtType'] == 'outdoor') ? 'selected' : ''; ?>>Outdoor</option>
                 </select>
                 <input type="text" id="location-search" name="location-search" placeholder="Enter Zip Code..." value="<?php echo isset($_GET['location-search']) ? htmlspecialchars($_GET['location-search']) : ''; ?>" />
                 <select id="radius" name="radius">
@@ -603,7 +611,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 loadMoreButton.addEventListener('click', function() {
                     const page = this.getAttribute('data-page');
                     const searchTerm = document.getElementById('searchInput').value.trim();
-                    const courtType = document.getElementById('court-type').value;
+                    const courtType = document.getElementById('courtType').value;
                     const locationSearch = document.getElementById('location-search').value.trim();
                     const radius = document.getElementById('radius').value;
 
@@ -801,7 +809,12 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
             /*** Update Map Markers and Scroll Wheel ***/
             function updateCourts(searchText, zipCode, radius) {
-                console.log("Updating courts with search term:", searchText); // Debugging
+                console.log("Updating courts with:", {
+                    searchText: searchText,
+                    zipCode: zipCode,
+                    radius: radius,
+                    courtType: document.getElementById('court-type').value
+                });
 
                 // Clear all markers from the map
                 markers.forEach(({
