@@ -198,8 +198,12 @@ $userID = $_SESSION['userID'] ?? null;
                     <div class="events-carousel">
                         <?php
                         // Get filters from the form submission
-                        $eventType = filter_input(INPUT_GET, 'eventType', FILTER_SANITIZE_STRING);
-                        $zipCode = filter_input(INPUT_GET, 'zipCode', FILTER_SANITIZE_STRING);
+                        $eventType = filter_input(INPUT_GET, 'eventType', FILTER_DEFAULT);
+                        $zipCode = filter_input(INPUT_GET, 'zipCode', FILTER_DEFAULT);
+
+                        // Additional sanitization if needed
+                        $eventType = htmlspecialchars($eventType ?? '');
+                        $zipCode = htmlspecialchars($zipCode ?? '');
 
                         // Validate zip code format (5 digits)
                         if ($zipCode && !preg_match('/^\d{5}$/', $zipCode)) {
