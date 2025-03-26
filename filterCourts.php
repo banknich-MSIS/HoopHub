@@ -23,7 +23,7 @@ try {
 
     // Build base query
     $query = "SELECT c.courtID, c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address, 
-                     c.latitude, c.longitude, c.profilePicture, COUNT(ap.userID) AS playerCount, c.type
+                     c.latitude, c.longitude, c.profilePicture, COUNT(ap.userID) AS playerCount, c.courtType
               FROM Court c
               JOIN Address a ON c.addressID = a.addressID
               LEFT JOIN ActivePlayers ap ON c.courtID = ap.courtID
@@ -34,10 +34,10 @@ try {
         $query .= " AND (c.name LIKE '%$searchTerm%' OR a.city LIKE '%$searchTerm%' OR a.state LIKE '%$searchTerm%')";
     }
     if (!empty($courtType)) {
-        $query .= " AND c.type = '$courtType'";
+        $query .= " AND c.courtType = '$courtType'";
     }
 
-    $query .= " GROUP BY c.courtID, c.name, a.street, a.city, a.state, a.zip, c.latitude, c.longitude, c.profilePicture, c.type
+    $query .= " GROUP BY c.courtID, c.name, a.street, a.city, a.state, a.zip, c.latitude, c.longitude, c.profilePicture, c.courtType
                 ORDER BY playerCount DESC";
 
     if ($page > 1) {
