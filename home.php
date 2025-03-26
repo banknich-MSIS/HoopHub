@@ -18,7 +18,8 @@ $courtID = $courtOfTheWeek['courtID'];
 // Fetch court details based on courtID
 $sql = "
     SELECT c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address,
-           c.surfaceType, c.courtType, c.courtCount, c.courtSize, c.lightingAvailable, c.courtCondition
+           c.surfaceType, c.courtType, c.courtCount, c.courtSize, c.lightingAvailable, 
+           c.courtCondition, c.profilePicture
     FROM Court c
     JOIN Address a ON c.addressID = a.addressID
     WHERE c.courtID = $courtID;
@@ -180,7 +181,8 @@ $reviewCount = $avgReviewData['reviewCount'];
                 </div>
 
                 <div class="court-image-column">
-                    <img src="Images/Courts/standardCourtImage.png" alt="Court Image" class="court-image-home">
+                    <img src="<?php echo htmlspecialchars($court['profilePicture'] ?? 'Images/Courts/basketballBackground.jpg'); ?>"
+                        alt="Court Image" class="court-image-home">
                 </div>
             </div>
         </section>
