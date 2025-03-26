@@ -750,6 +750,33 @@ nav ul li a img {
 }
 /*////////////////////////////////// COURT SEARCH PAGE /////////////////////////////////////////*/
 
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin: 20px 0;
+  padding: 10px;
+}
+
+.pagination-container button {
+  padding: 8px 12px;
+  border: 1px solid #aa3509;
+  background: white;
+  color: #aa3509;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pagination-container button.active {
+  background: #aa3509;
+  color: white;
+}
+
+.pagination-container button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .popup-view-players {
   display: none;
   position: fixed;
