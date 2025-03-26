@@ -874,7 +874,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 if (courtType) params.append('court-type', courtType);
                 if (zipCode) params.append('location-search', zipCode);
                 params.append('page', page);
-                params.append('limit', 10); // Always fetch 10 at a time
+                params.append('limit', 10); // ONLY CHANGE: Added explicit limit parameter
 
                 fetch(`filterCourts.php?${params.toString()}`)
                     .then(response => {
@@ -901,7 +901,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                                     addCourtsToMap(filteredCourts);
                                     centerMapOnCourts(filteredCourts);
                                 }
-                                updateScrollWheel(filteredCourts, page, isLoadMore);
+                                updateScrollWheel(filteredCourts, data.pagination, isLoadMore);
 
                                 if (loadingControl) loadingControl.remove();
                             });
@@ -911,7 +911,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                                 addCourtsToMap(data.data);
                                 centerMapOnCourts(data.data);
                             }
-                            updateScrollWheel(data.data, page, isLoadMore);
+                            updateScrollWheel(data.data, data.pagination, isLoadMore);
                             if (loadingControl) loadingControl.remove();
                         }
                     })
@@ -1083,7 +1083,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             }
 
             /*** Update Scroll Wheel Section ***/
-            function updateScrollWheel(courts, currentPage, isLoadMore = false) {
+            function updateScrollWheel(courts, pagination, isLoadMore = false) {
                 const scrollWheelSection = document.querySelector(".court-window-display");
                 const defaultImage = 'Images/Courts/basketballBackground.jpg';
 
@@ -1098,7 +1098,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                     const courtImage = court.profilePicture || defaultImage;
                     const courtID = court.courtID;
 
-                    // Only add new cards if loading more
+                    // Only add new cards if loading more or if not already present
                     if (!isLoadMore || !document.querySelector(`a[href="courtDetails.php?courtID=${courtID}"]`)) {
                         // Create court card link
                         const courtCardLink = document.createElement("a");
@@ -1122,25 +1122,25 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                     }
                 });
 
-                // Update or create Load More button
+                // Update or create Load More button - ONLY CHANGE: Using pagination.total_pages
                 const loadMoreButton = document.getElementById("load-more-button");
-                if (courts.length >= 10) { // Assuming 10 is your page size
+                if (pagination.current_page < pagination.total_pages) {
                     if (!loadMoreButton) {
                         const button = document.createElement("button");
                         button.id = "load-more-button";
                         button.className = "load-more";
                         button.textContent = "Load More";
-                        button.dataset.page = currentPage + 1;
+                        button.dataset.page = pagination.current_page + 1;
                         button.onclick = () => {
                             const searchText = document.getElementById("searchInput").value.trim();
                             const zipCode = document.getElementById("location-search").value.trim();
                             const radius = document.getElementById("radius").value;
                             const courtType = document.getElementById("court-type").value;
-                            updateCourts(searchText, zipCode, radius, courtType, currentPage + 1, true);
+                            updateCourts(searchText, zipCode, radius, courtType, pagination.current_page + 1, true);
                         };
                         scrollWheelSection.appendChild(button);
                     } else {
-                        loadMoreButton.dataset.page = currentPage + 1;
+                        loadMoreButton.dataset.page = pagination.current_page + 1;
                     }
                 } else if (loadMoreButton) {
                     loadMoreButton.remove();
