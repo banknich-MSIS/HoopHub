@@ -1577,7 +1577,6 @@ div#reviewsContainer {
 
 .delete-btn:hover {
   background-color: var(--background-color);
-  color: var(--text-primary);
 }
 
 /* Invite Ribbon */
@@ -1986,8 +1985,6 @@ main.events-main-content {
 
 .create-event-button:hover {
   background-color: var(--button-hover-color2);
-  color: var(--text-primary);
-  border: 2px solid var(--accent-color);
 }
 
 /* Filter Bar */
@@ -2218,7 +2215,6 @@ input#event-search::placeholder {
 
 .rsvp-button-events-page:hover {
   background-color: var(--button-hover-color-2);
-  color: var(--text-primary);
 }
 
 /*////////////////////////////////// COMMUNITY PAGE /////////////////////////////////////////*/
@@ -2534,8 +2530,6 @@ textarea#event-description {
 
 .carousel-rsvp-button:hover {
   background-color: var(--button-hover-color-2);
-  color: var(--text-primary);
-  border: 1px solid var(--accent-color);
 }
 
 .events-calendar {
@@ -2599,7 +2593,6 @@ textarea#event-description {
 
 .rsvp-button:hover {
   background-color: var(--button-hover-color-2);
-  color: var(--text-primary);
 }
 
 /* Trainers Section */
@@ -2710,8 +2703,6 @@ button.trainer-rsvp-button {
 
 button.trainer-rsvp-button:hover {
   background-color: var(--button-hover-color-2);
-  color: var(--text-primary);
-  border: 1px solid var(--accent-color);
 }
 
 .trainer-details h3 {
@@ -2865,8 +2856,6 @@ button.trainer-rsvp-button:hover {
 
 .see-more-button:hover {
   background-color: var(--button-hover-color-2);
-  color: var(--text-primary);
-  border: 1px solid var(--accent-color);
 }
 /*////////////////////////////////// GAME INVITE PAGE /////////////////////////////////////////*/
 
@@ -2950,7 +2939,6 @@ button.trainer-rsvp-button:hover {
 
 .invite-form button:hover {
   background-color: var(--background-color);
-  color: var(--text-primary);
 }
 
 /* Received Invites Container */
@@ -3007,7 +2995,6 @@ button.trainer-rsvp-button:hover {
 
 .delete-btn:hover {
   background-color: var(--background-color);
-  color: var(--text-primary);
 }
 
 /* Invite Ribbon */
@@ -3059,7 +3046,6 @@ button.trainer-rsvp-button:hover {
 .decline-btn:hover,
 .delete-btn:hover {
   background-color: var(--background-color);
-  color: var(--text-primary);
 }
 
 /*////////////////////////////////// FRIENDS LIST PAGE /////////////////////////////////////////*/
@@ -3343,8 +3329,6 @@ button.trainer-rsvp-button:hover {
 
 .follow-btn:hover {
   background-color: var(--button-hover-color-2);
-  color: var(--text-primary);
-  transform: scale(1.05);
 }
 
 .player-stats {
@@ -3477,8 +3461,6 @@ button.trainer-rsvp-button:hover {
 
 .trainer-item a:hover {
   background: var(--button-hover-color-2);
-  color: var(--text-primary);
-  transform: scale(1.05);
 }
 
 .trainer-reviews {
@@ -3526,8 +3508,6 @@ button.trainer-rsvp-button:hover {
 
 .review-btn:hover {
   background: var(--button-hover-color-2);
-  color: var(--text-primary);
-  transform: scale(1.05);
 }
 
 .review-grid {
