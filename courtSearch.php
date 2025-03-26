@@ -803,9 +803,15 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             }
 
             function updateCourts(searchText, zipCode, radius, courtType, page = 1) {
-                console.log("Updating courts with search term:", searchText, "zip:", zipCode, "radius:", radius, "courtType:", courtType, "page:", page);
+                console.log("Updating courts with:", {
+                    searchText,
+                    zipCode,
+                    radius,
+                    courtType,
+                    page
+                });
 
-                // Clear all markers from the map
+                // Clear existing markers but keep track of courts needing geocoding
                 markers.forEach(({
                     marker
                 }) => map.removeLayer(marker));
@@ -815,118 +821,155 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 const loadingControl = L.control({
                     position: 'topright'
                 });
-                loadingControl.onAdd = function(map) {
+                loadingControl.onAdd = function() {
                     this._div = L.DomUtil.create('div', 'loading-control');
                     this._div.innerHTML = '<div class="loading-spinner">Loading courts...</div>';
                     return this._div;
                 };
                 loadingControl.addTo(map);
 
-                // Build the query string
-                let queryString = `searchInput=${encodeURIComponent(searchText)}&court-type=${courtType}`;
-                if (zipCode && radius) {
-                    queryString += `&location-search=${zipCode}&radius=${radius}`;
-                }
-                if (page > 1) {
-                    queryString += `&page=${page}`;
-                }
+                // Build query parameters
+                const params = new URLSearchParams();
+                params.append('searchInput', searchText);
+                if (courtType) params.append('court-type', courtType);
+                if (zipCode) params.append('location-search', zipCode);
+                if (page > 1) params.append('page', page);
 
-                if (zipCode && radius) {
-                    getCoordinatesFromZip(zipCode, (centerLat, centerLon) => {
-                        if (centerLat === null || centerLon === null) {
-                            console.error("Invalid zip code or no results found.");
-                            loadingControl.remove();
-                            return;
+                fetch(`filterCourts.php?${params.toString()}`)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`Server returned ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (!data.success) {
+                            throw new Error(data.error || 'Unknown server error');
                         }
 
-                        fetch(`filterCourts.php?${queryString}`)
-                            .then(response => {
-                                if (!response.ok) {
-                                    throw new Error("Network response was not ok");
+                        const courts = data.data;
+                        console.log(`Received ${courts.length} courts`);
+
+                        // Process courts based on whether we're filtering by radius
+                        if (zipCode && radius) {
+                            // Get coordinates for the zip code
+                            getCoordinatesFromZip(zipCode, (centerLat, centerLon) => {
+                                if (!centerLat || !centerLon) {
+                                    throw new Error("Could not determine location for zip code");
                                 }
-                                return response.json();
-                            })
-                            .then(data => {
-                                console.log("Fetched courts:", data);
 
                                 // Filter courts by radius
-                                const filteredCourts = filterCourtsByRadius(data, centerLat, centerLon, radius);
-                                console.log("Filtered courts:", filteredCourts);
+                                const filteredCourts = filterCourtsByRadius(courts, centerLat, centerLon, radius);
 
-                                // Add all markers to the map
-                                const markerBounds = L.latLngBounds([]);
-                                filteredCourts.forEach(court => {
-                                    if (court.needs_geocoding) {
-                                        getCoordinates(court.full_address, function(geoLat, geoLon) {
-                                            saveCoordinates(court.courtID, geoLat, geoLon);
-                                            const marker = addMarker(geoLat, geoLon, court);
-                                            markerBounds.extend([geoLat, geoLon]);
-                                        });
-                                    } else {
-                                        const marker = addMarker(court.latitude, court.longitude, court);
-                                        markerBounds.extend([court.latitude, court.longitude]);
-                                    }
-                                });
+                                // Add markers to map
+                                addCourtsToMap(filteredCourts);
 
-                                if (filteredCourts.length > 0) {
-                                    map.fitBounds(markerBounds, {
-                                        padding: [50, 50],
-                                        maxZoom: 15
-                                    });
-                                }
-
-                                // Update scroll wheel section
+                                // Update the scroll wheel display
                                 updateScrollWheel(filteredCourts, page);
-                                loadingControl.remove();
-                            })
-                            .catch(error => {
-                                console.error("Error fetching filtered courts:", error);
+
+                                // Center map on the filtered courts
+                                centerMapOnCourts(filteredCourts);
+
                                 loadingControl.remove();
                             });
+                        } else {
+                            // No radius filtering - show all matched courts
+                            addCourtsToMap(courts);
+                            updateScrollWheel(courts, page);
+                            centerMapOnCourts(courts);
+                            loadingControl.remove();
+                        }
+                    })
+                    .catch(error => {
+                        console.error("Court loading failed:", error);
+                        loadingControl.remove();
+
+                        // Show error to user but don't block UI
+                        const errorDisplay = document.createElement('div');
+                        errorDisplay.className = 'error-message';
+                        errorDisplay.textContent = `Error loading courts: ${error.message}`;
+                        document.querySelector('.court-window-display').prepend(errorDisplay);
+                        setTimeout(() => errorDisplay.remove(), 5000);
                     });
-                } else {
-                    // No zip/radius filtering
-                    fetch(`filterCourts.php?${queryString}`)
-                        .then(response => {
-                            if (!response.ok) {
-                                throw new Error("Network response was not ok");
+            }
+
+            // Helper function to add courts to the map
+            function addCourtsToMap(courts) {
+                const markerLayer = L.layerGroup();
+                const markerBounds = L.latLngBounds([]);
+
+                courts.forEach(court => {
+                    if (court.needs_geocoding) {
+                        getCoordinates(court.full_address, (lat, lon) => {
+                            saveCoordinates(court.courtID, lat, lon);
+                            const marker = addMarker(lat, lon, court);
+                            markerLayer.addLayer(marker);
+                            markerBounds.extend([lat, lon]);
+
+                            // If this is the last court needing geocoding
+                            if (markerLayer.getLayers().length === courts.length) {
+                                map.addLayer(markerLayer);
                             }
-                            return response.json();
-                        })
-                        .then(data => {
-                            console.log("Fetched courts:", data);
-
-                            // Add all markers to the map
-                            const markerBounds = L.latLngBounds([]);
-                            data.forEach(court => {
-                                if (court.needs_geocoding) {
-                                    getCoordinates(court.full_address, function(lat, lon) {
-                                        saveCoordinates(court.courtID, lat, lon);
-                                        const marker = addMarker(lat, lon, court);
-                                        markerBounds.extend([lat, lon]);
-                                    });
-                                } else {
-                                    const marker = addMarker(court.latitude, court.longitude, court);
-                                    markerBounds.extend([court.latitude, court.longitude]);
-                                }
-                            });
-
-                            if (data.length > 0) {
-                                map.fitBounds(markerBounds, {
-                                    padding: [50, 50],
-                                    maxZoom: 15
-                                });
-                            }
-
-                            // Update scroll wheel section
-                            updateScrollWheel(data, page);
-                            loadingControl.remove();
-                        })
-                        .catch(error => {
-                            console.error("Error fetching filtered courts:", error);
-                            loadingControl.remove();
                         });
+                    } else {
+                        const marker = addMarker(court.latitude, court.longitude, court);
+                        markerLayer.addLayer(marker);
+                        markerBounds.extend([court.latitude, court.longitude]);
+                    }
+                });
+
+                // Add layer immediately if no geocoding needed
+                if (markerLayer.getLayers().length > 0) {
+                    map.addLayer(markerLayer);
                 }
+
+                return markerBounds;
+            }
+
+            // Helper function to center map on courts
+            function centerMapOnCourts(courts) {
+                if (courts.length === 0) return;
+
+                const bounds = L.latLngBounds([]);
+
+                // Add all courts with known coordinates to bounds
+                courts.forEach(court => {
+                    if (!court.needs_geocoding && court.latitude && court.longitude) {
+                        bounds.extend([court.latitude, court.longitude]);
+                    }
+                });
+
+                // Only fit bounds if we have valid coordinates
+                if (!bounds.isEmpty()) {
+                    map.fitBounds(bounds, {
+                        padding: [50, 50],
+                        maxZoom: 15
+                    });
+                }
+            }
+
+            // Original addMarker function (should remain unchanged)
+            function addMarker(lat, lon, court) {
+                if (lat === null || lon === null || isNaN(lat) || isNaN(lon)) {
+                    console.error(`Invalid coordinates for court: ${court.name}`);
+                    return null;
+                }
+
+                const marker = L.marker([lat, lon], {
+                        icon: customIcon
+                    }).addTo(map)
+                    .bindPopup(
+                        `<b>${court.name}</b><br>${court.full_address}<br>
+         <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`, {
+                            className: "custom-popup"
+                        }
+                    );
+
+                markers.push({
+                    marker,
+                    court
+                });
+                return marker;
             }
             // Modify your addMarker function to return the marker
             function addMarker(lat, lon, court) {
