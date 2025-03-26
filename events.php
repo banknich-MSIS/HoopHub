@@ -348,30 +348,64 @@ while ($row = mysqli_fetch_assoc($result)) {
         </section>
 
 
+        Copy
         <!-- Popup for Event Details -->
         <div id="eventDetailsPopup" class="popup">
             <div class="popup-content">
                 <span class="close">&times;</span>
-                <h2 id="eventDetailsTitle"></h2>
-                <p><strong>Date & Time:</strong> <span id="eventDetailsDateTime"></span></p>
-                <p><strong>Location:</strong> <span id="eventDetailsLocation"></span></p>
-                <p><strong>Description:</strong> <span id="eventDetailsDescription"></span></p>
-                <p><strong>Type:</strong> <span id="eventDetailsType"></span></p>
+                <h1 id="eventDetailsTitle" class="event-title"></h1>
 
-                <!-- Map Container -->
-                <div id="eventDetailsMap" style="height: 200px; margin: 20px 0;"></div>
+                <div class="event-details-container">
+                    <!-- Left Column -->
+                    <div class="event-info">
+                        <div class="detail-row">
+                            <span class="detail-label">Date & Time:</span>
+                            <span id="eventDetailsDateTime" class="detail-value"></span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Location:</span>
+                            <span id="eventDetailsLocation" class="detail-value"></span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Type:</span>
+                            <span id="eventDetailsType" class="detail-value"></span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Status:</span>
+                            <span id="eventDetailsStatus" class="detail-value"></span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Registration Deadline:</span>
+                            <span id="eventDetailsDeadline" class="detail-value"></span>
+                        </div>
+                        <div class="detail-row full-width">
+                            <span class="detail-label">Description:</span>
+                            <p id="eventDetailsDescription" class="detail-value"></p>
+                        </div>
 
-                <!-- Users Signed Up Section -->
-                <h3>Attendees</h3>
-                <div id="eventDetailsAttendees" class="user-list">
-                    <!-- Attendees will be loaded here -->
+                        <!-- Map Container -->
+                        <div id="eventDetailsMap" class="event-map"></div>
+
+                        <!-- Action Buttons -->
+                        <div class="event-actions">
+                            <button id="eventDetailsRsvpButton" class="rsvp-button">RSVP for this Event</button>
+                            <button id="eventDetailsDeleteButton" class="delete-button" style="display: none;">Delete Event</button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="attendee-info">
+                        <div class="attendee-header">
+                            <h3>Players Registered</h3>
+                            <div class="attendee-count" id="eventDetailsAttendeeCount">0/0</div>
+                        </div>
+
+                        <div id="eventDetailsAttendees" class="user-list">
+                            <!-- Attendees will be loaded here -->
+                            <div class="no-attendees">No players registered yet</div>
+                        </div>
+                    </div>
                 </div>
-
-                <!-- RSVP Button -->
-                <button id="eventDetailsRsvpButton" class="rsvp-button">RSVP for this Event</button>
-
-                <!-- Delete Button (only shown for event creator) -->
-                <button id="eventDetailsDeleteButton" class="delete-button" style="display: none;">Delete Event</button>
             </div>
         </div>
 
