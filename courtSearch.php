@@ -64,7 +64,7 @@ if (!empty($searchTerm)) {
 }
 
 if (!empty($courtType)) {
-    $scrollCourtsQuery .= " AND c.type = '$indoorOutdoor'";
+    $scrollCourtsQuery .= " AND c.courtType = '$indoorOutdoor'";
 }
 
 if (!empty($locationSearch)) {
