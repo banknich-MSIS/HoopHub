@@ -873,7 +873,8 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 params.append('searchInput', searchText);
                 if (courtType) params.append('court-type', courtType);
                 if (zipCode) params.append('location-search', zipCode);
-                params.append('page', page); // Always include page parameter
+                params.append('page', page);
+                params.append('limit', 10); // Always fetch 10 at a time
 
                 fetch(`filterCourts.php?${params.toString()}`)
                     .then(response => {
@@ -900,7 +901,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                                     addCourtsToMap(filteredCourts);
                                     centerMapOnCourts(filteredCourts);
                                 }
-                                updateScrollWheel(filteredCourts, page, true, isLoadMore);
+                                updateScrollWheel(filteredCourts, page, isLoadMore);
 
                                 if (loadingControl) loadingControl.remove();
                             });
@@ -910,7 +911,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                                 addCourtsToMap(data.data);
                                 centerMapOnCourts(data.data);
                             }
-                            updateScrollWheel(data.data, page, true, isLoadMore);
+                            updateScrollWheel(data.data, page, isLoadMore);
                             if (loadingControl) loadingControl.remove();
                         }
                     })
@@ -926,6 +927,8 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                         setTimeout(() => errorDisplay.remove(), 5000);
                     });
             }
+
+
             // YOUR ORIGINAL HAVERSINE FUNCTION (keep this exactly as you had it)
             function filterCourtsByRadius(courts, centerLat, centerLon, radiusMiles) {
                 return courts.filter(court => {
@@ -1080,7 +1083,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             }
 
             /*** Update Scroll Wheel Section ***/
-            function updateScrollWheel(allCourts, currentPage, isFiltered = false, isLoadMore = false) {
+            function updateScrollWheel(courts, currentPage, isLoadMore = false) {
                 const scrollWheelSection = document.querySelector(".court-window-display");
                 const defaultImage = 'Images/Courts/basketballBackground.jpg';
 
@@ -1089,19 +1092,14 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                     scrollWheelSection.innerHTML = "";
                 }
 
-                // Calculate which courts to show (10 per page)
-                const courtsPerPage = 10;
-                const startIdx = 0;
-                const endIdx = currentPage * courtsPerPage;
-                const courtsToShow = allCourts.slice(startIdx, endIdx);
-
                 // Create court cards (only new ones if loading more)
-                if (!isLoadMore || currentPage === 1) {
-                    courtsToShow.forEach(court => {
-                        const fullAddress = court.full_address || 'Address not available';
-                        const courtImage = court.profilePicture || defaultImage;
-                        const courtID = court.courtID;
+                courts.forEach(court => {
+                    const fullAddress = court.full_address || 'Address not available';
+                    const courtImage = court.profilePicture || defaultImage;
+                    const courtID = court.courtID;
 
+                    // Only add new cards if loading more
+                    if (!isLoadMore || !document.querySelector(`a[href="courtDetails.php?courtID=${courtID}"]`)) {
                         // Create court card link
                         const courtCardLink = document.createElement("a");
                         courtCardLink.href = `courtDetails.php?courtID=${courtID}`;
@@ -1121,26 +1119,28 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
                         courtCardLink.appendChild(courtCard);
                         scrollWheelSection.appendChild(courtCardLink);
-                    });
-                }
+                    }
+                });
 
-                // Load More button logic - always at bottom if more courts exist
+                // Update or create Load More button
                 const loadMoreButton = document.getElementById("load-more-button");
-                if (allCourts.length > courtsToShow.length) {
+                if (courts.length >= 10) { // Assuming 10 is your page size
                     if (!loadMoreButton) {
                         const button = document.createElement("button");
                         button.id = "load-more-button";
                         button.className = "load-more";
                         button.textContent = "Load More";
+                        button.dataset.page = currentPage + 1;
                         button.onclick = () => {
                             const searchText = document.getElementById("searchInput").value.trim();
                             const zipCode = document.getElementById("location-search").value.trim();
                             const radius = document.getElementById("radius").value;
                             const courtType = document.getElementById("court-type").value;
-
                             updateCourts(searchText, zipCode, radius, courtType, currentPage + 1, true);
                         };
                         scrollWheelSection.appendChild(button);
+                    } else {
+                        loadMoreButton.dataset.page = currentPage + 1;
                     }
                 } else if (loadMoreButton) {
                     loadMoreButton.remove();
