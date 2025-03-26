@@ -10,6 +10,7 @@ if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
 
+$defaultImage = 'Images/Courts/basketballBackground.jpg';
 $loggedInUserID = isset($_SESSION['userID']) ? $_SESSION['userID'] : null;
 
 // Fetch all courts for the map (no pagination)
@@ -375,7 +376,7 @@ echo json_encode([
                 <section class="court-window-display">
                     <?php
                     // Output the courts
-                    foreach ($courtsWindow as $court):
+                    foreach ($allCourts as $court):
                         $fullAddress = isset($court['full_address']) ? htmlspecialchars($court['full_address']) : 'Address not available';
                         $courtImage = isset($court['profilePicture']) ? htmlspecialchars($court['profilePicture']) : $defaultImage;
                         $courtID = isset($court['courtID']) ? $court['courtID'] : null;
