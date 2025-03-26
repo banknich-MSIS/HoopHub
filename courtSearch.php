@@ -802,8 +802,8 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                     });
             }
 
-            function updateCourts(searchText, zipCode, radius) {
-                console.log("Updating courts with search term:", searchText, "zip:", zipCode, "radius:", radius);
+            function updateCourts(searchText, zipCode, radius, courtType, page = 1) {
+                console.log("Updating courts with search term:", searchText, "zip:", zipCode, "radius:", radius, "courtType:", courtType, "page:", page);
 
                 // Clear all markers from the map
                 markers.forEach(({
@@ -822,8 +822,16 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 };
                 loadingControl.addTo(map);
 
+                // Build the query string
+                let queryString = `searchInput=${encodeURIComponent(searchText)}&court-type=${courtType}`;
                 if (zipCode && radius) {
-                    // Get coordinates for the zip code (but don't move the map yet)
+                    queryString += `&location-search=${zipCode}&radius=${radius}`;
+                }
+                if (page > 1) {
+                    queryString += `&page=${page}`;
+                }
+
+                if (zipCode && radius) {
                     getCoordinatesFromZip(zipCode, (centerLat, centerLon) => {
                         if (centerLat === null || centerLon === null) {
                             console.error("Invalid zip code or no results found.");
@@ -831,8 +839,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                             return;
                         }
 
-                        // First fetch all courts
-                        fetch(`filterCourts.php?searchInput=${encodeURIComponent(searchText)}`)
+                        fetch(`filterCourts.php?${queryString}`)
                             .then(response => {
                                 if (!response.ok) {
                                     throw new Error("Network response was not ok");
@@ -846,51 +853,31 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                                 const filteredCourts = filterCourtsByRadius(data, centerLat, centerLon, radius);
                                 console.log("Filtered courts:", filteredCourts);
 
-                                // Add all markers to the map (without moving the view)
-                                const markerLayer = L.layerGroup();
-                                const markerBounds = L.latLngBounds([]); // Empty bounds to start
-
-                                // Process each court and add to bounds
+                                // Add all markers to the map
+                                const markerBounds = L.latLngBounds([]);
                                 filteredCourts.forEach(court => {
-                                    let lat, lon;
-
                                     if (court.needs_geocoding) {
-                                        // For courts needing geocoding, we'll add them later
                                         getCoordinates(court.full_address, function(geoLat, geoLon) {
                                             saveCoordinates(court.courtID, geoLat, geoLon);
                                             const marker = addMarker(geoLat, geoLon, court);
-                                            markerLayer.addLayer(marker);
                                             markerBounds.extend([geoLat, geoLon]);
-
-                                            // After all markers are added, fit bounds
-                                            if (markerLayer.getLayers().length === filteredCourts.length) {
-                                                map.fitBounds(markerBounds, {
-                                                    padding: [50, 50], // Add some padding
-                                                    maxZoom: 15 // Don't zoom in too close
-                                                });
-                                                loadingControl.remove();
-                                            }
                                         });
                                     } else {
-                                        lat = court.latitude;
-                                        lon = court.longitude;
-                                        const marker = addMarker(lat, lon, court);
-                                        markerLayer.addLayer(marker);
-                                        markerBounds.extend([lat, lon]);
+                                        const marker = addMarker(court.latitude, court.longitude, court);
+                                        markerBounds.extend([court.latitude, court.longitude]);
                                     }
                                 });
 
-                                // If we have courts with existing coordinates, fit bounds now
-                                if (!filteredCourts.some(c => c.needs_geocoding)) {
+                                if (filteredCourts.length > 0) {
                                     map.fitBounds(markerBounds, {
                                         padding: [50, 50],
                                         maxZoom: 15
                                     });
-                                    loadingControl.remove();
                                 }
 
                                 // Update scroll wheel section
-                                updateScrollWheel(filteredCourts);
+                                updateScrollWheel(filteredCourts, page);
+                                loadingControl.remove();
                             })
                             .catch(error => {
                                 console.error("Error fetching filtered courts:", error);
@@ -898,8 +885,8 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                             });
                     });
                 } else {
-                    // Original non-radius filtering code
-                    fetch(`filterCourts.php?searchInput=${encodeURIComponent(searchText)}`)
+                    // No zip/radius filtering
+                    fetch(`filterCourts.php?${queryString}`)
                         .then(response => {
                             if (!response.ok) {
                                 throw new Error("Network response was not ok");
@@ -909,45 +896,31 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                         .then(data => {
                             console.log("Fetched courts:", data);
 
-                            // Add all markers to a layer group first
-                            const markerLayer = L.layerGroup();
+                            // Add all markers to the map
                             const markerBounds = L.latLngBounds([]);
-
                             data.forEach(court => {
                                 if (court.needs_geocoding) {
                                     getCoordinates(court.full_address, function(lat, lon) {
                                         saveCoordinates(court.courtID, lat, lon);
                                         const marker = addMarker(lat, lon, court);
-                                        markerLayer.addLayer(marker);
                                         markerBounds.extend([lat, lon]);
-
-                                        // After all markers are added, fit bounds
-                                        if (markerLayer.getLayers().length === data.length) {
-                                            map.fitBounds(markerBounds, {
-                                                padding: [50, 50],
-                                                maxZoom: 15
-                                            });
-                                            loadingControl.remove();
-                                        }
                                     });
                                 } else {
                                     const marker = addMarker(court.latitude, court.longitude, court);
-                                    markerLayer.addLayer(marker);
                                     markerBounds.extend([court.latitude, court.longitude]);
                                 }
                             });
 
-                            // If no courts need geocoding, fit bounds immediately
-                            if (!data.some(c => c.needs_geocoding)) {
+                            if (data.length > 0) {
                                 map.fitBounds(markerBounds, {
                                     padding: [50, 50],
                                     maxZoom: 15
                                 });
-                                loadingControl.remove();
                             }
 
                             // Update scroll wheel section
-                            updateScrollWheel(data);
+                            updateScrollWheel(data, page);
+                            loadingControl.remove();
                         })
                         .catch(error => {
                             console.error("Error fetching filtered courts:", error);
@@ -955,7 +928,6 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                         });
                 }
             }
-
             // Modify your addMarker function to return the marker
             function addMarker(lat, lon, court) {
                 // Validate latitude and longitude
@@ -984,50 +956,73 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             }
 
             /*** Update Scroll Wheel Section ***/
-            function updateScrollWheel(courts) {
+            function updateScrollWheel(courts, page = 1) {
                 const scrollWheelSection = document.querySelector(".court-window-display");
-                scrollWheelSection.innerHTML = ""; // Clear existing content
+
+                // Only clear the section if this is the first page
+                if (page === 1) {
+                    scrollWheelSection.innerHTML = "";
+                }
 
                 courts.forEach(court => {
                     const fullAddress = court.full_address || 'Address not available';
                     const courtImage = court.profilePicture || 'Images/Courts/basketballBackground.jpg';
                     const courtID = court.courtID;
 
-                    // Check if the current user is checked in
-                    let isCheckedIn = false;
-                    if (<?php echo isset($_SESSION['userID']) ? 'true' : 'false'; ?>) {
-                        const userID = <?php echo isset($_SESSION['userID']) ? $_SESSION['userID'] : 'null'; ?>;
-                        fetch(`checkInStatus.php?courtID=${courtID}&userID=${userID}`)
-                            .then(response => response.json())
-                            .then(data => {
-                                isCheckedIn = data.isCheckedIn;
-                            });
-                    }
+                    // Create court card link
+                    const courtCardLink = document.createElement("a");
+                    courtCardLink.href = `courtDetails.php?courtID=${courtID}`;
+                    courtCardLink.className = "court-card-link";
 
                     // Create court card
                     const courtCard = document.createElement("div");
                     courtCard.className = "court-card";
                     courtCard.innerHTML = `
-                <img src="${courtImage}" alt="Court Image" class="court-card-image">
-                <div class="court-banner">
-                    <h2>${court.name}</h2>
-                    <p>${fullAddress}</p>
-                    <p><strong>Players:</strong> ${court.playerCount}</p>
-                    <?php if (isset($_SESSION['userID'])): ?>
-                        <form id="checkInForm" action="activePlayer.php" method="POST">
-                            <input type="hidden" name="courtID" value="${courtID}">
-                            <button type="submit" name="action" value="${isCheckedIn ? 'checkout' : 'checkin'}" class="check-btn">
-                                ${isCheckedIn ? 'Check Out' : 'Check In'}
-                            </button>
-                        </form>
-                    <?php endif; ?>
-                </div>
-            `;
-                    scrollWheelSection.appendChild(courtCard);
+            <img src="${courtImage}" alt="Court Image" class="court-card-image">
+            <div class="court-banner">
+                <h2>${court.name}</h2>
+                <p>${fullAddress}</p>
+                <p><strong>Players:</strong> ${court.playerCount}</p>
+            </div>
+        `;
+
+                    courtCardLink.appendChild(courtCard);
+                    scrollWheelSection.appendChild(courtCardLink);
                 });
+
+                // Add or update load more button if needed
+                if (courts.length >= 10) {
+                    let loadMoreButton = document.getElementById("load-more-button");
+                    if (!loadMoreButton) {
+                        loadMoreButton = document.createElement("button");
+                        loadMoreButton.id = "load-more-button";
+                        loadMoreButton.className = "load-more";
+                        loadMoreButton.textContent = "Load More";
+                        scrollWheelSection.appendChild(loadMoreButton);
+                    }
+                    loadMoreButton.setAttribute("data-page", page + 1);
+
+                    // Update click handler
+                    loadMoreButton.onclick = function() {
+                        const nextPage = parseInt(this.getAttribute("data-page"));
+                        const searchText = document.getElementById("searchInput").value.trim();
+                        const courtType = document.getElementById("court-type").value;
+                        const locationSearch = document.getElementById("location-search").value.trim();
+                        const radius = document.getElementById("radius").value;
+
+                        this.disabled = true;
+                        this.textContent = 'Loading...';
+
+                        updateCourts(searchText, locationSearch, radius, courtType, nextPage);
+                    };
+                } else {
+                    // Remove load more button if it exists and we don't need it
+                    const loadMoreButton = document.getElementById("load-more-button");
+                    if (loadMoreButton) {
+                        loadMoreButton.remove();
+                    }
+                }
             }
-
-
             /*** Handle Search ***/
             document.getElementById('court-filter-form').addEventListener('submit', function(event) {
                 event.preventDefault();
@@ -1037,11 +1032,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 const locationSearch = document.getElementById('location-search').value.trim();
                 const radius = document.getElementById('radius').value;
 
-                if (locationSearch) {
-                    focusMapOnZip(locationSearch);
-                }
-
-                updateCourts(searchText, locationSearch, radius);
+                updateCourts(searchText, locationSearch, radius, courtType);
             });
 
             /*** Focus Map on Zip Code ***/
