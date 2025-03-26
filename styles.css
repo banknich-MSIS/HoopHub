@@ -2217,7 +2217,7 @@ input#event-search::placeholder {
 }
 
 .rsvp-button-events-page:hover {
-  background-color: var(--secondary-color);
+  background-color: var(--button-hover-color-2);
   color: var(--text-primary);
 }
 
@@ -2533,7 +2533,7 @@ textarea#event-description {
 }
 
 .carousel-rsvp-button:hover {
-  background-color: var(--secondary-color);
+  background-color: var(--button-hover-color-2);
   color: var(--text-primary);
   border: 1px solid var(--accent-color);
 }
@@ -2598,7 +2598,7 @@ textarea#event-description {
 }
 
 .rsvp-button:hover {
-  background-color: var(--secondary-color);
+  background-color: var(--button-hover-color-2);
   color: var(--text-primary);
 }
 
@@ -2709,7 +2709,7 @@ button.trainer-rsvp-button {
 }
 
 button.trainer-rsvp-button:hover {
-  background-color: var(--secondary-color);
+  background-color: var(--button-hover-color-2);
   color: var(--text-primary);
   border: 1px solid var(--accent-color);
 }
@@ -3342,7 +3342,7 @@ button.trainer-rsvp-button:hover {
 }
 
 .follow-btn:hover {
-  background-color: var(--secondary-color);
+  background-color: var(--button-hover-color-2);
   color: var(--text-primary);
   transform: scale(1.05);
 }
@@ -3476,7 +3476,7 @@ button.trainer-rsvp-button:hover {
 }
 
 .trainer-item a:hover {
-  background: var(--secondary-color);
+  background: var(--button-hover-color-2);
   color: var(--text-primary);
   transform: scale(1.05);
 }
@@ -3525,7 +3525,7 @@ button.trainer-rsvp-button:hover {
 }
 
 .review-btn:hover {
-  background: var(--secondary-color);
+  background: var(--button-hover-color-2);
   color: var(--text-primary);
   transform: scale(1.05);
 }
@@ -3600,7 +3600,7 @@ button.trainer-rsvp-button:hover {
 
 .signup-link:hover,
 .social-link:hover {
-  background: var(--secondary-color);
+  background: var(--button-hover-color-2);
   color: var(--text-primary);
   transform: scale(1.05);
 }
