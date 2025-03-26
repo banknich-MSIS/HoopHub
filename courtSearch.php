@@ -802,8 +802,6 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                     });
             }
 
-            /*** Update Map Markers and Scroll Wheel ***/
-            // Replace your current updateCourts function with this improved version
             function updateCourts(searchText, zipCode, radius) {
                 console.log("Updating courts with search term:", searchText, "zip:", zipCode, "radius:", radius);
 
@@ -813,15 +811,27 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 }) => map.removeLayer(marker));
                 markers = [];
 
+                // Show loading indicator
+                const loadingControl = L.control({
+                    position: 'topright'
+                });
+                loadingControl.onAdd = function(map) {
+                    this._div = L.DomUtil.create('div', 'loading-control');
+                    this._div.innerHTML = '<div class="loading-spinner">Loading courts...</div>';
+                    return this._div;
+                };
+                loadingControl.addTo(map);
+
                 if (zipCode && radius) {
-                    // Get coordinates for the zip code
+                    // Get coordinates for the zip code (but don't move the map yet)
                     getCoordinatesFromZip(zipCode, (centerLat, centerLon) => {
                         if (centerLat === null || centerLon === null) {
                             console.error("Invalid zip code or no results found.");
+                            loadingControl.remove();
                             return;
                         }
 
-                        // First fetch all courts (or use the existing courts data if already loaded)
+                        // First fetch all courts
                         fetch(`filterCourts.php?searchInput=${encodeURIComponent(searchText)}`)
                             .then(response => {
                                 if (!response.ok) {
@@ -836,35 +846,56 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                                 const filteredCourts = filterCourtsByRadius(data, centerLat, centerLon, radius);
                                 console.log("Filtered courts:", filteredCourts);
 
-                                // Update map markers
+                                // Add all markers to the map (without moving the view)
+                                const markerLayer = L.layerGroup();
+                                const markerBounds = L.latLngBounds([]); // Empty bounds to start
+
+                                // Process each court and add to bounds
                                 filteredCourts.forEach(court => {
+                                    let lat, lon;
+
                                     if (court.needs_geocoding) {
-                                        getCoordinates(court.full_address, function(lat, lon) {
-                                            saveCoordinates(court.courtID, lat, lon);
-                                            addMarker(lat, lon, court);
+                                        // For courts needing geocoding, we'll add them later
+                                        getCoordinates(court.full_address, function(geoLat, geoLon) {
+                                            saveCoordinates(court.courtID, geoLat, geoLon);
+                                            const marker = addMarker(geoLat, geoLon, court);
+                                            markerLayer.addLayer(marker);
+                                            markerBounds.extend([geoLat, geoLon]);
+
+                                            // After all markers are added, fit bounds
+                                            if (markerLayer.getLayers().length === filteredCourts.length) {
+                                                map.fitBounds(markerBounds, {
+                                                    padding: [50, 50], // Add some padding
+                                                    maxZoom: 15 // Don't zoom in too close
+                                                });
+                                                loadingControl.remove();
+                                            }
                                         });
                                     } else {
-                                        addMarker(court.latitude, court.longitude, court);
+                                        lat = court.latitude;
+                                        lon = court.longitude;
+                                        const marker = addMarker(lat, lon, court);
+                                        markerLayer.addLayer(marker);
+                                        markerBounds.extend([lat, lon]);
                                     }
                                 });
 
+                                // If we have courts with existing coordinates, fit bounds now
+                                if (!filteredCourts.some(c => c.needs_geocoding)) {
+                                    map.fitBounds(markerBounds, {
+                                        padding: [50, 50],
+                                        maxZoom: 15
+                                    });
+                                    loadingControl.remove();
+                                }
+
                                 // Update scroll wheel section
                                 updateScrollWheel(filteredCourts);
-
-                                // Adjust map view to show all filtered courts
-                                if (filteredCourts.length > 0) {
-                                    const group = new L.featureGroup(
-                                        filteredCourts.map(court =>
-                                            L.marker([court.latitude || 0, court.longitude || 0])
-                                        )
-                                    );
-                                    map.fitBounds(group.getBounds().pad(0.2)); // Add 20% padding
-                                } else {
-                                    // If no courts found, center on the zip code
-                                    map.setView([centerLat, centerLon], 12);
-                                }
                             })
-                            .catch(error => console.error("Error fetching filtered courts:", error));
+                            .catch(error => {
+                                console.error("Error fetching filtered courts:", error);
+                                loadingControl.remove();
+                            });
                     });
                 } else {
                     // Original non-radius filtering code
@@ -878,33 +909,78 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                         .then(data => {
                             console.log("Fetched courts:", data);
 
-                            // Update map markers
+                            // Add all markers to a layer group first
+                            const markerLayer = L.layerGroup();
+                            const markerBounds = L.latLngBounds([]);
+
                             data.forEach(court => {
                                 if (court.needs_geocoding) {
                                     getCoordinates(court.full_address, function(lat, lon) {
                                         saveCoordinates(court.courtID, lat, lon);
-                                        addMarker(lat, lon, court);
+                                        const marker = addMarker(lat, lon, court);
+                                        markerLayer.addLayer(marker);
+                                        markerBounds.extend([lat, lon]);
+
+                                        // After all markers are added, fit bounds
+                                        if (markerLayer.getLayers().length === data.length) {
+                                            map.fitBounds(markerBounds, {
+                                                padding: [50, 50],
+                                                maxZoom: 15
+                                            });
+                                            loadingControl.remove();
+                                        }
                                     });
                                 } else {
-                                    addMarker(court.latitude, court.longitude, court);
+                                    const marker = addMarker(court.latitude, court.longitude, court);
+                                    markerLayer.addLayer(marker);
+                                    markerBounds.extend([court.latitude, court.longitude]);
                                 }
                             });
 
+                            // If no courts need geocoding, fit bounds immediately
+                            if (!data.some(c => c.needs_geocoding)) {
+                                map.fitBounds(markerBounds, {
+                                    padding: [50, 50],
+                                    maxZoom: 15
+                                });
+                                loadingControl.remove();
+                            }
+
                             // Update scroll wheel section
                             updateScrollWheel(data);
-
-                            // Adjust map view to show all courts if there are any
-                            if (data.length > 0) {
-                                const group = new L.featureGroup(
-                                    data.map(court =>
-                                        L.marker([court.latitude || 0, court.longitude || 0])
-                                    )
-                                );
-                                map.fitBounds(group.getBounds().pad(0.2)); // Add 20% padding
-                            }
                         })
-                        .catch(error => console.error("Error fetching filtered courts:", error));
+                        .catch(error => {
+                            console.error("Error fetching filtered courts:", error);
+                            loadingControl.remove();
+                        });
                 }
+            }
+
+            // Modify your addMarker function to return the marker
+            function addMarker(lat, lon, court) {
+                // Validate latitude and longitude
+                if (lat === null || lon === null || isNaN(lat) || isNaN(lon)) {
+                    console.error(`Invalid coordinates for court: ${court.name}`);
+                    return null;
+                }
+
+                var marker = L.marker([lat, lon], {
+                        icon: customIcon
+                    })
+                    .addTo(map)
+                    .bindPopup(
+                        `<b>${court.name}</b><br>${court.full_address}<br>
+            <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`, {
+                            className: "custom-popup"
+                        }
+                    );
+
+                markers.push({
+                    marker,
+                    court
+                });
+
+                return marker;
             }
 
             /*** Update Scroll Wheel Section ***/
