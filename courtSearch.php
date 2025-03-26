@@ -667,18 +667,35 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
             /*** Geocoding & Database Functions ***/
             function getCoordinates(address, callback) {
+                if (!address) {
+                    console.error("No address provided for geocoding");
+                    callback(null, null);
+                    return;
+                }
+
                 var url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}`;
 
                 fetch(url)
-                    .then(response => response.json())
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`Geocoding failed: ${response.status}`);
+                        }
+                        return response.json();
+                    })
                     .then(data => {
                         if (data && data[0]) {
-                            callback(data[0].lat, data[0].lon);
+                            callback(parseFloat(data[0].lat), parseFloat(data[0].lon));
                         } else {
-                            console.error(`No results found for address: ${address}`);
+                            console.warn(`No results found for address: ${address}`);
+                            // Fallback to Bloomington coordinates if geocoding fails
+                            callback(39.1653, -86.5264);
                         }
                     })
-                    .catch(error => console.error("Error fetching data from Nominatim:", error));
+                    .catch(error => {
+                        console.error("Error fetching coordinates:", error);
+                        // Fallback to Bloomington coordinates
+                        callback(39.1653, -86.5264);
+                    });
             }
 
             function saveCoordinates(courtID, lat, lon) {
@@ -783,22 +800,36 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             }
 
 
+            // Improved getCoordinatesFromZip function
             function getCoordinatesFromZip(zipCode, callback) {
-                const url = `https://nominatim.openstreetmap.org/search?format=json&postalcode=${encodeURIComponent(zipCode)}&country=US`;
+                if (!zipCode || !/^\d{5}(-\d{4})?$/.test(zipCode)) {
+                    console.error("Invalid zip code format");
+                    callback(null, null);
+                    return;
+                }
+
+                const url = `https://nominatim.openstreetmap.org/search?format=json&postalcode=${zipCode}&country=US`;
 
                 fetch(url)
-                    .then(response => response.json())
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`Geocoding failed: ${response.status}`);
+                        }
+                        return response.json();
+                    })
                     .then(data => {
                         if (data && data[0]) {
                             callback(parseFloat(data[0].lat), parseFloat(data[0].lon));
                         } else {
-                            console.error(`No results found for zip code: ${zipCode}`);
-                            callback(null, null);
+                            console.warn(`No results found for zip code: ${zipCode}`);
+                            // Fallback to Bloomington coordinates
+                            callback(39.1653, -86.5264);
                         }
                     })
                     .catch(error => {
-                        console.error("Error fetching coordinates:", error);
-                        callback(null, null);
+                        console.error("Error fetching zip coordinates:", error);
+                        // Fallback to Bloomington coordinates
+                        callback(39.1653, -86.5264);
                     });
             }
 
@@ -842,7 +873,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                         }
                         return response.json();
                     })
-                    .then(data => {
+                then(data => {
                         if (!data.success) {
                             throw new Error(data.error || 'Unknown server error');
                         }
@@ -850,36 +881,28 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                         const courts = data.data;
                         console.log(`Received ${courts.length} courts`);
 
-                        // Process courts based on whether we're filtering by radius
                         if (zipCode && radius) {
-                            // Get coordinates for the zip code
                             getCoordinatesFromZip(zipCode, (centerLat, centerLon) => {
                                 if (!centerLat || !centerLon) {
-                                    throw new Error("Could not determine location for zip code");
+                                    // Fallback to Bloomington coordinates
+                                    centerLat = 39.1653;
+                                    centerLon = -86.5264;
                                 }
 
-                                // Filter courts by radius
                                 const filteredCourts = filterCourtsByRadius(courts, centerLat, centerLon, radius);
-
-                                // Add markers to map
                                 addCourtsToMap(filteredCourts);
-
-                                // Update the scroll wheel display
                                 updateScrollWheel(filteredCourts, page);
-
-                                // Center map on the filtered courts
                                 centerMapOnCourts(filteredCourts);
-
                                 loadingControl.remove();
                             });
                         } else {
-                            // No radius filtering - show all matched courts
                             addCourtsToMap(courts);
                             updateScrollWheel(courts, page);
                             centerMapOnCourts(courts);
                             loadingControl.remove();
                         }
                     })
+
                     .catch(error => {
                         console.error("Court loading failed:", error);
                         loadingControl.remove();
@@ -926,25 +949,44 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 return markerBounds;
             }
 
-            // Helper function to center map on courts
+            // Improved centerMapOnCourts function
             function centerMapOnCourts(courts) {
-                if (courts.length === 0) return;
+                if (!courts || courts.length === 0) {
+                    // Default to Bloomington if no courts
+                    map.setView([39.1653, -86.5264], 13);
+                    return;
+                }
 
-                const bounds = L.latLngBounds([]);
+                // Create proper Leaflet bounds object
+                const bounds = new L.LatLngBounds();
 
-                // Add all courts with known coordinates to bounds
+                // Track how many courts we've added to bounds
+                let validCourts = 0;
+
                 courts.forEach(court => {
-                    if (!court.needs_geocoding && court.latitude && court.longitude) {
+                    // Use existing coordinates if available
+                    if (court.latitude && court.longitude) {
                         bounds.extend([court.latitude, court.longitude]);
+                        validCourts++;
                     }
+                    // Note: Courts needing geocoding will be added later
                 });
 
                 // Only fit bounds if we have valid coordinates
-                if (!bounds.isEmpty()) {
-                    map.fitBounds(bounds, {
-                        padding: [50, 50],
-                        maxZoom: 15
-                    });
+                if (validCourts > 0) {
+                    try {
+                        map.fitBounds(bounds, {
+                            padding: [50, 50],
+                            maxZoom: 15
+                        });
+                    } catch (e) {
+                        console.error("Error fitting bounds:", e);
+                        // Fallback view if bounds are invalid
+                        map.setView([39.1653, -86.5264], 13);
+                    }
+                } else {
+                    // Fallback view if no valid coordinates
+                    map.setView([39.1653, -86.5264], 13);
                 }
             }
 
