@@ -443,11 +443,12 @@ echo json_encode([
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
         // ======================
-        //  GLOBAL VARIABLES
+        //  GLOBAL STATE
         // ======================
         let currentPage = 1;
         const courtsPerPage = 10;
         let allCourts = [];
+        let filteredCourts = [];
         let map;
         let markers = [];
         const defaultImage = 'Images/Courts/basketballBackground.jpg';
@@ -458,6 +459,7 @@ echo json_encode([
         document.addEventListener("DOMContentLoaded", function() {
             initializeMap();
             setupEventListeners();
+            setupLoginSignup();
             loadInitialCourts();
         });
 
@@ -469,28 +471,45 @@ echo json_encode([
         }
 
         function setupEventListeners() {
-            // Form submission
+            // Court filtering
             document.getElementById('court-filter-form').addEventListener('submit', function(e) {
                 e.preventDefault();
                 applyFilters();
             });
 
-            // Search input
             document.getElementById("searchInput").addEventListener("keyup", function(e) {
                 if (e.key === "Enter") applyFilters();
             });
 
             // Navigation menu
             const hamburger = document.querySelector(".hamburger");
-            const navLinks = document.getElementById("nav-links");
-            const overlay = document.getElementById("overlay");
+            hamburger.addEventListener("click", toggleNav);
 
-            hamburger.addEventListener("click", function(e) {
-                e.stopPropagation();
-                navLinks.classList.contains("active") ? closeNav() : openNav();
+            document.getElementById("overlay").addEventListener("click", closeNav);
+
+            window.addEventListener("resize", setOverlayPosition);
+        }
+
+        function setupLoginSignup() {
+            // Login form
+            document.getElementById("loginForm").addEventListener("submit", function(e) {
+                e.preventDefault();
+                handleLogin();
             });
 
-            overlay.addEventListener("click", closeNav);
+            // Signup form
+            document.getElementById("signupForm").addEventListener("submit", function(e) {
+                e.preventDefault();
+                handleSignup();
+            });
+
+            // Popup close buttons
+            document.querySelectorAll(".popup .close").forEach(btn => {
+                btn.addEventListener("click", function() {
+                    document.querySelector(this.dataset.target).style.display = "none";
+                    overlayLoginSignupHidden();
+                });
+            });
         }
 
         function loadInitialCourts() {
@@ -498,7 +517,7 @@ echo json_encode([
         }
 
         // ======================
-        //  CORE FUNCTIONALITY
+        //  CORE COURT FUNCTIONS
         // ======================
         function updateCourts(searchText, zipCode, radius, courtType) {
             currentPage = 1;
@@ -514,7 +533,16 @@ echo json_encode([
                 .then(response => response.json())
                 .then(data => {
                     allCourts = data.data;
-                    updateDisplay();
+                    filteredCourts = data.data;
+
+                    if (zipCode && radius) {
+                        getCoordinatesFromZip(zipCode, (lat, lon) => {
+                            filteredCourts = filterCourtsByRadius(allCourts, lat, lon, radius);
+                            updateDisplay();
+                        });
+                    } else {
+                        updateDisplay();
+                    }
                 })
                 .catch(error => {
                     console.error("Error:", error);
@@ -535,7 +563,7 @@ echo json_encode([
             markers = [];
 
             // Add new markers
-            allCourts.forEach(court => {
+            filteredCourts.forEach(court => {
                 if (court.needs_geocoding) {
                     geocodeAddress(court.full_address, (lat, lon) => {
                         saveCoordinates(court.courtID, lat, lon);
@@ -546,18 +574,14 @@ echo json_encode([
                 }
             });
 
-            // Center map on results if available
-            if (allCourts.length > 0) {
-                const bounds = new L.LatLngBounds(allCourts
-                    .filter(c => c.latitude && c.longitude)
-                    .map(c => [c.latitude, c.longitude]));
-
-                if (!bounds.isEmpty()) {
-                    map.fitBounds(bounds, {
-                        padding: [50, 50],
-                        maxZoom: 15
-                    });
-                }
+            // Center map if we have valid coordinates
+            const validCourts = filteredCourts.filter(c => c.latitude && c.longitude);
+            if (validCourts.length > 0) {
+                const bounds = new L.LatLngBounds(validCourts.map(c => [c.latitude, c.longitude]));
+                map.fitBounds(bounds, {
+                    padding: [50, 50],
+                    maxZoom: 15
+                });
             }
         }
 
@@ -566,7 +590,7 @@ echo json_encode([
             container.innerHTML = "";
 
             const startIdx = (currentPage - 1) * courtsPerPage;
-            const courtsToShow = allCourts.slice(startIdx, startIdx + courtsPerPage);
+            const courtsToShow = filteredCourts.slice(startIdx, startIdx + courtsPerPage);
 
             courtsToShow.forEach(court => {
                 container.appendChild(createCourtCard(court));
@@ -574,7 +598,7 @@ echo json_encode([
         }
 
         function updatePagination() {
-            const totalPages = Math.ceil(allCourts.length / courtsPerPage);
+            const totalPages = Math.ceil(filteredCourts.length / courtsPerPage);
             const container = document.querySelector(".pagination-container") || createPaginationContainer();
 
             container.innerHTML = "";
@@ -618,6 +642,10 @@ echo json_encode([
             currentPage = page;
             updateCourtList();
             updatePagination();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
         }
 
         function createCourtCard(court) {
@@ -678,13 +706,16 @@ echo json_encode([
             markers.push(marker);
         }
 
-        function geocodeAddress(address, callback) {
-            if (!address) {
+        // ======================
+        //  GEOCODING & FILTERING
+        // ======================
+        function getCoordinatesFromZip(zipCode, callback) {
+            if (!/^\d{5}(-\d{4})?$/.test(zipCode)) {
                 callback(39.1653, -86.5264); // Default to Bloomington
                 return;
             }
 
-            fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}`)
+            fetch(`https://nominatim.openstreetmap.org/search?format=json&postalcode=${zipCode}&country=US`)
                 .then(response => response.json())
                 .then(data => {
                     if (data && data[0]) {
@@ -696,120 +727,219 @@ echo json_encode([
                 .catch(() => callback(39.1653, -86.5264)); // Fallback
         }
 
-        function saveCoordinates(courtID, lat, lon) {
-            fetch("save_coordinates.php", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/x-www-form-urlencoded"
-                },
-                body: `courtID=${courtID}&latitude=${lat}&longitude=${lon}`
-            });
-        }
-
-        // ======================
-        //  UI UTILITIES
-        // ======================
-        function showLoading() {
-            // Implement your loading indicator
-        }
-
-        function hideLoading() {
-            // Implement hiding loading indicator
-        }
-
-        function showError(message) {
-            // Implement error display
-        }
-
-        function openNav() {
-            document.getElementById("nav-links").classList.add("active");
-            document.getElementById("overlay").style.display = "block";
-            document.body.classList.add("nav-open");
-        }
-
-        function closeNav() {
-            document.getElementById("nav-links").classList.remove("active");
-            document.getElementById("overlay").style.display = "none";
-            document.body.classList.remove("nav-open");
-        }
-
-        // ======================
-        //  LOGIN/SIGNUP/POPUPS
-        // ======================
-        // (Keep your existing login/signup/popup functions exactly as they were)
-        // Function to open the Add Court Popup
-        function openAddCourtPopup() {
-            requireLogin(function() {
-                overlayLoginSignupVisible();
-                document.getElementById("addCourtPopup").style.display = "flex";
-            });
-        }
-
-        // Function to close the Add Court Popup
-        function closeAddCourtPopup() {
-            overlayLoginSignupHidden();
-            document.getElementById("addCourtPopup").style.display = "none";
-        }
-
-        function requireLogin(callback) {
-            const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
-            if (isLoggedIn) {
-                callback();
-            } else {
-                openLoginPopup();
+        function geocodeAddress(address, callback) {
+            if (!address) {
+                callback(39.1653, -86.5264);
+                return;
             }
+
+            fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data && data[0]) {
+                        callback(parseFloat(data[0].lat), parseFloat(data[0].lon));
+                    } else {
+                        callback(39.1653, -86.5264);
+                    }
+                })
+                .catch(() => callback(39.1653, -86.5264));
         }
 
-        // Login Form Submission
-        document.getElementById("loginForm").addEventListener("submit", function(event) {
-            event.preventDefault();
-            const formData = new FormData(this);
+        function filterCourtsByRadius(courts, centerLat, centerLon, radiusMiles) {
+            return courts.filter(court => {
+                    const courtLat = parseFloat(court.latitude);
+                    const courtLon = parseFloat(court.longitude);
 
-            fetch("login.php", {
+                    if (isNaN(courtLat) {
+                            console.error(`Invalid latitude for court: ${court.name}`);
+                            return false;
+                        }
+                        if (isNaN(courtLon)) {
+                            console.error(`Invalid longitude for court: ${court.name}`);
+                            return false;
+                        }
+
+                        const distance = haversineDistance(centerLat, centerLon, courtLat, courtLon);
+                        return distance <= radiusMiles;
+                    });
+            }
+
+            function haversineDistance(lat1, lon1, lat2, lon2) {
+                const toRad = x => x * Math.PI / 180;
+                const R = 3959; // Earth radius in miles
+                const dLat = toRad(lat2 - lat1);
+                const dLon = toRad(lon2 - lon1);
+                const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+                    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+                return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            }
+
+            function saveCoordinates(courtID, lat, lon) {
+                fetch("save_coordinates.php", {
                     method: "POST",
-                    body: formData
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        alert(data.message);
-                        setTimeout(() => {
-                            closeLoginPopup();
-                            overlayLoginSignupHidden();
-                            location.reload();
-                        }, 1000);
-                    } else {
-                        alert(data.message);
-                    }
-                })
-                .catch(error => console.error("Error:", error));
-        });
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body: `courtID=${courtID}&latitude=${lat}&longitude=${lon}`
+                });
+            }
 
-        // Signup Form Submission
-        document.getElementById("signupForm").addEventListener("submit", function(event) {
-            event.preventDefault();
-            const formData = new FormData(this);
+            // ======================
+            //  AUTHENTICATION
+            // ======================
+            function handleLogin() {
+                const formData = new FormData(document.getElementById("loginForm"));
 
-            fetch("signUp.php", {
-                    method: "POST",
-                    body: formData
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
+                fetch("login.php", {
+                        method: "POST",
+                        body: formData
+                    })
+                    .then(response => response.json())
+                    .then(data => {
                         alert(data.message);
-                        setTimeout(() => {
-                            closeSignupPopup();
-                            overlayLoginSignupHidden();
-                            openLoginPopup();
-                        }, 1000);
-                    } else {
+                        if (data.success) {
+                            setTimeout(() => {
+                                closeLoginPopup();
+                                overlayLoginSignupHidden();
+                                location.reload();
+                            }, 1000);
+                        }
+                    })
+                    .catch(error => console.error("Error:", error));
+            }
+
+            function handleSignup() {
+                const formData = new FormData(document.getElementById("signupForm"));
+
+                fetch("signUp.php", {
+                        method: "POST",
+                        body: formData
+                    })
+                    .then(response => response.json())
+                    .then(data => {
                         alert(data.message);
-                    }
-                })
-                .catch(error => console.error("Error:", error));
-        });
-    </script>
+                        if (data.success) {
+                            setTimeout(() => {
+                                closeSignupPopup();
+                                overlayLoginSignupHidden();
+                                openLoginPopup();
+                            }, 1000);
+                        }
+                    })
+                    .catch(error => console.error("Error:", error));
+            }
+
+            function requireLogin(callback) {
+                const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
+                if (isLoggedIn) {
+                    callback();
+                } else {
+                    openLoginPopup();
+                }
+            }
+
+            // ======================
+            //  UI FUNCTIONS
+            // ======================
+            function showLoading() {
+                const loadingControl = L.control({
+                    position: 'topright'
+                });
+                loadingControl.onAdd = function() {
+                    this._div = L.DomUtil.create('div', 'loading-control');
+                    this._div.innerHTML = '<div class="loading-spinner">Loading courts...</div>';
+                    return this._div;
+                };
+                loadingControl.addTo(map);
+                return loadingControl;
+            }
+
+            function hideLoading() {
+                document.querySelectorAll('.loading-control').forEach(el => el.remove());
+            }
+
+            function showError(message) {
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'error-message';
+                errorDiv.textContent = message;
+                document.querySelector('.court-window-display').prepend(errorDiv);
+                setTimeout(() => errorDiv.remove(), 5000);
+            }
+
+            function openAddCourtPopup() {
+                requireLogin(function() {
+                    overlayLoginSignupVisible();
+                    document.getElementById("addCourtPopup").style.display = "flex";
+                });
+            }
+
+            function closeAddCourtPopup() {
+                overlayLoginSignupHidden();
+                document.getElementById("addCourtPopup").style.display = "none";
+            }
+
+            function toggleNav() {
+                const navLinks = document.getElementById("nav-links");
+                if (navLinks.classList.contains("active")) {
+                    closeNav();
+                } else {
+                    openNav();
+                }
+            }
+
+            function openNav() {
+                document.getElementById("nav-links").classList.add("active");
+                document.getElementById("overlay").style.display = "block";
+                document.body.classList.add("nav-open");
+                setOverlayPosition();
+            }
+
+            function closeNav() {
+                document.getElementById("nav-links").classList.remove("active");
+                document.getElementById("overlay").style.display = "none";
+                document.body.classList.remove("nav-open");
+            }
+
+            function setOverlayPosition() {
+                const header = document.querySelector("header");
+                document.getElementById("overlay").style.top = `${header.offsetHeight}px`;
+            }
+
+            // ======================
+            //  POPUP FUNCTIONS
+            // ======================
+            function openLoginPopup() {
+                document.getElementById("loginPopup").style.display = "block";
+                document.getElementById("signupPopup").style.display = "none";
+                overlayLoginSignupVisible();
+            }
+
+            function closeLoginPopup() {
+                document.getElementById("loginPopup").style.display = "none";
+                overlayLoginSignupHidden();
+            }
+
+            function openSignupPopup() {
+                document.getElementById("signupPopup").style.display = "block";
+                document.getElementById("loginPopup").style.display = "none";
+                overlayLoginSignupVisible();
+            }
+
+            function closeSignupPopup() {
+                document.getElementById("signupPopup").style.display = "none";
+                overlayLoginSignupHidden();
+            }
+
+            function overlayLoginSignupVisible() {
+                document.getElementById("popup-overlay").style.display = "block";
+                document.body.classList.add("nav-open");
+            }
+
+            function overlayLoginSignupHidden() {
+                document.getElementById("popup-overlay").style.display = "none";
+                document.body.classList.remove("nav-open");
+            }
     </script>
 
 </body>
