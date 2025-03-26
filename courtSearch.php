@@ -747,199 +747,199 @@ echo json_encode([
 
         function filterCourtsByRadius(courts, centerLat, centerLon, radiusMiles) {
             return courts.filter(court => {
-                    const courtLat = parseFloat(court.latitude);
-                    const courtLon = parseFloat(court.longitude);
+                const courtLat = parseFloat(court.latitude);
+                const courtLon = parseFloat(court.longitude);
 
-                    if (isNaN(courtLat) {
-                            console.error(`Invalid latitude for court: ${court.name}`);
-                            return false;
-                        }
-                        if (isNaN(courtLon)) {
-                            console.error(`Invalid longitude for court: ${court.name}`);
-                            return false;
-                        }
+                if (isNaN(courtLat)) {
+                    console.error(`Invalid latitude for court: ${court.name}`);
+                    return false;
+                }
+                if (isNaN(courtLon)) {
+                    console.error(`Invalid longitude for court: ${court.name}`);
+                    return false;
+                }
 
-                        const distance = haversineDistance(centerLat, centerLon, courtLat, courtLon);
-                        return distance <= radiusMiles;
-                    });
-            }
+                const distance = haversineDistance(centerLat, centerLon, courtLat, courtLon);
+                return distance <= radiusMiles;
+            });
+        }
 
-            function haversineDistance(lat1, lon1, lat2, lon2) {
-                const toRad = x => x * Math.PI / 180;
-                const R = 3959; // Earth radius in miles
-                const dLat = toRad(lat2 - lat1);
-                const dLon = toRad(lon2 - lon1);
-                const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-                    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
-                    Math.sin(dLon / 2) * Math.sin(dLon / 2);
-                return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-            }
+        function haversineDistance(lat1, lon1, lat2, lon2) {
+            const toRad = x => x * Math.PI / 180;
+            const R = 3959; // Earth radius in miles
+            const dLat = toRad(lat2 - lat1);
+            const dLon = toRad(lon2 - lon1);
+            const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+            return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
 
-            function saveCoordinates(courtID, lat, lon) {
-                fetch("save_coordinates.php", {
+        function saveCoordinates(courtID, lat, lon) {
+            fetch("save_coordinates.php", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: `courtID=${courtID}&latitude=${lat}&longitude=${lon}`
+            });
+        }
+
+        // ======================
+        //  AUTHENTICATION
+        // ======================
+        function handleLogin() {
+            const formData = new FormData(document.getElementById("loginForm"));
+
+            fetch("login.php", {
                     method: "POST",
-                    headers: {
-                        "Content-Type": "application/x-www-form-urlencoded"
-                    },
-                    body: `courtID=${courtID}&latitude=${lat}&longitude=${lon}`
-                });
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    alert(data.message);
+                    if (data.success) {
+                        setTimeout(() => {
+                            closeLoginPopup();
+                            overlayLoginSignupHidden();
+                            location.reload();
+                        }, 1000);
+                    }
+                })
+                .catch(error => console.error("Error:", error));
+        }
+
+        function handleSignup() {
+            const formData = new FormData(document.getElementById("signupForm"));
+
+            fetch("signUp.php", {
+                    method: "POST",
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    alert(data.message);
+                    if (data.success) {
+                        setTimeout(() => {
+                            closeSignupPopup();
+                            overlayLoginSignupHidden();
+                            openLoginPopup();
+                        }, 1000);
+                    }
+                })
+                .catch(error => console.error("Error:", error));
+        }
+
+        function requireLogin(callback) {
+            const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
+            if (isLoggedIn) {
+                callback();
+            } else {
+                openLoginPopup();
             }
+        }
 
-            // ======================
-            //  AUTHENTICATION
-            // ======================
-            function handleLogin() {
-                const formData = new FormData(document.getElementById("loginForm"));
+        // ======================
+        //  UI FUNCTIONS
+        // ======================
+        function showLoading() {
+            const loadingControl = L.control({
+                position: 'topright'
+            });
+            loadingControl.onAdd = function() {
+                this._div = L.DomUtil.create('div', 'loading-control');
+                this._div.innerHTML = '<div class="loading-spinner">Loading courts...</div>';
+                return this._div;
+            };
+            loadingControl.addTo(map);
+            return loadingControl;
+        }
 
-                fetch("login.php", {
-                        method: "POST",
-                        body: formData
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        alert(data.message);
-                        if (data.success) {
-                            setTimeout(() => {
-                                closeLoginPopup();
-                                overlayLoginSignupHidden();
-                                location.reload();
-                            }, 1000);
-                        }
-                    })
-                    .catch(error => console.error("Error:", error));
-            }
+        function hideLoading() {
+            document.querySelectorAll('.loading-control').forEach(el => el.remove());
+        }
 
-            function handleSignup() {
-                const formData = new FormData(document.getElementById("signupForm"));
+        function showError(message) {
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'error-message';
+            errorDiv.textContent = message;
+            document.querySelector('.court-window-display').prepend(errorDiv);
+            setTimeout(() => errorDiv.remove(), 5000);
+        }
 
-                fetch("signUp.php", {
-                        method: "POST",
-                        body: formData
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        alert(data.message);
-                        if (data.success) {
-                            setTimeout(() => {
-                                closeSignupPopup();
-                                overlayLoginSignupHidden();
-                                openLoginPopup();
-                            }, 1000);
-                        }
-                    })
-                    .catch(error => console.error("Error:", error));
-            }
-
-            function requireLogin(callback) {
-                const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
-                if (isLoggedIn) {
-                    callback();
-                } else {
-                    openLoginPopup();
-                }
-            }
-
-            // ======================
-            //  UI FUNCTIONS
-            // ======================
-            function showLoading() {
-                const loadingControl = L.control({
-                    position: 'topright'
-                });
-                loadingControl.onAdd = function() {
-                    this._div = L.DomUtil.create('div', 'loading-control');
-                    this._div.innerHTML = '<div class="loading-spinner">Loading courts...</div>';
-                    return this._div;
-                };
-                loadingControl.addTo(map);
-                return loadingControl;
-            }
-
-            function hideLoading() {
-                document.querySelectorAll('.loading-control').forEach(el => el.remove());
-            }
-
-            function showError(message) {
-                const errorDiv = document.createElement('div');
-                errorDiv.className = 'error-message';
-                errorDiv.textContent = message;
-                document.querySelector('.court-window-display').prepend(errorDiv);
-                setTimeout(() => errorDiv.remove(), 5000);
-            }
-
-            function openAddCourtPopup() {
-                requireLogin(function() {
-                    overlayLoginSignupVisible();
-                    document.getElementById("addCourtPopup").style.display = "flex";
-                });
-            }
-
-            function closeAddCourtPopup() {
-                overlayLoginSignupHidden();
-                document.getElementById("addCourtPopup").style.display = "none";
-            }
-
-            function toggleNav() {
-                const navLinks = document.getElementById("nav-links");
-                if (navLinks.classList.contains("active")) {
-                    closeNav();
-                } else {
-                    openNav();
-                }
-            }
-
-            function openNav() {
-                document.getElementById("nav-links").classList.add("active");
-                document.getElementById("overlay").style.display = "block";
-                document.body.classList.add("nav-open");
-                setOverlayPosition();
-            }
-
-            function closeNav() {
-                document.getElementById("nav-links").classList.remove("active");
-                document.getElementById("overlay").style.display = "none";
-                document.body.classList.remove("nav-open");
-            }
-
-            function setOverlayPosition() {
-                const header = document.querySelector("header");
-                document.getElementById("overlay").style.top = `${header.offsetHeight}px`;
-            }
-
-            // ======================
-            //  POPUP FUNCTIONS
-            // ======================
-            function openLoginPopup() {
-                document.getElementById("loginPopup").style.display = "block";
-                document.getElementById("signupPopup").style.display = "none";
+        function openAddCourtPopup() {
+            requireLogin(function() {
                 overlayLoginSignupVisible();
-            }
+                document.getElementById("addCourtPopup").style.display = "flex";
+            });
+        }
 
-            function closeLoginPopup() {
-                document.getElementById("loginPopup").style.display = "none";
-                overlayLoginSignupHidden();
-            }
+        function closeAddCourtPopup() {
+            overlayLoginSignupHidden();
+            document.getElementById("addCourtPopup").style.display = "none";
+        }
 
-            function openSignupPopup() {
-                document.getElementById("signupPopup").style.display = "block";
-                document.getElementById("loginPopup").style.display = "none";
-                overlayLoginSignupVisible();
+        function toggleNav() {
+            const navLinks = document.getElementById("nav-links");
+            if (navLinks.classList.contains("active")) {
+                closeNav();
+            } else {
+                openNav();
             }
+        }
 
-            function closeSignupPopup() {
-                document.getElementById("signupPopup").style.display = "none";
-                overlayLoginSignupHidden();
-            }
+        function openNav() {
+            document.getElementById("nav-links").classList.add("active");
+            document.getElementById("overlay").style.display = "block";
+            document.body.classList.add("nav-open");
+            setOverlayPosition();
+        }
 
-            function overlayLoginSignupVisible() {
-                document.getElementById("popup-overlay").style.display = "block";
-                document.body.classList.add("nav-open");
-            }
+        function closeNav() {
+            document.getElementById("nav-links").classList.remove("active");
+            document.getElementById("overlay").style.display = "none";
+            document.body.classList.remove("nav-open");
+        }
 
-            function overlayLoginSignupHidden() {
-                document.getElementById("popup-overlay").style.display = "none";
-                document.body.classList.remove("nav-open");
-            }
+        function setOverlayPosition() {
+            const header = document.querySelector("header");
+            document.getElementById("overlay").style.top = `${header.offsetHeight}px`;
+        }
+
+        // ======================
+        //  POPUP FUNCTIONS
+        // ======================
+        function openLoginPopup() {
+            document.getElementById("loginPopup").style.display = "block";
+            document.getElementById("signupPopup").style.display = "none";
+            overlayLoginSignupVisible();
+        }
+
+        function closeLoginPopup() {
+            document.getElementById("loginPopup").style.display = "none";
+            overlayLoginSignupHidden();
+        }
+
+        function openSignupPopup() {
+            document.getElementById("signupPopup").style.display = "block";
+            document.getElementById("loginPopup").style.display = "none";
+            overlayLoginSignupVisible();
+        }
+
+        function closeSignupPopup() {
+            document.getElementById("signupPopup").style.display = "none";
+            overlayLoginSignupHidden();
+        }
+
+        function overlayLoginSignupVisible() {
+            document.getElementById("popup-overlay").style.display = "block";
+            document.body.classList.add("nav-open");
+        }
+
+        function overlayLoginSignupHidden() {
+            document.getElementById("popup-overlay").style.display = "none";
+            document.body.classList.remove("nav-open");
+        }
     </script>
 
 </body>
