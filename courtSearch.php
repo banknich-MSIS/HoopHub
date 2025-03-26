@@ -872,8 +872,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                             throw new Error(`Server returned ${response.status}`);
                         }
                         return response.json();
-                    })
-                then(data => {
+                    }).then(data => {
                         if (!data.success) {
                             throw new Error(data.error || 'Unknown server error');
                         }
