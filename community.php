@@ -967,11 +967,21 @@ $userID = $_SESSION['userID'] ?? null;
             eventCards.forEach(card => card.classList.remove('active'));
 
             // Show the current event card
-            eventCards[index].classList.add('active');
+            // Replace line 201-202 with:
+            eventCards.forEach((card, idx) => {
+                if (idx === index) {
+                    card.classList.add('active');
+                } else {
+                    card.classList.remove('active');
+                }
+            });
 
-            // Update the active progress dot
             progressDots.forEach((dot, i) => {
-                dot.classList.toggle('active', i === index);
+                if (i === index) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
             });
         }
 
