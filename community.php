@@ -963,25 +963,17 @@ $userID = $_SESSION['userID'] ?? null;
         let autoSlideInterval;
 
         function showEvent(index) {
-            // Hide all event cards
-            eventCards.forEach(card => card.classList.remove('active'));
+            // Guard: No cards or invalid index
+            if (totalEvents === 0 || index < 0 || index >= totalEvents) return;
 
-            // Show the current event card
-            // Replace line 201-202 with:
+            // Update cards
             eventCards.forEach((card, idx) => {
-                if (idx === index) {
-                    card.classList.add('active');
-                } else {
-                    card.classList.remove('active');
-                }
+                card.classList.toggle('active', idx === index);
             });
 
+            // Update dots
             progressDots.forEach((dot, i) => {
-                if (i === index) {
-                    dot.classList.add('active');
-                } else {
-                    dot.classList.remove('active');
-                }
+                dot.classList.toggle('active', i === index);
             });
         }
 
