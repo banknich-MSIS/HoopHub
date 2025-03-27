@@ -222,39 +222,92 @@ while ($row = mysqli_fetch_assoc($result)) {
             <span class="close">&times;</span>
             <h2>Create Event</h2>
             <form id="event-form" action="addEvent.php" method="POST">
+                <!-- Left Column (Form Fields) -->
                 <div class="left-column">
-                    <label for="event-name">Event Name:</label>
-                    <input type="text" id="event-name" name="event-name" required>
+                    <!-- Basic Event Info -->
+                    <div class="form-section">
+                        <label for="event-name">Event Name:*</label>
+                        <input type="text" id="event-name" name="event-name" maxlength="50" required>
 
-                    <label for="event-date">Event Date:</label>
-                    <input type="date" id="event-date" name="event-date" required>
-
-                    <label for="event-time">Event Time:</label>
-                    <input type="time" id="event-time" name="event-time" required>
-
-                    <label for="event-type">Event Type:</label>
-                    <select id="event-type-popup" name="event-type" required>
-                        <option value="Game">Game</option>
-                        <option value="Practice">Practice</option>
-                        <option value="Tournament">Tournament</option>
-                    </select>
-
-                    <label for="event-description">Event Description:</label>
-                    <textarea id="event-description" name="event-description" rows="4"></textarea>
-                </div>
-
-                <div class="right-column">
-                    <!-- Add this search input for filtering markers -->
-                    <div class="filter-bar">
-                        <input type="text" id="searchInput" placeholder="Search courts by name or address..." />
-                        <button id="searchBtn">Search</button>
+                        <label for="event-description">Description:</label>
+                        <textarea id="event-description" name="event-description" rows="4"></textarea>
                     </div>
-                    <div id="map-event-popup"></div>
-                    <!-- Add this "Select" button (initially hidden) -->
-                    <button id="selectCourtButton" style="display: none;">Select Court</button>
+
+                    <!-- Date & Time -->
+                    <div class="form-section">
+                        <div class="form-row">
+                            <div>
+                                <label for="event-date">Date:*</label>
+                                <input type="date" id="event-date" name="event-date" required>
+                            </div>
+                            <div>
+                                <label for="event-time">Time:*</label>
+                                <input type="time" id="event-time" name="event-time" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div>
+                                <label for="registration-deadline">Registration Deadline:</label>
+                                <input type="datetime-local" id="registration-deadline" name="registration-deadline">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Event Settings -->
+                    <div class="form-section">
+                        <div class="form-row">
+                            <div>
+                                <label for="event-type">Type:*</label>
+                                <select id="event-type" name="event-type" required>
+                                    <option value="Game">Game</option>
+                                    <option value="Practice">Practice</option>
+                                    <option value="Tournament">Tournament</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="max-participants">Max Participants:</label>
+                                <input type="number" id="max-participants" name="max-participants" min="1">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="is-public" name="is-public" checked>
+                                <span>Public Event</span>
+                            </label>
+                        </div>
+                    </div>
                 </div>
 
-                <button type="submit" class="full-width-button">Create Event</button>
+                <!-- Right Column (Map) -->
+                <div class="right-column">
+                    <div class="map-header">
+                        <h3>Select Location</h3>
+                        <div class="filter-bar">
+                            <input type="text" id="searchInput" placeholder="Search courts...">
+                            <button type="button" id="searchBtn">Search</button>
+                        </div>
+                    </div>
+
+                    <div id="map-event-popup"></div>
+
+                    <!-- Hidden field for selected location -->
+                    <input type="hidden" id="location-id" name="location-id" required>
+
+                    <!-- Selection confirmation -->
+                    <div id="selected-court-display" style="display: none;">
+                        <p><strong>Selected Court:</strong> <span id="selected-court-name"></span></p>
+                        <p id="selected-court-address"></p>
+                    </div>
+
+                    <button type="button" id="selectCourtButton" class="secondary-button">Confirm Selection</button>
+                </div>
+
+                <!-- Full width submit button -->
+                <div class="form-footer">
+                    <button type="submit" class="primary-button">Create Event</button>
+                </div>
             </form>
         </div>
     </div>
@@ -780,8 +833,14 @@ while ($row = mysqli_fetch_assoc($result)) {
                 openPopup(loginPopup); // Opens the login popup
             });
 
-            document.getElementById("addEventButton")?.addEventListener("click", function() {
-                openPopup(createEvent);
+            document.getElementById('addEventButton').addEventListener('click', function() {
+                openPopup(eventPopup);
+                initCreateEventMap();
+
+                // Set default registration deadline to event date/time minus 1 hour
+                const now = new Date();
+                const defaultDeadline = new Date(now.getTime() + (24 * 60 * 60 * 1000)); // Tomorrow
+                document.getElementById('registration-deadline').valueAsDate = defaultDeadline;
             });
 
             /* ///////////////////////////////////////////////////////// */
@@ -876,6 +935,84 @@ while ($row = mysqli_fetch_assoc($result)) {
                     })
                     .catch(error => console.error("Error fetching users:", error));
             }
+
+            function initCreateEventMap() {
+                const mapContainer = document.getElementById('map-event-popup');
+
+                // Clear previous map
+                if (mapContainer._map) {
+                    mapContainer._map.remove();
+                }
+                mapContainer.innerHTML = '';
+
+                // Create new map
+                const map = L.map(mapContainer).setView([39.1658, -86.5264], 13);
+                mapContainer._map = map;
+
+                L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+
+                // Custom icon
+                const customIcon = L.icon({
+                    iconUrl: "Images/Icons/basketballPingIcon.svg",
+                    iconSize: [32, 32],
+                    iconAnchor: [16, 32]
+                });
+
+                // Add court markers
+                <?php foreach ($courts as $court): ?>
+                    <?php if ($court['latitude'] && $court['longitude']): ?>
+                        const marker = L.marker(
+                                [<?= $court['latitude'] ?>, <?= $court['longitude'] ?>], {
+                                    icon: customIcon
+                                }
+                            ).addTo(map)
+                            .bindPopup(`<b><?= addslashes($court['name']) ?></b><br><?= addslashes($court['full_address']) ?>`)
+                            .on('click', function() {
+                                selectedCourt = {
+                                    id: <?= $court['courtID'] ?>,
+                                    name: '<?= addslashes($court['name']) ?>',
+                                    address: '<?= addslashes($court['full_address']) ?>'
+                                };
+                                updateSelectedCourtDisplay();
+                            });
+                    <?php endif; ?>
+                <?php endforeach; ?>
+
+                // Search functionality
+                document.getElementById('searchBtn').addEventListener('click', function() {
+                    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+                    map.eachLayer(layer => {
+                        if (layer instanceof L.Marker) {
+                            const match = layer.getPopup().getContent().toLowerCase().includes(searchTerm);
+                            layer.setOpacity(match ? 1 : 0.3);
+                        }
+                    });
+                });
+
+                // Resize map after popup is visible
+                setTimeout(() => map.invalidateSize(), 50);
+            }
+
+
+            function updateSelectedCourtDisplay() {
+                if (selectedCourt) {
+                    document.getElementById('location-id').value = selectedCourt.id;
+                    document.getElementById('selected-court-name').textContent = selectedCourt.name;
+                    document.getElementById('selected-court-address').textContent = selectedCourt.address;
+                    document.getElementById('selected-court-display').style.display = 'block';
+                    document.getElementById('selectCourtButton').style.display = 'none';
+                }
+            }
+
+            // Form validation
+            document.getElementById('event-form').addEventListener('submit', function(e) {
+                if (!document.getElementById('location-id').value) {
+                    e.preventDefault();
+                    alert('Please select a location from the map');
+                }
+
+                // Additional validation can be added here
+            });
 
 
 
