@@ -14,15 +14,24 @@ try {
         throw new Exception("Invalid event ID");
     }
 
-    // Prepare and execute query
+    // Prepare and execute query - now including all relevant Event fields
     $query = "
         SELECT 
-            e.*, 
+            e.eventID,
+            e.eventName,
+            e.eventDate,
+            e.eventTime,
+            e.eventType,
+            e.eventDescription,
+            e.createdByUserID,
+            e.maxParticipants,
+            e.status,
+            e.isPublic,
+            e.registrationDeadline,
             CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
             l.latitude, 
             l.longitude,
-            c.name AS courtName,
-            e.createdByUserID
+            c.name AS courtName
         FROM 
             Event e
         JOIN 
