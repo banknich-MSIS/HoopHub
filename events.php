@@ -1196,22 +1196,26 @@ while ($row = mysqli_fetch_assoc($result)) {
                 const isCanceling = document.getElementById("eventDetailsRsvpButton").classList.contains("cancel-rsvp");
                 const endpoint = isCanceling ? "cancelRegistration.php" : "registerForEvent.php";
 
+                // Create form data
+                const formData = new FormData();
+                formData.append('eventID', eventID);
+                formData.append('userID', userID);
+
                 return fetch(endpoint, {
                         method: "POST",
-                        headers: {
-                            "Content-Type": "application/x-www-form-urlencoded",
-                        },
-                        body: `eventID=${encodeURIComponent(eventID)}&userID=${encodeURIComponent(userID)}`
+                        body: formData
                     })
                     .then(response => {
                         if (!response.ok) {
-                            throw new Error(`HTTP error! status: ${response.status}`);
+                            return response.text().then(text => {
+                                throw new Error(`Server error: ${response.status} - ${text}`);
+                            });
                         }
                         return response.json();
                     })
                     .then(data => {
                         if (!data.success) {
-                            throw new Error(data.message || "Unknown error occurred");
+                            throw new Error(data.message || "Operation failed");
                         }
                         fetchEventAttendees(eventID);
                         checkUserRegistration(eventID, userID);
@@ -1219,7 +1223,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                     })
                     .catch(error => {
                         console.error("Error:", error);
-                        alert("An error occurred: " + error.message);
+                        alert("Error: " + error.message);
                         throw error;
                     });
             }
