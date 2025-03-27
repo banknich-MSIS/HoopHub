@@ -1856,7 +1856,7 @@ input:focus {
   font-size: 2.2rem;
   margin-bottom: 25px;
   padding-bottom: 15px;
-  border-bottom: 2px solid #eee;
+  border-bottom: 2px solid var(--accent-color);
   color: #333;
 }
 
@@ -1914,7 +1914,7 @@ input:focus {
   align-items: center;
   margin-bottom: 15px;
   padding-bottom: 10px;
-  border-bottom: 2px solid #eee;
+  border-bottom: 2px solid var(--accent-color);
 }
 
 .attendee-header h3 {
@@ -1944,21 +1944,11 @@ input:focus {
   padding: 20px;
 }
 
-.user-card {
-  background-color: #f9f9f9;
-  border-radius: 6px;
-  padding: 12px;
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
-
 .user-avatar {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background-color: #ddd;
+  background-color: var(--background-color);
   margin-right: 12px;
   overflow: hidden;
 }
