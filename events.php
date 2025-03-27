@@ -526,8 +526,8 @@ while ($row = mysqli_fetch_assoc($result)) {
                                 <p><strong>Time:</strong> <?php echo date("g:i A", strtotime($event['eventTime'])); ?></p>
                                 <p><strong>Location:</strong> <?php echo htmlspecialchars($event['street'] . ', ' . $event['city'] . ', ' . $event['state'] . ' ' . $event['zip']); ?></p>
                                 <p><strong>Description:</strong> <?php echo htmlspecialchars($event['eventDescription']); ?></p>
-                                <button class="rsvp-button-events-page" data-event-id="<?php echo $event['eventID']; ?>" <?php echo !$userID ? 'disabled' : ''; ?>>
-                                    <?php echo $userID ? 'RSVP' : 'Log In to RSVP'; ?>
+                                <button class="details-button" data-event-id="<?php echo $event['eventID']; ?>">
+                                    See Details
                                 </button>
                             </div>
                         </div>
@@ -875,20 +875,12 @@ while ($row = mysqli_fetch_assoc($result)) {
             });
 
             // Set up click handlers for RSVP buttons on event cards
-            document.querySelectorAll(".rsvp-button-events-page").forEach(button => {
-                button.addEventListener("click", function(e) {
+            document.querySelectorAll('.details-button').forEach(button => {
+                button.addEventListener('click', function(e) {
                     e.preventDefault();
                     e.stopPropagation();
-                    const eventID = this.getAttribute("data-event-id");
-                    const userID = <?php echo $userID ? $userID : 'null'; ?>;
-
-                    if (!userID) {
-                        openPopupAuth(document.getElementById("loginPopup"), function() {
-                            fetchEventDetails(eventID);
-                        });
-                    } else {
-                        fetchEventDetails(eventID);
-                    }
+                    const eventID = this.getAttribute('data-event-id');
+                    fetchEventDetails(eventID);
                 });
             });
 
@@ -1199,6 +1191,23 @@ while ($row = mysqli_fetch_assoc($result)) {
                             throw new Error(data?.message || "Invalid response from server");
                         }
                         openEventDetailsPopup(data.event);
+
+                        // Update the RSVP button in the popup based on login status
+                        const rsvpButton = document.getElementById("eventDetailsRsvpButton");
+                        if (rsvpButton) {
+                            const userID = <?php echo $userID ?: 'null'; ?>;
+                            if (!userID) {
+                                rsvpButton.textContent = "Login to RSVP";
+                                rsvpButton.onclick = function() {
+                                    openPopupAuth(document.getElementById("loginPopup"), function() {
+                                        // After login, try to RSVP again
+                                        rsvpForEvent(eventID);
+                                    });
+                                };
+                            } else {
+                                checkUserRegistration(eventID, userID);
+                            }
+                        }
                     })
                     .catch(error => {
                         console.error("Error fetching event details:", error);
@@ -1210,7 +1219,10 @@ while ($row = mysqli_fetch_assoc($result)) {
             async function rsvpForEvent(eventID) {
                 const userID = <?php echo $userID ?: 'null'; ?>;
                 if (!userID) {
-                    openPopupAuth(document.getElementById("loginPopup"));
+                    openPopupAuth(document.getElementById("loginPopup"), function() {
+                        // After login, try to RSVP again
+                        rsvpForEvent(eventID);
+                    });
                     return;
                 }
 
