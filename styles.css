@@ -1824,6 +1824,8 @@ a.leaflet-control-zoom-out {
 
 div#eventDetailsMap {
   border: 1px solid var(--accent-color);
+  height: 250px;
+  width: 500px;
 }
 
 .custom-popup,
@@ -1945,6 +1947,8 @@ div#eventDetailsMap {
 .detail-value {
   flex: 1;
   color: #333;
+  text-align: left;
+  margin-left: 10px;
 }
 
 /* Map Styles */
@@ -1975,7 +1979,7 @@ div#eventDetailsMap {
 }
 
 .attendee-count {
-  background-color: #1f8cdf;
+  background-color: var(--button-hover-color-1);
   color: white;
   padding: 5px 12px;
   border-radius: 20px;
@@ -2008,29 +2012,6 @@ div#eventDetailsMap {
 .user-name {
   font-weight: 500;
   color: #333;
-}
-
-/* Button Styles */
-.event-actions {
-  display: flex;
-  gap: 15px;
-  margin-top: 20px;
-}
-
-.rsvp-button {
-  background-color: #4caf50;
-  color: white;
-  border: none;
-  padding: 12px 25px;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 1rem;
-  font-weight: bold;
-  transition: background-color 0.3s;
-}
-
-.rsvp-button:hover {
-  background-color: #3e8e41;
 }
 
 .delete-button {
@@ -2807,8 +2788,6 @@ textarea#event-description {
 
 .rsvp-button {
   position: relative;
-  right: 20px;
-  bottom: 35px;
   background-color: var(--text-primary);
   color: var(--text-light);
   border: none;
