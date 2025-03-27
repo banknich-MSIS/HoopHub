@@ -1066,7 +1066,7 @@ button#load-more-button {
 }
 
 button#load-more-button:hover {
-  background: var(--button-hover-color-12);
+  background: var(--button-hover-color-2);
 }
 
 /* Load More button wrapper */
@@ -1392,7 +1392,7 @@ button.delete-review-button {
 }
 
 button.delete-review-button:hover {
-  background-color: var(--button-hover-color-12);
+  background-color: var(--button-hover-color-2);
 }
 
 /* Style the rating container */
@@ -1434,7 +1434,7 @@ input#rating {
 }
 
 #submitReview:hover {
-  background-color: var(--button-hover-color-12);
+  background-color: var(--button-hover-color-2);
 }
 
 div#reviewsContainer {
@@ -2160,7 +2160,7 @@ main.events-main-content {
 }
 
 .create-event-button:hover {
-  background-color: var(--button-hover-color-12);
+  background-color: var(--button-hover-color-2);
 }
 
 /* Filter Bar */
