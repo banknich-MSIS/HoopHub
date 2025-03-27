@@ -447,7 +447,8 @@ while ($row = mysqli_fetch_assoc($result)) {
                 <!-- Calendar -->
                 <div id="calendar-events">
                     <?php if (!$userID): ?>
-                        <p>Please log in to view your events.</p>
+                        <p>Login to register for events</p>
+                        <button id="calendarLoginButton">Login</button>
                     <?php endif; ?>
                 </div>
 
@@ -798,6 +799,11 @@ while ($row = mysqli_fetch_assoc($result)) {
                         closePopup(popup);
                     }
                 }
+            });
+
+            // Add this to your existing JavaScript code
+            document.getElementById('calendarLoginButton')?.addEventListener('click', function() {
+                openPopup(loginPopup);
             });
 
             document.getElementById("signupButton")?.addEventListener("click", function() {
