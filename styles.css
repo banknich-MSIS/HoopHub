@@ -2380,7 +2380,7 @@ input#event-search::placeholder {
   color: var(--text-primary); /* Dark Orange */
 }
 
-.rsvp-button-events-page {
+.details-button {
   background-color: var(--text-primary);
   color: var(--text-light);
   border: none;
@@ -2392,7 +2392,7 @@ input#event-search::placeholder {
   transition: background-color 0.3s, color 0.3s;
 }
 
-.rsvp-button-events-page:hover {
+.details-button:hover {
   background-color: var(--button-hover-color-2);
 }
 
