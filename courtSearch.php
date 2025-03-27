@@ -1219,6 +1219,18 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 }
             });
 
+            // Improved close button handling using event delegation
+            document.addEventListener('click', function(event) {
+                // Check if the clicked element is a close button (works for dynamically added elements too)
+                if (event.target.classList.contains('close')) {
+                    // Find the closest popup parent
+                    const popup = event.target.closest('.popup');
+                    if (popup) {
+                        closePopup(popup);
+                    }
+                }
+            });
+
             // Initialize all markers at first
             courts.forEach(function(court) {
                 if (court.needs_geocoding) {
