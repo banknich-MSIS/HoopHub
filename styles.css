@@ -1798,14 +1798,19 @@ input:focus {
 
 .leaflet-touch .leaflet-control-layers,
 .leaflet-touch .leaflet-bar {
-  border: 2px solid rgba(189, 63, 17, 0.3);
-  background-clip: padding-box;
+  border: 2px solid rgba(189, 63, 17, 0.464) !important;
+  background-clip: padding-box !important;
 }
 
 a.leaflet-control-zoom-in,
 a.leaflet-control-zoom-out {
-  color: var(--accent-color);
-  background: var(--accent-color2);
+  color: var(--accent-color) !important;
+  background: var(--accent-color2) !important;
+  transition: background-color 0.3s ease !important;
+}
+
+a.leaflet-control-zoom-in:hover {
+  background: var(--background-color) !important;
 }
 
 .custom-popup,
