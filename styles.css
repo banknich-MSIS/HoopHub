@@ -1802,10 +1802,6 @@ input:focus {
   background-clip: padding-box !important;
 }
 
-a.leaflet-control-zoom-out {
-  border-bottom: none !important;
-}
-
 .leaflet-bar a {
   border-bottom: 1px solid var(--accent-color) !important;
 }
@@ -1820,6 +1816,10 @@ a.leaflet-control-zoom-out {
 a.leaflet-control-zoom-in:hover,
 a.leaflet-control-zoom-out:hover {
   background: var(--secondary-color) !important;
+}
+
+a.leaflet-control-zoom-out {
+  border-bottom: none !important;
 }
 
 div#eventDetailsMap {
