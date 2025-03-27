@@ -347,8 +347,6 @@ while ($row = mysqli_fetch_assoc($result)) {
             </form>
         </section>
 
-
-        Copy
         <!-- Popup for Event Details -->
         <div id="eventDetailsPopup" class="popup">
             <div class="popup-content">
@@ -882,69 +880,126 @@ while ($row = mysqli_fetch_assoc($result)) {
 
 
             function openEventDetailsPopup(eventData) {
-                // Set the event details in the popup
-                document.getElementById("eventDetailsTitle").textContent = eventData.eventName;
+                // Set all event details in the popup
+                document.getElementById("eventDetailsTitle").textContent = eventData.eventName || "Event";
                 document.getElementById("eventDetailsDateTime").textContent =
-                    `${new Date(eventData.eventDate + ' ' + eventData.eventTime).toLocaleString()}`;
-                document.getElementById("eventDetailsLocation").textContent = eventData.fullAddress ||
-                    `${eventData.street}, ${eventData.city}, ${eventData.state} ${eventData.zip}`;
-                document.getElementById("eventDetailsDescription").textContent = eventData.eventDescription || "No description provided";
-                document.getElementById("eventDetailsType").textContent = eventData.eventType;
+                    formatEventDateTime(eventData.eventDate, eventData.eventTime);
+                document.getElementById("eventDetailsLocation").textContent =
+                    eventData.fullAddress || `${eventData.street}, ${eventData.city}, ${eventData.state} ${eventData.zip}`;
+                document.getElementById("eventDetailsDescription").textContent =
+                    eventData.eventDescription || "No description provided";
+                document.getElementById("eventDetailsType").textContent = eventData.eventType || "N/A";
+                document.getElementById("eventDetailsStatus").textContent = eventData.status || "Upcoming";
+                document.getElementById("eventDetailsDeadline").textContent =
+                    eventData.registrationDeadline ? new Date(eventData.registrationDeadline).toLocaleString() : "N/A";
 
-                // Initialize map
-                initEventMap(eventData.latitude, eventData.longitude);
+                // Open the popup FIRST (critical for map rendering)
+                openPopup(eventDetailsPopup);
+
+                // Initialize the map AFTER popup is visible
+                initEventMap(
+                    parseFloat(eventData.latitude) || 39.1653,
+                    parseFloat(eventData.longitude) || -86.5264,
+                    eventData.eventName
+                );
 
                 // Load attendees
                 fetchEventAttendees(eventData.eventID);
 
                 // Set up RSVP button
-                rsvpButton.onclick = function() {
-                    rsvpForEvent(eventData.eventID);
-                };
+                const rsvpButton = document.getElementById("eventDetailsRsvpButton");
+                if (rsvpButton) {
+                    rsvpButton.onclick = function() {
+                        rsvpForEvent(eventData.eventID);
+                    };
 
-                // Show delete button if user is the creator
+                    // Update button text if already registered
+                    checkUserRegistration(eventData.eventID, <?php echo $userID ?: 'null'; ?>);
+                }
+
+                // Show delete button only for event creator
+                const deleteButton = document.getElementById("eventDetailsDeleteButton");
                 if (deleteButton) {
-                    deleteButton.style.display = (<?php echo $userID; ?> === eventData.createdByUserID) ? "block" : "none";
+                    const isCreator = <?php echo $userID ?: 'null'; ?> === eventData.createdByUserID;
+                    deleteButton.style.display = isCreator ? "block" : "none";
                     deleteButton.onclick = function() {
                         if (confirm("Are you sure you want to delete this event?")) {
                             deleteEvent(eventData.eventID);
                         }
                     };
                 }
-
-                // Use your existing openPopup function
-                openPopup(eventDetailsPopup);
             }
 
+            function checkUserRegistration(eventID, userID) {
+                if (!userID) return;
+
+                fetch(`checkRegistration.php?eventID=${eventID}&userID=${userID}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        const rsvpButton = document.getElementById("eventDetailsRsvpButton");
+                        if (data.isRegistered) {
+                            rsvpButton.textContent = "Cancel RSVP";
+                            rsvpButton.classList.add("cancel-rsvp");
+                        } else {
+                            rsvpButton.textContent = "RSVP for this Event";
+                            rsvpButton.classList.remove("cancel-rsvp");
+                        }
+                    });
+            }
 
             // Function to initialize event map
-            function initEventMap(lat, lng) {
+            function initEventMap(lat, lng, eventName) {
                 const mapContainer = document.getElementById('eventDetailsMap');
 
-                // Clear any existing map instance
+                // Clear previous map if exists
                 if (mapContainer._map) {
                     mapContainer._map.remove();
                 }
-
-                // Clear the container HTML
                 mapContainer.innerHTML = '';
 
                 // Create new map instance
-                const map = L.map(mapContainer).setView([lat || 39.1653, lng || -86.5264], 15);
+                const map = L.map(mapContainer).setView([lat, lng], 15);
+                mapContainer._map = map; // Store reference for cleanup
 
-                // Store reference to the map on the container
-                mapContainer._map = map;
-
+                // Add tile layer
                 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
                     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
                 }).addTo(map);
 
-                if (lat && lng) {
-                    L.marker([lat, lng], {
+                // Add custom marker
+                const customIcon = L.icon({
+                    iconUrl: "Images/Icons/basketballPingIcon.svg",
+                    iconSize: [32, 32],
+                    iconAnchor: [16, 32],
+                    popupAnchor: [0, -32]
+                });
+
+                L.marker([lat, lng], {
                         icon: customIcon
-                    }).addTo(map);
-                }
+                    }).addTo(map)
+                    .bindPopup(`<b>${eventName || 'Event Location'}</b>`)
+                    .openPopup();
+
+                // Critical: Trigger resize after slight delay
+                setTimeout(() => {
+                    map.invalidateSize();
+                    map.setView([lat, lng], 15);
+                }, 50);
             }
+
+            function formatEventDateTime(dateStr, timeStr) {
+                const date = new Date(`${dateStr}T${timeStr}`);
+                return date.toLocaleString('en-US', {
+                    weekday: 'long',
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            }
+
+
 
             // Function to fetch event attendees
             function fetchEventAttendees(eventID) {
@@ -952,22 +1007,30 @@ while ($row = mysqli_fetch_assoc($result)) {
                     .then(response => response.json())
                     .then(data => {
                         const attendeesContainer = document.getElementById("eventDetailsAttendees");
-                        attendeesContainer.innerHTML = "";
+                        const countContainer = document.getElementById("eventDetailsAttendeeCount");
 
                         if (data.success && data.users.length > 0) {
+                            attendeesContainer.innerHTML = '';
                             data.users.forEach(user => {
                                 const userElement = document.createElement("div");
-                                userElement.className = "attendee";
+                                userElement.className = "user-card";
                                 userElement.innerHTML = `
-                            <p><strong>${user.firstName} ${user.lastName}</strong> (${user.userName})</p>
-                        `;
+                        <div class="user-avatar">
+                            <img src="Images/Icons/profileIcon.svg" alt="User">
+                        </div>
+                        <div class="user-info">
+                            <strong>${user.firstName} ${user.lastName}</strong>
+                            <span>@${user.userName}</span>
+                        </div>
+                    `;
                                 attendeesContainer.appendChild(userElement);
                             });
+                            countContainer.textContent = `${data.users.length}/${data.maxParticipants || '∞'}`;
                         } else {
-                            attendeesContainer.innerHTML = "<p>No attendees yet.</p>";
+                            attendeesContainer.innerHTML = '<div class="no-attendees">No players registered yet</div>';
+                            countContainer.textContent = `0/${data.maxParticipants || '∞'}`;
                         }
-                    })
-                    .catch(error => console.error("Error fetching attendees:", error));
+                    });
             }
 
 
@@ -994,54 +1057,52 @@ while ($row = mysqli_fetch_assoc($result)) {
 
             // Modified rsvpForEvent to use your handleFormSubmission
             function rsvpForEvent(eventID) {
-                const userID = <?php echo $userID ? $userID : 'null'; ?>;
-
+                const userID = <?php echo $userID ?: 'null'; ?>;
                 if (!userID) {
-                    openPopupAuth(document.getElementById("loginPopup"), function() {
-                        rsvpForEvent(eventID); // Retry after login
-                    });
+                    openPopupAuth(document.getElementById("loginPopup"));
                     return;
                 }
 
-                // Use your existing handleFormSubmission function
-                const formData = new FormData();
-                formData.append('eventID', eventID);
-                formData.append('userID', userID);
+                const isCanceling = document.getElementById("eventDetailsRsvpButton").classList.contains("cancel-rsvp");
+                const endpoint = isCanceling ? "cancelRegistration.php" : "registerForEvent.php";
 
-                fetch("registerForEvent.php", {
+                fetch(endpoint, {
                         method: "POST",
-                        body: formData,
-                    })
-                    .then((response) => response.json())
-                    .then((data) => {
-                        if (data.success) {
-                            alert("You have successfully RSVP'd for this event!");
-                            // Refresh attendees list
-                            fetchEventAttendees(eventID);
-                        } else {
-                            alert("Error: " + data.message);
-                        }
-                    })
-                    .catch((error) => console.error("Error:", error));
-            }
-
-            // Delete event
-            function deleteEvent(eventID) {
-                fetch(`deleteEvent.php?eventID=${eventID}`, {
-                        method: "DELETE",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            eventID,
+                            userID
+                        })
                     })
                     .then(response => response.json())
                     .then(data => {
                         if (data.success) {
-                            alert("Event deleted successfully.");
+                            fetchEventAttendees(eventID);
+                            checkUserRegistration(eventID, userID);
+                        } else {
+                            alert(data.message || "An error occurred");
+                        }
+                    });
+            }
+
+
+            // Delete event
+            function deleteEvent(eventID) {
+                fetch(`deleteEvent.php?eventID=${eventID}`, {
+                        method: "DELETE"
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            closePopup(eventDetailsPopup);
                             location.reload(); // Refresh the page
                         } else {
                             alert("Failed to delete event: " + data.message);
                         }
-                    })
-                    .catch(error => console.error("Error deleting event:", error));
+                    });
             }
-
 
             // ==================== FullCalendar Initialization ====================
             const calendarEvents = <?php echo $userID ? json_encode($calendarEvents) : '[]'; ?>;
