@@ -275,7 +275,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 <label for="password" class="popup-label">Password:</label>
                 <input type="password" id="password" name="password" required class="popup-input">
 
-                <button type="submit" class="popup-button" id="loginButton" style="margin-top: 45px;">Login</button>
+                <button type="submit" class="popup-button" style="margin-top: 45px;">Login</button>
             </form>
 
             <div class="separator">
@@ -312,7 +312,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 <label for="dateOfBirth" class="popup-label">Date of Birth:</label>
                 <input type="date" id="dateOfBirth" name="dateOfBirth" class="popup-input">
 
-                <button type="submit" class="popup-button" id="signupButton">Sign Up</button>
+                <button type="submit" class="popup-button">Sign Up</button>
             </form>
 
             <div class="separator">
