@@ -1,19 +1,31 @@
 <?php
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
+// Enable output buffering and clean any existing buffers
+while (ob_get_level()) ob_end_clean();
+ob_start();
+
+// Disable all error output
+ini_set('display_errors', 0);
+error_reporting(0);
+
+// Start session if needed (must be after output buffering)
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+// Set strict JSON headers IMMEDIATELY
 header('Content-Type: application/json');
 header('X-Content-Type-Options: nosniff');
 
 // Validate input
 $eventID = isset($_GET['eventID']) ? (int)$_GET['eventID'] : 0;
 if ($eventID <= 0) {
-    die(json_encode(['success' => false, 'message' => 'Invalid Event ID']));
+    exit(json_encode(['success' => false, 'message' => 'Invalid Event ID']));
 }
 
-// Database connection
-$con = new mysqli("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+// Database connection with error suppression
+$con = @new mysqli("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
 if ($con->connect_error) {
-    die(json_encode(['success' => false, 'message' => 'Database connection failed']));
+    exit(json_encode(['success' => false, 'message' => 'Database connection failed']));
 }
 
 // Prepared statement
@@ -26,11 +38,17 @@ $query = "SELECT u.userID, u.firstName, u.lastName, u.userName, e.maxParticipant
 $stmt = $con->prepare($query);
 if (!$stmt) {
     $con->close();
-    die(json_encode(['success' => false, 'message' => 'Database error']));
+    exit(json_encode(['success' => false, 'message' => 'Database error']));
 }
 
 $stmt->bind_param("i", $eventID);
-$stmt->execute();
+if (!$stmt->execute()) {
+    $stmt->close();
+    $con->close();
+    exit(json_encode(['success' => false, 'message' => 'Query failed']));
+}
+
+// Process results
 $result = $stmt->get_result();
 $users = [];
 $maxParticipants = 0;
@@ -45,13 +63,17 @@ while ($row = $result->fetch_assoc()) {
     $maxParticipants = (int)$row['maxParticipants'];
 }
 
+// Build response
 $response = [
     'success' => true,
     'users' => $users,
-    'maxParticipants' => $maxParticipants > 0 ? $maxParticipants : null,
+    'maxParticipants' => $maxParticipants > 0 ? $maxParticipants : null, // null = unlimited
     'registeredCount' => count($users)
 ];
 
-// Directly output JSON
+// Final cleanup and output
+while (ob_get_level()) ob_end_clean();
 echo json_encode($response, JSON_UNESCAPED_UNICODE);
 exit;
+
+// NO CLOSING TAG - this prevents whitespace issues
