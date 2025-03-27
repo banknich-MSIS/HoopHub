@@ -1802,6 +1802,10 @@ input:focus {
   background-clip: padding-box !important;
 }
 
+a.leaflet-control-zoom-out {
+  border-bottom: none !important;
+}
+
 .leaflet-bar a {
   border-bottom: 1px solid var(--accent-color) !important;
 }
@@ -1809,13 +1813,17 @@ input:focus {
 a.leaflet-control-zoom-in,
 a.leaflet-control-zoom-out {
   color: var(--accent-color) !important;
-  background: var(--accent-color2) !important;
+  background: var(--background-color) !important;
   transition: background-color 0.3s ease !important;
 }
 
 a.leaflet-control-zoom-in:hover,
 a.leaflet-control-zoom-out:hover {
-  background: var(--background-color) !important;
+  background: var(--secondary-color) !important;
+}
+
+div#eventDetailsMap {
+  border: 1px solid var(--accent-color);
 }
 
 .custom-popup,
