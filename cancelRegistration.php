@@ -1,19 +1,6 @@
 <?php
-// This MUST be the first line
 header('Content-Type: application/json');
-
-// Disable HTML errors and enable logging
-ini_set('display_errors', 0);
-ini_set('log_errors', 1);
-ini_set('error_log', '/home/team44/logs/php_errors.log');
-
-// Start with clean output buffer
-ob_start();
-
-$response = [
-    'success' => false,
-    'message' => 'An error occurred'
-];
+ob_start(); // Start output buffering
 
 try {
     // 1. Verify POST method
@@ -21,44 +8,48 @@ try {
         throw new Exception('Only POST requests allowed');
     }
 
-    // 2. Get and decode input
-    $input = file_get_contents('php://input');
-    $data = json_decode($input, true) ?: $_POST; // Fallback to regular POST
+    // 2. Get input (both JSON and form-data)
+    $input = json_decode(file_get_contents('php://input'), true) ?: $_POST;
 
     // 3. Validate required fields
-    if (empty($data['eventID']) || empty($data['userID'])) {
+    if (empty($input['eventID']) || empty($input['userID'])) {
         throw new Exception('Missing eventID or userID');
     }
 
     // 4. Connect to database
-    require_once 'db_connect.php';
+    $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
     if (!$con) {
+        die("Couldn't connect to database: " . mysqli_connect_error());
+    }
+    if (!isset($con) || !$con instanceof mysqli) {
         throw new Exception('Database connection failed');
     }
 
-    // 5. Prepare and execute query
+    // 5. Execute query
     $stmt = $con->prepare("DELETE FROM EventRegistration WHERE eventID = ? AND userID = ?");
     if (!$stmt) {
         throw new Exception('Prepare failed: ' . $con->error);
     }
 
-    $stmt->bind_param("ii", $data['eventID'], $data['userID']);
+    $stmt->bind_param("ii", $input['eventID'], $input['userID']);
     if (!$stmt->execute()) {
         throw new Exception('Execute failed: ' . $stmt->error);
     }
 
-    // Success
-    $response = [
+    // Success response
+    echo json_encode([
         'success' => true,
         'message' => 'Registration cancelled',
         'affected_rows' => $stmt->affected_rows
-    ];
+    ]);
 } catch (Exception $e) {
+    // Error response
     http_response_code(500);
-    $response['message'] = $e->getMessage();
+    echo json_encode([
+        'success' => false,
+        'message' => $e->getMessage()
+    ]);
 }
 
-// Clean any accidental output and send JSON
-ob_end_clean();
-echo json_encode($response);
+ob_end_flush();
 exit;

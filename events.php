@@ -1204,22 +1204,19 @@ while ($row = mysqli_fetch_assoc($result)) {
                             'Accept': 'application/json'
                         },
                         body: JSON.stringify({
-                            eventID,
-                            userID
+                            eventID: eventID,
+                            userID: userID
                         })
                     });
 
-                    // Handle non-JSON responses
-                    const contentType = response.headers.get('content-type');
-                    if (!contentType || !contentType.includes('application/json')) {
-                        const text = await response.text();
-                        throw new Error(text || 'Invalid server response');
-                    }
+                    // First get raw text to handle empty responses
+                    const responseText = await response.text();
 
-                    const data = await response.json();
+                    // Try to parse JSON if not empty
+                    const data = responseText ? JSON.parse(responseText) : null;
 
-                    if (!response.ok || !data.success) {
-                        throw new Error(data.message || 'Request failed');
+                    if (!response.ok || !data?.success) {
+                        throw new Error(data?.message || 'Request failed');
                     }
 
                     // Update UI
@@ -1230,7 +1227,7 @@ while ($row = mysqli_fetch_assoc($result)) {
 
                 } catch (error) {
                     console.error('RSVP Error:', error);
-                    alert(error.message);
+                    alert(error.message || 'An error occurred');
                     throw error;
                 }
             }
