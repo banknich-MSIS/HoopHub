@@ -1147,21 +1147,28 @@ while ($row = mysqli_fetch_assoc($result)) {
 
             // Function to fetch event attendees
             function fetchEventAttendees(eventID) {
-                fetch(`getRegisteredUsers.php?eventID=${eventID}`)
+                return fetch(`getRegisteredUsers.php?eventID=${eventID}`)
                     .then(response => {
-                        if (!response.ok) throw new Error('Network error');
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
                         return response.text().then(text => {
+                            // Debug raw response
+                            console.log('Raw response:', text);
+
                             try {
-                                return JSON.parse(text);
+                                const data = JSON.parse(text);
+                                if (!data.success) {
+                                    throw new Error(data.message || 'Request failed');
+                                }
+                                return data;
                             } catch (e) {
                                 console.error('Failed to parse JSON:', text);
-                                throw e;
+                                throw new Error('Invalid JSON response');
                             }
                         });
                     })
                     .then(data => {
-                        if (!data.success) throw new Error(data.message || 'Request failed');
-
                         const attendeesContainer = document.getElementById("eventDetailsAttendees");
                         const countContainer = document.getElementById("eventDetailsAttendeeCount");
 
@@ -1169,7 +1176,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                         attendeesContainer.innerHTML = '';
 
                         // Display attendees
-                        if (data.users.length > 0) {
+                        if (data.users && data.users.length > 0) {
                             data.users.forEach(user => {
                                 const userElement = document.createElement("div");
                                 userElement.className = "user-card";
@@ -1188,16 +1195,19 @@ while ($row = mysqli_fetch_assoc($result)) {
                             attendeesContainer.innerHTML = '<div class="no-attendees">No players registered yet</div>';
                         }
 
-                        // Display count (just show registered count if no limit)
+                        // Display count - just show registered count if no limit
                         const countText = data.maxParticipants > 0 ?
                             `${data.registeredCount}/${data.maxParticipants}` :
                             `${data.registeredCount}`;
 
                         countContainer.textContent = countText;
+
+                        return data;
                     })
                     .catch(error => {
                         console.error("Error fetching attendees:", error);
-                        document.getElementById("eventDetailsAttendeeCount").textContent = "0";
+                        document.getElementById("eventDetailsAttendeeCount").textContent = "Error";
+                        throw error; // Re-throw for further handling
                     });
             }
 

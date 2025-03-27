@@ -1,38 +1,38 @@
 <?php
+// Ensure no output before headers
+if (ob_get_level()) ob_clean();
+
 session_start();
 header('Content-Type: application/json');
 
+// Validate input
 $eventID = filter_input(INPUT_GET, 'eventID', FILTER_VALIDATE_INT);
-
 if (!$eventID) {
-    echo json_encode(["success" => false, "message" => "Valid Event ID is required"]);
-    exit;
+    die(json_encode(["success" => false, "message" => "Valid Event ID is required"]));
 }
 
+// Connect to database
+require_once 'db_connect.php'; // Consider moving connection to separate file
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
 if (!$con) {
-    echo json_encode(["success" => false, "message" => "Database connection failed"]);
-    exit;
+    die(json_encode(["success" => false, "message" => "Database connection failed"]));
 }
 
-// Get registered users AND event details
-$query = "
-    SELECT 
-        u.userID, 
-        u.firstName, 
-        u.lastName, 
-        u.userName,
-        e.maxParticipants
-    FROM EventRegistration er
-    JOIN User u ON er.userID = u.userID
-    JOIN Event e ON er.eventID = e.eventID
-    WHERE er.eventID = ?
-";
+// Prepare query
+$query = "SELECT 
+            u.userID, 
+            u.firstName, 
+            u.lastName, 
+            u.userName,
+            e.maxParticipants
+          FROM EventRegistration er
+          JOIN User u ON er.userID = u.userID
+          JOIN Event e ON er.eventID = e.eventID
+          WHERE er.eventID = ?";
 
 $stmt = $con->prepare($query);
 if (!$stmt) {
-    echo json_encode(["success" => false, "message" => "Database error"]);
-    exit;
+    die(json_encode(["success" => false, "message" => "Database error"]));
 }
 
 $stmt->bind_param("i", $eventID);
@@ -42,16 +42,12 @@ $result = $stmt->get_result();
 $users = [];
 $maxParticipants = null;
 
-if ($result->num_rows > 0) {
-    while ($row = $result->fetch_assoc()) {
-        $users[] = $row;
-        if (isset($row['maxParticipants'])) {
-            $maxParticipants = $row['maxParticipants'];
-        }
-    }
+while ($row = $result->fetch_assoc()) {
+    $users[] = $row;
+    $maxParticipants = $row['maxParticipants'] ?? null;
 }
 
-// Clean response data
+// Build clean response
 $response = [
     "success" => true,
     "users" => $users,
@@ -59,9 +55,11 @@ $response = [
     "registeredCount" => count($users)
 ];
 
-// Ensure no output before this
+// Ensure clean output
+header_remove('X-Powered-By'); // Remove unnecessary headers
 echo json_encode($response);
 
+// Close connections
 $stmt->close();
 $con->close();
-exit;
+exit; // Prevent any additional output
