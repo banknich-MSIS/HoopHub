@@ -150,27 +150,7 @@ while ($row = mysqli_fetch_assoc($result)) {
     <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css">
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
-    <style>
-        .leaflet-popup-content {
-            margin: 10px 20px;
-            line-height: 1.4;
-            min-width: 220px;
-            text-align: left;
-            font-size: 14px;
-            background: #f0f0f0;
-            padding: 10px;
-            border-radius: 5px;
-        }
 
-        .leaflet-popup-content-wrapper,
-        .leaflet-popup-tip {
-            background: #f0f0f0;
-            color: #000;
-            min-width: 260px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-            border-radius: 5px;
-        }
-    </style>
 </head>
 
 <body>
