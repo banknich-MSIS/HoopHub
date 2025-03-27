@@ -808,7 +808,7 @@ div#playerList-18 {
   display: grid;
 }
 
-.popup-add-court {
+#addCourtPopup {
   display: none; /* Hidden by default */
   position: fixed;
   top: 50%;

@@ -175,7 +175,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
     </header>
 
     <!-- Add Court Popup -->
-    <div id="addCourtPopup" class="popup-add-court">
+    <div id="addCourtPopup" class="popup">
         <div class="popup-content-add-court">
             <span class="close">&times;</span>
             <h2 class="popup-header">Add a Basketball Court</h2>
