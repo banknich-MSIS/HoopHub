@@ -19,13 +19,13 @@ header('X-Content-Type-Options: nosniff');
 // Validate input
 $eventID = isset($_GET['eventID']) ? (int)$_GET['eventID'] : 0;
 if ($eventID <= 0) {
-    die(json_encode(['success' => false, 'message' => 'Invalid Event ID']));
+    exit(json_encode(['success' => false, 'message' => 'Invalid Event ID']));
 }
 
 // Database connection with error suppression
 $con = @new mysqli("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
 if ($con->connect_error) {
-    die(json_encode(['success' => false, 'message' => 'Database connection failed']));
+    exit(json_encode(['success' => false, 'message' => 'Database connection failed']));
 }
 
 // Prepared statement
@@ -38,14 +38,14 @@ $query = "SELECT u.userID, u.firstName, u.lastName, u.userName, e.maxParticipant
 $stmt = $con->prepare($query);
 if (!$stmt) {
     $con->close();
-    die(json_encode(['success' => false, 'message' => 'Database error']));
+    exit(json_encode(['success' => false, 'message' => 'Database error']));
 }
 
 $stmt->bind_param("i", $eventID);
 if (!$stmt->execute()) {
     $stmt->close();
     $con->close();
-    die(json_encode(['success' => false, 'message' => 'Query failed']));
+    exit(json_encode(['success' => false, 'message' => 'Query failed']));
 }
 
 // Process results
@@ -73,6 +73,7 @@ $response = [
 
 // Final cleanup and output
 while (ob_get_level()) ob_end_clean();
-die(json_encode($response, JSON_UNESCAPED_UNICODE));
+echo json_encode($response, JSON_UNESCAPED_UNICODE);
+exit;
 
 // NO CLOSING TAG - this prevents whitespace issues
