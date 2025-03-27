@@ -3031,7 +3031,7 @@ button.trainer-rsvp-button:hover {
 .see-more-button {
   display: inline-block;
   margin-top: 3%;
-  padding: 2% 8%;
+  padding: 20px 70px;
   background-color: var(--accent-color);
   color: var(--text-light);
   text-decoration: none;
