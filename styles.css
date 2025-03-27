@@ -2389,10 +2389,9 @@ input#event-search::placeholder {
 }
 
 .event-details-page {
-  height: 60%; /* Banner takes up 40% of the card */
-  width: 95%;
+  height: 80%;
+  width: 93%;
   padding: 3%;
-  padding-top: 2%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -2407,7 +2406,8 @@ input#event-search::placeholder {
   background-color: var(--text-primary);
   color: var(--text-light);
   border: none;
-  padding: 10px 30px;
+  padding: 10px 50px;
+  margin: 0 auto;
   border-radius: 8px;
   cursor: pointer;
   font-weight: bold;
