@@ -80,7 +80,7 @@ foreach ($events as $event):
             <p><strong>Time:</strong> <?php echo date("g:i A", strtotime($event['eventTime'])); ?></p>
             <p><strong>Location:</strong> <?php echo htmlspecialchars($event['street'] . ', ' . $event['city'] . ', ' . $event['state'] . ' ' . $event['zip']); ?></p>
             <p><strong>Description:</strong> <?php echo htmlspecialchars($event['eventDescription']); ?></p>
-            <button class="rsvp-button-events-page">RSVP</button>
+            <button class="details-button">See Details</button>
         </div>
     </div>
 <?php endforeach;
