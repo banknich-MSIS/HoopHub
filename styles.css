@@ -1866,13 +1866,6 @@ div#eventDetailsMap {
 
 /* ///////////////////// EVENTS PAGE ///////////////////////// */
 
-.calendarLogin {
-  color: var(--text-primary);
-  font-size: 15px;
-  font-weight: bold;
-  text-align: center;
-}
-
 #calendarLoginButton {
   border: none;
   font-weight: bold;
