@@ -1190,30 +1190,37 @@ while ($row = mysqli_fetch_assoc($result)) {
                 const userID = <?php echo $userID ?: 'null'; ?>;
                 if (!userID) {
                     openPopupAuth(document.getElementById("loginPopup"));
-                    return;
+                    return Promise.reject("User not logged in");
                 }
 
                 const isCanceling = document.getElementById("eventDetailsRsvpButton").classList.contains("cancel-rsvp");
                 const endpoint = isCanceling ? "cancelRegistration.php" : "registerForEvent.php";
 
-                fetch(endpoint, {
+                return fetch(endpoint, {
                         method: "POST",
                         headers: {
-                            "Content-Type": "application/json"
+                            "Content-Type": "application/x-www-form-urlencoded",
                         },
-                        body: JSON.stringify({
-                            eventID,
-                            userID
-                        })
+                        body: `eventID=${encodeURIComponent(eventID)}&userID=${encodeURIComponent(userID)}`
                     })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.success) {
-                            fetchEventAttendees(eventID);
-                            checkUserRegistration(eventID, userID);
-                        } else {
-                            alert(data.message || "An error occurred");
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
                         }
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (!data.success) {
+                            throw new Error(data.message || "Unknown error occurred");
+                        }
+                        fetchEventAttendees(eventID);
+                        checkUserRegistration(eventID, userID);
+                        return data;
+                    })
+                    .catch(error => {
+                        console.error("Error:", error);
+                        alert("An error occurred: " + error.message);
+                        throw error;
                     });
             }
 
