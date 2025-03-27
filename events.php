@@ -669,23 +669,19 @@ while ($row = mysqli_fetch_assoc($result)) {
 
             // Function to close a specific popup
             function closePopup(popupElement) {
-                if (!popupElement) {
-                    console.error("Popup element not found!");
-                    return;
-                }
+                if (!popupElement) return;
 
-                // Clean up map if this is the event details popup
-                if (popupElement.id === 'eventDetailsPopup') {
-                    const mapContainer = document.getElementById('eventDetailsMap');
-                    if (mapContainer && mapContainer._map) {
-                        mapContainer._map.remove();
-                        mapContainer._map = null;
-                    }
-                }
+                // Hide the popup
+                popupElement.style.display = 'none';
 
-                popupElement.style.display = "none";
+                // Remove from openPopups array if using one
                 openPopups = openPopups.filter(popup => popup !== popupElement);
-                toggleOverlay();
+
+                // Hide overlay if no more popups are open
+                if (openPopups.length === 0) {
+                    popupOverlay.style.display = 'none';
+                    document.body.classList.remove('nav-open');
+                }
             }
 
             // Check if the user is logged in
