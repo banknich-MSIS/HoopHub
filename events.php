@@ -1148,42 +1148,56 @@ while ($row = mysqli_fetch_assoc($result)) {
             // Function to fetch event attendees
             function fetchEventAttendees(eventID) {
                 fetch(`getRegisteredUsers.php?eventID=${eventID}`)
-                    .then(response => response.json())
+                    .then(response => {
+                        if (!response.ok) throw new Error('Network error');
+                        return response.text().then(text => {
+                            try {
+                                return JSON.parse(text);
+                            } catch (e) {
+                                console.error('Failed to parse JSON:', text);
+                                throw e;
+                            }
+                        });
+                    })
                     .then(data => {
+                        if (!data.success) throw new Error(data.message || 'Request failed');
+
                         const attendeesContainer = document.getElementById("eventDetailsAttendees");
                         const countContainer = document.getElementById("eventDetailsAttendeeCount");
 
-                        if (data.success) {
-                            attendeesContainer.innerHTML = '';
+                        // Clear previous content
+                        attendeesContainer.innerHTML = '';
 
-                            // Display attendees
-                            if (data.users.length > 0) {
-                                data.users.forEach(user => {
-                                    const userElement = document.createElement("div");
-                                    userElement.className = "user-card";
-                                    userElement.innerHTML = `
-                            <div class="user-avatar">
-                                <img src="Images/Icons/profileIcon.svg" alt="User">
-                            </div>
-                            <div class="user-info">
-                                <strong>${user.firstName} ${user.lastName}</strong>
-                                <span>@${user.userName}</span>
-                            </div>
-                        `;
-                                    attendeesContainer.appendChild(userElement);
-                                });
-                            } else {
-                                attendeesContainer.innerHTML = '<div class="no-attendees">No players registered yet</div>';
-                            }
-
-                            // Handle maxParticipants display - only show ∞ if truly unlimited (null or 0)
-                            const max = data.maxParticipants > 0 ? data.maxParticipants : '∞';
-                            countContainer.textContent = `${data.users.length}/${max}`;
+                        // Display attendees
+                        if (data.users.length > 0) {
+                            data.users.forEach(user => {
+                                const userElement = document.createElement("div");
+                                userElement.className = "user-card";
+                                userElement.innerHTML = `
+                        <div class="user-avatar">
+                            <img src="Images/Icons/profileIcon.svg" alt="User">
+                        </div>
+                        <div class="user-info">
+                            <strong>${user.firstName} ${user.lastName}</strong>
+                            <span>@${user.userName}</span>
+                        </div>
+                    `;
+                                attendeesContainer.appendChild(userElement);
+                            });
+                        } else {
+                            attendeesContainer.innerHTML = '<div class="no-attendees">No players registered yet</div>';
                         }
+
+                        // Display count (just show registered count if no limit)
+                        const countText = data.maxParticipants > 0 ?
+                            `${data.registeredCount}/${data.maxParticipants}` :
+                            `${data.registeredCount}`;
+
+                        countContainer.textContent = countText;
                     })
                     .catch(error => {
                         console.error("Error fetching attendees:", error);
-                        countContainer.textContent = "0/∞";
+                        document.getElementById("eventDetailsAttendeeCount").textContent = "0";
                     });
             }
 
