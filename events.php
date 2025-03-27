@@ -468,35 +468,29 @@ while ($row = mysqli_fetch_assoc($result)) {
                 <section class="events-display" id="events-container">
                     <?php
                     // Get the current page number from the query string
-                    $page = isset($_GET['page']) ? intval($_GET['page']) : 1;
-                    $limit = 10; // Number of events per page
-                    $offset = ($page - 1) * $limit; // Calculate the offset
+                    $page = isset($_GET['page']) ? max(1, intval($_GET['page'])) : 1;
+                    $limit = 10;
+                    $offset = ($page - 1) * $limit;
+                    $eventType = isset($_GET['event-type']) ? mysqli_real_escape_string($con, $_GET['event-type']) : '';
 
-                    // Fetch events with pagination
-                    // In your events.php file, replace the events query with:
                     $eventsQuery = "
-                    SELECT DISTINCT e.eventID, e.eventName, e.eventDate, e.eventTime, 
-                    e.eventType, e.eventDescription, l.locationID, l.accessType, 
-                    l.latitude, l.longitude, a.addressID, a.addressType, a.state, 
-                    a.zip, a.city, a.street
-                    FROM Event e
-                    JOIN Location l ON e.locationID = l.locationID
-                    JOIN Address a ON l.addressID = a.addressID
-                    WHERE e.eventDate >= CURDATE()
-                    ORDER BY e.eventDate ASC, e.eventTime ASC
-                    LIMIT $limit OFFSET $offset
-                    ";
-
-                    // Apply filters if any are selected
-                    if (isset($_GET['event-type']) && !empty($_GET['event-type'])) {
-                        $eventType = mysqli_real_escape_string($con, $_GET['event-type']);
-                        $eventsQuery .= " WHERE e.eventType = '$eventType'";
-                    }
-
-                    // Add pagination
-                    $eventsQuery .= " LIMIT $limit OFFSET $offset";
+    SELECT DISTINCT e.eventID, e.eventName, e.eventDate, e.eventTime, 
+    e.eventType, e.eventDescription, l.locationID, l.accessType, 
+    l.latitude, l.longitude, a.addressID, a.addressType, a.state, 
+    a.zip, a.city, a.street
+    FROM Event e
+    JOIN Location l ON e.locationID = l.locationID
+    JOIN Address a ON l.addressID = a.addressID
+    WHERE e.eventDate >= CURDATE()
+    " . (!empty($eventType) ? " AND e.eventType = '$eventType'" : "") . "
+    ORDER BY e.eventDate ASC, e.eventTime ASC
+    LIMIT $limit OFFSET $offset
+";
 
                     $eventsResult = mysqli_query($con, $eventsQuery);
+                    if (!$eventsResult) {
+                        die("Query failed: " . mysqli_error($con));
+                    }
                     $events = mysqli_fetch_all($eventsResult, MYSQLI_ASSOC);
 
                     // Output the events
