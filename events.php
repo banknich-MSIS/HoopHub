@@ -961,7 +961,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                 // Add court markers
                 <?php foreach ($courts as $court): ?>
                     <?php if ($court['latitude'] && $court['longitude']): ?>
-                        const marker = L.marker(
+                        L.marker(
                                 [<?= $court['latitude'] ?>, <?= $court['longitude'] ?>], {
                                     icon: customIcon
                                 }
