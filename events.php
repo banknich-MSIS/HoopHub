@@ -1153,27 +1153,37 @@ while ($row = mysqli_fetch_assoc($result)) {
                         const attendeesContainer = document.getElementById("eventDetailsAttendees");
                         const countContainer = document.getElementById("eventDetailsAttendeeCount");
 
-                        if (data.success && data.users.length > 0) {
+                        if (data.success) {
                             attendeesContainer.innerHTML = '';
-                            data.users.forEach(user => {
-                                const userElement = document.createElement("div");
-                                userElement.className = "user-card";
-                                userElement.innerHTML = `
-                        <div class="user-avatar">
-                            <img src="Images/Icons/profileIcon.svg" alt="User">
-                        </div>
-                        <div class="user-info">
-                            <strong>${user.firstName} ${user.lastName}</strong>
-                            <span>@${user.userName}</span>
-                        </div>
-                    `;
-                                attendeesContainer.appendChild(userElement);
-                            });
-                            countContainer.textContent = `${data.users.length}/${data.maxParticipants || '∞'}`;
-                        } else {
-                            attendeesContainer.innerHTML = '<div class="no-attendees">No players registered yet</div>';
-                            countContainer.textContent = `0/${data.maxParticipants || '∞'}`;
+
+                            // Display attendees
+                            if (data.users.length > 0) {
+                                data.users.forEach(user => {
+                                    const userElement = document.createElement("div");
+                                    userElement.className = "user-card";
+                                    userElement.innerHTML = `
+                            <div class="user-avatar">
+                                <img src="Images/Icons/profileIcon.svg" alt="User">
+                            </div>
+                            <div class="user-info">
+                                <strong>${user.firstName} ${user.lastName}</strong>
+                                <span>@${user.userName}</span>
+                            </div>
+                        `;
+                                    attendeesContainer.appendChild(userElement);
+                                });
+                            } else {
+                                attendeesContainer.innerHTML = '<div class="no-attendees">No players registered yet</div>';
+                            }
+
+                            // Handle maxParticipants display - only show ∞ if truly unlimited (null or 0)
+                            const max = data.maxParticipants > 0 ? data.maxParticipants : '∞';
+                            countContainer.textContent = `${data.users.length}/${max}`;
                         }
+                    })
+                    .catch(error => {
+                        console.error("Error fetching attendees:", error);
+                        countContainer.textContent = "0/∞";
                     });
             }
 

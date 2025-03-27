@@ -16,9 +16,16 @@ if (!$con) {
 }
 
 $query = "
-    SELECT u.userID, u.firstName, u.lastName, u.email
+    SELECT 
+        u.userID, 
+        u.firstName, 
+        u.lastName, 
+        u.email,
+        u.userName,
+        e.maxParticipants
     FROM EventRegistration er
     JOIN User u ON er.userID = u.userID
+    JOIN Event e ON er.eventID = e.eventID
     WHERE er.eventID = ?
 ";
 $stmt = $con->prepare($query);
@@ -27,12 +34,21 @@ $stmt->execute();
 $result = $stmt->get_result();
 
 $users = [];
-while ($row = $result->fetch_assoc()) {
-    $users[] = $row;
+$maxParticipants = 0;
+
+if ($result->num_rows > 0) {
+    while ($row = $result->fetch_assoc()) {
+        $users[] = $row;
+        // Get maxParticipants from first row (same for all rows)
+        $maxParticipants = $row['maxParticipants'] ?? 0;
+    }
 }
 
-echo json_encode(["success" => true, "users" => $users]);
+echo json_encode([
+    "success" => true,
+    "users" => $users,
+    "maxParticipants" => $maxParticipants
+]);
 
 $stmt->close();
 $con->close();
-?>

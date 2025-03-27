@@ -61,6 +61,14 @@ try {
 
     $event = $result->fetch_assoc();
 
+    // Ensure maxParticipants is a number (convert NULL to 0)
+    $event['maxParticipants'] = $event['maxParticipants'] ?? 0;
+
+    echo json_encode([
+        'success' => true,
+        'event' => $event
+    ]);
+
     // Return success response
     echo json_encode([
         'success' => true,
