@@ -1655,7 +1655,6 @@ body.nav-open {
 
 .popup {
   display: none; /* Hidden by default */
-  visibility: hidden;
   position: fixed;
   top: 50%;
   left: 50%;
