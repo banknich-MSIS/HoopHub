@@ -1,30 +1,35 @@
 <?php
-// Ensure no output before headers
-if (ob_get_level()) ob_clean();
+// Enable output buffering and clean any existing buffers
+while (ob_get_level()) ob_end_clean();
+ob_start();
 
-session_start();
+// Disable all error output
+ini_set('display_errors', 0);
+error_reporting(0);
+
+// Start session if needed (must be after output buffering)
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+// Set strict JSON headers IMMEDIATELY
 header('Content-Type: application/json');
+header('X-Content-Type-Options: nosniff');
 
 // Validate input
-$eventID = filter_input(INPUT_GET, 'eventID', FILTER_VALIDATE_INT);
-if (!$eventID) {
-    die(json_encode(["success" => false, "message" => "Valid Event ID is required"]));
+$eventID = isset($_GET['eventID']) ? (int)$_GET['eventID'] : 0;
+if ($eventID <= 0) {
+    die(json_encode(['success' => false, 'message' => 'Invalid Event ID']));
 }
 
-// Connect to database
-require_once 'db_connect.php'; // Consider moving connection to separate file
-$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
-if (!$con) {
-    die(json_encode(["success" => false, "message" => "Database connection failed"]));
+// Database connection with error suppression
+$con = @new mysqli("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+if ($con->connect_error) {
+    die(json_encode(['success' => false, 'message' => 'Database connection failed']));
 }
 
-// Prepare query
-$query = "SELECT 
-            u.userID, 
-            u.firstName, 
-            u.lastName, 
-            u.userName,
-            e.maxParticipants
+// Prepared statement
+$query = "SELECT u.userID, u.firstName, u.lastName, u.userName, e.maxParticipants
           FROM EventRegistration er
           JOIN User u ON er.userID = u.userID
           JOIN Event e ON er.eventID = e.eventID
@@ -32,34 +37,42 @@ $query = "SELECT
 
 $stmt = $con->prepare($query);
 if (!$stmt) {
-    die(json_encode(["success" => false, "message" => "Database error"]));
+    $con->close();
+    die(json_encode(['success' => false, 'message' => 'Database error']));
 }
 
 $stmt->bind_param("i", $eventID);
-$stmt->execute();
-$result = $stmt->get_result();
-
-$users = [];
-$maxParticipants = null;
-
-while ($row = $result->fetch_assoc()) {
-    $users[] = $row;
-    $maxParticipants = $row['maxParticipants'] ?? null;
+if (!$stmt->execute()) {
+    $stmt->close();
+    $con->close();
+    die(json_encode(['success' => false, 'message' => 'Query failed']));
 }
 
-// Build clean response
+// Process results
+$result = $stmt->get_result();
+$users = [];
+$maxParticipants = 0;
+
+while ($row = $result->fetch_assoc()) {
+    $users[] = [
+        'userID' => $row['userID'],
+        'firstName' => $row['firstName'],
+        'lastName' => $row['lastName'],
+        'userName' => $row['userName']
+    ];
+    $maxParticipants = (int)$row['maxParticipants'];
+}
+
+// Build response
 $response = [
-    "success" => true,
-    "users" => $users,
-    "maxParticipants" => $maxParticipants,
-    "registeredCount" => count($users)
+    'success' => true,
+    'users' => $users,
+    'maxParticipants' => $maxParticipants > 0 ? $maxParticipants : null, // null = unlimited
+    'registeredCount' => count($users)
 ];
 
-// Ensure clean output
-header_remove('X-Powered-By'); // Remove unnecessary headers
-echo json_encode($response);
+// Final cleanup and output
+while (ob_get_level()) ob_end_clean();
+die(json_encode($response, JSON_UNESCAPED_UNICODE));
 
-// Close connections
-$stmt->close();
-$con->close();
-exit; // Prevent any additional output
+// NO CLOSING TAG - this prevents whitespace issues
