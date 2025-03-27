@@ -2270,6 +2270,10 @@ input#event-search {
   border: 1.5px solid var(--secondary-color);
 }
 
+.upcoming-event-card:hover {
+  background-color: var(--button-hover-color-2);
+}
+
 /* Right Column */
 .right-column-events {
   overflow-y: auto; /* Make the column scrollable */
