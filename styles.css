@@ -1173,8 +1173,7 @@ h4.member-since {
 }
 
 .user-card {
-  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out,
-    background-color 0.3s ease-in-out; /* Smooth transitions */
+  transition: background-color 0.3s ease-in-out; /* Smooth transition */
   display: grid;
   grid-template-columns: 0.5fr 2fr;
   align-items: center;
@@ -1187,11 +1186,7 @@ h4.member-since {
 }
 
 .user-card:hover {
-  transform: translateY(-5px); /* Move the card up slightly */
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Add a stronger shadow */
-  background-color: var(
-    --button-hover-color-1
-  ); /* Change background color on hover */
+  background-color: var(--button-hover-color-2);
 }
 
 .filters {
