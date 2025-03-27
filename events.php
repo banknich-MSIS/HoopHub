@@ -806,6 +806,11 @@ while ($row = mysqli_fetch_assoc($result)) {
                 }
             });
 
+            // Add this to your existing JavaScript code
+            document.getElementById('calendarLoginButton')?.addEventListener('click', function() {
+                openPopup(loginPopup);
+            });
+
             document.getElementById("signupButton")?.addEventListener("click", function() {
                 openPopup(signupPopup); // Does not require login
             });
