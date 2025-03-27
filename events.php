@@ -934,15 +934,30 @@ while ($row = mysqli_fetch_assoc($result)) {
                 if (!userID) return;
 
                 fetch(`checkRegistration.php?eventID=${eventID}&userID=${userID}`)
-                    .then(response => response.json())
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Network response was not ok');
+                        }
+                        return response.json();
+                    })
                     .then(data => {
+                        if (!data.success) {
+                            console.error('Registration check failed:', data.message);
+                            return;
+                        }
+
                         const rsvpButton = document.getElementById("eventDetailsRsvpButton");
-                        if (data.isRegistered) {
-                            rsvpButton.textContent = "Cancel RSVP";
-                            rsvpButton.classList.add("cancel-rsvp");
-                        } else {
+                        if (rsvpButton) {
+                            rsvpButton.textContent = data.isRegistered ? "Cancel RSVP" : "RSVP for this Event";
+                            rsvpButton.classList.toggle("cancel-rsvp", data.isRegistered);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error checking registration:', error);
+                        // Fallback behavior
+                        const rsvpButton = document.getElementById("eventDetailsRsvpButton");
+                        if (rsvpButton) {
                             rsvpButton.textContent = "RSVP for this Event";
-                            rsvpButton.classList.remove("cancel-rsvp");
                         }
                     });
             }
