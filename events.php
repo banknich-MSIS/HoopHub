@@ -1196,30 +1196,37 @@ while ($row = mysqli_fetch_assoc($result)) {
                 const isCanceling = document.getElementById("eventDetailsRsvpButton").classList.contains("cancel-rsvp");
                 const endpoint = isCanceling ? "cancelRegistration.php" : "registerForEvent.php";
 
-                // Create form data
-                const formData = new FormData();
-                formData.append('eventID', eventID);
-                formData.append('userID', userID);
-
                 return fetch(endpoint, {
                         method: "POST",
-                        body: formData
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            eventID: eventID,
+                            userID: userID
+                        })
                     })
-                    .then(response => {
-                        if (!response.ok) {
-                            return response.text().then(text => {
-                                throw new Error(`Server error: ${response.status} - ${text}`);
-                            });
+                    .then(async response => {
+                        const text = await response.text();
+                        try {
+                            const data = JSON.parse(text);
+
+                            if (!response.ok) {
+                                throw new Error(data.message || `Server error: ${response.status}`);
+                            }
+
+                            if (!data.success) {
+                                throw new Error(data.message || "Operation failed");
+                            }
+
+                            fetchEventAttendees(eventID);
+                            checkUserRegistration(eventID, userID);
+                            return data;
+
+                        } catch (e) {
+                            // If JSON parsing fails, throw with the raw text
+                            throw new Error(text || "Invalid server response");
                         }
-                        return response.json();
-                    })
-                    .then(data => {
-                        if (!data.success) {
-                            throw new Error(data.message || "Operation failed");
-                        }
-                        fetchEventAttendees(eventID);
-                        checkUserRegistration(eventID, userID);
-                        return data;
                     })
                     .catch(error => {
                         console.error("Error:", error);

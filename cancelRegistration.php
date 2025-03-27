@@ -1,12 +1,12 @@
 <?php
+// Set headers FIRST to ensure proper content type
 header('Content-Type: application/json');
 
-// Enable error reporting for debugging
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
+// Enable proper error handling
+ini_set('display_errors', 0); // Don't show errors to users
+ini_set('log_errors', 1); // Log errors instead
+ini_set('error_log', '/home/team44/logs/php_errors.log'); // Set error log path
 
-// Include your database connection
 require_once 'db_connect.php';
 
 $response = ['success' => false, 'message' => ''];
@@ -14,45 +14,43 @@ $response = ['success' => false, 'message' => ''];
 try {
     // Verify request method
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        throw new Exception('Invalid request method. Only POST allowed.');
+        throw new Exception('Invalid request method');
     }
 
     // Get input data
-    $input = file_get_contents('php://input');
-    parse_str($input, $data);
+    $input = json_decode(file_get_contents('php://input'), true);
+    if (json_last_error() !== JSON_ERROR_NONE) {
+        parse_str(file_get_contents('php://input'), $input);
+    }
 
-    $eventID = $data['eventID'] ?? null;
-    $userID = $data['userID'] ?? null;
+    $eventID = $input['eventID'] ?? null;
+    $userID = $input['userID'] ?? null;
 
     // Validate input
-    if (!$eventID || !$userID) {
-        throw new Exception('Missing required parameters: eventID and userID are required');
+    if (empty($eventID) || empty($userID)) {
+        throw new Exception('Missing required parameters');
     }
 
-    if (!is_numeric($eventID) || !is_numeric($userID)) {
-        throw new Exception('Invalid parameter format: eventID and userID must be numeric');
-    }
-
-    // Prepare the delete statement
+    // Prepare and execute query
     $stmt = $con->prepare("DELETE FROM EventRegistration WHERE eventID = ? AND userID = ?");
     if (!$stmt) {
-        throw new Exception('Failed to prepare statement: ' . $con->error);
+        throw new Exception('Database prepare failed: ' . $con->error);
     }
 
     $stmt->bind_param("ii", $eventID, $userID);
-    $executed = $stmt->execute();
 
-    if (!$executed) {
-        throw new Exception('Failed to execute statement: ' . $stmt->error);
+    if (!$stmt->execute()) {
+        throw new Exception('Execution failed: ' . $stmt->error);
     }
 
     $response['success'] = true;
     $response['message'] = 'Registration cancelled successfully';
     $response['affected_rows'] = $stmt->affected_rows;
 } catch (Exception $e) {
+    http_response_code(500);
     $response['message'] = $e->getMessage();
-    http_response_code(500); // Set HTTP status code
 }
 
+// Ensure only JSON is output
 echo json_encode($response);
 exit;
