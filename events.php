@@ -60,38 +60,24 @@ if (!empty($zipCode)) {
 }
 
 // Fetch upcoming events for the logged-in user (within the next 3 weeks)
+// Replace your upcoming events query with:
 if ($userID) {
     $upcomingEventsQuery = "
-        SELECT 
-            e.eventID, 
-            e.eventName, 
-            e.eventDate, 
-            e.eventTime, 
-            CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress
-        FROM 
-            Event e
-        JOIN 
-            Location l ON e.locationID = l.locationID
-        JOIN 
-            Address a ON l.addressID = a.addressID
-        JOIN 
-            EventRegistration er ON e.eventID = er.eventID
-        WHERE 
-            er.userID = $userID
-            AND e.eventDate BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 21 DAY)
-        ORDER BY 
-            e.eventDate ASC;
+        SELECT DISTINCT e.eventID, e.eventName, e.eventDate, e.eventTime, 
+        CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress
+        FROM Event e
+        JOIN Location l ON e.locationID = l.locationID
+        JOIN Address a ON l.addressID = a.addressID
+        JOIN EventRegistration er ON e.eventID = er.eventID
+        WHERE er.userID = $userID
+        AND e.eventDate BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 21 DAY)
+        ORDER BY e.eventDate ASC;
     ";
 
     $upcomingEventsResult = mysqli_query($con, $upcomingEventsQuery);
-
-    if (!$upcomingEventsResult) {
-        die("Error fetching upcoming events: " . mysqli_error($con));
-    }
-
     $upcomingEvents = mysqli_fetch_all($upcomingEventsResult, MYSQLI_ASSOC);
 } else {
-    $upcomingEvents = []; // No events if user is not logged in
+    $upcomingEvents = [];
 }
 
 // Fetch locations from the database
@@ -487,19 +473,18 @@ while ($row = mysqli_fetch_assoc($result)) {
                     $offset = ($page - 1) * $limit; // Calculate the offset
 
                     // Fetch events with pagination
+                    // In your events.php file, replace the events query with:
                     $eventsQuery = "
-                        SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, 
-                        e.eventType, e.eventDescription, l.locationID, l.accessType, 
-                        l.latitude, l.longitude, a.addressID, a.addressType, a.state, 
-                        a.zip, a.city, a.street, u.userID, u.userName, u.firstName, 
-                        u.lastName, u.email, u.phoneNumber, er.registrationDate
-                        FROM Event e
-                        JOIN Location l ON e.locationID = l.locationID
-                        JOIN Address a ON l.addressID = a.addressID
-                        LEFT JOIN EventRegistration er ON e.eventID = er.eventID
-                        LEFT JOIN User u ON er.userID = u.userID
-                        WHERE e.eventDate >= CURDATE()
-                        ORDER BY e.eventDate ASC, e.eventTime ASC
+                    SELECT DISTINCT e.eventID, e.eventName, e.eventDate, e.eventTime, 
+                    e.eventType, e.eventDescription, l.locationID, l.accessType, 
+                    l.latitude, l.longitude, a.addressID, a.addressType, a.state, 
+                    a.zip, a.city, a.street
+                    FROM Event e
+                    JOIN Location l ON e.locationID = l.locationID
+                    JOIN Address a ON l.addressID = a.addressID
+                    WHERE e.eventDate >= CURDATE()
+                    ORDER BY e.eventDate ASC, e.eventTime ASC
+                    LIMIT $limit OFFSET $offset
                     ";
 
                     // Apply filters if any are selected
@@ -1045,52 +1030,23 @@ while ($row = mysqli_fetch_assoc($result)) {
                 if (!userID) return;
 
                 fetch(`checkRegistration.php?eventID=${eventID}&userID=${userID}`)
-                    .then(response => {
-                        if (!response.ok) {
-                            throw new Error('Network response was not ok');
-                        }
-                        return response.json();
-                    })
+                    .then(response => response.json())
                     .then(data => {
-                        if (!data.success) {
-                            console.error('Registration check failed:', data.message);
-                            return;
-                        }
+                        if (!data.success) return;
 
-                        // Update button in event details popup
                         const rsvpButton = document.getElementById("eventDetailsRsvpButton");
                         if (rsvpButton) {
                             if (data.isRegistered) {
-                                rsvpButton.textContent = "Registered";
-                                rsvpButton.classList.add("registered");
-                                rsvpButton.classList.remove("rsvp-button");
-                                rsvpButton.disabled = true;
+                                rsvpButton.textContent = "Cancel Registration";
+                                rsvpButton.classList.add("cancel-rsvp");
                             } else {
                                 rsvpButton.textContent = "RSVP for this Event";
-                                rsvpButton.classList.add("rsvp-button");
-                                rsvpButton.classList.remove("registered");
-                                rsvpButton.disabled = false;
+                                rsvpButton.classList.remove("cancel-rsvp");
                             }
+                            rsvpButton.disabled = false;
                         }
-
-                        // Update buttons in event cards
-                        document.querySelectorAll(`.rsvp-button-events-page[data-event-id="${eventID}"]`).forEach(button => {
-                            if (data.isRegistered) {
-                                button.textContent = "Registered";
-                                button.classList.add("registered");
-                                button.classList.remove("rsvp-button-events-page");
-                                button.disabled = true;
-                            } else {
-                                button.textContent = "RSVP";
-                                button.classList.add("rsvp-button-events-page");
-                                button.classList.remove("registered");
-                                button.disabled = false;
-                            }
-                        });
                     })
-                    .catch(error => {
-                        console.error('Error checking registration:', error);
-                    });
+                    .catch(error => console.error('Error checking registration:', error));
             }
 
             // Function to initialize event map
@@ -1255,16 +1211,16 @@ while ($row = mysqli_fetch_assoc($result)) {
                 const userID = <?php echo $userID ?: 'null'; ?>;
                 if (!userID) {
                     openPopupAuth(document.getElementById("loginPopup"), function() {
-                        // After login, try to RSVP again
                         rsvpForEvent(eventID);
                     });
                     return;
                 }
 
-                const isCanceling = document.getElementById("eventDetailsRsvpButton").classList.contains("cancel-rsvp");
-                const endpoint = isCanceling ? "cancelRegistration.php" : "registerForEvent.php";
+                const rsvpButton = document.getElementById("eventDetailsRsvpButton");
+                const isCanceling = rsvpButton.textContent.includes("Cancel");
 
                 try {
+                    const endpoint = isCanceling ? "cancelRegistration.php" : "registerForEvent.php";
                     const response = await fetch(endpoint, {
                         method: "POST",
                         headers: {
@@ -1277,20 +1233,26 @@ while ($row = mysqli_fetch_assoc($result)) {
                         })
                     });
 
-                    const responseText = await response.text();
-                    const data = responseText ? JSON.parse(responseText) : null;
+                    const data = await response.json();
 
                     if (!response.ok || !data?.success) {
                         throw new Error(data?.message || 'Request failed');
                     }
 
-                    // Refresh all event-related data
+                    // Toggle button text and class
+                    if (isCanceling) {
+                        rsvpButton.textContent = "RSVP for this Event";
+                        rsvpButton.classList.remove("cancel-rsvp");
+                    } else {
+                        rsvpButton.textContent = "Cancel Registration";
+                        rsvpButton.classList.add("cancel-rsvp");
+                    }
+
+                    // Refresh attendees list
                     fetchEventAttendees(eventID);
-                    checkUserRegistration(eventID, userID);
-                    loadUpcomingEvents(); // Add this function to refresh the upcoming events
+                    loadUpcomingEvents();
 
                     return data;
-
                 } catch (error) {
                     console.error('RSVP Error:', error);
                     alert(error.message || 'An error occurred');
