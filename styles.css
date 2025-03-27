@@ -1832,6 +1832,52 @@ input:focus {
 
 /* ///////////////////// EVENTS PAGE ///////////////////////// */
 
+/* Calendar Login Overlay */
+.calendar-login-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  border-radius: 8px;
+}
+
+.calendar-login-message {
+  text-align: center;
+  padding: 30px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  max-width: 80%;
+}
+
+.calendar-login-message p {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+#calendarLoginButton {
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+#calendarLoginButton:hover {
+  background-color: var(--button-hover-color-2);
+}
+
 #eventDetailsPopup {
   width: 65%;
 }
@@ -2385,7 +2431,7 @@ input#event-search::placeholder {
   border-radius: 8px;
   cursor: pointer;
   font-weight: bold;
-  font-size: 1.5vw; /* Responsive font size */
+  font-size: 20px; /* Responsive font size */
   transition: background-color 0.3s, color 0.3s;
 }
 
