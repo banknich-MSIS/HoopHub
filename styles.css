@@ -1840,13 +1840,15 @@ input:focus {
 
 /* Popup Styles */
 
+#eventDetailsPopup {
+  width: 65%;
+}
+
 .popup-content {
-  margin: 50px auto;
+  margin: 15px auto;
   padding: 30px;
-  border-radius: 10px;
-  width: 85%;
-  max-width: 1000px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  width: 95%;
+  max-width: 1200px;
   position: relative;
 }
 
