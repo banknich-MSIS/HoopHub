@@ -307,7 +307,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                     <label for="password" class="popup-label">Password:</label>
                     <input type="password" id="password" name="password" required class="popup-input">
 
-                    <button type="submit" class="loginPopup" style="margin-top: 45px;">Login</button>
+                    <button type="submit" class="popup-button" id="loginButton" style="margin-top: 45px;">Login</button>
                 </form>
 
                 <div class="separator">
@@ -315,7 +315,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                 </div>
                 <!-- New Section: Sign Up Prompt -->
                 <div class="signup-prompt">
-                    <button class="signupPopup">Sign Up</button>
+                    <button class="popup-button" id="signupButton">Sign Up</button>
                 </div>
             </div>
         </div>
@@ -344,14 +344,14 @@ while ($row = mysqli_fetch_assoc($result)) {
                     <label for="dateOfBirth" class="popup-label">Date of Birth:</label>
                     <input type="date" id="dateOfBirth" name="dateOfBirth" class="popup-input">
 
-                    <button type="submit" class="signupPopup">Sign Up</button>
+                    <button type="submit" class="popup-button" id="signupButton">Sign Up</button>
                 </form>
 
                 <div class="separator">
                     <span>Already have an account?</span>
                 </div>
                 <div class="login-prompt">
-                    <button class="loginPopup">Login</button>
+                    <button class="popup-button" id="loginButton">Login</button>
                 </div>
             </div>
         </div>
