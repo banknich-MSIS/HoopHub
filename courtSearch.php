@@ -361,7 +361,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             <div class="court-search-left">
                 <!-- Map Container -->
                 <div id="map">
-                    <button class="add-court-btn">+ Add a Court</button>
+                    <button id="addCourtButton" class="add-court-btn">+ Add a Court</button>
                 </div>
             </div>
 
@@ -631,7 +631,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 openPopup(loginPopup); // Opens the login popup
             });
 
-            document.getElementById("addCourtPopup")?.addEventListener("click", function() {
+            document.getElementById("addCourtButton")?.addEventListener("click", function() {
                 openPopupAuth(addCourtPopup); // Does not require login
             });
 
