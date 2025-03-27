@@ -177,7 +177,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
     <!-- Add Court Popup -->
     <div id="addCourtPopup" class="popup-add-court">
         <div class="popup-content-add-court">
-            <span class="close" onclick="closeAddCourtPopup();">&times;</span>
+            <span class="close">&times;</span>
             <h2 class="popup-header">Add a Basketball Court</h2>
             <form method="post" action="addCourt.php" class="add-court-content">
                 <!-- Address Fields -->
@@ -283,7 +283,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             </div>
             <!-- New Section: Sign Up Prompt -->
             <div class="signup-prompt">
-                <button onclick="openSignupPopup();" class="popup-button">Sign Up</button>
+                <button class="popup-button">Sign Up</button>
             </div>
         </div>
     </div>
@@ -319,7 +319,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 <span>Already have an account?</span>
             </div>
             <div class="login-prompt">
-                <button onclick="openLoginPopup();" class="popup-button">Login</button>
+                <button class="popup-button">Login</button>
             </div>
         </div>
     </div>
@@ -361,7 +361,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             <div class="court-search-left">
                 <!-- Map Container -->
                 <div id="map">
-                    <button class="add-court-btn" onclick="openAddCourtPopup();">+ Add a Court</button>
+                    <button class="add-court-btn">+ Add a Court</button>
                 </div>
             </div>
 
