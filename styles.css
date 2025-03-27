@@ -2329,7 +2329,7 @@ input#event-search::placeholder {
 .event-card-page {
   width: auto;
   height: 300px;
-  transition: box-shadow 0.3s ease-in-out, background-color 0.3s ease-in-out; /* Smooth transitions */
+  transition: box-shadow 0.3s ease-in-out;
   display: flex;
   flex-direction: column;
   border: 1.5px solid var(--accent-color);
@@ -2341,9 +2341,6 @@ input#event-search::placeholder {
 
 .event-card-page:hover {
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Add a stronger shadow */
-  background-color: var(
-    --button-hover-color-1
-  ); /* Change background color on hover */
 }
 
 .event-header {
