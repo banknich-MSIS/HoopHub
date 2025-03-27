@@ -1795,6 +1795,19 @@ input:focus {
 }
 
 /* Custom Leaflet Popup Styling */
+
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+  border: 2px solid rgba(189, 63, 17, 0.3);
+  background-clip: padding-box;
+}
+
+a.leaflet-control-zoom-in,
+a.leaflet-control-zoom-out {
+  color: var(--accent-color);
+  background: var(--accent-color2);
+}
+
 .custom-popup,
 .custom-popup * {
   max-width: none !important; /* Override max-width for popup and its children */
@@ -1871,7 +1884,7 @@ input:focus {
   margin-bottom: 25px;
   padding-bottom: 15px;
   border-bottom: 2px solid var(--accent-color);
-  color: #333;
+  color: var(--text-primary);
 }
 
 /* Two-column layout */
@@ -1887,6 +1900,10 @@ input:focus {
 .attendee-info {
   flex: 1;
   min-width: 300px;
+  background-color: var(--secondary-color);
+  border-radius: 8px;
+  padding: 15px;
+  overflow-y: auto;
 }
 
 /* Event Details */
@@ -1903,7 +1920,8 @@ input:focus {
 .detail-label {
   font-weight: bold;
   min-width: 160px;
-  color: #555;
+  color: var(--text-primary);
+  text-align: right;
 }
 
 .detail-value {
@@ -1934,10 +1952,12 @@ input:focus {
 .attendee-header h3 {
   margin: 0;
   font-size: 1.4rem;
+  margin-left: 5px;
+  color: var(--text-primary);
 }
 
 .attendee-count {
-  background-color: #4caf50;
+  background-color: #1f8cdf;
   color: white;
   padding: 5px 12px;
   border-radius: 20px;
