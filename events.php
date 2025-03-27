@@ -1107,10 +1107,8 @@ while ($row = mysqli_fetch_assoc($result)) {
                 });
 
                 L.marker([lat, lng], {
-                        icon: customIcon
-                    }).addTo(map)
-                    .bindPopup(`<b>${eventName || 'Event Location'}</b>`)
-                    .openPopup();
+                    icon: customIcon
+                }).addTo(map);
 
                 // Critical: Trigger resize after slight delay
                 setTimeout(() => {
