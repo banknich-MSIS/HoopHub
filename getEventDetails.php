@@ -8,13 +8,13 @@ try {
         throw new Exception("Database connection failed: " . mysqli_connect_error());
     }
 
-    // Get event ID
-    $eventID = $_GET['eventID'] ?? null;
-    if (!$eventID || !is_numeric($eventID)) {
+    // Get and validate event ID
+    $eventID = filter_input(INPUT_GET, 'eventID', FILTER_VALIDATE_INT);
+    if ($eventID === false || $eventID === null) {
         throw new Exception("Invalid event ID");
     }
 
-    // Prepare and execute query - now including all relevant Event fields
+    // Prepare and execute query
     $query = "
         SELECT 
             e.eventID,
@@ -28,10 +28,12 @@ try {
             e.status,
             e.isPublic,
             e.registrationDeadline,
+            e.locationID,
             CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
             l.latitude, 
             l.longitude,
-            c.name AS courtName
+            c.name AS courtName,
+            c.courtID
         FROM 
             Event e
         JOIN 
