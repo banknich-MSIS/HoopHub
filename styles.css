@@ -2249,11 +2249,14 @@ input#event-search {
   border-radius: 4px;
   padding: 9px;
 }
+
 .grid-container-events {
   display: grid;
   grid-template-columns: 2fr 1fr; /* Left column (2fr), Right column (1fr) */
-  gap: 20px; /* Space between columns */
-  padding: 0 20px; /* Add padding to the sides */
+  gap: 20px;
+  padding: 0 20px;
+  max-width: 1600px;
+  margin: 0 auto;
 }
 
 /* Left Column */
