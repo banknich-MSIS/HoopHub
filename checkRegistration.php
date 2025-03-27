@@ -2,7 +2,10 @@
 // checkRegistration.php
 header('Content-Type: application/json');
 
-require_once 'db_connect.php'; // Your database connection file
+$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+if (!$con) {
+    die("Couldn't connect to database: " . mysqli_connect_error());
+}
 
 $eventID = $_GET['eventID'] ?? null;
 $userID = $_GET['userID'] ?? null;
