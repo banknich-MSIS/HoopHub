@@ -2431,6 +2431,15 @@ input#event-search::placeholder {
   transition: background-color 0.3s, color 0.3s;
 }
 
+p#eventDetailsDescription {
+  border: 1px solid var(--accent-color);
+  padding: 15px 20px;
+  width: 85%;
+  min-height: 65px;
+  border-radius: 6px;
+  height: auto;
+}
+
 .details-button:hover {
   background-color: var(--button-hover-color-2);
 }

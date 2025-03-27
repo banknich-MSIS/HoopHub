@@ -406,7 +406,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                             <span id="eventDetailsStatus" class="detail-value"></span>
                         </div>
                         <div class="detail-row">
-                            <span class="detail-label">Registration Deadline:</span>
+                            <span class="detail-label">RSVP Deadline:</span>
                             <span id="eventDetailsDeadline" class="detail-value"></span>
                         </div>
                         <div class="detail-row full-width">
