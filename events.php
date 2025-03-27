@@ -445,9 +445,15 @@ while ($row = mysqli_fetch_assoc($result)) {
             <!-- Left Column (2fr) -->
             <div class="left-column-events">
                 <!-- Calendar -->
+                <!-- Calendar -->
                 <div id="calendar-events">
                     <?php if (!$userID): ?>
-                        <p>Please log in to view your events.</p>
+                        <div class="calendar-login-overlay">
+                            <div class="calendar-login-prompt">
+                                <p>Login to register for events</p>
+                                <button class="login-button" id="calendarLoginButton">Login</button>
+                            </div>
+                        </div>
                     <?php endif; ?>
                 </div>
 
