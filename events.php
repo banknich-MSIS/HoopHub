@@ -668,7 +668,6 @@ while ($row = mysqli_fetch_assoc($result)) {
             }
 
             // Function to close a specific popup
-            // Modify your closePopup function
             function closePopup(popupElement) {
                 if (!popupElement) {
                     console.error("Popup element not found!");
