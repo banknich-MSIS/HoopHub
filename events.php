@@ -1186,53 +1186,53 @@ while ($row = mysqli_fetch_assoc($result)) {
             }
 
             // Modified rsvpForEvent to use your handleFormSubmission
-            function rsvpForEvent(eventID) {
+            async function rsvpForEvent(eventID) {
                 const userID = <?php echo $userID ?: 'null'; ?>;
                 if (!userID) {
                     openPopupAuth(document.getElementById("loginPopup"));
-                    return Promise.reject("User not logged in");
+                    return;
                 }
 
                 const isCanceling = document.getElementById("eventDetailsRsvpButton").classList.contains("cancel-rsvp");
                 const endpoint = isCanceling ? "cancelRegistration.php" : "registerForEvent.php";
 
-                return fetch(endpoint, {
+                try {
+                    const response = await fetch(endpoint, {
                         method: "POST",
                         headers: {
                             'Content-Type': 'application/json',
+                            'Accept': 'application/json'
                         },
                         body: JSON.stringify({
-                            eventID: eventID,
-                            userID: userID
+                            eventID,
+                            userID
                         })
-                    })
-                    .then(async response => {
-                        const text = await response.text();
-                        try {
-                            const data = JSON.parse(text);
-
-                            if (!response.ok) {
-                                throw new Error(data.message || `Server error: ${response.status}`);
-                            }
-
-                            if (!data.success) {
-                                throw new Error(data.message || "Operation failed");
-                            }
-
-                            fetchEventAttendees(eventID);
-                            checkUserRegistration(eventID, userID);
-                            return data;
-
-                        } catch (e) {
-                            // If JSON parsing fails, throw with the raw text
-                            throw new Error(text || "Invalid server response");
-                        }
-                    })
-                    .catch(error => {
-                        console.error("Error:", error);
-                        alert("Error: " + error.message);
-                        throw error;
                     });
+
+                    // Handle non-JSON responses
+                    const contentType = response.headers.get('content-type');
+                    if (!contentType || !contentType.includes('application/json')) {
+                        const text = await response.text();
+                        throw new Error(text || 'Invalid server response');
+                    }
+
+                    const data = await response.json();
+
+                    if (!response.ok || !data.success) {
+                        throw new Error(data.message || 'Request failed');
+                    }
+
+                    // Update UI
+                    fetchEventAttendees(eventID);
+                    checkUserRegistration(eventID, userID);
+
+                    return data;
+
+                } catch (error) {
+                    console.error('RSVP Error:', error);
+                    alert(error.message);
+                    throw error;
+                }
             }
 
 
