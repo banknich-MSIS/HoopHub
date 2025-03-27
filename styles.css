@@ -1832,6 +1832,18 @@ input:focus {
 
 /* ///////////////////// EVENTS PAGE ///////////////////////// */
 
+.calendarLogin {
+  color: var(--text-primary);
+  font-size: 15px;
+}
+
+#calendarLoginButton {
+  border: none;
+  padding: 10px 30px;
+  margin: 0 auto;
+  width: 100%;
+}
+
 #eventDetailsPopup {
   width: 65%;
 }

@@ -447,7 +447,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                 <!-- Calendar -->
                 <div id="calendar-events">
                     <?php if (!$userID): ?>
-                        <p>Login to register for events</p>
+                        <p class="calendarLogin">Login to register for events</p>
                         <button id="calendarLoginButton">Login</button>
                     <?php endif; ?>
                 </div>
