@@ -1871,7 +1871,7 @@ div#eventDetailsMap {
   font-weight: bold;
   border-radius: 8px;
   padding: 10px 30px;
-  margin: 0 auto;
+  margin: 10px auto;
   width: 30%;
   background-color: var(--accent-color);
   color: var(--text-light);
