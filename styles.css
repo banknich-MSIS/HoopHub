@@ -1802,6 +1802,10 @@ input:focus {
   background-clip: padding-box !important;
 }
 
+.leaflet-bar a {
+  border-bottom: 1px solid var(--accent-color) !important;
+}
+
 a.leaflet-control-zoom-in,
 a.leaflet-control-zoom-out {
   color: var(--accent-color) !important;
@@ -1809,7 +1813,8 @@ a.leaflet-control-zoom-out {
   transition: background-color 0.3s ease !important;
 }
 
-a.leaflet-control-zoom-in:hover {
+a.leaflet-control-zoom-in:hover,
+a.leaflet-control-zoom-out:hover {
   background: var(--background-color) !important;
 }
 
