@@ -814,13 +814,14 @@ while ($row = mysqli_fetch_assoc($result)) {
             });
 
             document.getElementById('addEventButton').addEventListener('click', function() {
-                openPopup(eventPopup);
-                initCreateEventMap();
+                openPopupAuth(document.getElementById("event-popup"), function() {
+                    initCreateEventMap();
 
-                // Set default registration deadline to event date/time minus 1 hour
-                const now = new Date();
-                const defaultDeadline = new Date(now.getTime() + (24 * 60 * 60 * 1000)); // Tomorrow
-                document.getElementById('registration-deadline').valueAsDate = defaultDeadline;
+                    // Set default registration deadline to event date/time minus 1 hour
+                    const now = new Date();
+                    const defaultDeadline = new Date(now.getTime() + (24 * 60 * 60 * 1000)); // Tomorrow
+                    document.getElementById('registration-deadline').valueAsDate = defaultDeadline;
+                });
             });
 
             /* ///////////////////////////////////////////////////////// */
@@ -1063,19 +1064,39 @@ while ($row = mysqli_fetch_assoc($result)) {
                             return;
                         }
 
+                        // Update button in event details popup
                         const rsvpButton = document.getElementById("eventDetailsRsvpButton");
                         if (rsvpButton) {
-                            rsvpButton.textContent = data.isRegistered ? "Cancel RSVP" : "RSVP for this Event";
-                            rsvpButton.classList.toggle("cancel-rsvp", data.isRegistered);
+                            if (data.isRegistered) {
+                                rsvpButton.textContent = "Registered";
+                                rsvpButton.classList.add("registered");
+                                rsvpButton.classList.remove("rsvp-button");
+                                rsvpButton.disabled = true;
+                            } else {
+                                rsvpButton.textContent = "RSVP for this Event";
+                                rsvpButton.classList.add("rsvp-button");
+                                rsvpButton.classList.remove("registered");
+                                rsvpButton.disabled = false;
+                            }
                         }
+
+                        // Update buttons in event cards
+                        document.querySelectorAll(`.rsvp-button-events-page[data-event-id="${eventID}"]`).forEach(button => {
+                            if (data.isRegistered) {
+                                button.textContent = "Registered";
+                                button.classList.add("registered");
+                                button.classList.remove("rsvp-button-events-page");
+                                button.disabled = true;
+                            } else {
+                                button.textContent = "RSVP";
+                                button.classList.add("rsvp-button-events-page");
+                                button.classList.remove("registered");
+                                button.disabled = false;
+                            }
+                        });
                     })
                     .catch(error => {
                         console.error('Error checking registration:', error);
-                        // Fallback behavior
-                        const rsvpButton = document.getElementById("eventDetailsRsvpButton");
-                        if (rsvpButton) {
-                            rsvpButton.textContent = "RSVP for this Event";
-                        }
                     });
             }
 
@@ -1209,19 +1230,17 @@ while ($row = mysqli_fetch_assoc($result)) {
                         })
                     });
 
-                    // First get raw text to handle empty responses
                     const responseText = await response.text();
-
-                    // Try to parse JSON if not empty
                     const data = responseText ? JSON.parse(responseText) : null;
 
                     if (!response.ok || !data?.success) {
                         throw new Error(data?.message || 'Request failed');
                     }
 
-                    // Update UI
+                    // Refresh all event-related data
                     fetchEventAttendees(eventID);
                     checkUserRegistration(eventID, userID);
+                    loadUpcomingEvents(); // Add this function to refresh the upcoming events
 
                     return data;
 
@@ -1230,6 +1249,35 @@ while ($row = mysqli_fetch_assoc($result)) {
                     alert(error.message || 'An error occurred');
                     throw error;
                 }
+            }
+
+            // Add this new function to refresh upcoming events
+            function loadUpcomingEvents() {
+                const userID = <?php echo $userID ?: 'null'; ?>;
+                if (!userID) return;
+
+                fetch(`getUpcomingEvents.php?userID=${userID}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            const container = document.querySelector('.upcoming-events-list');
+                            container.innerHTML = '';
+
+                            data.events.forEach(event => {
+                                const eventCard = document.createElement('div');
+                                eventCard.className = 'upcoming-event-card';
+                                eventCard.setAttribute('data-event-id', event.eventID);
+                                eventCard.innerHTML = `
+                        <h3>${event.eventName}</h3>
+                        <p><strong>Date & Time:</strong> ${new Date(event.eventDate + 'T' + event.eventTime).toLocaleString()}</p>
+                        <p><strong>Location:</strong> ${event.fullAddress}</p>
+                    `;
+                                eventCard.addEventListener('click', () => fetchEventDetails(event.eventID));
+                                container.appendChild(eventCard);
+                            });
+                        }
+                    })
+                    .catch(error => console.error('Error loading upcoming events:', error));
             }
 
 

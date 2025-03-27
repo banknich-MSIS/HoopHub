@@ -2150,11 +2150,11 @@ main.events-main-content {
 
 .create-event-button {
   font-weight: bold;
-  padding: 10px 50px;
+  padding: 14px 50px;
   text-wrap: nowrap;
   background-color: var(--accent-color) !important;
   color: var(--text-light) !important;
-  border: 2px solid var(--accent-color) !important;
+  border: none !important;
   border-radius: 8px;
   transition: background-color 0.3s ease-in-out;
 }
