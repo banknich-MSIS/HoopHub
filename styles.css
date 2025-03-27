@@ -1832,55 +1832,68 @@ input:focus {
 
 /* ///////////////////// EVENTS PAGE ///////////////////////// */
 
-/* Calendar Login Overlay */
+/* Calendar Container */
 #calendar-events {
   position: relative;
-  height: 600px; /* Adjust based on your calendar height */
+  min-height: 600px; /* Changed to min-height for better responsiveness */
+  width: 100%;
+  background: #f8f9fa;
+  border-radius: 8px;
+  overflow: hidden; /* Ensures rounded corners work properly */
 }
 
+/* Calendar Login Overlay */
 .calendar-login-overlay {
   position: absolute;
   top: 0;
   left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(255, 255, 255, 0.85);
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.92); /* Slightly more opaque */
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1000; /* Ensure it's above the calendar */
+  z-index: 1000;
   border-radius: 8px;
+  backdrop-filter: blur(2px); /* Adds a subtle blur effect */
 }
 
 .calendar-login-prompt {
   text-align: center;
-  padding: 30px;
-  background-color: #f8f9fa;
+  padding: 40px;
+  background-color: white;
   border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  max-width: 80%;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  max-width: 400px;
+  width: 90%;
+  border: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .calendar-login-prompt p {
   font-size: 24px;
-  font-weight: bold;
-  margin-bottom: 20px;
+  font-weight: 600;
+  margin-bottom: 25px;
   color: #333;
+  line-height: 1.4;
 }
 
 #calendarLoginButton {
   background-color: var(--accent-color);
   color: white;
   border: none;
-  padding: 10px 20px;
+  padding: 12px 28px;
   font-size: 16px;
-  border-radius: 5px;
+  font-weight: 500;
+  border-radius: 6px;
   cursor: pointer;
-  transition: background-color 0.3s;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 #calendarLoginButton:hover {
   background-color: var(--button-hover-color-2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 #eventDetailsPopup {

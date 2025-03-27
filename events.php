@@ -445,7 +445,6 @@ while ($row = mysqli_fetch_assoc($result)) {
             <!-- Left Column (2fr) -->
             <div class="left-column-events">
                 <!-- Calendar -->
-                <!-- Calendar -->
                 <div id="calendar-events">
                     <?php if (!$userID): ?>
                         <div class="calendar-login-overlay">
