@@ -2009,7 +2009,7 @@ div#eventDetailsMap {
 }
 
 .delete-button {
-  background-color: var(--[--primary-color]);
+  background-color: var(--primary-color);
   color: var(--text-light);
   border: none;
   padding: 10px 30px;
