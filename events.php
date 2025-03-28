@@ -945,6 +945,13 @@ while ($row = mysqli_fetch_assoc($result)) {
                 openPopup(loginPopup); // Opens the login popup
             });
 
+            document.getElementById('event-filter-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData(this);
+                const params = new URLSearchParams(formData).toString();
+                window.location.search = params;
+            });
+
             document.getElementById('addEventButton').addEventListener('click', function() {
                 openPopupAuth(document.getElementById("event-popup"), function() {
                     initCreateEventMap();
@@ -994,6 +1001,17 @@ while ($row = mysqli_fetch_assoc($result)) {
                     const eventID = this.getAttribute("data-event-id");
                     if (confirm("Are you sure you want to delete this event?")) {
                         deleteEvent(eventID);
+                    }
+                });
+            });
+
+            document.querySelectorAll('.user-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    if (e.target.tagName !== 'A' && !e.target.classList.contains('profile-link')) {
+                        const link = this.querySelector('.profile-link');
+                        if (link) {
+                            window.location.href = link.href;
+                        }
                     }
                 });
             });
