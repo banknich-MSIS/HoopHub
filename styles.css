@@ -1913,8 +1913,7 @@ div#eventDetailsMap {
 .attendee-info {
   flex: 1;
   min-width: 300px;
-  background-color: var(--secondary-color);
-  border-radius: 8px;
+  border-left: 2px solid var(--accent-color);
   padding: 15px;
   overflow-y: auto;
 }
@@ -1959,6 +1958,9 @@ div#eventDetailsMap {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  background: var(--secondary-color);
+  padding: 15px;
+  border-radius: 5px 5px 0px 0px;
   margin-bottom: 15px;
   padding-bottom: 10px;
   border-bottom: 2px solid var(--accent-color);

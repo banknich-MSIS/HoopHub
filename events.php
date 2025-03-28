@@ -139,33 +139,36 @@ while ($row = mysqli_fetch_assoc($result)) {
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
 
     <style>
-        /* Layout Styles */
-        .event-creation-popup {
-            max-width: 900px;
-            width: 90%;
-            padding: 2rem;
+        /* Base Popup Styles */
+        .popup-content {
+            width: 800px;
+            max-width: 90vw;
+            max-height: 90vh;
+            background: white;
             border-radius: 12px;
-            background: #fff;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 20px;
             display: flex;
             flex-direction: column;
-            max-height: 90vh;
         }
 
+        .popup-header {
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        /* Main Layout */
         .event-creation-layout {
             display: flex;
-            gap: 1.5rem;
-            overflow-y: auto;
+            gap: 20px;
             flex: 1;
-            padding-bottom: 1rem;
+            min-height: 0;
         }
 
-        .form-column {
+        .content-column {
             flex: 1;
-            min-width: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
+            overflow-y: auto;
+            padding-right: 10px;
         }
 
         .map-column {
@@ -175,19 +178,35 @@ while ($row = mysqli_fetch_assoc($result)) {
 
         .map-container {
             height: 100%;
-            min-height: 400px;
             border-radius: 8px;
             overflow: hidden;
+            background: #f5f5f5;
             position: relative;
         }
 
-        .form-footer-center {
+        .event-map {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+        }
+
+        /* Footer Buttons */
+        .button-footer {
             display: flex;
             justify-content: center;
-            gap: 1rem;
-            padding-top: 1.5rem;
+            padding-top: 20px;
+            margin-top: 20px;
             border-top: 1px solid #eee;
-            margin-top: auto;
+        }
+
+        .create-button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
         }
     </style>
 
@@ -239,122 +258,88 @@ while ($row = mysqli_fetch_assoc($result)) {
     <div id="event-popup" class="popup">
         <div class="popup-content event-creation-popup">
             <span class="close">&times;</span>
+
             <div class="popup-header">
                 <h2>Create New Event</h2>
                 <p>Fill out the details below to organize your basketball event</p>
             </div>
 
             <div class="event-creation-layout">
-                <!-- Left Column - Form Fields -->
-                <div class="form-column">
+                <!-- Left Column - All Form Content -->
+                <div class="content-column">
                     <form id="event-form" action="addEvent.php" method="POST">
-                        <!-- Basic Info Section -->
-                        <div class="form-section">
-                            <h3 class="section-title">Event Information</h3>
+                        <!-- Event Name -->
+                        <div class="form-group">
+                            <label for="event-name">Event Name*</label>
+                            <input type="text" id="event-name" name="event-name" required>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="form-group">
+                            <label for="event-description">Description</label>
+                            <textarea id="event-description" name="event-description" rows="3"></textarea>
+                        </div>
+
+                        <!-- Date/Time Row -->
+                        <div class="form-row">
                             <div class="form-group">
-                                <label for="event-name">Event Name*</label>
-                                <input type="text" id="event-name" name="event-name" placeholder="e.g. Weekend Tournament" required>
+                                <label for="event-date">Date*</label>
+                                <input type="date" id="event-date" name="event-date" required>
                             </div>
-
                             <div class="form-group">
-                                <label for="event-description">Description</label>
-                                <textarea id="event-description" name="event-description" rows="3" placeholder="Tell players about your event..."></textarea>
-                            </div>
-
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label for="event-type">Event Type*</label>
-                                    <select id="event-type" name="event-type" required>
-                                        <option value="Game">Casual Game</option>
-                                        <option value="Practice">Practice Session</option>
-                                        <option value="Tournament">Tournament</option>
-                                    </select>
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="max-participants">Max Players</label>
-                                    <input type="number" id="max-participants" name="max-participants" min="2" placeholder="No limit if empty">
-                                </div>
+                                <label for="event-time">Time*</label>
+                                <input type="time" id="event-time" name="event-time" required>
                             </div>
                         </div>
 
-                        <!-- Date & Time Section -->
-                        <div class="form-section">
-                            <h3 class="section-title">When</h3>
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label for="event-date">Date*</label>
-                                    <input type="date" id="event-date" name="event-date" required>
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="event-time">Time*</label>
-                                    <input type="time" id="event-time" name="event-time" required>
-                                </div>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="registration-deadline">RSVP Deadline (optional)</label>
-                                <input type="datetime-local" id="registration-deadline" name="registration-deadline">
-                            </div>
+                        <!-- Event Type -->
+                        <div class="form-group">
+                            <label for="event-type">Event Type*</label>
+                            <select id="event-type" name="event-type" required>
+                                <option value="Game">Game</option>
+                                <option value="Practice">Practice</option>
+                                <option value="Tournament">Tournament</option>
+                            </select>
                         </div>
 
-                        <!-- Privacy Section -->
-                        <div class="form-section">
-                            <h3 class="section-title">Visibility</h3>
-                            <div class="form-group switch-group">
-                                <label class="switch">
-                                    <input type="checkbox" id="is-public" name="is-public" checked>
-                                    <span class="slider round"></span>
-                                </label>
-                                <span class="switch-label">Public Event (visible to everyone)</span>
-                            </div>
-                            <p class="hint">Private events are only visible to invited players</p>
+                        <!-- Max Participants -->
+                        <div class="form-group">
+                            <label for="max-participants">Max Participants</label>
+                            <input type="number" id="max-participants" name="max-participants" min="1">
                         </div>
+
+                        <!-- Privacy Toggle -->
+                        <div class="form-group switch-group">
+                            <label class="switch">
+                                <input type="checkbox" id="is-public" name="is-public" checked>
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="switch-label">Public Event</span>
+                        </div>
+
+                        <input type="hidden" id="location-id" name="location-id" required>
                     </form>
                 </div>
 
-                <!-- Right Column - Map -->
+                <!-- Right Column - Just the Map -->
                 <div class="map-column">
-                    <div class="form-section">
-                        <h3 class="section-title">Location</h3>
-                        <div class="map-container">
-                            <div class="map-header">
-                                <div class="search-bar">
-                                    <input type="text" id="searchInput" placeholder="Search courts...">
-                                    <button type="button" id="searchBtn" class="search-button">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                            <circle cx="11" cy="11" r="8"></circle>
-                                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                        </svg>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div id="map-event-popup" class="event-map"></div>
-
-                            <div id="selected-court-display" class="selected-court" style="display: none;">
-                                <div class="court-info">
-                                    <h4 id="selected-court-name"></h4>
-                                    <p id="selected-court-address"></p>
-                                </div>
-                                <button type="button" id="selectCourtButton" class="change-button">Change</button>
-                            </div>
+                    <div class="map-header">
+                        <div class="search-bar">
+                            <input type="text" id="searchInput" placeholder="Search courts...">
+                            <button type="button" id="searchBtn">Search</button>
                         </div>
-                        <input type="hidden" id="location-id" name="location-id" required>
+                    </div>
+                    <div id="map-event-popup" class="event-map"></div>
+                    <div id="selected-court-display" class="selected-court" style="display: none;">
+                        <p><strong>Selected Court:</strong> <span id="selected-court-name"></span></p>
+                        <p id="selected-court-address"></p>
                     </div>
                 </div>
             </div>
 
-            <!-- Centered Footer Buttons -->
-            <div class="form-footer-center">
-                <button type="button" class="secondary-button cancel-button">Cancel</button>
-                <button type="submit" form="event-form" class="primary-button create-button">
-                    <span>Create Event</span>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                        <path d="M5 12h14M12 5l7 7-7 7"></path>
-                    </svg>
-                </button>
+            <!-- Centered Bottom Button -->
+            <div class="button-footer">
+                <button type="submit" form="event-form" class="create-button">Create Event</button>
             </div>
         </div>
     </div>
