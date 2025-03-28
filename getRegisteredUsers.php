@@ -29,11 +29,13 @@ if ($con->connect_error) {
 }
 
 // Prepared statement
-$query = "SELECT u.userID, u.firstName, u.lastName, u.userName, e.maxParticipants
+$query = "SELECT u.*, 
+          CASE WHEN e.createdByUserID = u.userID THEN 1 ELSE 0 END AS is_creator
           FROM EventRegistration er
           JOIN User u ON er.userID = u.userID
           JOIN Event e ON er.eventID = e.eventID
-          WHERE er.eventID = ?";
+          WHERE er.eventID = ?
+          ORDER BY is_creator DESC, er.registrationDate ASC";
 
 $stmt = $con->prepare($query);
 if (!$stmt) {

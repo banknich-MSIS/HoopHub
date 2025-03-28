@@ -1130,14 +1130,16 @@ while ($row = mysqli_fetch_assoc($result)) {
                                 const userElement = document.createElement("div");
                                 userElement.className = "user-card";
                                 userElement.innerHTML = `
-                        <div class="user-avatar">
-                            <img src="Images/Icons/profileIcon.svg" alt="User">
-                        </div>
-                        <div class="user-info">
-                            <strong>${user.firstName} ${user.lastName}</strong>
-                            <span>@${user.userName}</span>
-                        </div>
-                    `;
+    <div class="user-avatar">
+        <img src="Images/Icons/profileIcon.svg" alt="User">
+    </div>
+    <div class="user-info">
+        <strong>${user.firstName} ${user.lastName}</strong>
+        <span>@${user.userName}</span>
+        ${user.is_creator ? '<span class="creator-badge">Creator</span>' : ''}
+    </div>
+    <a href="viewProfile.php?userID=${user.userID}" class="profile-link"></a>
+`;
                                 attendeesContainer.appendChild(userElement);
                             });
                         } else {
