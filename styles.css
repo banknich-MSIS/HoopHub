@@ -2547,7 +2547,7 @@ p#eventDetailsDescription {
 }
 
 .apply-button:hover {
-  background-color: var(--button-hover-color-1); /* Darker Purple on hover */
+  background-color: var(--button-hover-color-2); /* Darker Purple on hover */
 }
 
 #calendar {

@@ -139,10 +139,119 @@ while ($row = mysqli_fetch_assoc($result)) {
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
 
     <style>
+        /* Popup Base Styles */
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .popup-content {
+            width: 800px;
+            max-width: 90vw;
+            height: 80vh;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .popup-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .popup-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        .popup-header p {
+            margin: 5px 0 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+
+        /* Main Layout */
+        .event-creation-layout {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .form-column {
+            width: 45%;
+            padding: 20px;
+            border-right: 1px solid #eee;
+            overflow-y: auto;
+        }
+
+        .map-column {
+            width: 55%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Form Styles */
+        .form-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-item label {
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #444;
+            font-size: 0.95rem;
+        }
+
+        .form-item input,
+        .form-item select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .form-item textarea {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            min-height: 80px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
         /* Switch Toggle */
-        .switch-group {
+        .switch-container {
             display: flex;
             align-items: center;
+            justify-content: space-between;
         }
 
         .switch {
@@ -150,7 +259,6 @@ while ($row = mysqli_fetch_assoc($result)) {
             display: inline-block;
             width: 50px;
             height: 24px;
-            margin-right: 10px;
         }
 
         .switch input {
@@ -189,6 +297,110 @@ while ($row = mysqli_fetch_assoc($result)) {
 
         input:checked+.slider:before {
             transform: translateX(26px);
+        }
+
+        /* Map Styles */
+        .map-controls {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .search-bar {
+            display: flex;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px 0 0 6px;
+            border-right: none;
+        }
+
+        .search-bar button {
+            width: 40px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 0 6px 6px 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .event-map {
+            flex: 1;
+            min-height: 300px;
+        }
+
+        .map-footer {
+            padding: 15px;
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+
+        .confirm-button {
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .confirm-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Footer Button */
+        .action-footer {
+            padding: 15px;
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+
+        .create-button {
+            padding: 12px 30px;
+            background: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .create-button:hover {
+            background: #27ae60;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .event-creation-layout {
+                flex-direction: column;
+            }
+
+            .form-column,
+            .map-column {
+                width: 100%;
+                height: auto;
+            }
+
+            .form-column {
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+
+            .event-map {
+                height: 300px;
+            }
         }
     </style>
 
@@ -247,84 +459,86 @@ while ($row = mysqli_fetch_assoc($result)) {
             </div>
 
             <div class="event-creation-layout">
-                <!-- Left Column - All Form Content -->
-                <div class="content-column">
+                <!-- Left Column - Form Fields -->
+                <div class="form-column">
                     <form id="event-form" action="addEvent.php" method="POST">
-                        <!-- Event Name -->
-                        <div class="form-group">
-                            <label for="event-name">Event Name*</label>
-                            <input type="text" id="event-name" name="event-name" required>
-                        </div>
+                        <div class="form-stack">
+                            <!-- Event Name -->
+                            <div class="form-item">
+                                <label for="event-name">Event Name*</label>
+                                <input type="text" id="event-name" name="event-name" required>
+                            </div>
 
-                        <!-- Description -->
-                        <div class="form-group">
-                            <label for="event-description">Description</label>
-                            <textarea id="event-description" name="event-description" rows="3"></textarea>
-                        </div>
-
-                        <!-- Date/Time Row -->
-                        <div class="form-row">
-                            <div class="form-group">
+                            <!-- Date -->
+                            <div class="form-item">
                                 <label for="event-date">Date*</label>
                                 <input type="date" id="event-date" name="event-date" required>
                             </div>
-                            <div class="form-group">
+
+                            <!-- Time -->
+                            <div class="form-item">
                                 <label for="event-time">Time*</label>
                                 <input type="time" id="event-time" name="event-time" required>
                             </div>
-                        </div>
 
-                        <!-- Event Type -->
-                        <div class="form-group">
-                            <label for="event-type">Event Type*</label>
-                            <select id="event-type" name="event-type" required>
-                                <option value="Game">Game</option>
-                                <option value="Practice">Practice</option>
-                                <option value="Tournament">Tournament</option>
-                            </select>
-                        </div>
+                            <!-- Event Type -->
+                            <div class="form-item">
+                                <label for="event-type">Event Type*</label>
+                                <select id="event-type" name="event-type" required>
+                                    <option value="Game">Game</option>
+                                    <option value="Practice">Practice</option>
+                                    <option value="Tournament">Tournament</option>
+                                </select>
+                            </div>
 
-                        <!-- Max Participants -->
-                        <div class="form-group">
-                            <label for="max-participants">Max Participants</label>
-                            <input type="number" id="max-participants" name="max-participants" min="1">
-                        </div>
+                            <!-- Max Participants -->
+                            <div class="form-item">
+                                <label for="max-participants">Max Participants</label>
+                                <input type="number" id="max-participants" name="max-participants" min="1">
+                            </div>
 
-                        <!-- Privacy Toggle -->
-                        <div class="form-group switch-group">
-                            <label class="switch">
-                                <input type="checkbox" id="is-public" name="is-public" checked>
-                                <span class="slider round"></span>
-                            </label>
-                            <span class="switch-label">Public Event</span>
+                            <!-- Public Event Toggle -->
+                            <div class="form-item">
+                                <div class="switch-container">
+                                    <label for="is-public">Public Event</label>
+                                    <label class="switch">
+                                        <input type="checkbox" id="is-public" name="is-public" checked>
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                            </div>
                         </div>
-
                         <input type="hidden" id="location-id" name="location-id" required>
                     </form>
                 </div>
 
-                <!-- Right Column - Just the Map -->
+                <!-- Right Column - Map -->
                 <div class="map-column">
-                    <div class="map-header">
+                    <div class="map-controls">
                         <div class="search-bar">
                             <input type="text" id="searchInput" placeholder="Search courts...">
-                            <button type="button" id="searchBtn">Search</button>
+                            <button type="button" id="searchBtn">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                            </button>
                         </div>
-                    </div>
-                    <div id="map-event-popup" class="event-map"></div>
-                    <div id="selected-court-display" class="selected-court" style="display: none;">
-                        <p><strong>Selected Court:</strong> <span id="selected-court-name"></span></p>
-                        <p id="selected-court-address"></p>
+                        <div id="map-event-popup" class="event-map"></div>
+                        <div class="map-footer">
+                            <button id="confirm-court-btn" class="confirm-button" disabled>Select This Court</button>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Centered Bottom Button -->
-            <div class="button-footer">
+            <!-- Create Event Button -->
+            <div class="action-footer">
                 <button type="submit" form="event-form" class="create-button">Create Event</button>
             </div>
         </div>
     </div>
+
 
     <main class="events-main-content">
 
@@ -956,6 +1170,7 @@ while ($row = mysqli_fetch_assoc($result)) {
 
             function initCreateEventMap() {
                 const mapContainer = document.getElementById('map-event-popup');
+                const confirmBtn = document.getElementById('confirm-court-btn');
 
                 // Clear previous map
                 if (mapContainer._map) {
@@ -976,25 +1191,63 @@ while ($row = mysqli_fetch_assoc($result)) {
                     iconAnchor: [16, 32]
                 });
 
+                // Track selected court
+                let selectedCourt = null;
+                let selectedMarker = null;
+
                 // Add court markers
                 <?php foreach ($courts as $court): ?>
                     <?php if ($court['latitude'] && $court['longitude']): ?>
-                        L.marker(
+                        const marker = L.marker(
                                 [<?= $court['latitude'] ?>, <?= $court['longitude'] ?>], {
                                     icon: customIcon
                                 }
                             ).addTo(map)
                             .bindPopup(`<b><?= addslashes($court['name']) ?></b><br><?= addslashes($court['full_address']) ?>`)
                             .on('click', function() {
+                                // Reset previous selection
+                                if (selectedMarker) {
+                                    selectedMarker.setIcon(customIcon);
+                                }
+
+                                // Set new selection
                                 selectedCourt = {
                                     id: <?= $court['courtID'] ?>,
                                     name: '<?= addslashes($court['name']) ?>',
                                     address: '<?= addslashes($court['full_address']) ?>'
                                 };
-                                updateSelectedCourtDisplay();
+                                selectedMarker = marker;
+
+                                // Highlight selected marker
+                                marker.setIcon(L.icon({
+                                    iconUrl: "Images/Icons/basketballPingIconSelected.svg", // Create a highlighted version
+                                    iconSize: [32, 32],
+                                    iconAnchor: [16, 32]
+                                }));
+
+                                // Enable confirm button
+                                confirmBtn.disabled = false;
                             });
                     <?php endif; ?>
                 <?php endforeach; ?>
+
+                // Confirm selection button handler
+                confirmBtn.addEventListener('click', function() {
+                    if (selectedCourt) {
+                        document.getElementById('location-id').value = selectedCourt.id;
+
+                        // Update selected court display
+                        document.getElementById('selected-court-name').textContent = selectedCourt.name;
+                        document.getElementById('selected-court-address').textContent = selectedCourt.address;
+                        document.getElementById('selected-court-display').style.display = 'block';
+
+                        // Close any open popups
+                        map.closePopup();
+
+                        // Disable button after selection
+                        confirmBtn.disabled = true;
+                    }
+                });
 
                 // Search functionality
                 document.getElementById('searchBtn').addEventListener('click', function() {
