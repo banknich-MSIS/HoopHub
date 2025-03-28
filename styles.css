@@ -2009,19 +2009,21 @@ div#eventDetailsMap {
 }
 
 .delete-button {
-  background-color: #f44336;
-  color: white;
+  background-color: var(--button-hover-color-1);
+  color: var(--text-light);
   border: none;
-  padding: 12px 25px;
-  border-radius: 5px;
+  padding: 10px 30px;
+  border-radius: 8px;
+  margin: 0 auto;
+  margin-top: 12px;
   cursor: pointer;
-  font-size: 1rem;
+  font-size: 20px;
   font-weight: bold;
   transition: background-color 0.3s;
 }
 
 .delete-button:hover {
-  background-color: #d32f2f;
+  background-color: var(--button-hover-color-1);
 }
 
 /* Responsive adjustments */
@@ -2798,7 +2800,7 @@ textarea#event-description {
   border-radius: 8px;
   cursor: pointer;
   font-weight: bold;
-  font-size: 1.5vw; /* Responsive font size */
+  font-size: 20px; /* Responsive font size */
   transition: background-color 0.3s, color 0.3s;
 }
 
