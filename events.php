@@ -139,94 +139,10 @@ while ($row = mysqli_fetch_assoc($result)) {
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
 
     <style>
-        /* Popup Base Styles */
-        .popup-header {
-            padding: 20px;
-            border-bottom: 1px solid #eee;
-        }
-
-        .popup-header h2 {
-            margin: 0;
-            font-size: 1.5rem;
-            color: #333;
-        }
-
-        .popup-header p {
-            margin: 5px 0 0;
-            color: #666;
-            font-size: 0.9rem;
-        }
-
-        .close {
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: #777;
-        }
-
-        /* Main Layout */
-        .event-creation-layout {
-            display: flex;
-            flex: 1;
-            overflow: hidden;
-        }
-
-        .form-column {
-            width: 45%;
-            padding: 20px;
-            border-right: 1px solid #eee;
-            overflow-y: auto;
-        }
-
-        .map-column {
-            width: 55%;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* Form Styles */
-        .form-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .form-item {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .form-item label {
-            font-weight: 500;
-            margin-bottom: 8px;
-            color: #444;
-            font-size: 0.95rem;
-        }
-
-        .form-item input,
-        .form-item select {
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            font-size: 0.95rem;
-        }
-
-        .form-item textarea {
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            min-height: 80px;
-            resize: vertical;
-            font-family: inherit;
-        }
-
         /* Switch Toggle */
-        .switch-container {
+        .switch-group {
             display: flex;
             align-items: center;
-            justify-content: space-between;
         }
 
         .switch {
@@ -234,6 +150,7 @@ while ($row = mysqli_fetch_assoc($result)) {
             display: inline-block;
             width: 50px;
             height: 24px;
+            margin-right: 10px;
         }
 
         .switch input {
@@ -272,110 +189,6 @@ while ($row = mysqli_fetch_assoc($result)) {
 
         input:checked+.slider:before {
             transform: translateX(26px);
-        }
-
-        /* Map Styles */
-        .map-controls {
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-        }
-
-        .search-bar {
-            display: flex;
-            padding: 15px;
-            border-bottom: 1px solid #eee;
-        }
-
-        .search-bar input {
-            flex: 1;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 6px 0 0 6px;
-            border-right: none;
-        }
-
-        .search-bar button {
-            width: 40px;
-            background: #3498db;
-            color: white;
-            border: none;
-            border-radius: 0 6px 6px 0;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .event-map {
-            flex: 1;
-            min-height: 300px;
-        }
-
-        .map-footer {
-            padding: 15px;
-            text-align: center;
-            border-top: 1px solid #eee;
-        }
-
-        .confirm-button {
-            padding: 10px 20px;
-            background: #3498db;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 500;
-        }
-
-        .confirm-button:disabled {
-            background: #ccc;
-            cursor: not-allowed;
-        }
-
-        /* Footer Button */
-        .action-footer {
-            padding: 15px;
-            text-align: center;
-            border-top: 1px solid #eee;
-        }
-
-        .create-button {
-            padding: 12px 30px;
-            background: #2ecc71;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 1rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: background-color 0.3s;
-        }
-
-        .create-button:hover {
-            background: #27ae60;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .event-creation-layout {
-                flex-direction: column;
-            }
-
-            .form-column,
-            .map-column {
-                width: 100%;
-                height: auto;
-            }
-
-            .form-column {
-                border-right: none;
-                border-bottom: 1px solid #eee;
-            }
-
-            .event-map {
-                height: 300px;
-            }
         }
     </style>
 
@@ -1145,7 +958,6 @@ while ($row = mysqli_fetch_assoc($result)) {
 
             function initCreateEventMap() {
                 const mapContainer = document.getElementById('map-event-popup');
-                const confirmBtn = document.getElementById('confirm-court-btn');
 
                 // Clear previous map
                 if (mapContainer._map) {
@@ -1166,63 +978,25 @@ while ($row = mysqli_fetch_assoc($result)) {
                     iconAnchor: [16, 32]
                 });
 
-                // Track selected court
-                let selectedCourt = null;
-                let selectedMarker = null;
-
                 // Add court markers
                 <?php foreach ($courts as $court): ?>
                     <?php if ($court['latitude'] && $court['longitude']): ?>
-                        const marker = L.marker(
+                        L.marker(
                                 [<?= $court['latitude'] ?>, <?= $court['longitude'] ?>], {
                                     icon: customIcon
                                 }
                             ).addTo(map)
                             .bindPopup(`<b><?= addslashes($court['name']) ?></b><br><?= addslashes($court['full_address']) ?>`)
                             .on('click', function() {
-                                // Reset previous selection
-                                if (selectedMarker) {
-                                    selectedMarker.setIcon(customIcon);
-                                }
-
-                                // Set new selection
                                 selectedCourt = {
                                     id: <?= $court['courtID'] ?>,
                                     name: '<?= addslashes($court['name']) ?>',
                                     address: '<?= addslashes($court['full_address']) ?>'
                                 };
-                                selectedMarker = marker;
-
-                                // Highlight selected marker
-                                marker.setIcon(L.icon({
-                                    iconUrl: "Images/Icons/basketballPingIconSelected.svg", // Create a highlighted version
-                                    iconSize: [32, 32],
-                                    iconAnchor: [16, 32]
-                                }));
-
-                                // Enable confirm button
-                                confirmBtn.disabled = false;
+                                updateSelectedCourtDisplay();
                             });
                     <?php endif; ?>
                 <?php endforeach; ?>
-
-                // Confirm selection button handler
-                confirmBtn.addEventListener('click', function() {
-                    if (selectedCourt) {
-                        document.getElementById('location-id').value = selectedCourt.id;
-
-                        // Update selected court display
-                        document.getElementById('selected-court-name').textContent = selectedCourt.name;
-                        document.getElementById('selected-court-address').textContent = selectedCourt.address;
-                        document.getElementById('selected-court-display').style.display = 'block';
-
-                        // Close any open popups
-                        map.closePopup();
-
-                        // Disable button after selection
-                        confirmBtn.disabled = true;
-                    }
-                });
 
                 // Search functionality
                 document.getElementById('searchBtn').addEventListener('click', function() {
