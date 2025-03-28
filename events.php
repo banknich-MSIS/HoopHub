@@ -141,7 +141,7 @@ while ($row = mysqli_fetch_assoc($result)) {
     <style>
         /* New Event Popup Styles */
         .event-creation-popup {
-            max-width: 800px;
+            max-width: 1250px;
             padding: 2rem;
             border-radius: 12px;
             background: #fff;
@@ -166,7 +166,7 @@ while ($row = mysqli_fetch_assoc($result)) {
 
         .event-form-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
             gap: 1.5rem;
         }
 

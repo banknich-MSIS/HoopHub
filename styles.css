@@ -1177,7 +1177,6 @@ h4.member-since {
   display: grid;
   grid-template-columns: 0.5fr 2fr;
   align-items: center;
-  border: 1.5px solid var(--primary-color);
   border-radius: 8px;
   overflow: hidden;
   background-color: var(--accent-color);
@@ -2633,7 +2632,7 @@ form#event-form {
 
 div#event-popup {
   color: var(--primary-color);
-  width: 800px;
+  width: 80%;
 }
 
 div#map-event-popup {
