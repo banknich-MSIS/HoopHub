@@ -2014,7 +2014,7 @@ div#eventDetailsMap {
   border: none;
   padding: 10px 30px;
   border-radius: 8px;
-  width: 35%;
+  width: 50%;
   margin: 0 auto;
   margin-top: 12px;
   cursor: pointer;
@@ -2797,7 +2797,7 @@ textarea#event-description {
   background-color: var(--text-primary);
   color: var(--text-light);
   border: none;
-  width: 35%;
+  width: 50%;
   padding: 10px 30px;
   border-radius: 8px;
   cursor: pointer;
