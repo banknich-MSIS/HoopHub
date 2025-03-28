@@ -139,62 +139,187 @@ while ($row = mysqli_fetch_assoc($result)) {
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
 
     <style>
+        /* Popup Container */
+        .popup-content {
+            width: 850px;
+            max-width: 90vw;
+            height: 80vh;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
         .popup-header {
-            padding-bottom: 15px;
+            padding: 20px;
             border-bottom: 1px solid #eee;
-            margin-bottom: 20px;
+        }
+
+        .popup-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .popup-header p {
+            margin: 5px 0 0;
+            color: #666;
         }
 
         /* Main Layout */
         .event-creation-layout {
             display: flex;
-            gap: 20px;
             flex: 1;
-            min-height: 0;
+            overflow: hidden;
         }
 
         .content-column {
             flex: 1;
+            padding: 20px;
             overflow-y: auto;
-            padding-right: 10px;
         }
 
         .map-column {
             width: 45%;
-            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid #eee;
         }
 
-        .map-container {
-            height: 100%;
-            border-radius: 8px;
-            overflow: hidden;
-            background: #f5f5f5;
-            position: relative;
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        /* Map Styles */
+        .map-header {
+            padding: 10px 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .search-bar {
+            display: flex;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+        }
+
+        .search-bar button {
+            padding: 8px 15px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
         }
 
         .event-map {
-            width: 100%;
-            height: 100%;
-            min-height: 400px;
+            flex: 1;
+            min-height: 300px;
         }
 
-        /* Footer Buttons */
+        .selected-court {
+            padding: 10px 20px;
+            background: #f5f5f5;
+            border-top: 1px solid #eee;
+        }
+
+        /* Footer Button */
         .button-footer {
+            padding: 15px;
             display: flex;
             justify-content: center;
-            padding-top: 20px;
-            margin-top: 20px;
             border-top: 1px solid #eee;
         }
 
         .create-button {
+            padding: 10px 30px;
             background: #3498db;
             color: white;
             border: none;
-            padding: 12px 24px;
-            border-radius: 6px;
-            font-size: 16px;
+            border-radius: 4px;
+            font-size: 1rem;
             cursor: pointer;
+        }
+
+        /* Switch Toggle */
+        .switch-group {
+            display: flex;
+            align-items: center;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+            margin-right: 10px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: #3498db;
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(26px);
         }
     </style>
 
