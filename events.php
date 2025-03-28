@@ -140,31 +140,6 @@ while ($row = mysqli_fetch_assoc($result)) {
 
     <style>
         /* Popup Base Styles */
-        .popup {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-
-        .popup-content {
-            width: 800px;
-            max-width: 90vw;
-            height: 80vh;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
         .popup-header {
             padding: 20px;
             border-bottom: 1px solid #eee;
