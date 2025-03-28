@@ -139,134 +139,55 @@ while ($row = mysqli_fetch_assoc($result)) {
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
 
     <style>
-        /* New Event Popup Styles */
+        /* Layout Styles */
         .event-creation-popup {
-            max-width: 1250px;
+            max-width: 900px;
+            width: 90%;
             padding: 2rem;
             border-radius: 12px;
             background: #fff;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            max-height: 90vh;
         }
 
-        .popup-header {
-            margin-bottom: 1.5rem;
-            text-align: center;
+        .event-creation-layout {
+            display: flex;
+            gap: 1.5rem;
+            overflow-y: auto;
+            flex: 1;
+            padding-bottom: 1rem;
         }
 
-        .popup-header h2 {
-            font-size: 1.8rem;
-            margin-bottom: 0.5rem;
-            color: #2c3e50;
-        }
-
-        .popup-header p {
-            color: #7f8c8d;
-            font-size: 0.95rem;
-        }
-
-        .event-form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr 1fr;
+        .form-column {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
             gap: 1.5rem;
         }
 
-        .form-section {
-            background: #f9f9f9;
-            padding: 1.25rem;
-            border-radius: 8px;
-            margin-bottom: 1rem;
-        }
-
-        .location-section {
-            grid-column: span 2;
-        }
-
-        .section-title {
-            font-size: 1.1rem;
-            margin-bottom: 1rem;
-            color: #2c3e50;
-            display: flex;
-            align-items: center;
-        }
-
-        .section-title::before {
-            content: "";
-            display: inline-block;
-            width: 4px;
-            height: 16px;
-            background: #3498db;
-            margin-right: 8px;
-            border-radius: 2px;
-        }
-
-        .form-group {
-            margin-bottom: 1rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-            color: #34495e;
-        }
-
-        .form-row {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .form-row .form-group {
-            flex: 1;
-        }
-
-        input,
-        textarea,
-        select {
-            width: 100%;
-            padding: 0.75rem;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            font-size: 0.95rem;
+        .map-column {
+            width: 45%;
+            min-width: 300px;
         }
 
         .map-container {
-            height: 300px;
+            height: 100%;
+            min-height: 400px;
             border-radius: 8px;
             overflow: hidden;
             position: relative;
         }
 
-        .selected-court {
+        .form-footer-center {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: #e8f4fd;
-            padding: 0.75rem 1rem;
-            border-radius: 6px;
-            margin-top: 1rem;
-            border: 1px solid #d0e3f7;
-        }
-
-        .creator-badge {
-            background: #3498db;
-            color: white;
-            padding: 0.2rem 0.5rem;
-            border-radius: 4px;
-            font-size: 0.7rem;
-            margin-left: 0.5rem;
-        }
-
-        .profile-link {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            z-index: 1;
-        }
-
-        .user-card {
-            position: relative;
+            justify-content: center;
+            gap: 1rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eee;
+            margin-top: auto;
         }
     </style>
 
@@ -323,111 +244,118 @@ while ($row = mysqli_fetch_assoc($result)) {
                 <p>Fill out the details below to organize your basketball event</p>
             </div>
 
-            <form id="event-form" action="addEvent.php" method="POST" class="event-form-grid">
-                <!-- Basic Info Section -->
-                <div class="form-section">
-                    <h3 class="section-title">Event Information</h3>
-                    <div class="form-group">
-                        <label for="event-name">Event Name*</label>
-                        <input type="text" id="event-name" name="event-name" placeholder="e.g. Weekend Tournament" required>
-                    </div>
+            <div class="event-creation-layout">
+                <!-- Left Column - Form Fields -->
+                <div class="form-column">
+                    <form id="event-form" action="addEvent.php" method="POST">
+                        <!-- Basic Info Section -->
+                        <div class="form-section">
+                            <h3 class="section-title">Event Information</h3>
+                            <div class="form-group">
+                                <label for="event-name">Event Name*</label>
+                                <input type="text" id="event-name" name="event-name" placeholder="e.g. Weekend Tournament" required>
+                            </div>
 
-                    <div class="form-group">
-                        <label for="event-description">Description</label>
-                        <textarea id="event-description" name="event-description" rows="3" placeholder="Tell players about your event..."></textarea>
-                    </div>
+                            <div class="form-group">
+                                <label for="event-description">Description</label>
+                                <textarea id="event-description" name="event-description" rows="3" placeholder="Tell players about your event..."></textarea>
+                            </div>
 
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="event-type">Event Type*</label>
-                            <select id="event-type" name="event-type" required>
-                                <option value="Game">Casual Game</option>
-                                <option value="Practice">Practice Session</option>
-                                <option value="Tournament">Tournament</option>
-                            </select>
-                        </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="event-type">Event Type*</label>
+                                    <select id="event-type" name="event-type" required>
+                                        <option value="Game">Casual Game</option>
+                                        <option value="Practice">Practice Session</option>
+                                        <option value="Tournament">Tournament</option>
+                                    </select>
+                                </div>
 
-                        <div class="form-group">
-                            <label for="max-participants">Max Players</label>
-                            <input type="number" id="max-participants" name="max-participants" min="2" placeholder="No limit if empty">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Date & Time Section -->
-                <div class="form-section">
-                    <h3 class="section-title">When</h3>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="event-date">Date*</label>
-                            <input type="date" id="event-date" name="event-date" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="event-time">Time*</label>
-                            <input type="time" id="event-time" name="event-time" required>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="registration-deadline">RSVP Deadline (optional)</label>
-                        <input type="datetime-local" id="registration-deadline" name="registration-deadline">
-                    </div>
-                </div>
-
-                <!-- Location Section -->
-                <div class="form-section location-section">
-                    <h3 class="section-title">Where</h3>
-                    <div class="map-container">
-                        <div class="map-header">
-                            <div class="search-bar">
-                                <input type="text" id="searchInput" placeholder="Search courts...">
-                                <button type="button" id="searchBtn" class="search-button">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                        <circle cx="11" cy="11" r="8"></circle>
-                                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                    </svg>
-                                </button>
+                                <div class="form-group">
+                                    <label for="max-participants">Max Players</label>
+                                    <input type="number" id="max-participants" name="max-participants" min="2" placeholder="No limit if empty">
+                                </div>
                             </div>
                         </div>
 
-                        <div id="map-event-popup" class="event-map"></div>
+                        <!-- Date & Time Section -->
+                        <div class="form-section">
+                            <h3 class="section-title">When</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="event-date">Date*</label>
+                                    <input type="date" id="event-date" name="event-date" required>
+                                </div>
 
-                        <div id="selected-court-display" class="selected-court" style="display: none;">
-                            <div class="court-info">
-                                <h4 id="selected-court-name"></h4>
-                                <p id="selected-court-address"></p>
+                                <div class="form-group">
+                                    <label for="event-time">Time*</label>
+                                    <input type="time" id="event-time" name="event-time" required>
+                                </div>
                             </div>
-                            <button type="button" id="selectCourtButton" class="change-button">Change</button>
+
+                            <div class="form-group">
+                                <label for="registration-deadline">RSVP Deadline (optional)</label>
+                                <input type="datetime-local" id="registration-deadline" name="registration-deadline">
+                            </div>
                         </div>
-                    </div>
-                    <input type="hidden" id="location-id" name="location-id" required>
+
+                        <!-- Privacy Section -->
+                        <div class="form-section">
+                            <h3 class="section-title">Visibility</h3>
+                            <div class="form-group switch-group">
+                                <label class="switch">
+                                    <input type="checkbox" id="is-public" name="is-public" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                                <span class="switch-label">Public Event (visible to everyone)</span>
+                            </div>
+                            <p class="hint">Private events are only visible to invited players</p>
+                        </div>
+                    </form>
                 </div>
 
-                <!-- Privacy Section -->
-                <div class="form-section privacy-section">
-                    <h3 class="section-title">Visibility</h3>
-                    <div class="form-group switch-group">
-                        <label class="switch">
-                            <input type="checkbox" id="is-public" name="is-public" checked>
-                            <span class="slider round"></span>
-                        </label>
-                        <span class="switch-label">Public Event (visible to everyone)</span>
-                    </div>
-                    <p class="hint">Private events are only visible to invited players</p>
-                </div>
+                <!-- Right Column - Map -->
+                <div class="map-column">
+                    <div class="form-section">
+                        <h3 class="section-title">Location</h3>
+                        <div class="map-container">
+                            <div class="map-header">
+                                <div class="search-bar">
+                                    <input type="text" id="searchInput" placeholder="Search courts...">
+                                    <button type="button" id="searchBtn" class="search-button">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                            <circle cx="11" cy="11" r="8"></circle>
+                                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
 
-                <!-- Form Footer -->
-                <div class="form-footer">
-                    <button type="button" class="secondary-button cancel-button">Cancel</button>
-                    <button type="submit" class="primary-button create-button">
-                        <span>Create Event</span>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <path d="M5 12h14M12 5l7 7-7 7"></path>
-                        </svg>
-                    </button>
+                            <div id="map-event-popup" class="event-map"></div>
+
+                            <div id="selected-court-display" class="selected-court" style="display: none;">
+                                <div class="court-info">
+                                    <h4 id="selected-court-name"></h4>
+                                    <p id="selected-court-address"></p>
+                                </div>
+                                <button type="button" id="selectCourtButton" class="change-button">Change</button>
+                            </div>
+                        </div>
+                        <input type="hidden" id="location-id" name="location-id" required>
+                    </div>
                 </div>
-            </form>
+            </div>
+
+            <!-- Centered Footer Buttons -->
+            <div class="form-footer-center">
+                <button type="button" class="secondary-button cancel-button">Cancel</button>
+                <button type="submit" form="event-form" class="primary-button create-button">
+                    <span>Create Event</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M5 12h14M12 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            </div>
         </div>
     </div>
 
