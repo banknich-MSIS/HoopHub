@@ -63,16 +63,17 @@ if (!empty($zipCode)) {
 // Replace your upcoming events query with:
 if ($userID) {
     $upcomingEventsQuery = "
-        SELECT DISTINCT e.eventID, e.eventName, e.eventDate, e.eventTime, 
-        CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress
-        FROM Event e
-        JOIN Location l ON e.locationID = l.locationID
-        JOIN Address a ON l.addressID = a.addressID
-        JOIN EventRegistration er ON e.eventID = er.eventID
-        WHERE er.userID = $userID
-        AND e.eventDate BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 21 DAY)
-        ORDER BY e.eventDate ASC;
-    ";
+    SELECT DISTINCT e.eventID, e.eventName, e.eventDate, e.eventTime, 
+    CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
+    e.createdByUserID
+    FROM Event e
+    JOIN Location l ON e.locationID = l.locationID
+    JOIN Address a ON l.addressID = a.addressID
+    JOIN EventRegistration er ON e.eventID = er.eventID
+    WHERE er.userID = $userID
+    AND e.eventDate >= CURDATE()
+    ORDER BY e.eventDate ASC
+    LIMIT 10";
 
     $upcomingEventsResult = mysqli_query($con, $upcomingEventsQuery);
     $upcomingEvents = mysqli_fetch_all($upcomingEventsResult, MYSQLI_ASSOC);
@@ -137,6 +138,138 @@ while ($row = mysqli_fetch_assoc($result)) {
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css">
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
 
+    <style>
+        /* New Event Popup Styles */
+        .event-creation-popup {
+            max-width: 800px;
+            padding: 2rem;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .popup-header {
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .popup-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .popup-header p {
+            color: #7f8c8d;
+            font-size: 0.95rem;
+        }
+
+        .event-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-section {
+            background: #f9f9f9;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .location-section {
+            grid-column: span 2;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 16px;
+            background: #3498db;
+            margin-right: 8px;
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #34495e;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .map-container {
+            height: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .selected-court {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #e8f4fd;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            margin-top: 1rem;
+            border: 1px solid #d0e3f7;
+        }
+
+        .creator-badge {
+            background: #3498db;
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            margin-left: 0.5rem;
+        }
+
+        .profile-link {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1;
+        }
+
+        .user-card {
+            position: relative;
+        }
+    </style>
+
 </head>
 
 <body>
@@ -182,97 +315,117 @@ while ($row = mysqli_fetch_assoc($result)) {
         </nav>
     </header>
 
-    <!-- Popup for Event Creation -->
     <div id="event-popup" class="popup">
-        <div class="popup-content">
+        <div class="popup-content event-creation-popup">
             <span class="close">&times;</span>
-            <h2>Create Event</h2>
-            <form id="event-form" action="addEvent.php" method="POST">
-                <!-- Left Column (Form Fields) -->
-                <div class="left-column">
-                    <!-- Basic Event Info -->
-                    <div class="form-section">
-                        <label for="event-name">Event Name:*</label>
-                        <input type="text" id="event-name" name="event-name" maxlength="50" required>
+            <div class="popup-header">
+                <h2>Create New Event</h2>
+                <p>Fill out the details below to organize your basketball event</p>
+            </div>
 
-                        <label for="event-description">Description:</label>
-                        <textarea id="event-description" name="event-description" rows="4"></textarea>
+            <form id="event-form" action="addEvent.php" method="POST" class="event-form-grid">
+                <!-- Basic Info Section -->
+                <div class="form-section">
+                    <h3 class="section-title">Event Information</h3>
+                    <div class="form-group">
+                        <label for="event-name">Event Name*</label>
+                        <input type="text" id="event-name" name="event-name" placeholder="e.g. Weekend Tournament" required>
                     </div>
 
-                    <!-- Date & Time -->
-                    <div class="form-section">
-                        <div class="form-row">
-                            <div>
-                                <label for="event-date">Date:*</label>
-                                <input type="date" id="event-date" name="event-date" required>
-                            </div>
-                            <div>
-                                <label for="event-time">Time:*</label>
-                                <input type="time" id="event-time" name="event-time" required>
-                            </div>
-                        </div>
-
-                        <div class="form-row">
-                            <div>
-                                <label for="registration-deadline">Registration Deadline:</label>
-                                <input type="datetime-local" id="registration-deadline" name="registration-deadline">
-                            </div>
-                        </div>
+                    <div class="form-group">
+                        <label for="event-description">Description</label>
+                        <textarea id="event-description" name="event-description" rows="3" placeholder="Tell players about your event..."></textarea>
                     </div>
 
-                    <!-- Event Settings -->
-                    <div class="form-section">
-                        <div class="form-row">
-                            <div>
-                                <label for="event-type">Type:*</label>
-                                <select id="event-type" name="event-type" required>
-                                    <option value="Game">Game</option>
-                                    <option value="Practice">Practice</option>
-                                    <option value="Tournament">Tournament</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label for="max-participants">Max Participants:</label>
-                                <input type="number" id="max-participants" name="max-participants" min="1">
-                            </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="event-type">Event Type*</label>
+                            <select id="event-type" name="event-type" required>
+                                <option value="Game">Casual Game</option>
+                                <option value="Practice">Practice Session</option>
+                                <option value="Tournament">Tournament</option>
+                            </select>
                         </div>
 
-                        <div class="form-row">
-                            <label class="checkbox-label">
-                                <input type="checkbox" id="is-public" name="is-public" checked>
-                                <span>Public Event</span>
-                            </label>
+                        <div class="form-group">
+                            <label for="max-participants">Max Players</label>
+                            <input type="number" id="max-participants" name="max-participants" min="2" placeholder="No limit if empty">
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Column (Map) -->
-                <div class="right-column">
-                    <div class="map-header">
-                        <h3>Select Location</h3>
-                        <div class="filter-bar">
-                            <input type="text" id="searchInput" placeholder="Search courts...">
-                            <button type="button" id="searchBtn">Search</button>
+                <!-- Date & Time Section -->
+                <div class="form-section">
+                    <h3 class="section-title">When</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="event-date">Date*</label>
+                            <input type="date" id="event-date" name="event-date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="event-time">Time*</label>
+                            <input type="time" id="event-time" name="event-time" required>
                         </div>
                     </div>
 
-                    <div id="map-event-popup"></div>
+                    <div class="form-group">
+                        <label for="registration-deadline">RSVP Deadline (optional)</label>
+                        <input type="datetime-local" id="registration-deadline" name="registration-deadline">
+                    </div>
+                </div>
 
-                    <!-- Hidden field for selected location -->
+                <!-- Location Section -->
+                <div class="form-section location-section">
+                    <h3 class="section-title">Where</h3>
+                    <div class="map-container">
+                        <div class="map-header">
+                            <div class="search-bar">
+                                <input type="text" id="searchInput" placeholder="Search courts...">
+                                <button type="button" id="searchBtn" class="search-button">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="map-event-popup" class="event-map"></div>
+
+                        <div id="selected-court-display" class="selected-court" style="display: none;">
+                            <div class="court-info">
+                                <h4 id="selected-court-name"></h4>
+                                <p id="selected-court-address"></p>
+                            </div>
+                            <button type="button" id="selectCourtButton" class="change-button">Change</button>
+                        </div>
+                    </div>
                     <input type="hidden" id="location-id" name="location-id" required>
-
-                    <!-- Selection confirmation -->
-                    <div id="selected-court-display" style="display: none;">
-                        <p><strong>Selected Court:</strong> <span id="selected-court-name"></span></p>
-                        <p id="selected-court-address"></p>
-                    </div>
-
-                    <button type="button" id="selectCourtButton" class="secondary-button">Confirm Selection</button>
                 </div>
 
-                <!-- Full width submit button -->
+                <!-- Privacy Section -->
+                <div class="form-section privacy-section">
+                    <h3 class="section-title">Visibility</h3>
+                    <div class="form-group switch-group">
+                        <label class="switch">
+                            <input type="checkbox" id="is-public" name="is-public" checked>
+                            <span class="slider round"></span>
+                        </label>
+                        <span class="switch-label">Public Event (visible to everyone)</span>
+                    </div>
+                    <p class="hint">Private events are only visible to invited players</p>
+                </div>
+
+                <!-- Form Footer -->
                 <div class="form-footer">
-                    <button type="submit" class="primary-button">Create Event</button>
+                    <button type="button" class="secondary-button cancel-button">Cancel</button>
+                    <button type="submit" class="primary-button create-button">
+                        <span>Create Event</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M5 12h14M12 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
                 </div>
             </form>
         </div>
@@ -350,10 +503,10 @@ while ($row = mysqli_fetch_assoc($result)) {
             <form id="event-filter-form">
                 <label for="event-type">Filter by Event Type:</label>
                 <select id="event-type" name="event-type">
-                    <option value="">All</option>
-                    <option value="Game">Game</option>
-                    <option value="Practice">Practice</option>
-                    <option value="Tournament">Tournament</option>
+                    <option value="" <?= empty($_GET['event-type']) ? 'selected' : '' ?>>All</option>
+                    <option value="Game" <?= ($_GET['event-type'] ?? '') === 'Game' ? 'selected' : '' ?>>Game</option>
+                    <option value="Practice" <?= ($_GET['event-type'] ?? '') === 'Practice' ? 'selected' : '' ?>>Practice</option>
+                    <option value="Tournament" <?= ($_GET['event-type'] ?? '') === 'Tournament' ? 'selected' : '' ?>>Tournament</option>
                 </select>
                 <input type="text" id="event-search" placeholder="Search events..." />
                 <input type="text" id="location-search" placeholder="Enter Zip Code..." />
