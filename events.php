@@ -139,18 +139,6 @@ while ($row = mysqli_fetch_assoc($result)) {
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
 
     <style>
-        /* Base Popup Styles */
-        .popup-content {
-            width: 800px;
-            max-width: 90vw;
-            max-height: 90vh;
-            background: white;
-            border-radius: 12px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-        }
-
         .popup-header {
             padding-bottom: 15px;
             border-bottom: 1px solid #eee;
