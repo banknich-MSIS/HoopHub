@@ -139,6 +139,11 @@ while ($row = mysqli_fetch_assoc($result)) {
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
 
     <style>
+        .event-creation-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
         /* Switch Toggle */
         .switch-group {
             display: flex;
@@ -249,7 +254,7 @@ while ($row = mysqli_fetch_assoc($result)) {
             <div class="event-creation-layout">
                 <!-- Left Column - Form Fields -->
                 <div class="form-column">
-                    <form id="event-form" action="addEvent.php" method="POST">
+                    <form id="event-form" class="create-event-left" action="addEvent.php" method="POST">
                         <div class="form-stack">
                             <!-- Event Name -->
                             <div class="form-item">
@@ -294,6 +299,12 @@ while ($row = mysqli_fetch_assoc($result)) {
                                         <span class="slider round"></span>
                                     </label>
                                 </div>
+                            </div>
+
+                            <div class="form-item">
+                                <label for="event-description">Event Description</label>
+                                <textarea id="event-description" name="event-description" rows="4"
+                                    placeholder="Enter details about your event (format, rules, special instructions, etc.)"></textarea>
                             </div>
                         </div>
                         <input type="hidden" id="location-id" name="location-id" required>

@@ -1885,6 +1885,13 @@ div#eventDetailsMap {
   width: 65%;
 }
 
+.create-event-left {
+  display: felx !important;
+  color: var(--primary-color);
+  justify-content: center;
+  text-align: left;
+}
+
 .popup-content {
   margin: 15px auto;
   width: 95%;
