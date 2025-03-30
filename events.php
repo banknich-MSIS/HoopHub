@@ -637,6 +637,8 @@ while ($row = mysqli_fetch_assoc($result)) {
             const deleteButton = document.getElementById("eventDetailsDeleteButton");
             const createEvent = document.getElementById("event-popup");
 
+
+            let searchTimeout;
             // Track open popups
             let openPopups = [];
 
@@ -1010,18 +1012,30 @@ while ($row = mysqli_fetch_assoc($result)) {
                 <?php endforeach; ?>
 
                 // Search functionality
-                document.getElementById('searchBtn').addEventListener('click', function() {
-                    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
-                    map.eachLayer(layer => {
-                        if (layer instanceof L.Marker) {
-                            const match = layer.getPopup().getContent().toLowerCase().includes(searchTerm);
-                            layer.setOpacity(match ? 1 : 0.3);
-                        }
-                    });
+                document.getElementById('searchInput').addEventListener('input', function() {
+                    clearTimeout(searchTimeout);
+                    searchTimeout = setTimeout(handleSearch, 300); // 300ms delay
+                });
+
+                document.getElementById('searchInput').addEventListener('keyup', function(event) {
+                    if (event.key === 'Enter') {
+                        clearTimeout(searchTimeout);
+                        handleSearch();
+                    }
                 });
 
                 // Resize map after popup is visible
                 setTimeout(() => map.invalidateSize(), 50);
+            }
+
+            function handleSearch() {
+                const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+                map.eachLayer(layer => {
+                    if (layer instanceof L.Marker) {
+                        const match = layer.getPopup().getContent().toLowerCase().includes(searchTerm);
+                        layer.setOpacity(match ? 1 : 0.3);
+                    }
+                });
             }
 
 
