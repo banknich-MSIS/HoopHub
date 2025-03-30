@@ -981,7 +981,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                 // Add court markers
                 <?php foreach ($courts as $court): ?>
                     <?php if ($court['latitude'] && $court['longitude']): ?>
-                        L.marker(
+                        const courtMarker = L.marker(
                                 [<?= $court['latitude'] ?>, <?= $court['longitude'] ?>], {
                                     icon: customIcon
                                 }
@@ -1137,7 +1137,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                     popupAnchor: [0, -32]
                 });
 
-                L.marker([lat, lng], {
+                const eventMarker = L.marker([lat, lng], {
                     icon: customIcon
                 }).addTo(map);
 
