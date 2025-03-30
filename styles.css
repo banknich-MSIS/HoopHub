@@ -1892,6 +1892,20 @@ div#eventDetailsMap {
   text-align: left;
 }
 
+select#event-type {
+  background: var(--background-color);
+  border-radius: 5px;
+  padding: 10px;
+  border: 1px solid var(--accent-color);
+}
+
+input#max-participants {
+  border-radius: 5px;
+  border: 1px solid var(--accent-color);
+  background: var(--background-color);
+  padding: 10px;
+}
+
 .popup-content {
   margin: 15px auto;
   width: 95%;
