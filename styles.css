@@ -1886,7 +1886,7 @@ div#eventDetailsMap {
 }
 
 .create-event-left {
-  display: felx !important;
+  display: flex !important;
   color: var(--primary-color);
   justify-content: center;
   text-align: left;
