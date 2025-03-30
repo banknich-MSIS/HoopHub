@@ -637,8 +637,6 @@ while ($row = mysqli_fetch_assoc($result)) {
             const deleteButton = document.getElementById("eventDetailsDeleteButton");
             const createEvent = document.getElementById("event-popup");
 
-
-            let searchTimeout;
             // Track open popups
             let openPopups = [];
 
@@ -1011,15 +1009,9 @@ while ($row = mysqli_fetch_assoc($result)) {
                     <?php endif; ?>
                 <?php endforeach; ?>
 
-                // Search functionality
-                document.getElementById('searchInput').addEventListener('input', function() {
-                    clearTimeout(searchTimeout);
-                    searchTimeout = setTimeout(handleSearch, 300); // 300ms delay
-                });
-
+                // Event listener for Enter key in search input
                 document.getElementById('searchInput').addEventListener('keyup', function(event) {
                     if (event.key === 'Enter') {
-                        clearTimeout(searchTimeout);
                         handleSearch();
                     }
                 });
