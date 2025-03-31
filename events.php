@@ -1119,29 +1119,9 @@ while ($row = mysqli_fetch_assoc($result)) {
 
             function fetchEventAttendees(eventID) {
                 return fetch(`getRegisteredUsers.php?eventID=${eventID}`)
-                    .then(response => {
-                        if (!response.ok) {
-                            throw new Error(`HTTP error! status: ${response.status}`);
-                        }
-                        return response.text().then(text => {
-                            console.log('Raw response:', text);
-
-                            try {
-                                const data = JSON.parse(text);
-                                if (!data.success) {
-                                    throw new Error(data.message || 'Request failed');
-                                }
-                                return data;
-                            } catch (e) {
-                                console.error('Failed to parse JSON:', text);
-                                throw new Error('Invalid JSON response');
-                            }
-                        });
-                    })
+                    .then(response => response.json())
                     .then(data => {
                         const attendeesContainer = document.getElementById("eventDetailsAttendees");
-                        const countContainer = document.getElementById("eventDetailsAttendeeCount");
-
                         attendeesContainer.innerHTML = '';
 
                         if (data.users && data.users.length > 0) {
@@ -1149,31 +1129,38 @@ while ($row = mysqli_fetch_assoc($result)) {
                                 const userElement = document.createElement("div");
                                 userElement.className = "user-card";
 
-                                // Check if the user is the creator (using userID comparison)
-                                const isCreator = user.userID === data.event.createdByUserID;
+                                // Profile picture with fallback
+                                const userPhoto = user.photoURL ?
+                                    `<img src="${user.photoURL}" alt="Profile" class="user-photo">` :
+                                    `<img src="Images/Icons/profileIcon.svg" alt="Profile" class="user-photo">`;
+
+                                // Star icon for creator
+                                const starIcon = user.is_creator ?
+                                    '<img src="Images/Icons/star.svg" alt="Creator" class="star-icon">' :
+                                    '';
 
                                 userElement.innerHTML = `
-        <div class="user-avatar">
-            ${user.photoURL ? `<img src="${user.photoURL}" alt="User Photo" class="user-photo">` : `<img src="Images/Icons/profileIcon.svg" alt="User" class="user-photo">`}
-        </div>
-        <div class="user-info">
-            <strong>${user.firstName} ${user.lastName}</strong>
-            <span>@${user.userName}</span>
-            ${isCreator ? '<img src="Images/Icons/star.svg" alt="Event Creator" class="star-icon">' : ''}
-            ${user.is_creator ? '<span class="creator-badge">Creator</span>' : ''}
-        </div>
-        <a href="viewProfile.php?userID=${user.userID}" class="profile-link"></a>
-        `;
+                        <div class="user-avatar">
+                            ${userPhoto}
+                        </div>
+                        <div class="user-info">
+                            <strong>${user.firstName} ${user.lastName}</strong>
+                            <span>@${user.userName}</span>
+                            ${starIcon}
+                        </div>
+                        <a href="viewProfile.php?userID=${user.userID}" class="profile-link"></a>
+                    `;
                                 attendeesContainer.appendChild(userElement);
                             });
                         } else {
                             attendeesContainer.innerHTML = '<div class="no-attendees">No players registered yet</div>';
                         }
 
+                        // Update count display
+                        const countContainer = document.getElementById("eventDetailsAttendeeCount");
                         const countText = data.maxParticipants > 0 ?
                             `${data.registeredCount}/${data.maxParticipants}` :
                             `${data.registeredCount}`;
-
                         countContainer.textContent = countText;
 
                         return data;
