@@ -29,16 +29,21 @@ if ($con->connect_error) {
 }
 
 // Prepared statement
-$query = "SELECT u.*, 
-          u.profilePicture AS photoURL,
-          CASE WHEN e.createdByUserID = u.userID THEN 1 ELSE 0 END AS is_creator
+$query = "SELECT 
+            u.userID,
+            u.firstName,
+            u.lastName,
+            u.userName,
+            u.profilePicture AS photoURL,
+            e.createdByUserID,
+            CASE WHEN e.createdByUserID = u.userID THEN 1 ELSE 0 END AS is_creator,
+            e.maxParticipants
           FROM EventRegistration er
           JOIN User u ON er.userID = u.userID
           JOIN Event e ON er.eventID = e.eventID
           WHERE er.eventID = ?
           ORDER BY is_creator DESC, er.registrationDate ASC";
 
-// ... (rest of the PHP code remains the same)
 $stmt = $con->prepare($query);
 if (!$stmt) {
     $con->close();

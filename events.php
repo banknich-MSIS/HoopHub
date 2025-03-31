@@ -1130,18 +1130,18 @@ while ($row = mysqli_fetch_assoc($result)) {
                                 userElement.className = "user-card";
 
                                 // Profile picture with fallback
-                                const userPhoto = user.photoURL ?
+                                const profilePic = user.photoURL ?
                                     `<img src="${user.photoURL}" alt="Profile" class="user-photo">` :
                                     `<img src="Images/Icons/profileIcon.svg" alt="Profile" class="user-photo">`;
 
-                                // Star icon for creator
-                                const starIcon = user.is_creator ?
-                                    '<img src="Images/Icons/star.svg" alt="Creator" class="star-icon">' :
+                                // Star icon for creator (using is_creator from SQL)
+                                const starIcon = user.is_creator === 1 ?
+                                    '<img src="Images/Icons/star.svg" alt="Event Creator" class="star-icon">' :
                                     '';
 
                                 userElement.innerHTML = `
                         <div class="user-avatar">
-                            ${userPhoto}
+                            ${profilePic}
                         </div>
                         <div class="user-info">
                             <strong>${user.firstName} ${user.lastName}</strong>
