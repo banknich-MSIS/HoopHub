@@ -1148,17 +1148,22 @@ while ($row = mysqli_fetch_assoc($result)) {
                             data.users.forEach(user => {
                                 const userElement = document.createElement("div");
                                 userElement.className = "user-card";
+
+                                // Check if the user is the creator (using userID comparison)
+                                const isCreator = user.userID === data.event.createdByUserID;
+
                                 userElement.innerHTML = `
-                                <div class="user-avatar">
-                                    <img src="Images/Icons/profileIcon.svg" alt="User">
-                                </div>
-                                <div class="user-info">
-                                    <strong>${user.firstName} ${user.lastName}</strong>
-                                    <span>@${user.userName}</span>
-                                    ${user.is_creator ? '<span class="creator-badge">Creator</span>' : ''}
-                                </div>
-                                <a href="viewProfile.php?userID=${user.userID}" class="profile-link"></a>
-                            `;
+        <div class="user-avatar">
+            ${user.photoURL ? `<img src="${user.photoURL}" alt="User Photo" class="user-photo">` : `<img src="Images/Icons/profileIcon.svg" alt="User" class="user-photo">`}
+        </div>
+        <div class="user-info">
+            <strong>${user.firstName} ${user.lastName}</strong>
+            <span>@${user.userName}</span>
+            ${isCreator ? '<img src="Images/Icons/star.svg" alt="Event Creator" class="star-icon">' : ''}
+            ${user.is_creator ? '<span class="creator-badge">Creator</span>' : ''}
+        </div>
+        <a href="viewProfile.php?userID=${user.userID}" class="profile-link"></a>
+        `;
                                 attendeesContainer.appendChild(userElement);
                             });
                         } else {
