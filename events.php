@@ -1049,36 +1049,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                 });
             });
 
-            function addCourtMarkers(map) {
-                const customIcon = L.icon({
-                    iconUrl: "Images/Icons/basketballPingIcon.svg",
-                    iconSize: [32, 32],
-                    iconAnchor: [16, 32]
-                });
-
-                <?php foreach ($courts as $court): ?>
-                    <?php if ($court['latitude'] && $court['longitude']): ?>
-                        const marker = L.marker(
-                            [<?= $court['latitude'] ?>, <?= $court['longitude'] ?>], {
-                                icon: customIcon
-                            }
-                        ).addTo(map);
-
-                        marker.bindPopup(`<b><?= addslashes($court['name']) ?></b><br><?= addslashes($court['full_address']) ?>`);
-
-                        marker.on('click', function() {
-                            selectedCourt = {
-                                id: <?= $court['courtID'] ?>,
-                                name: '<?= addslashes($court['name']) ?>',
-                                address: '<?= addslashes($court['full_address']) ?>'
-                            };
-                            document.getElementById('location-id').value = selectedCourt.id;
-                            document.getElementById('confirm-court-btn').disabled = false;
-                        });
-                    <?php endif; ?>
-                <?php endforeach; ?>
-            }
-
             document.getElementById('confirm-court-btn').addEventListener('click', function() {
                 if (selectedCourt) {
                     // You can add visual feedback here if needed
