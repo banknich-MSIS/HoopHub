@@ -735,7 +735,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                 toggleOverlay();
             }
 
-            function openPopupAuth(popupElement, courtID = null) {
+            function openPopupAuth(popupElement, courtID = null, callback = null) {
                 requireLogin(function() {
                     if (courtID && popupElement) {
                         console.log("Court ID:", courtID);
@@ -746,9 +746,17 @@ while ($row = mysqli_fetch_assoc($result)) {
                     }
                     if (popupElement) {
                         openPopup(popupElement);
+
+                        // Delay map initialization to ensure the popup is fully displayed
+                        setTimeout(() => {
+                            if (typeof callback === "function") {
+                                callback();
+                            }
+                        }, 150); // Slight delay ensures proper rendering
                     }
                 });
             }
+
 
             function closePopup(popupElement) {
                 if (!popupElement) return;
@@ -1086,35 +1094,34 @@ while ($row = mysqli_fetch_assoc($result)) {
             }
 
             document.getElementById('addEventButton').addEventListener('click', function() {
-                openPopupAuth(document.getElementById("event-popup"), function() {
+                openPopupAuth(document.getElementById("event-popup"), null, function() {
                     // Reset state
                     selectedCourt = null;
                     document.getElementById('location-id').value = '';
                     document.getElementById('confirm-court-btn').disabled = true;
 
-                    // Force DOM update before map init
                     requestAnimationFrame(() => {
-                        // Make absolutely sure container is visible
+                        // Ensure popup container is visible
                         const mapContainer = document.getElementById('map-event-popup');
                         mapContainer.style.display = 'block';
                         mapContainer.style.visibility = 'visible';
                         mapContainer.style.height = '400px';
 
-                        // Initialize with progressive fallbacks
+                        // Initialize Leaflet map after popup is opened
                         setTimeout(() => {
                             initCreateEventMap();
 
-                            // Nuclear option - force reflow
+                            // Ensure correct rendering
                             setTimeout(() => {
                                 if (createEventMap) {
-                                    void mapContainer.offsetHeight; // Trigger reflow
                                     createEventMap.invalidateSize(true);
                                 }
                             }, 300);
-                        }, 50);
+                        }, 100);
                     });
                 });
             });
+
 
             document.getElementById('confirm-court-btn').addEventListener('click', function() {
                 if (selectedCourt) {
