@@ -974,6 +974,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                 // Clear previous map if exists
                 if (eventMap) {
                     eventMap.remove();
+                    eventMap = null;
                 }
 
                 // Initialize new map
@@ -1029,7 +1030,9 @@ while ($row = mysqli_fetch_assoc($result)) {
 
                 // Force resize to fix tile loading
                 setTimeout(() => {
-                    eventMap.invalidateSize(true);
+                    if (eventMap) {
+                        eventMap.invalidateSize(true);
+                    }
                 }, 100);
             }
 
