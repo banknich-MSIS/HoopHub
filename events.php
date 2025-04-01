@@ -994,21 +994,29 @@ while ($row = mysqli_fetch_assoc($result)) {
             function initCreateEventMap() {
                 const mapContainer = document.getElementById('map-event-popup');
 
-                // Clear previous map completely
+                // Fully remove previous map instance if it exists
                 if (createEventMap) {
                     createEventMap.remove();
                     createEventMap = null;
                 }
 
-                // Ensure container is visible and has dimensions
+                // Completely reset map container
+                if (mapContainer._leaflet_id) {
+                    delete mapContainer._leaflet_id;
+                }
+
+                // Ensure the container is visible and properly sized
                 mapContainer.style.display = 'block';
                 mapContainer.style.visibility = 'visible';
                 mapContainer.style.height = '400px';
                 mapContainer.style.width = '100%';
 
-                // Initialize map
+                // Force a DOM reflow before initializing the map
+                void mapContainer.offsetWidth;
+
+                // Initialize Leaflet map
                 createEventMap = L.map(mapContainer, {
-                    center: [39.1658, -86.5264],
+                    center: [39.1658, -86.5264], // Default center (Bloomington, IN)
                     zoom: 13,
                     fadeAnimation: false,
                     zoomAnimation: false
@@ -1021,12 +1029,11 @@ while ($row = mysqli_fetch_assoc($result)) {
                     detectRetina: true
                 }).addTo(createEventMap);
 
-                // Fallback tile layer
                 const cartoLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
                     attribution: '&copy; OpenStreetMap, &copy; CartoDB'
                 });
 
-                // Add markers with verification
+                // Add markers dynamically from PHP
                 const bounds = L.latLngBounds([]);
                 let markersAdded = 0;
 
@@ -1053,6 +1060,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                                             };
                                             document.getElementById('confirm-court-btn').disabled = false;
                                         });
+
                                     bounds.extend([lat, lng]);
                                     markersAdded++;
                                 }
@@ -1060,17 +1068,14 @@ while ($row = mysqli_fetch_assoc($result)) {
                     <?php endif; ?>
                 <?php endforeach; ?>
 
-                // Debug output
                 console.log(`Markers added: ${markersAdded}`);
 
-                // Final initialization sequence
+                // Final map adjustments
                 setTimeout(() => {
                     if (!createEventMap) return;
 
-                    // First size validation
                     createEventMap.invalidateSize(true);
 
-                    // Fit bounds if we have markers
                     if (markersAdded > 0 && bounds.isValid()) {
                         createEventMap.fitBounds(bounds, {
                             padding: [50, 50],
@@ -1078,11 +1083,9 @@ while ($row = mysqli_fetch_assoc($result)) {
                         });
                     }
 
-                    // Final check after 500ms
                     setTimeout(() => {
                         if (createEventMap) {
                             createEventMap.invalidateSize(true);
-                            // Switch to backup tiles if needed
                             if (!document.querySelector('.leaflet-tile-loaded')) {
                                 osmLayer.remove();
                                 cartoLayer.addTo(createEventMap);
@@ -1092,6 +1095,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                     }, 500);
                 }, 100);
             }
+
 
             document.getElementById('addEventButton').addEventListener('click', function() {
                 openPopupAuth(document.getElementById("event-popup"), null, function() {
