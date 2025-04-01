@@ -155,6 +155,26 @@ while ($row = mysqli_fetch_assoc($result)) {
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
 
     <style>
+        #map-event-popup {
+            height: 400px !important;
+            /* Force height */
+            width: 100% !important;
+            min-height: 400px;
+            /* Prevent collapse */
+        }
+
+        /* Fix for popup container */
+        .popup-content.event-creation-popup {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Ensure map container is visible before initialization */
+        .event-map {
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
         .star-icon {
             width: 16px;
             height: 16px;
@@ -346,19 +366,20 @@ while ($row = mysqli_fetch_assoc($result)) {
                         <div class="search-bar">
                             <input type="text" id="searchInput" placeholder="Search courts...">
                         </div>
-                        <div id="map-event-popup" class="event-map"></div>
-                        <div class="map-footer">
-                            <button id="confirm-court-btn" class="confirm-button" disabled>Select This Court</button>
-                        </div>
+                        <div id="map-event-popup" class="event-map" style="height:400px; width:100%;"></div>
+                    </div>
+                    <div class="map-footer">
+                        <button id="confirm-court-btn" class="confirm-button" disabled>Select This Court</button>
                     </div>
                 </div>
             </div>
-
-            <!-- Create Event Button -->
-            <div class="action-footer">
-                <button type="submit" form="event-form" class="create-button">Create Event</button>
-            </div>
         </div>
+
+        <!-- Create Event Button -->
+        <div class="action-footer">
+            <button type="submit" form="event-form" class="create-button">Create Event</button>
+        </div>
+    </div>
     </div>
 
 
@@ -960,7 +981,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                     .catch(error => console.error("Error fetching users:", error));
             }
 
-            let eventMap; // Global variable to store the map instance
+            let eventMap = null;
 
             function initCreateEventMap() {
                 try {
@@ -969,59 +990,63 @@ while ($row = mysqli_fetch_assoc($result)) {
                     // Clear previous map if exists
                     if (eventMap) {
                         eventMap.remove();
-                        eventMap = null;
                     }
-                    mapContainer.innerHTML = '';
 
-                    // Initialize new map
-                    eventMap = L.map(mapContainer, {
-                        center: [39.1658, -86.5264],
-                        zoom: 13,
-                        tap: false
-                    });
+                    // Initialize new map - wait until popup is visible
+                    setTimeout(() => {
+                        eventMap = L.map(mapContainer, {
+                            center: [39.1658, -86.5264],
+                            zoom: 13,
+                            tap: false
+                        });
 
-                    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(eventMap);
+                        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            noWrap: true
+                        }).addTo(eventMap);
 
-                    const customIcon = L.icon({
-                        iconUrl: "Images/Icons/basketballPingIcon.svg",
-                        iconSize: [32, 32],
-                        iconAnchor: [16, 32]
-                    });
+                        // Force resize and tile load
+                        setTimeout(() => {
+                            eventMap.invalidateSize(true);
+                        }, 100);
 
-                    <?php foreach ($courts as $court): ?>
-                        <?php if ($court['latitude'] && $court['longitude']): ?>
-                                (function() {
-                                    const courtMarker = L.marker(
-                                        [<?= $court['latitude'] ?>, <?= $court['longitude'] ?>], {
-                                            icon: customIcon
-                                        }
-                                    ).addTo(eventMap);
+                        // Add your markers here...
+                        addCourtMarkers(eventMap);
 
-                                    courtMarker.bindPopup(`<b><?= addslashes($court['name']) ?></b><br><?= addslashes($court['full_address']) ?>`);
-
-                                    courtMarker.on('click', function() {
-                                        selectedCourt = {
-                                            id: <?= $court['courtID'] ?>,
-                                            name: '<?= addslashes($court['name']) ?>',
-                                            address: '<?= addslashes($court['full_address']) ?>'
-                                        };
-                                        document.getElementById('location-id').value = selectedCourt.id;
-                                        document.getElementById('confirm-court-btn').disabled = false;
-                                    });
-                                })();
-                        <?php endif; ?>
-                    <?php endforeach; ?>
-
-                    // Handle search functionality
-                    setupSearch();
-
+                    }, 50);
                 } catch (error) {
                     console.error("Map initialization error:", error);
-                    const mapContainer = document.getElementById('map-event-popup');
-                    if (mapContainer) {
-                        mapContainer.innerHTML = '<div class="map-error">Failed to load map. Please refresh the page.</div>';
-                    }
                 }
+            }
+
+            function addCourtMarkers(map) {
+                const customIcon = L.icon({
+                    iconUrl: "Images/Icons/basketballPingIcon.svg",
+                    iconSize: [32, 32],
+                    iconAnchor: [16, 32]
+                });
+
+                <?php foreach ($courts as $court): ?>
+                    <?php if ($court['latitude'] && $court['longitude']): ?>
+                        const marker = L.marker(
+                            [<?= $court['latitude'] ?>, <?= $court['longitude'] ?>], {
+                                icon: customIcon
+                            }
+                        ).addTo(map);
+
+                        marker.bindPopup(`<b><?= addslashes($court['name']) ?></b><br><?= addslashes($court['full_address']) ?>`);
+
+                        marker.on('click', function() {
+                            selectedCourt = {
+                                id: <?= $court['courtID'] ?>,
+                                name: '<?= addslashes($court['name']) ?>',
+                                address: '<?= addslashes($court['full_address']) ?>'
+                            };
+                            document.getElementById('location-id').value = selectedCourt.id;
+                            document.getElementById('confirm-court-btn').disabled = false;
+                        });
+                    <?php endif; ?>
+                <?php endforeach; ?>
             }
 
             document.getElementById('confirm-court-btn').addEventListener('click', function() {
