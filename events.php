@@ -723,45 +723,48 @@ while ($row = mysqli_fetch_assoc($result)) {
             // ========== FORM HANDLING FUNCTIONS ==========
             function handleFormSubmission(formId, url, successCallback) {
                 const form = document.getElementById(formId);
-                if (!form) return;
+                if (!form) {
+                    console.error(`Form with ID ${formId} not found!`);
+                    return;
+                }
 
                 form.addEventListener("submit", function(event) {
                     event.preventDefault();
                     const formData = new FormData(form);
 
+                    for (let [key, value] of formData.entries()) {
+                        console.log(key, value);
+                    }
+
                     fetch(url, {
                             method: "POST",
                             body: formData,
                         })
-                        .then(response => {
-                            // First check if response is OK
+                        .then((response) => {
+                            console.log("Raw response:", response);
                             if (!response.ok) {
-                                return response.text().then(text => {
-                                    throw new Error(text || 'Login failed');
-                                });
+                                throw new Error("Network response was not ok");
                             }
-                            // Then try to parse as JSON
-                            return response.json().catch(() => {
-                                // If not JSON, return as text
-                                return response.text();
-                            });
+                            return response.text();
                         })
-                        .then(data => {
-                            if (typeof data === 'object' && data.success) {
-                                // JSON response with success
-                                if (successCallback) successCallback();
-                                location.reload(); // Reload the page after successful login
-                            } else if (typeof data === 'string' && data.includes('success')) {
-                                // Text response indicating success
-                                if (successCallback) successCallback();
-                                location.reload();
-                            } else {
-                                throw new Error(data.message || 'Login failed');
+                        .then((data) => {
+                            console.log("Response data:", data);
+                            try {
+                                const jsonData = JSON.parse(data);
+                                if (jsonData.success) {
+                                    alert(jsonData.message);
+                                    if (successCallback) successCallback();
+                                } else {
+                                    alert(jsonData.message);
+                                }
+                            } catch (error) {
+                                console.error("Error parsing JSON:", error);
+                                alert("An unexpected error occurred. Please try again.");
                             }
                         })
-                        .catch(error => {
+                        .catch((error) => {
                             console.error("Error:", error);
-                            alert(error.message || "An error occurred during login");
+                            alert("An error occurred. Please try again.");
                         });
                 });
             }
