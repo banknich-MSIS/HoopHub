@@ -1,9 +1,25 @@
 <?php
+// Configure before session_start()
+ini_set('session.cookie_httponly', 1);
+ini_set('session.cookie_secure', 1); // Enable if using HTTPS
+ini_set('session.cookie_samesite', 'Strict');
+session_set_cookie_params([
+    'lifetime' => 86400,
+    'path' => '/',
+    'domain' => $_SERVER['HTTP_HOST'],
+    'secure' => true,
+    'httponly' => true,
+    'samesite' => 'Strict'
+]);
+session_start();
+
+// Then your other settings
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-session_start();
+// Debug session
+error_log("Events Page Session: " . print_r($_SESSION, true));
 
 // Check if a user is logged in
 $userID = $_SESSION['user']['userID'] ?? null;
