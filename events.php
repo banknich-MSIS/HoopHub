@@ -1016,11 +1016,15 @@ while ($row = mysqli_fetch_assoc($result)) {
 
                 // Initialize Leaflet map
                 createEventMap = L.map(mapContainer, {
-                    center: [39.1658, -86.5264], // Default center (Bloomington, IN)
+                    center: [39.1658, -86.5264],
                     zoom: 13,
                     fadeAnimation: false,
-                    zoomAnimation: false
+                    zoomAnimation: true,
+                    dragging: true, // Enable dragging
+                    scrollWheelZoom: true, // Enable zoom on scroll
+                    touchZoom: true, // Enable zoom on touch devices
                 });
+
 
                 // Add error-resistant tile layer
                 const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -1074,8 +1078,10 @@ while ($row = mysqli_fetch_assoc($result)) {
                 setTimeout(() => {
                     if (!createEventMap) return;
 
+                    // First size validation
                     createEventMap.invalidateSize(true);
 
+                    // Fit bounds if we have markers
                     if (markersAdded > 0 && bounds.isValid()) {
                         createEventMap.fitBounds(bounds, {
                             padding: [50, 50],
@@ -1083,9 +1089,11 @@ while ($row = mysqli_fetch_assoc($result)) {
                         });
                     }
 
+                    // Final check after 500ms
                     setTimeout(() => {
                         if (createEventMap) {
                             createEventMap.invalidateSize(true);
+                            // Switch to backup tiles if needed
                             if (!document.querySelector('.leaflet-tile-loaded')) {
                                 osmLayer.remove();
                                 cartoLayer.addTo(createEventMap);
