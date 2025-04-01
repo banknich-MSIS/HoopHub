@@ -984,40 +984,82 @@ while ($row = mysqli_fetch_assoc($result)) {
             let eventMap = null;
 
             function initCreateEventMap() {
-                try {
-                    const mapContainer = document.getElementById('map-event-popup');
+                const mapContainer = document.getElementById('map-event-popup');
 
-                    // Clear previous map if exists
-                    if (eventMap) {
-                        eventMap.remove();
-                    }
-
-                    // Initialize new map - wait until popup is visible
-                    setTimeout(() => {
-                        eventMap = L.map(mapContainer, {
-                            center: [39.1658, -86.5264],
-                            zoom: 13,
-                            tap: false
-                        });
-
-                        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-                            noWrap: true
-                        }).addTo(eventMap);
-
-                        // Force resize and tile load
-                        setTimeout(() => {
-                            eventMap.invalidateSize(true);
-                        }, 100);
-
-                        // Add your markers here...
-                        addCourtMarkers(eventMap);
-
-                    }, 50);
-                } catch (error) {
-                    console.error("Map initialization error:", error);
+                // Clear previous map if exists
+                if (eventMap) {
+                    eventMap.remove();
                 }
+
+                // Initialize new map
+                eventMap = L.map(mapContainer, {
+                    center: [39.1658, -86.5264],
+                    zoom: 13,
+                    tap: false
+                });
+
+                L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                }).addTo(eventMap);
+
+                const customIcon = L.icon({
+                    iconUrl: "Images/Icons/basketballPingIcon.svg",
+                    iconSize: [32, 32],
+                    iconAnchor: [16, 32]
+                });
+
+                // Create bounds to fit all courts
+                const bounds = L.latLngBounds([]);
+
+                <?php foreach ($courts as $court): ?>
+                    <?php if ($court['latitude'] && $court['longitude']): ?>
+                            (function() {
+                                const courtMarker = L.marker(
+                                    [<?= $court['latitude'] ?>, <?= $court['longitude'] ?>], {
+                                        icon: customIcon
+                                    }
+                                ).addTo(eventMap);
+
+                                bounds.extend([<?= $court['latitude'] ?>, <?= $court['longitude'] ?>]);
+
+                                courtMarker.bindPopup(`<b><?= addslashes($court['name']) ?></b><br><?= addslashes($court['full_address']) ?>`);
+
+                                courtMarker.on('click', function() {
+                                    selectedCourt = {
+                                        id: <?= $court['courtID'] ?>,
+                                        name: '<?= addslashes($court['name']) ?>',
+                                        address: '<?= addslashes($court['full_address']) ?>'
+                                    };
+                                    document.getElementById('location-id').value = selectedCourt.id;
+                                    document.getElementById('confirm-court-btn').disabled = false;
+                                });
+                            })();
+                    <?php endif; ?>
+                <?php endforeach; ?>
+
+                // Fit bounds after all markers are added
+                if (bounds.isValid()) {
+                    eventMap.fitBounds(bounds);
+                }
+
+                // Force resize to fix tile loading
+                setTimeout(() => {
+                    eventMap.invalidateSize(true);
+                }, 100);
             }
+
+            document.getElementById('addEventButton').addEventListener('click', function() {
+                openPopupAuth(document.getElementById("event-popup"), function() {
+                    // Reset selection state
+                    selectedCourt = null;
+                    document.getElementById('location-id').value = '';
+                    document.getElementById('confirm-court-btn').disabled = true;
+                    document.getElementById('confirm-court-btn').textContent = 'Select This Court';
+
+                    // Initialize map after popup is visible
+                    setTimeout(initCreateEventMap, 50);
+                });
+            });
 
             function addCourtMarkers(map) {
                 const customIcon = L.icon({
