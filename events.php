@@ -738,57 +738,57 @@ while ($row = mysqli_fetch_assoc($result)) {
 
             // ========== FORM HANDLING FUNCTIONS ==========
             function handleFormSubmission(formId, url, successCallback) {
-                const form = document.getElementById(formId);
+                const form = document.getElementById(formId); // Get the form element by ID
                 if (!form) {
                     console.error(`Form with ID ${formId} not found!`);
                     return;
                 }
 
+                // Attach an event listener to the form's submit event
                 form.addEventListener("submit", function(event) {
-                    event.preventDefault();
-                    const formData = new FormData(form);
+                    event.preventDefault(); // Prevent the default form submission behavior
 
-                    // Log form data before sending
-                    console.log("Form data being sent:");
+                    const formData = new FormData(form); // Collect form data
+
+                    // Log form data for debugging
                     for (let [key, value] of formData.entries()) {
-                        console.log(key, value);
+                        console.log(key, value); // Debugging
                     }
 
+                    // Send the form data to the server using fetch
                     fetch(url, {
                             method: "POST",
                             body: formData,
-                            headers: {
-                                'Accept': 'application/json'
-                            }
                         })
-                        .then(response => {
-                            console.log("Raw response:", response);
+                        .then((response) => {
+                            console.log("Raw response:", response); // Debugging
                             if (!response.ok) {
-                                throw new Error(`HTTP error! status: ${response.status}`);
+                                throw new Error("Network response was not ok");
                             }
-                            return response.json();
+                            return response.text(); // Use .text() for debugging
                         })
-                        .then(data => {
-                            console.log("Parsed response data:", data);
-                            if (data.success) {
-                                if (successCallback) successCallback(data);
-                                // Show success message to user
-                                alert(data.message || "Operation successful!");
-
-                                // If this is a login, reload the page
-                                if (formId === "loginForm") {
-                                    location.reload();
+                        .then((data) => {
+                            console.log("Response data:", data); // Debugging
+                            try {
+                                const jsonData = JSON.parse(data); // Parse the response as JSON
+                                if (jsonData.success) {
+                                    alert(jsonData.message);
+                                    if (successCallback) successCallback();
+                                } else {
+                                    alert(jsonData.message);
                                 }
-                            } else {
-                                alert(data.message || "Operation failed. Please try again.");
+                            } catch (error) {
+                                console.error("Error parsing JSON:", error);
+                                alert("An unexpected error occurred. Please try again.");
                             }
                         })
-                        .catch(error => {
+                        .catch((error) => {
                             console.error("Error:", error);
-                            alert("An error occurred. Please check the console for details.");
+                            alert("An error occurred. Please try again.");
                         });
                 });
             }
+
 
             // ========== EVENT DELEGATION HANDLERS ==========
             document.addEventListener("click", function(event) {
@@ -1548,6 +1548,7 @@ while ($row = mysqli_fetch_assoc($result)) {
             handleFormSubmission("loginForm", "login.php", function() {
                 closePopup(loginPopup);
                 toggleOverlay();
+
             });
 
             handleFormSubmission("signupForm", "signUp.php", function() {
