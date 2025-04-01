@@ -789,7 +789,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                 });
             }
 
-
             // ========== EVENT DELEGATION HANDLERS ==========
             document.addEventListener("click", function(event) {
                 if (event.target.classList.contains("check-btn") && event.target.getAttribute("data-action")) {
