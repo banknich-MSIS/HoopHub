@@ -1095,23 +1095,22 @@ while ($row = mysqli_fetch_assoc($result)) {
 
             document.getElementById('addEventButton').addEventListener('click', function() {
                 openPopupAuth(document.getElementById("event-popup"), null, function() {
-                    // Reset state
                     selectedCourt = null;
                     document.getElementById('location-id').value = '';
                     document.getElementById('confirm-court-btn').disabled = true;
 
                     requestAnimationFrame(() => {
-                        // Ensure popup container is visible
                         const mapContainer = document.getElementById('map-event-popup');
                         mapContainer.style.display = 'block';
                         mapContainer.style.visibility = 'visible';
                         mapContainer.style.height = '400px';
 
-                        // Initialize Leaflet map after popup is opened
+                        // Force reflow before initializing the map
+                        void mapContainer.offsetWidth;
+
                         setTimeout(() => {
                             initCreateEventMap();
 
-                            // Ensure correct rendering
                             setTimeout(() => {
                                 if (createEventMap) {
                                     createEventMap.invalidateSize(true);
@@ -1121,6 +1120,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                     });
                 });
             });
+
 
 
             document.getElementById('confirm-court-btn').addEventListener('click', function() {
