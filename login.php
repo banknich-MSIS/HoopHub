@@ -1,14 +1,19 @@
 <?php
 session_start();
 ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
 // Set the response header to JSON
 header('Content-Type: application/json');
 
+// Log the received POST data
+error_log("Login attempt - POST data: " . print_r($_POST, true));
+
 // Database connection
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
 if (!$con) {
+    error_log("Database connection failed: " . mysqli_connect_error());
     echo json_encode(["success" => false, "message" => "Database connection failed."]);
     exit;
 }
@@ -17,33 +22,50 @@ if (!$con) {
 $email = isset($_POST['email']) ? trim($_POST['email']) : '';
 $password = isset($_POST['password']) ? trim($_POST['password']) : '';
 
+error_log("Login attempt - Email: $email");
+
 // Validate inputs
-if (empty($email) || empty($password)) {
-    echo json_encode(["success" => false, "message" => "Email and password are required."]);
+if (empty($email)) {
+    error_log("Login failed - Email is empty");
+    echo json_encode(["success" => false, "message" => "Email is required."]);
+    exit;
+}
+
+if (empty($password)) {
+    error_log("Login failed - Password is empty");
+    echo json_encode(["success" => false, "message" => "Password is required."]);
     exit;
 }
 
 // Fetch user from the database
-$sql = "SELECT userID, userTypeID, userPassword FROM User WHERE email = ?";
+$sql = "SELECT userID, userTypeID, userPassword, firstName, lastName FROM User WHERE email = ?";
 $stmt = $con->prepare($sql);
 if (!$stmt) {
+    error_log("Prepare failed: " . $con->error);
     echo json_encode(["success" => false, "message" => "Database query preparation failed."]);
     exit;
 }
 
 $stmt->bind_param("s", $email);
-$stmt->execute();
-$result = $stmt->get_result();
+if (!$stmt->execute()) {
+    error_log("Execute failed: " . $stmt->error);
+    echo json_encode(["success" => false, "message" => "Database query execution failed."]);
+    exit;
+}
 
+$result = $stmt->get_result();
 if ($result->num_rows === 0) {
+    error_log("Login failed - No user found with email: $email");
     echo json_encode(["success" => false, "message" => "Invalid email or password."]);
     exit;
 }
 
 $user = $result->fetch_assoc();
+error_log("User found: " . print_r($user, true));
 
 // Verify password
 if (!password_verify($password, $user['userPassword'])) {
+    error_log("Login failed - Password verification failed for email: $email");
     echo json_encode(["success" => false, "message" => "Invalid email or password."]);
     exit;
 }
@@ -52,8 +74,23 @@ if (!password_verify($password, $user['userPassword'])) {
 $_SESSION['user'] = [
     'userID' => $user['userID'],
     'userTypeID' => $user['userTypeID'],
-    'email' => $email
+    'email' => $email,
+    'firstName' => $user['firstName'],
+    'lastName' => $user['lastName']
 ];
 
-echo json_encode(["success" => true, "message" => "Login successful!"]);
+error_log("Login successful for user ID: " . $user['userID']);
+
+// Debug session after setting
+error_log("Session after login: " . print_r($_SESSION, true));
+
+echo json_encode([
+    "success" => true,
+    "message" => "Login successful!",
+    "user" => [
+        'userID' => $user['userID'],
+        'firstName' => $user['firstName'],
+        'lastName' => $user['lastName']
+    ]
+]);
 exit;
