@@ -737,7 +737,6 @@ while ($row = mysqli_fetch_assoc($result)) {
             }
 
             // ========== FORM HANDLING FUNCTIONS ==========
-            // ========== FORM HANDLING FUNCTIONS ==========
             function handleFormSubmission(formId, url, successCallback) {
                 const form = document.getElementById(formId);
                 if (!form) {
@@ -1549,7 +1548,6 @@ while ($row = mysqli_fetch_assoc($result)) {
             handleFormSubmission("loginForm", "login.php", function() {
                 closePopup(loginPopup);
                 toggleOverlay();
-                location.reload();
             });
 
             handleFormSubmission("signupForm", "signUp.php", function() {
