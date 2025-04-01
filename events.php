@@ -737,6 +737,7 @@ while ($row = mysqli_fetch_assoc($result)) {
             }
 
             // ========== FORM HANDLING FUNCTIONS ==========
+            // ========== FORM HANDLING FUNCTIONS ==========
             function handleFormSubmission(formId, url, successCallback) {
                 const form = document.getElementById(formId);
                 if (!form) {
@@ -748,6 +749,8 @@ while ($row = mysqli_fetch_assoc($result)) {
                     event.preventDefault();
                     const formData = new FormData(form);
 
+                    // Log form data before sending
+                    console.log("Form data being sent:");
                     for (let [key, value] of formData.entries()) {
                         console.log(key, value);
                     }
@@ -755,32 +758,35 @@ while ($row = mysqli_fetch_assoc($result)) {
                     fetch(url, {
                             method: "POST",
                             body: formData,
+                            headers: {
+                                'Accept': 'application/json'
+                            }
                         })
-                        .then((response) => {
+                        .then(response => {
                             console.log("Raw response:", response);
                             if (!response.ok) {
-                                throw new Error("Network response was not ok");
+                                throw new Error(`HTTP error! status: ${response.status}`);
                             }
-                            return response.text();
+                            return response.json();
                         })
-                        .then((data) => {
-                            console.log("Response data:", data);
-                            try {
-                                const jsonData = JSON.parse(data);
-                                if (jsonData.success) {
-                                    alert(jsonData.message);
-                                    if (successCallback) successCallback();
-                                } else {
-                                    alert(jsonData.message);
+                        .then(data => {
+                            console.log("Parsed response data:", data);
+                            if (data.success) {
+                                if (successCallback) successCallback(data);
+                                // Show success message to user
+                                alert(data.message || "Operation successful!");
+
+                                // If this is a login, reload the page
+                                if (formId === "loginForm") {
+                                    location.reload();
                                 }
-                            } catch (error) {
-                                console.error("Error parsing JSON:", error);
-                                alert("An unexpected error occurred. Please try again.");
+                            } else {
+                                alert(data.message || "Operation failed. Please try again.");
                             }
                         })
-                        .catch((error) => {
+                        .catch(error => {
                             console.error("Error:", error);
-                            alert("An error occurred. Please try again.");
+                            alert("An error occurred. Please check the console for details.");
                         });
                 });
             }
