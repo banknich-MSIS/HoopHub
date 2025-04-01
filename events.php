@@ -875,21 +875,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                 window.location.search = params;
             });
 
-            document.getElementById('addEventButton').addEventListener('click', function() {
-                openPopupAuth(document.getElementById("event-popup"), function() {
-                    initCreateEventMap();
-                    const now = new Date();
-                    const defaultDeadline = new Date(now.getTime() + (24 * 60 * 60 * 1000));
-                    document.getElementById('registration-deadline').valueAsDate = defaultDeadline;
-
-                    setTimeout(function() {
-                        if (eventMap) {
-                            eventMap.invalidateSize();
-                        }
-                    }, 100);
-                });
-            });
-
             // ========== UTILITY FUNCTIONS ==========
             function setElementHeight(element, height) {
                 element.style.height = `${height}px`;
