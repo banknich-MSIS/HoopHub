@@ -370,7 +370,7 @@ while ($row = mysqli_fetch_assoc($result)) {
             <div class="popup-content">
                 <span class="close">&times;</span>
                 <h2 class="popup-header">Login Required</h2>
-                <form id="loginForm">
+                <form id="loginForm" method="post" action="login.php">
                     <label for="email" class="popup-label">Email:</label>
                     <input type="email" id="email" name="email" required class="popup-input">
 
