@@ -523,7 +523,7 @@ mysqli_close($con);
                 }
             }
 
-            // Handle form submissions
+            // Handle form submission
             function handleFormSubmission(formId, url, successCallback) {
                 const form = document.getElementById(formId); // Get the form element by ID
                 if (!form) {

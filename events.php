@@ -789,6 +789,19 @@ while ($row = mysqli_fetch_assoc($result)) {
                 });
             }
 
+            // ========== FORM SUBMISSIONS ==========
+            handleFormSubmission("loginForm", "login.php", function() {
+                closePopup(loginPopup);
+                toggleOverlay();
+                location.reload();
+            });
+
+            handleFormSubmission("signupForm", "signUp.php", function() {
+                closePopup(signupPopup);
+                toggleOverlay();
+                openPopup(loginPopup);
+            });
+
             // ========== EVENT DELEGATION HANDLERS ==========
             document.addEventListener("click", function(event) {
                 if (event.target.classList.contains("check-btn") && event.target.getAttribute("data-action")) {
@@ -1542,19 +1555,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                     if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) closeNav();
                 });
             }
-
-            // ========== FORM SUBMISSIONS ==========
-            handleFormSubmission("loginForm", "login.php", function() {
-                closePopup(loginPopup);
-                toggleOverlay();
-
-            });
-
-            handleFormSubmission("signupForm", "signUp.php", function() {
-                closePopup(signupPopup);
-                toggleOverlay();
-                openPopup(loginPopup);
-            });
         });
     </script>
 </body>
