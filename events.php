@@ -1025,10 +1025,13 @@ while ($row = mysqli_fetch_assoc($result)) {
                     zoom: 13,
                     fadeAnimation: false,
                     zoomAnimation: true,
-                    dragging: true,
+                    dragging: true, // Enable dragging
                     scrollWheelZoom: true,
                     touchZoom: true,
                 });
+
+                // Explicitly enable dragging (fix for drag issue)
+                createEventMap.dragging.enable();
 
                 // Add error-resistant tile layer
                 const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -1066,9 +1069,12 @@ while ($row = mysqli_fetch_assoc($result)) {
                                                 name: '<?= addslashes($court['name']) ?>',
                                                 address: '<?= addslashes($court['full_address']) ?>'
                                             };
-                                            document.getElementById('confirm-court-btn').disabled = false;
 
-                                            // **Update form UI when court is selected**
+                                            // ✅ Fix: Update hidden input field so form knows a court is selected
+                                            document.getElementById('location-id').value = selectedCourt.id;
+
+                                            // Enable the confirm button and update display
+                                            document.getElementById('confirm-court-btn').disabled = false;
                                             updateSelectedCourtDisplay();
                                         });
 
@@ -1110,6 +1116,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                     }, 500);
                 }, 100);
             }
+
 
 
 
