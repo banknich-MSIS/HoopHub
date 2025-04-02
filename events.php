@@ -994,10 +994,14 @@ while ($row = mysqli_fetch_assoc($result)) {
             // Global variable to track the create event map
             // Global map variables
             let mainMap = null;
-            let selectedCourt = null;
 
             function initMap(containerId, center = [39.1658, -86.5264], zoom = 13) {
                 const mapContainer = document.getElementById(containerId);
+
+                if (!mapContainer) {
+                    console.error(`Map container ${containerId} not found`);
+                    return null;
+                }
 
                 // Clear existing map if it exists
                 if (mapContainer._leaflet_id) {
@@ -1005,28 +1009,46 @@ while ($row = mysqli_fetch_assoc($result)) {
                     mapContainer.innerHTML = '';
                 }
 
-                // Initialize new map
-                const map = L.map(mapContainer, {
-                    center: center,
-                    zoom: zoom,
-                    fadeAnimation: false,
-                    zoomAnimation: true,
-                    dragging: true,
-                    scrollWheelZoom: true,
-                    touchZoom: true
-                });
+                // Ensure container is visible and has dimensions
+                mapContainer.style.display = 'block';
+                mapContainer.style.visibility = 'visible';
+                mapContainer.style.height = '400px';
+                mapContainer.style.width = '100%';
 
-                // Add tile layer
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                    attribution: '&copy; OpenStreetMap contributors',
-                    noWrap: true,
-                    detectRetina: true
-                }).addTo(map);
+                // Force reflow
+                void mapContainer.offsetWidth;
 
-                // Store reference to map
-                mapContainer._map = map;
+                try {
+                    const map = L.map(mapContainer, {
+                        center: center,
+                        zoom: zoom,
+                        fadeAnimation: false,
+                        zoomAnimation: true,
+                        dragging: true,
+                        scrollWheelZoom: true,
+                        touchZoom: true
+                    });
 
-                return map;
+                    // Add tile layer
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '&copy; OpenStreetMap contributors',
+                        noWrap: true,
+                        detectRetina: true
+                    }).addTo(map);
+
+                    // Store reference to map
+                    mapContainer._map = map;
+
+                    // Invalidate size after short delay
+                    setTimeout(() => {
+                        if (map) map.invalidateSize(true);
+                    }, 100);
+
+                    return map;
+                } catch (error) {
+                    console.error('Map initialization failed:', error);
+                    return null;
+                }
             }
 
             function addCourtMarkers(map, courts, clickHandler = null) {
@@ -1036,6 +1058,8 @@ while ($row = mysqli_fetch_assoc($result)) {
                     iconSize: [32, 32],
                     iconAnchor: [16, 32]
                 });
+
+                let hasValidMarkers = false;
 
                 courts.forEach(court => {
                     if (court.latitude && court.longitude) {
@@ -1054,11 +1078,13 @@ while ($row = mysqli_fetch_assoc($result)) {
                             }
 
                             bounds.extend([lat, lng]);
+                            hasValidMarkers = true;
                         }
                     }
                 });
 
-                if (bounds.isValid() && !bounds.isEmpty()) {
+                // More compatible bounds check
+                if (hasValidMarkers && typeof bounds.getSouthWest === 'function') {
                     map.fitBounds(bounds, {
                         padding: [50, 50]
                     });
@@ -1099,7 +1125,34 @@ while ($row = mysqli_fetch_assoc($result)) {
                 });
             }
 
-            // Update event popup handler
+            // Global cleanup handler
+            window.addEventListener('beforeunload', function() {
+                ['map-event-popup', 'eventDetailsMap'].forEach(id => {
+                    const container = document.getElementById(id);
+                    if (container?._map) {
+                        container._map.remove();
+                        container._map = null;
+                    }
+                });
+            });
+
+            // Popup close handler
+            document.querySelectorAll('.popup .close').forEach(closeBtn => {
+                closeBtn.addEventListener('click', function() {
+                    const popup = this.closest('.popup');
+                    const mapContainer = popup.querySelector('.event-map');
+
+                    if (mapContainer?._map) {
+                        mapContainer._map.remove();
+                        mapContainer._map = null;
+                    }
+
+                    closePopup(popup);
+                });
+            });
+
+            let selectedCourt = null;
+
             document.getElementById('addEventButton').addEventListener('click', function() {
                 requireLogin(function() {
                     selectedCourt = null;
@@ -1108,10 +1161,24 @@ while ($row = mysqli_fetch_assoc($result)) {
 
                     openPopup(document.getElementById("event-popup"));
 
-                    // Initialize map after popup is visible
+                    // Initialize map after popup is fully rendered
                     setTimeout(() => {
-                        initEventCreationMap();
-                    }, 50);
+                        const map = initMap('map-event-popup');
+                        if (map) {
+                            addCourtMarkers(map, <?php echo json_encode($courts); ?>, (court) => {
+                                selectedCourt = {
+                                    id: court.courtID,
+                                    name: court.name,
+                                    address: court.full_address
+                                };
+                                document.getElementById('location-id').value = court.courtID;
+                                updateSelectedCourtDisplay();
+                            });
+
+                            // Setup search
+                            setupMapSearch(map, 'searchInput');
+                        }
+                    }, 100);
                 });
             });
 
