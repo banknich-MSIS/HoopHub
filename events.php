@@ -1187,7 +1187,8 @@ while ($row = mysqli_fetch_assoc($result)) {
                     if (layer instanceof L.Marker) {
                         try {
                             const popupContent = layer.getPopup()?.getContent()?.toLowerCase() || '';
-                            layer.setOpacity(popupContent.includes(searchTerm) ? 1 : 0.3);
+                            const matchesSearchTerm = popupContent.includes(searchTerm);
+                            layer.setOpacity(matchesSearchTerm ? 1 : 0.3);
                         } catch (e) {
                             console.warn("Error processing marker:", e);
                             layer.setOpacity(0.3);
@@ -1196,20 +1197,12 @@ while ($row = mysqli_fetch_assoc($result)) {
                 });
             }
 
-
             function setupSearch() {
                 const searchInput = document.getElementById('searchInput');
                 if (!searchInput) return;
 
-                let searchTimeout;
-                searchInput.addEventListener('input', function() {
-                    clearTimeout(searchTimeout);
-                    searchTimeout = setTimeout(handleSearch, 300);
-                });
-
                 searchInput.addEventListener('keyup', function(event) {
-                    if (event.key === 'Enter') {
-                        clearTimeout(searchTimeout);
+                    if (event.key === 'Enter' || event.key !== 'Enter') {
                         handleSearch();
                     }
                 });
@@ -1221,13 +1214,30 @@ while ($row = mysqli_fetch_assoc($result)) {
 
             function updateSelectedCourtDisplay() {
                 if (selectedCourt) {
-                    document.getElementById('location-id').value = selectedCourt.id;
-                    document.getElementById('selected-court-name').textContent = selectedCourt.name;
-                    document.getElementById('selected-court-address').textContent = selectedCourt.address;
-                    document.getElementById('selected-court-display').style.display = 'block';
-                    document.getElementById('selectCourtButton').style.display = 'none';
+                    const locationIdElement = document.getElementById('location-id');
+                    const courtNameElement = document.getElementById('selected-court-name');
+                    const courtAddressElement = document.getElementById('selected-court-address');
+                    const selectedCourtDisplay = document.getElementById('selected-court-display');
+                    const selectCourtButton = document.getElementById('selectCourtButton');
+
+                    // Ensure the elements exist before accessing their properties
+                    if (locationIdElement && courtNameElement && courtAddressElement && selectedCourtDisplay && selectCourtButton) {
+                        locationIdElement.value = selectedCourt.id;
+                        courtNameElement.textContent = selectedCourt.name;
+                        courtAddressElement.textContent = selectedCourt.address;
+                        selectedCourtDisplay.style.display = 'block';
+                        selectCourtButton.style.display = 'none';
+                    } else {
+                        // Log missing elements
+                        if (!locationIdElement) console.error("Missing element: location-id");
+                        if (!courtNameElement) console.error("Missing element: selected-court-name");
+                        if (!courtAddressElement) console.error("Missing element: selected-court-address");
+                        if (!selectedCourtDisplay) console.error("Missing element: selected-court-display");
+                        if (!selectCourtButton) console.error("Missing element: selectCourtButton");
+                    }
                 }
             }
+
 
             document.getElementById('event-form').addEventListener('submit', function(e) {
                 const locationField = document.getElementById('location-id');
