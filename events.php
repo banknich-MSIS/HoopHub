@@ -1008,35 +1008,33 @@ while ($row = mysqli_fetch_assoc($result)) {
                     .catch(error => console.error("Error fetching users:", error));
             }
 
-            function destroyCreateEventMap() {
-                if (createEventMap) {
-                    createEventMap.remove();
-                    createEventMap = null;
-                }
-            }
-
 
             let createEventMap = null;
 
             function initCreateEventMap() {
                 const mapContainer = document.getElementById('map-event-popup');
 
-                // Fully remove previous map instance
-                destroyCreateEventMap();
+                // Check if map already exists and properly destroy it
+                if (createEventMap !== null) {
+                    console.log('Destroying previous map instance...');
+                    createEventMap.off();
+                    createEventMap.remove();
+                    createEventMap = null;
+                }
 
-                // Ensure container is properly reset
-                mapContainer.innerHTML = ""; // Ensures no leftover map elements
+                // Clear the container to fully reset it
+                mapContainer.innerHTML = "";
                 if (mapContainer._leaflet_id) {
                     delete mapContainer._leaflet_id;
                 }
 
-                // Force a DOM reflow to prevent flickering
+                // Ensure visibility and force reflow
                 mapContainer.style.display = 'block';
                 mapContainer.style.height = '400px';
                 mapContainer.style.width = '100%';
-                void mapContainer.offsetWidth; // Reflow trigger
+                void mapContainer.offsetWidth; // Force reflow
 
-                // Initialize new map
+                // Create the new map instance
                 createEventMap = L.map(mapContainer, {
                     center: [39.1658, -86.5264],
                     zoom: 13,
@@ -1048,7 +1046,7 @@ while ($row = mysqli_fetch_assoc($result)) {
 
                 createEventMap.dragging.enable();
 
-                // Add tile layer
+                // Add primary tile layer
                 const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                     attribution: '&copy; OpenStreetMap contributors',
                     noWrap: true,
@@ -1059,6 +1057,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                     attribution: '&copy; OpenStreetMap, &copy; CartoDB'
                 });
 
+                // Track bounds and marker count
                 const bounds = L.latLngBounds([]);
                 let markersAdded = 0;
 
@@ -1095,11 +1094,12 @@ while ($row = mysqli_fetch_assoc($result)) {
 
                 console.log(`Markers added: ${markersAdded}`);
 
-                // Adjust map bounds and size after initialization
+                // Apply final adjustments after a short delay
                 setTimeout(() => {
                     if (!createEventMap) return;
 
                     createEventMap.invalidateSize(true);
+
                     if (markersAdded > 0 && bounds.isValid()) {
                         createEventMap.fitBounds(bounds, {
                             padding: [50, 50],
@@ -1107,18 +1107,27 @@ while ($row = mysqli_fetch_assoc($result)) {
                         });
                     }
 
+                    // Double-check tile loading
                     setTimeout(() => {
-                        if (createEventMap) {
-                            createEventMap.invalidateSize(true);
-                            if (!document.querySelector('.leaflet-tile-loaded')) {
-                                osmLayer.remove();
-                                cartoLayer.addTo(createEventMap);
-                                console.log('Using backup tiles');
-                            }
+                        if (createEventMap && !document.querySelector('.leaflet-tile-loaded')) {
+                            osmLayer.remove();
+                            cartoLayer.addTo(createEventMap);
+                            console.log('Using backup tiles');
                         }
                     }, 300);
                 }, 100);
             }
+
+            // Prevent double execution when the popup is triggered multiple times
+            document.addEventListener('DOMContentLoaded', () => {
+                document.getElementById('event-popup-button').addEventListener('click', () => {
+                    if (!createEventMap) {
+                        initCreateEventMap();
+                    } else {
+                        console.log('Map already initialized, skipping duplicate setup.');
+                    }
+                });
+            });
 
 
 
