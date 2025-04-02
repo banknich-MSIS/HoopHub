@@ -1031,7 +1031,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                         center: [39.1658, -86.5264],
                         zoom: 13,
                         fadeAnimation: false,
-                        zoomAnimation: false, // Disable animations to prevent flashing
+                        zoomAnimation: false,
                         dragging: true,
                         scrollWheelZoom: true,
                         touchZoom: true
@@ -1044,33 +1044,35 @@ while ($row = mysqli_fetch_assoc($result)) {
                         detectRetina: true
                     }).addTo(createEventMap);
 
-                    // Add markers
+                    // Add markers - Using let instead of const for loop variables
                     const bounds = L.latLngBounds([]);
                     <?php foreach ($courts as $court): ?>
                         <?php if (!empty($court['latitude']) && !empty($court['longitude'])): ?>
-                            const lat = <?= floatval($court['latitude']) ?>;
-                            const lng = <?= floatval($court['longitude']) ?>;
+                                (function() { // IIFE to create new scope for each iteration
+                                    let lat = <?= floatval($court['latitude']) ?>;
+                                    let lng = <?= floatval($court['longitude']) ?>;
 
-                            if (!isNaN(lat) && !isNaN(lng)) {
-                                const marker = L.marker([lat, lng], {
-                                        icon: L.icon({
-                                            iconUrl: "Images/Icons/basketballPingIcon.svg",
-                                            iconSize: [32, 32],
-                                            iconAnchor: [16, 32]
-                                        })
-                                    }).addTo(createEventMap)
-                                    .bindPopup(`<b><?= addslashes($court['name']) ?></b><br><?= addslashes($court['full_address']) ?>`)
-                                    .on('click', function() {
-                                        selectedCourt = {
-                                            id: <?= $court['courtID'] ?>,
-                                            name: '<?= addslashes($court['name']) ?>',
-                                            address: '<?= addslashes($court['full_address']) ?>'
-                                        };
-                                        document.getElementById('location-id').value = selectedCourt.id;
-                                        updateSelectedCourtDisplay();
-                                    });
-                                bounds.extend([lat, lng]);
-                            }
+                                    if (!isNaN(lat) && !isNaN(lng)) {
+                                        const marker = L.marker([lat, lng], {
+                                                icon: L.icon({
+                                                    iconUrl: "Images/Icons/basketballPingIcon.svg",
+                                                    iconSize: [32, 32],
+                                                    iconAnchor: [16, 32]
+                                                })
+                                            }).addTo(createEventMap)
+                                            .bindPopup(`<b><?= addslashes($court['name']) ?></b><br><?= addslashes($court['full_address']) ?>`)
+                                            .on('click', function() {
+                                                selectedCourt = {
+                                                    id: <?= $court['courtID'] ?>,
+                                                    name: '<?= addslashes($court['name']) ?>',
+                                                    address: '<?= addslashes($court['full_address']) ?>'
+                                                };
+                                                document.getElementById('location-id').value = selectedCourt.id;
+                                                updateSelectedCourtDisplay();
+                                            });
+                                        bounds.extend([lat, lng]);
+                                    }
+                                })();
                         <?php endif; ?>
                     <?php endforeach; ?>
 
@@ -1078,19 +1080,18 @@ while ($row = mysqli_fetch_assoc($result)) {
                     if (bounds.isValid() && !bounds.isEmpty()) {
                         createEventMap.fitBounds(bounds, {
                             padding: [50, 50],
-                            animate: false // Disable animation to prevent flashing
+                            animate: false
                         });
                     }
 
                     // Final size check
                     setTimeout(() => {
                         if (createEventMap) {
-                            createEventMap.invalidateSize(false); // Pass false to prevent animation
+                            createEventMap.invalidateSize(false);
                         }
                     }, 100);
                 }, 50);
             }
-
 
 
 
