@@ -1085,11 +1085,8 @@ while ($row = mysqli_fetch_assoc($result)) {
                                                 address: '<?= addslashes($court['full_address']) ?>'
                                             };
 
-                                            // ✅ Fix: Update hidden input field so form knows a court is selected
                                             document.getElementById('location-id').value = selectedCourt.id;
 
-                                            // Enable the confirm button and update display
-                                            document.getElementById('selectCourtButton').disabled = false;
                                             updateSelectedCourtDisplay();
                                         });
 
@@ -1139,7 +1136,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                 openPopupAuth(document.getElementById("event-popup"), null, function() {
                     selectedCourt = null;
                     document.getElementById('location-id').value = '';
-                    document.getElementById('selectCourtButton').disabled = true;
 
                     requestAnimationFrame(() => {
                         const mapContainer = document.getElementById('map-event-popup');
@@ -1161,21 +1157,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                         }, 100);
                     });
                 });
-            });
-
-
-
-            document.getElementById('selectCourtButton').addEventListener('click', function() {
-                if (window.selectedCourt) {
-                    document.getElementById('location-id').value = window.selectedCourt.id;
-                    document.getElementById('selected-court-name').textContent = window.selectedCourt.name;
-                    document.getElementById('selected-court-address').textContent = window.selectedCourt.address;
-                    document.getElementById('selected-court-display').style.display = 'block';
-                    document.getElementById('selectCourtButton').textContent = "Court Selected!";
-                    document.getElementById('selectCourtButton').classList.add('selected');
-                } else {
-                    alert('Please select a court from the map first');
-                }
             });
 
 
