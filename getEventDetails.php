@@ -14,7 +14,7 @@ try {
         throw new Exception("Invalid event ID");
     }
 
-    // Prepare and execute query
+    // Prepare and execute query - IMPORTANT: Using Court's coordinates (c.latitude/c.longitude)
     $query = "
         SELECT 
             e.eventID,
@@ -30,17 +30,21 @@ try {
             e.registrationDeadline,
             e.locationID,
             CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
-            l.latitude, 
-            l.longitude,
+            c.latitude,  -- Using Court's coordinates
+            c.longitude, -- Using Court's coordinates
             c.name AS courtName,
-            c.courtID
+            c.courtID,
+            a.street,
+            a.city,
+            a.state,
+            a.zip
         FROM 
             Event e
         JOIN 
             Location l ON e.locationID = l.locationID
         JOIN 
             Address a ON l.addressID = a.addressID
-        LEFT JOIN
+        JOIN  -- Changed from LEFT JOIN to ensure we only get events with valid courts
             Court c ON a.addressID = c.addressID
         WHERE 
             e.eventID = ?
@@ -60,6 +64,15 @@ try {
     }
 
     $event = $result->fetch_assoc();
+
+    // Validate coordinates
+    if (!is_numeric($event['latitude']) || !is_numeric($event['longitude'])) {
+        throw new Exception("Invalid court coordinates");
+    }
+
+    // Convert to float to ensure proper JSON encoding
+    $event['latitude'] = (float)$event['latitude'];
+    $event['longitude'] = (float)$event['longitude'];
 
     // Ensure maxParticipants is a number (convert NULL to 0)
     $event['maxParticipants'] = $event['maxParticipants'] ?? 0;
