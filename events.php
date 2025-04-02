@@ -598,10 +598,11 @@ while ($row = mysqli_fetch_assoc($result)) {
     SELECT DISTINCT e.eventID, e.eventName, e.eventDate, e.eventTime, 
     e.eventType, e.eventDescription, l.locationID, l.accessType, 
     l.latitude, l.longitude, a.addressID, a.addressType, a.state, 
-    a.zip, a.city, a.street
+    a.zip, a.city, a.street, c.name AS courtName
     FROM Event e
     JOIN Location l ON e.locationID = l.locationID
     JOIN Address a ON l.addressID = a.addressID
+    JOIN Court c ON a.addressID = c.addressID
     WHERE e.eventDate >= CURDATE()
     " . (!empty($eventType) ? " AND e.eventType = '$eventType'" : "") . "
     ORDER BY e.eventDate ASC, e.eventTime ASC
@@ -625,7 +626,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                             <div class="event-details-page">
                                 <p><strong>Date:</strong> <?php echo htmlspecialchars(date("F jS, Y", strtotime($event['eventDate']))); ?></p>
                                 <p><strong>Time:</strong> <?php echo date("g:i A", strtotime($event['eventTime'])); ?></p>
-                                <p><strong>Location:</strong> <?php echo htmlspecialchars($event['street'] . ', ' . $event['city'] . ', ' . $event['state'] . ' ' . $event['zip']); ?></p>
+                                <p><strong>Location:</strong> <?php echo htmlspecialchars($event['courtName']); ?></p>
                                 <p><strong>Description:</strong> <?php echo htmlspecialchars($event['eventDescription']); ?></p>
                                 <button class="details-button" data-event-id="<?php echo $event['eventID']; ?>">
                                     See Details
@@ -1235,9 +1236,19 @@ while ($row = mysqli_fetch_assoc($result)) {
                 // Set smaller size for details map
                 mapContainer.style.height = '250px';
 
-                const map = initMap('eventDetailsMap', [lat, lng], 15);
-                if (!map) return null;
+                const map = L.map(mapContainer, {
+                    center: [lat, lng],
+                    zoom: 17, // Increased zoom level for better precision
+                    dragging: false, // Disable dragging for static view
+                    scrollWheelZoom: false
+                });
 
+                // Add tiles
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '© OpenStreetMap contributors'
+                }).addTo(map);
+
+                // Add precise marker
                 const customIcon = L.icon({
                     iconUrl: "Images/Icons/basketballPingIcon.svg",
                     iconSize: [32, 32],
@@ -1246,14 +1257,16 @@ while ($row = mysqli_fetch_assoc($result)) {
                 });
 
                 L.marker([lat, lng], {
-                        icon: customIcon
-                    })
-                    .addTo(map)
-                    .bindPopup(`<b>${eventName}</b>`);
+                        icon: customIcon,
+                        zIndexOffset: 1000 // Ensure marker is on top
+                    }).addTo(map)
+                    .bindPopup(`<b>${eventName}</b>`)
+                    .openPopup();
 
-                // Force resize after initialization
+                // Force resize
                 setTimeout(() => {
                     map.invalidateSize(true);
+                    map.setView([lat, lng], 17); // Re-center with higher zoom
                 }, 150);
 
                 return map;
@@ -1338,6 +1351,7 @@ while ($row = mysqli_fetch_assoc($result)) {
 
 
             function openEventDetailsPopup(eventData) {
+                // Populate event details
                 document.getElementById("eventDetailsTitle").textContent =
                     `${eventData.eventName || "Event"} - ${eventData.courtName || "Court"}`;
                 document.getElementById("eventDetailsDateTime").textContent =
@@ -1353,23 +1367,30 @@ while ($row = mysqli_fetch_assoc($result)) {
 
                 openPopup(eventDetailsPopup);
 
-                initEventDetailsMap(
-                    parseFloat(eventData.latitude) || 39.1653,
-                    parseFloat(eventData.longitude) || -86.5264,
-                    eventData.eventName
-                );
+                // Handle map initialization
+                const eventLat = parseFloat(eventData.latitude);
+                const eventLng = parseFloat(eventData.longitude);
+
+                if (!isNaN(eventLat) && !isNaN(eventLng)) {
+                    initEventDetailsMap(eventLat, eventLng, eventData.eventName);
+                } else {
+                    console.error("Invalid coordinates for event:", eventData);
+                    // Fallback to default coordinates if invalid
+                    initEventDetailsMap(39.1653, -86.5264, eventData.eventName);
+                }
 
                 fetchEventAttendees(eventData.eventID);
 
+                // Setup RSVP button
                 const rsvpButton = document.getElementById("eventDetailsRsvpButton");
                 if (rsvpButton) {
                     rsvpButton.onclick = function() {
                         rsvpForEvent(eventData.eventID);
                     };
-
                     checkUserRegistration(eventData.eventID, <?php echo $userID ?: 'null'; ?>);
                 }
 
+                // Setup delete button (only for creator)
                 const deleteButton = document.getElementById("eventDetailsDeleteButton");
                 if (deleteButton) {
                     const isCreator = <?php echo $userID ?: 'null'; ?> === eventData.createdByUserID;
@@ -1475,17 +1496,20 @@ while ($row = mysqli_fetch_assoc($result)) {
             function fetchEventDetails(eventID) {
                 fetch(`getEventDetails.php?eventID=${eventID}`)
                     .then(response => {
-                        if (!response.ok) {
-                            throw new Error(`HTTP error! status: ${response.status}`);
-                        }
+                        if (!response.ok) throw new Error('Network error');
                         return response.json();
                     })
                     .then(data => {
-                        if (!data || !data.success) {
-                            throw new Error(data?.message || "Invalid response from server");
-                        }
-                        openEventDetailsPopup(data.event);
+                        if (!data?.success) throw new Error('Invalid data');
 
+                        // Debug: log coordinates
+                        console.log('Event coordinates:', {
+                            lat: data.event.latitude,
+                            lng: data.event.longitude,
+                            court: data.event.courtName
+                        });
+
+                        openEventDetailsPopup(data.event);
                         const rsvpButton = document.getElementById("eventDetailsRsvpButton");
                         if (rsvpButton) {
                             const userID = <?php echo $userID ?: 'null'; ?>;
@@ -1503,7 +1527,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                     })
                     .catch(error => {
                         console.error("Error fetching event details:", error);
-                        alert("Failed to load event details. Please try again.");
+                        alert("Error loading event details");
                     });
             }
 
