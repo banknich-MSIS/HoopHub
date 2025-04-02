@@ -1338,7 +1338,8 @@ while ($row = mysqli_fetch_assoc($result)) {
 
 
             function openEventDetailsPopup(eventData) {
-                document.getElementById("eventDetailsTitle").textContent = eventData.eventName || "Event";
+                document.getElementById("eventDetailsTitle").textContent =
+                    `${eventData.eventName || "Event"} - ${eventData.courtName || "Court"}`;
                 document.getElementById("eventDetailsDateTime").textContent =
                     formatEventDateTime(eventData.eventDate, eventData.eventTime);
                 document.getElementById("eventDetailsLocation").textContent =
