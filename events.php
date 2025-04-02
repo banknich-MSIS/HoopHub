@@ -991,59 +991,49 @@ while ($row = mysqli_fetch_assoc($result)) {
                     .catch(error => console.error("Error fetching users:", error));
             }
 
+            // Global variable to track the create event map
             let createEventMap = null;
+            let selectedCourt = null;
 
             function initCreateEventMap() {
                 const mapContainer = document.getElementById('map-event-popup');
 
-                // Fully remove previous map instance if it exists
+                // Clear any existing map
                 if (createEventMap) {
                     createEventMap.remove();
                     createEventMap = null;
                 }
 
-                // Completely reset map container
-                if (mapContainer._leaflet_id) {
-                    delete mapContainer._leaflet_id;
-                }
-
-                // Ensure the container is visible and properly sized
+                // Reset the container completely
+                mapContainer.innerHTML = '';
                 mapContainer.style.display = 'block';
                 mapContainer.style.visibility = 'visible';
                 mapContainer.style.height = '400px';
                 mapContainer.style.width = '100%';
 
-                // Force a DOM reflow before initializing the map
+                // Force a DOM reflow
                 void mapContainer.offsetWidth;
 
-                // Initialize Leaflet map
+                // Initialize new map
                 createEventMap = L.map(mapContainer, {
                     center: [39.1658, -86.5264],
                     zoom: 13,
                     fadeAnimation: false,
                     zoomAnimation: true,
-                    dragging: true, // Enable dragging
+                    dragging: true,
                     scrollWheelZoom: true,
                     touchZoom: true,
                 });
 
-                // Explicitly enable dragging (fix for drag issue)
-                createEventMap.dragging.enable();
-
-                // Add error-resistant tile layer
-                const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                // Add tile layer
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                     attribution: '&copy; OpenStreetMap contributors',
                     noWrap: true,
                     detectRetina: true
                 }).addTo(createEventMap);
 
-                const cartoLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-                    attribution: '&copy; OpenStreetMap, &copy; CartoDB'
-                });
-
-                // Add markers dynamically from PHP
+                // Add markers from PHP data
                 const bounds = L.latLngBounds([]);
-                let markersAdded = 0;
 
                 <?php foreach ($courts as $court): ?>
                     <?php if (!empty($court['latitude']) && !empty($court['longitude'])): ?>
@@ -1068,81 +1058,56 @@ while ($row = mysqli_fetch_assoc($result)) {
                                                 name: '<?= addslashes($court['name']) ?>',
                                                 address: '<?= addslashes($court['full_address']) ?>'
                                             };
-
                                             document.getElementById('location-id').value = selectedCourt.id;
-
                                             updateSelectedCourtDisplay();
                                         });
 
                                     bounds.extend([lat, lng]);
-                                    markersAdded++;
                                 }
                             })();
                     <?php endif; ?>
                 <?php endforeach; ?>
 
-                console.log(`Markers added: ${markersAdded}`);
+                // Fit bounds if we have valid markers
+                if (bounds.isValid() && !bounds.isEmpty()) {
+                    createEventMap.fitBounds(bounds, {
+                        padding: [50, 50],
+                        animate: false
+                    });
+                }
 
-                // Final map adjustments
+                // Invalidate size after a short delay to ensure proper rendering
                 setTimeout(() => {
-                    if (!createEventMap) return;
-
-                    // First size validation
-                    createEventMap.invalidateSize(true);
-
-                    // Fit bounds if we have markers
-                    if (markersAdded > 0 && bounds.isValid()) {
-                        createEventMap.fitBounds(bounds, {
-                            padding: [50, 50],
-                            animate: false
-                        });
+                    if (createEventMap) {
+                        createEventMap.invalidateSize(true);
                     }
-
-                    // Final check after 500ms
-                    setTimeout(() => {
-                        if (createEventMap) {
-                            createEventMap.invalidateSize(true);
-                            // Switch to backup tiles if needed
-                            if (!document.querySelector('.leaflet-tile-loaded')) {
-                                osmLayer.remove();
-                                cartoLayer.addTo(createEventMap);
-                                console.log('Using backup tiles');
-                            }
-                        }
-                    }, 500);
                 }, 100);
             }
 
-
-
-
+            // Update the event popup opening code
             document.getElementById('addEventButton').addEventListener('click', function() {
-                openPopupAuth(document.getElementById("event-popup"), null, function() {
+                requireLogin(function() {
                     selectedCourt = null;
                     document.getElementById('location-id').value = '';
+                    document.getElementById('selected-court-display').style.display = 'none';
 
-                    requestAnimationFrame(() => {
-                        const mapContainer = document.getElementById('map-event-popup');
-                        mapContainer.style.display = 'block';
-                        mapContainer.style.visibility = 'visible';
-                        mapContainer.style.height = '400px';
+                    openPopup(document.getElementById("event-popup"));
 
-                        // Force reflow before initializing the map
-                        void mapContainer.offsetWidth;
-
-                        setTimeout(() => {
-                            initCreateEventMap();
-
-                            setTimeout(() => {
-                                if (createEventMap) {
-                                    createEventMap.invalidateSize(true);
-                                }
-                            }, 300);
-                        }, 100);
-                    });
+                    // Initialize map after popup is fully visible
+                    setTimeout(() => {
+                        initCreateEventMap();
+                    }, 50);
                 });
             });
 
+            // Clean up when popup closes
+            document.querySelector('#event-popup .close').addEventListener('click', function() {
+                if (createEventMap) {
+                    createEventMap.remove();
+                    createEventMap = null;
+                }
+                closePopup(document.getElementById("event-popup"));
+            });
 
             function handleSearch() {
                 const searchTerm = document.getElementById('searchInput').value.toLowerCase();
