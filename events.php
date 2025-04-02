@@ -404,7 +404,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                             <p id="selected-court-name" style="font-weight: bold;"></p>
                             <p id="selected-court-address"></p>
                         </div>
-                        <button id="confirm-court-btn" class="confirm-button" disabled>Select This Court</button>
+                        <button id="selectCourtButton" class="confirm-button" disabled>Select This Court</button>
                     </div>
                 </div>
             </div>
