@@ -1008,45 +1008,46 @@ while ($row = mysqli_fetch_assoc($result)) {
                     .catch(error => console.error("Error fetching users:", error));
             }
 
-
             let createEventMap = null;
 
             function initCreateEventMap() {
                 const mapContainer = document.getElementById('map-event-popup');
 
-                // Check if map already exists and properly destroy it
-                if (createEventMap !== null) {
-                    console.log('Destroying previous map instance...');
-                    createEventMap.off();
+                // Fully remove previous map instance if it exists
+                if (createEventMap) {
                     createEventMap.remove();
                     createEventMap = null;
                 }
 
-                // Clear the container to fully reset it
-                mapContainer.innerHTML = "";
+                // Completely reset map container
                 if (mapContainer._leaflet_id) {
                     delete mapContainer._leaflet_id;
                 }
 
-                // Ensure visibility and force reflow
+                // Ensure the container is visible and properly sized
                 mapContainer.style.display = 'block';
+                mapContainer.style.visibility = 'visible';
                 mapContainer.style.height = '400px';
                 mapContainer.style.width = '100%';
-                void mapContainer.offsetWidth; // Force reflow
 
-                // Create the new map instance
+                // Force a DOM reflow before initializing the map
+                void mapContainer.offsetWidth;
+
+                // Initialize Leaflet map
                 createEventMap = L.map(mapContainer, {
                     center: [39.1658, -86.5264],
                     zoom: 13,
+                    fadeAnimation: false,
                     zoomAnimation: true,
-                    dragging: true,
+                    dragging: true, // Enable dragging
                     scrollWheelZoom: true,
-                    touchZoom: true
+                    touchZoom: true,
                 });
 
+                // Explicitly enable dragging (fix for drag issue)
                 createEventMap.dragging.enable();
 
-                // Add primary tile layer
+                // Add error-resistant tile layer
                 const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                     attribution: '&copy; OpenStreetMap contributors',
                     noWrap: true,
@@ -1057,7 +1058,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                     attribution: '&copy; OpenStreetMap, &copy; CartoDB'
                 });
 
-                // Track bounds and marker count
+                // Add markers dynamically from PHP
                 const bounds = L.latLngBounds([]);
                 let markersAdded = 0;
 
@@ -1066,6 +1067,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                             (function() {
                                 const lat = <?= floatval($court['latitude']) ?>;
                                 const lng = <?= floatval($court['longitude']) ?>;
+
                                 if (!isNaN(lat) && !isNaN(lng)) {
                                     const marker = L.marker([lat, lng], {
                                             icon: L.icon({
@@ -1081,7 +1083,9 @@ while ($row = mysqli_fetch_assoc($result)) {
                                                 name: '<?= addslashes($court['name']) ?>',
                                                 address: '<?= addslashes($court['full_address']) ?>'
                                             };
+
                                             document.getElementById('location-id').value = selectedCourt.id;
+
                                             updateSelectedCourtDisplay();
                                         });
 
@@ -1094,12 +1098,14 @@ while ($row = mysqli_fetch_assoc($result)) {
 
                 console.log(`Markers added: ${markersAdded}`);
 
-                // Apply final adjustments after a short delay
+                // Final map adjustments
                 setTimeout(() => {
                     if (!createEventMap) return;
 
+                    // First size validation
                     createEventMap.invalidateSize(true);
 
+                    // Fit bounds if we have markers
                     if (markersAdded > 0 && bounds.isValid()) {
                         createEventMap.fitBounds(bounds, {
                             padding: [50, 50],
@@ -1107,28 +1113,20 @@ while ($row = mysqli_fetch_assoc($result)) {
                         });
                     }
 
-                    // Double-check tile loading
+                    // Final check after 500ms
                     setTimeout(() => {
-                        if (createEventMap && !document.querySelector('.leaflet-tile-loaded')) {
-                            osmLayer.remove();
-                            cartoLayer.addTo(createEventMap);
-                            console.log('Using backup tiles');
+                        if (createEventMap) {
+                            createEventMap.invalidateSize(true);
+                            // Switch to backup tiles if needed
+                            if (!document.querySelector('.leaflet-tile-loaded')) {
+                                osmLayer.remove();
+                                cartoLayer.addTo(createEventMap);
+                                console.log('Using backup tiles');
+                            }
                         }
-                    }, 300);
+                    }, 500);
                 }, 100);
             }
-
-            // Prevent double execution when the popup is triggered multiple times
-            document.addEventListener('DOMContentLoaded', () => {
-                document.getElementById('event-popup-button').addEventListener('click', () => {
-                    if (!createEventMap) {
-                        initCreateEventMap();
-                    } else {
-                        console.log('Map already initialized, skipping duplicate setup.');
-                    }
-                });
-            });
-
 
 
 
