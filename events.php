@@ -717,16 +717,17 @@ while ($row = mysqli_fetch_assoc($result)) {
             const navLinks = document.querySelector("#nav-links");
             const overlay = document.querySelector(".overlay");
             const body = document.body;
+            const header = document.querySelector("header"); // Add this line
 
-            if (hamburger && navLinks && overlay) {
-                hamburger.addEventListener("click", (event) => {
+            if (hamburger && navLinks && overlay && header) {
+                hamburger.addEventListener("click", function(event) {
                     event.stopPropagation();
                     navLinks.classList.toggle("active");
                     overlay.style.display = navLinks.classList.contains("active") ? "block" : "none";
                     body.classList.toggle("nav-open");
                 });
 
-                overlay.addEventListener("click", () => {
+                overlay.addEventListener("click", function() {
                     navLinks.classList.remove("active");
                     overlay.style.display = "none";
                     body.classList.remove("nav-open");
@@ -1028,119 +1029,131 @@ while ($row = mysqli_fetch_assoc($result)) {
                     .catch(error => console.error("Error fetching users:", error));
             }
 
-            let createEventMap = null;
+            let createEventMap = null; // Global reference
 
             function initCreateEventMap() {
                 const mapContainer = document.getElementById('map-event-popup');
 
-                // Completely destroy any existing map
-                if (window.createEventMap) {
-                    window.createEventMap.remove();
-                    window.createEventMap = null;
+                // Completely destroy previous map instance
+                if (createEventMap) {
+                    createEventMap.off();
+                    createEventMap.remove();
+                    createEventMap = null;
                 }
 
-                // Reset container state
+                // Reset container completely
                 mapContainer.innerHTML = '';
                 mapContainer.style.height = '400px';
                 mapContainer.style.width = '100%';
 
-                // Ensure container is visible and properly sized
+                // Ensure container is ready
                 mapContainer.style.display = 'block';
                 mapContainer.style.visibility = 'visible';
 
-                // Small delay to ensure DOM updates
-                setTimeout(() => {
-                    // Initialize new map with error handling
-                    try {
-                        window.createEventMap = L.map(mapContainer, {
-                            center: [39.1658, -86.5264],
-                            zoom: 13,
-                            fadeAnimation: false,
-                            zoomAnimation: false,
-                            dragging: true,
-                            scrollWheelZoom: true,
-                            touchZoom: true
-                        });
+                // Force reflow
+                void mapContainer.offsetWidth;
 
-                        // Add tile layer with fallback
-                        const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                            attribution: '&copy; OpenStreetMap contributors',
-                            noWrap: true,
-                            detectRetina: true
-                        }).addTo(window.createEventMap);
+                // Initialize new map with error handling
+                try {
+                    createEventMap = L.map(mapContainer, {
+                        center: [39.1658, -86.5264],
+                        zoom: 13,
+                        fadeAnimation: false,
+                        zoomAnimation: false,
+                        dragging: true,
+                        scrollWheelZoom: false, // Temporarily disable during init
+                        touchZoom: true
+                    });
 
-                        // Add markers
-                        const bounds = L.latLngBounds([]);
-                        let markersAdded = 0;
+                    // Add base layer
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '&copy; OpenStreetMap contributors'
+                    }).addTo(createEventMap);
 
-                        <?php foreach ($courts as $court): ?>
-                            <?php if (!empty($court['latitude']) && !empty($court['longitude'])): ?>
-                                    (function() {
-                                        const courtLat = <?= floatval($court['latitude']) ?>;
-                                        const courtLng = <?= floatval($court['longitude']) ?>;
+                    // Add markers with proper scoping
+                    const bounds = L.latLngBounds([]);
+                    <?php foreach ($courts as $court): ?>
+                        <?php if (!empty($court['latitude']) && !empty($court['longitude'])): ?> {
+                                const courtLat = <?= floatval($court['latitude']) ?>;
+                                const courtLng = <?= floatval($court['longitude']) ?>;
 
-                                        if (!isNaN(courtLat) && !isNaN(courtLng)) {
-                                            const marker = L.marker([courtLat, courtLng], {
-                                                    icon: L.icon({
-                                                        iconUrl: "Images/Icons/basketballPingIcon.svg",
-                                                        iconSize: [32, 32],
-                                                        iconAnchor: [16, 32]
-                                                    })
-                                                }).addTo(window.createEventMap)
-                                                .bindPopup(`<b><?= addslashes($court['name']) ?></b><br><?= addslashes($court['full_address']) ?>`)
-                                                .on('click', function() {
-                                                    window.selectedCourt = {
-                                                        id: <?= $court['courtID'] ?>,
-                                                        name: '<?= addslashes($court['name']) ?>',
-                                                        address: '<?= addslashes($court['full_address']) ?>'
-                                                    };
-                                                    document.getElementById('location-id').value = window.selectedCourt.id;
-                                                    updateSelectedCourtDisplay();
-                                                });
-                                            bounds.extend([courtLat, courtLng]);
-                                            markersAdded++;
-                                        }
-                                    })();
-                            <?php endif; ?>
-                        <?php endforeach; ?>
-
-                        // Final adjustments
-                        setTimeout(() => {
-                            if (window.createEventMap) {
-                                // Fit bounds if we have markers
-                                if (markersAdded > 0 && bounds.isValid()) {
-                                    window.createEventMap.fitBounds(bounds, {
-                                        padding: [50, 50],
-                                        animate: false
-                                    });
+                                if (!isNaN(courtLat) && !isNaN(courtLng)) {
+                                    const marker = L.marker([courtLat, courtLng], {
+                                            icon: L.icon({
+                                                iconUrl: "Images/Icons/basketballPingIcon.svg",
+                                                iconSize: [32, 32],
+                                                iconAnchor: [16, 32]
+                                            })
+                                        }).addTo(createEventMap)
+                                        .bindPopup(`<b><?= addslashes($court['name']) ?></b><br><?= addslashes($court['full_address']) ?>`)
+                                        .on('click', function() {
+                                            selectedCourt = {
+                                                id: <?= $court['courtID'] ?>,
+                                                name: '<?= addslashes($court['name']) ?>',
+                                                address: '<?= addslashes($court['full_address']) ?>'
+                                            };
+                                            document.getElementById('location-id').value = selectedCourt.id;
+                                            updateSelectedCourtDisplay();
+                                        });
+                                    bounds.extend([courtLat, courtLng]);
                                 }
-
-                                // Force redraw
-                                window.createEventMap.invalidateSize(false);
                             }
-                        }, 100);
-                    } catch (e) {
-                        console.error("Map initialization failed:", e);
+                        <?php endif; ?>
+                    <?php endforeach; ?>
+
+                    // Final adjustments
+                    setTimeout(() => {
+                        if (createEventMap) {
+                            // Enable scroll zoom after initialization
+                            createEventMap.scrollWheelZoom.enable();
+
+                            // Fit bounds if we have valid markers
+                            if (!bounds.isEmpty()) {
+                                createEventMap.fitBounds(bounds, {
+                                    padding: [50, 50],
+                                    animate: false
+                                });
+                            }
+
+                            // Force redraw
+                            createEventMap.invalidateSize({
+                                pan: false
+                            });
+                        }
+                    }, 100);
+                } catch (e) {
+                    console.error("Map initialization error:", e);
+                    // Fallback initialization
+                    if (mapContainer) {
+                        mapContainer.innerHTML = '<div class="map-error">Map failed to load. Please refresh.</div>';
                     }
-                }, 50);
+                }
             }
 
 
 
             document.getElementById('addEventButton').addEventListener('click', function() {
                 requireLogin(function() {
-                    openPopup(document.getElementById("event-popup"));
+                    // Close any existing popups
+                    document.querySelectorAll('.popup').forEach(popup => {
+                        popup.style.display = 'none';
+                    });
 
-                    // Reset selected court
-                    window.selectedCourt = null;
+                    // Reset state
+                    selectedCourt = null;
                     document.getElementById('location-id').value = '';
                     document.getElementById('selected-court-display').style.display = 'none';
 
-                    // Initialize map after popup is fully visible
+                    // Open popup
+                    const eventPopup = document.getElementById("event-popup");
+                    eventPopup.style.display = "block";
+                    document.getElementById('popupOverlay').style.display = "block";
+
+                    // Initialize map after ensuring popup is visible
                     setTimeout(() => {
                         initCreateEventMap();
-                        setupSearch(); // Make sure search is initialized
-                    }, 100);
+                        setupSearch();
+                    }, 150);
                 });
             });
 
