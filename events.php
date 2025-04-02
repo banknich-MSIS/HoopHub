@@ -712,6 +712,26 @@ while ($row = mysqli_fetch_assoc($result)) {
             const rsvpButton = document.getElementById("eventDetailsRsvpButton");
             const deleteButton = document.getElementById("eventDetailsDeleteButton");
             const createEvent = document.getElementById("event-popup");
+            // Hamburger menu elements
+            const hamburger = document.querySelector(".hamburger");
+            const navLinks = document.querySelector("#nav-links");
+            const overlay = document.querySelector(".overlay");
+            const body = document.body;
+
+            if (hamburger && navLinks && overlay) {
+                hamburger.addEventListener("click", (event) => {
+                    event.stopPropagation();
+                    navLinks.classList.toggle("active");
+                    overlay.style.display = navLinks.classList.contains("active") ? "block" : "none";
+                    body.classList.toggle("nav-open");
+                });
+
+                overlay.addEventListener("click", () => {
+                    navLinks.classList.remove("active");
+                    overlay.style.display = "none";
+                    body.classList.remove("nav-open");
+                });
+            }
 
             let searchTimeout;
             let openPopups = [];
@@ -1013,83 +1033,95 @@ while ($row = mysqli_fetch_assoc($result)) {
             function initCreateEventMap() {
                 const mapContainer = document.getElementById('map-event-popup');
 
-                // Clear any existing map completely
-                if (createEventMap) {
-                    createEventMap.remove();
-                    createEventMap = null;
+                // Completely destroy any existing map
+                if (window.createEventMap) {
+                    window.createEventMap.remove();
+                    window.createEventMap = null;
                 }
 
-                // Reset the container completely
+                // Reset container state
                 mapContainer.innerHTML = '';
                 mapContainer.style.height = '400px';
                 mapContainer.style.width = '100%';
 
+                // Ensure container is visible and properly sized
+                mapContainer.style.display = 'block';
+                mapContainer.style.visibility = 'visible';
+
                 // Small delay to ensure DOM updates
                 setTimeout(() => {
-                    // Initialize new map
-                    createEventMap = L.map(mapContainer, {
-                        center: [39.1658, -86.5264],
-                        zoom: 13,
-                        fadeAnimation: false,
-                        zoomAnimation: false,
-                        dragging: true,
-                        scrollWheelZoom: true,
-                        touchZoom: true
-                    });
-
-                    // Add tile layer
-                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                        attribution: '&copy; OpenStreetMap contributors',
-                        noWrap: true,
-                        detectRetina: true
-                    }).addTo(createEventMap);
-
-                    // Add markers - Using let instead of const for loop variables
-                    const bounds = L.latLngBounds([]);
-                    <?php foreach ($courts as $court): ?>
-                        <?php if (!empty($court['latitude']) && !empty($court['longitude'])): ?>
-                                (function() { // IIFE to create new scope for each iteration
-                                    let lat = <?= floatval($court['latitude']) ?>;
-                                    let lng = <?= floatval($court['longitude']) ?>;
-
-                                    if (!isNaN(lat) && !isNaN(lng)) {
-                                        const marker = L.marker([lat, lng], {
-                                                icon: L.icon({
-                                                    iconUrl: "Images/Icons/basketballPingIcon.svg",
-                                                    iconSize: [32, 32],
-                                                    iconAnchor: [16, 32]
-                                                })
-                                            }).addTo(createEventMap)
-                                            .bindPopup(`<b><?= addslashes($court['name']) ?></b><br><?= addslashes($court['full_address']) ?>`)
-                                            .on('click', function() {
-                                                selectedCourt = {
-                                                    id: <?= $court['courtID'] ?>,
-                                                    name: '<?= addslashes($court['name']) ?>',
-                                                    address: '<?= addslashes($court['full_address']) ?>'
-                                                };
-                                                document.getElementById('location-id').value = selectedCourt.id;
-                                                updateSelectedCourtDisplay();
-                                            });
-                                        bounds.extend([lat, lng]);
-                                    }
-                                })();
-                        <?php endif; ?>
-                    <?php endforeach; ?>
-
-                    // Fit bounds if we have valid markers
-                    if (bounds.isValid() && !bounds.isEmpty()) {
-                        createEventMap.fitBounds(bounds, {
-                            padding: [50, 50],
-                            animate: false
+                    // Initialize new map with error handling
+                    try {
+                        window.createEventMap = L.map(mapContainer, {
+                            center: [39.1658, -86.5264],
+                            zoom: 13,
+                            fadeAnimation: false,
+                            zoomAnimation: false,
+                            dragging: true,
+                            scrollWheelZoom: true,
+                            touchZoom: true
                         });
-                    }
 
-                    // Final size check
-                    setTimeout(() => {
-                        if (createEventMap) {
-                            createEventMap.invalidateSize(false);
-                        }
-                    }, 100);
+                        // Add tile layer with fallback
+                        const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; OpenStreetMap contributors',
+                            noWrap: true,
+                            detectRetina: true
+                        }).addTo(window.createEventMap);
+
+                        // Add markers
+                        const bounds = L.latLngBounds([]);
+                        let markersAdded = 0;
+
+                        <?php foreach ($courts as $court): ?>
+                            <?php if (!empty($court['latitude']) && !empty($court['longitude'])): ?>
+                                    (function() {
+                                        const courtLat = <?= floatval($court['latitude']) ?>;
+                                        const courtLng = <?= floatval($court['longitude']) ?>;
+
+                                        if (!isNaN(courtLat) && !isNaN(courtLng)) {
+                                            const marker = L.marker([courtLat, courtLng], {
+                                                    icon: L.icon({
+                                                        iconUrl: "Images/Icons/basketballPingIcon.svg",
+                                                        iconSize: [32, 32],
+                                                        iconAnchor: [16, 32]
+                                                    })
+                                                }).addTo(window.createEventMap)
+                                                .bindPopup(`<b><?= addslashes($court['name']) ?></b><br><?= addslashes($court['full_address']) ?>`)
+                                                .on('click', function() {
+                                                    window.selectedCourt = {
+                                                        id: <?= $court['courtID'] ?>,
+                                                        name: '<?= addslashes($court['name']) ?>',
+                                                        address: '<?= addslashes($court['full_address']) ?>'
+                                                    };
+                                                    document.getElementById('location-id').value = window.selectedCourt.id;
+                                                    updateSelectedCourtDisplay();
+                                                });
+                                            bounds.extend([courtLat, courtLng]);
+                                            markersAdded++;
+                                        }
+                                    })();
+                            <?php endif; ?>
+                        <?php endforeach; ?>
+
+                        // Final adjustments
+                        setTimeout(() => {
+                            if (window.createEventMap) {
+                                // Fit bounds if we have markers
+                                if (markersAdded > 0 && bounds.isValid()) {
+                                    window.createEventMap.fitBounds(bounds, {
+                                        padding: [50, 50],
+                                        animate: false
+                                    });
+                                }
+
+                                // Force redraw
+                                window.createEventMap.invalidateSize(false);
+                            }
+                        }, 100);
+                    } catch (e) {
+                        console.error("Map initialization failed:", e);
+                    }
                 }, 50);
             }
 
@@ -1098,11 +1130,19 @@ while ($row = mysqli_fetch_assoc($result)) {
             document.getElementById('addEventButton').addEventListener('click', function() {
                 requireLogin(function() {
                     openPopup(document.getElementById("event-popup"));
-                    // Small delay to ensure popup is fully rendered
-                    setTimeout(initCreateEventMap, 100);
+
+                    // Reset selected court
+                    window.selectedCourt = null;
+                    document.getElementById('location-id').value = '';
+                    document.getElementById('selected-court-display').style.display = 'none';
+
+                    // Initialize map after popup is fully visible
+                    setTimeout(() => {
+                        initCreateEventMap();
+                        setupSearch(); // Make sure search is initialized
+                    }, 100);
                 });
             });
-
 
             function handleSearch() {
                 const searchTerm = document.getElementById('searchInput').value.toLowerCase();
