@@ -1233,8 +1233,12 @@ while ($row = mysqli_fetch_assoc($result)) {
 
             function initEventDetailsMap(lat, lng, eventName) {
                 const mapContainer = document.getElementById('eventDetailsMap');
-                mapContainer.style.height = '250px';
 
+                // Set fixed size
+                mapContainer.style.height = '250px';
+                mapContainer.style.width = '100%';
+
+                // Initialize map
                 const map = L.map(mapContainer, {
                     center: [lat, lng],
                     zoom: 17,
@@ -1242,25 +1246,30 @@ while ($row = mysqli_fetch_assoc($result)) {
                     scrollWheelZoom: false
                 });
 
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+                // Add tile layer
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '© OpenStreetMap contributors'
+                }).addTo(map);
 
+                // Add simple marker (no popup as requested)
                 const customIcon = L.icon({
                     iconUrl: "Images/Icons/basketballPingIcon.svg",
                     iconSize: [32, 32],
                     iconAnchor: [16, 32]
                 });
 
-                // Add custom popup class here
                 L.marker([lat, lng], {
-                        icon: customIcon
-                    })
-                    .addTo(map)
-                    .bindPopup(`<b>${eventName}</b>`, {
-                        className: "custom-popup" // This is the critical line
-                    })
-                    .openPopup();
+                    icon: customIcon
+                }).addTo(map);
 
-                setTimeout(() => map.invalidateSize(true), 150);
+                // Force resize
+                setTimeout(() => {
+                    map.invalidateSize(true);
+                    map.setView([lat, lng], 17);
+                }, 150);
+
+                // Store reference
+                mapContainer._map = map;
                 return map;
             }
 
@@ -1343,15 +1352,15 @@ while ($row = mysqli_fetch_assoc($result)) {
 
 
             function openEventDetailsPopup(eventData) {
+                // Clear previous map completely
+                const mapContainer = document.getElementById('eventDetailsMap');
+                if (mapContainer._map) {
+                    mapContainer._map.remove();
+                    mapContainer._map = null;
+                }
+                mapContainer.innerHTML = ''; // Full reset
 
-                console.log("Opening event:", {
-                    id: eventData.eventID,
-                    name: eventData.eventName,
-                    lat: eventData.latitude,
-                    lng: eventData.longitude
-                });
-
-                // Populate event details
+                // Set popup content
                 document.getElementById("eventDetailsTitle").textContent =
                     `${eventData.eventName || "Event"} - ${eventData.courtName || "Court"}`;
                 document.getElementById("eventDetailsDateTime").textContent =
@@ -1360,50 +1369,53 @@ while ($row = mysqli_fetch_assoc($result)) {
                     eventData.fullAddress || `${eventData.street}, ${eventData.city}, ${eventData.state} ${eventData.zip}`;
                 document.getElementById("eventDetailsDescription").textContent =
                     eventData.eventDescription || "No description provided";
-                document.getElementById("eventDetailsType").textContent = eventData.eventType || "N/A";
-                document.getElementById("eventDetailsStatus").textContent = eventData.status || "Upcoming";
-                document.getElementById("eventDetailsDeadline").textContent =
-                    eventData.registrationDeadline ? new Date(eventData.registrationDeadline).toLocaleString() : "N/A";
 
+                // Initialize map if coordinates are valid
+                const lat = parseFloat(eventData.latitude);
+                const lng = parseFloat(eventData.longitude);
+
+                if (!isNaN(lat) && !isNaN(lng)) {
+                    initEventDetailsMap(lat, lng, eventData.eventName);
+                } else {
+                    console.error("Invalid coordinates for event:", eventData);
+                    document.getElementById("eventDetailsLocation").textContent += " (Exact location not available)";
+                }
+
+                // Open the popup
                 openPopup(eventDetailsPopup);
 
-                const mapContainer = document.getElementById('eventDetailsMap');
-                if (mapContainer._map) {
-                    mapContainer._map.remove();
-                }
-
-                // Parse coordinates carefully
-                const eventLat = parseFloat(eventData.latitude);
-                const eventLng = parseFloat(eventData.longitude);
-
-                if (isNaN(eventLat) || isNaN(eventLng)) {
-                    console.error("Invalid coordinates:", eventData.latitude, eventData.longitude);
-                    // Show error but still open popup
-                    document.getElementById("eventDetailsLocation").textContent += " (Location data missing)";
-                } else {
-                    initEventDetailsMap(eventLat, eventLng, eventData.eventName);
-                }
-
-
+                // Load attendees
                 fetchEventAttendees(eventData.eventID);
+            }
 
-                // Setup RSVP button
+            function setupEventDetailsButtons(eventData, eventID) {
+                // RSVP Button
                 const rsvpButton = document.getElementById("eventDetailsRsvpButton");
                 if (rsvpButton) {
-                    rsvpButton.onclick = function() {
-                        rsvpForEvent(eventData.eventID);
-                    };
-                    checkUserRegistration(eventData.eventID, <?php echo $userID ?: 'null'; ?>);
+                    const userID = <?php echo $userID ?: 'null'; ?>;
+                    if (!userID) {
+                        rsvpButton.textContent = "Login to RSVP";
+                        rsvpButton.onclick = function() {
+                            openPopupAuth(document.getElementById("loginPopup"), function() {
+                                rsvpForEvent(eventID);
+                            });
+                        };
+                    } else {
+                        rsvpButton.onclick = function() {
+                            rsvpForEvent(eventID);
+                        };
+                        checkUserRegistration(eventID, userID);
+                    }
                 }
 
-                // Setup delete button (only for creator)
+                // Delete Button (only for creator)
                 const deleteButton = document.getElementById("eventDetailsDeleteButton");
                 if (deleteButton) {
                     const isCreator = <?php echo $userID ?: 'null'; ?> === eventData.createdByUserID;
                     deleteButton.style.display = isCreator ? "block" : "none";
                     deleteButton.onclick = function() {
                         if (confirm("Are you sure you want to delete this event?")) {
-                            deleteEvent(eventData.eventID);
+                            deleteEvent(eventID);
                         }
                     };
                 }
