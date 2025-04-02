@@ -16,39 +16,18 @@ try {
 
     // Prepare and execute query - IMPORTANT: Using Court's coordinates (c.latitude/c.longitude)
     $query = "
-        SELECT 
-            e.eventID,
-            e.eventName,
-            e.eventDate,
-            e.eventTime,
-            e.eventType,
-            e.eventDescription,
-            e.createdByUserID,
-            e.maxParticipants,
-            e.status,
-            e.isPublic,
-            e.registrationDeadline,
-            e.locationID,
-            CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
-            c.latitude,  -- Using Court's coordinates
-            c.longitude, -- Using Court's coordinates
-            c.name AS courtName,
-            c.courtID,
-            a.street,
-            a.city,
-            a.state,
-            a.zip
-        FROM 
-            Event e
-        JOIN 
-            Location l ON e.locationID = l.locationID
-        JOIN 
-            Address a ON l.addressID = a.addressID
-        JOIN  -- Changed from LEFT JOIN to ensure we only get events with valid courts
-            Court c ON a.addressID = c.addressID
-        WHERE 
-            e.eventID = ?
-    ";
+    SELECT 
+        e.*,
+        c.latitude,
+        c.longitude, 
+        c.name AS courtName,
+        CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress
+    FROM Event e
+    JOIN Location l ON e.locationID = l.locationID
+    JOIN Court c ON l.addressID = c.addressID  
+    JOIN Address a ON c.addressID = a.addressID
+    WHERE e.eventID = ?
+";
 
     $stmt = $con->prepare($query);
     if (!$stmt) {
