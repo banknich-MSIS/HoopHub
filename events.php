@@ -1199,22 +1199,19 @@ while ($row = mysqli_fetch_assoc($result)) {
                     const courtNameElement = document.getElementById('selected-court-name');
                     const courtAddressElement = document.getElementById('selected-court-address');
                     const selectedCourtDisplay = document.getElementById('selected-court-display');
-                    const selectCourtButton = document.getElementById('selectCourtButton');
 
                     // Ensure the elements exist before accessing their properties
-                    if (locationIdElement && courtNameElement && courtAddressElement && selectedCourtDisplay && selectCourtButton) {
+                    if (locationIdElement && courtNameElement && courtAddressElement && selectedCourtDisplay) {
                         locationIdElement.value = selectedCourt.id;
                         courtNameElement.textContent = selectedCourt.name;
                         courtAddressElement.textContent = selectedCourt.address;
                         selectedCourtDisplay.style.display = 'block';
-                        selectCourtButton.style.display = 'none';
                     } else {
                         // Log missing elements
                         if (!locationIdElement) console.error("Missing element: location-id");
                         if (!courtNameElement) console.error("Missing element: selected-court-name");
                         if (!courtAddressElement) console.error("Missing element: selected-court-address");
                         if (!selectedCourtDisplay) console.error("Missing element: selected-court-display");
-                        if (!selectCourtButton) console.error("Missing element: selectCourtButton");
                     }
                 }
             }
@@ -1705,14 +1702,6 @@ while ($row = mysqli_fetch_assoc($result)) {
 
                 filteredCourts.forEach((court) => addMarker(court.latitude, court.longitude, court));
             }
-
-            document.getElementById("selectCourtButton").addEventListener("click", function() {
-                if (selectedCourt) {
-                    alert(`Selected Court: ${selectedCourt.name}`);
-                    document.getElementById("location-id").value = selectedCourt.courtID;
-                    document.getElementById("selectCourtButton").style.display = "none";
-                }
-            });
 
             courts.forEach((court) => {
                 if (court.latitude && court.longitude) {
