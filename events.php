@@ -1025,11 +1025,10 @@ while ($row = mysqli_fetch_assoc($result)) {
                     zoom: 13,
                     fadeAnimation: false,
                     zoomAnimation: true,
-                    dragging: true, // Enable dragging
-                    scrollWheelZoom: true, // Enable zoom on scroll
-                    touchZoom: true, // Enable zoom on touch devices
+                    dragging: true,
+                    scrollWheelZoom: true,
+                    touchZoom: true,
                 });
-
 
                 // Add error-resistant tile layer
                 const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -1068,6 +1067,9 @@ while ($row = mysqli_fetch_assoc($result)) {
                                                 address: '<?= addslashes($court['full_address']) ?>'
                                             };
                                             document.getElementById('confirm-court-btn').disabled = false;
+
+                                            // **Update form UI when court is selected**
+                                            updateSelectedCourtDisplay();
                                         });
 
                                     bounds.extend([lat, lng]);
@@ -1110,6 +1112,7 @@ while ($row = mysqli_fetch_assoc($result)) {
             }
 
 
+
             document.getElementById('addEventButton').addEventListener('click', function() {
                 openPopupAuth(document.getElementById("event-popup"), null, function() {
                     selectedCourt = null;
@@ -1141,20 +1144,24 @@ while ($row = mysqli_fetch_assoc($result)) {
 
 
             document.getElementById('confirm-court-btn').addEventListener('click', function() {
-                if (selectedCourt) {
-                    // You can add visual feedback here if needed
-                    this.textContent = "Court Selected!";
-                    this.classList.add('selected');
+                if (window.selectedCourt) {
+                    document.getElementById('location-id').value = window.selectedCourt.id;
+                    document.getElementById('selected-court-name').textContent = window.selectedCourt.name;
+                    document.getElementById('selected-court-address').textContent = window.selectedCourt.address;
+                    document.getElementById('selected-court-display').style.display = 'block';
+                    document.getElementById('confirm-court-btn').textContent = "Court Selected!";
+                    document.getElementById('confirm-court-btn').classList.add('selected');
                 } else {
                     alert('Please select a court from the map first');
                 }
             });
 
+
             function handleSearch() {
                 const searchTerm = document.getElementById('searchInput').value.toLowerCase();
-                if (!map) return;
+                if (!window.createEventMap) return;
 
-                map.eachLayer(layer => {
+                createEventMap.eachLayer(layer => {
                     if (layer instanceof L.Marker) {
                         try {
                             const popupContent = layer.getPopup()?.getContent()?.toLowerCase() || '';
@@ -1167,10 +1174,12 @@ while ($row = mysqli_fetch_assoc($result)) {
                 });
             }
 
+
             function setupSearch() {
                 const searchInput = document.getElementById('searchInput');
                 if (!searchInput) return;
 
+                let searchTimeout;
                 searchInput.addEventListener('input', function() {
                     clearTimeout(searchTimeout);
                     searchTimeout = setTimeout(handleSearch, 300);
@@ -1184,6 +1193,10 @@ while ($row = mysqli_fetch_assoc($result)) {
                 });
             }
 
+            // Initialize search functionality
+            setupSearch();
+
+
             function updateSelectedCourtDisplay() {
                 if (selectedCourt) {
                     document.getElementById('location-id').value = selectedCourt.id;
@@ -1195,20 +1208,25 @@ while ($row = mysqli_fetch_assoc($result)) {
             }
 
             document.getElementById('event-form').addEventListener('submit', function(e) {
-                if (!document.getElementById('location-id').value) {
+                const locationField = document.getElementById('location-id');
+
+                if (!locationField.value) {
                     e.preventDefault();
                     alert('Please select a court from the map');
-                    // Scroll to and highlight the map section
+
+                    // Scroll to map and highlight it to draw attention
                     document.querySelector('.map-column').scrollIntoView({
                         behavior: 'smooth',
                         block: 'center'
                     });
+
                     document.getElementById('map-event-popup').style.boxShadow = '0 0 0 2px red';
                     setTimeout(() => {
                         document.getElementById('map-event-popup').style.boxShadow = 'none';
                     }, 2000);
                 }
             });
+
 
             function openEventDetailsPopup(eventData) {
                 document.getElementById("eventDetailsTitle").textContent = eventData.eventName || "Event";
@@ -1661,10 +1679,23 @@ while ($row = mysqli_fetch_assoc($result)) {
                     court
                 });
 
-                marker.on("click", () => {
-                    selectedCourt = court;
-                    document.getElementById("selectCourtButton").style.display = "block";
+                marker.on('click', function() {
+                    selectedCourt = {
+                        id: <?= $court['courtID'] ?>,
+                        name: '<?= addslashes($court['name']) ?>',
+                        address: '<?= addslashes($court['full_address']) ?>'
+                    };
+
+                    // Update form inputs
+                    document.getElementById('location-id').value = selectedCourt.id;
+                    document.getElementById('selected-court-name').textContent = selectedCourt.name;
+                    document.getElementById('selected-court-address').textContent = selectedCourt.address;
+                    document.getElementById('selected-court-display').style.display = 'block';
+
+                    // Enable the confirmation button
+                    document.getElementById('confirm-court-btn').disabled = false;
                 });
+
             }
 
             function updateMarkers(searchText) {
