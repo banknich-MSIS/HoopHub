@@ -161,11 +161,9 @@ while ($row = mysqli_fetch_assoc($result)) {
             min-height: 400px !important;
             background: #f5f5f5 !important;
             display: block !important;
+            will-change: transform;
             visibility: visible !important;
             opacity: 1 !important;
-            transform: none !important;
-            transition: none !important;
-            animation: none !important;
             position: relative !important;
             z-index: 1000 !important;
         }
@@ -1667,7 +1665,6 @@ while ($row = mysqli_fetch_assoc($result)) {
 
             const courts = <?php echo json_encode($courts); ?>;
             let markers = [];
-            let selectedCourt = null;
 
             function addMarker(lat, lon, court) {
                 const marker = L.marker([lat, lon], {
@@ -1676,7 +1673,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                     .addTo(map)
                     .bindPopup(
                         `<b>${court.name}</b><br>${court.full_address}<br>
-                     <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`, {
+             <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`, {
                             className: "custom-popup"
                         }
                     );
@@ -1685,24 +1682,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                     marker,
                     court
                 });
-
-                marker.on('click', function() {
-                    selectedCourt = {
-                        id: <?= $court['courtID'] ?>,
-                        name: '<?= addslashes($court['name']) ?>',
-                        address: '<?= addslashes($court['full_address']) ?>'
-                    };
-
-                    // Update form inputs
-                    document.getElementById('location-id').value = selectedCourt.id;
-                    document.getElementById('selected-court-name').textContent = selectedCourt.name;
-                    document.getElementById('selected-court-address').textContent = selectedCourt.address;
-                    document.getElementById('selected-court-display').style.display = 'block';
-
-                    // Enable the confirmation button
-                    document.getElementById('confirm-court-btn').disabled = false;
-                });
-
             }
 
             function updateMarkers(searchText) {
