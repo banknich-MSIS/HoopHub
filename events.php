@@ -399,12 +399,11 @@ while ($row = mysqli_fetch_assoc($result)) {
                         <div id="map-event-popup" class="event-map" style="height:400px; width:100%;"></div>
                     </div>
                     <div class="map-footer">
+                        <h4>Selected Court:</h4>
                         <div id="selected-court-display" style="display: none; margin-bottom: 15px; padding: 10px; background: #f0f0f0; border-radius: 5px;">
-                            <h4>Selected Court:</h4>
                             <p id="selected-court-name" style="font-weight: bold;"></p>
                             <p id="selected-court-address"></p>
                         </div>
-                        <button id="selectCourtButton" class="confirm-button" disabled>Select This Court</button>
                     </div>
                 </div>
             </div>
