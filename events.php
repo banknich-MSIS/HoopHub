@@ -155,22 +155,28 @@ while ($row = mysqli_fetch_assoc($result)) {
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
 
     <style>
+        /* Add these styles to your existing CSS */
         #map-event-popup {
             height: 400px !important;
+            /* Larger size for event creation */
             width: 100% !important;
-            min-height: 400px !important;
-            background: #f5f5f5 !important;
-            display: block !important;
-            will-change: transform;
-            visibility: visible !important;
-            opacity: 1 !important;
-            position: relative !important;
-            z-index: 1000 !important;
         }
 
-        .leaflet-container {
-            background-color: #f5f5f5 !important;
-            font-family: inherit !important;
+        #eventDetailsMap {
+            height: 250px !important;
+            /* Smaller size for event details */
+            width: 100% !important;
+            margin: 15px 0;
+        }
+
+        /* Ensure both maps maintain their size */
+        .event-map {
+            min-height: 250px;
+            /* Minimum height for both */
+            background: #f5f5f5;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: height 0.3s ease;
         }
 
         /* For the popup container */
@@ -180,12 +186,6 @@ while ($row = mysqli_fetch_assoc($result)) {
             /* Prevent animation during open */
             animation: none !important;
             transition: none !important;
-        }
-
-        /* Ensure map container is visible before initialization */
-        .event-map {
-            visibility: visible !important;
-            opacity: 1 !important;
         }
 
         .star-icon {
@@ -523,7 +523,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                         </div>
 
                         <!-- Map Container -->
-                        <div id="eventDetailsMap" class="event-map"></div>
+                        <div id="eventDetailsMap" class="event-map" style="height: 250px;"></div>
 
                         <!-- Action Buttons -->
                         <div class="event-actions">
@@ -1095,7 +1095,13 @@ while ($row = mysqli_fetch_assoc($result)) {
 
             // Initialize event creation map
             function initEventCreationMap() {
-                const map = initMap('map-event-popup');
+                const map = initMap('map-event-popup', [39.1658, -86.5264], 13);
+                if (!map) return null;
+
+                // Set explicit size for creation map
+                const container = document.getElementById('map-event-popup');
+                container.style.height = '400px';
+
                 addCourtMarkers(map, <?php echo json_encode($courts); ?>, (court) => {
                     selectedCourt = {
                         id: court.courtID,
@@ -1106,9 +1112,10 @@ while ($row = mysqli_fetch_assoc($result)) {
                     updateSelectedCourtDisplay();
                 });
 
-                // Setup search functionality
                 setupMapSearch(map, 'searchInput');
+                return map;
             }
+
 
             function setupMapSearch(map, searchInputId) {
                 const searchInput = document.getElementById(searchInputId);
@@ -1177,10 +1184,41 @@ while ($row = mysqli_fetch_assoc($result)) {
 
                             // Setup search
                             setupMapSearch(map, 'searchInput');
+                            // Force resize
+                            setTimeout(() => map.invalidateSize(true), 150);
                         }
                     }, 100);
                 });
             });
+
+            function handleMapResizes() {
+                // Define map configurations
+                const maps = [{
+                        id: 'map-event-popup',
+                        height: 400
+                    }, // Larger map (event creation)
+                    {
+                        id: 'eventDetailsMap',
+                        height: 250
+                    } // Smaller map (event details)
+                ];
+
+                // Apply to each map
+                maps.forEach(mapConfig => {
+                    const container = document.getElementById(mapConfig.id);
+
+                    // Only proceed if the map exists
+                    if (container?._map) {
+                        // Set explicit height (avoids CSS conflicts)
+                        container.style.height = `${mapConfig.height}px`;
+
+                        // Fix rendering after a small delay
+                        setTimeout(() => {
+                            container._map.invalidateSize(true); // Critical Leaflet fix
+                        }, 100); // Short delay ensures DOM updates
+                    }
+                });
+            }
 
             // Cleanup when popup closes
             document.querySelector('#event-popup .close').addEventListener('click', function() {
@@ -1194,7 +1232,11 @@ while ($row = mysqli_fetch_assoc($result)) {
 
             function initEventDetailsMap(lat, lng, eventName) {
                 const mapContainer = document.getElementById('eventDetailsMap');
+                // Set smaller size for details map
+                mapContainer.style.height = '250px';
+
                 const map = initMap('eventDetailsMap', [lat, lng], 15);
+                if (!map) return null;
 
                 const customIcon = L.icon({
                     iconUrl: "Images/Icons/basketballPingIcon.svg",
@@ -1209,10 +1251,13 @@ while ($row = mysqli_fetch_assoc($result)) {
                     .addTo(map)
                     .bindPopup(`<b>${eventName}</b>`);
 
+                // Force resize after initialization
+                setTimeout(() => {
+                    map.invalidateSize(true);
+                }, 150);
+
                 return map;
             }
-
-
 
             function handleSearch() {
                 const searchTerm = document.getElementById('searchInput').value.toLowerCase();
