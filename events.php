@@ -155,6 +155,23 @@ while ($row = mysqli_fetch_assoc($result)) {
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
 
     <style>
+        /* Ensure that the popup content is properly styled */
+        .leaflet-popup-content {
+            padding: 10px;
+            font-size: 14px;
+        }
+
+        .leaflet-popup-content-wrapper {
+            background-color: white;
+            border-radius: 5px;
+        }
+
+        .leaflet-popup-tip {
+            display: none !important;
+            /* Hide the popup tip if it's causing issues */
+        }
+
+
         #map-event-popup {
             height: 400px !important;
             width: 100% !important;
