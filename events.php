@@ -677,7 +677,7 @@ while ($row = mysqli_fetch_assoc($result)) {
             const popupOverlay = document.getElementById("popupOverlay");
             const loginPopup = document.getElementById("loginPopup");
             const signupPopup = document.getElementById("signupPopup");
-            const eventCards = document.querySelectorAll("upcoming-event-card");
+            const eventCards = document.querySelectorAll(".upcoming-event-card");
             const playersPopup = document.getElementById("playerPopup");
             const addReviewPopup = document.getElementById("reviewPopup");
             const seeReviewPopup = document.getElementById("seeAllReviewsPopup");
@@ -941,21 +941,31 @@ while ($row = mysqli_fetch_assoc($result)) {
                 });
             });
 
-            document.querySelectorAll("upcoming-event-card").forEach(card => {
-                card.addEventListener("click", function() {
-                    const eventID = this.getAttribute("data-event-id");
-                    fetchEventDetails(eventID);
-                });
+            document.addEventListener('click', function(event) {
+                // Handle upcoming event card clicks
+                const card = event.target.closest('.upcoming-event-card');
+                if (card) {
+                    const eventID = card.getAttribute('data-event-id');
+                    if (eventID) {
+                        console.log('Event card clicked, ID:', eventID); // Debug log
+                        fetchEventDetails(eventID);
+                        return; // Exit after handling card click
+                    }
+                }
+
+                // Handle details button clicks (keep your existing one if you have it)
+                const detailsButton = event.target.closest('.details-button');
+                if (detailsButton) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    const eventID = detailsButton.getAttribute('data-event-id');
+                    console.log('Details button clicked, ID:', eventID); // Debug log
+                    if (eventID) {
+                        fetchEventDetails(eventID);
+                    }
+                }
             });
 
-            document.querySelectorAll('.details-button').forEach(button => {
-                button.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    const eventID = this.getAttribute('data-event-id');
-                    fetchEventDetails(eventID);
-                });
-            });
 
             // ========== EVENT DATA FUNCTIONS ==========
             function fetchRegisteredUsers(eventID) {
