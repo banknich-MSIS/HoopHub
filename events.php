@@ -1323,23 +1323,42 @@ while ($row = mysqli_fetch_assoc($result)) {
 
 
             document.getElementById('event-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+
                 const locationField = document.getElementById('location-id');
-
                 if (!locationField.value) {
-                    e.preventDefault();
                     alert('Please select a court from the map');
-
-                    // Scroll to map and highlight it to draw attention
                     document.querySelector('.map-column').scrollIntoView({
                         behavior: 'smooth',
                         block: 'center'
                     });
-
                     document.getElementById('map-event-popup').style.boxShadow = '0 0 0 2px red';
                     setTimeout(() => {
                         document.getElementById('map-event-popup').style.boxShadow = 'none';
                     }, 2000);
+                    return;
                 }
+
+                const formData = new FormData(this);
+
+                fetch('addEvent.php', {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            alert('Event created successfully!');
+                            closePopup(document.getElementById("event-popup"));
+                            location.reload(); // Refresh the page
+                        } else {
+                            alert('Error: ' + data.message);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('An error occurred while creating the event.');
+                    });
             });
 
 
@@ -1733,17 +1752,35 @@ while ($row = mysqli_fetch_assoc($result)) {
             }
 
             function deleteEvent(eventID) {
-                fetch(`deleteEvent.php?eventID=${eventID}`, {
-                        method: "DELETE"
+                if (!confirm("Are you sure you want to delete this event?")) return;
+
+                fetch('deleteEvent.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: `eventID=${eventID}`
                     })
-                    .then(response => response.json())
+                    .then(response => {
+                        if (!response.ok) {
+                            return response.text().then(text => {
+                                throw new Error(text || 'Network response was not ok');
+                            });
+                        }
+                        return response.json();
+                    })
                     .then(data => {
                         if (data.success) {
+                            alert('Event deleted successfully');
                             closePopup(eventDetailsPopup);
                             location.reload();
                         } else {
-                            alert("Failed to delete event: " + data.message);
+                            alert('Error: ' + data.message);
                         }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('Failed to delete event: ' + error.message);
                     });
             }
 
