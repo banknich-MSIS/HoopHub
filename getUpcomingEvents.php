@@ -36,22 +36,32 @@ try {
 
     // 4. Prepare query with error handling
     $query = "
-    SELECT e.eventID, 
-       e.eventName, 
-       e.eventDate, 
-       e.eventTime, 
-       e.eventType, 
-       c.name AS courtName, 
-       CONCAT(a.street, ', ', a.city) AS fullAddress,
-       e.isPublic,
-       er.userID
-FROM EventRegistration er
-JOIN Event e ON er.eventID = e.eventID
-JOIN Court c ON e.locationID = c.locationID
-JOIN Address a ON c.addressID = a.addressID
-WHERE er.userID = ? 
-  AND e.eventDate >= CURDATE() 
-ORDER BY e.eventDate ASC, e.eventTime ASC;
+    SELECT 
+    e.eventID,
+    e.eventName,
+    e.eventDate,
+    e.eventTime,
+    e.eventDescription,
+    e.eventType,
+    e.status,
+    e.registrationDeadline,
+    e.createdByUserID,
+    e.isPublic,
+    c.name AS courtName,
+    a.street,
+    a.city,
+    a.state,
+    a.zip,
+    c.latitude,
+    c.longitude
+FROM events e
+JOIN court c ON e.locationID = c.courtID
+JOIN address a ON c.addressID = a.addressID
+LEFT JOIN event_participants ep ON e.eventID = ep.eventID
+WHERE e.status = 'Upcoming'
+AND (e.isPublic = 1 OR ep.userID = ? OR e.createdByUserID = ?)
+ORDER BY e.eventDate, e.eventTime;
+
 ";
 
 
