@@ -1733,7 +1733,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                             eventCard.dataset.eventId = event.eventID;
 
                             // Calculate the registration percentage or available spots
-                            const availableSpots = event.maxParticipants - event.currentRegistrations;
                             const registrationText = `${event.currentRegistrations} / ${event.maxParticipants} registered`;
 
                             eventCard.innerHTML = `
@@ -1748,7 +1747,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                                     <p><i class="fas fa-map-marker-alt"></i> ${event.courtName}</p>
                                     <p><i class="fas fa-location-arrow"></i> ${event.location}</p>
                                     <p><i class="fas fa-users"></i> ${registrationText}</p>
-                                    <p><i class="fas fa-door-open"></i> ${availableSpots} spots left</p>
                                 </div>
                             `;
 
