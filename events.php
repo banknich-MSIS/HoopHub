@@ -554,19 +554,8 @@ while ($row = mysqli_fetch_assoc($result)) {
                     <button class="create-event-button" id="addEventButton">Create Event</button>
                     <h2>Your Upcoming Events</h2>
                     <?php if ($userID): ?>
-                        <?php if (!empty($upcomingEvents)): ?>
-                            <div class="upcoming-events-list">
-                                <?php foreach ($upcomingEvents as $event): ?>
-                                    <div class="upcoming-event-card" data-event-id="<?php echo $event['eventID']; ?>">
-                                        <h3><?php echo htmlspecialchars($event['eventName']); ?></h3>
-                                        <p><strong>Date & Time:</strong> <?php echo htmlspecialchars(date("F j, Y g:i A", strtotime($event['eventDate'] . ' ' . $event['eventTime']))); ?></p>
-                                        <p><strong>Location:</strong> <?php echo htmlspecialchars($event['fullAddress']); ?></p>
-                                    </div>
-                                <?php endforeach; ?>
-                            </div>
-                        <?php else: ?>
-                            <p>No upcoming events in the next three weeks.</p>
-                        <?php endif; ?>
+                        <!-- Empty container for JavaScript to fill -->
+                        <div class="upcoming-events-list" id="upcomingEventsContainer"></div>
                     <?php else: ?>
                         <p>Please log in to view your upcoming events.</p>
                     <?php endif; ?>
@@ -686,6 +675,8 @@ while ($row = mysqli_fetch_assoc($result)) {
             const rsvpButton = document.getElementById("eventDetailsRsvpButton");
             const deleteButton = document.getElementById("eventDetailsDeleteButton");
             const createEvent = document.getElementById("event-popup");
+
+            loadUpcomingEvents();
 
             let searchTimeout;
             let openPopups = [];
@@ -1734,35 +1725,36 @@ while ($row = mysqli_fetch_assoc($result)) {
 
                             // Calculate the registration percentage or available spots
                             const registrationText = `${event.currentRegistrations} / ${event.maxParticipants} registered`;
+                            const availableSpots = event.maxParticipants - event.currentRegistrations;
+                            const availableSpotsText = `${availableSpots} spots left`;
 
                             eventCard.innerHTML = `
-                                <div class="event-header">
-                                    <h3>${event.eventName}</h3>
-                                    <span class="event-type-badge ${event.eventType.toLowerCase()}">
-                                        ${event.eventType}
-                                    </span>
-                                </div>
-                                <div class="event-details">
-                                    <p><i class="far fa-calendar-alt"></i> ${eventDate.toLocaleString()}</p>
-                                    <p><i class="fas fa-map-marker-alt"></i> ${event.courtName}</p>
-                                    <p><i class="fas fa-location-arrow"></i> ${event.location}</p>
-                                    <p><i class="fas fa-users"></i> ${registrationText}</p>
-                                </div>
-                            `;
+                    <div class="event-header">
+                        <h3>${event.eventName}</h3>
+                        <span class="event-type-badge ${event.eventType.toLowerCase()}">
+                            ${event.eventType}
+                        </span>
+                    </div>
+                    <div class="event-details">
+                        <p><i class="far fa-calendar-alt"></i> ${eventDate.toLocaleString()}</p>
+                        <p><i class="fas fa-map-marker-alt"></i> ${event.courtName}</p>
+                        <p><i class="fas fa-location-arrow"></i> ${event.location}</p>
+                        <p><i class="fas fa-users"></i> ${registrationText}</p>
+                        <p><i class="fas fa-door-open"></i> ${availableSpotsText}</p>
+                    </div>
+                `;
 
                             eventCard.addEventListener('click', () => fetchEventDetails(event.eventID));
                             container.appendChild(eventCard);
                         });
                     } else {
                         container.innerHTML = `
-                        <div class="no-events">
-                            <i class="far fa-calendar-times"></i>
-                            <p>No upcoming events scheduled</p>
-                        </div>
-                    `;
+                <div class="no-events">
+                    <i class="far fa-calendar-times"></i>
+                    <p>No upcoming events scheduled</p>
+                </div>
+            `;
                     }
-
-
 
                 } catch (error) {
                     console.error('Full error details:', error);
@@ -1778,6 +1770,7 @@ while ($row = mysqli_fetch_assoc($result)) {
         `;
                 }
             }
+
 
             function deleteEvent(eventID) {
                 fetch('deleteEvent.php', {
