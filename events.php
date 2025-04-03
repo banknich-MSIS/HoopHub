@@ -1752,8 +1752,6 @@ while ($row = mysqli_fetch_assoc($result)) {
             }
 
             function deleteEvent(eventID) {
-                if (!confirm("Are you sure you want to delete this event?")) return;
-
                 fetch('deleteEvent.php', {
                         method: 'POST',
                         headers: {
