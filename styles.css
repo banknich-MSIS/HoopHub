@@ -2739,14 +2739,6 @@ textarea#event-description {
     font-size: 1.2em;
   }
 }
-.event-details-carousel {
-  height: 40%; /* Banner takes up 40% of the card */
-  padding: 3%;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2%;
-  background-color: var(--primary-color);
-}
 
 .event-details {
   height: 40%; /* Banner takes up 40% of the card */
@@ -2756,10 +2748,32 @@ textarea#event-description {
   gap: 2%;
 }
 
+.event-details p {
+  margin: 0;
+  font-size: 1.2vw; /* Responsive font size */
+  text-align: left;
+  color: var(--text-light);
+}
+
+.event-details h2 {
+  margin: 0;
+  border-bottom: 1.5px solid var(--accent-color);
+  font-size: 1.5vw; /* Responsive font size */
+  text-align: left;
+  color: var(--text-light);
+}
+
 .event-details-carousel h2 {
   margin: 0;
   border-bottom: 1.5px solid var(--accent-color);
   font-size: 1.5vw; /* Responsive font size */
+  text-align: left;
+  color: var(--text-light);
+}
+
+.event-details-carousel p {
+  margin: 0;
+  font-size: 1.2vw; /* Responsive font size */
   text-align: left;
   color: var(--text-light);
 }
@@ -2785,13 +2799,6 @@ textarea#event-description {
 .events-calendar {
   margin: auto;
   width: 100%;
-}
-
-.event-details-carousel p {
-  margin: 0;
-  font-size: 1.2vw; /* Responsive font size */
-  text-align: left;
-  color: var(--text-light);
 }
 
 .event-map {
