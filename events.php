@@ -1692,8 +1692,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                 if (!userID || isNaN(userID)) return;
 
                 const container = document.querySelector('.upcoming-events-list');
-
-                if (!userID || !container) return;
+                if (!container) return;
 
                 try {
                     // Show loading state
@@ -1728,7 +1727,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                             // Calculate the registration percentage or available spots
                             const registrationText = `${event.currentRegistrations} / ${event.maxParticipants} registered`;
 
-
                             eventCard.innerHTML = `
                     <div class="event-header">
                         <h3>${event.eventName}</h3>
@@ -1739,7 +1737,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                     <div class="event-details">
                         <p><i class="far fa-calendar-alt"></i> ${eventDate.toLocaleString()}</p>
                         <p><i class="fas fa-map-marker-alt"></i> ${event.courtName}</p>
-                        <p><i class="fas fa-location-arrow"></i> ${event.location}</p>
+                        <p><i class="fas fa-location-arrow"></i> ${event.fullAddress}</p>
                         <p><i class="fas fa-users"></i> ${registrationText}</p>
                     </div>
                 `;
@@ -1755,7 +1753,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                 </div>
             `;
                     }
-
                 } catch (error) {
                     console.error('Full error details:', error);
                     container.innerHTML = `
@@ -1770,6 +1767,7 @@ while ($row = mysqli_fetch_assoc($result)) {
         `;
                 }
             }
+
 
 
             function deleteEvent(eventID) {
@@ -1810,10 +1808,11 @@ while ($row = mysqli_fetch_assoc($result)) {
                 start: event.eventDate + "T" + event.eventTime,
                 extendedProps: {
                     description: event.courtName + " - " + event.fullAddress,
-                    url: "#",
                     eventType: event.eventType,
+                    isPublic: event.isPublic,
                 },
                 className: "fc-event-" + event.eventType.toLowerCase(),
+                backgroundColor: event.isPublic ? '#1E90FF' : '#FFD700',
             }));
 
             const calendarEl = document.getElementById("calendar-events");
@@ -1826,12 +1825,19 @@ while ($row = mysqli_fetch_assoc($result)) {
                         right: "dayGridMonth,timeGridWeek",
                     },
                     events: formattedEvents,
+
                     views: {
                         timeGridWeek: {
                             allDaySlot: false,
                         },
                     },
-                    eventClick: (info) => (window.location.href = info.event.extendedProps.url),
+
+                    eventClick: (info) => {
+                        // Open the event details popup
+                        const eventID = info.event.id; // Assuming eventID is passed to FullCalendar
+                        openEventDetailsPopup(eventID);
+                    },
+
                     eventMouseEnter: (info) => {
                         const tooltip = document.createElement("div");
                         tooltip.className = "event-tooltip";
