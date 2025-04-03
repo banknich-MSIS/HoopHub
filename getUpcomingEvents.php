@@ -54,8 +54,8 @@ try {
     a.zip,
     c.latitude,
     c.longitude
-FROM events e
-JOIN court c ON e.locationID = c.courtID
+FROM Event e
+JOIN Court c ON e.locationID = c.courtID
 JOIN address a ON c.addressID = a.addressID
 LEFT JOIN event_participants ep ON e.eventID = ep.eventID
 WHERE e.status = 'Upcoming'
