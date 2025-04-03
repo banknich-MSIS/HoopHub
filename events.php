@@ -1606,118 +1606,139 @@ while ($row = mysqli_fetch_assoc($result)) {
             }
 
             async function rsvpForEvent(eventID) {
-                const userID = <?php echo $userID ?: 'null'; ?>;
                 const rsvpButton = document.getElementById("eventDetailsRsvpButton");
-
                 if (!rsvpButton) return;
 
+                const userID = <?php echo $userID ?: 'null'; ?>;
+                if (!userID) {
+                    openPopupAuth(document.getElementById("loginPopup"), () => rsvpForEvent(eventID));
+                    return;
+                }
+
                 try {
+                    // Visual feedback
                     rsvpButton.disabled = true;
-                    const isCanceling = rsvpButton.textContent.includes("Cancel");
+                    const originalText = rsvpButton.textContent;
+                    rsvpButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+
+                    const isCanceling = originalText.includes("Cancel");
                     const endpoint = isCanceling ? "cancelRegistration.php" : "registerForEvent.php";
 
+                    // 1. Update registration first
                     const response = await fetch(endpoint, {
                         method: "POST",
                         headers: {
-                            'Content-Type': 'application/json',
+                            'Content-Type': 'application/json'
                         },
                         body: JSON.stringify({
-                            eventID: eventID,
-                            userID: userID
+                            eventID,
+                            userID
                         })
                     });
 
-                    if (!response.ok) {
-                        const errorText = await response.text();
-                        throw new Error(`Server responded with ${response.status}: ${errorText}`);
-                    }
+                    if (!response.ok) throw new Error('Network error');
+                    const result = await response.json();
+                    if (!result?.success) throw new Error(result?.message || 'Operation failed');
 
-                    const data = await response.json();
-                    if (!data?.success) {
-                        throw new Error(data?.message || 'Operation failed');
-                    }
-
-                    // Update button state
+                    // 2. Immediate UI update
                     rsvpButton.textContent = isCanceling ? "RSVP for this Event" : "Cancel Registration";
                     rsvpButton.classList.toggle("cancel-rsvp", !isCanceling);
 
-                    // Silently refresh events (don't show errors)
+                    // 3. Update attendees list
+                    await fetchEventAttendees(eventID);
+
+                    // 4. Refresh events silently
                     try {
                         await loadUpcomingEvents();
-                        await fetchEventAttendees(eventID);
                     } catch (refreshError) {
                         console.log("Background refresh failed:", refreshError);
+                        // Will update on next manual refresh or page load
                     }
 
                 } catch (error) {
                     console.error("RSVP Error:", error);
-                    alert("Operation failed: " + error.message);
+                    alert(`Operation failed: ${error.message}`);
+                    // Reset button state
+                    rsvpButton.textContent = originalText;
                 } finally {
-                    if (rsvpButton) rsvpButton.disabled = false;
+                    rsvpButton.disabled = false;
                 }
             }
-
             async function loadUpcomingEvents() {
                 const userID = <?php echo $userID ?: 'null'; ?>;
-                if (!userID) return;
+                const container = document.querySelector('.upcoming-events-list');
+
+                if (!userID || !container) return;
 
                 try {
+                    // Show loading state
+                    container.innerHTML = '<div class="loading-events">Loading your events...</div>';
+
                     const response = await fetch(`getUpcomingEvents.php?userID=${userID}`);
 
-                    // First check if response is ok
+                    // Handle HTTP errors
                     if (!response.ok) {
-                        const errorText = await response.text();
-                        console.error('Server responded with:', errorText);
-                        throw new Error(`Event load failed (${response.status})`);
+                        const error = await response.text().catch(() => null);
+                        throw new Error(error || 'Network response was not ok');
                     }
 
-                    // Then try to parse JSON
                     const data = await response.json();
 
-                    // Check if data structure is valid
-                    if (!data || !Array.isArray(data.events)) {
-                        throw new Error('Invalid event data format');
+                    // Handle application errors
+                    if (!data?.success) {
+                        throw new Error(data?.message || 'Failed to load events');
                     }
 
-                    const container = document.querySelector('.upcoming-events-list');
-                    if (!container) return;
-
+                    // Clear existing events
                     container.innerHTML = '';
 
-                    if (data.events.length > 0) {
+                    // Populate events or show empty state
+                    if (data.events?.length > 0) {
                         data.events.forEach(event => {
+                            const eventDate = new Date(`${event.eventDate}T${event.eventTime}`);
                             const eventCard = document.createElement('div');
                             eventCard.className = 'upcoming-event-card';
                             eventCard.dataset.eventId = event.eventID;
 
-                            // Format date properly
-                            const eventDate = new Date(`${event.eventDate}T${event.eventTime}`);
-                            const options = {
-                                weekday: 'short',
-                                month: 'short',
-                                day: 'numeric',
-                                hour: '2-digit',
-                                minute: '2-digit'
-                            };
-
                             eventCard.innerHTML = `
-                    <h3>${event.eventName}</h3>
-                    <p><strong>${eventDate.toLocaleDateString('en-US', options)}</strong></p>
-                    <p>${event.courtName || 'Location TBD'}</p>
+                    <div class="event-header">
+                        <h3>${event.eventName}</h3>
+                        <span class="event-type-badge ${event.eventType.toLowerCase()}">
+                            ${event.eventType}
+                        </span>
+                    </div>
+                    <div class="event-details">
+                        <p><i class="far fa-calendar-alt"></i> ${eventDate.toLocaleString()}</p>
+                        <p><i class="fas fa-map-marker-alt"></i> ${event.courtName}</p>
+                        <p><i class="fas fa-location-arrow"></i> ${event.shortAddress}</p>
+                    </div>
                 `;
 
                             eventCard.addEventListener('click', () => fetchEventDetails(event.eventID));
                             container.appendChild(eventCard);
                         });
                     } else {
-                        container.innerHTML = '<p class="no-events">No upcoming events found</p>';
+                        container.innerHTML = `
+                <div class="no-events">
+                    <i class="far fa-calendar-times"></i>
+                    <p>No upcoming events scheduled</p>
+                </div>
+            `;
                     }
+
                 } catch (error) {
                     console.error('Event load error:', error);
-                    // Don't show alert since this might be a background refresh
+                    container.innerHTML = `
+            <div class="error-state">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p>${error.message}</p>
+                <button class="retry-btn" onclick="loadUpcomingEvents()">
+                    <i class="fas fa-sync-alt"></i> Try Again
+                </button>
+            </div>
+        `;
                 }
             }
-
 
             function deleteEvent(eventID) {
                 fetch(`deleteEvent.php?eventID=${eventID}`, {
