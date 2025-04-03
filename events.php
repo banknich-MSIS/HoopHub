@@ -1127,7 +1127,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                     map.eachLayer(layer => {
                         if (layer instanceof L.Marker) {
                             const content = layer.getPopup()?.getContent()?.toLowerCase() || '';
-                            layer.setOpacity(content.includes(searchTerm) ? 1 : 0.3);
+                            layer.setOpacity(content.includes(searchTerm) ? 1 : 0);
                         }
                     });
                 });
