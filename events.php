@@ -383,7 +383,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                     </div>
                     <div class="map-footer">
                         <h4>Selected Court:</h4>
-                        <div id="selected-court-display" style="display: none; margin-bottom: 15px; padding: 10px; background: #f0f0f0; border-radius: 5px;">
+                        <div id="selected-court-display" class="selected-court-display">
                             <p id="selected-court-name" style="font-weight: bold;"></p>
                             <p id="selected-court-address"></p>
                         </div>

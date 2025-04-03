@@ -1865,6 +1865,19 @@ div#eventDetailsMap {
 
 /* ///////////////////// EVENTS PAGE ///////////////////////// */
 
+.map-footer {
+  display: flex;
+  justify-content: center;
+}
+
+.selected-court-diplay {
+  display: none;
+  margin-bottom: 15px;
+  padding: 10px;
+  background: none;
+  border-radius: 5px;
+}
+
 #calendarLoginButton {
   border: none;
   font-weight: bold;
