@@ -2787,7 +2787,7 @@ textarea#event-description {
   width: 100%;
 }
 
-.event-details p {
+.event-details-carousel p {
   margin: 0;
   font-size: 1.2vw; /* Responsive font size */
   text-align: left;
