@@ -1062,7 +1062,9 @@ while ($row = mysqli_fetch_assoc($result)) {
                                     icon: customIcon
                                 })
                                 .addTo(map)
-                                .bindPopup(`<b>${court.name}</b><br>${court.full_address}`);
+                                .bindPopup(`<b>${court.name}</b><br>${court.full_address}`, {
+                                    className: "custom-popup"
+                                });
 
                             if (clickHandler) {
                                 marker.on('click', () => clickHandler(court));
@@ -1890,10 +1892,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                     .addTo(map)
                     .bindPopup(
                         `<b>${court.name}</b><br>${court.full_address}<br>
-             <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`, {
-                            className: "custom-popup"
-                        }
-                    );
+             <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`);
 
                 markers.push({
                     marker,
