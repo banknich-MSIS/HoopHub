@@ -1,7 +1,10 @@
 <?php
 ob_start();
 header('Content-Type: application/json');
-require_once 'db_connect.php';
+$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+if (!$con) {
+    die("Couldn't connect to database: " . mysqli_connect_error());
+}
 
 // Enable detailed error reporting
 ini_set('display_errors', 1);
@@ -72,16 +75,11 @@ try {
         'count' => count($events)
     ];
 } catch (Exception $e) {
-    // Detailed error response
     http_response_code($e->getCode() ?: 500);
     $response['message'] = $e->getMessage();
+    $response['error_details'] = $e->getTraceAsString(); // ADD THIS FOR DEBUGGING
     error_log("ERROR [getUpcomingEvents]: " . $e->getMessage());
 } finally {
-    // Clean up
-    if (isset($stmt)) $stmt->close();
-
-    // Return JSON response
-    ob_end_clean();
-    echo json_encode($response);
+    echo json_encode($response); // Ensure this is executed
     exit;
 }
