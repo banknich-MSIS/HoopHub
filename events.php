@@ -1645,7 +1645,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                     const isCanceling = originalText.includes("Cancel");
                     const endpoint = isCanceling ? "cancelRegistration.php" : "registerForEvent.php";
 
-                    // 1. Update registration first
+                    // 1. Update registration
                     const response = await fetch(endpoint, {
                         method: "POST",
                         headers: {
@@ -1657,30 +1657,37 @@ while ($row = mysqli_fetch_assoc($result)) {
                         })
                     });
 
-                    if (!response.ok) throw new Error('Network error');
-                    const result = await response.json();
-                    if (!result?.success) throw new Error(result?.message || 'Operation failed');
+                    if (!response.ok) {
+                        const errorText = await response.text();
+                        throw new Error(`Server error: ${response.status} - ${errorText}`);
+                    }
 
-                    // 2. Immediate UI update
+                    const result = await response.json();
+                    if (!result?.success) {
+                        throw new Error(result?.message || 'Operation failed');
+                    }
+
+                    // 2. Update UI
                     rsvpButton.textContent = isCanceling ? "RSVP for this Event" : "Cancel Registration";
                     rsvpButton.classList.toggle("cancel-rsvp", !isCanceling);
 
                     // 3. Update attendees list
                     await fetchEventAttendees(eventID);
 
-                    // 4. Refresh events silently
+                    // 4. Refresh events with error handling
                     try {
                         await loadUpcomingEvents();
                     } catch (refreshError) {
-                        console.log("Background refresh failed:", refreshError);
-                        // Will update on next manual refresh or page load
+                        console.warn("Background refresh failed (non-critical):", refreshError);
                     }
 
                 } catch (error) {
                     console.error("RSVP Error:", error);
-                    alert(`Operation failed: ${error.message}`);
-                    // Reset button state
+                    alert(`Failed to update RSVP: ${error.message}`);
+
+                    // Reset button to previous state
                     rsvpButton.textContent = originalText;
+                    rsvpButton.classList.toggle("cancel-rsvp", isCanceling);
                 } finally {
                     rsvpButton.disabled = false;
                 }
@@ -1750,11 +1757,12 @@ while ($row = mysqli_fetch_assoc($result)) {
                     }
 
                 } catch (error) {
-                    console.error('Event load error:', error);
+                    console.error('Full error details:', error);
                     container.innerHTML = `
             <div class="error-state">
                 <i class="fas fa-exclamation-triangle"></i>
-                <p>${error.message}</p>
+                <p>Failed to load events</p>
+                <p class="error-detail">${error.message}</p>
                 <button class="retry-btn" onclick="loadUpcomingEvents()">
                     <i class="fas fa-sync-alt"></i> Try Again
                 </button>
