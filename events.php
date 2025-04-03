@@ -1728,34 +1728,46 @@ while ($row = mysqli_fetch_assoc($result)) {
                     if (data.events?.length > 0) {
                         data.events.forEach(event => {
                             const eventDate = new Date(`${event.eventDate}T${event.eventTime}`);
+                            const formattedDate = eventDate.toLocaleDateString(undefined, {
+                                weekday: 'short',
+                                year: 'numeric',
+                                month: 'short',
+                                day: 'numeric'
+                            });
+                            const formattedTime = eventDate.toLocaleTimeString(undefined, {
+                                hour: '2-digit',
+                                minute: '2-digit'
+                            });
+
                             const eventCard = document.createElement('div');
                             eventCard.className = 'upcoming-event-card';
                             eventCard.dataset.eventId = event.eventID;
 
                             eventCard.innerHTML = `
-                    <div class="event-header">
-                        <h3>${event.eventName}</h3>
-                        <span class="event-type-badge ${event.eventType.toLowerCase()}">
-                            ${event.eventType}
-                        </span>
-                    </div>
-                    <div class="event-details">
-                        <p><i class="far fa-calendar-alt"></i> ${eventDate.toLocaleString()}</p>
-                        <p><i class="fas fa-map-marker-alt"></i> ${event.courtName}</p>
-                        <p><i class="fas fa-location-arrow"></i> ${event.shortAddress}</p>
-                    </div>
-                `;
+                            <div class="event-header">
+                                <h3>${event.eventName}</h3>
+                                <span class="event-type-badge ${event.eventType.toLowerCase()}">
+                                    ${event.eventType}
+                                </span>
+                            </div>
+                            <div class="event-details">
+                                <p><i class="far fa-calendar-alt"></i> ${formattedDate} @ ${formattedTime}</p>
+                                <p><i class="fas fa-map-marker-alt"></i> ${event.courtName}</p>
+                                <p><i class="fas fa-location-arrow"></i> ${event.shortAddress}</p>
+                                <p><i class="fas fa-users"></i> ${event.currentRegistrations || 0} / ${event.registrationLimit} spots filled</p>
+                            </div>
+                        `;
 
                             eventCard.addEventListener('click', () => fetchEventDetails(event.eventID));
                             container.appendChild(eventCard);
                         });
                     } else {
                         container.innerHTML = `
-                <div class="no-events">
-                    <i class="far fa-calendar-times"></i>
-                    <p>No upcoming events scheduled</p>
-                </div>
-            `;
+        <div class="no-events">
+            <i class="far fa-calendar-times"></i>
+            <p>No upcoming events scheduled</p>
+        </div>
+    `;
                     }
 
                 } catch (error) {
