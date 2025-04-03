@@ -557,7 +557,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                         <?php if (!empty($upcomingEvents)): ?>
                             <div class="upcoming-events-list">
                                 <?php foreach ($upcomingEvents as $event): ?>
-                                    <div class=".upcoming-event-card" data-event-id="<?php echo $event['eventID']; ?>">
+                                    <div class="upcoming-event-card" data-event-id="<?php echo $event['eventID']; ?>">
                                         <h3><?php echo htmlspecialchars($event['eventName']); ?></h3>
                                         <p><strong>Date & Time:</strong> <?php echo htmlspecialchars(date("F j, Y g:i A", strtotime($event['eventDate'] . ' ' . $event['eventTime']))); ?></p>
                                         <p><strong>Location:</strong> <?php echo htmlspecialchars($event['fullAddress']); ?></p>
@@ -677,7 +677,7 @@ while ($row = mysqli_fetch_assoc($result)) {
             const popupOverlay = document.getElementById("popupOverlay");
             const loginPopup = document.getElementById("loginPopup");
             const signupPopup = document.getElementById("signupPopup");
-            const eventCards = document.querySelectorAll(".upcoming-event-card");
+            const eventCards = document.querySelectorAll("upcoming-event-card");
             const playersPopup = document.getElementById("playerPopup");
             const addReviewPopup = document.getElementById("reviewPopup");
             const seeReviewPopup = document.getElementById("seeAllReviewsPopup");
@@ -941,7 +941,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                 });
             });
 
-            document.querySelectorAll(".upcoming-event-card").forEach(card => {
+            document.querySelectorAll("upcoming-event-card").forEach(card => {
                 card.addEventListener("click", function() {
                     const eventID = this.getAttribute("data-event-id");
                     fetchEventDetails(eventID);
