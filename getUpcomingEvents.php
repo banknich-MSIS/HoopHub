@@ -56,7 +56,7 @@ try {
     c.longitude
 FROM Event e
 JOIN Court c ON e.locationID = c.courtID
-JOIN address a ON c.addressID = a.addressID
+JOIN Address a ON c.addressID = a.addressID
 LEFT JOIN event_participants ep ON e.eventID = ep.eventID
 WHERE e.status = 'Upcoming'
 AND (e.isPublic = 1 OR ep.userID = ? OR e.createdByUserID = ?)
