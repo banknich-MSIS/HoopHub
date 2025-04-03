@@ -35,32 +35,30 @@ try {
     }
 
     // 4. Prepare query with error handling
-    $query = "SELECT 
-    e.eventID, 
-    e.eventName,
-    e.eventDate,
-    e.eventTime,
-    DATE_FORMAT(e.eventDate, '%M %e, %Y') AS formattedDate,
-    TIME_FORMAT(e.eventTime, '%h:%i %p') AS formattedTime,
-    c.name AS courtName,
-    CONCAT(a.street, ', ', a.city) AS location,
-    e.eventType,
-    (
-        SELECT COUNT(*) 
-        FROM EventRegistration er2 
-        WHERE er2.eventID = e.eventID
-    ) AS currentRegistrations,
-    e.registrationLimit
-FROM EventRegistration er
-JOIN Event e ON er.eventID = e.eventID
-JOIN Location l ON e.locationID = l.locationID
-JOIN Court c ON l.addressID = c.addressID
-JOIN Address a ON c.addressID = a.addressID
-WHERE er.userID = ?
-AND e.eventDate >= CURDATE()
-ORDER BY e.eventDate ASC, e.eventTime ASC
-LIMIT 15
+    $query = "
+    SELECT 
+        e.eventID, 
+        e.eventName,
+        e.eventDate,
+        e.eventTime,
+        DATE_FORMAT(e.eventDate, '%M %e, %Y') AS formattedDate,
+        TIME_FORMAT(e.eventTime, '%h:%i %p') AS formattedTime,
+        c.name AS courtName,
+        CONCAT(a.street, ', ', a.city) AS location,
+        e.eventType,
+        (SELECT COUNT(*) FROM EventRegistration er WHERE er.eventID = e.eventID) AS currentRegistrations,
+        e.maxParticipants
+    FROM EventRegistration er
+    JOIN Event e ON er.eventID = e.eventID
+    JOIN Location l ON e.locationID = l.locationID
+    JOIN Court c ON l.addressID = c.addressID
+    JOIN Address a ON c.addressID = a.addressID
+    WHERE er.userID = ?
+    AND e.eventDate >= CURDATE()
+    ORDER BY e.eventDate ASC, e.eventTime ASC
+    LIMIT 15
 ";
+
 
     $stmt = $con->prepare($query);
     if (!$stmt) {
