@@ -1695,7 +1695,9 @@ while ($row = mysqli_fetch_assoc($result)) {
 
 
             async function loadUpcomingEvents() {
-                const userID = <?php echo $userID ?: 'null'; ?>;
+                const userID = Number(<?php echo isset($userID) ? json_encode($userID) : 'null'; ?>);
+                if (!userID || isNaN(userID)) return;
+
                 const container = document.querySelector('.upcoming-events-list');
 
                 if (!userID || !container) return;

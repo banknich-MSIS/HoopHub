@@ -1,71 +1,70 @@
 <?php
+ob_start();
 header('Content-Type: application/json');
 require_once 'db_connect.php';
 
-// Initialize response with default values
-$response = [
-    'success' => false,
-    'message' => '',
-    'events' => []
-];
+// Enable detailed error reporting
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
+// Initialize response
+$response = ['success' => false, 'message' => 'Initialization error', 'events' => []];
 
 try {
-    // 1. Validate session and user ID
+    // 1. Validate session
     session_start();
     if (!isset($_SESSION['user'])) {
-        throw new Exception('Authentication required', 401);
+        throw new Exception('User not authenticated', 401);
     }
 
     // 2. Get and validate userID
     $requestedUserID = filter_input(INPUT_GET, 'userID', FILTER_VALIDATE_INT);
-    $loggedInUserID = $_SESSION['user']['userID'] ?? null;
+    $loggedInUserID = $_SESSION['user']['userID'];
 
-    // 3. Security check - ensure user can only view their own events
     if (!$requestedUserID || $requestedUserID != $loggedInUserID) {
         throw new Exception('Unauthorized access', 403);
     }
 
-    // 4. Database query with improved date handling
+    // 3. Verify database connection
+    if (!$con) {
+        throw new Exception('Database connection failed', 500);
+    }
+
+    // 4. Prepare query with error handling
     $query = "SELECT 
-                e.eventID, 
-                e.eventName,
-                DATE_FORMAT(e.eventDate, '%M %e, %Y') AS formattedDate,
-                DATE_FORMAT(e.eventTime, '%h:%i %p') AS formattedTime,
-                e.eventDate,
-                e.eventTime,
-                c.name AS courtName,
-                CONCAT(a.street, ', ', a.city, ', ', a.state) AS location,
-                e.eventType,
-                e.eventDescription
-              FROM EventRegistration er
-              JOIN Event e ON er.eventID = e.eventID
-              JOIN Location l ON e.locationID = l.locationID
-              JOIN Court c ON l.addressID = c.addressID
-              JOIN Address a ON c.addressID = a.addressID
-              WHERE er.userID = ?
-              AND (e.eventDate > CURDATE() OR 
-                  (e.eventDate = CURDATE() AND e.eventTime >= TIME(NOW())))
-              ORDER BY e.eventDate ASC, e.eventTime ASC
-              LIMIT 15";
+            e.eventID, 
+            e.eventName,
+            e.eventDate,
+            e.eventTime,
+            DATE_FORMAT(e.eventDate, '%M %e, %Y') AS formattedDate,
+            TIME_FORMAT(e.eventTime, '%h:%i %p') AS formattedTime,
+            c.name AS courtName,
+            CONCAT(a.street, ', ', a.city) AS location,
+            e.eventType
+            FROM EventRegistration er
+            JOIN Event e ON er.eventID = e.eventID
+            JOIN Location l ON e.locationID = l.locationID
+            JOIN Court c ON l.addressID = c.addressID
+            JOIN Address a ON c.addressID = a.addressID
+            WHERE er.userID = ?
+            AND e.eventDate >= CURDATE()
+            ORDER BY e.eventDate ASC, e.eventTime ASC
+            LIMIT 15";
 
     $stmt = $con->prepare($query);
     if (!$stmt) {
-        throw new Exception('Database preparation failed: ' . $con->error, 500);
+        throw new Exception('Query preparation failed: ' . $con->error, 500);
     }
 
-    $stmt->bind_param('i', $loggedInUserID);
-    if (!$stmt->execute()) {
-        throw new Exception('Database query failed: ' . $stmt->error, 500);
+    // 5. Execute with parameter binding
+    if (!$stmt->bind_param('i', $loggedInUserID) || !$stmt->execute()) {
+        throw new Exception('Query execution failed: ' . $stmt->error, 500);
     }
 
+    // 6. Process results
     $result = $stmt->get_result();
-    $events = [];
-
-    while ($row = $result->fetch_assoc()) {
-        // Format data for frontend
-        $row['dateTime'] = $row['formattedDate'] . ' at ' . $row['formattedTime'];
-        $events[] = $row;
-    }
+    $events = $result->fetch_all(MYSQLI_ASSOC);
 
     $response = [
         'success' => true,
@@ -76,14 +75,13 @@ try {
     // Detailed error response
     http_response_code($e->getCode() ?: 500);
     $response['message'] = $e->getMessage();
-    error_log("getUpcomingEvents Error: " . $e->getMessage());
+    error_log("ERROR [getUpcomingEvents]: " . $e->getMessage());
 } finally {
-    // Ensure JSON output
-    header('Content-Type: application/json');
-    echo json_encode($response);
-
-    // Clean up resources
+    // Clean up
     if (isset($stmt)) $stmt->close();
-    if (isset($con)) $con->close();
+
+    // Return JSON response
+    ob_end_clean();
+    echo json_encode($response);
     exit;
 }
