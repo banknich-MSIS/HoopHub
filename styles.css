@@ -1867,7 +1867,8 @@ div#eventDetailsMap {
 
 .map-footer {
   display: flex;
-  justify-content: center;
+  justify-content: left;
+  margin-left: 15px;
 }
 
 .selected-court-diplay {
@@ -1975,16 +1976,6 @@ input#max-participants {
   color: #333;
   text-align: left;
   margin-left: 10px;
-}
-
-/* Map Styles */
-.event-map {
-  height: 300px;
-  margin: 25px 0;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  background-color: #f5f5f5;
 }
 
 /* Attendee Section */
