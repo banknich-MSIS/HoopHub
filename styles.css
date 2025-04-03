@@ -2756,7 +2756,7 @@ textarea#event-description {
   gap: 2%;
 }
 
-.event-details h2 {
+.event-details-carousel h2 {
   margin: 0;
   border-bottom: 1.5px solid var(--accent-color);
   font-size: 1.5vw; /* Responsive font size */
