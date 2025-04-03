@@ -1034,6 +1034,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                     // Invalidate size after short delay
                     setTimeout(() => {
                         if (map) map.invalidateSize(true);
+                        map._onResize(); // Manually trigger resize
                     }, 100);
 
                     return map;
@@ -1042,6 +1043,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                     return null;
                 }
             }
+
 
             function addCourtMarkers(map, courts, clickHandler = null) {
                 const bounds = L.latLngBounds([]);
