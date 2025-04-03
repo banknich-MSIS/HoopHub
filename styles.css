@@ -2750,7 +2750,6 @@ textarea#event-description {
 
 .event-details p {
   margin: 0;
-  font-size: 1.2vw; /* Responsive font size */
   text-align: left;
   color: var(--text-light);
 }
@@ -2758,7 +2757,6 @@ textarea#event-description {
 .event-details h2 {
   margin: 0;
   border-bottom: 1.5px solid var(--accent-color);
-  font-size: 1.5vw; /* Responsive font size */
   text-align: left;
   color: var(--text-light);
 }
