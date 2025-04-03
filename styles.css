@@ -2787,8 +2787,12 @@ textarea#event-description {
 }
 
 .event-map {
+  margin-top: 10px;
   height: 325px; /* Adjust height as needed */
   width: 100%;
+  min-height: 250px;
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 /* Progress Bar */

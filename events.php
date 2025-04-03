@@ -169,16 +169,6 @@ while ($row = mysqli_fetch_assoc($result)) {
             margin: 15px 0;
         }
 
-        /* Ensure both maps maintain their size */
-        .event-map {
-            min-height: 250px;
-            /* Minimum height for both */
-            background: #f5f5f5;
-            border-radius: 8px;
-            overflow: hidden;
-            transition: height 0.3s ease;
-        }
-
         /* For the popup container */
         .popup-content.event-creation-popup {
             display: flex !important;
