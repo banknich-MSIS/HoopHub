@@ -677,7 +677,7 @@ while ($row = mysqli_fetch_assoc($result)) {
             const popupOverlay = document.getElementById("popupOverlay");
             const loginPopup = document.getElementById("loginPopup");
             const signupPopup = document.getElementById("signupPopup");
-            const eventCards = document.querySelectorAll(".upcoming-event-card");
+            const eventCards = document.querySelectorAll("upcoming-event-card");
             const playersPopup = document.getElementById("playerPopup");
             const addReviewPopup = document.getElementById("reviewPopup");
             const seeReviewPopup = document.getElementById("seeAllReviewsPopup");
@@ -941,7 +941,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                 });
             });
 
-            document.querySelectorAll(".upcoming-event-card").forEach(card => {
+            document.querySelectorAll("upcoming-event-card").forEach(card => {
                 card.addEventListener("click", function() {
                     const eventID = this.getAttribute("data-event-id");
                     fetchEventDetails(eventID);
