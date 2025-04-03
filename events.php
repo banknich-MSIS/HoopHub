@@ -394,7 +394,7 @@ while ($row = mysqli_fetch_assoc($result)) {
 
         <!-- Create Event Button -->
         <div class="action-footer">
-            <button type="submit" form="event-form" class="create-button">Create Event</button>
+            <button type="submit" form="event-form" class="create-event-button">Create Event</button>
         </div>
     </div>
     </div>
