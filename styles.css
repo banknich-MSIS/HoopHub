@@ -2745,7 +2745,6 @@ textarea#event-description {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2%;
-  background-color: var(--primary-color);
 }
 
 .event-details h2 {
