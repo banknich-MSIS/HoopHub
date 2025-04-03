@@ -51,11 +51,13 @@ try {
         a.street, a.city, a.state, a.zip
     FROM Event e
     LEFT JOIN Address a ON e.locationID = a.addressID
+    JOIN EventRegistration er ON er.eventID = e.eventID
     WHERE (e.status = 'Upcoming' OR e.status = 'Ongoing')
-    AND (e.isPublic = 1 OR e.createdByUserID = ?)
+    AND er.userID = ?  -- Only events the user has signed up for
     AND (e.registrationDeadline IS NULL OR e.registrationDeadline >= NOW())
     ORDER BY e.eventDate, e.eventTime
 ";
+
 
 
 
