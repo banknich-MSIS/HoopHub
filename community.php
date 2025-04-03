@@ -294,7 +294,7 @@ $userID = $_SESSION['userID'] ?? null;
                             <div class="event-card">
                                 <!-- Map container -->
                                 <div id="map-<?php echo $event['eventID']; ?>" class="event-map"></div>
-                                <div class="event-details">
+                                <div class="event-details-carousel">
                                     <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
                                     <p><?php echo htmlspecialchars("$eventDate at $eventTime"); ?></p>
                                     <p><?php echo htmlspecialchars($event['courtName']); ?></p>
