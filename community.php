@@ -347,7 +347,10 @@ $userID = $_SESSION['userID'] ?? null;
                                     <p><?php echo htmlspecialchars("$eventDate at $eventTime"); ?></p>
                                     <p><?php echo htmlspecialchars($event['courtName']); ?></p>
                                     <p><?php echo htmlspecialchars($event['fullAddress']); ?></p>
-                                    <button id="carouselRSVP" class="carousel-rsvp-button" data-event-id="<?php echo $event['eventID']; ?>">See Details</button>
+                                    <button class="carousel-rsvp-button"
+                                        data-event-id="<?php echo htmlspecialchars($event['eventID']); ?>">
+                                        See Details
+                                    </button>
                                 </div>
                             </div>
                         <?php endforeach; ?>
@@ -702,9 +705,13 @@ $userID = $_SESSION['userID'] ?? null;
             });
 
             document.addEventListener("click", function(e) {
-                if (e.target.classList.contains("carousel-rsvp-button")) {
-                    const eventID = e.target.getAttribute("data-event-id");
-                    fetchEventDetails(eventID);
+                const button = e.target.closest(".carousel-rsvp-button");
+                if (button) {
+                    e.preventDefault();
+                    const eventID = button.dataset.eventId;
+                    if (eventID) {
+                        fetchEventDetails(eventID);
+                    }
                 }
 
                 if (e.target.id === "confirmRSVP") {
