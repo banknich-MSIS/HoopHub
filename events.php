@@ -1169,7 +1169,7 @@ while ($row = mysqli_fetch_assoc($result)) {
 
                     // Initialize map after popup is fully rendered
                     setTimeout(() => {
-                        const map = initMap('map-event-popup');
+                        const map = initEventCreationMap();
                         if (map) {
                             addCourtMarkers(map, <?php echo json_encode($courts); ?>, (court) => {
                                 selectedCourt = {
@@ -1183,41 +1183,13 @@ while ($row = mysqli_fetch_assoc($result)) {
 
                             // Setup search
                             setupMapSearch(map, 'searchInput');
+
                             // Force resize
                             setTimeout(() => map.invalidateSize(true), 150);
                         }
                     }, 100);
                 });
             });
-
-            function handleMapResizes() {
-                // Define map configurations
-                const maps = [{
-                        id: 'map-event-popup',
-                        height: 400
-                    }, // Larger map (event creation)
-                    {
-                        id: 'eventDetailsMap',
-                        height: 250
-                    } // Smaller map (event details)
-                ];
-
-                // Apply to each map
-                maps.forEach(mapConfig => {
-                    const container = document.getElementById(mapConfig.id);
-
-                    // Only proceed if the map exists
-                    if (container?._map) {
-                        // Set explicit height (avoids CSS conflicts)
-                        container.style.height = `${mapConfig.height}px`;
-
-                        // Fix rendering after a small delay
-                        setTimeout(() => {
-                            container._map.invalidateSize(true); // Critical Leaflet fix
-                        }, 100); // Short delay ensures DOM updates
-                    }
-                });
-            }
 
             // Cleanup when popup closes
             document.querySelector('#event-popup .close').addEventListener('click', function() {
