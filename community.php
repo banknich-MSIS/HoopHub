@@ -334,8 +334,7 @@ $userID = $_SESSION['userID'] ?? null;
                         $carouselEventsResult = $stmt->get_result();
                         $carouselEvents = $carouselEventsResult->fetch_all(MYSQLI_ASSOC);
                         ?>
-                        <?php
-                        foreach ($carouselEvents as $event):
+                        <?php foreach ($carouselEvents as $event):
                             $eventDate = date("F j, Y", strtotime($event['eventDate']));
                             $eventTime = date("g:i A", strtotime($event['eventTime']));
                         ?>
@@ -705,10 +704,10 @@ $userID = $_SESSION['userID'] ?? null;
             });
 
             document.addEventListener("click", function(e) {
-                const button = e.target.closest(".carousel-rsvp-button");
-                if (button) {
-                    e.preventDefault();
-                    const eventID = button.dataset.eventId;
+                const detailsButton = event.target.closest(".carousel-rsvp-button");
+                if (detailsButton) {
+                    event.preventDefault();
+                    const eventID = detailsButton.dataset.eventId;
                     if (eventID) {
                         fetchEventDetails(eventID);
                     }
@@ -788,7 +787,7 @@ $userID = $_SESSION['userID'] ?? null;
                         // Open popup with the event data
                         openEventDetailsPopup(data.event);
 
-                        // Preserve existing RSVP button functionality
+                        // Handle RSVP button
                         const rsvpButton = document.getElementById("eventDetailsRsvpButton");
                         if (rsvpButton) {
                             const userID = <?php echo $userID ?: 'null'; ?>;
@@ -801,6 +800,9 @@ $userID = $_SESSION['userID'] ?? null;
                                 };
                             } else {
                                 checkUserRegistration(eventID, userID);
+                                rsvpButton.onclick = function() {
+                                    rsvpForEvent(eventID);
+                                };
                             }
                         }
                     })
@@ -893,9 +895,11 @@ $userID = $_SESSION['userID'] ?? null;
                 document.getElementById("eventDetailsTitle").textContent =
                     `${eventData.eventName || "Event"} - ${eventData.courtName || "Court"}`;
 
+                // Format the date and time properly
+                const eventDateTime = formatEventDateTime(eventData.eventDate, eventData.eventTime);
+
                 // Main details section
-                document.getElementById("eventDetailsDateTime").textContent =
-                    formatEventDateTime(eventData.eventDate, eventData.eventTime);
+                document.getElementById("eventDetailsDateTime").textContent = eventDateTime;
                 document.getElementById("eventDetailsLocation").textContent =
                     eventData.fullAddress || `${eventData.street}, ${eventData.city}, ${eventData.state} ${eventData.zip}`;
                 document.getElementById("eventDetailsType").textContent =
@@ -949,62 +953,38 @@ $userID = $_SESSION['userID'] ?? null;
                 }
 
                 // 5. Load attendees and open popup
-                fetchEventAttendees(eventData.eventID);
-                openPopup(eventDetailsPopup);
+                fetchEventAttendees(eventData.eventID)
+                    .then(() => {
+                        // After attendees are loaded, open the popup
+                        openPopup(eventDetailsPopup);
+
+                        // Set focus to the popup for accessibility
+                        eventDetailsPopup.setAttribute('tabindex', '-1');
+                        eventDetailsPopup.focus();
+                    })
+                    .catch(error => {
+                        console.error("Error loading attendees:", error);
+                        // Still open popup even if attendees fail to load
+                        openPopup(eventDetailsPopup);
+                    });
             }
 
-            function initEventDetailsMap(lat, lng, eventName) {
-                const mapContainer = document.getElementById('eventDetailsMap');
-
-                // Set fixed size
-                mapContainer.style.height = '250px';
-                mapContainer.style.width = '100%';
-
-                // Initialize map
-                const map = L.map(mapContainer, {
-                    center: [lat, lng],
-                    zoom: 17,
-                    dragging: false,
-                    scrollWheelZoom: false
-                });
-
-                // Add tile layer
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                    attribution: '© OpenStreetMap contributors'
-                }).addTo(map);
-
-                // Add simple marker (no popup as requested)
-                const customIcon = L.icon({
-                    iconUrl: "Images/Icons/basketballPingIcon.svg",
-                    iconSize: [32, 32],
-                    iconAnchor: [16, 32]
-                });
-
-                L.marker([lat, lng], {
-                    icon: customIcon
-                }).addTo(map);
-
-                // Force resize
-                setTimeout(() => {
-                    map.invalidateSize(true);
-                    map.setView([lat, lng], 17);
-                }, 150);
-
-                // Store reference
-                mapContainer._map = map;
-                return map;
-            }
-
+            // Helper function to format date and time
             function formatEventDateTime(dateStr, timeStr) {
-                const date = new Date(`${dateStr}T${timeStr}`);
-                return date.toLocaleString('en-US', {
-                    weekday: 'long',
-                    month: 'long',
-                    day: 'numeric',
-                    year: 'numeric',
-                    hour: '2-digit',
-                    minute: '2-digit'
-                });
+                try {
+                    const date = new Date(`${dateStr}T${timeStr}`);
+                    return date.toLocaleString('en-US', {
+                        weekday: 'long',
+                        month: 'long',
+                        day: 'numeric',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                } catch (e) {
+                    console.error("Error formatting date:", e);
+                    return `${dateStr} at ${timeStr}`; // Fallback to raw values
+                }
             }
 
             function fetchEventAttendees(eventID) {
