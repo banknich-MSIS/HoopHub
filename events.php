@@ -1010,38 +1010,42 @@ while ($row = mysqli_fetch_assoc($result)) {
                 // Force reflow
                 void mapContainer.offsetWidth;
 
-                try {
-                    const map = L.map(mapContainer, {
-                        center: center,
-                        zoom: zoom,
-                        fadeAnimation: false,
-                        zoomAnimation: true,
-                        dragging: draggable, // Use the draggable flag here
-                        scrollWheelZoom: true,
-                        touchZoom: true
-                    });
+                setTimeout(function() {
+                    try {
+                        const map = L.map(mapContainer, {
+                            center: center,
+                            zoom: zoom,
+                            fadeAnimation: false,
+                            zoomAnimation: true,
+                            dragging: draggable,
+                            scrollWheelZoom: true,
+                            touchZoom: true
+                        });
 
-                    // Add tile layer
-                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                        attribution: '&copy; OpenStreetMap contributors',
-                        noWrap: true,
-                        detectRetina: true
-                    }).addTo(map);
+                        // Add tile layer
+                        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; OpenStreetMap contributors',
+                            noWrap: true,
+                            detectRetina: true
+                        }).addTo(map);
 
-                    // Store reference to map
-                    mapContainer._map = map;
+                        // Store reference to map
+                        mapContainer._map = map;
 
-                    // Invalidate size after short delay
-                    setTimeout(() => {
-                        if (map) map.invalidateSize(true);
-                        map._onResize(); // Manually trigger resize
-                    }, 100);
+                        // Invalidate size after short delay to ensure correct rendering
+                        setTimeout(() => {
+                            if (map) {
+                                map.invalidateSize(true);
+                                map._onResize(); // Manually trigger resize
+                            }
+                        }, 100);
 
-                    return map;
-                } catch (error) {
-                    console.error('Map initialization failed:', error);
-                    return null;
-                }
+                        return map;
+                    } catch (error) {
+                        console.error('Map initialization failed:', error);
+                        return null;
+                    }
+                }, 200); // Delay initialization by 200ms to allow layout updates
             }
 
             function addCourtMarkers(map, courts, clickHandler = null) {
