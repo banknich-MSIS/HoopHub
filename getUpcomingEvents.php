@@ -58,6 +58,7 @@ try {
         throw new Exception('Query preparation failed: ' . $con->error, 500);
     }
 
+    $stmt->bind_param('iii', $loggedInUserID, $loggedInUserID, $loggedInUserID);
     if (!$stmt->execute()) {
         throw new Exception('Query execution failed: ' . $stmt->error, 500);
     }
