@@ -1043,6 +1043,49 @@ $userID = $_SESSION['userID'] ?? null;
             }
 
 
+            function initEventDetailsMap(lat, lng, eventName) {
+                const mapContainer = document.getElementById('eventDetailsMap');
+
+                // Set fixed size
+                mapContainer.style.height = '250px';
+                mapContainer.style.width = '100%';
+
+                // Initialize map
+                const map = L.map(mapContainer, {
+                    center: [lat, lng],
+                    zoom: 17,
+                    dragging: false
+                });
+
+                // Add tile layer
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '© OpenStreetMap contributors'
+                }).addTo(map);
+
+                // Add simple marker (no popup as requested)
+                const customIcon = L.icon({
+                    iconUrl: "Images/Icons/basketballPingIcon.svg",
+                    iconSize: [32, 32],
+                    iconAnchor: [16, 32]
+                });
+
+                L.marker([lat, lng], {
+                    icon: customIcon
+                }).addTo(map);
+
+                // Force resize
+                setTimeout(() => {
+                    map.invalidateSize(true);
+                    map.setView([lat, lng], 17);
+                }, 150);
+
+                // Store reference
+                mapContainer._map = map;
+                return map;
+            }
+
+
+
 
             function checkUserRegistration(eventID, userID) {
                 if (!userID) return;
