@@ -1169,7 +1169,12 @@ while ($row = mysqli_fetch_assoc($result)) {
 
                     // Initialize map after popup is fully rendered
                     setTimeout(() => {
-                        const map = initEventCreationMap();
+                        // Make sure the popup is visible and the container has a height
+                        const mapContainer = document.getElementById('map-event-popup');
+                        mapContainer.style.height = '400px'; // Ensure height is set
+
+                        const map = initEventCreationMap(); // Ensure this function initializes correctly
+
                         if (map) {
                             addCourtMarkers(map, <?php echo json_encode($courts); ?>, (court) => {
                                 selectedCourt = {
@@ -1181,11 +1186,14 @@ while ($row = mysqli_fetch_assoc($result)) {
                                 updateSelectedCourtDisplay();
                             });
 
-                            // Setup search
+                            // Setup map search
                             setupMapSearch(map, 'searchInput');
 
-                            // Force resize
-                            setTimeout(() => map.invalidateSize(true), 150);
+                            // Force resize to make sure map is initialized correctly
+                            setTimeout(() => {
+                                map.invalidateSize(true);
+                                map.setView([39.1658, -86.5264], 13); // Reset map view (optional)
+                            }, 150);
                         }
                     }, 100);
                 });
