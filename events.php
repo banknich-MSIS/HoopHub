@@ -30,6 +30,7 @@ if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
 
+
 // Fetch events for the calendar (only if a user is logged in)
 $calendarEventsQuery = "
     SELECT 
@@ -41,8 +42,7 @@ $calendarEventsQuery = "
         CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
         c.latitude, 
         c.longitude, 
-        e.eventType,
-        e.isPublic
+        e.eventType
     FROM 
         Event e
     JOIN 
@@ -53,8 +53,7 @@ $calendarEventsQuery = "
         Address a ON c.addressID = a.addressID
     JOIN 
         EventRegistration er ON e.eventID = er.eventID
-    WHERE er.userID = $userID
-    ORDER BY e.eventDate ASC";
+";
 
 // Add user filter only if a user is logged in
 if ($userID) {
@@ -171,16 +170,6 @@ unset($location); // Break the reference
             border: 1px solid var(--accent-color);
             border-radius: 5px;
             width: 95%;
-        }
-
-        .private-badge {
-            background-color: #FFD700;
-            color: #000;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 0.8em;
-            margin-left: 8px;
-            font-weight: bold;
         }
 
         .event-creation-layout {
@@ -1567,53 +1556,100 @@ unset($location); // Break the reference
 
 
             async function loadUpcomingEvents() {
+                const userID = Number(<?php echo isset($userID) ? json_encode($userID) : 'null'; ?>);
+                if (!userID || isNaN(userID)) return;
+
                 const container = document.querySelector('.upcoming-events-list');
                 if (!container) return;
 
                 try {
-                    container.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading events...</div>';
+                    // Show loading state
+                    container.innerHTML = '<div class="loading-events">Loading your events...</div>';
 
-                    const response = await fetch('getUpcomingEvents.php');
-                    const {
-                        success,
-                        html,
-                        message
-                    } = await response.json();
+                    const response = await fetch(`getUpcomingEvents.php?userID=${userID}`);
 
-                    if (!success) throw new Error(message || 'Failed to load events');
+                    // Handle HTTP errors
+                    if (!response.ok) {
+                        const error = await response.text().catch(() => null);
+                        throw new Error(error || 'Network response was not ok');
+                    }
 
-                    container.innerHTML = html;
+                    const data = await response.json();
 
-                    // Attach event listeners
-                    container.querySelectorAll('.details-btn').forEach(btn => {
-                        btn.addEventListener('click', (e) => {
-                            e.stopPropagation();
-                            fetchEventDetails(btn.dataset.eventId);
+                    // Handle application errors
+                    if (!data?.success) {
+                        throw new Error(data?.message || 'Failed to load events');
+                    }
+
+                    // Clear existing events
+                    container.innerHTML = '';
+
+                    // Populate events or show empty state
+                    if (data.events?.length > 0) {
+                        data.events.forEach(event => {
+                            const eventDate = new Date(`${event.eventDate}T${event.eventTime}`);
+
+                            // Ensure currentRegistrations and maxParticipants are numbers and default to 0 if undefined
+                            const currentRegistrations = event.registeredCount || 0; // use registeredCount here
+                            const maxParticipants = event.maxParticipants || 0;
+
+                            const registrationText = `${currentRegistrations} / ${maxParticipants} registered`;
+
+                            const eventCard = document.createElement('div');
+                            eventCard.className = 'upcoming-event-card';
+                            eventCard.dataset.eventId = event.eventID;
+
+                            // Format the event date and time for a better display
+                            const formattedDate = eventDate.toLocaleString('en-US', {
+                                weekday: 'long', // e.g., "Monday"
+                                year: 'numeric',
+                                month: 'short', // e.g., "Apr"
+                                day: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit',
+                                hour12: true
+                            });
+
+                            eventCard.innerHTML = `
+                    <div class="event-header">
+                        <h3>${event.eventName}</h3>
+                        <span class="event-type-badge ${event.eventType.toLowerCase()}">
+                            ${event.eventType}
+                        </span>
+                    </div>
+                    <div class="event-details">
+                        <p><i class="far fa-calendar-alt"></i> ${formattedDate}</p>
+                        <p><i class="fas fa-map-marker-alt"></i> ${event.courtName}</p>
+                        <p><i class="fas fa-location-arrow"></i> ${event.fullAddress}</p>
+                        <p><i class="fas fa-users"></i> ${registrationText}</p>
+                    </div>
+                `;
+
+                            eventCard.addEventListener('click', () => fetchEventDetails(event.eventID));
+                            container.appendChild(eventCard);
                         });
-                    });
-
-                    container.querySelectorAll('.delete-btn').forEach(btn => {
-                        btn.addEventListener('click', (e) => {
-                            e.stopPropagation();
-                            if (confirm('Delete this event permanently?')) {
-                                deleteEvent(btn.dataset.eventId);
-                            }
-                        });
-                    });
-
+                    } else {
+                        container.innerHTML = `
+                <div class="no-events">
+                    <i class="far fa-calendar-times"></i>
+                    <p>No upcoming events scheduled</p>
+                </div>
+            `;
+                    }
                 } catch (error) {
-                    console.error('Event loading error:', error);
+                    console.error('Full error details:', error);
                     container.innerHTML = `
-            <div class="error">
+            <div class="error-state">
                 <i class="fas fa-exclamation-triangle"></i>
-                ${error.message || 'Error loading events'}
-                <button onclick="loadUpcomingEvents()">Retry</button>
+                <p>Failed to load events</p>
+                <p class="error-detail">${error.message}</p>
+                <button class="retry-btn" onclick="loadUpcomingEvents()">
+                    <i class="fas fa-sync-alt"></i> Try Again
+                </button>
             </div>
         `;
                 }
             }
-
-
 
 
 
@@ -1652,7 +1688,6 @@ unset($location); // Break the reference
             // ========== CALENDAR INITIALIZATION ==========
             const calendarEvents = <?php echo $userID ? json_encode($calendarEvents) : '[]'; ?>;
             const formattedEvents = calendarEvents.map((event) => ({
-                id: event.eventID, // Make sure to include the event ID
                 title: event.eventName,
                 start: event.eventDate + "T" + event.eventTime,
                 extendedProps: {
@@ -1661,8 +1696,7 @@ unset($location); // Break the reference
                     isPublic: event.isPublic,
                 },
                 className: "fc-event-" + event.eventType.toLowerCase(),
-                backgroundColor: event.isPublic ? '#1E90FF' : '#FFD700', // Different color for private events
-                borderColor: event.isPublic ? '#1E90FF' : '#FFD700',
+                backgroundColor: event.isPublic ? '#1E90FF' : '#FFD700',
             }));
 
             const calendarEl = document.getElementById("calendar-events");
