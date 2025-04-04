@@ -15,18 +15,18 @@ try {
     }
 
     // Prepare and execute query - IMPORTANT: Using Court's coordinates (c.latitude/c.longitude)
+    // In getEventDetails.php
     $query = "
-    SELECT 
-        e.*,
-        c.latitude,
-        c.longitude, 
-        c.name AS courtName,
-        CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress
-    FROM Event e
-    JOIN Location l ON e.locationID = l.locationID
-    JOIN Court c ON l.addressID = c.addressID  
-    JOIN Address a ON c.addressID = a.addressID
-    WHERE e.eventID = ?
+SELECT e.*, 
+       c.name AS courtName,
+       CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
+       c.latitude, c.longitude,
+       (SELECT COUNT(*) FROM EventRegistration WHERE eventID = e.eventID) AS registeredCount
+FROM Event e
+JOIN Location l ON e.locationID = l.locationID
+JOIN Court c ON l.addressID = c.addressID
+JOIN Address a ON c.addressID = a.addressID
+WHERE e.eventID = ?
 ";
 
     $stmt = $con->prepare($query);
