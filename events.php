@@ -1091,13 +1091,15 @@ while ($row = mysqli_fetch_assoc($result)) {
 
             // Initialize event creation map
             function initEventCreationMap() {
-                const map = initMap('map-event-popup', [39.1658, -86.5264], 13);
+                // Initialize the map with draggable set to true
+                const map = initMap('map-event-popup', [39.1658, -86.5264], 13, true);
                 if (!map) return null;
 
                 // Set explicit size for creation map
                 const container = document.getElementById('map-event-popup');
                 container.style.height = '400px';
 
+                // Add court markers to the map
                 addCourtMarkers(map, <?php echo json_encode($courts); ?>, (court) => {
                     selectedCourt = {
                         id: court.courtID,
@@ -1108,7 +1110,9 @@ while ($row = mysqli_fetch_assoc($result)) {
                     updateSelectedCourtDisplay();
                 });
 
+                // Set up map search input functionality
                 setupMapSearch(map, 'searchInput');
+
                 return map;
             }
 
@@ -1449,9 +1453,8 @@ while ($row = mysqli_fetch_assoc($result)) {
                 const map = L.map(mapContainer, {
                     center: [lat, lng],
                     zoom: 17,
-                    dragging: true,
-                    scrollWheelZoom: false,
-                    zoomControl: true
+                    dragging: false,
+                    scrollWheelZoom: false
                 });
 
                 // Add tile layer
