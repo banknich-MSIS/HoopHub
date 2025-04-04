@@ -65,16 +65,6 @@ $calendarEventsQuery .= " ORDER BY e.eventDate ASC;";
 $calendarEventsResult = mysqli_query($con, $calendarEventsQuery);
 $calendarEvents = mysqli_fetch_all($calendarEventsResult, MYSQLI_ASSOC);
 
-// Add event type filter
-if (!empty($eventType)) {
-    $calendarEventsQuery .= " AND e.eventType = '$eventType'";
-}
-
-// Add zip code filter
-if (!empty($zipCode)) {
-    $calendarEventsQuery .= " AND a.zip = '$zipCode'";
-}
-
 // Fetch upcoming events for the logged-in user (within the next 3 weeks)
 // Replace your upcoming events query with:
 if ($userID) {
@@ -678,7 +668,6 @@ while ($row = mysqli_fetch_assoc($result)) {
 
             loadUpcomingEvents();
 
-            let searchTimeout;
             let openPopups = [];
 
             // ========== POPUP MANAGEMENT FUNCTIONS ==========
