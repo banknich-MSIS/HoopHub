@@ -987,7 +987,7 @@ while ($row = mysqli_fetch_assoc($result)) {
             // Global map variables
             let mainMap = null;
 
-            function initMap(containerId, center = [39.1658, -86.5264], zoom = 13) {
+            function initMap(containerId, center = [39.1658, -86.5264], zoom = 13, draggable = true) {
                 const mapContainer = document.getElementById(containerId);
 
                 if (!mapContainer) {
@@ -1016,7 +1016,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                         zoom: zoom,
                         fadeAnimation: false,
                         zoomAnimation: true,
-                        dragging: true,
+                        dragging: draggable, // Use the draggable flag here
                         scrollWheelZoom: true,
                         touchZoom: true
                     });
@@ -1043,7 +1043,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                     return null;
                 }
             }
-
 
             function addCourtMarkers(map, courts, clickHandler = null) {
                 const bounds = L.latLngBounds([]);
@@ -1241,8 +1240,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                 const map = L.map(mapContainer, {
                     center: [lat, lng],
                     zoom: 17,
-                    dragging: false,
-                    scrollWheelZoom: false
+                    dragging: false
                 });
 
                 // Add tile layer
