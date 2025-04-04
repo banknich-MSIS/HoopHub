@@ -38,7 +38,8 @@ try {
         c.latitude,
         c.longitude,
         c.name AS courtName,
-        CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress
+        CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
+        (SELECT COUNT(*) FROM EventRegistration er WHERE er.eventID = e.eventID) AS registeredCount
     FROM Event e
     JOIN Location l ON e.locationID = l.locationID
     JOIN Court c ON l.addressID = c.addressID
@@ -47,6 +48,7 @@ try {
     WHERE (e.status = 'Upcoming' OR e.status = 'Ongoing')
     AND er.userID = ?
     AND (e.registrationDeadline IS NULL OR e.registrationDeadline >= NOW())
+    GROUP BY e.eventID  -- Important when using aggregate functions
     ORDER BY e.eventDate, e.eventTime
     ";
 
@@ -68,6 +70,7 @@ try {
         $event['latitude'] = (float)$event['latitude'];
         $event['longitude'] = (float)$event['longitude'];
         $event['maxParticipants'] = $event['maxParticipants'] ?? 0;
+        $event['registeredCount'] = (int)$event['registeredCount'];
     }
 
     $response = [
