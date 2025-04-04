@@ -1722,7 +1722,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                             const eventDate = new Date(`${event.eventDate}T${event.eventTime}`);
 
                             // Ensure currentRegistrations and maxParticipants are numbers and default to 0 if undefined
-                            const currentRegistrations = event.currentRegistrations || 0;
+                            const currentRegistrations = event.registeredCount || 0; // use registeredCount here
                             const maxParticipants = event.maxParticipants || 0;
 
                             const registrationText = `${currentRegistrations} / ${maxParticipants} registered`;
@@ -1743,46 +1743,46 @@ while ($row = mysqli_fetch_assoc($result)) {
                             });
 
                             eventCard.innerHTML = `
-            <div class="event-header">
-                <h3>${event.eventName}</h3>
-                <span class="event-type-badge ${event.eventType.toLowerCase()}">
-                    ${event.eventType}
-                </span>
-            </div>
-            <div class="event-details">
-                <p><i class="far fa-calendar-alt"></i> ${formattedDate}</p>
-                <p><i class="fas fa-map-marker-alt"></i> ${event.courtName}</p>
-                <p><i class="fas fa-location-arrow"></i> ${event.fullAddress}</p>
-                <p><i class="fas fa-users"></i> ${registrationText}</p>
-            </div>
-        `;
+                    <div class="event-header">
+                        <h3>${event.eventName}</h3>
+                        <span class="event-type-badge ${event.eventType.toLowerCase()}">
+                            ${event.eventType}
+                        </span>
+                    </div>
+                    <div class="event-details">
+                        <p><i class="far fa-calendar-alt"></i> ${formattedDate}</p>
+                        <p><i class="fas fa-map-marker-alt"></i> ${event.courtName}</p>
+                        <p><i class="fas fa-location-arrow"></i> ${event.fullAddress}</p>
+                        <p><i class="fas fa-users"></i> ${registrationText}</p>
+                    </div>
+                `;
 
                             eventCard.addEventListener('click', () => fetchEventDetails(event.eventID));
                             container.appendChild(eventCard);
                         });
                     } else {
                         container.innerHTML = `
-        <div class="no-events">
-            <i class="far fa-calendar-times"></i>
-            <p>No upcoming events scheduled</p>
-        </div>
-    `;
+                <div class="no-events">
+                    <i class="far fa-calendar-times"></i>
+                    <p>No upcoming events scheduled</p>
+                </div>
+            `;
                     }
                 } catch (error) {
                     console.error('Full error details:', error);
                     container.innerHTML = `
-        <div class="error-state">
-            <i class="fas fa-exclamation-triangle"></i>
-            <p>Failed to load events</p>
-            <p class="error-detail">${error.message}</p>
-            <button class="retry-btn" onclick="loadUpcomingEvents()">
-                <i class="fas fa-sync-alt"></i> Try Again
-            </button>
-        </div>
-    `;
+            <div class="error-state">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p>Failed to load events</p>
+                <p class="error-detail">${error.message}</p>
+                <button class="retry-btn" onclick="loadUpcomingEvents()">
+                    <i class="fas fa-sync-alt"></i> Try Again
+                </button>
+            </div>
+        `;
                 }
-
             }
+
 
 
 
