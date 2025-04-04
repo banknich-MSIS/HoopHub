@@ -105,14 +105,6 @@ $locationsQuery = "
 $locationsResult = mysqli_query($con, $locationsQuery);
 $locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
 
-$courtQuery = "
-    SELECT c.courtID, c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address, c.latitude, c.longitude
-    FROM Court c
-    JOIN Address a ON c.addressID = a.addressID
-    WHERE a.addressType = 'Court';
-";
-$result = mysqli_query($con, $courtQuery);
-
 if (!$result) {
     die("Error with SQL query: " . mysqli_error($con));
 }
@@ -182,60 +174,7 @@ while ($row = mysqli_fetch_assoc($result)) {
         }
 
         .event-creation-layout {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-        }
-
-        /* Switch Toggle */
-        .switch-group {
             display: flex;
-            align-items: center;
-        }
-
-        .switch {
-            position: relative;
-            display: inline-block;
-            width: 50px;
-            height: 24px;
-            margin-right: 10px;
-        }
-
-        .switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
-
-        .slider {
-            position: absolute;
-            cursor: pointer;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-color: #ccc;
-            transition: .4s;
-            border-radius: 24px;
-        }
-
-        .slider:before {
-            position: absolute;
-            content: "";
-            height: 16px;
-            width: 16px;
-            left: 4px;
-            bottom: 4px;
-            background-color: white;
-            transition: .4s;
-            border-radius: 50%;
-        }
-
-        input:checked+.slider {
-            background-color: #3498db;
-        }
-
-        input:checked+.slider:before {
-            transform: translateX(26px);
         }
     </style>
 
@@ -376,7 +315,6 @@ while ($row = mysqli_fetch_assoc($result)) {
         <div class="action-footer">
             <button type="submit" form="event-form" class="create-event-button">Create Event</button>
         </div>
-    </div>
     </div>
 
 
@@ -657,10 +595,6 @@ while ($row = mysqli_fetch_assoc($result)) {
             const loginPopup = document.getElementById("loginPopup");
             const signupPopup = document.getElementById("signupPopup");
             const eventCards = document.querySelectorAll(".upcoming-event-card");
-            const playersPopup = document.getElementById("playerPopup");
-            const addReviewPopup = document.getElementById("reviewPopup");
-            const seeReviewPopup = document.getElementById("seeAllReviewsPopup");
-            const alreadyReviewed = document.getElementById("alreadyReviewedPopup");
             const eventDetailsPopup = document.getElementById("eventDetailsPopup");
             const rsvpButton = document.getElementById("eventDetailsRsvpButton");
             const deleteButton = document.getElementById("eventDetailsDeleteButton");
@@ -1861,23 +1795,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                 loadMoreBtn.textContent = 'Load More';
                 loadMoreBtn.addEventListener('click', loadMoreEvents);
                 loadMoreContainer.appendChild(loadMoreBtn);
-            }
-
-            // ========== EVENT POPUP AND LOCATION SEARCH ==========
-            const eventPopup = document.getElementById("event-popup");
-            const openPopupButton = document.getElementById("add-event-button");
-
-            if (eventPopup && openPopupButton) {
-                openPopupButton.addEventListener("click", () => {
-                    const userID = <?php echo $userID ? $userID : 'null'; ?>;
-                    if (!userID) {
-                        requireLogin(() => {
-                            eventPopup.style.display = "block";
-                        });
-                    } else {
-                        eventPopup.style.display = "block";
-                    }
-                });
             }
 
             // ========== MAP INITIALIZATION AND MARKERS ==========
