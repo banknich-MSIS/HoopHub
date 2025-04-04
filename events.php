@@ -972,10 +972,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                     .catch(error => console.error("Error fetching users:", error));
             }
 
-            // Global variable to track the create event map
-            // Global map variables
-            let mainMap = null;
-
             function initMap(containerId, center = [39.1658, -86.5264], zoom = 13, draggable = true) {
                 const mapContainer = document.getElementById(containerId);
 
@@ -1238,39 +1234,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                 mapContainer._map = map;
                 return map;
             }
-
-            function handleSearch() {
-                const searchTerm = document.getElementById('searchInput').value.toLowerCase();
-                if (!window.createEventMap) return;
-
-                createEventMap.eachLayer(layer => {
-                    if (layer instanceof L.Marker) {
-                        try {
-                            const popupContent = layer.getPopup()?.getContent()?.toLowerCase() || '';
-                            const matchesSearchTerm = popupContent.includes(searchTerm);
-                            layer.setOpacity(matchesSearchTerm ? 1 : 0.3);
-                        } catch (e) {
-                            console.warn("Error processing marker:", e);
-                            layer.setOpacity(0.3);
-                        }
-                    }
-                });
-            }
-
-            function setupSearch() {
-                const searchInput = document.getElementById('searchInput');
-                if (!searchInput) return;
-
-                searchInput.addEventListener('keyup', function(event) {
-                    if (event.key === 'Enter' || event.key !== 'Enter') {
-                        handleSearch();
-                    }
-                });
-            }
-
-            // Initialize search functionality
-            setupSearch();
-
 
             function updateSelectedCourtDisplay() {
                 if (selectedCourt) {
@@ -1947,20 +1910,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                     marker,
                     court
                 });
-            }
-
-            function updateMarkers(searchText) {
-                markers.forEach(({
-                    marker
-                }) => map.removeLayer(marker));
-
-                const filteredCourts = courts.filter(
-                    (court) =>
-                    court.name.toLowerCase().includes(searchText.toLowerCase()) ||
-                    court.full_address.toLowerCase().includes(searchText.toLowerCase())
-                );
-
-                filteredCourts.forEach((court) => addMarker(court.latitude, court.longitude, court));
             }
 
             courts.forEach((court) => {
