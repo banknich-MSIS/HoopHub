@@ -2761,6 +2761,15 @@ textarea#event-description {
   color: var(--text-light);
 }
 
+.event-details-carousel {
+  height: 40%; /* Banner takes up 40% of the card */
+  padding: 3%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2%;
+  background-color: var(--primary-color);
+}
+
 .event-details-carousel h2 {
   margin: 0;
   border-bottom: 1.5px solid var(--accent-color);
