@@ -1449,8 +1449,9 @@ while ($row = mysqli_fetch_assoc($result)) {
                 const map = L.map(mapContainer, {
                     center: [lat, lng],
                     zoom: 17,
-                    dragging: false,
-                    scrollWheelZoom: false
+                    dragging: true,
+                    scrollWheelZoom: false,
+                    zoomControl: true
                 });
 
                 // Add tile layer
