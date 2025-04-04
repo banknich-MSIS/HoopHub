@@ -44,10 +44,14 @@ try {
     JOIN Location l ON e.locationID = l.locationID
     JOIN Court c ON l.addressID = c.addressID
     JOIN Address a ON c.addressID = a.addressID
+    LEFT JOIN EventRegistration er ON er.eventID = e.eventID AND er.userID = ?  -- User registration check (LEFT JOIN to keep events without registration)
     WHERE (e.status = 'Upcoming' OR e.status = 'Ongoing')
+    AND (e.createdByUserID = ? OR er.userID = ?)  -- Show events the user created or registered for
     AND (e.registrationDeadline IS NULL OR e.registrationDeadline >= NOW())
+    GROUP BY e.eventID
     ORDER BY e.eventDate, e.eventTime
-    ";
+";
+
 
     $stmt = $con->prepare($query);
     if (!$stmt) {
