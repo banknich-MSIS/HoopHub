@@ -103,22 +103,18 @@ $locationsQuery = "
         a.addressType = 'Court';
 ";
 $locationsResult = mysqli_query($con, $locationsQuery);
-$locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
 
-if (!$result) {
+if (!$locationsResult) {
     die("Error with SQL query: " . mysqli_error($con));
 }
 
-$locations = [];
-while ($row = mysqli_fetch_assoc($result)) {
-    // If lat/lng is missing, queue for geocoding
-    if (empty($row['latitude']) || empty($row['longitude'])) {
-        $row['needs_geocoding'] = true;
-    } else {
-        $row['needs_geocoding'] = false;
-    }
-    $locations[] = $row;
+$locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
+
+// Add needs_geocoding flag
+foreach ($locations as &$location) {
+    $location['needs_geocoding'] = empty($location['latitude']) || empty($location['longitude']);
 }
+unset($location); // Break the reference
 ?>
 <!DOCTYPE html>
 <html lang="en">
