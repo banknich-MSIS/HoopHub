@@ -45,7 +45,7 @@
                 <li><a href="community.php">Community</a></li>
                 <li><a href="events.php">Events</a></li>
                 <li><a href="userSearch.php">User Search</a></li>
-                <li><a href="gameInvite.php">Games</a></li>
+                <!--<li><a href="gameInvite.php">Games</a></li>-->
                 <li><a href="friendsList.php">Friends List</a></li>
                 <li>
                     <a href="myProfile.php" class="user-account-button">
