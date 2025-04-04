@@ -143,15 +143,63 @@ $userID = $_SESSION['userID'] ?? null;
             </div>
         </div>
 
-        <!-- Event RSVP Popup -->
-        <div id="eventRSVPPopup" class="popup">
+        <!-- Popup for Event Details -->
+        <div id="eventDetailsPopup" class="popup">
             <div class="popup-content">
                 <span class="close">&times;</span>
-                <h2 class="popup-header">Event Details</h2>
-                <div id="eventDetailsContainer" class="event-details-container">
-                    <!-- Event details will be inserted here -->
+                <h1 id="eventDetailsTitle" class="event-title"></h1>
+
+                <div class="event-details-container">
+                    <!-- Left Column -->
+                    <div class="event-info">
+                        <div class="detail-row">
+                            <span class="detail-label">Date & Time:</span>
+                            <span id="eventDetailsDateTime" class="detail-value"></span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Location:</span>
+                            <span id="eventDetailsLocation" class="detail-value"></span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Type:</span>
+                            <span id="eventDetailsType" class="detail-value"></span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Status:</span>
+                            <span id="eventDetailsStatus" class="detail-value"></span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">RSVP Deadline:</span>
+                            <span id="eventDetailsDeadline" class="detail-value"></span>
+                        </div>
+                        <div class="detail-row full-width">
+                            <span class="detail-label">Description:</span>
+                            <p id="eventDetailsDescription" class="detail-value"></p>
+                        </div>
+
+                        <!-- Map Container -->
+                        <div id="eventDetailsMap" class="event-map" style="height: 250px;"></div>
+
+                        <!-- Action Buttons -->
+                        <div class="event-actions">
+                            <button id="eventDetailsRsvpButton" class="rsvp-button">RSVP for this Event</button>
+                            <button id="eventDetailsDeleteButton" class="delete-button" style="display: none;">Delete Event</button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="attendee-info">
+                        <div class="attendee-header">
+                            <h3>Players Registered</h3>
+                            <div class="attendee-count" id="eventDetailsAttendeeCount">0/0</div>
+                        </div>
+
+                        <div id="eventDetailsAttendees" class="user-list">
+                            <!-- Attendees will be loaded here -->
+                            <div class="no-attendees">No players registered yet</div>
+                        </div>
+                    </div>
                 </div>
-                <button id="confirmRSVP" class="popup-button">RSVP Now</button>
             </div>
         </div>
 
@@ -299,7 +347,7 @@ $userID = $_SESSION['userID'] ?? null;
                                     <p><?php echo htmlspecialchars("$eventDate at $eventTime"); ?></p>
                                     <p><?php echo htmlspecialchars($event['courtName']); ?></p>
                                     <p><?php echo htmlspecialchars($event['fullAddress']); ?></p>
-                                    <button id="carouselRSVP" class="carousel-rsvp-button" data-event-id="<?php echo $event['eventID']; ?>">RSVP</button>
+                                    <button id="carouselRSVP" class="carousel-rsvp-button" data-event-id="<?php echo $event['eventID']; ?>">See Details</button>
                                 </div>
                             </div>
                         <?php endforeach; ?>
@@ -695,84 +743,157 @@ $userID = $_SESSION['userID'] ?? null;
                 }
             });
 
+            document.addEventListener('click', function(event) {
+                // Handle details button clicks (keep your existing one if you have it)
+                const detailsButton = event.target.closest('.details-button');
+                if (detailsButton) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    const eventID = detailsButton.getAttribute('data-event-id');
+                    console.log('Details button clicked, ID:', eventID); // Debug log
+                    if (eventID) {
+                        fetchEventDetails(eventID);
+                    }
+                }
+            });
+
             function fetchEventDetails(eventID) {
                 fetch(`getEventDetails.php?eventID=${eventID}`)
-                    .then(response => response.json())
+                    .then(response => {
+                        if (!response.ok) throw new Error('Network response was not ok');
+                        return response.json();
+                    })
                     .then(data => {
-                        if (data.success) {
-                            const event = data.event;
-                            const detailsContainer = document.getElementById("eventDetailsContainer");
+                        if (!data?.success) {
+                            console.error("Backend error:", data?.message);
+                            throw new Error(data?.message || "Invalid event data");
+                        }
 
-                            // Format date and time
-                            const eventDate = new Date(event.eventDate).toLocaleDateString();
-                            const eventTime = event.eventTime.substring(0, 5); // Get HH:MM format
+                        // Debug log to verify we're getting correct data
+                        console.log('Event details loaded:', {
+                            id: data.event.eventID,
+                            name: data.event.eventName,
+                            lat: data.event.latitude,
+                            lng: data.event.longitude,
+                            court: data.event.courtName
+                        });
 
-                            // Create HTML for event details
-                            detailsContainer.innerHTML = `
-                    <div class="event-detail">
-                        <h3>${event.eventName}</h3>
-                        <p><strong>Date:</strong> ${eventDate}</p>
-                        <p><strong>Time:</strong> ${eventTime}</p>
-                        <p><strong>Type:</strong> ${event.eventType}</p>
-                        <p><strong>Location:</strong> ${event.courtName || 'Not specified'}</p>
-                        <p><strong>Address:</strong> ${event.fullAddress}</p>
-                        <p><strong>Description:</strong> ${event.description || 'No description provided'}</p>
-                        <p><strong>Status:</strong> ${event.status || 'Open'}</p>
-                        ${event.maxParticipants ? `<p><strong>Max Participants:</strong> ${event.maxParticipants}</p>` : ''}
-                        ${event.registrationDeadline ? `<p><strong>Registration Deadline:</strong> ${new Date(event.registrationDeadline).toLocaleString()}</p>` : ''}
-                    </div>
-                `;
+                        // Open popup with the event data
+                        openEventDetailsPopup(data.event);
 
-                            // Store event ID on the RSVP button
-                            document.getElementById("confirmRSVP").setAttribute("data-event-id", eventID);
-
-                            // Open the popup
-                            openPopup(eventRSVPPopup);
-                        } else {
-                            throw new Error(data.message || 'Failed to fetch event details');
+                        // Preserve existing RSVP button functionality
+                        const rsvpButton = document.getElementById("eventDetailsRsvpButton");
+                        if (rsvpButton) {
+                            const userID = <?php echo $userID ?: 'null'; ?>;
+                            if (!userID) {
+                                rsvpButton.textContent = "Login to RSVP";
+                                rsvpButton.onclick = function() {
+                                    openPopupAuth(document.getElementById("loginPopup"), function() {
+                                        rsvpForEvent(eventID);
+                                    });
+                                };
+                            } else {
+                                checkUserRegistration(eventID, userID);
+                            }
                         }
                     })
                     .catch(error => {
-                        console.error("Error:", error);
-                        alert("Error loading event details: " + error.message);
+                        console.error("Error loading event details:", error);
+                        // Only show alert if popup didn't open successfully
+                        if (!document.getElementById("eventDetailsPopup").style.display === "block") {
+                            alert("Error loading event details: " + error.message);
+                        }
                     });
             }
 
-            // When populating the form, set the hidden eventID field
-            function fetchEventDetails(eventID) {
-                fetch(`getEventDetails.php?eventID=${eventID}`)
+            async function rsvpForEvent(eventID) {
+                const rsvpButton = document.getElementById("eventDetailsRsvpButton");
+                if (!rsvpButton) return;
+
+                const userID = <?php echo $userID ?: 'null'; ?>;
+                if (!userID) {
+                    openPopupAuth(document.getElementById("loginPopup"), () => rsvpForEvent(eventID));
+                    return;
+                }
+
+                try {
+                    // Visual feedback
+                    rsvpButton.disabled = true;
+                    const originalText = rsvpButton.textContent;
+                    rsvpButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+
+                    const isCanceling = originalText.includes("Cancel");
+                    const endpoint = isCanceling ? "cancelRegistration.php" : "registerForEvent.php";
+
+                    // 1. Update registration
+                    const response = await fetch(endpoint, {
+                        method: "POST",
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            eventID,
+                            userID
+                        })
+                    });
+
+                    if (!response.ok) {
+                        const errorText = await response.text();
+                        throw new Error(`Server error: ${response.status} - ${errorText}`);
+                    }
+
+                    const result = await response.json();
+                    if (!result?.success) {
+                        throw new Error(result?.message || 'Operation failed');
+                    }
+
+                    // 2. Update UI
+                    rsvpButton.textContent = isCanceling ? "RSVP for this Event" : "Cancel Registration";
+                    rsvpButton.classList.toggle("cancel-rsvp", !isCanceling);
+
+                    // 3. Update attendees list
+                    await fetchEventAttendees(eventID);
+
+                    // 4. Refresh events with error handling
+                    try {
+                        await loadUpcomingEvents();
+                    } catch (refreshError) {
+                        console.warn("Background refresh failed (non-critical):", refreshError);
+                    }
+
+                } catch (error) {
+                    console.error("RSVP Error:", error);
+                    alert(`Failed to update RSVP: ${error.message}`);
+
+                    // Reset button to previous state
+                    rsvpButton.textContent = originalText;
+                    rsvpButton.classList.toggle("cancel-rsvp", isCanceling);
+                } finally {
+                    rsvpButton.disabled = false;
+                }
+            }
+
+            function checkUserRegistration(eventID, userID) {
+                if (!userID) return;
+
+                fetch(`checkRegistration.php?eventID=${eventID}&userID=${userID}`)
                     .then(response => response.json())
                     .then(data => {
-                        if (data.success) {
-                            const event = data.event;
-                            const container = document.getElementById("eventDetailsContainer");
+                        if (!data.success) return;
 
-                            if (!container) {
-                                console.error("Event details container not found");
-                                return;
+                        const rsvpButton = document.getElementById("eventDetailsRsvpButton");
+                        if (rsvpButton) {
+                            if (data.isRegistered) {
+                                rsvpButton.textContent = "Cancel Registration";
+                                rsvpButton.classList.add("cancel-rsvp");
+                            } else {
+                                rsvpButton.textContent = "RSVP for this Event";
+                                rsvpButton.classList.remove("cancel-rsvp");
                             }
-
-                            // Format dates
-                            const eventDate = new Date(event.eventDate).toLocaleDateString();
-                            const eventTime = event.eventTime.substring(0, 5);
-                            const deadline = event.registrationDeadline ?
-                                new Date(event.registrationDeadline).toLocaleString() : 'None';
-
-                            container.innerHTML = `
-                    <h3>${event.eventName}</h3>
-                    <p><strong>Date:</strong> ${eventDate}</p>
-                    <p><strong>Time:</strong> ${eventTime}</p>
-                    <!-- Add other fields as needed -->
-                `;
-
-                            const rsvpBtn = document.getElementById("confirmRSVP");
-                            if (rsvpBtn) {
-                                rsvpBtn.setAttribute("data-event-id", eventID);
-                                openPopup(eventRSVPPopup);
-                            }
+                            rsvpButton.disabled = false;
                         }
                     })
-                    .catch(console.error);
+                    .catch(error => console.error('Error checking registration:', error));
             }
 
 
