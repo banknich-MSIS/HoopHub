@@ -597,19 +597,59 @@ while ($row = mysqli_fetch_assoc($result)) {
                     // Output the events
                     foreach ($events as $event):
                     ?>
-                        <div class="event-card-page" data-lat="<?php echo $event['latitude']; ?>" data-lng="<?php echo $event['longitude']; ?>">
+                        <div class="event-card-page"
+                            data-lat="<?php echo isset($event['latitude']) ? htmlspecialchars($event['latitude']) : ''; ?>"
+                            data-lng="<?php echo isset($event['longitude']) ? htmlspecialchars($event['longitude']) : ''; ?>">
                             <div class="event-header">
-                                <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
-                                <p class="event-type"><?php echo htmlspecialchars($event['eventType']); ?></p>
+                                <h2><?php echo isset($event['eventName']) ? htmlspecialchars($event['eventName']) : 'Event'; ?></h2>
+                                <?php if (isset($event['eventType'])): ?>
+                                    <p class="event-type"><?php echo htmlspecialchars($event['eventType']); ?></p>
+                                <?php endif; ?>
                             </div>
+
                             <div class="event-details-page">
-                                <p><strong>Date:</strong> <?php echo htmlspecialchars(date("F jS, Y", strtotime($event['eventDate']))); ?></p>
-                                <p><strong>Time:</strong> <?php echo date("g:i A", strtotime($event['eventTime'])); ?></p>
-                                <p><strong>Location:</strong> <?php echo htmlspecialchars($event['courtName']); ?></p>
-                                <p><strong>Description:</strong> <?php echo htmlspecialchars($event['eventDescription']); ?></p>
-                                <button class="details-button" data-event-id="<?php echo $event['eventID']; ?>">
-                                    See Details
-                                </button>
+                                <?php if (isset($event['eventDate'])): ?>
+                                    <p><strong>Date:</strong>
+                                        <?php
+                                        $date = new DateTime($event['eventDate']);
+                                        echo htmlspecialchars($date->format('F jS, Y'));
+                                        ?>
+                                    </p>
+                                <?php endif; ?>
+
+                                <?php if (isset($event['eventTime'])): ?>
+                                    <p><strong>Time:</strong>
+                                        <?php
+                                        $time = new DateTime($event['eventTime']);
+                                        echo htmlspecialchars($time->format('g:i A'));
+                                        ?>
+                                    </p>
+                                <?php endif; ?>
+
+                                <?php if (isset($event['courtName'])): ?>
+                                    <p><strong>Location:</strong> <?php echo htmlspecialchars($event['courtName']); ?></p>
+                                <?php endif; ?>
+
+                                <?php if (isset($event['fullAddress'])): ?>
+                                    <p class="event-address"><?php echo htmlspecialchars($event['fullAddress']); ?></p>
+                                <?php endif; ?>
+
+                                <?php if (isset($event['eventDescription'])): ?>
+                                    <p><strong>Description:</strong> <?php echo htmlspecialchars($event['eventDescription']); ?></p>
+                                <?php endif; ?>
+
+                                <?php if (isset($event['registeredCount']) && isset($event['maxParticipants'])): ?>
+                                    <p class="registration-count">
+                                        <strong>Registration:</strong>
+                                        <?php echo htmlspecialchars($event['registeredCount'] . '/' . $event['maxParticipants']); ?> spots filled
+                                    </p>
+                                <?php endif; ?>
+
+                                <?php if (isset($event['eventID'])): ?>
+                                    <button class="details-button" data-event-id="<?php echo htmlspecialchars($event['eventID']); ?>">
+                                        See Details
+                                    </button>
+                                <?php endif; ?>
                             </div>
                         </div>
                     <?php endforeach; ?>
