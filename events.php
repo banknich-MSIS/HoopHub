@@ -597,59 +597,19 @@ while ($row = mysqli_fetch_assoc($result)) {
                     // Output the events
                     foreach ($events as $event):
                     ?>
-                        <div class="event-card-page"
-                            data-lat="<?php echo isset($event['latitude']) ? htmlspecialchars($event['latitude']) : ''; ?>"
-                            data-lng="<?php echo isset($event['longitude']) ? htmlspecialchars($event['longitude']) : ''; ?>">
+                        <div class="event-card-page" data-lat="<?php echo $event['latitude']; ?>" data-lng="<?php echo $event['longitude']; ?>">
                             <div class="event-header">
-                                <h2><?php echo isset($event['eventName']) ? htmlspecialchars($event['eventName']) : 'Event'; ?></h2>
-                                <?php if (isset($event['eventType'])): ?>
-                                    <p class="event-type"><?php echo htmlspecialchars($event['eventType']); ?></p>
-                                <?php endif; ?>
+                                <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
+                                <p class="event-type"><?php echo htmlspecialchars($event['eventType']); ?></p>
                             </div>
-
                             <div class="event-details-page">
-                                <?php if (isset($event['eventDate'])): ?>
-                                    <p><strong>Date:</strong>
-                                        <?php
-                                        $date = new DateTime($event['eventDate']);
-                                        echo htmlspecialchars($date->format('F jS, Y'));
-                                        ?>
-                                    </p>
-                                <?php endif; ?>
-
-                                <?php if (isset($event['eventTime'])): ?>
-                                    <p><strong>Time:</strong>
-                                        <?php
-                                        $time = new DateTime($event['eventTime']);
-                                        echo htmlspecialchars($time->format('g:i A'));
-                                        ?>
-                                    </p>
-                                <?php endif; ?>
-
-                                <?php if (isset($event['courtName'])): ?>
-                                    <p><strong>Location:</strong> <?php echo htmlspecialchars($event['courtName']); ?></p>
-                                <?php endif; ?>
-
-                                <?php if (isset($event['fullAddress'])): ?>
-                                    <p class="event-address"><?php echo htmlspecialchars($event['fullAddress']); ?></p>
-                                <?php endif; ?>
-
-                                <?php if (isset($event['eventDescription'])): ?>
-                                    <p><strong>Description:</strong> <?php echo htmlspecialchars($event['eventDescription']); ?></p>
-                                <?php endif; ?>
-
-                                <?php if (isset($event['registeredCount']) && isset($event['maxParticipants'])): ?>
-                                    <p class="registration-count">
-                                        <strong>Registration:</strong>
-                                        <?php echo htmlspecialchars($event['registeredCount'] . '/' . $event['maxParticipants']); ?> spots filled
-                                    </p>
-                                <?php endif; ?>
-
-                                <?php if (isset($event['eventID'])): ?>
-                                    <button class="details-button" data-event-id="<?php echo htmlspecialchars($event['eventID']); ?>">
-                                        See Details
-                                    </button>
-                                <?php endif; ?>
+                                <p><strong>Date:</strong> <?php echo htmlspecialchars(date("F jS, Y", strtotime($event['eventDate']))); ?></p>
+                                <p><strong>Time:</strong> <?php echo date("g:i A", strtotime($event['eventTime'])); ?></p>
+                                <p><strong>Location:</strong> <?php echo htmlspecialchars($event['courtName']); ?></p>
+                                <p><strong>Description:</strong> <?php echo htmlspecialchars($event['eventDescription']); ?></p>
+                                <button class="details-button" data-event-id="<?php echo $event['eventID']; ?>">
+                                    See Details
+                                </button>
                             </div>
                         </div>
                     <?php endforeach; ?>
@@ -1760,52 +1720,68 @@ while ($row = mysqli_fetch_assoc($result)) {
                     if (data.events?.length > 0) {
                         data.events.forEach(event => {
                             const eventDate = new Date(`${event.eventDate}T${event.eventTime}`);
+
+                            // Ensure currentRegistrations and maxParticipants are numbers and default to 0 if undefined
+                            const currentRegistrations = event.currentRegistrations || 0;
+                            const maxParticipants = event.maxParticipants || 0;
+
+                            const registrationText = `${currentRegistrations} / ${maxParticipants} registered`;
+
                             const eventCard = document.createElement('div');
                             eventCard.className = 'upcoming-event-card';
                             eventCard.dataset.eventId = event.eventID;
 
-                            // Calculate the registration percentage or available spots
-                            const registrationText = `${event.currentRegistrations} / ${event.maxParticipants} registered`;
+                            // Format the event date and time for a better display
+                            const formattedDate = eventDate.toLocaleString('en-US', {
+                                weekday: 'long', // e.g., "Monday"
+                                year: 'numeric',
+                                month: 'short', // e.g., "Apr"
+                                day: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit',
+                                hour12: true
+                            });
 
                             eventCard.innerHTML = `
-                    <div class="event-header">
-                        <h3>${event.eventName}</h3>
-                        <span class="event-type-badge ${event.eventType.toLowerCase()}">
-                            ${event.eventType}
-                        </span>
-                    </div>
-                    <div class="event-details">
-                        <p><i class="far fa-calendar-alt"></i> ${eventDate.toLocaleString()}</p>
-                        <p><i class="fas fa-map-marker-alt"></i> ${event.courtName}</p>
-                        <p><i class="fas fa-location-arrow"></i> ${event.fullAddress}</p>
-                        <p><i class="fas fa-users"></i> ${registrationText}</p>
-                    </div>
-                `;
+            <div class="event-header">
+                <h3>${event.eventName}</h3>
+                <span class="event-type-badge ${event.eventType.toLowerCase()}">
+                    ${event.eventType}
+                </span>
+            </div>
+            <div class="event-details">
+                <p><i class="far fa-calendar-alt"></i> ${formattedDate}</p>
+                <p><i class="fas fa-map-marker-alt"></i> ${event.courtName}</p>
+                <p><i class="fas fa-location-arrow"></i> ${event.fullAddress}</p>
+                <p><i class="fas fa-users"></i> ${registrationText}</p>
+            </div>
+        `;
 
                             eventCard.addEventListener('click', () => fetchEventDetails(event.eventID));
                             container.appendChild(eventCard);
                         });
                     } else {
                         container.innerHTML = `
-                <div class="no-events">
-                    <i class="far fa-calendar-times"></i>
-                    <p>No upcoming events scheduled</p>
-                </div>
-            `;
+        <div class="no-events">
+            <i class="far fa-calendar-times"></i>
+            <p>No upcoming events scheduled</p>
+        </div>
+    `;
                     }
                 } catch (error) {
                     console.error('Full error details:', error);
                     container.innerHTML = `
-            <div class="error-state">
-                <i class="fas fa-exclamation-triangle"></i>
-                <p>Failed to load events</p>
-                <p class="error-detail">${error.message}</p>
-                <button class="retry-btn" onclick="loadUpcomingEvents()">
-                    <i class="fas fa-sync-alt"></i> Try Again
-                </button>
-            </div>
-        `;
+        <div class="error-state">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p>Failed to load events</p>
+            <p class="error-detail">${error.message}</p>
+            <button class="retry-btn" onclick="loadUpcomingEvents()">
+                <i class="fas fa-sync-alt"></i> Try Again
+            </button>
+        </div>
+    `;
                 }
+
             }
 
 
