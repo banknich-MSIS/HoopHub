@@ -170,7 +170,8 @@ unset($location); // Break the reference
         }
 
         .event-creation-layout {
-            display: flex;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
         }
     </style>
 
