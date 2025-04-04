@@ -14,24 +14,26 @@ try {
     $userID = $_SESSION['user']['userID'];
 
     $query = "
-        SELECT 
-            e.eventID, e.eventName, e.eventDate, e.eventTime,
-            e.eventType, e.isPublic, e.eventDescription,
-            c.name AS courtName, c.latitude, c.longitude,
-            CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
-            (SELECT COUNT(*) FROM EventRegistration WHERE eventID = e.eventID) AS registeredCount,
-            e.maxParticipants,
-            EXISTS(SELECT 1 FROM EventRegistration WHERE eventID = e.eventID AND userID = ?) AS isRegistered,
-            (e.createdByUserID = ?) AS isCreator
-        FROM Event e
-        JOIN Location l ON e.locationID = l.locationID
-        JOIN Court c ON l.addressID = c.addressID
-        JOIN Address a ON c.addressID = a.addressID
-        JOIN EventRegistration er ON e.eventID = er.eventID
-        WHERE er.userID = ?
-        AND e.eventDate >= CURDATE()
-        ORDER BY e.eventDate ASC
-        LIMIT 10";
+    SELECT 
+        e.eventID, e.eventName, e.eventDate, e.eventTime,
+        e.eventType, e.isPublic, e.eventDescription,
+        c.name AS courtName, c.latitude, c.longitude,
+        CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
+        (SELECT COUNT(*) FROM EventRegistration WHERE eventID = e.eventID) AS registeredCount,
+        e.maxParticipants,
+        EXISTS(SELECT 1 FROM EventRegistration WHERE eventID = e.eventID AND userID = ?) AS isRegistered,
+        (e.createdByUserID = ?) AS isCreator
+    FROM Event e
+    JOIN Location l ON e.locationID = l.locationID
+    JOIN Court c ON l.addressID = c.addressID
+    JOIN Address a ON c.addressID = a.addressID
+    WHERE EXISTS (
+        SELECT 1 FROM EventRegistration er 
+        WHERE er.eventID = e.eventID AND er.userID = ?
+    )
+    AND e.eventDate >= CURDATE()
+    ORDER BY e.eventDate ASC
+    LIMIT 10";
 
     $stmt = $con->prepare($query);
     $stmt->bind_param('iii', $userID, $userID, $userID);
