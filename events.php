@@ -109,7 +109,7 @@ if (!$result) {
     die("Error with SQL query: " . mysqli_error($con));
 }
 
-$courts = [];
+$locations = [];
 while ($row = mysqli_fetch_assoc($result)) {
     // If lat/lng is missing, queue for geocoding
     if (empty($row['latitude']) || empty($row['longitude'])) {
@@ -117,7 +117,7 @@ while ($row = mysqli_fetch_assoc($result)) {
     } else {
         $row['needs_geocoding'] = false;
     }
-    $courts[] = $row;
+    $locations[] = $row;
 }
 ?>
 <!DOCTYPE html>
@@ -1018,7 +1018,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                 container.style.height = '400px';
 
                 // Add court markers to the map
-                addCourtMarkers(map, <?php echo json_encode($courts); ?>, (court) => {
+                addCourtMarkers(map, <?php echo json_encode($locations); ?>, (court) => {
                     selectedCourt = {
                         id: court.courtID,
                         name: court.name,
@@ -1095,7 +1095,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                         const map = initEventCreationMap(); // Ensure this function initializes correctly
 
                         if (map) {
-                            addCourtMarkers(map, <?php echo json_encode($courts); ?>, (court) => {
+                            addCourtMarkers(map, <?php echo json_encode($locations); ?>, (court) => {
                                 selectedCourt = {
                                     id: court.courtID,
                                     name: court.name,
@@ -1811,7 +1811,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                 popupAnchor: [0, -32],
             });
 
-            const courts = <?php echo json_encode($courts); ?>;
+            const courts = <?php echo json_encode($locations); ?>;
             let markers = [];
 
             function addMarker(lat, lon, court) {
