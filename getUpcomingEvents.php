@@ -44,11 +44,8 @@ try {
     JOIN Location l ON e.locationID = l.locationID
     JOIN Court c ON l.addressID = c.addressID
     JOIN Address a ON c.addressID = a.addressID
-    JOIN EventRegistration er ON er.eventID = e.eventID
     WHERE (e.status = 'Upcoming' OR e.status = 'Ongoing')
-    AND er.userID = ?
     AND (e.registrationDeadline IS NULL OR e.registrationDeadline >= NOW())
-    GROUP BY e.eventID  -- Important when using aggregate functions
     ORDER BY e.eventDate, e.eventTime
     ";
 
@@ -57,7 +54,6 @@ try {
         throw new Exception('Query preparation failed: ' . $con->error, 500);
     }
 
-    $stmt->bind_param('i', $loggedInUserID);
     if (!$stmt->execute()) {
         throw new Exception('Query execution failed: ' . $stmt->error, 500);
     }
