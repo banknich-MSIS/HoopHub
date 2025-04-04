@@ -35,6 +35,26 @@ $userID = $_SESSION['userID'] ?? null;
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css">
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+    <style>
+        /* Carousel button states */
+        .event-card:not(.active) .carousel-rsvp-button {
+            pointer-events: none;
+            opacity: 0.5;
+            transition: opacity 0.3s ease;
+        }
+
+        .event-card.active .carousel-rsvp-button {
+            pointer-events: auto;
+            opacity: 1;
+        }
+
+        /* Button hover states for all cards */
+        .event-card .carousel-rsvp-button:hover {
+            background-color: #2c7be5;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
 </head>
 
 <body>
@@ -334,12 +354,13 @@ $userID = $_SESSION['userID'] ?? null;
                         $carouselEventsResult = $stmt->get_result();
                         $carouselEvents = $carouselEventsResult->fetch_all(MYSQLI_ASSOC);
                         ?>
-                        <?php foreach ($carouselEvents as $event):
+                        <?php foreach ($carouselEvents as $index => $event):
                             $eventDate = date("F j, Y", strtotime($event['eventDate']));
                             $eventTime = date("g:i A", strtotime($event['eventTime']));
                         ?>
-                            <div class="event-card">
-                                <!-- Map container -->
+                            <div class="event-card <?php echo $index === 0 ? 'active' : ''; ?>"
+                                data-event-index="<?php echo $index; ?>">
+                                <!-- Map container with unique ID -->
                                 <div id="map-<?php echo $event['eventID']; ?>" class="event-map"></div>
                                 <div class="event-details-carousel">
                                     <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
@@ -367,6 +388,8 @@ $userID = $_SESSION['userID'] ?? null;
                 </div>
             </div>
         </section>
+
+
         <!-- Connect with Trainers and Teams Section -->
         <section class="trainers-section">
             <div class="trainers-text">
@@ -704,10 +727,10 @@ $userID = $_SESSION['userID'] ?? null;
             });
 
             document.addEventListener("click", function(e) {
-                const detailsButton = event.target.closest(".carousel-rsvp-button");
-                if (detailsButton) {
-                    event.preventDefault();
-                    const eventID = detailsButton.dataset.eventId;
+                const button = e.target.closest('.carousel-rsvp-button');
+                if (button) {
+                    e.preventDefault();
+                    const eventID = button.dataset.eventId;
                     if (eventID) {
                         fetchEventDetails(eventID);
                     }
@@ -1295,37 +1318,91 @@ $userID = $_SESSION['userID'] ?? null;
             <?php endforeach; ?>
         });
 
-        let currentEventIndex = 0;
-        const eventCards = document.querySelectorAll('.event-card');
-        const totalEvents = eventCards.length;
-        const progressDots = document.querySelectorAll('.progress-dot');
-        let autoSlideInterval;
 
-        function showEvent(index) {
-            // Guard: No cards or invalid index
-            if (totalEvents === 0 || index < 0 || index >= totalEvents) return;
+        let currentIndex = 0;
+        const cards = document.querySelectorAll('.event-card');
+        const dots = document.querySelectorAll('.progress-dot');
+        let autoSlide = setInterval(nextSlide, 5000);
 
-            // Update cards
-            eventCards.forEach((card, idx) => {
-                card.classList.toggle('active', idx === index);
+        function updateCarousel(index) {
+            // Update active states
+            cards.forEach((card, i) => {
+                const isActive = i === index;
+                card.classList.toggle('active', isActive);
+
+                // Enable/disable buttons based on active state
+                const button = card.querySelector('.carousel-rsvp-button');
+                if (button) {
+                    button.disabled = !isActive;
+                    button.style.opacity = isActive ? '1' : '0.5';
+                }
             });
 
-            // Update dots
-            progressDots.forEach((dot, i) => {
-                dot.classList.toggle('active', i === index);
-            });
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
         }
 
-        function nextEvent() {
-            currentEventIndex = (currentEventIndex + 1) % totalEvents; // Correct cycling logic
-            showEvent(currentEventIndex);
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % cards.length;
+            updateCarousel(currentIndex);
         }
 
-        function goToEvent(index) {
-            currentEventIndex = index;
-            showEvent(currentEventIndex);
+        function goToSlide(index) {
+            currentIndex = index;
+            updateCarousel(currentIndex);
+            resetAutoSlide();
         }
 
+        function resetAutoSlide() {
+            clearInterval(autoSlide);
+            autoSlide = setInterval(nextSlide, 5000);
+        }
+
+        // Initialize
+        updateCarousel(0);
+
+
+        // Event listeners
+        dots.forEach((dot, i) => {
+            dot.addEventListener('click', () => goToSlide(i));
+        });
+
+        // 2. Map Initialization (for all cards)
+        const customIcon = L.icon({
+            iconUrl: "Images/Icons/basketballPingIcon.svg",
+            iconSize: [32, 32],
+            iconAnchor: [16, 32]
+        });
+
+        cards.forEach(card => {
+            const mapElement = card.querySelector('.event-map');
+            if (mapElement && !mapElement._map) {
+                try {
+                    const lat = parseFloat(mapElement.dataset.lat);
+                    const lng = parseFloat(mapElement.dataset.lng);
+
+                    if (!isNaN(lat) && !isNaN(lng)) {
+                        const map = L.map(mapElement).setView([lat, lng], 17);
+                        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+                        L.marker([lat, lng], {
+                            icon: customIcon
+                        }).addTo(map);
+                        mapElement._map = map;
+                    }
+                } catch (error) {
+                    console.error('Map init error:', error);
+                }
+            }
+        });
+
+        // 3. Event Details Handling
+        document.addEventListener('click', function(e) {
+            const button = e.target.closest('.carousel-rsvp-button');
+            if (button && !button.disabled) {
+                e.preventDefault();
+                const eventID = button.dataset.eventId;
+                if (eventID) fetchEventDetails(eventID);
+            }
+        });
         // Auto-cycle every 5 seconds
         function startAutoSlide() {
             autoSlideInterval = setInterval(nextEvent, 5000); // 5 seconds
