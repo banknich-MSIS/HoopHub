@@ -1,16 +1,4 @@
 <?php
-// Configure before session_start()
-ini_set('session.cookie_httponly', 1);
-ini_set('session.cookie_secure', 1); // Enable if using HTTPS
-ini_set('session.cookie_samesite', 'Strict');
-session_set_cookie_params([
-    'lifetime' => 86400,
-    'path' => '/',
-    'domain' => $_SERVER['HTTP_HOST'],
-    'secure' => true,
-    'httponly' => true,
-    'samesite' => 'Strict'
-]);
 session_start();
 
 // Then your other settings
@@ -42,18 +30,15 @@ $calendarEventsQuery = "
         CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
         c.latitude, 
         c.longitude, 
-        e.eventType
-    FROM 
-        Event e
-    JOIN 
-        Location l ON e.locationID = l.locationID
-    JOIN 
-        Court c ON l.addressID = c.addressID
-    JOIN 
-        Address a ON c.addressID = a.addressID
-    JOIN 
-        EventRegistration er ON e.eventID = er.eventID
-";
+        e.eventType,
+        e.isPublic
+    FROM EventRegistration er
+    JOIN Event e ON er.eventID = e.eventID
+    JOIN Location l ON e.locationID = l.locationID
+    JOIN Court c ON l.addressID = c.addressID
+    JOIN Address a ON c.addressID = a.addressID
+    WHERE er.userID = $userID AND e.status = 'Upcoming'
+    ORDER BY e.eventDate ASC";
 
 // Add user filter only if a user is logged in
 if ($userID) {
@@ -69,19 +54,29 @@ $calendarEvents = mysqli_fetch_all($calendarEventsResult, MYSQLI_ASSOC);
 // Replace your upcoming events query with:
 if ($userID) {
     $upcomingEventsQuery = "
-    SELECT DISTINCT e.eventID, e.eventName, e.eventDate, e.eventTime, 
-    CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
-    e.createdByUserID, e.eventType, e.isPublic, c.name AS courtName,
-    (SELECT COUNT(*) FROM EventRegistration WHERE eventID = e.eventID) AS registeredCount,
-    e.maxParticipants
-    FROM Event e
+    SELECT 
+        e.eventID, 
+        e.eventName, 
+        e.eventDate, 
+        e.eventTime, 
+        CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
+        e.createdByUserID, 
+        e.eventType, 
+        e.isPublic, 
+        c.name AS courtName,
+        (SELECT COUNT(*) FROM EventRegistration WHERE eventID = e.eventID) AS registeredCount,
+        e.maxParticipants,
+        e.eventDescription,
+        e.status
+    FROM EventRegistration er
+    JOIN Event e ON er.eventID = e.eventID
     JOIN Location l ON e.locationID = l.locationID
     JOIN Address a ON l.addressID = a.addressID
     JOIN Court c ON a.addressID = c.addressID
-    JOIN EventRegistration er ON e.eventID = er.eventID
     WHERE er.userID = $userID
-    AND e.eventDate >= CURDATE()
-    ORDER BY e.eventDate ASC
+        AND e.eventDate >= CURDATE()
+        AND e.status = 'Upcoming'
+    ORDER BY e.eventDate ASC, e.eventTime ASC
     LIMIT 10";
 
     $upcomingEventsResult = mysqli_query($con, $upcomingEventsQuery);
@@ -502,17 +497,36 @@ unset($location); // Break the reference
                     $eventType = isset($_GET['event-type']) ? mysqli_real_escape_string($con, $_GET['event-type']) : '';
 
                     $eventsQuery = "
-    SELECT DISTINCT e.eventID, e.eventName, e.eventDate, e.eventTime, 
-    e.eventType, e.eventDescription, l.locationID, l.accessType, 
-    l.latitude, l.longitude, a.addressID, a.addressType, a.state, 
-    a.zip, a.city, a.street, c.name AS courtName
-    FROM Event e
-    JOIN Location l ON e.locationID = l.locationID
-    JOIN Address a ON l.addressID = a.addressID
-    JOIN Court c ON a.addressID = c.addressID
-    WHERE e.eventDate >= CURDATE()
-    " . (!empty($eventType) ? " AND e.eventType = '$eventType'" : "") . "
-    ORDER BY e.eventDate ASC, e.eventTime ASC
+    SELECT 
+        e.eventID, 
+        e.eventName, 
+        e.eventDate, 
+        e.eventTime, 
+        e.eventType, 
+        e.eventDescription, 
+        e.status,
+        c.name AS courtName,
+        CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
+        c.latitude, 
+        c.longitude,
+        (SELECT COUNT(*) FROM EventRegistration WHERE eventID = e.eventID) AS registeredCount,
+        e.maxParticipants
+    FROM 
+        Event e
+    JOIN 
+        Location l ON e.locationID = l.locationID
+    JOIN 
+        Address a ON l.addressID = a.addressID
+    JOIN 
+        Court c ON a.addressID = c.addressID
+    WHERE 
+        e.eventDate >= CURDATE()
+        AND e.isPublic = 1
+        AND e.status = 'Upcoming'
+        " . (!empty($eventType) ? " AND e.eventType = '$eventType'" : "") . "
+    ORDER BY 
+        e.eventDate ASC, 
+        e.eventTime ASC
     LIMIT $limit OFFSET $offset
 ";
 

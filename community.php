@@ -1319,6 +1319,7 @@ $userID = $_SESSION['userID'] ?? null;
         });
 
 
+
         let currentIndex = 0;
         const cards = document.querySelectorAll('.event-card');
         const dots = document.querySelectorAll('.progress-dot');
