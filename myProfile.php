@@ -918,14 +918,9 @@ $age = calculateAge($user["dateOfBirth"]);
                 openPopup(loginPopup); // Opens the login popup
             });
 
-            if (settingsButton) {
-                settingsButton.addEventListener("click", function(e) {
-                    e.preventDefault();
-                    openPopupAuth(settingsPage);
-                });
-            }
-
-
+            document.getElementById("settingsButton")?.addEventListener("click", function() {
+                openPopupAuth(settingsPage);
+            })
 
         });
 
