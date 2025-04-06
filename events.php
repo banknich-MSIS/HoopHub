@@ -507,7 +507,7 @@ unset($court); // Break the reference
             <div class="right-column-events">
                 <!-- Events Display -->
                 <section class="events-display" id="events-container">
-                    <h3 class="event-section-header">Public Events near You</h3>
+                    <h2 class="event-section-header">Public Events Near You</h2>
                     <?php
                     // Get the current page number from the query string
                     $page = isset($_GET['page']) ? max(1, intval($_GET['page'])) : 1;

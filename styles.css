@@ -1866,13 +1866,8 @@ div#eventDetailsMap {
 /* ///////////////////// EVENTS PAGE ///////////////////////// */
 
 .event-section-header {
-  background-color: var(--primary-color);
-  color: var(--text-light);
-  width: 100%;
+  color: var(--accent-color);
   text-align: center;
-  padding: 15px 30px;
-  border: 1px solid var(--accent-color);
-  border-radius: 6px;
 }
 
 .map-footer {
