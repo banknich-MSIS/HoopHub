@@ -168,6 +168,7 @@ if ($profileUserID) {
     echo "<!-- DEBUG: No profileUserID available -->\n";
 }
 
+
 // Calculate age
 function calculateAge($dob)
 {
