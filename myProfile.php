@@ -858,8 +858,6 @@ $age = calculateAge($user["dateOfBirth"]);
                 }
             });
 
-            z
-
             function handleSeeFriends() {
                 requireLogin(function() {
                     // Redirect to friendsList.php
