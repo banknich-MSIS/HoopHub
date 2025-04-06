@@ -286,14 +286,14 @@ $userID = $_SESSION['userID'] ?? null;
 
                         // Fetch events for the calendar with filters
                         $calendarEventsQuery = "
-                        SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
-                               CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
-                               c.latitude, c.longitude, e.eventType
-                        FROM Event e
-                        JOIN Court c ON e.courtID = c.courtID
-                        JOIN Address a ON c.addressID = a.addressID
-                        WHERE 1=1
-                        ";
+                            SELECT e.eventID, e.eventName, e.eventDate, e.eventTime, c.name AS courtName, 
+                                   CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
+                                   c.latitude, c.longitude, e.eventType
+                            FROM Event e
+                            JOIN Court c ON e.courtID = c.courtID
+                            JOIN Address a ON c.addressID = a.addressID
+                            WHERE e.isPublic = 1
+                            ";
 
                         if (!empty($eventType)) {
                             $calendarEventsQuery .= " AND e.eventType = ?";
@@ -326,7 +326,7 @@ $userID = $_SESSION['userID'] ?? null;
                         FROM Event e
                         JOIN Court c ON e.courtID = c.courtID
                         JOIN Address a ON c.addressID = a.addressID
-                        WHERE e.eventDate >= CURDATE()
+                        WHERE e.eventDate >= CURDATE() AND e.isPublic = 1
                         ";
 
                         if (!empty($eventType)) {
