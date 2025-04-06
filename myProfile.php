@@ -1,13 +1,5 @@
 <?php
 session_start();
-if (isset($_SESSION["user"]) && isset($_SESSION["user"]["userID"])) {
-    $userID = $_SESSION["user"]["userID"];
-    // Proceed to use $userID
-} else {
-    echo "<p>Error: User not logged in.</p>";
-    exit;
-}
-
 
 // Database connection
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
@@ -112,6 +104,12 @@ if (isset($_SESSION['user'])) {
 
 // If a user is logged in, fetch their details and stats
 if ($loggedInUserID) {
+    // Connect to the database
+    $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+    if (!$con) {
+        die("Couldn't connect to database: " . mysqli_connect_error());
+    }
+
     // Fetch user details
     $sql = "SELECT U.userName, U.firstName, U.lastName, U.userTypeID, 
                    U.userBio, U.profilePicture, U.dateOfBirth, 
@@ -125,15 +123,7 @@ if ($loggedInUserID) {
     mysqli_stmt_bind_param($stmt, "i", $loggedInUserID);
     mysqli_stmt_execute($stmt);
     $result = mysqli_stmt_get_result($stmt);
-
-    // Debug: Check if query returned results
-    if (!$user = mysqli_fetch_assoc($result)) {
-        error_log("No user found with ID: " . $loggedInUserID);
-        // Fall back to session data if query fails
-        $user = $_SESSION['user'];
-        $user['profilePicture'] = $user['profilePicture'] ?? 'Images/Icons/profileIcon.svg';
-        $user['userBio'] = $user['userBio'] ?? 'No bio available.';
-    }
+    $user = mysqli_fetch_assoc($result);
     mysqli_stmt_close($stmt);
 
 
@@ -436,7 +426,6 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                 </form>
             </div>
         </div>
-
         <!-- Profile Container -->
         <div class="profile-container">
             <div class="profile-header">
