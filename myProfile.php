@@ -21,6 +21,7 @@ $user = [
     "dateOfBirth" => "N/A"
 ];
 
+
 $stats = [
     "totalGames" => 0,
     "totalPoints" => 0,
