@@ -384,7 +384,7 @@ $userID = $_SESSION['userID'] ?? null;
                     <!-- Progress Bar -->
                     <div class=" carousel-progress">
                         <?php for ($i = 0; $i < count($carouselEvents); $i++): ?>
-                            <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>" onclick="goToEvent(<?php echo $i; ?>)"></div>
+                            <div class="progress-dot <?php echo $i === 0 ? 'active' : ''; ?>"></div>
                         <?php endfor; ?>
                     </div>
 
@@ -1424,7 +1424,6 @@ $userID = $_SESSION['userID'] ?? null;
         progressDots.forEach((dot, index) => {
             dot.addEventListener('click', () => {
                 stopAutoSlide();
-                goToEvent(index);
                 startAutoSlide();
             });
         });
