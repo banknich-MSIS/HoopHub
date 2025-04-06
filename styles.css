@@ -2272,7 +2272,7 @@ main.events-main-content {
   background-color: var(--accent-color2); /* Lighter Orange */
 }
 
-input#location-search {
+input#court-search {
   border: 1px solid var(--secondary-color);
   background-color: var(--background-color);
   color: var(--text-secondary);
@@ -2280,7 +2280,7 @@ input#location-search {
   padding: 9px;
 }
 
-input#location-search::placeholder {
+input#court-search::placeholder {
   color: var(--text-secondary);
 }
 
@@ -2677,7 +2677,7 @@ div#map-event-popup {
 
 input#event-name,
 input#event-date,
-input#location-search-popup,
+input#court-search-popup,
 input#event-time,
 select#event-type-popup,
 textarea#event-description {
