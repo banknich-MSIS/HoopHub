@@ -1,5 +1,6 @@
 <?php
 header("Content-Type: application/json");
+session_start();
 
 // Database connection
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
@@ -12,7 +13,7 @@ if (!$con) {
     exit;
 }
 
-// Get all form fields (no change needed here - we're still using the original names)
+// Get all form fields
 $firstName = $_POST['firstName'] ?? '';
 $lastName = $_POST['lastName'] ?? '';
 $userName = $_POST['userName'] ?? '';
@@ -21,7 +22,7 @@ $password = $_POST['password'] ?? '';
 $phoneNumber = $_POST['phoneNumber'] ?? '';
 $dateOfBirth = $_POST['dateOfBirth'] ?? '';
 $userBio = $_POST['userBio'] ?? null;
-$userTypeID = 1; // Automatically set to 1 for player
+$userTypeID = 1; // Default to player
 
 // Enhanced validation
 $errors = [];
@@ -34,7 +35,7 @@ if (empty($password)) $errors[] = "Password is required";
 if (!empty($errors)) {
     echo json_encode([
         "success" => false,
-        "message" => "Please fix the following errors:",
+        "message" => "Validation errors",
         "errors" => $errors
     ]);
     exit();
@@ -49,7 +50,7 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     exit();
 }
 
-// Validate username format (letters, numbers, underscores only)
+// Validate username format
 if (!preg_match('/^[a-zA-Z0-9_]+$/', $userName)) {
     echo json_encode([
         "success" => false,
@@ -112,10 +113,26 @@ if ($stmt->execute()) {
     // Get the new user's ID
     $newUserId = $stmt->insert_id;
 
+    // Set complete session data
+    $_SESSION['user'] = [
+        'userID' => $newUserId,
+        'userTypeID' => $userTypeID,
+        'email' => $email,
+        'firstName' => $firstName,
+        'lastName' => $lastName,
+        'userName' => $userName,
+        'profilePicture' => 'Images/Icons/profileIcon.svg' // Default image
+    ];
+
+    // Security measure
+    session_regenerate_id(true);
+
+    // Return success with redirect information
     echo json_encode([
         "success" => true,
-        "message" => "Sign-up successful! You can now log in.",
-        "userId" => $newUserId
+        "message" => "Sign-up successful!",
+        "userId" => $newUserId,
+        "redirect" => "myProfile.php" // Frontend will handle this
     ]);
 } else {
     echo json_encode([
