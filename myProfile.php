@@ -1,5 +1,15 @@
 <?php
 session_start();
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+
+echo "<!-- Debug: session started -->";
+
+if (isset($_SESSION["user_id"])) {
+    echo "<!-- Debug: user ID is set: " . $_SESSION["user_id"] . " -->";
+} else {
+    echo "<!-- Debug: no user ID -->";
+}
 
 // Database connection
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
