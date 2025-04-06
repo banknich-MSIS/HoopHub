@@ -42,15 +42,14 @@ try {
         (SELECT COUNT(*) FROM EventRegistration er WHERE er.eventID = e.eventID) AS registeredCount
     FROM Event e
     JOIN Court c ON e.courtID = c.courtID
-    JOIN Court c ON l.addressID = c.addressID
     JOIN Address a ON c.addressID = a.addressID
-    LEFT JOIN EventRegistration er ON er.eventID = e.eventID AND er.userID = ?  -- User registration check (LEFT JOIN to keep events without registration)
+    LEFT JOIN EventRegistration er ON er.eventID = e.eventID AND er.userID = ?
     WHERE (e.status = 'Upcoming' OR e.status = 'Ongoing')
-    AND (e.createdByUserID = ? OR er.userID = ?)  -- Show events the user created or registered for
+    AND (e.createdByUserID = ? OR er.userID IS NOT NULL)
     AND (e.registrationDeadline IS NULL OR e.registrationDeadline >= NOW())
     GROUP BY e.eventID
     ORDER BY e.eventDate, e.eventTime
-";
+    ";
 
 
     $stmt = $con->prepare($query);
