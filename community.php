@@ -364,7 +364,7 @@ $userID = $_SESSION['userID'] ?? null;
 
                                 <!-- Map container -->
                                 <div id="map-<?php echo htmlspecialchars($event['eventID']); ?>"
-                                    class="event-map"
+                                    class="event-map-carousel"
                                     style="height: 200px;"></div>
 
                                 <div class="event-details-carousel">

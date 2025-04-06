@@ -2769,11 +2769,11 @@ textarea#event-description {
 }
 
 .event-details-carousel {
-  height: 40%; /* Banner takes up 40% of the card */
-  padding: 3%;
+  height: 180px;
+  padding: 15px;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2%;
+  gap: 5px;
   background-color: var(--primary-color);
 }
 
@@ -2818,6 +2818,14 @@ textarea#event-description {
 .event-map {
   margin-top: 10px;
   height: 325px; /* Adjust height as needed */
+  width: 100%;
+  min-height: 250px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.event-map-carousel {
+  height: 325px;
   width: 100%;
   min-height: 250px;
   border-radius: 8px;
