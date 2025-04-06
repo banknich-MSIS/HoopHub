@@ -1870,6 +1870,9 @@ div#eventDetailsMap {
   color: var(--text-light);
   width: 100%;
   text-align: center;
+  padding: 15px 30px;
+  border: 1px solid var(--accent-color);
+  border-radius: 6px;
 }
 
 .map-footer {
