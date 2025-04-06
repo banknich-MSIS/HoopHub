@@ -514,6 +514,22 @@ unset($court); // Break the reference
                     $offset = ($page - 1) * $limit;
                     $eventType = isset($_GET['event-type']) ? mysqli_real_escape_string($con, $_GET['event-type']) : '';
 
+                    // Check if user is logged in and get their registered events
+                    $userID = $_SESSION['userID'] ?? null;
+                    $registeredEvents = [];
+
+                    if ($userID) {
+                        $registrationQuery = "SELECT eventID FROM EventRegistration WHERE userID = ?";
+                        $stmt = $con->prepare($registrationQuery);
+                        $stmt->bind_param("i", $userID);
+                        $stmt->execute();
+                        $registrationResult = $stmt->get_result();
+
+                        while ($row = $registrationResult->fetch_assoc()) {
+                            $registeredEvents[] = $row['eventID'];
+                        }
+                    }
+
                     $eventsQuery = "
                         SELECT 
                             e.eventID, 
@@ -554,6 +570,7 @@ unset($court); // Break the reference
 
                     // Output the events
                     foreach ($events as $event):
+                        $isRegistered = $userID && in_array($event['eventID'], $registeredEvents);
                     ?>
                         <div class="event-card-page" data-lat="<?php echo $event['latitude']; ?>" data-lng="<?php echo $event['longitude']; ?>">
                             <div class="event-header">
@@ -565,8 +582,10 @@ unset($court); // Break the reference
                                 <p><strong>Time:</strong> <?php echo date("g:i A", strtotime($event['eventTime'])); ?></p>
                                 <p><strong>Court:</strong> <?php echo htmlspecialchars($event['courtName']); ?></p>
                                 <p><strong>Description:</strong> <?php echo htmlspecialchars($event['eventDescription']); ?></p>
-                                <button class="details-button" data-event-id="<?php echo $event['eventID']; ?>">
-                                    See Details
+                                <button class="carousel-rsvp-button"
+                                    data-event-id="<?php echo htmlspecialchars($event['eventID']); ?>"
+                                    <?php echo $isRegistered ? 'disabled' : ''; ?>>
+                                    <?php echo $isRegistered ? 'Registered' : 'See Details'; ?>
                                 </button>
                             </div>
                         </div>
