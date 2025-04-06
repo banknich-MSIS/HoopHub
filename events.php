@@ -540,6 +540,7 @@ unset($court); // Break the reference
                             AND e.isPublic = 1
                             AND e.status = 'Upcoming'
                             " . (!empty($eventType) ? " AND e.eventType = '$eventType'" : "") . "
+                            " . ($userID ? " AND e.eventID NOT IN (SELECT eventID FROM EventRegistration WHERE userID = $userID)" : "") . "
                         ORDER BY 
                             e.eventDate ASC, 
                             e.eventTime ASC
@@ -565,10 +566,8 @@ unset($court); // Break the reference
                                 <p><strong>Time:</strong> <?php echo date("g:i A", strtotime($event['eventTime'])); ?></p>
                                 <p><strong>Court:</strong> <?php echo htmlspecialchars($event['courtName']); ?></p>
                                 <p><strong>Description:</strong> <?php echo htmlspecialchars($event['eventDescription']); ?></p>
-                                <button class="carousel-rsvp-button"
-                                    data-event-id="<?php echo htmlspecialchars($event['eventID']); ?>"
-                                    <?php echo $isRegistered ? 'disabled' : ''; ?>>
-                                    <?php echo $isRegistered ? 'Registered' : 'See Details'; ?>
+                                <button class="details-button" data-event-id="<?php echo $event['eventID']; ?>">
+                                    See Details
                                 </button>
                             </div>
                         </div>
@@ -1560,14 +1559,20 @@ unset($court); // Break the reference
                         throw new Error(result?.message || 'Operation failed');
                     }
 
-                    // 2. Update UI
+                    // 2. Remove the event card from the right column
+                    const eventCard = document.querySelector(`.event-card-page[data-event-id="${eventID}"]`);
+                    if (eventCard) {
+                        eventCard.remove();
+                    }
+
+                    // 3. Update UI in the popup
                     rsvpButton.textContent = isCanceling ? "RSVP for this Event" : "Cancel Registration";
                     rsvpButton.classList.toggle("cancel-rsvp", !isCanceling);
 
-                    // 3. Update attendees list
+                    // 4. Update attendees list
                     await fetchEventAttendees(eventID);
 
-                    // 4. Refresh events with error handling
+                    // 5. Refresh upcoming events list
                     try {
                         await loadUpcomingEvents();
                     } catch (refreshError) {
