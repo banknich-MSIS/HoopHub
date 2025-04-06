@@ -264,28 +264,42 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
         </div>
 
         <!-- Signup Popup -->
+        <!-- Signup Popup -->
         <div id="signupPopup" class="popup">
             <div class="popup-content">
                 <span class="close">&times;</span>
                 <h2 class="popup-header">Sign Up</h2>
                 <form id="signupForm">
+                    <!-- Required Fields -->
                     <label for="firstName" class="popup-label">First Name:</label>
                     <input type="text" id="firstName" name="firstName" required class="popup-input">
 
                     <label for="lastName" class="popup-label">Last Name:</label>
                     <input type="text" id="lastName" name="lastName" required class="popup-input">
 
+                    <label for="userName" class="popup-label">Username:</label>
+                    <input type="text" id="userName" name="userName" required class="popup-input"
+                        minlength="3" maxlength="30" pattern="[a-zA-Z0-9_]+"
+                        title="Letters, numbers, and underscores only">
+
                     <label for="email" class="popup-label">Email:</label>
-                    <input type="email" id="signup-email" name="email" required class="popup-input">
+                    <input type="email" id="signup-email" name="email" required class="popup-input"
+                        maxlength="45">
 
                     <label for="password" class="popup-label">Password:</label>
-                    <input type="password" id="signup-password" name="password" required class="popup-input">
+                    <input type="password" id="signup-password" name="password" required class="popup-input"
+                        minlength="8">
 
+                    <!-- Optional Fields -->
                     <label for="phoneNumber" class="popup-label">Phone Number:</label>
-                    <input type="text" id="phoneNumber" name="phoneNumber" class="popup-input">
+                    <input type="tel" id="phoneNumber" name="phoneNumber" class="popup-input"
+                        maxlength="20" pattern="[0-9+\- ]+">
 
                     <label for="dateOfBirth" class="popup-label">Date of Birth:</label>
                     <input type="date" id="dateOfBirth" name="dateOfBirth" class="popup-input">
+
+                    <label for="userBio" class="popup-label">Bio (Optional):</label>
+                    <textarea id="userBio" name="userBio" class="popup-input" rows="3"></textarea>
 
                     <button type="submit" class="popup-button" id="submitSignup">Sign Up</button>
                 </form>
