@@ -10,24 +10,24 @@ try {
 
     // Get and validate event ID
     $eventID = filter_input(INPUT_GET, 'eventID', FILTER_VALIDATE_INT);
-    if ($eventID === false || $eventID === null) {
+    if ($eventID === false || $eventID === null || $eventID < 1) {
         throw new Exception("Invalid event ID");
     }
 
-    // Prepare and execute query - IMPORTANT: Using Court's coordinates (c.latitude/c.longitude)
-    // In getEventDetails.php
+    // Prepare and execute query - now using courtID directly from Event table
     $query = "
-SELECT e.*, 
-       c.name AS courtName,
-       CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
-       c.latitude, c.longitude,
-       (SELECT COUNT(*) FROM EventRegistration WHERE eventID = e.eventID) AS registeredCount
-FROM Event e
-JOIN Location l ON e.locationID = l.locationID
-JOIN Court c ON l.addressID = c.addressID
-JOIN Address a ON c.addressID = a.addressID
-WHERE e.eventID = ?
-";
+        SELECT e.*, 
+               c.name AS courtName,
+               CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
+               c.latitude, c.longitude,
+               (SELECT COUNT(*) FROM EventRegistration WHERE eventID = e.eventID) AS registeredCount,
+               u.userName AS creatorName
+        FROM Event e
+        JOIN Court c ON e.courtID = c.courtID
+        JOIN Address a ON c.addressID = a.addressID
+        JOIN User u ON e.createdByUserID = u.userID
+        WHERE e.eventID = ?
+    ";
 
     $stmt = $con->prepare($query);
     if (!$stmt) {
@@ -35,7 +35,10 @@ WHERE e.eventID = ?
     }
 
     $stmt->bind_param("i", $eventID);
-    $stmt->execute();
+    if (!$stmt->execute()) {
+        throw new Exception("Execute failed: " . $stmt->error);
+    }
+
     $result = $stmt->get_result();
 
     if ($result->num_rows === 0) {
@@ -46,15 +49,33 @@ WHERE e.eventID = ?
 
     // Validate coordinates
     if (!is_numeric($event['latitude']) || !is_numeric($event['longitude'])) {
-        throw new Exception("Invalid court coordinates");
+        // If coordinates are invalid, try to geocode the address
+        $address = $event['fullAddress'];
+        $geocode = json_decode(file_get_contents(
+            "https://nominatim.openstreetmap.org/search?format=json&q=" . urlencode($address)
+        ), true);
+
+        if (!empty($geocode)) {
+            $event['latitude'] = (float)$geocode[0]['lat'];
+            $event['longitude'] = (float)$geocode[0]['lon'];
+        } else {
+            // Fallback to default coordinates if geocoding fails
+            $event['latitude'] = 39.1653;
+            $event['longitude'] = -86.5264;
+        }
+    } else {
+        // Convert to float to ensure proper JSON encoding
+        $event['latitude'] = (float)$event['latitude'];
+        $event['longitude'] = (float)$event['longitude'];
     }
 
-    // Convert to float to ensure proper JSON encoding
-    $event['latitude'] = (float)$event['latitude'];
-    $event['longitude'] = (float)$event['longitude'];
+    // Ensure numeric fields are properly typed
+    $event['maxParticipants'] = $event['maxParticipants'] !== null ? (int)$event['maxParticipants'] : null;
+    $event['registeredCount'] = (int)$event['registeredCount'];
 
-    // Ensure maxParticipants is a number (convert NULL to 0)
-    $event['maxParticipants'] = $event['maxParticipants'] ?? 0;
+    // Format date/time fields if needed
+    $event['eventDate'] = date('Y-m-d', strtotime($event['eventDate']));
+    $event['eventTime'] = date('H:i:s', strtotime($event['eventTime']));
 
     // Return success response
     echo json_encode([
@@ -63,11 +84,15 @@ WHERE e.eventID = ?
     ]);
 } catch (Exception $e) {
     // Return error response
+    http_response_code(400); // Bad Request
     echo json_encode([
         'success' => false,
         'message' => $e->getMessage()
     ]);
 } finally {
+    if (isset($stmt)) {
+        $stmt->close();
+    }
     if (isset($con)) {
         $con->close();
     }

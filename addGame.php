@@ -8,6 +8,7 @@ if (!isset($_SESSION['user']['userID'])) {
     echo json_encode(["success" => false, "message" => "You must be logged in to register a game."]);
     exit();
 }
+
 // Ensure user session contains userID
 $loggedInUserID = $_SESSION['user']['userID'] ?? null;
 if (!$loggedInUserID) {
@@ -25,16 +26,25 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["addGame"])) {
     // Collect form data
     $gameType = $_POST['gameType'];
     $gameDate = $_POST['gameDate'];
-    $locationID = $_POST['locationID'];
+    $courtID = $_POST['courtID'];
     $teamID = $_POST['teamID'] ?? null;
     $eventID = $_POST['eventID'] ?? null;
     $invitedUsers = $_POST['invitedUsers'] ?? [];
 
-    // Insert game into Game table
-    $insertGameSql = "INSERT INTO Game (gameType, date, locationID, teamID, eventID, createdBy, createdAt)
+    // Validate court exists
+    $courtCheck = mysqli_prepare($con, "SELECT 1 FROM Court WHERE courtID = ?");
+    mysqli_stmt_bind_param($courtCheck, "i", $courtID);
+    mysqli_stmt_execute($courtCheck);
+    if (!mysqli_stmt_fetch($courtCheck)) {
+        die("Error: Invalid court selected.");
+    }
+    mysqli_stmt_close($courtCheck);
+
+    // Insert game into Game table (updated to use courtID)
+    $insertGameSql = "INSERT INTO Game (gameType, date, courtID, teamID, eventID, createdBy, createdAt)
                       VALUES (?, ?, ?, ?, ?, ?, NOW())";
     $stmt = mysqli_prepare($con, $insertGameSql);
-    mysqli_stmt_bind_param($stmt, "ssiiii", $gameType, $gameDate, $locationID, $teamID, $eventID, $loggedInUserID);
+    mysqli_stmt_bind_param($stmt, "ssiiii", $gameType, $gameDate, $courtID, $teamID, $eventID, $loggedInUserID);
     mysqli_stmt_execute($stmt);
     $gameID = mysqli_insert_id($con); // Get the auto-generated gameID
     mysqli_stmt_close($stmt);

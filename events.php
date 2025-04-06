@@ -12,12 +12,10 @@ error_log("Events Page Session: " . print_r($_SESSION, true));
 // Check if a user is logged in
 $userID = $_SESSION['user']['userID'] ?? null;
 
-
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
 if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
-
 
 // Fetch events for the calendar (only if a user is logged in)
 if ($userID) {
@@ -36,8 +34,7 @@ if ($userID) {
             e.isPublic
         FROM EventRegistration er
         JOIN Event e ON er.eventID = e.eventID
-        JOIN Location l ON e.locationID = l.locationID
-        JOIN Court c ON l.addressID = c.addressID
+        JOIN Court c ON e.courtID = c.courtID
         JOIN Address a ON c.addressID = a.addressID
         WHERE er.userID = $userID 
         AND e.status = 'Upcoming'";
@@ -56,8 +53,7 @@ if ($userID) {
             e.eventType,
             e.isPublic
         FROM Event e
-        JOIN Location l ON e.locationID = l.locationID
-        JOIN Court c ON l.addressID = c.addressID
+        JOIN Court c ON e.courtID = c.courtID
         JOIN Address a ON c.addressID = a.addressID
         WHERE e.isPublic = 1
         AND e.status = 'Upcoming'";
@@ -71,6 +67,7 @@ if (!$calendarEventsResult) {
     die("Query failed: " . mysqli_error($con));
 }
 $calendarEvents = mysqli_fetch_all($calendarEventsResult, MYSQLI_ASSOC);
+
 // Fetch upcoming events for the logged-in user (within the next 3 weeks)
 if ($userID) {
     $upcomingEventsQuery = "
@@ -90,9 +87,8 @@ if ($userID) {
         e.status
     FROM EventRegistration er
     JOIN Event e ON er.eventID = e.eventID
-    JOIN Location l ON e.locationID = l.locationID
-    JOIN Address a ON l.addressID = a.addressID
-    JOIN Court c ON a.addressID = c.addressID
+    JOIN Court c ON e.courtID = c.courtID
+    JOIN Address a ON c.addressID = a.addressID
     WHERE er.userID = $userID
         AND e.eventDate >= CURDATE()
         AND e.status = 'Upcoming'
@@ -105,8 +101,8 @@ if ($userID) {
     $upcomingEvents = [];
 }
 
-// Fetch locations from the database
-$locationsQuery = "
+// Fetch courts from the database
+$courtsQuery = "
     SELECT 
         c.courtID, 
         c.name, 
@@ -120,20 +116,22 @@ $locationsQuery = "
     WHERE 
         a.addressType = 'Court';
 ";
-$locationsResult = mysqli_query($con, $locationsQuery);
+$courtsResult = mysqli_query($con, $courtsQuery);
 
-if (!$locationsResult) {
+if (!$courtsResult) {
     die("Error with SQL query: " . mysqli_error($con));
 }
 
-$locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
+$courts = mysqli_fetch_all($courtsResult, MYSQLI_ASSOC);
 
 // Add needs_geocoding flag
-foreach ($locations as &$location) {
-    $location['needs_geocoding'] = empty($location['latitude']) || empty($location['longitude']);
+foreach ($courts as &$court) {
+    $court['needs_geocoding'] = empty($court['latitude']) || empty($court['longitude']);
 }
-unset($location); // Break the reference
+unset($court); // Break the reference
 ?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -303,7 +301,7 @@ unset($location); // Break the reference
                                     placeholder="Enter details about your event (format, rules, special instructions, etc.)"></textarea>
                             </div>
                         </div>
-                        <input type="hidden" id="location-id" name="location-id" required>
+                        <input type="hidden" id="court-id" name="court-id" required>
                     </form>
                 </div>
 
@@ -411,7 +409,7 @@ unset($location); // Break the reference
                     <option value="Tournament" <?= ($_GET['event-type'] ?? '') === 'Tournament' ? 'selected' : '' ?>>Tournament</option>
                 </select>
                 <input type="text" id="event-search" placeholder="Search events..." />
-                <input type="text" id="location-search" placeholder="Enter Zip Code..." />
+                <input type="text" id="court-search" placeholder="Enter Zip Code..." />
                 <select id="radius">
                     <option value="5">5 miles</option>
                     <option value="10">10 miles</option>
@@ -435,8 +433,8 @@ unset($location); // Break the reference
                             <span id="eventDetailsDateTime" class="detail-value"></span>
                         </div>
                         <div class="detail-row">
-                            <span class="detail-label">Location:</span>
-                            <span id="eventDetailsLocation" class="detail-value"></span>
+                            <span class="detail-label">Address:</span>
+                            <span id="eventDetailsAddress" class="detail-value"></span>
                         </div>
                         <div class="detail-row">
                             <span class="detail-label">Type:</span>
@@ -517,38 +515,36 @@ unset($location); // Break the reference
                     $eventType = isset($_GET['event-type']) ? mysqli_real_escape_string($con, $_GET['event-type']) : '';
 
                     $eventsQuery = "
-    SELECT 
-        e.eventID, 
-        e.eventName, 
-        e.eventDate, 
-        e.eventTime, 
-        e.eventType, 
-        e.eventDescription, 
-        e.status,
-        c.name AS courtName,
-        CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
-        c.latitude, 
-        c.longitude,
-        (SELECT COUNT(*) FROM EventRegistration WHERE eventID = e.eventID) AS registeredCount,
-        e.maxParticipants
-    FROM 
-        Event e
-    JOIN 
-        Location l ON e.locationID = l.locationID
-    JOIN 
-        Address a ON l.addressID = a.addressID
-    JOIN 
-        Court c ON a.addressID = c.addressID
-    WHERE 
-        e.eventDate >= CURDATE()
-        AND e.isPublic = 1
-        AND e.status = 'Upcoming'
-        " . (!empty($eventType) ? " AND e.eventType = '$eventType'" : "") . "
-    ORDER BY 
-        e.eventDate ASC, 
-        e.eventTime ASC
-    LIMIT $limit OFFSET $offset
-";
+                        SELECT 
+                            e.eventID, 
+                            e.eventName, 
+                            e.eventDate, 
+                            e.eventTime, 
+                            e.eventType, 
+                            e.eventDescription, 
+                            e.status,
+                            c.name AS courtName,
+                            CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
+                            c.latitude, 
+                            c.longitude,
+                            (SELECT COUNT(*) FROM EventRegistration WHERE eventID = e.eventID) AS registeredCount,
+                            e.maxParticipants
+                        FROM 
+                            Event e
+                        JOIN 
+                            Court c ON e.courtID = c.courtID
+                        JOIN 
+                            Address a ON c.addressID = a.addressID
+                        WHERE 
+                            e.eventDate >= CURDATE()
+                            AND e.isPublic = 1
+                            AND e.status = 'Upcoming'
+                            " . (!empty($eventType) ? " AND e.eventType = '$eventType'" : "") . "
+                        ORDER BY 
+                            e.eventDate ASC, 
+                            e.eventTime ASC
+                        LIMIT $limit OFFSET $offset
+                    ";
 
                     $eventsResult = mysqli_query($con, $eventsQuery);
                     if (!$eventsResult) {
@@ -567,7 +563,7 @@ unset($location); // Break the reference
                             <div class="event-details-page">
                                 <p><strong>Date:</strong> <?php echo htmlspecialchars(date("F jS, Y", strtotime($event['eventDate']))); ?></p>
                                 <p><strong>Time:</strong> <?php echo date("g:i A", strtotime($event['eventTime'])); ?></p>
-                                <p><strong>Location:</strong> <?php echo htmlspecialchars($event['courtName']); ?></p>
+                                <p><strong>Court:</strong> <?php echo htmlspecialchars($event['courtName']); ?></p>
                                 <p><strong>Description:</strong> <?php echo htmlspecialchars($event['eventDescription']); ?></p>
                                 <button class="details-button" data-event-id="<?php echo $event['eventID']; ?>">
                                     See Details
@@ -1052,13 +1048,13 @@ unset($location); // Break the reference
                 container.style.height = '400px';
 
                 // Add court markers to the map
-                addCourtMarkers(map, <?php echo json_encode($locations); ?>, (court) => {
+                addCourtMarkers(map, <?php echo json_encode($courts); ?>, (court) => {
                     selectedCourt = {
                         id: court.courtID,
                         name: court.name,
                         address: court.full_address
                     };
-                    document.getElementById('location-id').value = court.courtID;
+                    document.getElementById('court-id').value = court.courtID;
                     updateSelectedCourtDisplay();
                 });
 
@@ -1115,7 +1111,7 @@ unset($location); // Break the reference
             document.getElementById('addEventButton').addEventListener('click', function() {
                 requireLogin(function() {
                     selectedCourt = null;
-                    document.getElementById('location-id').value = '';
+                    document.getElementById('court-id').value = '';
                     document.getElementById('selected-court-display').style.display = 'none';
 
                     openPopup(document.getElementById("event-popup"));
@@ -1129,13 +1125,13 @@ unset($location); // Break the reference
                         const map = initEventCreationMap(); // Ensure this function initializes correctly
 
                         if (map) {
-                            addCourtMarkers(map, <?php echo json_encode($locations); ?>, (court) => {
+                            addCourtMarkers(map, <?php echo json_encode($courts); ?>, (court) => {
                                 selectedCourt = {
                                     id: court.courtID,
                                     name: court.name,
                                     address: court.full_address
                                 };
-                                document.getElementById('location-id').value = court.courtID;
+                                document.getElementById('court-id').value = court.courtID;
                                 updateSelectedCourtDisplay();
                             });
 
@@ -1205,20 +1201,20 @@ unset($location); // Break the reference
 
             function updateSelectedCourtDisplay() {
                 if (selectedCourt) {
-                    const locationIdElement = document.getElementById('location-id');
+                    const courtIdElement = document.getElementById('court-id');
                     const courtNameElement = document.getElementById('selected-court-name');
                     const courtAddressElement = document.getElementById('selected-court-address');
                     const selectedCourtDisplay = document.getElementById('selected-court-display');
 
                     // Ensure the elements exist before accessing their properties
-                    if (locationIdElement && courtNameElement && courtAddressElement && selectedCourtDisplay) {
-                        locationIdElement.value = selectedCourt.id;
+                    if (courtIdElement && courtNameElement && courtAddressElement && selectedCourtDisplay) {
+                        courtIdElement.value = selectedCourt.id;
                         courtNameElement.textContent = selectedCourt.name;
                         courtAddressElement.textContent = selectedCourt.address;
                         selectedCourtDisplay.style.display = 'block';
                     } else {
                         // Log missing elements
-                        if (!locationIdElement) console.error("Missing element: location-id");
+                        if (!courtIdElement) console.error("Missing element: court-id");
                         if (!courtNameElement) console.error("Missing element: selected-court-name");
                         if (!courtAddressElement) console.error("Missing element: selected-court-address");
                         if (!selectedCourtDisplay) console.error("Missing element: selected-court-display");
@@ -1230,8 +1226,8 @@ unset($location); // Break the reference
             document.getElementById('event-form').addEventListener('submit', function(e) {
                 e.preventDefault();
 
-                const locationField = document.getElementById('location-id');
-                if (!locationField.value) {
+                const courtField = document.getElementById('court-id');
+                if (!courtField.value) {
                     alert('Please select a court from the map');
                     document.querySelector('.map-column').scrollIntoView({
                         behavior: 'smooth',
@@ -1283,7 +1279,7 @@ unset($location); // Break the reference
                 // Main details section
                 document.getElementById("eventDetailsDateTime").textContent =
                     formatEventDateTime(eventData.eventDate, eventData.eventTime);
-                document.getElementById("eventDetailsLocation").textContent =
+                document.getElementById("eventDetailsAddress").textContent =
                     eventData.fullAddress || `${eventData.street}, ${eventData.city}, ${eventData.state} ${eventData.zip}`;
                 document.getElementById("eventDetailsType").textContent =
                     eventData.eventType || "N/A";
@@ -1302,7 +1298,7 @@ unset($location); // Break the reference
                     initEventDetailsMap(lat, lng, eventData.eventName);
                 } else {
                     console.error("Invalid coordinates for event:", eventData);
-                    document.getElementById("eventDetailsLocation").textContent += " (Exact location not available)";
+                    document.getElementById("eventDetailsAddress").textContent += " (Exact address not available)";
                 }
 
                 // 4. Setup action buttons
@@ -1845,7 +1841,7 @@ unset($location); // Break the reference
                 popupAnchor: [0, -32],
             });
 
-            const courts = <?php echo json_encode($locations); ?>;
+            const courts = <?php echo json_encode($courts); ?>;
             let markers = [];
 
             function addMarker(lat, lon, court) {

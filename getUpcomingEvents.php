@@ -41,7 +41,7 @@ try {
         CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
         (SELECT COUNT(*) FROM EventRegistration er WHERE er.eventID = e.eventID) AS registeredCount
     FROM Event e
-    JOIN Location l ON e.locationID = l.locationID
+    JOIN Court c ON e.courtID = c.courtID
     JOIN Court c ON l.addressID = c.addressID
     JOIN Address a ON c.addressID = a.addressID
     LEFT JOIN EventRegistration er ON er.eventID = e.eventID AND er.userID = ?  -- User registration check (LEFT JOIN to keep events without registration)

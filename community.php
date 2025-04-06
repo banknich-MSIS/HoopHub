@@ -177,8 +177,8 @@ $userID = $_SESSION['userID'] ?? null;
                             <span id="eventDetailsDateTime" class="detail-value"></span>
                         </div>
                         <div class="detail-row">
-                            <span class="detail-label">Location:</span>
-                            <span id="eventDetailsLocation" class="detail-value"></span>
+                            <span class="detail-label">Address:</span>
+                            <span id="eventDetailsAddress" class="detail-value"></span>
                         </div>
                         <div class="detail-row">
                             <span class="detail-label">Type:</span>
@@ -290,8 +290,7 @@ $userID = $_SESSION['userID'] ?? null;
                                CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
                                c.latitude, c.longitude, e.eventType
                         FROM Event e
-                        JOIN Location l ON e.locationID = l.locationID
-                        JOIN Court c ON l.addressID = c.addressID
+                        JOIN Court c ON e.courtID = c.courtID
                         JOIN Address a ON c.addressID = a.addressID
                         WHERE 1=1
                         ";
@@ -325,8 +324,7 @@ $userID = $_SESSION['userID'] ?? null;
                                CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
                                c.latitude, c.longitude, e.eventType
                         FROM Event e
-                        JOIN Location l ON e.locationID = l.locationID
-                        JOIN Court c ON l.addressID = c.addressID
+                        JOIN Court c ON e.courtID = c.courtID
                         JOIN Address a ON c.addressID = a.addressID
                         WHERE e.eventDate >= CURDATE()
                         ";
@@ -359,9 +357,16 @@ $userID = $_SESSION['userID'] ?? null;
                             $eventTime = date("g:i A", strtotime($event['eventTime']));
                         ?>
                             <div class="event-card <?php echo $index === 0 ? 'active' : ''; ?>"
-                                data-event-index="<?php echo $index; ?>">
-                                <!-- Map container with unique ID -->
-                                <div id="map-<?php echo $event['eventID']; ?>" class="event-map"></div>
+                                data-event-index="<?php echo $index; ?>"
+                                data-event-id="<?php echo htmlspecialchars($event['eventID']); ?>"
+                                data-lat="<?php echo htmlspecialchars($event['latitude']); ?>"
+                                data-lng="<?php echo htmlspecialchars($event['longitude']); ?>">
+
+                                <!-- Map container -->
+                                <div id="map-<?php echo htmlspecialchars($event['eventID']); ?>"
+                                    class="event-map"
+                                    style="height: 200px;"></div>
+
                                 <div class="event-details-carousel">
                                     <h2><?php echo htmlspecialchars($event['eventName']); ?></h2>
                                     <p><?php echo htmlspecialchars("$eventDate at $eventTime"); ?></p>
@@ -923,7 +928,7 @@ $userID = $_SESSION['userID'] ?? null;
 
                 // Main details section
                 document.getElementById("eventDetailsDateTime").textContent = eventDateTime;
-                document.getElementById("eventDetailsLocation").textContent =
+                document.getElementById("eventDetailsAddress").textContent =
                     eventData.fullAddress || `${eventData.street}, ${eventData.city}, ${eventData.state} ${eventData.zip}`;
                 document.getElementById("eventDetailsType").textContent =
                     eventData.eventType || "N/A";
@@ -942,7 +947,7 @@ $userID = $_SESSION['userID'] ?? null;
                     initEventDetailsMap(lat, lng, eventData.eventName);
                 } else {
                     console.error("Invalid coordinates for event:", eventData);
-                    document.getElementById("eventDetailsLocation").textContent += " (Exact location not available)";
+                    document.getElementById("eventDetailsAddress").textContent += " (Exact location not available)";
                 }
 
                 // 4. Setup action buttons
@@ -1375,23 +1380,20 @@ $userID = $_SESSION['userID'] ?? null;
         });
 
         cards.forEach(card => {
+            const eventID = card.dataset.eventId;
             const mapElement = card.querySelector('.event-map');
-            if (mapElement && !mapElement._map) {
-                try {
-                    const lat = parseFloat(mapElement.dataset.lat);
-                    const lng = parseFloat(mapElement.dataset.lng);
 
-                    if (!isNaN(lat) && !isNaN(lng)) {
-                        const map = L.map(mapElement).setView([lat, lng], 17);
-                        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
-                        L.marker([lat, lng], {
-                            icon: customIcon
-                        }).addTo(map);
-                        mapElement._map = map;
-                    }
-                } catch (error) {
-                    console.error('Map init error:', error);
-                }
+            // Get coordinates from data attributes
+            const lat = parseFloat(card.dataset.lat);
+            const lng = parseFloat(card.dataset.lng);
+
+            if (mapElement && !isNaN(lat) && !isNaN(lng)) {
+                const map = L.map(mapElement).setView([lat, lng], 17);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+                L.marker([lat, lng], {
+                    icon: customIcon
+                }).addTo(map);
+                mapElement._map = map;
             }
         });
 

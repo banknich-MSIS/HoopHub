@@ -10,11 +10,10 @@ if (!$con) {
 
 $query = isset($_GET['query']) ? trim($_GET['query']) : '';
 
-// Search for locations based on street, city, state, or ZIP
 $sql = "
     SELECT a.street, a.city, a.state, a.zip
     FROM Address a
-    JOIN Location l ON a.addressID = l.addressID
+    JOIN Court c ON a.addressID = c.addressID
     WHERE a.street LIKE ? OR a.city LIKE ? OR a.state LIKE ? OR a.zip LIKE ?
     LIMIT 10
 ";
@@ -25,12 +24,12 @@ mysqli_stmt_bind_param($stmt, "ssss", $searchPattern, $searchPattern, $searchPat
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 
-$locations = [];
+$courts = [];
 while ($row = mysqli_fetch_assoc($result)) {
-    $locations[] = $row;
+    $courts[] = $row;
 }
 
 mysqli_close($con);
 
 header('Content-Type: application/json');
-echo json_encode($locations);
+echo json_encode($courts);

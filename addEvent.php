@@ -21,7 +21,7 @@ $eventDate = isset($_POST['event-date']) ? trim($_POST['event-date']) : '';
 $eventTime = isset($_POST['event-time']) ? trim($_POST['event-time']) : '';
 $eventType = isset($_POST['event-type']) ? trim($_POST['event-type']) : '';
 $eventDescription = isset($_POST['event-description']) ? trim($_POST['event-description']) : '';
-$locationID = isset($_POST['location-id']) ? intval($_POST['location-id']) : 0;
+$courtID = isset($_POST['court-id']) ? intval($_POST['court-id']) : 0;
 $maxParticipants = isset($_POST['max-participants']) ? intval($_POST['max-participants']) : null;
 $isPublic = isset($_POST['is-public']) ? 1 : 0;
 $registrationDeadline = isset($_POST['registration-deadline']) ? trim($_POST['registration-deadline']) : null;
@@ -32,7 +32,7 @@ $required = [
     'Event Date' => $eventDate,
     'Event Time' => $eventTime,
     'Event Type' => $eventType,
-    'Location' => $locationID
+    'Court' => $courtID
 ];
 
 foreach ($required as $field => $value) {
@@ -72,20 +72,20 @@ if (!in_array($eventType, $allowedTypes)) {
     die(json_encode(['success' => false, 'message' => 'Invalid event type']));
 }
 
-// Validate location is a basketball court
-$locationCheck = mysqli_prepare($con, "
+// Validate court exists and is a basketball court
+$courtCheck = mysqli_prepare($con, "
     SELECT 1 
-    FROM Location l
-    JOIN Address a ON l.addressID = a.addressID
-    JOIN Court c ON a.addressID = c.addressID
-    WHERE l.locationID = ?
-");
-mysqli_stmt_bind_param($locationCheck, "i", $locationID);
-mysqli_stmt_execute($locationCheck);
-if (!mysqli_stmt_fetch($locationCheck)) {
-    die(json_encode(['success' => false, 'message' => 'Invalid court location selected']));
+    FROM Court c
+    JOIN Address a ON c.addressID = a.addressID
+    WHERE c.courtID = ?
+    AND a.addressType = 'Court'");
+
+mysqli_stmt_bind_param($courtCheck, "i", $courtID);
+mysqli_stmt_execute($courtCheck);
+if (!mysqli_stmt_fetch($courtCheck)) {
+    die(json_encode(['success' => false, 'message' => 'Invalid court selected']));
 }
-mysqli_stmt_close($locationCheck);
+mysqli_stmt_close($courtCheck);
 
 // Handle registration deadline
 if ($registrationDeadline) {
@@ -109,9 +109,8 @@ if ($maxParticipants !== null && $maxParticipants <= 0) {
 mysqli_begin_transaction($con);
 
 try {
-    // Insert the event
     $sql = "INSERT INTO Event (
-        eventName, eventDate, eventTime, locationID, eventType, 
+        eventName, eventDate, eventTime, courtID, eventType, 
         eventDescription, createdByUserID, maxParticipants, 
         isPublic, registrationDeadline, status
     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Upcoming')";
@@ -127,7 +126,7 @@ try {
         $eventName,
         $eventDate,
         $eventTime,
-        $locationID,
+        $courtID,
         $eventType,
         $eventDescription,
         $_SESSION['user']['userID'],
