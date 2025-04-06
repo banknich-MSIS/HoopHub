@@ -23,6 +23,7 @@ $phoneNumber = $_POST['phoneNumber'] ?? '';
 $dateOfBirth = $_POST['dateOfBirth'] ?? '';
 $userBio = $_POST['userBio'] ?? null;
 $userTypeID = 1; // Default to player
+$profilePicture = "Images/Icons/profileIcon.svg"; // Default profile picture
 
 // Validation
 $errors = [];
@@ -50,11 +51,11 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     exit;
 }
 
+// Validate username length and format
 if (strlen($userName) < 3 || strlen($userName) > 30) {
     $errors[] = "Username must be between 3-30 characters";
 }
 
-// Validate username
 if (!preg_match('/^[a-zA-Z0-9_]+$/', $userName)) {
     echo json_encode([
         "success" => false,
@@ -91,22 +92,35 @@ if ($stmt->get_result()->num_rows > 0) {
 $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
 // Insert user
-$stmt = $con->prepare("INSERT INTO User (firstName, lastName, userName, email, userPassword, phoneNumber, dateOfBirth, userBio, userTypeID, accountCreatedDate) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, CURDATE())");
-$stmt->bind_param("ssssssssi", $firstName, $lastName, $userName, $email, $hashedPassword, $phoneNumber, $dateOfBirth, $userBio, $userTypeID);
+$stmt = $con->prepare("INSERT INTO User 
+    (firstName, lastName, userName, email, userPassword, phoneNumber, 
+     dateOfBirth, userBio, userTypeID, profilePicture, accountCreatedDate) 
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURDATE())");
+$stmt->bind_param(
+    "ssssssssis",
+    $firstName,
+    $lastName,
+    $userName,
+    $email,
+    $hashedPassword,
+    $phoneNumber,
+    $dateOfBirth,
+    $userBio,
+    $userTypeID,
+    $profilePicture
+);
 
 if ($stmt->execute()) {
     $newUserId = $stmt->insert_id;
 
-    // Set session data
+    // Set minimal session data
     $_SESSION['user'] = [
         'userID' => $newUserId,
-        'userName' => $userName,
-        'firstName' => $firstName,
-        'lastName' => $lastName,
-        'email' => $email,
-        'userTypeID' => $userTypeID
+        'userTypeID' => $userTypeID,
+        'userName' => $userName
     ];
 
+    // Regenerate session ID for security
     session_regenerate_id(true);
 
     echo json_encode([
@@ -115,6 +129,7 @@ if ($stmt->execute()) {
         "redirect" => "myProfile.php"
     ]);
 } else {
+    error_log("Signup Error: " . $stmt->error); // Log the error
     echo json_encode([
         "success" => false,
         "message" => "Error during sign-up",
