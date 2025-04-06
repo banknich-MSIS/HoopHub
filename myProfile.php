@@ -9,20 +9,16 @@ if (!$con) {
 
 // Initialize default values for the profile and stats
 $loggedInUserID = 0; // Default to 0 if no user is logged in
+$viewingUserID = $_GET['userID'] ?? 0; // Get userID from URL if viewing another profile
+$isOwnProfile = false;
+
 $user = [
     "userName" => "Guest",
     "firstName" => "N/A",
     "lastName" => "N/A",
-    "userTypeID" => 1, // Assume guest is a player
     "userBio" => "No bio available.",
     "profilePicture" => "Images/Icons/profileIcon.svg",
-    "dateOfBirth" => "N/A",
-    "specialty" => "N/A",
-    "experienceYears" => "N/A",
-    "background" => "N/A",
-    "availability" => "N/A",
-    "hourlyRate" => "N/A",
-    "socialMediaLinks" => "N/A"
+    "dateOfBirth" => "N/A"
 ];
 
 $stats = [
@@ -38,58 +34,8 @@ $stats = [
     "totalBlocks" => 0,
     "avgBlocks" => 0,
     "totalTurnovers" => 0,
-    "avgTurnovers" => 0,
-    "totalMinutes" => 0,
-    "avgMinutes" => 0
+    "avgTurnovers" => 0
 ];
-
-// Handle adding new game stats
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["addStats"])) {
-    $gameType = $_POST['gameType'] ?? '';
-    $points = $_POST['points'] ?? 0;
-    $rebounds = $_POST['rebounds'] ?? 0;
-    $assists = $_POST['assists'] ?? 0;
-    $steals = $_POST['steals'] ?? 0;
-    $blocks = $_POST['blocks'] ?? 0;
-    $turnovers = $_POST['turnovers'] ?? 0;
-    $fieldGoalAttempts = $_POST['fieldGoalAttempts'] ?? 0;
-    $fieldGoalsMade = $_POST['fieldGoalsMade'] ?? 0;
-    $threePointAttempts = $_POST['threePointAttempts'] ?? 0;
-    $threePointsMade = $_POST['threePointsMade'] ?? 0;
-    $freeThrowAttempts = $_POST['freeThrowAttempts'] ?? 0;
-    $freeThrowsMade = $_POST['freeThrowsMade'] ?? 0;
-    $statDate = $_POST['statDate'] ?? date('Y-m-d');
-
-    // Insert the new game stats into the PlayerStat table
-    $insertSql = "INSERT INTO PlayerStat (userID, gameType, points, rebounds, assists, steals, blocks, turnovers, fieldGoalAttempts, fieldGoalsMade, threePointAttempts, threePointsMade, freeThrowAttempts, freeThrowsMade, statDate)
-                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-    // When fetching user data
-    $stmt = mysqli_prepare($con, $sql);
-    if (!$stmt) {
-        die("Prepare failed: " . mysqli_error($con));
-    }
-
-    mysqli_stmt_bind_param($stmt, "i", $loggedInUserID);
-    if (!mysqli_stmt_execute($stmt)) {
-        die("Execute failed: " . mysqli_stmt_error($stmt));
-    }
-
-    $result = mysqli_stmt_get_result($stmt);
-    if (!$result) {
-        die("Get result failed: " . mysqli_stmt_error($stmt));
-    }
-
-    $user = mysqli_fetch_assoc($result);
-    if (!$user) {
-        // Handle case where user isn't found
-        die("User not found in database");
-    }
-
-    // Redirect back to the profile page after adding stats
-    header("Location: myProfile.php");
-    exit();
-}
-
 
 // Check if a user is logged in
 if (isset($_SESSION['user'])) {
@@ -97,82 +43,67 @@ if (isset($_SESSION['user'])) {
         $loggedInUserID = intval($_SESSION['user']['userID']);
     } elseif (is_numeric($_SESSION['user'])) {
         $loggedInUserID = intval($_SESSION['user']);
-    } elseif (is_string($_SESSION['user'])) {
-        // Try to get userID from email
-        $email = filter_var($_SESSION['user'], FILTER_SANITIZE_EMAIL);
-        $sql = "SELECT userID FROM User WHERE email = ?";
-        $stmt = mysqli_prepare($con, $sql);
-        mysqli_stmt_bind_param($stmt, "s", $email);
-        mysqli_stmt_execute($stmt);
-        $result = mysqli_stmt_get_result($stmt);
-
-        if ($userData = mysqli_fetch_assoc($result)) {
-            $loggedInUserID = intval($userData['userID']);
-            // Update session to store userID
-            $_SESSION['user'] = ['userID' => $loggedInUserID];
-        }
-        mysqli_stmt_close($stmt);
     }
 }
 
-// If a user is logged in, fetch their details and stats
-if ($loggedInUserID) {
-    // Connect to the database
-    $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
-    if (!$con) {
-        die("Couldn't connect to database: " . mysqli_connect_error());
-    }
+// Determine which user profile to show
+$profileUserID = $viewingUserID ? intval($viewingUserID) : $loggedInUserID;
+$isOwnProfile = ($profileUserID === $loggedInUserID);
 
-    // Fetch user details
-    $sql = "SELECT U.userName, U.firstName, U.lastName, U.userTypeID, 
-                   U.userBio, U.profilePicture, U.dateOfBirth, 
-                   T.specialty, T.experienceYears, T.background, T.availability, 
-                   T.hourlyRate, T.socialMediaLinks
-            FROM User U
-            LEFT JOIN Trainer T ON U.userID = T.userID
-            WHERE U.userID = ?";
-
+// Fetch user data if we have a valid user ID
+if ($profileUserID) {
+    // Fetch basic user details
+    $sql = "SELECT userName, firstName, lastName, userBio, profilePicture, dateOfBirth 
+            FROM User 
+            WHERE userID = ?";
     $stmt = mysqli_prepare($con, $sql);
-    mysqli_stmt_bind_param($stmt, "i", $loggedInUserID);
+    mysqli_stmt_bind_param($stmt, "i", $profileUserID);
     mysqli_stmt_execute($stmt);
     $result = mysqli_stmt_get_result($stmt);
-    $user = mysqli_fetch_assoc($result);
+
+    if ($userData = mysqli_fetch_assoc($result)) {
+        $user = array_merge($user, $userData);
+    }
     mysqli_stmt_close($stmt);
 
+    // Fetch player stats
+    $sql = "SELECT 
+                COUNT(*) AS totalGames,
+                COALESCE(SUM(points), 0) AS totalPoints, 
+                COALESCE(AVG(points), 0) AS avgPoints,
+                COALESCE(SUM(rebounds), 0) AS totalRebounds, 
+                COALESCE(AVG(rebounds), 0) AS avgRebounds,
+                COALESCE(SUM(assists), 0) AS totalAssists, 
+                COALESCE(AVG(assists), 0) AS avgAssists,
+                COALESCE(SUM(steals), 0) AS totalSteals, 
+                COALESCE(AVG(steals), 0) AS avgSteals,
+                COALESCE(SUM(blocks), 0) AS totalBlocks, 
+                COALESCE(AVG(blocks), 0) AS avgBlocks,
+                COALESCE(SUM(turnovers), 0) AS totalTurnovers, 
+                COALESCE(AVG(turnovers), 0) AS avgTurnovers
+            FROM PlayerStat
+            WHERE userID = ?";
+    $stmt = mysqli_prepare($con, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $profileUserID);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
 
-    if ($user && $user["userTypeID"] == 1) {
-        // Fetch player stats
-        $sql = "SELECT COUNT(*) AS totalGames,
-                        COALESCE(SUM(points), 0) AS totalPoints, COALESCE(AVG(points), 0) AS avgPoints,
-                        COALESCE(SUM(rebounds), 0) AS totalRebounds, COALESCE(AVG(rebounds), 0) AS avgRebounds,
-                        COALESCE(SUM(assists), 0) AS totalAssists, COALESCE(AVG(assists), 0) AS avgAssists,
-                        COALESCE(SUM(steals), 0) AS totalSteals, COALESCE(AVG(steals), 0) AS avgSteals,
-                        COALESCE(SUM(blocks), 0) AS totalBlocks, COALESCE(AVG(blocks), 0) AS avgBlocks,
-                        COALESCE(SUM(turnovers), 0) AS totalTurnovers, COALESCE(AVG(turnovers), 0) AS avgTurnovers
-                FROM PlayerStat
-                WHERE userID = ?";
-        $stmt = mysqli_prepare($con, $sql);
-        mysqli_stmt_bind_param($stmt, "i", $loggedInUserID);
-        mysqli_stmt_execute($stmt);
-        $result = mysqli_stmt_get_result($stmt);
-        $stats = mysqli_fetch_assoc($result);
-        mysqli_stmt_close($stmt);
-
-        // Fetch game logs
-        $sql = "SELECT statDate, gameType, points, rebounds, assists, steals, blocks, turnovers, fieldGoalAttempts, fieldGoalsMade, threePointAttempts, threePointsMade
-                FROM PlayerStat
-                WHERE userID = ?
-                ORDER BY statDate DESC";
-        $stmt = mysqli_prepare($con, $sql);
-        mysqli_stmt_bind_param($stmt, "i", $loggedInUserID); // Use $loggedInUserID instead of $userID
-        mysqli_stmt_execute($stmt);
-        $gameLogs = mysqli_stmt_get_result($stmt);
-        mysqli_stmt_close($stmt);
-
-
-        // Close the database connection
-        mysqli_close($con);
+    if ($statsData = mysqli_fetch_assoc($result)) {
+        $stats = array_merge($stats, $statsData);
     }
+    mysqli_stmt_close($stmt);
+
+    // Fetch recent game logs
+    $sql = "SELECT statDate, gameType, points, rebounds, assists, steals, blocks, turnovers
+            FROM PlayerStat
+            WHERE userID = ?
+            ORDER BY statDate DESC
+            LIMIT 5";
+    $stmt = mysqli_prepare($con, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $profileUserID);
+    mysqli_stmt_execute($stmt);
+    $gameLogs = mysqli_stmt_get_result($stmt);
+    mysqli_stmt_close($stmt);
 }
 
 // Calculate age
@@ -181,16 +112,14 @@ function calculateAge($dob)
     if (empty($dob) || $dob === "N/A") {
         return "N/A";
     }
-
     $dobDate = new DateTime($dob);
     $today = new DateTime();
-    $age = $today->diff($dobDate);
-    return $age->y;
+    return $today->diff($dobDate)->y;
 }
 
-$age = calculateAge($user["dateOfBirth"] ?? "N/A");
-
+$age = calculateAge($user["dateOfBirth"]);
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
