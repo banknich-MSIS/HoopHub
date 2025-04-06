@@ -514,22 +514,6 @@ unset($court); // Break the reference
                     $offset = ($page - 1) * $limit;
                     $eventType = isset($_GET['event-type']) ? mysqli_real_escape_string($con, $_GET['event-type']) : '';
 
-                    // Check if user is logged in and get their registered events
-                    $userID = $_SESSION['userID'] ?? null;
-                    $registeredEvents = [];
-
-                    if ($userID) {
-                        $registrationQuery = "SELECT eventID FROM EventRegistration WHERE userID = ?";
-                        $stmt = $con->prepare($registrationQuery);
-                        $stmt->bind_param("i", $userID);
-                        $stmt->execute();
-                        $registrationResult = $stmt->get_result();
-
-                        while ($row = $registrationResult->fetch_assoc()) {
-                            $registeredEvents[] = $row['eventID'];
-                        }
-                    }
-
                     $eventsQuery = "
                         SELECT 
                             e.eventID, 
@@ -570,7 +554,6 @@ unset($court); // Break the reference
 
                     // Output the events
                     foreach ($events as $event):
-                        $isRegistered = $userID && in_array($event['eventID'], $registeredEvents);
                     ?>
                         <div class="event-card-page" data-lat="<?php echo $event['latitude']; ?>" data-lng="<?php echo $event['longitude']; ?>">
                             <div class="event-header">
