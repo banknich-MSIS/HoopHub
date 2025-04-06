@@ -839,6 +839,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                 <?php endif; ?>
 
             </div>
+        </div>
     </main>
     <footer>
         <div class="banner" id="profile-page-footer"></div>
