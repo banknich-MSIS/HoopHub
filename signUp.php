@@ -50,6 +50,10 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     exit;
 }
 
+if (strlen($userName) < 3 || strlen($userName) > 30) {
+    $errors[] = "Username must be between 3-30 characters";
+}
+
 // Validate username
 if (!preg_match('/^[a-zA-Z0-9_]+$/', $userName)) {
     echo json_encode([
