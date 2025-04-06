@@ -386,19 +386,7 @@ $age = calculateAge($user["dateOfBirth"]);
                 <div class="profilefriends-container">
                     <div class="profile-info">
                         <h2><?php echo htmlspecialchars($user["userName"] ?? "Unknown User"); ?></h2>
-                        <h3>
-                            <?php
-                            if ($user["userTypeID"] == 1) {
-                                echo "Player";
-                            } elseif ($user["userTypeID"] == 2) {
-                                echo "Trainer";
-                            } elseif ($user["userTypeID"] == 3) {
-                                echo "Admin";
-                            } else {
-                                echo "Unknown Role"; // Fallback for unexpected values
-                            }
-                            ?>
-                        </h3>
+                        <h3>Player</h3>
                     </div>
                     <!-- Friends Section -->
                     <div class="friends-section">
@@ -463,59 +451,51 @@ $age = calculateAge($user["dateOfBirth"]);
                 <?php endif; ?>
 
                 <!-- Game Logs Section -->
-                <!-- <div class="game-logs-container">
-                <h2 style="color: var(--accent-color); text-align: center;">Game Logs</h2>
-                <div class="game-logs">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Game Type</th>
-                                <th>Points</th>
-                                <th>Rebounds</th>
-                                <th>Assists</th>
-                                <th>Steals</th>
-                                <th>Blocks</th>
-                                <th>Turnovers</th>
-                                <th>Field Goal Attempts</th>
-                                <th>Field Goals Made</th>
-                                <th>3-Point Attempts</th>
-                                <th>3-Points Made</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            < ?php if (mysqli_num_rows($gameLogs) == 0): ?>
-                            <tr>
-                                <td colspan="12">No games logged.</td>
-                            </tr>
-                            < ?php else: ?>
-                            < ?php while ($log = mysqli_fetch_assoc($gameLogs)): ?>
-                            <tr>
-                                <td>< ?php echo htmlspecialchars($log['statDate']); ?></td>
-                                <td>< ?php echo htmlspecialchars($log['gameType']); ?></td>
-                                <td>< ?php echo htmlspecialchars($log['points']); ?></td>
-                                <td>< ?php echo htmlspecialchars($log['rebounds']); ?></td>
-                                <td>< ?php echo htmlspecialchars($log['assists']); ?></td>
-                                <td>< ?php echo htmlspecialchars($log['steals']); ?></td>
-                                <td>< ?php echo htmlspecialchars($log['blocks']); ?></td>
-                                <td>< ?php echo htmlspecialchars($log['turnovers']); ?></td>
-                                <td>< ?php echo htmlspecialchars($log['fieldGoalAttempts']); ?></td>
-                                <td>< ?php echo htmlspecialchars($log['fieldGoalsMade']); ?></td>
-                                <td>< ?php echo htmlspecialchars($log['threePointAttempts']); ?></td>
-                                <td>< ?php echo htmlspecialchars($log['threePointsMade']); ?></td>
-                            </tr>
-                            < ?php endwhile; ?>
-                            < ?php endif; ?>
-                        </tbody>
-                    </table>
+                <div class="game-logs-container">
+                    <h2>Recent Games</h2>
+                    <div class="game-logs">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>PTS</th>
+                                    <th>REB</th>
+                                    <th>AST</th>
+                                    <th>STL</th>
+                                    <th>BLK</th>
+                                    <th>TO</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php if (isset($gameLogs) && mysqli_num_rows($gameLogs) > 0): ?>
+                                    <?php while ($log = mysqli_fetch_assoc($gameLogs)): ?>
+                                        <tr>
+                                            <td><?php echo htmlspecialchars($log['statDate']); ?></td>
+                                            <td><?php echo htmlspecialchars($log['gameType']); ?></td>
+                                            <td><?php echo htmlspecialchars($log['points']); ?></td>
+                                            <td><?php echo htmlspecialchars($log['rebounds']); ?></td>
+                                            <td><?php echo htmlspecialchars($log['assists']); ?></td>
+                                            <td><?php echo htmlspecialchars($log['steals']); ?></td>
+                                            <td><?php echo htmlspecialchars($log['blocks']); ?></td>
+                                            <td><?php echo htmlspecialchars($log['turnovers']); ?></td>
+                                        </tr>
+                                    <?php endwhile; ?>
+                                <?php else: ?>
+                                    <tr>
+                                        <td colspan="8">No games logged yet</td>
+                                    </tr>
+                                <?php endif; ?>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-            </div> -->
 
                 <!-- Popup Container -->
                 <div id="addStatsPopup" class="popup" style="display: none;">
                     <div class="popup-content">
                         <!-- Close Button -->
-                        <span class="close" onclick="hideAddStatsPopup()">&times;</span>
+                        <span class="close">&times;</span>
 
                         <!-- Popup Title -->
                         <h2 class="add-h2">Add Stats</h2>
@@ -644,142 +624,7 @@ $age = calculateAge($user["dateOfBirth"]);
                     <button id="addStats" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">Add Stats</button>
                     <button id="seeGameLog" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">Game Log</button>
                 </div>
-
-
-                <!-- Trainer Section (Only Visible If User is a Trainer) -->
-                <?php if ($user["userTypeID"] == 2): ?>
-                    <div class="trainer-section">
-                        <h2>Trainer Details</h2>
-                        <div class="trainer-grid">
-                            <div class="trainer-item">
-                                <p><strong>Specialty:</strong> <span><?php echo htmlspecialchars($user["specialty"] ?? "N/A"); ?></span></p>
-                                <p><strong>Experience:</strong> <span><?php echo htmlspecialchars($user["experienceYears"] ?? "N/A"); ?> years</span></p>
-                                <p><strong>Hourly Rate:</strong> <span>$<?php echo htmlspecialchars($user["hourlyRate"] ?? "N/A"); ?>/hour</span></p>
-                            </div>
-                            <div class="trainer-item">
-                                <p><strong>Background:</strong></p>
-                                <p><?php echo nl2br(htmlspecialchars($user["background"] ?? "N/A")); ?></p>
-                            </div>
-                            <div class="trainer-item">
-                                <p><strong>Availability:</strong></p>
-                                <p><?php echo nl2br(htmlspecialchars($user["availability"] ?? "N/A")); ?></p>
-                            </div>
-                            <div class="trainer-item">
-                                <?php if (!empty($user["socialMediaLinks"])): ?>
-                                    <p><strong>Social Media:</strong></p>
-                                    <p><a href="<?php echo htmlspecialchars($user["socialMediaLinks"]); ?>" target="_blank">
-                                            <?php echo htmlspecialchars($user["socialMediaLinks"]); ?>
-                                        </a></p>
-                                <?php endif; ?>
-                                <p><strong>Book a Session:</strong></p>
-                                <p><a href="trainingInvite.php?userID=<?php echo $userID; ?>" class="signup-link">Schedule Training</a></p>
-                            </div>
-                        </div>
-                    </div>
-
-
-                    <!-- Reviews Section -->
-                    <section class="reviews-section">
-
-                        <!-- Buttons for adding a review and viewing all reviews -->
-                        <div class="review-buttons">
-                            <button id="addReview" class="review-btn">Add a Review</button>
-                            <button id="seeAllReviews" class="review-btn">View All Reviews</button>
-                        </div>
-
-                        <!-- first three reviews -->
-                        <div class="reviews-container">
-                            <?php if (count($reviews) > 0): ?>
-                                <?php foreach (array_slice($reviews, 0, 3) as $review): ?>
-                                    <div class="review-box">
-                                        <p><strong><?php echo htmlspecialchars($review['firstName']) . ' ' . htmlspecialchars($review['lastName']); ?></strong> -
-                                            <?php echo htmlspecialchars($review['rating']); ?>/5</p>
-                                        <p class="review-text"><?php echo nl2br(htmlspecialchars($review['description'])); ?></p>
-                                    </div>
-                                <?php endforeach; ?>
-                            <?php else: ?>
-                                <h2 class="no-reviews">No reviews currently</h2>
-                            <?php endif; ?>
-                        </div>
-
-                        <!-- Add Review Popup -->
-                        <div id="reviewPopup" class="popup">
-                            <div class="popup-content">
-                                <span class="close">&times;</span>
-                                <h2 class="review-popup-h2">Add a Review</h2>
-                                <form id="reviewForm">
-                                    <!-- Hidden input for trainerID (can be dynamically set via JavaScript) -->
-                                    <input type="hidden" id="trainerID" name="trainerID" value="">
-
-                                    <!-- Rating Input -->
-                                    <div class="rating-container">
-                                        <label for="rating">Rating (1.0 - 5.0):</label>
-                                        <input type="number" id="rating" name="rating" min="1.0" max="5.0" step="0.1" required>
-                                    </div>
-
-                                    <!-- Review Description -->
-                                    <textarea id="reviewDescription" name="description" placeholder="Write your review here..." required></textarea>
-
-                                    <!-- Submit Button -->
-                                    <button id="submitReview" type="submit">Submit Review</button>
-                                </form>
-                            </div>
-                        </div>
-
-                        <!-- Already Reviewed Popup -->
-                        <div id="alreadyReviewedPopup" class="popup">
-                            <div class="popup-content">
-                                <span class="close">&times;</span>
-                                <h2 class="review-popup-h2">Review Already Exists</h2>
-                                <p>You have already submitted a review for this trainer.</p>
-                            </div>
-                        </div>
-
-                        <!-- See All Reviews Popup -->
-                        <div id="seeAllReviewsPopup" class="popup" style="padding:30px;">
-                            <div class="popup-content">
-                                <span class="close">&times;</span>
-                                <h2 class="review-popup-h2">All Reviews</h2>
-                                <div id="reviewsContainer" class="reviews-container">
-                                    <!-- Reviews will be dynamically loaded here -->
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- Trainer Reviews Section -->
-                    <div class="trainer-reviews">
-                        <h2>Trainer Reviews</h2>
-
-                        <!-- GET THE AVERAGE RATING BUTTON -->
-                        <div class="average-rating">
-                            <strong>Average Rating:</strong> <span><?php echo $averageRating; ?>/5</span>
-                        </div>
-
-                        <!-- SPECIFIC REVIEW CARDS -->
-                        <div class="review-grid">
-                            <?php if (!empty($reviews)): ?>
-                                <?php foreach ($reviews as $review): ?>
-                                    <div class="review-card">
-                                        <div class="review-header">
-                                            <strong><?php echo htmlspecialchars($review["userName"]); ?></strong>
-                                            <span class="review-date"><?php echo date("F j, Y", strtotime($review["time"])); ?></span>
-                                        </div>
-                                        <div class="review-rating">
-                                            <strong>Rating:</strong> <?php echo $review["rating"]; ?>/5
-                                        </div>
-                                        <p class="review-text"><?php echo nl2br(htmlspecialchars($review["description"])); ?></p>
-                                    </div>
-                                <?php endforeach; ?>
-                            <?php else: ?>
-                                <p class="no-reviews">No Reviews!</p>
-                            <?php endif; ?>
-                        </div>
-                    </div>
-                <?php endif; ?>
-
             </div>
-        </div>
     </main>
     <footer>
         <div class="banner" id="profile-page-footer"></div>
@@ -888,19 +733,8 @@ $age = calculateAge($user["dateOfBirth"]);
             }
 
             // Function to open a specific popup (requires login)
-            function openPopupAuth(popupElement, trainerID = null) {
+            function openPopupAuth(popupElement) {
                 requireLogin(function() {
-                    if (trainerID) {
-                        console.log("trainer ID:", trainerID); // Log the trainerID for debugging
-                        // Set the trainerID in the hidden input field (if applicable)
-                        const trainerIDInput = popupElement.querySelector("#trainerID");
-                        if (trainerIDInput) {
-                            trainerIDInput.value = trainerID;
-                            console.log("Hidden input value set to:", trainerIDInput.value); // Debugging
-                        } else {
-                            console.error("Hidden input for trainerID not found!"); // Debugging
-                        }
-                    }
                     openPopup(popupElement);
                 });
             }
@@ -1031,10 +865,7 @@ $age = calculateAge($user["dateOfBirth"]);
                 }
             });
 
-            function getTrainerIDFromURL() {
-                const urlParams = new URLSearchParams(window.location.search);
-                return urlParams.get('trainerID'); // Returns the trainerID as a string (or null if not found)
-            }
+            z
 
             function handleSeeFriends() {
                 requireLogin(function() {
@@ -1099,124 +930,9 @@ $age = calculateAge($user["dateOfBirth"]);
                 openPopupAuth(settingsPage);
             });
 
-            // Event listener for "See All Reviews" button
-            document.getElementById("seeAllReviews")?.addEventListener("click", function() {
-                const trainerID = gettrainerIDFromURL();
-                if (trainerID) {
-                    fetchReviews(trainerID);
-                    openPopup(seeReviewPopup);
-                } else {
-                    alert("trainer ID not found in the URL.");
-                }
-            });
-
-            document.getElementById("addReview")?.addEventListener("click", function() {
-                const trainerID = gettrainerIDFromURL();
-                if (trainerID) {
-                    openPopupAuth(addReviewPopup, trainerID);
-                } else {
-                    alert("trainer ID not found in the URL.");
-                }
-            });
 
 
         });
-
-        /* ///////////////////////////////////////////////////////// */
-
-
-        // Function to fetch reviews for a specific trainerID
-        function fetchReviews(trainerID) {
-            fetch(`getReviews.php?trainerID=${trainerID}`)
-                .then((response) => {
-                    if (!response.ok) {
-                        throw new Error("Network response was not ok");
-                    }
-                    return response.json();
-                })
-                .then((data) => {
-                    if (data.success) {
-                        // Pass the logged-in user's ID to displayReviews
-                        const loggedInUserID = <?php echo isset($_SESSION['user']['userID']) ? $_SESSION['user']['userID'] : 'null'; ?>;
-                        displayReviews(data.reviews, loggedInUserID);
-                    } else {
-                        alert(data.message);
-                    }
-                })
-                .catch((error) => {
-                    console.error("Error fetching reviews:", error);
-                    alert("An error occurred while fetching reviews.");
-                });
-        }
-
-        // Function to display reviews in the popup
-        function displayReviews(reviews, loggedInUserID) {
-            const reviewsContainer = document.getElementById("reviewsContainer");
-            reviewsContainer.innerHTML = ""; // Clear previous content
-
-            if (reviews.length === 0) {
-                reviewsContainer.innerHTML = "<h2 class='no-reviews'>No reviews currently</h2>";
-                return;
-            }
-            // Iterate over all reviews
-            reviews.forEach((review) => {
-                const reviewElement = document.createElement("div");
-                reviewElement.classList.add("review-box");
-
-                // Format the date (without time)
-                const reviewDate = new Date(review.time).toLocaleDateString();
-
-                // Add review details
-                reviewElement.innerHTML = `
-            <p><strong>${review.firstName} ${review.lastName}</strong> - ${review.rating}/5</p>
-            <p>${reviewDate}</p>
-            <p class="review-text">${review.description.replace(/\n/g, '<br>')}</p>
-        `;
-                // Add delete button if the review belongs to the logged-in user
-                if (review.userID === loggedInUserID) {
-                    const deleteButton = document.createElement("button");
-                    deleteButton.innerText = "Delete Review";
-                    deleteButton.classList.add("delete-review-button");
-                    deleteButton.addEventListener("click", () => deleteReview(review.reviewID));
-                    reviewElement.appendChild(deleteButton);
-                }
-
-                reviewsContainer.appendChild(reviewElement);
-            });
-        }
-
-        // Function to delete a review
-        function deleteReview(reviewID) {
-            if (confirm("Are you sure you want to delete this review?")) {
-                fetch(`deleteReview.php`, {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/x-www-form-urlencoded",
-                        },
-                        body: `reviewID=${reviewID}`,
-                    })
-                    .then((response) => {
-                        if (!response.ok) {
-                            throw new Error(`Network response was not ok. Status: ${response.status}`);
-                        }
-                        return response.json();
-                    })
-                    .then((data) => {
-                        if (data.success) {
-                            alert("Review deleted successfully!");
-                            location.reload(); // Reload the page to reflect the changes
-                        } else {
-                            alert(data.message);
-                        }
-                    })
-                    .catch((error) => {
-                        console.error("Error deleting review:", error);
-                        alert("An error occurred while deleting the review.");
-                    });
-            }
-        }
-
-
 
         document.addEventListener("DOMContentLoaded", function() {
             const hamburger = document.querySelector(".hamburger");
