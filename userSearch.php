@@ -113,35 +113,34 @@ mysqli_close($con);
 <style>
     .user-card {
         position: relative;
-        /* Needed for absolute positioning */
         /* Your existing styles */
     }
 
-    .user-card-link {
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 1;
-        /* Behind the button */
+    .card-content-link {
+        display: block;
         text-decoration: none;
+        color: inherit;
+        /* Cover all content except the button */
+        padding-right: 120px;
+        /* Adjust based on your button width */
     }
 
     .user-search-request {
-        position: relative;
-        /* Bring above the link */
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
         z-index: 2;
-        /* Your existing button styles */
     }
 
-    /* Make sure other elements are positioned properly */
-    .profile-pic-user-search,
-    .username-search,
-    .bottom-row {
-        position: relative;
-        z-index: 1;
-        /* Above the card link but below the button */
+    /* Make sure pointer events work properly */
+    .card-content-link {
+        pointer-events: none;
+        /* Let clicks pass through to underlying elements */
+    }
+
+    .card-content-link>* {
+        pointer-events: auto;
+        /* But allow clicks on child elements */
     }
 </style>
 
@@ -424,34 +423,52 @@ mysqli_close($con);
 
         function handleFriendRequest(event, friendID) {
             event.preventDefault();
-            event.stopPropagation(); // Crucial - prevents the card link from being triggered
+            event.stopPropagation();
 
             const form = event.target;
             const formData = new FormData(form);
-            const action = formData.get("action");
+            const button = form.querySelector('button');
+            const originalText = button.textContent;
 
-            fetch("addFriend.php", {
-                    method: "POST",
+            // Show loading state
+            button.disabled = true;
+            button.textContent = 'Processing...';
+
+            fetch('addFriend.php', {
+                    method: 'POST',
                     body: formData
                 })
-                .then(response => response.json())
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
                 .then(data => {
                     if (data.success) {
-                        const button = form.querySelector("button");
-                        if (action === "send") {
-                            button.textContent = "Request Pending";
-                            button.disabled = true;
-                            form.querySelector('input[name="action"]').value = "cancel";
-                        } else if (action === "cancel") {
-                            button.textContent = "Add Friend";
+                        const action = formData.get('action');
+                        if (action === 'send') {
+                            button.textContent = 'Request Pending';
+                            form.querySelector('input[name="action"]').value = 'cancel';
+                        } else if (action === 'cancel') {
+                            button.textContent = 'Add Friend';
+                            form.querySelector('input[name="action"]').value = 'send';
                             button.disabled = false;
-                            form.querySelector('input[name="action"]').value = "send";
                         }
                     } else {
-                        alert("Error: " + data.message);
+                        alert(data.message || 'Request failed');
+                        button.textContent = originalText;
+                        button.disabled = false;
                     }
                 })
-                .catch(error => console.error("Error:", error));
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Request failed. Please try again.');
+                    button.textContent = originalText;
+                    button.disabled = false;
+                });
+
+            return false;
         }
 
         document.addEventListener("DOMContentLoaded", function() {
