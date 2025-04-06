@@ -416,39 +416,37 @@ $age = calculateAge($user["dateOfBirth"]);
 
 
                 <!-- Player Stats Section -->
-                <?php if ($user["userTypeID"] == 1): ?>
-                    <div class="player-stats">
-                        <h2>Player Stats</h2>
-                        <div class="stats-grid">
-                            <div class="stat-category">Total Games Played</div>
-                            <div class="stat-value"><?php echo $stats['totalGames']; ?></div>
-                            <div class="stat-category">Total Points</div>
-                            <div class="stat-value"><?php echo $stats['totalPoints']; ?></div>
-                            <div class="stat-category">Average Points</div>
-                            <div class="stat-value"><?php echo number_format($stats['avgPoints'], 1); ?></div>
-                            <div class="stat-category">Total Rebounds</div>
-                            <div class="stat-value"><?php echo $stats['totalRebounds']; ?></div>
-                            <div class="stat-category">Average Rebounds</div>
-                            <div class="stat-value"><?php echo number_format($stats['avgRebounds'], 1); ?></div>
-                            <div class="stat-category">Total Assists</div>
-                            <div class="stat-value"><?php echo $stats['totalAssists']; ?></div>
-                            <div class="stat-category">Average Assists</div>
-                            <div class="stat-value"><?php echo number_format($stats['avgAssists'], 1); ?></div>
-                            <div class="stat-category">Total Steals</div>
-                            <div class="stat-value"><?php echo $stats['totalSteals']; ?></div>
-                            <div class="stat-category">Average Steals</div>
-                            <div class="stat-value"><?php echo number_format($stats['avgSteals'], 1); ?></div>
-                            <div class="stat-category">Total Blocks</div>
-                            <div class="stat-value"><?php echo $stats['totalBlocks']; ?></div>
-                            <div class="stat-category">Average Blocks</div>
-                            <div class="stat-value"><?php echo number_format($stats['avgBlocks'], 1); ?></div>
-                            <div class="stat-category">Total Turnovers</div>
-                            <div class="stat-value"><?php echo $stats['totalTurnovers']; ?></div>
-                            <div class="stat-category">Average Turnovers</div>
-                            <div class="stat-value"><?php echo number_format($stats['avgTurnovers'], 1); ?></div>
-                        </div>
+                <div class="player-stats">
+                    <h2>Player Stats</h2>
+                    <div class="stats-grid">
+                        <div class="stat-category">Total Games Played</div>
+                        <div class="stat-value"><?php echo $stats['totalGames']; ?></div>
+                        <div class="stat-category">Total Points</div>
+                        <div class="stat-value"><?php echo $stats['totalPoints']; ?></div>
+                        <div class="stat-category">Average Points</div>
+                        <div class="stat-value"><?php echo number_format($stats['avgPoints'], 1); ?></div>
+                        <div class="stat-category">Total Rebounds</div>
+                        <div class="stat-value"><?php echo $stats['totalRebounds']; ?></div>
+                        <div class="stat-category">Average Rebounds</div>
+                        <div class="stat-value"><?php echo number_format($stats['avgRebounds'], 1); ?></div>
+                        <div class="stat-category">Total Assists</div>
+                        <div class="stat-value"><?php echo $stats['totalAssists']; ?></div>
+                        <div class="stat-category">Average Assists</div>
+                        <div class="stat-value"><?php echo number_format($stats['avgAssists'], 1); ?></div>
+                        <div class="stat-category">Total Steals</div>
+                        <div class="stat-value"><?php echo $stats['totalSteals']; ?></div>
+                        <div class="stat-category">Average Steals</div>
+                        <div class="stat-value"><?php echo number_format($stats['avgSteals'], 1); ?></div>
+                        <div class="stat-category">Total Blocks</div>
+                        <div class="stat-value"><?php echo $stats['totalBlocks']; ?></div>
+                        <div class="stat-category">Average Blocks</div>
+                        <div class="stat-value"><?php echo number_format($stats['avgBlocks'], 1); ?></div>
+                        <div class="stat-category">Total Turnovers</div>
+                        <div class="stat-value"><?php echo $stats['totalTurnovers']; ?></div>
+                        <div class="stat-category">Average Turnovers</div>
+                        <div class="stat-value"><?php echo number_format($stats['avgTurnovers'], 1); ?></div>
                     </div>
-                <?php endif; ?>
+                </div>
 
                 <!-- Game Logs Section -->
                 <div class="game-logs-container">
@@ -621,7 +619,7 @@ $age = calculateAge($user["dateOfBirth"]);
 
                 <!-- Add Stats Button -->
                 <div class="stats-section">
-                    <button id="addStats" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">Add Stats</button>
+                    <button id="addStatsButton" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">Add Stats</button>
                     <button id="seeGameLog" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">Game Log</button>
                 </div>
             </div>
@@ -835,12 +833,6 @@ $age = calculateAge($user["dateOfBirth"]);
                 closePopup(signupPopup);
                 toggleOverlay();
                 openPopup(loginPopup);
-            });
-
-            handleFormSubmission("reviewForm", "addReview.php", function() {
-                closePopup(addReviewPopup);
-                toggleOverlay();
-                location.reload();
             });
 
             handleFormSubmission("settingsForm", "updateProfile.php", function() {
