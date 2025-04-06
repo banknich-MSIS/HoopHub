@@ -390,7 +390,7 @@ mysqli_close($con);
 
         function handleFriendRequest(event, friendID) {
             event.preventDefault();
-            event.stopPropagation(); // Prevent the click from bubbling to the card link
+            event.stopPropagation(); // Crucial - prevents the card link from being triggered
 
             const form = event.target;
             const formData = new FormData(form);
@@ -403,7 +403,6 @@ mysqli_close($con);
                 .then(response => response.json())
                 .then(data => {
                     if (data.success) {
-                        // Update the button text and state
                         const button = form.querySelector("button");
                         if (action === "send") {
                             button.textContent = "Request Pending";
