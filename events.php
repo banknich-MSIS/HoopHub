@@ -20,38 +20,58 @@ if (!$con) {
 
 
 // Fetch events for the calendar (only if a user is logged in)
-$calendarEventsQuery = "
-    SELECT 
-        e.eventID, 
-        e.eventName, 
-        e.eventDate, 
-        e.eventTime, 
-        c.name AS courtName, 
-        CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
-        c.latitude, 
-        c.longitude, 
-        e.eventType,
-        e.isPublic
-    FROM EventRegistration er
-    JOIN Event e ON er.eventID = e.eventID
-    JOIN Location l ON e.locationID = l.locationID
-    JOIN Court c ON l.addressID = c.addressID
-    JOIN Address a ON c.addressID = a.addressID
-    WHERE er.userID = $userID AND e.status = 'Upcoming'
-    ORDER BY e.eventDate ASC";
-
-// Add user filter only if a user is logged in
 if ($userID) {
-    $calendarEventsQuery .= " WHERE er.userID = $userID";
+    // For logged-in users: show events they're registered for
+    $calendarEventsQuery = "
+        SELECT 
+            e.eventID, 
+            e.eventName, 
+            e.eventDate, 
+            e.eventTime, 
+            c.name AS courtName, 
+            CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
+            c.latitude, 
+            c.longitude, 
+            e.eventType,
+            e.isPublic
+        FROM EventRegistration er
+        JOIN Event e ON er.eventID = e.eventID
+        JOIN Location l ON e.locationID = l.locationID
+        JOIN Court c ON l.addressID = c.addressID
+        JOIN Address a ON c.addressID = a.addressID
+        WHERE er.userID = $userID 
+        AND e.status = 'Upcoming'";
+} else {
+    // For non-logged-in users: show only public events
+    $calendarEventsQuery = "
+        SELECT 
+            e.eventID, 
+            e.eventName, 
+            e.eventDate, 
+            e.eventTime, 
+            c.name AS courtName, 
+            CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS fullAddress,
+            c.latitude, 
+            c.longitude, 
+            e.eventType,
+            e.isPublic
+        FROM Event e
+        JOIN Location l ON e.locationID = l.locationID
+        JOIN Court c ON l.addressID = c.addressID
+        JOIN Address a ON c.addressID = a.addressID
+        WHERE e.isPublic = 1
+        AND e.status = 'Upcoming'";
 }
 
-$calendarEventsQuery .= " ORDER BY e.eventDate ASC;";
+// Add common ordering
+$calendarEventsQuery .= " ORDER BY e.eventDate ASC";
 
 $calendarEventsResult = mysqli_query($con, $calendarEventsQuery);
+if (!$calendarEventsResult) {
+    die("Query failed: " . mysqli_error($con));
+}
 $calendarEvents = mysqli_fetch_all($calendarEventsResult, MYSQLI_ASSOC);
-
 // Fetch upcoming events for the logged-in user (within the next 3 weeks)
-// Replace your upcoming events query with:
 if ($userID) {
     $upcomingEventsQuery = "
     SELECT 
