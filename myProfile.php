@@ -428,6 +428,15 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                 </form>
             </div>
         </div>
+
+        <?php
+        // DEBUG: Force show container
+        echo '<div style="border:3px solid red; padding:20px;">';
+        echo 'DEBUG: User ID ' . $loggedInUserID . ' is logged in. ';
+        echo 'Session data: ' . print_r($_SESSION['user'], true);
+        echo '</div>';
+        ?>
+
         <!-- Profile Container -->
         <div class="profile-container">
             <div class="profile-header">
