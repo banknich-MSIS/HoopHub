@@ -110,6 +110,40 @@ mysqli_close($con);
     <link rel="apple-touch-icon" href="Images\Icons\HoopHubBallIphoneIcon.png">
     <link href="styles.css" rel="stylesheet">
 </head>
+<style>
+    .user-card {
+        position: relative;
+        /* Needed for absolute positioning */
+        /* Your existing styles */
+    }
+
+    .user-card-link {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1;
+        /* Behind the button */
+        text-decoration: none;
+    }
+
+    .user-search-request {
+        position: relative;
+        /* Bring above the link */
+        z-index: 2;
+        /* Your existing button styles */
+    }
+
+    /* Make sure other elements are positioned properly */
+    .profile-pic-user-search,
+    .username-search,
+    .bottom-row {
+        position: relative;
+        z-index: 1;
+        /* Above the card link but below the button */
+    }
+</style>
 
 <body>
     <div class="overlay" id="overlay"></div>
