@@ -1,29 +1,16 @@
 <?php
-// Enable full error reporting
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-
 session_start();
-
-// Debug output at the very start
-echo "<!-- DEBUG: Session started -->\n";
-echo "<!-- DEBUG: Session data: " . json_encode($_SESSION) . " -->\n";
 
 // Database connection
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
 if (!$con) {
-    die("<!-- DEBUG: Database connection failed: " . mysqli_connect_error() . " -->");
+    die("Couldn't connect to database: " . mysqli_connect_error());
 }
-echo "<!-- DEBUG: Database connection successful -->\n";
 
 // Initialize default values for the profile and stats
-$loggedInUserID = 0;
-$viewingUserID = $_GET['userID'] ?? 0;
+$loggedInUserID = 0; // Default to 0 if no user is logged in
+$viewingUserID = $_GET['userID'] ?? 0; // Get userID from URL if viewing another profile
 $isOwnProfile = false;
-
-echo "<!-- DEBUG: Initializing variables -->\n";
-echo "<!-- DEBUG: viewingUserID = $viewingUserID -->\n";
 
 $user = [
     "userName" => "Guest",
@@ -51,63 +38,33 @@ $stats = [
 ];
 
 // Check if a user is logged in
-echo "<!-- DEBUG: Checking session -->\n";
 if (isset($_SESSION['user'])) {
-    echo "<!-- DEBUG: Session user data exists -->\n";
-
     if (is_array($_SESSION['user']) && isset($_SESSION['user']['userID'])) {
         $loggedInUserID = intval($_SESSION['user']['userID']);
-        echo "<!-- DEBUG: Logged in user ID (array format): $loggedInUserID -->\n";
     } elseif (is_numeric($_SESSION['user'])) {
         $loggedInUserID = intval($_SESSION['user']);
-        echo "<!-- DEBUG: Logged in user ID (legacy format): $loggedInUserID -->\n";
     }
-} else {
-    echo "<!-- DEBUG: No user session found -->\n";
 }
 
 // Determine which user profile to show
 $profileUserID = $viewingUserID ? intval($viewingUserID) : $loggedInUserID;
 $isOwnProfile = ($profileUserID === $loggedInUserID);
 
-echo "<!-- DEBUG: profileUserID = $profileUserID -->\n";
-echo "<!-- DEBUG: isOwnProfile = " . ($isOwnProfile ? 'true' : 'false') . " -->\n";
-
 // Fetch user data if we have a valid user ID
 if ($profileUserID) {
-    echo "<!-- DEBUG: Attempting to fetch profile data for user $profileUserID -->\n";
-
     // Fetch basic user details
     $sql = "SELECT userName, firstName, lastName, userBio, profilePicture, dateOfBirth 
             FROM User 
             WHERE userID = ?";
-    echo "<!-- DEBUG: User query: $sql -->\n";
-
     $stmt = mysqli_prepare($con, $sql);
-    if (!$stmt) {
-        echo "<!-- DEBUG: Prepare failed: " . mysqli_error($con) . " -->\n";
-    } else {
-        mysqli_stmt_bind_param($stmt, "i", $profileUserID);
+    mysqli_stmt_bind_param($stmt, "i", $profileUserID);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
 
-        if (!mysqli_stmt_execute($stmt)) {
-            echo "<!-- DEBUG: Execute failed: " . mysqli_stmt_error($stmt) . " -->\n";
-        } else {
-            $result = mysqli_stmt_get_result($stmt);
-            if (!$result) {
-                echo "<!-- DEBUG: Get result failed: " . mysqli_stmt_error($stmt) . " -->\n";
-            } else {
-                $userData = mysqli_fetch_assoc($result);
-                if ($userData) {
-                    echo "<!-- DEBUG: Found user data -->\n";
-                    $user = array_merge($user, $userData);
-                    echo "<!-- DEBUG: Merged user data: " . json_encode($user) . " -->\n";
-                } else {
-                    echo "<!-- DEBUG: No user found with ID $profileUserID -->\n";
-                }
-            }
-        }
-        mysqli_stmt_close($stmt);
+    if ($userData = mysqli_fetch_assoc($result)) {
+        $user = array_merge($user, $userData);
     }
+    mysqli_stmt_close($stmt);
 
     // Fetch player stats
     $sql = "SELECT 
@@ -126,26 +83,15 @@ if ($profileUserID) {
                 COALESCE(AVG(turnovers), 0) AS avgTurnovers
             FROM PlayerStat
             WHERE userID = ?";
-    echo "<!-- DEBUG: Stats query: $sql -->\n";
-
     $stmt = mysqli_prepare($con, $sql);
-    if ($stmt) {
-        mysqli_stmt_bind_param($stmt, "i", $profileUserID);
-        if (mysqli_stmt_execute($stmt)) {
-            $result = mysqli_stmt_get_result($stmt);
-            if ($result) {
-                $statsData = mysqli_fetch_assoc($result);
-                if ($statsData) {
-                    echo "<!-- DEBUG: Found stats data -->\n";
-                    $stats = array_merge($stats, $statsData);
-                    echo "<!-- DEBUG: Merged stats data: " . json_encode($stats) . " -->\n";
-                } else {
-                    echo "<!-- DEBUG: No stats found for user $profileUserID -->\n";
-                }
-            }
-        }
-        mysqli_stmt_close($stmt);
+    mysqli_stmt_bind_param($stmt, "i", $profileUserID);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+
+    if ($statsData = mysqli_fetch_assoc($result)) {
+        $stats = array_merge($stats, $statsData);
     }
+    mysqli_stmt_close($stmt);
 
     // Fetch recent game logs
     $sql = "SELECT statDate, gameType, points, rebounds, assists, steals, blocks, turnovers
@@ -153,19 +99,11 @@ if ($profileUserID) {
             WHERE userID = ?
             ORDER BY statDate DESC
             LIMIT 5";
-    echo "<!-- DEBUG: Game logs query: $sql -->\n";
-
     $stmt = mysqli_prepare($con, $sql);
-    if ($stmt) {
-        mysqli_stmt_bind_param($stmt, "i", $profileUserID);
-        if (mysqli_stmt_execute($stmt)) {
-            $gameLogs = mysqli_stmt_get_result($stmt);
-            echo "<!-- DEBUG: Found " . mysqli_num_rows($gameLogs) . " game logs -->\n";
-        }
-        mysqli_stmt_close($stmt);
-    }
-} else {
-    echo "<!-- DEBUG: No profileUserID available -->\n";
+    mysqli_stmt_bind_param($stmt, "i", $profileUserID);
+    mysqli_stmt_execute($stmt);
+    $gameLogs = mysqli_stmt_get_result($stmt);
+    mysqli_stmt_close($stmt);
 }
 
 // Calculate age
@@ -174,23 +112,14 @@ function calculateAge($dob)
     if (empty($dob) || $dob === "N/A") {
         return "N/A";
     }
-    try {
-        $dobDate = new DateTime($dob);
-        $today = new DateTime();
-        return $today->diff($dobDate)->y;
-    } catch (Exception $e) {
-        echo "<!-- DEBUG: Age calculation error: " . $e->getMessage() . " -->\n";
-        return "N/A";
-    }
+    $dobDate = new DateTime($dob);
+    $today = new DateTime();
+    return $today->diff($dobDate)->y;
 }
 
 $age = calculateAge($user["dateOfBirth"]);
-echo "<!-- DEBUG: Calculated age: $age -->\n";
-
-// Final debug output
-echo "<!-- DEBUG: Final user data: " . json_encode($user) . " -->\n";
-echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
