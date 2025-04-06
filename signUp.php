@@ -1,18 +1,19 @@
 <?php
 header("Content-Type: application/json");
+session_start();
 
 // Database connection
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
 if (!$con) {
     echo json_encode([
         "success" => false,
-        "message" => "Database connection failed.",
+        "message" => "Database connection failed",
         "error" => mysqli_connect_error()
     ]);
     exit;
 }
 
-// Get all form fields (no change needed here - we're still using the original names)
+// Get form data
 $firstName = $_POST['firstName'] ?? '';
 $lastName = $_POST['lastName'] ?? '';
 $userName = $_POST['userName'] ?? '';
@@ -21,9 +22,9 @@ $password = $_POST['password'] ?? '';
 $phoneNumber = $_POST['phoneNumber'] ?? '';
 $dateOfBirth = $_POST['dateOfBirth'] ?? '';
 $userBio = $_POST['userBio'] ?? null;
-$userTypeID = 1; // Automatically set to 1 for player
+$userTypeID = 1; // Default to player
 
-// Enhanced validation
+// Validation
 $errors = [];
 if (empty($firstName)) $errors[] = "First name is required";
 if (empty($lastName)) $errors[] = "Last name is required";
@@ -34,10 +35,10 @@ if (empty($password)) $errors[] = "Password is required";
 if (!empty($errors)) {
     echo json_encode([
         "success" => false,
-        "message" => "Please fix the following errors:",
+        "message" => "Validation errors",
         "errors" => $errors
     ]);
-    exit();
+    exit;
 }
 
 // Validate email format
@@ -46,76 +47,68 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         "success" => false,
         "message" => "Invalid email format"
     ]);
-    exit();
+    exit;
 }
 
-// Validate username format (letters, numbers, underscores only)
+// Validate username
 if (!preg_match('/^[a-zA-Z0-9_]+$/', $userName)) {
     echo json_encode([
         "success" => false,
         "message" => "Username can only contain letters, numbers and underscores"
     ]);
-    exit();
+    exit;
 }
 
 // Check if email exists
 $stmt = $con->prepare("SELECT userID FROM User WHERE email = ?");
 $stmt->bind_param("s", $email);
 $stmt->execute();
-$result = $stmt->get_result();
-
-if ($result->num_rows > 0) {
+if ($stmt->get_result()->num_rows > 0) {
     echo json_encode([
         "success" => false,
         "message" => "Email already in use"
     ]);
-    exit();
+    exit;
 }
 
 // Check if username exists
 $stmt = $con->prepare("SELECT userID FROM User WHERE userName = ?");
 $stmt->bind_param("s", $userName);
 $stmt->execute();
-$result = $stmt->get_result();
-
-if ($result->num_rows > 0) {
+if ($stmt->get_result()->num_rows > 0) {
     echo json_encode([
         "success" => false,
         "message" => "Username already taken"
     ]);
-    exit();
+    exit;
 }
 
 // Hash password
 $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
 // Insert user
-$stmt = $con->prepare("INSERT INTO User 
-    (firstName, lastName, userName, email, userPassword, phoneNumber, 
-     dateOfBirth, userBio, userTypeID, accountCreatedDate) 
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, CURDATE())");
-
-$stmt->bind_param(
-    "ssssssssi",
-    $firstName,
-    $lastName,
-    $userName,
-    $email,
-    $hashedPassword,
-    $phoneNumber,
-    $dateOfBirth,
-    $userBio,
-    $userTypeID
-);
+$stmt = $con->prepare("INSERT INTO User (firstName, lastName, userName, email, userPassword, phoneNumber, dateOfBirth, userBio, userTypeID, accountCreatedDate) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, CURDATE())");
+$stmt->bind_param("ssssssssi", $firstName, $lastName, $userName, $email, $hashedPassword, $phoneNumber, $dateOfBirth, $userBio, $userTypeID);
 
 if ($stmt->execute()) {
-    // Get the new user's ID
     $newUserId = $stmt->insert_id;
+
+    // Set session data
+    $_SESSION['user'] = [
+        'userID' => $newUserId,
+        'userName' => $userName,
+        'firstName' => $firstName,
+        'lastName' => $lastName,
+        'email' => $email,
+        'userTypeID' => $userTypeID
+    ];
+
+    session_regenerate_id(true);
 
     echo json_encode([
         "success" => true,
-        "message" => "Sign-up successful! You can now log in.",
-        "userId" => $newUserId
+        "message" => "Sign-up successful!",
+        "redirect" => "myProfile.php"
     ]);
 } else {
     echo json_encode([
