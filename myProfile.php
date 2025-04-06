@@ -1,9 +1,5 @@
 <?php
 session_start();
-echo "<pre>SESSION DATA: ";
-print_r($_SESSION);
-echo "</pre>";
-die(); // Temporary - remove after testing
 
 // Database connection
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
@@ -108,12 +104,6 @@ if (isset($_SESSION['user'])) {
 
 // If a user is logged in, fetch their details and stats
 if ($loggedInUserID) {
-    // Connect to the database
-    $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
-    if (!$con) {
-        die("Couldn't connect to database: " . mysqli_connect_error());
-    }
-
     // Fetch user details
     $sql = "SELECT U.userName, U.firstName, U.lastName, U.userTypeID, 
                    U.userBio, U.profilePicture, U.dateOfBirth, 
@@ -127,11 +117,19 @@ if ($loggedInUserID) {
     mysqli_stmt_bind_param($stmt, "i", $loggedInUserID);
     mysqli_stmt_execute($stmt);
     $result = mysqli_stmt_get_result($stmt);
-    $user = mysqli_fetch_assoc($result);
+
+    // Debug: Check if query returned results
+    if (!$user = mysqli_fetch_assoc($result)) {
+        error_log("No user found with ID: " . $loggedInUserID);
+        // Fall back to session data if query fails
+        $user = $_SESSION['user'];
+        $user['profilePicture'] = $user['profilePicture'] ?? 'Images/Icons/profileIcon.svg';
+        $user['userBio'] = $user['userBio'] ?? 'No bio available.';
+    }
     mysqli_stmt_close($stmt);
 
 
-    if ($user && $user["userTypeID"] == 1) {
+    if ($user && $user["userTypeID"] == 1 || 3) {
         // Fetch player stats
         $sql = "SELECT COUNT(*) AS totalGames,
                         COALESCE(SUM(points), 0) AS totalPoints, COALESCE(AVG(points), 0) AS avgPoints,
