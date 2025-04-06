@@ -1867,7 +1867,7 @@ div#eventDetailsMap {
 
 .event-section-header {
   color: var(--accent-color);
-  border-bottom: 1px solid var(--accent-color);
+  border-bottom: 2px solid var(--accent-color);
   font-size: 30px;
   text-align: center;
 }
