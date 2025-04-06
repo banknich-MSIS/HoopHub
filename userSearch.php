@@ -389,7 +389,8 @@ mysqli_close($con);
         });
 
         function handleFriendRequest(event, friendID) {
-            event.preventDefault(); // Prevent form submission
+            event.preventDefault();
+            event.stopPropagation(); // Prevent the click from bubbling to the card link
 
             const form = event.target;
             const formData = new FormData(form);
@@ -402,21 +403,16 @@ mysqli_close($con);
                 .then(response => response.json())
                 .then(data => {
                     if (data.success) {
-                        // Update the button text dynamically
+                        // Update the button text and state
                         const button = form.querySelector("button");
                         if (action === "send") {
                             button.textContent = "Request Pending";
                             button.disabled = true;
-                            form.querySelector('input[name="action"]').value = "cancel"; // Update action for next click
+                            form.querySelector('input[name="action"]').value = "cancel";
                         } else if (action === "cancel") {
                             button.textContent = "Add Friend";
                             button.disabled = false;
-                            form.querySelector('input[name="action"]').value = "send"; // Update action for next click
-                        } else if (action === "accept") {
-                            button.textContent = "Friend";
-                            button.disabled = true;
-                        } else if (action === "decline") {
-                            form.remove(); // Remove the form if the request is declined
+                            form.querySelector('input[name="action"]').value = "send";
                         }
                     } else {
                         alert("Error: " + data.message);
