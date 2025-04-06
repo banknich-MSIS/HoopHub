@@ -1,5 +1,9 @@
 <?php
 session_start();
+echo "<pre>SESSION DATA: ";
+print_r($_SESSION);
+echo "</pre>";
+die(); // Temporary - remove after testing
 
 // Database connection
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
@@ -185,7 +189,7 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hoop Hub - My Profile</title>
+    <title>My Profile</title>
     <link rel="icon" type="image/x-icon" href="Images\Icons\hoopHubBallLogo.svg">
     <link rel="apple-touch-icon" href="Images\Icons\HoopHubBallIphoneIcon.png">
     <link href="styles.css" rel="stylesheet">
@@ -237,8 +241,6 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
 
     <main class="main-content" id="profile-page">
 
-        <!-- ////////////////////////////// LOGIN AND SIGN UP CODE ///////////////////////////////// -->
-        <!-- Login Popup -->
         <div id="loginPopup" class="popup">
             <div class="popup-content">
                 <span class="close">&times;</span>
@@ -256,7 +258,6 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                 <div class="separator">
                     <span>Don't have an account?</span>
                 </div>
-                <!-- New Section: Sign Up Prompt -->
                 <div class="signup-prompt">
                     <button class="popup-button" id="signupButton">Sign Up</button>
                 </div>
