@@ -63,10 +63,27 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["addStats"])) {
     // Insert the new game stats into the PlayerStat table
     $insertSql = "INSERT INTO PlayerStat (userID, gameType, points, rebounds, assists, steals, blocks, turnovers, fieldGoalAttempts, fieldGoalsMade, threePointAttempts, threePointsMade, freeThrowAttempts, freeThrowsMade, statDate)
                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-    $stmt = mysqli_prepare($con, $insertSql);
-    mysqli_stmt_bind_param($stmt, "isiiiiiiiiiiiss", $loggedInUserID, $gameType, $points, $rebounds, $assists, $steals, $blocks, $turnovers, $fieldGoalAttempts, $fieldGoalsMade, $threePointAttempts, $threePointsMade, $freeThrowAttempts, $freeThrowsMade, $statDate);
-    mysqli_stmt_execute($stmt);
-    mysqli_stmt_close($stmt);
+    // When fetching user data
+    $stmt = mysqli_prepare($con, $sql);
+    if (!$stmt) {
+        die("Prepare failed: " . mysqli_error($con));
+    }
+
+    mysqli_stmt_bind_param($stmt, "i", $loggedInUserID);
+    if (!mysqli_stmt_execute($stmt)) {
+        die("Execute failed: " . mysqli_stmt_error($stmt));
+    }
+
+    $result = mysqli_stmt_get_result($stmt);
+    if (!$result) {
+        die("Get result failed: " . mysqli_stmt_error($stmt));
+    }
+
+    $user = mysqli_fetch_assoc($result);
+    if (!$user) {
+        // Handle case where user isn't found
+        die("User not found in database");
+    }
 
     // Redirect back to the profile page after adding stats
     header("Location: myProfile.php");
@@ -80,25 +97,21 @@ if (isset($_SESSION['user'])) {
         $loggedInUserID = intval($_SESSION['user']['userID']);
     } elseif (is_numeric($_SESSION['user'])) {
         $loggedInUserID = intval($_SESSION['user']);
-    } elseif (is_string($_SESSION['user']) && filter_var($_SESSION['user'], FILTER_VALIDATE_EMAIL)) {
-        // Fetch userID using email if only email is stored
-        $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
-        if (!$con) {
-            die("Database Connection Error: " . mysqli_connect_error());
-        }
-
+    } elseif (is_string($_SESSION['user'])) {
+        // Try to get userID from email
+        $email = filter_var($_SESSION['user'], FILTER_SANITIZE_EMAIL);
         $sql = "SELECT userID FROM User WHERE email = ?";
         $stmt = mysqli_prepare($con, $sql);
-        mysqli_stmt_bind_param($stmt, "s", $_SESSION['user']);
+        mysqli_stmt_bind_param($stmt, "s", $email);
         mysqli_stmt_execute($stmt);
         $result = mysqli_stmt_get_result($stmt);
-        $userData = mysqli_fetch_assoc($result);
-        mysqli_stmt_close($stmt);
 
-        if ($userData) {
+        if ($userData = mysqli_fetch_assoc($result)) {
             $loggedInUserID = intval($userData['userID']);
+            // Update session to store userID
             $_SESSION['user'] = ['userID' => $loggedInUserID];
         }
+        mysqli_stmt_close($stmt);
     }
 }
 
@@ -431,7 +444,8 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
             <div class="profile-header">
                 <div class="profileheader-container">
                     <!-- Profile Image -->
-                    <img src="<?php echo htmlspecialchars($user["profilePicture"] ?? 'Images/Icons/profileIcon.svg'); ?>" alt="Profile" class="profile-image">
+                    <img src="<?php echo !empty($user['profilePicture']) ? htmlspecialchars($user['profilePicture']) : 'Images/Icons/profileIcon.svg'; ?>"
+                        alt="Profile" class="profile-image">
 
                     <!-- setting button -->
                     <button class="profile-settings-button" id="settingsButton">
