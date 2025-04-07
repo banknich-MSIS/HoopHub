@@ -1116,15 +1116,12 @@ section.user-results-display p {
   gap: 1rem;
 }
 
-/* Profile Image (Left Column, Spanning Both Rows) */
 .profile-pic-user-search {
-  grid-column: 1 / 2; /* First column */
-  grid-row: 1 / 3; /* Span both rows */
-  width: 80px; /* Ensure the image fills the column */
-  height: 80px;
-  border-radius: 50%; /* Circular profile picture */
-  object-fit: cover; /* Crop the image to fill the circle without distortion */
-  margin: 0 auto;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
 }
 
 /* Username (Top-Right Column) */
@@ -1172,16 +1169,26 @@ h4.member-since {
   cursor: not-allowed;
 }
 
+.user-card-left {
+  width: 60px; /* Fixed width for profile picture */
+}
+
+.user-card-left {
+  width: 60px; /* Fixed width for profile picture */
+}
+
 .user-card {
-  transition: background-color 0.3s ease-in-out; /* Smooth transition */
+  position: relative;
   display: grid;
-  grid-template-columns: 0.5fr 2fr;
-  align-items: center;
+  grid-template-columns: auto 1fr;
+  gap: 15px;
+  align-items: flex-start;
   border-radius: 8px;
   overflow: hidden;
   background-color: var(--accent-color);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   padding: 15px;
+  transition: background-color 0.3s ease-in-out;
 }
 
 .user-card:hover {

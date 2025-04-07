@@ -121,35 +121,41 @@ if (!empty($results)): ?>
         }
         ?>
         <div class="user-card" data-username="<?php echo htmlspecialchars(strtolower($user['userName'] ?? '')); ?>">
-            <!-- Wrap the entire card content (except the button) in the link -->
-            <a href="viewProfile.php?userID=<?php echo $user['userID']; ?>" class="user-card-link">
-                <!-- Profile Image -->
-                <img src="<?php echo !empty($user['profilePicture']) ? htmlspecialchars($user['profilePicture'] ?? '') : 'Images/Icons/blackpfp.svg'; ?>" alt="Profile" class="profile-pic-user-search">
+            <!-- Left Section - Profile Picture -->
+            <div class="user-card-left">
+                <a href="viewProfile.php?userID=<?php echo $user['userID']; ?>">
+                    <img src="<?php echo !empty($user['profilePicture']) ? htmlspecialchars($user['profilePicture'] ?? '') : 'Images/Icons/blackpfp.svg'; ?>"
+                        alt="Profile"
+                        class="profile-pic-user-search">
+                </a>
+            </div>
 
-                <!-- Username -->
-                <div class="username-search">
-                    <?php echo htmlspecialchars($user['userName'] ?? ''); ?>
-                </div>
+            <!-- Right Section - All Other Content -->
+            <div class="user-card-right">
+                <a href="viewProfile.php?userID=<?php echo $user['userID']; ?>" class="user-card-link">
+                    <div class="username-search-wrapper">
+                        <div class="username-search"><?php echo htmlspecialchars($user['userName'] ?? ''); ?></div>
+                    </div>
 
-                <!-- User Info -->
-                <div class="user-info-search">
-                    <h4 class="user-type-search">
-                        <?php
-                        if ($user['userTypeID'] == 1) {
-                            echo htmlspecialchars(($user['firstName'] ?? '') . ' ' . ($user['lastName'] ?? ''));
-                            if (!empty($user['accountCreatedDate'])) {
-                                $accountCreatedYear = date("Y", strtotime($user['accountCreatedDate']));
-                                echo "</h3><h4 class='member-since'>Member since " . $accountCreatedYear . "</h4>";
+                    <div class="user-info-search">
+                        <h4 class="user-type-search">
+                            <?php
+                            if ($user['userTypeID'] == 1) {
+                                echo htmlspecialchars(($user['firstName'] ?? '') . ' ' . ($user['lastName'] ?? ''));
+                                if (!empty($user['accountCreatedDate'])) {
+                                    $accountCreatedYear = date("Y", strtotime($user['accountCreatedDate']));
+                                    echo "<span class='member-since'>Member since " . $accountCreatedYear . "</span>";
+                                }
+                            } elseif ($user['userTypeID'] == 2) {
+                                echo !empty($user["specialty"]) ? "<span class='specialty-search'>" . htmlspecialchars($user["specialty"] ?? '') . "</span>" : "<span class='specialty-search'>No Specialty Listed</span>";
                             }
-                        } elseif ($user['userTypeID'] == 2) {
-                            echo !empty($user["specialty"]) ? "</h3><h4 class='specialty-search'>" . htmlspecialchars($user["specialty"] ?? '') . "</h4>" : "</h3><h4 class='specialty-search'>No Specialty Listed</h4>";
-                        }
-                        ?>
-                    </h4>
-                </div>
-            </a>
+                            ?>
+                        </h4>
+                    </div>
+                </a>
+            </div>
 
-            <!-- Add Friend Button (positioned absolutely or with z-index) -->
+            <!-- Add Friend Button (absolute positioned) -->
             <form class="user-search-request" method="POST" onsubmit="handleFriendRequest(event, <?php echo $user['userID']; ?>)">
                 <input type="hidden" name="friendID" value="<?php echo $user['userID']; ?>">
                 <input type="hidden" name="action" value="<?php echo $action; ?>">
