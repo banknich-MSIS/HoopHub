@@ -121,19 +121,16 @@ if (!empty($results)): ?>
         }
         ?>
         <div class="user-card" data-username="<?php echo htmlspecialchars(strtolower($user['userName'] ?? '')); ?>">
-            <!-- Whole card link (will be positioned behind the button) -->
-            <a href="viewProfile.php?userID=<?php echo $user['userID']; ?>" class="user-card-link"></a>
+            <!-- Wrap the entire card content (except the button) in the link -->
+            <a href="viewProfile.php?userID=<?php echo $user['userID']; ?>" class="user-card-link">
+                <!-- Profile Image -->
+                <img src="<?php echo !empty($user['profilePicture']) ? htmlspecialchars($user['profilePicture'] ?? '') : 'Images/Icons/blackpfp.svg'; ?>" alt="Profile" class="profile-pic-user-search">
 
-            <!-- Profile Image -->
-            <img src="<?php echo !empty($user['profilePicture']) ? htmlspecialchars($user['profilePicture'] ?? '') : 'Images/Icons/blackpfp.svg'; ?>" alt="Profile" class="profile-pic-user-search">
+                <!-- Username -->
+                <div class="username-search">
+                    <?php echo htmlspecialchars($user['userName'] ?? ''); ?>
+                </div>
 
-            <!-- Username -->
-            <div class="username-search">
-                <?php echo htmlspecialchars($user['userName'] ?? ''); ?>
-            </div>
-
-            <!-- Bottom Row Container -->
-            <div class="bottom-row">
                 <!-- User Info -->
                 <div class="user-info-search">
                     <h4 class="user-type-search">
@@ -150,14 +147,15 @@ if (!empty($results)): ?>
                         ?>
                     </h4>
                 </div>
+            </a>
 
-                <!-- Add Friend Button (positioned above the link) -->
-                <form class="user-search-request" method="POST" onsubmit="handleFriendRequest(event, <?php echo $user['userID']; ?>)">
-                    <input type="hidden" name="friendID" value="<?php echo $user['userID']; ?>">
-                    <input type="hidden" name="action" value="<?php echo $action; ?>">
-                    <button type="submit" <?php echo ($disabled ? 'disabled' : ''); ?>><?php echo $buttonText; ?></button>
-                </form>
-            </div>
+            <!-- Add Friend Button (positioned absolutely or with z-index) -->
+            <form class="user-search-request" method="POST" onsubmit="handleFriendRequest(event, <?php echo $user['userID']; ?>)">
+                <input type="hidden" name="friendID" value="<?php echo $user['userID']; ?>">
+                <input type="hidden" name="action" value="<?php echo $action; ?>">
+                <button type="submit" <?php echo ($disabled ? 'disabled' : ''); ?>><?php echo $buttonText; ?></button>
+            </form>
+        </div>
         </div>
     <?php endforeach; ?>
 <?php else: ?>

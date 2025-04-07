@@ -23,7 +23,7 @@ $phoneNumber = $_POST['phoneNumber'] ?? '';
 $dateOfBirth = $_POST['dateOfBirth'] ?? '';
 $userBio = $_POST['userBio'] ?? null;
 $userTypeID = 1; // Default to player
-$profilePicture = "Images/Icons/profileIcon.svg"; // Default profile picture
+$profilePicture = "Images/Icons/blackpfp.svg"; // Default profile picture
 
 // Validation
 $errors = [];
