@@ -120,16 +120,16 @@ if (!empty($results)): ?>
             $action = "";
         }
         ?>
-        <div class="user-card" data-username="<?php echo htmlspecialchars(strtolower($user['userName'])); ?>">
+        <div class="user-card" data-username="<?php echo htmlspecialchars(strtolower($user['userName'] ?? '')); ?>">
             <!-- Whole card link (will be positioned behind the button) -->
             <a href="viewProfile.php?userID=<?php echo $user['userID']; ?>" class="user-card-link"></a>
 
             <!-- Profile Image -->
-            <img src="<?php echo !empty($user['profilePicture']) ? htmlspecialchars($user['profilePicture']) : 'Images/Icons/blackpfp.svg'; ?>" alt="Profile" class="profile-pic-user-search">
+            <img src="<?php echo !empty($user['profilePicture']) ? htmlspecialchars($user['profilePicture'] ?? '') : 'Images/Icons/blackpfp.svg'; ?>" alt="Profile" class="profile-pic-user-search">
 
             <!-- Username -->
             <div class="username-search">
-                <?php echo htmlspecialchars($user['userName']); ?>
+                <?php echo htmlspecialchars($user['userName'] ?? ''); ?>
             </div>
 
             <!-- Bottom Row Container -->
@@ -139,13 +139,13 @@ if (!empty($results)): ?>
                     <h4 class="user-type-search">
                         <?php
                         if ($user['userTypeID'] == 1) {
-                            echo htmlspecialchars($user['firstName'] . ' ' . $user['lastName']);
+                            echo htmlspecialchars(($user['firstName'] ?? '') . ' ' . ($user['lastName'] ?? ''));
                             if (!empty($user['accountCreatedDate'])) {
                                 $accountCreatedYear = date("Y", strtotime($user['accountCreatedDate']));
                                 echo "</h3><h4 class='member-since'>Member since " . $accountCreatedYear . "</h4>";
                             }
                         } elseif ($user['userTypeID'] == 2) {
-                            echo !empty($user["specialty"]) ? "</h3><h4 class='specialty-search'>" . htmlspecialchars($user["specialty"]) . "</h4>" : "</h3><h4 class='specialty-search'>No Specialty Listed</h4>";
+                            echo !empty($user["specialty"]) ? "</h3><h4 class='specialty-search'>" . htmlspecialchars($user["specialty"] ?? '') . "</h4>" : "</h3><h4 class='specialty-search'>No Specialty Listed</h4>";
                         }
                         ?>
                     </h4>
