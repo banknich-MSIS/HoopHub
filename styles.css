@@ -1146,18 +1146,18 @@ section.user-results-display p {
   align-self: start;
 }
 
-/* User Info (Bottom-Left Column) */
 .user-info-search {
-  flex: 1; /* Take up remaining space */
-  margin-right: 10px; /* Space between user info and button */
-  color: var(--text-light);
-  padding-left: 5px;
+  width: 100%;
+  text-align: left;
 }
 
 .user-type-search {
   margin: 0;
-  padding-top: 5px;
-  color: var(--text-light);
+  font-weight: normal;
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 h4.member-since {
@@ -1173,8 +1173,10 @@ h4.member-since {
   width: 60px; /* Fixed width for profile picture */
 }
 
-.user-card-left {
-  width: 60px; /* Fixed width for profile picture */
+.user-card-right {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
 }
 
 .user-card {
@@ -1206,6 +1208,34 @@ h4.member-since {
   display: flex;
   flex-direction: column;
   margin-top: 40px;
+}
+
+.member-since,
+.specialty-search {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.user-search-request {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  z-index: 2;
+}
+
+.user-search-request button {
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: none;
+  background-color: var(--primary-color);
+  color: white;
+  font-size: 0.8rem;
+}
+
+.user-search-request button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
 }
 
 .specialty-filters {
