@@ -1174,7 +1174,8 @@ h4.member-since {
 }
 
 .user-card-left {
-  width: 60px; /* Fixed width for profile picture */
+  width: 70px;
+  margin: auto 0;
 }
 
 .user-card-right {
