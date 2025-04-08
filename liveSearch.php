@@ -114,20 +114,25 @@ if (!empty($results)): ?>
         $buttonText = "Add Friend";
         $disabled = false;
         $action = "send";
-        $buttonClass = "";
+        $buttonClass = "btn-primary";
 
         if ($friendshipStatus == "pending") {
-            if ($requestSender == $_SESSION["user"]["userID"] ?? null) {
-                $buttonText = "Pending (Cancel)";
+            if ($requestSender == ($_SESSION["user"]["userID"] ?? null)) {
+                $buttonText = "Request Sent (Cancel)";
                 $action = "cancel";
+                $buttonClass = "btn-secondary";
             } else {
-                $buttonText = "Pending";
-                $disabled = true;
+                // This would be if someone sent YOU a request
+                // Not shown in current UI but good to have
+                $buttonText = "Accept Request";
+                $action = "accept";
+                $buttonClass = "btn-success";
             }
         } elseif ($friendshipStatus == "accepted") {
-            $buttonText = "Friend";
+            $buttonText = "Friends";
             $disabled = true;
             $action = "";
+            $buttonClass = "btn-disabled";
         }
         ?>
         <div class="user-card" data-username="<?php echo htmlspecialchars(strtolower($user['userName'] ?? '')); ?>">
