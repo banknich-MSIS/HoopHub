@@ -448,7 +448,7 @@ mysqli_close($con);
                     if (data.success) {
                         const action = formData.get('action');
                         if (action === 'send') {
-                            button.textContent = 'Request Pending';
+                            button.textContent = 'Pending';
                             form.querySelector('input[name="action"]').value = 'cancel';
                         } else if (action === 'cancel') {
                             button.textContent = 'Add Friend';
