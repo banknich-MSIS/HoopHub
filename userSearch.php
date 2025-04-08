@@ -423,8 +423,6 @@ mysqli_close($con);
 
         function handleFriendRequest(event, friendID) {
             event.preventDefault();
-            event.stopPropagation();
-
             const form = event.target;
             const formData = new FormData(form);
             const button = form.querySelector('button');
@@ -434,27 +432,25 @@ mysqli_close($con);
             button.disabled = true;
             button.textContent = 'Processing...';
 
-            fetch('addFriend.php', {
+            fetch('handleFriendRequest.php', {
                     method: 'POST',
                     body: formData
                 })
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error('Network response was not ok');
-                    }
-                    return response.json();
-                })
+                .then(response => response.json())
                 .then(data => {
                     if (data.success) {
+                        // Immediately update button based on action
                         const action = formData.get('action');
                         if (action === 'send') {
-                            button.textContent = 'Pending';
+                            button.textContent = 'Request Sent (Cancel)';
+                            button.className = 'btn-secondary';
                             form.querySelector('input[name="action"]').value = 'cancel';
                         } else if (action === 'cancel') {
                             button.textContent = 'Add Friend';
+                            button.className = 'btn-primary';
                             form.querySelector('input[name="action"]').value = 'send';
-                            button.disabled = false;
                         }
+                        button.disabled = false;
                     } else {
                         alert(data.message || 'Request failed');
                         button.textContent = originalText;
@@ -463,12 +459,9 @@ mysqli_close($con);
                 })
                 .catch(error => {
                     console.error('Error:', error);
-                    alert('Request failed. Please try again.');
                     button.textContent = originalText;
                     button.disabled = false;
                 });
-
-            return false;
         }
 
         document.addEventListener("DOMContentLoaded", function() {
