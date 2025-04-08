@@ -1,50 +1,57 @@
 <?php
 session_start();
+
+// Check if the user is logged in
+$isLoggedIn = isset($_SESSION['user']['userID']);
+
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
-if (!$con || !isset($_SESSION['user']['userID'])) {
-    die("Error: Not logged in or DB error.");
+if (!$con) {
+    die("Error: Could not connect to the database.");
 }
-$myID = (int)$_SESSION['user']['userID'];
 
-// Get all friendships where this user is involved
-$query = "
-    SELECT 
-        u.userID,
-        u.userName,
-        u.profilePicture,
-        f.status,
-        f.userID1,
-        f.userID2,
-        ap.courtID,
-        ap.checkInTime,
-        c.name AS courtName
-    FROM Friendship f
-    JOIN User u ON (u.userID = IF(f.userID1 = $myID, f.userID2, f.userID1))
-    LEFT JOIN ActivePlayers ap ON ap.userID = u.userID
-    LEFT JOIN Court c ON ap.courtID = c.courtID
-    WHERE f.userID1 = $myID OR f.userID2 = $myID
-";
+$myID = $isLoggedIn ? (int)$_SESSION['user']['userID'] : 0;
 
-$result = mysqli_query($con, $query);
+// Get all friendships where this user is involved if logged in
 $friends = [];
 $sentRequests = [];
 $incomingRequests = [];
+if ($isLoggedIn) {
+    $query = "
+        SELECT 
+            u.userID,
+            u.userName,
+            u.profilePicture,
+            f.status,
+            f.userID1,
+            f.userID2,
+            ap.courtID,
+            ap.checkInTime,
+            c.name AS courtName
+        FROM Friendship f
+        JOIN User u ON (u.userID = IF(f.userID1 = $myID, f.userID2, f.userID1))
+        LEFT JOIN ActivePlayers ap ON ap.userID = u.userID
+        LEFT JOIN Court c ON ap.courtID = c.courtID
+        WHERE f.userID1 = $myID OR f.userID2 = $myID
+    ";
 
-while ($row = mysqli_fetch_assoc($result)) {
-    $friendID = $row['userID'];
-    $isSender = $row['userID1'] == $myID;
+    $result = mysqli_query($con, $query);
 
-    switch ($row['status']) {
-        case 'accepted':
-            $friends[] = $row;
-            break;
-        case 'pending':
-            if ($isSender) {
-                $sentRequests[] = $row;
-            } else {
-                $incomingRequests[] = $row;
-            }
-            break;
+    while ($row = mysqli_fetch_assoc($result)) {
+        $friendID = $row['userID'];
+        $isSender = $row['userID1'] == $myID;
+
+        switch ($row['status']) {
+            case 'accepted':
+                $friends[] = $row;
+                break;
+            case 'pending':
+                if ($isSender) {
+                    $sentRequests[] = $row;
+                } else {
+                    $incomingRequests[] = $row;
+                }
+                break;
+        }
     }
 }
 ?>
@@ -102,64 +109,68 @@ while ($row = mysqli_fetch_assoc($result)) {
     <main class="main-content">
         <h1>Friends List</h1>
 
+        <?php if (!$isLoggedIn): ?>
+            <p>You need to <a href="login.php">log in</a> to view your friends and requests.</p>
+        <?php else: ?>
+            <div class="sidebar">
+                <h3>Pending Requests</h3>
+                <strong>Sent:</strong>
+                <ul>
+                    <?php foreach ($sentRequests as $req): ?>
+                        <li><?= htmlspecialchars($req['userName']) ?> - Pending</li>
+                    <?php endforeach; ?>
+                </ul>
 
-        <div class="sidebar">
-            <h3>Pending Requests</h3>
-            <strong>Sent:</strong>
-            <ul>
-                <?php foreach ($sentRequests as $req): ?>
-                    <li><?= htmlspecialchars($req['userName']) ?> - Pending</li>
-                <?php endforeach; ?>
-            </ul>
-
-            <strong>Incoming:</strong>
-            <ul>
-                <?php foreach ($incomingRequests as $req): ?>
-                    <li>
-                        <?= htmlspecialchars($req['userName']) ?>
-                        <form action="friendAction.php" method="POST" style="display:inline;">
-                            <input type="hidden" name="friendID" value="<?= $req['userID'] ?>">
-                            <button name="action" value="accept">Accept</button>
-                            <button name="action" value="decline">Decline</button>
-                        </form>
-                    </li>
-                <?php endforeach; ?>
-            </ul>
-        </div>
-
-        <div class="main">
-            <h2>Your Friends</h2>
-            <div class="friend-container">
-                <?php foreach ($friends as $friend): ?>
-                    <div class="card">
-                        <img src="<?= htmlspecialchars($friend['profilePicture']) ?>" width="80"><br>
-                        <strong><?= htmlspecialchars($friend['userName']) ?></strong><br>
-                        <?php if ($friend['courtID']): ?>
-                            Playing at <a href="courtDetails.php?courtID=<?= $friend['courtID'] ?>">
-                                <?= htmlspecialchars($friend['courtName']) ?>
-                            </a>
-                        <?php else: ?>
-                            <?php
-                            $lastSeen = strtotime($friend['checkInTime']);
-                            if ($lastSeen) {
-                                $hoursAgo = floor((time() - $lastSeen) / 3600);
-                                echo "Last seen playing at court {$friend['courtName']} {$hoursAgo} hour(s) ago";
-                            } else {
-                                echo "Offline";
-                            }
-                            ?>
-                        <?php endif; ?>
-                        <br><br>
-                        <a href="viewProfile.php?userID=<?= $friend['userID'] ?>"><button>Message</button></a>
-                        <form action="friendAction.php" method="POST" style="display:inline;">
-                            <input type="hidden" name="friendID" value="<?= $friend['userID'] ?>">
-                            <button name="action" value="cancel">Remove</button>
-                        </form>
-                    </div>
-                <?php endforeach; ?>
+                <strong>Incoming:</strong>
+                <ul>
+                    <?php foreach ($incomingRequests as $req): ?>
+                        <li>
+                            <?= htmlspecialchars($req['userName']) ?>
+                            <form action="friendAction.php" method="POST" style="display:inline;">
+                                <input type="hidden" name="friendID" value="<?= $req['userID'] ?>">
+                                <button name="action" value="accept">Accept</button>
+                                <button name="action" value="decline">Decline</button>
+                            </form>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
             </div>
-        </div>
+
+            <div class="main">
+                <h2>Your Friends</h2>
+                <div class="friend-container">
+                    <?php foreach ($friends as $friend): ?>
+                        <div class="card">
+                            <img src="<?= htmlspecialchars($friend['profilePicture']) ?>" width="80"><br>
+                            <strong><?= htmlspecialchars($friend['userName']) ?></strong><br>
+                            <?php if ($friend['courtID']): ?>
+                                Playing at <a href="courtDetails.php?courtID=<?= $friend['courtID'] ?>">
+                                    <?= htmlspecialchars($friend['courtName']) ?>
+                                </a>
+                            <?php else: ?>
+                                <?php
+                                $lastSeen = strtotime($friend['checkInTime']);
+                                if ($lastSeen) {
+                                    $hoursAgo = floor((time() - $lastSeen) / 3600);
+                                    echo "Last seen playing at court {$friend['courtName']} {$hoursAgo} hour(s) ago";
+                                } else {
+                                    echo "Offline";
+                                }
+                                ?>
+                            <?php endif; ?>
+                            <br><br>
+                            <a href="viewProfile.php?userID=<?= $friend['userID'] ?>"><button>Message</button></a>
+                            <form action="friendAction.php" method="POST" style="display:inline;">
+                                <input type="hidden" name="friendID" value="<?= $friend['userID'] ?>">
+                                <button name="action" value="cancel">Remove</button>
+                            </form>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        <?php endif; ?>
     </main>
+
 
     <div id="removeFriendPopup" class="popup">
         <div class="popup-content">
