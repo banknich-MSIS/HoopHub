@@ -108,6 +108,10 @@ footer {
   /* border: solid 2px blue; TEST-BORDER */
 }
 
+a {
+  text-decoration: none;
+}
+
 /*////////////////////////////////// FOOTER /////////////////////////////////////////*/
 
 .banner {
