@@ -1129,6 +1129,7 @@ section.user-results-display p {
   margin-top: 20px;
   grid-column: 2 / 3; /* Second column */
   color: var(--text-light);
+  text-decoration: none;
   border-bottom: 2px solid var(--background-color);
   grid-row: 1 / 2; /* First row */
   margin: 0;
@@ -1146,14 +1147,11 @@ section.user-results-display p {
   align-self: start;
 }
 
-.user-info-search {
-  width: 100%;
-  text-align: left;
-}
-
 .user-type-search {
   margin: 0;
   font-weight: normal;
+  text-decoration: none;
+  color: text(--text-light);
   font-size: 0.9rem;
   display: flex;
   flex-direction: column;
@@ -1213,7 +1211,8 @@ h4.member-since {
 .member-since,
 .specialty-search {
   font-size: 0.8rem;
-  color: #666;
+  text-decoration: none;
+  color: var(--text-light);
 }
 
 .user-search-request {
