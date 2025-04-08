@@ -111,7 +111,7 @@ if (!empty($results)): ?>
         $action = "send";
 
         if ($friendshipStatus == "pending") {
-            $buttonText = "Request Pending";
+            $buttonText = "Pending";
             $disabled = true;
             $action = "cancel";
         } elseif ($friendshipStatus == "accepted") {
