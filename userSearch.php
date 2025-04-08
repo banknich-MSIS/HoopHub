@@ -423,45 +423,69 @@ mysqli_close($con);
 
         function handleFriendRequest(event, friendID) {
             event.preventDefault();
+            event.stopPropagation();
+
             const form = event.target;
             const formData = new FormData(form);
             const button = form.querySelector('button');
             const originalText = button.textContent;
+            const originalClass = button.className;
 
             // Show loading state
             button.disabled = true;
             button.textContent = 'Processing...';
+            button.className = 'btn-processing'; // Add a loading state class if needed
 
-            fetch('handleFriendRequest.php', {
+            fetch('addFriend.php', {
                     method: 'POST',
                     body: formData
                 })
-                .then(response => response.json())
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
                 .then(data => {
                     if (data.success) {
-                        // Immediately update button based on action
                         const action = formData.get('action');
+
+                        // Immediate UI updates without page refresh
                         if (action === 'send') {
+                            // After sending request
                             button.textContent = 'Request Sent (Cancel)';
                             button.className = 'btn-secondary';
                             form.querySelector('input[name="action"]').value = 'cancel';
                         } else if (action === 'cancel') {
+                            // After canceling request
                             button.textContent = 'Add Friend';
                             button.className = 'btn-primary';
                             form.querySelector('input[name="action"]').value = 'send';
+                        } else if (action === 'accept') {
+                            // If you implement accept functionality later
+                            button.textContent = 'Friends';
+                            button.className = 'btn-disabled';
+                            button.disabled = true;
                         }
+
                         button.disabled = false;
                     } else {
+                        // Show error but maintain current state
                         alert(data.message || 'Request failed');
                         button.textContent = originalText;
+                        button.className = originalClass;
                         button.disabled = false;
                     }
                 })
                 .catch(error => {
                     console.error('Error:', error);
+                    alert('Request failed. Please try again.');
                     button.textContent = originalText;
+                    button.className = originalClass;
                     button.disabled = false;
                 });
+
+            return false;
         }
 
         document.addEventListener("DOMContentLoaded", function() {
