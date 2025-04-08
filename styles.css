@@ -1155,7 +1155,7 @@ section.user-results-display p {
   margin: 0;
   font-weight: normal;
   text-decoration: none;
-  color: text(--text-light);
+  color: var(--text-light);
   font-size: 0.9rem;
   display: flex;
   flex-direction: column;
