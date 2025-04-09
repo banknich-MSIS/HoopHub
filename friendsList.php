@@ -458,16 +458,20 @@ if ($isLoggedIn) {
             });
 
             document.addEventListener("click", function(event) {
-                console.log("Click detected on:", event.target); // Debug line
+                console.log("Click detected on:", event.target); // Debugging
 
                 if (event.target.classList.contains("close")) {
                     const popup = event.target.closest(".popup");
-                    console.log("Close clicked, popup:", popup); // Debug line
+                    console.log("Close clicked, found popup:", popup); // Debugging
+
                     if (popup) {
                         closePopup(popup);
+                    } else {
+                        console.warn("No .popup parent found for this .close element!");
                     }
                 }
             });
+
 
 
             document.getElementById("signupButton")?.addEventListener("click", function() {
