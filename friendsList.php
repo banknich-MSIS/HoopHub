@@ -185,8 +185,7 @@ if ($isLoggedIn) {
         <h1>Friends List</h1>
 
         <?php if (!$isLoggedIn): ?>
-            <p>You need to
-            <div id="loginButton">log in</div> to view your friends and requests.</p>
+            <p>You need to<a id="loginButton">log in</a> to view your friends and requests.</p>
         <?php else: ?>
             <div class="sidebar">
                 <h3>Pending Requests</h3>
