@@ -458,13 +458,17 @@ if ($isLoggedIn) {
             });
 
             document.addEventListener("click", function(event) {
+                console.log("Click detected on:", event.target); // Debug line
+
                 if (event.target.classList.contains("close")) {
                     const popup = event.target.closest(".popup");
+                    console.log("Close clicked, popup:", popup); // Debug line
                     if (popup) {
                         closePopup(popup);
                     }
                 }
             });
+
 
             document.getElementById("signupButton")?.addEventListener("click", function() {
                 openPopup(signupPopup);
