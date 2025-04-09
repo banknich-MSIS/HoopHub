@@ -462,6 +462,9 @@ if ($isLoggedIn) {
 
                 if (event.target.classList.contains("close")) {
                     const popup = event.target.closest(".popup");
+                    console.log("Closing popup:", popupElement);
+                    console.log("Overlay is:", popupOverlay);
+
                     console.log("Close clicked, found popup:", popup); // Debugging
 
                     if (popup) {
