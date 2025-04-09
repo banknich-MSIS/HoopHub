@@ -298,252 +298,254 @@ if ($isLoggedIn) {
 
 
     <script>
-        const popupOverlay = document.getElementById("popupOverlay");
-        const loginPopup = document.getElementById("loginPopup");
-        const signupPopup = document.getElementById("signupPopup");
-        let userIDToRemove = 0;
+        document.addEventListener("DOMContentLoaded", function() {
+            const popupOverlay = document.getElementById("popupOverlay");
+            const loginPopup = document.getElementById("loginPopup");
+            const signupPopup = document.getElementById("signupPopup");
+            let userIDToRemove = 0;
 
-        let openPopups = [];
+            let openPopups = [];
 
-        // ========== POPUP MANAGEMENT FUNCTIONS ==========
-        function toggleOverlay() {
-            if (!popupOverlay) {
-                console.error("Overlay element not found!");
-                return;
+            // ========== POPUP MANAGEMENT FUNCTIONS ==========
+            function toggleOverlay() {
+                if (!popupOverlay) {
+                    console.error("Overlay element not found!");
+                    return;
+                }
+
+                popupOverlay.style.display = openPopups.length > 0 ? "block" : "none";
+                document.body.classList.toggle("nav-open", openPopups.length > 0);
+
+                popupOverlay.addEventListener("click", function(event) {
+                    if (event.target === popupOverlay) {
+                        openPopups.forEach(popup => {
+                            popup.style.display = "none";
+                        });
+                        openPopups = [];
+                        toggleOverlay();
+                    }
+                });
             }
 
-            popupOverlay.style.display = openPopups.length > 0 ? "block" : "none";
-            document.body.classList.toggle("nav-open", openPopups.length > 0);
+            function openPopup(popupElement) {
+                if (!popupElement) {
+                    console.error("Popup element not found!");
+                    return;
+                }
 
-            popupOverlay.addEventListener("click", function(event) {
-                if (event.target === popupOverlay) {
-                    openPopups.forEach(popup => {
+                openPopups.forEach(popup => {
+                    if (popup !== popupElement) {
                         popup.style.display = "none";
-                    });
-                    openPopups = [];
-                    toggleOverlay();
-                }
-            });
-        }
+                    }
+                });
 
-        function openPopup(popupElement) {
-            if (!popupElement) {
-                console.error("Popup element not found!");
-                return;
+                popupElement.style.display = "block";
+                openPopups = [popupElement];
+                toggleOverlay();
             }
 
-            openPopups.forEach(popup => {
-                if (popup !== popupElement) {
-                    popup.style.display = "none";
+            function openPopupAuth(popupElement, courtID = null, callback = null) {
+                requireLogin(function() {
+                    if (courtID && popupElement) {
+                        console.log("Court ID:", courtID);
+                        const courtIDInput = popupElement.querySelector("#courtID");
+                        if (courtIDInput) {
+                            courtIDInput.value = courtID;
+                        }
+                    }
+                    if (popupElement) {
+                        openPopup(popupElement);
+
+                        // Delay map initialization to ensure the popup is fully displayed
+                        setTimeout(() => {
+                            if (typeof callback === "function") {
+                                callback();
+                            }
+                        }, 150); // Slight delay ensures proper rendering
+                    }
+                });
+            }
+
+
+            function closePopup(popupElement) {
+                if (!popupElement) return;
+
+                popupElement.style.display = 'none';
+                openPopups = openPopups.filter(popup => popup !== popupElement);
+
+                if (openPopups.length === 0) {
+                    popupOverlay.style.display = 'none';
+                    document.body.classList.remove('nav-open');
                 }
+            }
+
+            // ========== AUTHENTICATION FUNCTIONS ==========
+            function requireLogin(callback) {
+                const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
+                if (isLoggedIn) {
+                    callback();
+                } else {
+                    openPopup(loginPopup);
+                }
+            }
+
+            // ========== FORM HANDLING FUNCTIONS ==========
+            function handleFormSubmission(formId, url, successCallback) {
+                const form = document.getElementById(formId); // Get the form element by ID
+                if (!form) {
+                    console.error(`Form with ID ${formId} not found!`);
+                    return;
+                }
+
+                // Attach an event listener to the form's submit event
+                form.addEventListener("submit", function(event) {
+                    event.preventDefault(); // Prevent the default form submission behavior
+
+                    const formData = new FormData(form); // Collect form data
+
+                    // Log form data for debugging
+                    for (let [key, value] of formData.entries()) {
+                        console.log(key, value); // Debugging
+                    }
+
+                    // Send the form data to the server using fetch
+                    fetch(url, {
+                            method: "POST",
+                            body: formData,
+                        })
+                        .then((response) => {
+                            console.log("Raw response:", response); // Debugging
+                            if (!response.ok) {
+                                throw new Error("Network response was not ok");
+                            }
+                            return response.text(); // Use .text() for debugging
+                        })
+                        .then((data) => {
+                            console.log("Response data:", data); // Debugging
+                            try {
+                                const jsonData = JSON.parse(data); // Parse the response as JSON
+                                if (jsonData.success) {
+                                    alert(jsonData.message);
+                                    if (successCallback) successCallback();
+                                } else {
+                                    alert(jsonData.message);
+                                }
+                            } catch (error) {
+                                console.error("Error parsing JSON:", error);
+                                alert("An unexpected error occurred. Please try again.");
+                            }
+                        })
+                        .catch((error) => {
+                            console.error("Error:", error);
+                            alert("An error occurred. Please try again.");
+                        });
+                });
+            }
+
+            // ========== FORM SUBMISSIONS ==========
+            handleFormSubmission("loginForm", "login.php", function() {
+                closePopup(loginPopup);
+                toggleOverlay();
+                location.reload();
             });
 
-            popupElement.style.display = "block";
-            openPopups = [popupElement];
-            toggleOverlay();
-        }
+            handleFormSubmission("signupForm", "signUp.php", function() {
+                closePopup(signupPopup);
+                toggleOverlay();
+                openPopup(loginPopup);
+            });
 
-        function openPopupAuth(popupElement, courtID = null, callback = null) {
-            requireLogin(function() {
-                if (courtID && popupElement) {
-                    console.log("Court ID:", courtID);
-                    const courtIDInput = popupElement.querySelector("#courtID");
-                    if (courtIDInput) {
-                        courtIDInput.value = courtID;
+            document.addEventListener("click", function(event) {
+                if (event.target.classList.contains("close")) {
+                    const popup = event.target.closest(".popup");
+                    if (popup) {
+                        closePopup(popup);
                     }
                 }
-                if (popupElement) {
-                    openPopup(popupElement);
-
-                    // Delay map initialization to ensure the popup is fully displayed
-                    setTimeout(() => {
-                        if (typeof callback === "function") {
-                            callback();
-                        }
-                    }, 150); // Slight delay ensures proper rendering
-                }
             });
-        }
 
+            document.getElementById("signupButton")?.addEventListener("click", function() {
+                openPopup(signupPopup);
+            });
 
-        function closePopup(popupElement) {
-            if (!popupElement) return;
-
-            popupElement.style.display = 'none';
-            openPopups = openPopups.filter(popup => popup !== popupElement);
-
-            if (openPopups.length === 0) {
-                popupOverlay.style.display = 'none';
-                document.body.classList.remove('nav-open');
-            }
-        }
-
-        // ========== AUTHENTICATION FUNCTIONS ==========
-        function requireLogin(callback) {
-            const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
-            if (isLoggedIn) {
-                callback();
-            } else {
+            document.getElementById("loginButton")?.addEventListener("click", function() {
                 openPopup(loginPopup);
-            }
-        }
-
-        // ========== FORM HANDLING FUNCTIONS ==========
-        function handleFormSubmission(formId, url, successCallback) {
-            const form = document.getElementById(formId); // Get the form element by ID
-            if (!form) {
-                console.error(`Form with ID ${formId} not found!`);
-                return;
-            }
-
-            // Attach an event listener to the form's submit event
-            form.addEventListener("submit", function(event) {
-                event.preventDefault(); // Prevent the default form submission behavior
-
-                const formData = new FormData(form); // Collect form data
-
-                // Log form data for debugging
-                for (let [key, value] of formData.entries()) {
-                    console.log(key, value); // Debugging
-                }
-
-                // Send the form data to the server using fetch
-                fetch(url, {
-                        method: "POST",
-                        body: formData,
-                    })
-                    .then((response) => {
-                        console.log("Raw response:", response); // Debugging
-                        if (!response.ok) {
-                            throw new Error("Network response was not ok");
-                        }
-                        return response.text(); // Use .text() for debugging
-                    })
-                    .then((data) => {
-                        console.log("Response data:", data); // Debugging
-                        try {
-                            const jsonData = JSON.parse(data); // Parse the response as JSON
-                            if (jsonData.success) {
-                                alert(jsonData.message);
-                                if (successCallback) successCallback();
-                            } else {
-                                alert(jsonData.message);
-                            }
-                        } catch (error) {
-                            console.error("Error parsing JSON:", error);
-                            alert("An unexpected error occurred. Please try again.");
-                        }
-                    })
-                    .catch((error) => {
-                        console.error("Error:", error);
-                        alert("An error occurred. Please try again.");
-                    });
-            });
-        }
-
-        // ========== FORM SUBMISSIONS ==========
-        handleFormSubmission("loginForm", "login.php", function() {
-            closePopup(loginPopup);
-            toggleOverlay();
-            location.reload();
-        });
-
-        handleFormSubmission("signupForm", "signUp.php", function() {
-            closePopup(signupPopup);
-            toggleOverlay();
-            openPopup(loginPopup);
-        });
-
-        document.addEventListener("click", function(event) {
-            if (event.target.classList.contains("close")) {
-                const popup = event.target.closest(".popup");
-                if (popup) {
-                    closePopup(popup);
-                }
-            }
-        });
-
-        document.getElementById("signupButton")?.addEventListener("click", function() {
-            openPopup(signupPopup);
-        });
-
-        document.getElementById("loginButton")?.addEventListener("click", function() {
-            openPopup(loginPopup);
-        });
-
-        popupOverlay.addEventListener("click", function() {
-            document.querySelectorAll(".popup").forEach(popup => {
-                popup.style.display = "none";
-            });
-            popupOverlay.style.display = "none";
-        });
-
-        function confirmRemove(userID) {
-            userIDToRemove = userID;
-            document.getElementById("removeFriendPopup").style.display = "block";
-        }
-
-        function closePopup() {
-            document.getElementById("removeFriendPopup").style.display = "none";
-        }
-
-        document.getElementById("confirmRemoveBtn").addEventListener("click", function() {
-            window.location.href = "friendsList.php?removeFriend=" + userIDToRemove;
-        });
-
-        document.addEventListener("DOMContentLoaded", function() {
-            const hamburger = document.querySelector(".hamburger");
-            const navLinks = document.getElementById("nav-links");
-            const overlay = document.getElementById("overlay");
-            const body = document.body;
-            const header = document.querySelector("header");
-
-            // Function to open the navigation menu
-            function openNav() {
-                navLinks.classList.add("active");
-                overlay.style.display = "block"; // Show overlay
-                body.classList.add("nav-open"); // Prevent scrolling
-                setOverlayTop(); // Ensure overlay is positioned correctly
-            }
-
-            // Function to close the navigation menu
-            function closeNav() {
-                navLinks.classList.remove("active");
-                overlay.style.display = "none"; // Hide overlay
-                body.classList.remove("nav-open"); // Allow scrolling
-            }
-
-            // Function to set the overlay's top position
-            function setOverlayTop() {
-                const headerHeight = header.offsetHeight; // Get the height of the header
-                overlay.style.top = `${headerHeight}px`; // Set the overlay's top value
-            }
-
-            // Hamburger menu click event
-            hamburger.addEventListener("click", function(event) {
-                event.stopPropagation(); // Prevent the click from bubbling up to the overlay
-                if (navLinks.classList.contains("active")) {
-                    closeNav();
-                } else {
-                    openNav();
-                }
             });
 
-            // Overlay click event
-            overlay.addEventListener("click", closeNav);
-
-            // Close the nav if clicking outside of it
-            document.addEventListener("click", function(event) {
-                if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) {
-                    closeNav();
-                }
+            popupOverlay.addEventListener("click", function() {
+                document.querySelectorAll(".popup").forEach(popup => {
+                    popup.style.display = "none";
+                });
+                popupOverlay.style.display = "none";
             });
 
-            // Set the initial top value for the overlay
-            setOverlayTop();
+            function confirmRemove(userID) {
+                userIDToRemove = userID;
+                document.getElementById("removeFriendPopup").style.display = "block";
+            }
 
-            // Update the top value on window resize (in case the header height changes)
-            window.addEventListener("resize", setOverlayTop);
+            function closePopup() {
+                document.getElementById("removeFriendPopup").style.display = "none";
+            }
+
+            document.getElementById("confirmRemoveBtn").addEventListener("click", function() {
+                window.location.href = "friendsList.php?removeFriend=" + userIDToRemove;
+            });
+
+            document.addEventListener("DOMContentLoaded", function() {
+                const hamburger = document.querySelector(".hamburger");
+                const navLinks = document.getElementById("nav-links");
+                const overlay = document.getElementById("overlay");
+                const body = document.body;
+                const header = document.querySelector("header");
+
+                // Function to open the navigation menu
+                function openNav() {
+                    navLinks.classList.add("active");
+                    overlay.style.display = "block"; // Show overlay
+                    body.classList.add("nav-open"); // Prevent scrolling
+                    setOverlayTop(); // Ensure overlay is positioned correctly
+                }
+
+                // Function to close the navigation menu
+                function closeNav() {
+                    navLinks.classList.remove("active");
+                    overlay.style.display = "none"; // Hide overlay
+                    body.classList.remove("nav-open"); // Allow scrolling
+                }
+
+                // Function to set the overlay's top position
+                function setOverlayTop() {
+                    const headerHeight = header.offsetHeight; // Get the height of the header
+                    overlay.style.top = `${headerHeight}px`; // Set the overlay's top value
+                }
+
+                // Hamburger menu click event
+                hamburger.addEventListener("click", function(event) {
+                    event.stopPropagation(); // Prevent the click from bubbling up to the overlay
+                    if (navLinks.classList.contains("active")) {
+                        closeNav();
+                    } else {
+                        openNav();
+                    }
+                });
+
+                // Overlay click event
+                overlay.addEventListener("click", closeNav);
+
+                // Close the nav if clicking outside of it
+                document.addEventListener("click", function(event) {
+                    if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) {
+                        closeNav();
+                    }
+                });
+
+                // Set the initial top value for the overlay
+                setOverlayTop();
+
+                // Update the top value on window resize (in case the header height changes)
+                window.addEventListener("resize", setOverlayTop);
+            });
         });
     </script>
 </body>
