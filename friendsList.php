@@ -249,6 +249,7 @@ if ($isLoggedIn) {
 
     <div id="removeFriendPopup" class="popup">
         <div class="popup-content">
+            <span class="close">&times;</span>
             <p>Are you sure you want to remove this user as a friend?</p>
             <div class="popup-buttons">
                 <button id="confirmRemoveBtn">Yes</button>
@@ -296,6 +297,7 @@ if ($isLoggedIn) {
         </div>
     </footer>
 
+    <div class="overlay" id="popupOverlay"></div>
 
     <script>
         document.addEventListener("DOMContentLoaded", function() {
