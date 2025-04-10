@@ -49,7 +49,6 @@
 html {
   scrollbar-width: thin; /* "auto" or "thin" */
   scrollbar-color: var(--primary-color) var(--background-color); /* thumb and track color */
-  scrollbar-gutter: stable both-edges; /* Preserves space for scrollbar */
 }
 
 nav ul li a:not(.hoop-hub-button):not(.user-account-button):hover {
