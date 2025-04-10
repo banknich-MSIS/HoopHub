@@ -3368,6 +3368,7 @@ button.icon-button {
   border: none;
   background: none;
   width: 40px;
+  cursor: pointer;
 }
 
 /* Main Friends List Container */
