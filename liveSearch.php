@@ -110,6 +110,7 @@ if (!empty($results)): ?>
         $friendshipStatus = $user['friendshipStatus'] ?? "none";
         $requestSender = $user['requestSender'] ?? null;
         $isLoggedInUser = isset($_SESSION["user"]["userID"]) && $_SESSION["user"]["userID"] == $user['userID'];
+        $isTrainer = $user['userTypeID'] == 2;
 
         // Determine button state
         $buttonText = "Add Friend";
@@ -123,8 +124,6 @@ if (!empty($results)): ?>
                 $action = "cancel";
                 $buttonClass = "btn-secondary";
             } else {
-                // This would be if someone sent YOU a request
-                // Not shown in current UI but good to have
                 $buttonText = "Accept Request";
                 $action = "accept";
                 $buttonClass = "btn-success";
@@ -171,8 +170,8 @@ if (!empty($results)): ?>
                 </a>
             </div>
 
-            <!-- Friend Request Button -->
-            <?php if (!$isLoggedInUser): ?>
+            <!-- Friend Request Button - Only show for players and if not current user -->
+            <?php if (!$isLoggedInUser && !$isTrainer): ?>
                 <form class="user-search-request" method="POST" onsubmit="handleFriendRequest(event, <?php echo $user['userID']; ?>)">
                     <input type="hidden" name="friendID" value="<?php echo $user['userID']; ?>">
                     <input type="hidden" name="action" value="<?php echo $action; ?>">
@@ -184,4 +183,5 @@ if (!empty($results)): ?>
         </div>
     <?php endforeach; ?>
 <?php else: ?>
+    <p>No users found matching your criteria.</p>
 <?php endif; ?>

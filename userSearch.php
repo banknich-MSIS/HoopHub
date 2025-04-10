@@ -334,45 +334,68 @@ mysqli_close($con);
             }
 
             const fetchLiveResults = debounce(async function(query, page = 1) {
-                if (isFetching || allUsersLoaded) return; // Prevent multiple simultaneous fetches or if all users are loaded
+                if (isFetching || allUsersLoaded) return;
                 isFetching = true;
 
                 try {
-                    const formData = new FormData(document.getElementById("user-search-form"));
-                    formData.append("searchQuery", query);
-                    formData.append("page", page);
+                    const formData = new FormData(document.getElementById('user-search-form'));
+                    formData.append('searchQuery', query);
+                    formData.append('page', page);
 
-                    const response = await fetch("liveSearch.php", {
-                        method: "POST",
+                    const response = await fetch('liveSearch.php', {
+                        method: 'POST',
                         body: formData
                     });
+
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+
                     const data = await response.text();
 
-                    if (data.trim() === "") {
-                        // No more users found
+                    if (data.trim() === '') {
                         if (page === 1) {
-                            liveSearchResults.innerHTML = "<p>No users found.</p>"; // Display message if no users are found on the first page
-                        } else {
-                            if (!allUsersLoaded) {
-                                liveSearchResults.innerHTML += "<p>No more users found.</p>"; // Append message only once
-                                allUsersLoaded = true; // Set the flag to true
-                            }
+                            liveSearchResults.innerHTML = '<p>No users found.</p>';
+                        } else if (!allUsersLoaded) {
+                            liveSearchResults.innerHTML += '<p>No more users found.</p>';
+                            allUsersLoaded = true;
                         }
-                        loadMoreButton.style.display = "none"; // Hide the Load More button
+                        loadMoreButton.style.display = 'none';
                     } else {
+                        // Process the HTML to hide friend buttons for trainers
+                        const tempDiv = document.createElement('div');
+                        tempDiv.innerHTML = data;
+
+                        // Find all user cards and hide friend buttons for trainers
+                        const userCards = tempDiv.querySelectorAll('.user-card');
+                        userCards.forEach(card => {
+                            const userType = card.querySelector('.user-type-search');
+                            if (userType && userType.textContent.includes('Specialty')) {
+                                const friendForm = card.querySelector('.user-search-request');
+                                if (friendForm) {
+                                    friendForm.style.display = 'none';
+                                }
+                            }
+                        });
+
+                        const processedHtml = tempDiv.innerHTML;
+
                         if (page === 1) {
-                            liveSearchResults.innerHTML = data; // Replace results for the first page
+                            liveSearchResults.innerHTML = processedHtml;
                         } else {
-                            liveSearchResults.innerHTML += data; // Append results for subsequent pages
+                            liveSearchResults.innerHTML += processedHtml;
                         }
-                        loadMoreButton.style.display = "block"; // Show the Load More button
+                        loadMoreButton.style.display = 'block';
                     }
                 } catch (error) {
-                    console.error("Error fetching live search results:", error);
+                    console.error('Error fetching live search results:', error);
+                    if (page === 1) {
+                        liveSearchResults.innerHTML = '<p>Error loading results. Please try again.</p>';
+                    }
                 } finally {
                     isFetching = false;
                 }
-            }, 100); // 300ms delay
+            }, 100);
 
             // Load initial users when the page loads
             function loadInitialUsers() {
