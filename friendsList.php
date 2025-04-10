@@ -189,8 +189,12 @@ if ($isLoggedIn) {
                             <?= htmlspecialchars($req['userName']) ?>
                             <form action="friendAction.php" method="POST" style="display:inline;">
                                 <input type="hidden" name="friendID" value="<?= $req['userID'] ?>">
-                                <button name="action" value="accept">Accept</button>
-                                <button name="action" value="decline">Decline</button>
+                                <button type="submit" name="action" value="accept" class="icon-button">
+                                    <img src="Images/Icons/accept.svg" alt="Accept" title="Accept">
+                                </button>
+                                <button type="submit" name="action" value="decline" class="icon-button">
+                                    <img src="Images/Icons/decline.svg" alt="Decline" title="Decline">
+                                </button>
                             </form>
                         </li>
                     <?php endforeach; ?>
