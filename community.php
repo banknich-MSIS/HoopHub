@@ -426,8 +426,8 @@ $userID = $_SESSION['userID'] ?? null;
                                 <h3><?php echo htmlspecialchars($trainer['specialty']); ?></h3>
                                 <h3><?php echo htmlspecialchars($trainer['experienceYears'] . ' years experience'); ?></h3>
                             </div>
-                            <button id="trainerRSVP" class="trainer-rsvp-button" data-trainer-id="<?php echo $trainer['userID']; ?>" <?php echo !$userID ? 'disabled' : ''; ?>>
-                                <?php echo $userID ? 'Contact' : 'Log In to Contact'; ?>
+                            <button class="trainer-rsvp-button" data-trainer-id="<?php echo $trainer['userID']; ?>">
+                                <?php echo isset($_SESSION['user']) ? 'Contact' : 'Log In to Contact'; ?>
                             </button>
                         </div>
                     <?php endforeach; ?>
@@ -1168,15 +1168,21 @@ $userID = $_SESSION['userID'] ?? null;
 
         });
 
-        // Add event listeners to each button
+        // Add event listeners to trainer button
         document.addEventListener("click", function(event) {
             if (event.target.classList.contains("trainer-rsvp-button")) {
                 event.preventDefault();
-                requireLogin(function() {
-                    const trainerID = event.target.getAttribute("data-trainer-id");
-                    console.log("Trainer ID:", trainerID);
-                    alert("You are now contacting the trainer!");
-                });
+                const trainerID = event.target.getAttribute("data-trainer-id");
+                const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
+
+                if (!isLoggedIn) {
+                    openPopup(document.getElementById("loginPopup"));
+                    return;
+                }
+
+                console.log("Contacting trainer with ID:", trainerID);
+                // Here you would implement the actual contact functionality
+                alert("You are now contacting the trainer!");
             }
         });
 
