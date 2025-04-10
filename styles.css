@@ -1211,6 +1211,7 @@ h4.member-since {
 
 .user-search-request {
   position: absolute;
+  margin: 0;
   bottom: 15px;
   right: 15px;
   z-index: 2;
@@ -1237,7 +1238,7 @@ h4.member-since {
 }
 
 form.user-search-request button[type="submit"] {
-  height: 45px;
+  height: 40px;
   width: 130px;
   padding: 5px 10px;
   border: none;
