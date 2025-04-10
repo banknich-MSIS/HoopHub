@@ -250,7 +250,7 @@ if ($isLoggedIn) {
             <p>Are you sure you want to remove this user as a friend?</p>
             <div class="popup-buttons">
                 <button id="confirmRemoveBtn">Yes</button>
-                <button onclick="closePopup(document.getElementById('removeFriendPopup'))">Cancel</button>
+                <button id="cancelRemoveBtn">Cancel</button>
             </div>
         </div>
     </div>
@@ -331,9 +331,8 @@ if ($isLoggedIn) {
                 toggleOverlay();
             }
 
-            function closePopup(popupElement) {
+            window.closePopup = function(popupElement) {
                 if (!popupElement) return;
-
                 popupElement.style.display = 'none';
                 openPopups = openPopups.filter(popup => popup !== popupElement);
                 toggleOverlay();
@@ -371,6 +370,11 @@ if ($isLoggedIn) {
             document.getElementById("loginPrompt")?.addEventListener("click", function(e) {
                 e.preventDefault();
                 openPopup(loginPopup);
+            });
+
+            // Inside your DOMContentLoaded event listener
+            document.getElementById("cancelRemoveBtn")?.addEventListener("click", function() {
+                closePopup(removeFriendPopup);
             });
 
             window.confirmRemove = function(userID) {
