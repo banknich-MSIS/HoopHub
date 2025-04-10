@@ -54,9 +54,13 @@ while ($player = $playersResult->fetch_assoc()) {
     $players[] = $player;
 }
 
+// Consolidated user session check
+$isLoggedIn = isset($_SESSION['user']['userID']);
+$loggedInUserID = $isLoggedIn ? $_SESSION['user']['userID'] : null;
+$userTypeID = $isLoggedIn ? ($_SESSION['user']['userTypeID'] ?? null) : null;
+
 // Add friendship status if user is logged in
-if (isset($_SESSION['user']['userID'])) {
-    $loggedInUserID = $_SESSION['user']['userID'];
+if ($isLoggedIn) {
     foreach ($players as &$player) {
         $friendID = $player['userID'];
 
@@ -116,32 +120,20 @@ $playerCount = $playerCountData['playerCount'];
 
 // Check if the user is currently checked in
 $isCheckedIn = false;
-if (isset($_SESSION['user']['userID'])) { // Check for nested userID
-    $userID = $_SESSION['user']['userID']; // Access nested userID
-    $userTypeID = isset($_SESSION['user']['userTypeID']) ? $_SESSION['user']['userTypeID'] : null;
+if ($isLoggedIn) {
     $checkQuery = "SELECT * FROM ActivePlayers WHERE userID = ? AND courtID = ?";
     $stmt = $con->prepare($checkQuery);
-    $stmt->bind_param("ii", $userID, $courtID);
+    $stmt->bind_param("ii", $loggedInUserID, $courtID);
     $stmt->execute();
     $checkResult = $stmt->get_result();
-    if ($checkResult->num_rows > 0) {
-        $isCheckedIn = true;
-    }
+    $isCheckedIn = $checkResult->num_rows > 0;
 }
-
-$isLoggedIn = isset($_SESSION['user']['userID']);
-
 
 $defaultImage = 'Images/Courts/basketballBackground.jpg';
 $courtImage = isset($court['profilePicture']) ? $court['profilePicture'] : $defaultImage;
 
 mysqli_close($con);
 ?>
-
-<script>
-    console.log("Is Logged In: <?php echo $isLoggedIn ? 'Yes' : 'No'; ?>");
-    console.log("User Type: <?php echo isset($_SESSION['user']['userTypeID']) ? json_encode($_SESSION['user']['userTypeID']) : 'Not set'; ?>");
-</script>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -161,7 +153,6 @@ mysqli_close($con);
 <body>
 
     <!-- //////////////////////////////////// MOBILE NAVIGATION CODE /////////////////////////////// -->
-    <div class="overlay" id="overlay"></div>
     <header>
         <nav>
             <!-- Mobile-Specific Elements -->
@@ -796,23 +787,6 @@ mysqli_close($con);
 
         /* ///////////////////////////////////////////////////////// */
 
-        // Function to handle check-in/check-out
-        function handleCheckIn(event) {
-            event.preventDefault();
-            // Get the clicked button
-            const button = event.target;
-
-            // Get the courtID and action from the button's data attributes
-            const courtID = button.getAttribute('data-court-id');
-            const action = button.getAttribute('data-action');
-
-            // Ensure the user is logged in before proceeding
-            requireLogin(function() {
-                // Proceed with check-in/check-out
-                submitCheckInOut(courtID, action);
-            });
-        }
-
         // Function to submit check-in/check-out
         function submitCheckInOut(courtID, action) {
             // Construct the request body
@@ -1064,13 +1038,6 @@ mysqli_close($con);
                 icon: customIcon
             }).addTo(map);
             map.setView([lat, lon], 16);
-
-            /*getCoordinates("< ?php echo htmlspecialchars($court['full_address']); ?>", function(lat, lon) {
-                L.marker([lat, lon], {
-                    icon: customIcon
-                }).addTo(map);
-                map.setView([lat, lon], 16);
-            });*/
         });
 
 
