@@ -501,9 +501,6 @@ if ($isLoggedIn) {
                 document.getElementById("removeFriendPopup").style.display = "block";
             }
 
-            function closePopup() {
-                document.getElementById("removeFriendPopup").style.display = "none";
-            }
 
             document.getElementById("confirmRemoveBtn").addEventListener("click", function() {
                 window.location.href = "friendsList.php?removeFriend=" + userIDToRemove;
