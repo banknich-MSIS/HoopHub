@@ -1,7 +1,10 @@
 <?php
 session_start();
-require_once 'db_connection.php'; // Assuming you have this file
 
+$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+if (!$con) {
+    die("Couldn't connect to database: " . mysqli_connect_error());
+}
 if (!isset($_SESSION['user']['userID'])) {
     header("Location: login.php");
     exit();
