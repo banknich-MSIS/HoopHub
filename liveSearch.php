@@ -164,23 +164,21 @@ if (!empty($results)): ?>
                                     echo "<span class='member-since'>Member since " . $accountCreatedYear . "</span>";
                                 }
                             } elseif ($user['userTypeID'] == 2) {
-                                // Trainer display - specialty and years experience
-                                $trainerInfo = [];
+                                // Trainer display - specialty and years experience on separate lines
+                                echo '<div class="trainer-info-container">';
 
                                 if (!empty($user["specialty"])) {
-                                    $trainerInfo[] = htmlspecialchars($user["specialty"]);
+                                    echo '<div class="trainer-specialty">' . htmlspecialchars($user["specialty"]) . '</div>';
+                                } else {
+                                    echo '<div class="trainer-specialty">No specialty listed</div>';
                                 }
 
                                 if (!empty($user["experienceYears"])) {
                                     $years = $user["experienceYears"];
-                                    $trainerInfo[] = $years . " year" . ($years != 1 ? "s" : "") . " experience";
+                                    echo '<div class="trainer-experience">' . $years . ' year' . ($years != 1 ? 's' : '') . ' experience</div>';
                                 }
 
-                                if (empty($trainerInfo)) {
-                                    $trainerInfo[] = "No specialty listed";
-                                }
-
-                                echo "<span class='specialty-search'>" . implode(" | ", $trainerInfo) . "</span>";
+                                echo '</div>';
                             }
                             ?>
                         </h4>
