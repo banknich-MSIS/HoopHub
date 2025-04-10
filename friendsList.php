@@ -237,7 +237,7 @@ if ($isLoggedIn) {
                             <a href="viewProfile.php?userID=<?= $friend['userID'] ?>"><button>Message</button></a>
                             <form action="friendAction.php" method="POST" style="display:inline;">
                                 <input type="hidden" name="friendID" value="<?= $friend['userID'] ?>">
-                                <button name="action" value="cancel">Remove</button>
+                                <button name="action" value="remove">Remove</button>
                             </form>
                         </div>
                     <?php endforeach; ?>
@@ -383,9 +383,26 @@ if ($isLoggedIn) {
             }
 
             document.getElementById("confirmRemoveBtn")?.addEventListener("click", function() {
-                window.location.href = "friendsList.php?removeFriend=" + userIDToRemove;
-            });
+                // Create a form dynamically to submit the removal request
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = 'friendAction.php';
 
+                const friendID = document.createElement('input');
+                friendID.type = 'hidden';
+                friendID.name = 'friendID';
+                friendID.value = userIDToRemove;
+
+                const action = document.createElement('input');
+                action.type = 'hidden';
+                action.name = 'action';
+                action.value = 'remove';
+
+                form.appendChild(friendID);
+                form.appendChild(action);
+                document.body.appendChild(form);
+                form.submit();
+            });
             // ========== NAVIGATION MENU ==========
             function setOverlayTop() {
                 const headerHeight = header.offsetHeight;
