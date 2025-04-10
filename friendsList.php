@@ -67,35 +67,6 @@ if ($isLoggedIn) {
         }
     }
 }
-
-function formatLastPlayedTime($timestamp)
-{
-    if (!$timestamp) return "Never played";
-
-    // Get current time and the input timestamp
-    $now = time();
-    $then = strtotime($timestamp);
-
-    // Calculate the difference in seconds
-    $diff = $now - $then;
-
-    // Define time units
-    $days = floor($diff / (60 * 60 * 24));
-    $hours = floor(($diff % (60 * 60 * 24)) / (60 * 60));
-    $minutes = floor(($diff % (60 * 60)) / 60);
-
-    if ($days > 1) {
-        return "$days days ago";
-    } elseif ($days == 1) {
-        return "1 day ago";
-    } elseif ($hours > 0) {
-        return "$hours hour" . ($hours > 1 ? "s" : "") . " ago";
-    } elseif ($minutes > 0) {
-        return "$minutes minute" . ($minutes > 1 ? "s" : "") . " ago";
-    } else {
-        return "Just now";
-    }
-}
 ?>
 
 <!DOCTYPE html>
@@ -268,7 +239,7 @@ function formatLastPlayedTime($timestamp)
                                     <a href="courtDetails.php?courtID=<?= $friend['lastCourtID'] ?>">
                                         <?= htmlspecialchars($friend['lastCourtName']) ?>
                                     </a>
-                                    <?= formatLastPlayedTime($friend['lastPlayedTime']) ?>
+
                                 </span>
                             <?php else: ?>
                                 <span class="last-played">Never played</span>
