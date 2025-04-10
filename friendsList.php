@@ -181,8 +181,8 @@ if ($isLoggedIn) {
                             <?= htmlspecialchars($req['userName']) ?> - Pending
                             <form action="friendAction.php" method="POST" style="display:inline;">
                                 <input type="hidden" name="friendID" value="<?= $req['userID'] ?>">
-                                <button type="submit" name="action" value="cancel" class="icon-button">
-                                    <img src="Images/Icons/temp-cancel-icon.svg" alt="Cancel Request" title="Cancel Request">
+                                <button type="submit" name="action" value="cancel">
+                                    Cancel
                                 </button>
                             </form>
                         </li>
