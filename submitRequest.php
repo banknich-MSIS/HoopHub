@@ -74,8 +74,7 @@ try {
 
         if ($mail_sent) {
             echo json_encode([
-                'success' => true,
-                'message' => ucfirst($type) . ' submitted successfully'
+                'success' => true
             ]);
         } else {
             error_log("Failed to send email notification for $type submission");
