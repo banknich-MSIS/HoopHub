@@ -189,8 +189,8 @@ if ($isLoggedIn) {
                             <?= htmlspecialchars($req['userName']) ?>
                             <form action="friendAction.php" method="POST" style="display:inline;">
                                 <input type="hidden" name="friendID" value="<?= $req['userID'] ?>">
-                                <button name="action" value="accept">Accept</button>
-                                <button name="action" value="decline">Decline</button>
+                                <button type="submit" name="action" value="accept">Accept</button>
+                                <button type="submit" name="action" value="decline">Decline</button>
                             </form>
                         </li>
                     <?php endforeach; ?>
@@ -325,12 +325,18 @@ if ($isLoggedIn) {
             // ========== FRIEND ACTIONS HANDLER ==========
             function handleFriendAction(event) {
                 // Only handle buttons with name="action"
-                if (!event.target.name === 'action') return;
+                if (event.target.name !== 'action') return;
 
                 event.preventDefault();
                 const button = event.target;
                 const form = button.closest('form');
                 const action = button.value;
+
+                // Validate action
+                if (!['accept', 'remove', 'decline'].includes(action)) {
+                    alert('Invalid action');
+                    return;
+                }
 
                 // Show confirmation for remove/decline actions
                 if ((action === 'remove' || action === 'decline') &&
@@ -362,8 +368,15 @@ if ($isLoggedIn) {
                     });
             }
 
+            // Attach event listener
+            document.addEventListener('click', function(event) {
+                if (event.target.name === 'action') {
+                    handleFriendAction(event);
+                }
+            });
+
             // ========== AUTH FORM HANDLER ==========
-            function handleAuthForm(formId, url, successCallback) {
+            function handleFormSubmission(formId, url, successCallback) {
                 const form = document.getElementById(formId);
                 if (!form) return;
 
@@ -455,12 +468,12 @@ if ($isLoggedIn) {
             });
 
             // Initialize auth forms
-            handleAuthForm("loginForm", "login.php", function() {
+            handleFormSubmission("loginForm", "login.php", function() {
                 closePopup(loginPopup);
                 location.reload();
             });
 
-            handleAuthForm("signupForm", "signUp.php", function() {
+            handleFormSubmission("signupForm", "signUp.php", function() {
                 closePopup(signupPopup);
                 openPopup(loginPopup);
             });

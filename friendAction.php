@@ -14,8 +14,15 @@ if (!isset($_SESSION['user']['userID'])) {
 }
 
 $myID = (int)$_SESSION['user']['userID'];
-$friendID = (int)$_POST['friendID'];
-$action = $_POST['action'];
+$friendID = isset($_POST['friendID']) ? (int)$_POST['friendID'] : 0;
+$action = isset($_POST['action']) ? $_POST['action'] : '';
+
+// Validate action
+$validActions = ['accept', 'remove', 'decline'];
+if (!in_array($action, $validActions)) {
+    echo json_encode(['success' => false, 'message' => 'Invalid action']);
+    exit();
+}
 
 // Validate friendship exists
 $query = "SELECT * FROM Friendship 
@@ -31,24 +38,23 @@ if (!$result) {
 if (mysqli_num_rows($result) > 0) {
     if ($action === 'accept') {
         $update = mysqli_query($con, "UPDATE Friendship SET status = 'accepted' 
-                    WHERE (userID1 = $myID AND userID2 = $friendID) 
-                    OR (userID1 = $friendID AND userID2 = $myID)");
+                  WHERE (userID1 = $myID AND userID2 = $friendID) 
+                  OR (userID1 = $friendID AND userID2 = $myID)");
         if ($update) {
             echo json_encode(['success' => true, 'message' => 'Friend request accepted']);
         } else {
             echo json_encode(['success' => false, 'message' => 'Failed to accept friend']);
         }
-    } elseif ($action === 'remove' || $action === 'decline') {
+    } else { // For remove or decline
         $delete = mysqli_query($con, "DELETE FROM Friendship 
-                    WHERE (userID1 = $myID AND userID2 = $friendID) 
-                    OR (userID1 = $friendID AND userID2 = $myID)");
+                  WHERE (userID1 = $myID AND userID2 = $friendID) 
+                  OR (userID1 = $friendID AND userID2 = $myID)");
         if ($delete) {
-            echo json_encode(['success' => true, 'message' => $action === 'remove' ? 'Friend removed' : 'Request declined']);
+            $message = $action === 'remove' ? 'Friend removed' : 'Request declined';
+            echo json_encode(['success' => true, 'message' => $message]);
         } else {
-            echo json_encode(['success' => false, 'message' => 'Failed to remove friend']);
+            echo json_encode(['success' => false, 'message' => 'Failed to process request']);
         }
-    } else {
-        echo json_encode(['success' => false, 'message' => 'Invalid action']);
     }
 } else {
     echo json_encode(['success' => false, 'message' => 'Friendship not found']);
