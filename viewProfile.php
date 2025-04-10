@@ -204,6 +204,11 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
     <link rel="apple-touch-icon" href="Images\Icons\HoopHubBallIphoneIcon.png">
     <link href="styles.css" rel="stylesheet">
 </head>
+<style>
+    .main-content {
+        background-color: #551144;
+    }
+</style>
 
 <body>
     <header>
