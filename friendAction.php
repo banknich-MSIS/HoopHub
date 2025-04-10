@@ -11,7 +11,7 @@ if (!isset($_SESSION['user']['userID'])) {
     exit();
 }
 
-$response = ['success' => false, 'message' => 'Action failed'];
+$response = ['success' => false, 'message' => 'Action failed', 'debug' => ''];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $myID = (int)$_SESSION['user']['userID'];
@@ -43,11 +43,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $delete->execute();
 
             $response = ['success' => true, 'message' => 'Friend request declined'];
+        } else {
+            $response = ['success' => false, 'message' => 'Invalid action', 'debug' => 'No matching action found'];
         }
+    } else {
+        $response = ['success' => false, 'message' => 'No pending friend request found', 'debug' => 'No friendship record found'];
     }
-
-    // Return JSON response
-    header('Content-Type: application/json');
-    echo json_encode($response);
-    exit();
+} else {
+    $response = ['success' => false, 'message' => 'Invalid request method', 'debug' => 'Expected POST request'];
 }
+
+// Return JSON response
+header('Content-Type: application/json');
+echo json_encode($response);
+exit();
