@@ -324,7 +324,6 @@ if ($isLoggedIn) {
 
             // ========== FRIEND ACTIONS HANDLER ==========
             function handleFriendAction(event) {
-                // Only handle buttons with name="action"
                 if (event.target.name !== 'action') return;
 
                 event.preventDefault();
@@ -332,15 +331,15 @@ if ($isLoggedIn) {
                 const form = button.closest('form');
                 const action = button.value;
 
-                // Validate action
-                if (!['accept', 'remove', 'decline'].includes(action)) {
-                    alert('Invalid action');
-                    return;
-                }
+                // Debug logging
+                console.log('Initiating friend action:', {
+                    action: action,
+                    formData: Object.fromEntries(new FormData(form))
+                });
 
-                // Show confirmation for remove/decline actions
                 if ((action === 'remove' || action === 'decline') &&
                     !confirm(`Are you sure you want to ${action} this friend?`)) {
+                    console.log('User canceled action');
                     return;
                 }
 
@@ -351,28 +350,46 @@ if ($isLoggedIn) {
                         body: formData
                     })
                     .then(response => {
-                        if (!response.ok) throw new Error('Network response was not ok');
+                        console.log('Raw response:', response);
+                        if (!response.ok) {
+                            console.error('HTTP error:', response.status);
+                            throw new Error(`Server returned ${response.status}`);
+                        }
                         return response.json();
                     })
                     .then(data => {
+                        console.log('Processed response:', data);
+
                         if (data.success) {
                             alert(data.message);
-                            location.reload(); // Refresh to show changes
+                            if (data.debug) console.debug('Success details:', data.debug);
+                            location.reload();
                         } else {
-                            throw new Error(data.message || 'Action failed');
+                            let errorMsg = data.message || 'Action failed';
+                            if (data.debug) {
+                                errorMsg += '\n\nDebug info available in console';
+                                console.error('Action failed with details:', data.debug);
+                            }
+                            throw new Error(errorMsg);
                         }
                     })
                     .catch(error => {
-                        console.error('Error:', error);
-                        alert(error.message || 'An error occurred');
+                        console.error('Error processing request:', {
+                            error: error,
+                            stack: error.stack
+                        });
+                        alert(`Error: ${error.message}\nCheck console for details`);
                     });
             }
 
-            // Attach event listener
-            document.addEventListener('click', function(event) {
-                if (event.target.name === 'action') {
-                    handleFriendAction(event);
-                }
+            // Initialize with debug info
+            document.addEventListener('DOMContentLoaded', function() {
+                console.log('Friend actions handler initialized');
+                document.addEventListener('click', function(event) {
+                    if (event.target.name === 'action') {
+                        handleFriendAction(event);
+                    }
+                });
             });
 
             // ========== AUTH FORM HANDLER ==========
