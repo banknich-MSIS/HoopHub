@@ -1,6 +1,9 @@
 <?php
 session_start();
-require_once 'db_connect.php';
+$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+if (!$con) {
+    die("Couldn't connect to database: " . mysqli_connect_error());
+}
 
 if (!isset($_SESSION['user']['userID'])) {
     header("HTTP/1.1 401 Unauthorized");
