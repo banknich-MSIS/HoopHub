@@ -1924,6 +1924,7 @@ div#eventDetailsMap {
   border-bottom: 2px solid var(--accent-color);
   font-size: 30px;
   text-align: center;
+  margin: 0;
 }
 
 .map-footer {
@@ -3082,7 +3083,8 @@ button.trainer-rsvp-button:hover {
   transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out,
     background-color 0.3s ease-in-out; /* Smooth transitions */
   border-radius: 8px;
-  height: 380px;
+  height: 400px;
+  min-width: 370px;
   overflow: hidden; /* Ensure content stays within the card */
   background-color: var(--background-color);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
@@ -3132,6 +3134,10 @@ button.trainer-rsvp-button:hover {
 .court-banner h2 {
   margin: 0;
   font-size: x-large;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 370px;
   border-bottom: 1.5px solid var(--accent-color);
   text-align: left;
   color: var(--text-light);
@@ -3139,7 +3145,7 @@ button.trainer-rsvp-button:hover {
 
 .court-banner p {
   margin: 0;
-  font-size: 1.5vw; /* Responsive font size */
+  font-size: 20px; /* Responsive font size */
   text-align: left;
   color: var(--text-light);
 }
