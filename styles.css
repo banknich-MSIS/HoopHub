@@ -3364,6 +3364,12 @@ button.trainer-rsvp-button:hover {
 
 /*////////////////////////////////// FRIENDS LIST PAGE /////////////////////////////////////////*/
 
+button.icon-button {
+  border: none;
+  background: none;
+  width: 40px;
+}
+
 /* Main Friends List Container */
 .results {
   width: 90%;
