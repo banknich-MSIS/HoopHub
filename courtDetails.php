@@ -786,6 +786,70 @@ mysqli_close($con);
 
 
         /* ///////////////////////////////////////////////////////// */
+        // Friend Request Handling Function
+        function handleFriendRequest(event, friendID) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            const form = event.target;
+            const formData = new FormData(form);
+            const button = form.querySelector('button');
+            const originalText = button.textContent;
+            const originalClass = button.className;
+
+            // Show loading state
+            button.disabled = true;
+            button.textContent = 'Processing...';
+            button.className = 'btn-processing';
+
+            fetch('addFriend.php', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.success) {
+                        const action = formData.get('action');
+
+                        // Update UI based on action
+                        if (action === 'send') {
+                            button.textContent = 'Request Sent (Cancel)';
+                            button.className = 'btn-secondary';
+                            form.querySelector('input[name="action"]').value = 'cancel';
+                        } else if (action === 'cancel') {
+                            button.textContent = 'Add Friend';
+                            button.className = 'btn-primary';
+                            form.querySelector('input[name="action"]').value = 'send';
+                        } else if (action === 'accept') {
+                            button.textContent = 'Friends';
+                            button.className = 'btn-disabled';
+                            button.disabled = true;
+                        }
+
+                        button.disabled = false;
+                    } else {
+                        alert(data.message || 'Request failed');
+                        button.textContent = originalText;
+                        button.className = originalClass;
+                        button.disabled = false;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Request failed. Please try again.');
+                    button.textContent = originalText;
+                    button.className = originalClass;
+                    button.disabled = false;
+                });
+
+            return false;
+        }
+
 
         // Function to submit check-in/check-out
         function submitCheckInOut(courtID, action) {
