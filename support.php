@@ -503,13 +503,11 @@ if (!$con) {
             handleFormSubmission("supportForm", "submitRequest.php", function() {
                 closePopup(supportPopup);
                 toggleOverlay(false);
-                alert("Support ticket submitted successfully!");
             });
 
             handleFormSubmission("feedbackForm", "submitRequest.php", function() {
                 closePopup(feedbackPopup);
                 toggleOverlay(false);
-                alert("Thank you for your feedback!");
             });
 
             // Event delegation for popup close buttons
