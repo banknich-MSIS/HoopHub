@@ -2548,7 +2548,7 @@ p#eventDetailsDescription {
   position: relative;
   width: 75%;
   margin: 0 auto;
-  height: 45vh; /* Adjust height as needed */
+  height: 450px;
 }
 
 .event-card {
@@ -3082,7 +3082,7 @@ button.trainer-rsvp-button:hover {
   transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out,
     background-color 0.3s ease-in-out; /* Smooth transitions */
   border-radius: 8px;
-  height: 40vh;
+  height: 275px;
   overflow: hidden; /* Ensure content stays within the card */
   background-color: var(--background-color);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
