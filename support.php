@@ -292,7 +292,7 @@ if (!$con) {
                         <label for="feedbackMessage">Your Feedback*</label>
                         <textarea id="feedbackMessage" name="message" required></textarea>
                     </div>
-                    <button type="submit">Submit Feedback</button>
+                    <button type="submit" class="submitSupportButton">Submit Feedback</button>
                 </form>
             </div>
         </div>
