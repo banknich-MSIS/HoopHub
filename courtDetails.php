@@ -759,79 +759,142 @@ mysqli_close($con);
             playerList.innerHTML = ""; // Clear previous content
 
             if (players.length === 0) {
-                playerList.innerHTML = "<li>No players currently at this court.</li>";
+                playerList.innerHTML = "<p>No players currently at this court.</p>";
                 return;
             }
 
             // Add each player to the list
             players.forEach((player) => {
-                const playerCard = document.createElement("div");
-                playerCard.classList.add("user-card");
+                // Create the user card container
+                const userCard = document.createElement("div");
+                userCard.className = "user-card";
+                userCard.setAttribute("data-username", player.userName.toLowerCase());
 
-                // Add a click event listener to the player card
-                playerCard.addEventListener("click", () => {
-                    if (player.userID && !isNaN(player.userID)) {
-                        window.location.href = `viewProfile.php?userID=${player.userID}`;
-                    } else {
-                        console.error("Invalid userID:", player.userID);
-                        alert("Error: Invalid user ID.");
-                    }
-                });
+                // Left Section - Profile Picture
+                const userCardLeft = document.createElement("div");
+                userCardLeft.className = "user-card-left";
 
-                // Profile Picture
-                const profilePicture = document.createElement("img");
-                profilePicture.src = player.profilePicture || "Images/Icons/blackpfp.svg"; // Use default if no picture
-                profilePicture.alt = "Profile";
-                profilePicture.classList.add("profile-pic-user-search");
+                const profileLink = document.createElement("a");
+                profileLink.href = `viewProfile.php?userID=${player.userID}`;
+
+                const profileImg = document.createElement("img");
+                profileImg.src = player.profilePicture || "Images/Icons/blackpfp.svg";
+                profileImg.alt = "Profile";
+                profileImg.className = "profile-pic-user-search";
+
+                profileLink.appendChild(profileImg);
+                userCardLeft.appendChild(profileLink);
+                userCard.appendChild(userCardLeft);
+
+                // Right Section - User Info
+                const userCardRight = document.createElement("div");
+                userCardRight.className = "user-card-right";
+
+                const userLink = document.createElement("a");
+                userLink.href = `viewProfile.php?userID=${player.userID}`;
+                userLink.className = "user-card-link";
 
                 // Username
-                const username = document.createElement("div");
-                username.classList.add("player-popup-username");
-                username.textContent = player.userName || "Unknown User";
+                const usernameWrapper = document.createElement("div");
+                usernameWrapper.className = "username-search-wrapper";
 
-                // Bottom Row Container
-                const bottomRow = document.createElement("div");
-                bottomRow.classList.add("bottom-row");
+                const username = document.createElement("div");
+                username.className = "username-search";
+                username.textContent = player.userName;
+
+                usernameWrapper.appendChild(username);
+                userLink.appendChild(usernameWrapper);
 
                 // User Info
                 const userInfo = document.createElement("div");
-                userInfo.classList.add("user-info-search");
+                userInfo.className = "user-info-search";
 
                 const userType = document.createElement("h4");
-                userType.classList.add("player-popup-details");
+                userType.className = "user-type-search";
 
-                // Display full name and member since year
-                if (player.firstName && player.lastName) {
-                    userType.textContent = `${player.firstName} ${player.lastName}`;
-                } else {
-                    userType.textContent = "Unknown User";
+                if (player.userTypeID == 1) { // Player
+                    const fullName = `${player.firstName || ''} ${player.lastName || ''}`.trim();
+                    userType.textContent = fullName;
+
+                    if (player.accountCreatedDate) {
+                        const year = new Date(player.accountCreatedDate).getFullYear();
+                        const memberSince = document.createElement("span");
+                        memberSince.className = "member-since";
+                        memberSince.textContent = `Member since ${year}`;
+                        userType.appendChild(document.createElement("br"));
+                        userType.appendChild(memberSince);
+                    }
+                } else if (player.userTypeID == 2) { // Trainer
+                    const specialty = document.createElement("span");
+                    specialty.className = "specialty-search";
+                    specialty.textContent = player.specialty || "No Specialty Listed";
+                    userType.appendChild(specialty);
                 }
 
-                if (player.accountCreatedDate) {
-                    const accountCreatedYear = new Date(player.accountCreatedDate).getFullYear();
-                    const memberSince = document.createElement("h4");
-                    memberSince.classList.add("member-since");
-                    memberSince.textContent = `Member since ${accountCreatedYear}`;
-                    userInfo.appendChild(userType);
-                    userInfo.appendChild(memberSince);
-                } else {
-                    const memberSince = document.createElement("h4");
-                    memberSince.classList.add("member-since");
-                    memberSince.textContent = "Member since [Unknown]";
-                    userInfo.appendChild(userType);
-                    userInfo.appendChild(memberSince);
+                userInfo.appendChild(userType);
+                userLink.appendChild(userInfo);
+                userCardRight.appendChild(userLink);
+                userCard.appendChild(userCardRight);
+
+                // Friend Request Button (if not current user)
+                if (player.userID != <?php echo $_SESSION['user']['userID'] ?? 0; ?>) {
+                    const friendshipStatus = player.friendshipStatus || "none";
+                    const requestSender = player.requestSender || null;
+
+                    let buttonText, action, buttonClass, disabled;
+
+                    if (friendshipStatus == "pending") {
+                        if (requestSender == (<?php echo $_SESSION['user']['userID'] ?? 0; ?>)) {
+                            buttonText = "Request Sent (Cancel)";
+                            action = "cancel";
+                            buttonClass = "btn-secondary";
+                            disabled = false;
+                        } else {
+                            buttonText = "Accept Request";
+                            action = "accept";
+                            buttonClass = "btn-success";
+                            disabled = false;
+                        }
+                    } else if (friendshipStatus == "accepted") {
+                        buttonText = "Friends";
+                        action = "";
+                        buttonClass = "btn-disabled";
+                        disabled = true;
+                    } else {
+                        buttonText = "Add Friend";
+                        action = "send";
+                        buttonClass = "btn-primary";
+                        disabled = false;
+                    }
+
+                    const friendForm = document.createElement("form");
+                    friendForm.className = "user-search-request";
+                    friendForm.method = "POST";
+                    friendForm.onsubmit = `handleFriendRequest(event, ${player.userID}); return false;`;
+
+                    const friendIDInput = document.createElement("input");
+                    friendIDInput.type = "hidden";
+                    friendIDInput.name = "friendID";
+                    friendIDInput.value = player.userID;
+
+                    const actionInput = document.createElement("input");
+                    actionInput.type = "hidden";
+                    actionInput.name = "action";
+                    actionInput.value = action;
+
+                    const submitButton = document.createElement("button");
+                    submitButton.type = "submit";
+                    submitButton.className = buttonClass;
+                    submitButton.disabled = disabled;
+                    submitButton.textContent = buttonText;
+
+                    friendForm.appendChild(friendIDInput);
+                    friendForm.appendChild(actionInput);
+                    friendForm.appendChild(submitButton);
+                    userCard.appendChild(friendForm);
                 }
 
-                // Append elements to the bottom row
-                bottomRow.appendChild(userInfo);
-
-                // Append elements to the player card
-                playerCard.appendChild(profilePicture);
-                playerCard.appendChild(username);
-                playerCard.appendChild(bottomRow);
-
-                // Append the player card to the player list
-                playerList.appendChild(playerCard);
+                playerList.appendChild(userCard);
             });
         }
 
