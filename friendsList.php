@@ -1,20 +1,6 @@
 <?php
 session_start();
 
-if (isset($_GET['success'])) {
-    $message = match ($_GET['success']) {
-        'accepted' => 'Friend request accepted!',
-        'declined' => 'Friend request declined.',
-        'removed' => 'Friend removed.',
-        default => 'Action completed successfully.'
-    };
-    echo "<div class='success-message'>$message</div>";
-}
-
-if (isset($_GET['error'])) {
-    echo "<div class='error-message'>Error processing your request.</div>";
-}
-
 // Check if the user is logged in
 $isLoggedIn = isset($_SESSION['user']['userID']);
 
