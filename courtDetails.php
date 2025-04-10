@@ -692,8 +692,10 @@ mysqli_close($con);
 
         // Function to submit check-in/check-out
         function submitCheckInOut(courtID, action) {
+            // Construct the request body
             const body = `courtID=${courtID}&action=${action}`;
 
+            // Send the request to the server
             fetch('activePlayer.php', {
                     method: 'POST',
                     headers: {
@@ -701,42 +703,33 @@ mysqli_close($con);
                     },
                     body: body,
                 })
-                .then((response) => response.json())
-                .then((data) => {
-                    if (data.success) {
-                        // More specific success messages
-                        const message = action === 'check-in' ?
-                            'Successfully checked in!' :
-                            'Successfully checked out!';
-
-                        // Update UI without full reload if possible
-                        updateCourtStatus(courtID, action);
-                        showAlert(message, 'success');
-                    } else {
-                        showAlert(data.message || "Action failed", 'error');
+                .then((response) => {
+                    if (!response.ok) {
+                        throw new Error("Network response was not ok");
                     }
+                    return response.text();
+                })
+                .then((data) => {
+                    console.log("Response:", data); // Debugging
+
+                    // Only reload if the operation was successful
+                    if (data.includes("successfully")) {
+                        // Additional check for check-out to update UI immediately
+                        if (action === 'check-out') {
+                            const button = document.querySelector(`[data-court-id="${courtID}"]`);
+                            if (button) {
+                                button.setAttribute('data-action', 'check-in');
+                                button.textContent = 'Check In';
+                            }
+                        }
+                        location.reload(); // Reload the page to update the UI
+                    }
+                    alert(data); // Show success or error message
                 })
                 .catch((error) => {
                     console.error('Error:', error);
-                    showAlert("An error occurred. Please try again.", 'error');
+                    alert("An error occurred. Please try again.");
                 });
-        }
-
-        function showAlert(message, type) {
-            const alertDiv = document.createElement('div');
-            alertDiv.className = `alert alert-${type}`;
-            alertDiv.textContent = message;
-            document.body.appendChild(alertDiv);
-            setTimeout(() => alertDiv.remove(), 3000);
-        }
-
-        function updateCourtStatus(courtID, action) {
-            const button = document.querySelector(`[data-court-id="${courtID}"]`);
-            if (button) {
-                const newAction = action === 'check-in' ? 'check-out' : 'check-in';
-                button.setAttribute('data-action', newAction);
-                button.textContent = newAction === 'check-in' ? 'Check In' : 'Check Out';
-            }
         }
 
 
