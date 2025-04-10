@@ -349,17 +349,17 @@ if ($isLoggedIn) {
                         method: 'POST',
                         body: formData
                     })
-                    .then(response => {
-                        console.log('Raw response:', response);
-                        if (!response.ok) {
-                            console.error('HTTP error:', response.status);
-                            throw new Error(`Server returned ${response.status}`);
+                    .then(response => response.text()) // Get response as text first
+                    .then(text => {
+                        console.log('Raw response:', text);
+                        let data;
+                        try {
+                            data = JSON.parse(text); // Try to parse as JSON
+                        } catch (e) {
+                            throw new Error('Invalid JSON response: ' + e.message);
                         }
-                        return response.json();
-                    })
-                    .then(data => {
-                        console.log('Processed response:', data);
 
+                        // Continue with processing the JSON data
                         if (data.success) {
                             alert(data.message);
                             if (data.debug) console.debug('Success details:', data.debug);
@@ -391,6 +391,7 @@ if ($isLoggedIn) {
                     }
                 });
             });
+
 
             // ========== AUTH FORM HANDLER ==========
             function handleFormSubmission(formId, url, successCallback) {
