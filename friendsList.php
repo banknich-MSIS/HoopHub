@@ -1,6 +1,20 @@
 <?php
 session_start();
 
+if (isset($_GET['success'])) {
+    $message = match ($_GET['success']) {
+        'accepted' => 'Friend request accepted!',
+        'declined' => 'Friend request declined.',
+        'removed' => 'Friend removed.',
+        default => 'Action completed successfully.'
+    };
+    echo "<div class='success-message'>$message</div>";
+}
+
+if (isset($_GET['error'])) {
+    echo "<div class='error-message'>Error processing your request.</div>";
+}
+
 // Check if the user is logged in
 $isLoggedIn = isset($_SESSION['user']['userID']);
 
@@ -189,8 +203,8 @@ if ($isLoggedIn) {
                             <?= htmlspecialchars($req['userName']) ?>
                             <form action="friendAction.php" method="POST" style="display:inline;">
                                 <input type="hidden" name="friendID" value="<?= $req['userID'] ?>">
-                                <button type="submit" name="action" value="accept">Accept</button>
-                                <button type="submit" name="action" value="decline">Decline</button>
+                                <button name="action" value="accept">Accept</button>
+                                <button name="action" value="decline">Decline</button>
                             </form>
                         </li>
                     <?php endforeach; ?>
@@ -223,8 +237,7 @@ if ($isLoggedIn) {
                             <a href="viewProfile.php?userID=<?= $friend['userID'] ?>"><button>Message</button></a>
                             <form action="friendAction.php" method="POST" style="display:inline;">
                                 <input type="hidden" name="friendID" value="<?= $friend['userID'] ?>">
-                                <input type="hidden" name="action" value="remove">
-                                <button type="submit">Remove</button>
+                                <button name="action" value="remove">Remove</button>
                             </form>
                         </div>
                     <?php endforeach; ?>
@@ -232,6 +245,18 @@ if ($isLoggedIn) {
             </div>
         <?php endif; ?>
     </main>
+
+
+    <div id="removeFriendPopup" class="popup">
+        <div class="popup-content">
+            <span class="close">&times;</span>
+            <p>Are you sure you want to remove this user as a friend?</p>
+            <div class="popup-buttons">
+                <button id="confirmRemoveBtn">Yes</button>
+                <button onclick="closePopup(document.getElementById('removeFriendPopup'))">Cancel</button>
+            </div>
+        </div>
+    </div>
 
     <footer>
         <div class="banner"></div>
@@ -280,11 +305,13 @@ if ($isLoggedIn) {
             const popupOverlay = document.getElementById("popupOverlay");
             const loginPopup = document.getElementById("loginPopup");
             const signupPopup = document.getElementById("signupPopup");
+            const removeFriendPopup = document.getElementById("removeFriendPopup");
             const hamburger = document.querySelector(".hamburger");
             const navLinks = document.getElementById("nav-links");
             const navOverlay = document.getElementById("overlay");
             const header = document.querySelector("header");
 
+            let userIDToRemove = 0;
             let openPopups = [];
 
             // ========== POPUP MANAGEMENT FUNCTIONS ==========
@@ -309,6 +336,7 @@ if ($isLoggedIn) {
 
             function closePopup(popupElement) {
                 if (!popupElement) return;
+
                 popupElement.style.display = 'none';
                 openPopups = openPopups.filter(popup => popup !== popupElement);
                 toggleOverlay();
@@ -322,104 +350,59 @@ if ($isLoggedIn) {
                 toggleOverlay();
             }
 
-            // ========== FRIEND ACTIONS HANDLER ==========
-            function handleFriendAction(event) {
-                if (event.target.name !== 'action') return;
+            // ========== EVENT LISTENERS ==========
+            // Overlay click (closes all popups)
+            popupOverlay.addEventListener("click", closeAllPopups);
 
-                event.preventDefault();
-                const button = event.target;
-                const form = button.closest('form');
-                const action = button.value;
-
-                // Debug logging
-                console.log('Initiating friend action:', {
-                    action: action,
-                    formData: Object.fromEntries(new FormData(form))
-                });
-
-                // Check if the action value is correct
-                console.log("Action value:", action);
-
-                if ((action === 'remove' || action === 'decline') &&
-                    !confirm(`Are you sure you want to ${action} this friend?`)) {
-                    console.log('User canceled action');
-                    return;
+            // Close buttons (closes specific popup)
+            document.addEventListener("click", function(event) {
+                if (event.target.classList.contains("close")) {
+                    const popup = event.target.closest(".popup");
+                    closePopup(popup);
                 }
-
-                const formData = new FormData(form);
-
-                fetch('friendAction.php', {
-                        method: 'POST',
-                        body: formData
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        console.log('Processed response:', data);
-
-                        if (data.success) {
-                            alert(data.message);
-                            location.reload();
-                        } else {
-                            let errorMsg = data.message || 'Action failed';
-                            if (data.debug) {
-                                errorMsg += '\n\nDebug info: ' + data.debug;
-                                console.error('Action failed with details:', data.debug);
-                            }
-                            throw new Error(errorMsg);
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Error processing request:', {
-                            error: error,
-                            stack: error.stack
-                        });
-                        alert(`Error: ${error.message}\nCheck console for details`);
-                    });
-            }
-
-
-            // Initialize with debug info
-            document.addEventListener('DOMContentLoaded', function() {
-                console.log('Friend actions handler initialized');
-                document.addEventListener('click', function(event) {
-                    if (event.target.name === 'action') {
-                        handleFriendAction(event);
-                    }
-                });
             });
 
+            // Specific popup triggers
+            document.getElementById("signupButton")?.addEventListener("click", function() {
+                openPopup(signupPopup);
+            });
 
-            // ========== AUTH FORM HANDLER ==========
-            function handleFormSubmission(formId, url, successCallback) {
-                const form = document.getElementById(formId);
-                if (!form) return;
+            document.getElementById("loginButton")?.addEventListener("click", function() {
+                openPopup(loginPopup);
+            });
 
-                form.addEventListener("submit", function(event) {
-                    event.preventDefault();
-                    const formData = new FormData(form);
+            document.getElementById("loginPrompt")?.addEventListener("click", function(e) {
+                e.preventDefault();
+                openPopup(loginPopup);
+            });
 
-                    fetch(url, {
-                            method: "POST",
-                            body: formData,
-                        })
-                        .then(response => {
-                            if (!response.ok) throw new Error("Network response was not ok");
-                            return response.json();
-                        })
-                        .then(data => {
-                            if (data.success) {
-                                if (successCallback) successCallback(data);
-                            } else {
-                                throw new Error(data.message || "Action failed");
-                            }
-                        })
-                        .catch(error => {
-                            console.error("Error:", error);
-                            alert(error.message || "An error occurred");
-                        });
-                });
+            // Remove friend functionality
+            window.confirmRemove = function(userID) {
+                userIDToRemove = userID;
+                openPopup(removeFriendPopup);
             }
 
+            document.getElementById("confirmRemoveBtn")?.addEventListener("click", function() {
+                // Create a form dynamically to submit the removal request
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = 'friendAction.php';
+
+                const friendID = document.createElement('input');
+                friendID.type = 'hidden';
+                friendID.name = 'friendID';
+                friendID.value = userIDToRemove;
+
+                const action = document.createElement('input');
+                action.type = 'hidden';
+                action.name = 'action';
+                action.value = 'remove';
+
+                form.appendChild(friendID);
+                form.appendChild(action);
+                document.body.appendChild(form);
+                form.submit();
+            });
             // ========== NAVIGATION MENU ==========
             function setOverlayTop() {
                 const headerHeight = header.offsetHeight;
@@ -432,15 +415,6 @@ if ($isLoggedIn) {
                 document.body.classList.toggle("nav-open", navLinks.classList.contains("active"));
             }
 
-            // ========== EVENT LISTENERS ==========
-            // Friend action buttons
-            document.addEventListener('click', function(event) {
-                if (event.target.name === 'action') {
-                    handleFriendAction(event);
-                }
-            });
-
-            // Navigation menu
             hamburger.addEventListener("click", function(event) {
                 event.stopPropagation();
                 toggleNav();
@@ -457,31 +431,44 @@ if ($isLoggedIn) {
                 }
             });
 
-            // Popup close handlers
-            popupOverlay.addEventListener("click", closeAllPopups);
+            // ========== FORM HANDLING ==========
+            function handleFormSubmission(formId, url, successCallback) {
+                const form = document.getElementById(formId);
+                if (!form) return;
 
-            document.addEventListener("click", function(event) {
-                if (event.target.classList.contains("close")) {
-                    const popup = event.target.closest(".popup");
-                    closePopup(popup);
-                }
-            });
+                form.addEventListener("submit", function(event) {
+                    event.preventDefault();
+                    const formData = new FormData(form);
 
-            // Auth popup triggers
-            document.getElementById("signupButton")?.addEventListener("click", function() {
-                openPopup(signupPopup);
-            });
+                    fetch(url, {
+                            method: "POST",
+                            body: formData,
+                        })
+                        .then(response => {
+                            if (!response.ok) throw new Error("Network response was not ok");
+                            return response.text();
+                        })
+                        .then(data => {
+                            try {
+                                const jsonData = JSON.parse(data);
+                                if (jsonData.success) {
+                                    if (successCallback) successCallback();
+                                } else {
+                                    alert(jsonData.message || "Action failed");
+                                }
+                            } catch (error) {
+                                console.error("Error parsing JSON:", error);
+                                alert("An unexpected error occurred");
+                            }
+                        })
+                        .catch(error => {
+                            console.error("Error:", error);
+                            alert("An error occurred. Please try again.");
+                        });
+                });
+            }
 
-            document.getElementById("loginButton")?.addEventListener("click", function() {
-                openPopup(loginPopup);
-            });
-
-            document.getElementById("loginPrompt")?.addEventListener("click", function(e) {
-                e.preventDefault();
-                openPopup(loginPopup);
-            });
-
-            // Initialize auth forms
+            // Initialize form handlers
             handleFormSubmission("loginForm", "login.php", function() {
                 closePopup(loginPopup);
                 location.reload();
