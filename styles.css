@@ -1178,10 +1178,7 @@ h4.member-since {
   position: relative;
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 15px;
-  align-items: flex-start;
   border-radius: 8px;
-  overflow: hidden;
   background-color: var(--accent-color);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   padding: 15px;
