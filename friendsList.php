@@ -280,13 +280,11 @@ if ($isLoggedIn) {
             const popupOverlay = document.getElementById("popupOverlay");
             const loginPopup = document.getElementById("loginPopup");
             const signupPopup = document.getElementById("signupPopup");
-            const removeFriendPopup = document.getElementById("removeFriendPopup");
             const hamburger = document.querySelector(".hamburger");
             const navLinks = document.getElementById("nav-links");
             const navOverlay = document.getElementById("overlay");
             const header = document.querySelector("header");
 
-            let userIDToRemove = 0;
             let openPopups = [];
 
             // ========== POPUP MANAGEMENT FUNCTIONS ==========
@@ -311,7 +309,6 @@ if ($isLoggedIn) {
 
             function closePopup(popupElement) {
                 if (!popupElement) return;
-
                 popupElement.style.display = 'none';
                 openPopups = openPopups.filter(popup => popup !== popupElement);
                 toggleOverlay();
@@ -325,60 +322,76 @@ if ($isLoggedIn) {
                 toggleOverlay();
             }
 
-            // ========== EVENT LISTENERS ==========
-            // Overlay click (closes all popups)
-            popupOverlay.addEventListener("click", closeAllPopups);
+            // ========== FRIEND ACTIONS HANDLER ==========
+            function handleFriendAction(event) {
+                // Only handle buttons with name="action"
+                if (!event.target.name === 'action') return;
 
-            // Close buttons (closes specific popup)
-            document.addEventListener("click", function(event) {
-                if (event.target.classList.contains("close")) {
-                    const popup = event.target.closest(".popup");
-                    closePopup(popup);
+                event.preventDefault();
+                const button = event.target;
+                const form = button.closest('form');
+                const action = button.value;
+
+                // Show confirmation for remove/decline actions
+                if ((action === 'remove' || action === 'decline') &&
+                    !confirm(`Are you sure you want to ${action} this friend?`)) {
+                    return;
                 }
-            });
 
-            // Specific popup triggers
-            document.getElementById("signupButton")?.addEventListener("click", function() {
-                openPopup(signupPopup);
-            });
+                const formData = new FormData(form);
 
-            document.getElementById("loginButton")?.addEventListener("click", function() {
-                openPopup(loginPopup);
-            });
-
-            document.getElementById("loginPrompt")?.addEventListener("click", function(e) {
-                e.preventDefault();
-                openPopup(loginPopup);
-            });
-
-            function confirmRemoveFriend(form) {
-                if (confirm('Are you sure you want to remove this friend?')) {
-                    // Submit the form via fetch to avoid page reload
-                    const formData = new FormData(form);
-
-                    fetch('friendAction.php', {
-                            method: 'POST',
-                            body: formData
-                        })
-                        .then(response => {
-                            if (response.ok) {
-                                return response.text();
-                            }
-                            throw new Error('Network response was not ok');
-                        })
-                        .then(data => {
-                            alert('Friend removed successfully');
-                            // Remove the friend card from the UI immediately
-                            form.closest('.card').remove();
-                        })
-                        .catch(error => {
-                            console.error('Error:', error);
-                            alert('Error removing friend');
-                        });
-                }
-                return false; // Prevent default form submission
+                fetch('friendAction.php', {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(response => {
+                        if (!response.ok) throw new Error('Network response was not ok');
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (data.success) {
+                            alert(data.message);
+                            location.reload(); // Refresh to show changes
+                        } else {
+                            throw new Error(data.message || 'Action failed');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert(error.message || 'An error occurred');
+                    });
             }
 
+            // ========== AUTH FORM HANDLER ==========
+            function handleAuthForm(formId, url, successCallback) {
+                const form = document.getElementById(formId);
+                if (!form) return;
+
+                form.addEventListener("submit", function(event) {
+                    event.preventDefault();
+                    const formData = new FormData(form);
+
+                    fetch(url, {
+                            method: "POST",
+                            body: formData,
+                        })
+                        .then(response => {
+                            if (!response.ok) throw new Error("Network response was not ok");
+                            return response.json();
+                        })
+                        .then(data => {
+                            if (data.success) {
+                                if (successCallback) successCallback(data);
+                            } else {
+                                throw new Error(data.message || "Action failed");
+                            }
+                        })
+                        .catch(error => {
+                            console.error("Error:", error);
+                            alert(error.message || "An error occurred");
+                        });
+                });
+            }
 
             // ========== NAVIGATION MENU ==========
             function setOverlayTop() {
@@ -392,6 +405,15 @@ if ($isLoggedIn) {
                 document.body.classList.toggle("nav-open", navLinks.classList.contains("active"));
             }
 
+            // ========== EVENT LISTENERS ==========
+            // Friend action buttons
+            document.addEventListener('click', function(event) {
+                if (event.target.name === 'action') {
+                    handleFriendAction(event);
+                }
+            });
+
+            // Navigation menu
             hamburger.addEventListener("click", function(event) {
                 event.stopPropagation();
                 toggleNav();
@@ -408,90 +430,37 @@ if ($isLoggedIn) {
                 }
             });
 
-            document.addEventListener('click', function(e) {
-                // Accept friend button
-                if (e.target.name === 'action' && e.target.value === 'accept') {
-                    e.preventDefault();
-                    const form = e.target.closest('form');
-                    submitFriendAction(form);
-                }
+            // Popup close handlers
+            popupOverlay.addEventListener("click", closeAllPopups);
 
-                // Remove friend button
-                if (e.target.name === 'action' && e.target.value === 'remove') {
-                    e.preventDefault();
-                    if (confirm('Are you sure you want to remove this friend?')) {
-                        const form = e.target.closest('form');
-                        submitFriendAction(form);
-                    }
+            document.addEventListener("click", function(event) {
+                if (event.target.classList.contains("close")) {
+                    const popup = event.target.closest(".popup");
+                    closePopup(popup);
                 }
             });
 
-            // ========== FORM HANDLING ==========
-            function submitFriendAction(form) {
-                const formData = new FormData(form);
+            // Auth popup triggers
+            document.getElementById("signupButton")?.addEventListener("click", function() {
+                openPopup(signupPopup);
+            });
 
-                fetch('friendAction.php', {
-                        method: 'POST',
-                        body: formData
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.success) {
-                            alert(data.message);
-                            location.reload(); // Refresh the page
-                        } else {
-                            alert(data.message || 'Error processing request');
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Error:', error);
-                        alert('An error occurred');
-                    });
-            }
+            document.getElementById("loginButton")?.addEventListener("click", function() {
+                openPopup(loginPopup);
+            });
 
-            function handleFormSubmission(formId, url, successCallback) {
-                const form = document.getElementById(formId);
-                if (!form) return;
+            document.getElementById("loginPrompt")?.addEventListener("click", function(e) {
+                e.preventDefault();
+                openPopup(loginPopup);
+            });
 
-                form.addEventListener("submit", function(event) {
-                    event.preventDefault();
-                    const formData = new FormData(form);
-
-                    fetch(url, {
-                            method: "POST",
-                            body: formData,
-                        })
-                        .then(response => {
-                            if (!response.ok) throw new Error("Network response was not ok");
-                            return response.text();
-                        })
-                        .then(data => {
-                            try {
-                                const jsonData = JSON.parse(data);
-                                if (jsonData.success) {
-                                    if (successCallback) successCallback();
-                                } else {
-                                    alert(jsonData.message || "Action failed");
-                                }
-                            } catch (error) {
-                                console.error("Error parsing JSON:", error);
-                                alert("An unexpected error occurred");
-                            }
-                        })
-                        .catch(error => {
-                            console.error("Error:", error);
-                            alert("An error occurred. Please try again.");
-                        });
-                });
-            }
-
-            // Initialize form handlers
-            handleFormSubmission("loginForm", "login.php", function() {
+            // Initialize auth forms
+            handleAuthForm("loginForm", "login.php", function() {
                 closePopup(loginPopup);
                 location.reload();
             });
 
-            handleFormSubmission("signupForm", "signUp.php", function() {
+            handleAuthForm("signupForm", "signUp.php", function() {
                 closePopup(signupPopup);
                 openPopup(loginPopup);
             });
