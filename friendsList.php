@@ -376,6 +376,11 @@ if ($isLoggedIn) {
                 openPopup(loginPopup);
             });
 
+            window.confirmRemove = function(userID) {
+                userIDToRemove = userID;
+                openPopup(removeFriendPopup);
+            }
+
             // Remove friend functionality
             function confirmRemove(userID) {
                 userIDToRemove = userID;
