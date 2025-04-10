@@ -781,6 +781,19 @@ nav ul li a img {
   cursor: not-allowed;
 }
 
+input#location-search {
+  background: none;
+  border: 1px solid var(--secondary-color);
+  color: var(--text-secondary);
+  padding: 9px;
+  border-radius: 5px;
+}
+
+#location-search::placeholder {
+  color: var(--text-secondary);
+  opacity: 1; /* Ensures full opacity */
+}
+
 .popup-view-players {
   display: none;
   position: fixed;
