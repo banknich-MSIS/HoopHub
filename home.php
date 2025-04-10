@@ -173,10 +173,7 @@ $reviewCount = $avgReviewData['reviewCount'];
                             ?>
                         </p>
 
-                        <form action="courtDetails.php" method="POST">
-                            <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
-                            <button type="submit" class="see-court-button">View Court</button>
-                        </form>
+                        <a href="courtDetails.php?courtID=<?php echo $courtID; ?>" class="see-court-button">View Court</a>
                     </div>
                 </div>
 
