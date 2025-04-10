@@ -422,35 +422,54 @@ if ($isLoggedIn) {
                 }
             });
 
-            document.querySelectorAll('form[action="friendAction.php"]').forEach(form => {
-                const action = form.querySelector('button[name="action"]')?.value;
+            document.addEventListener('click', function(e) {
+                // Accept friend button
+                if (e.target.name === 'action' && e.target.value === 'accept') {
+                    e.preventDefault();
+                    const form = e.target.closest('form');
+                    submitFriendAction(form);
+                }
 
-                if (action === 'accept') {
-                    handleFormSubmission(form, 'friendAction.php', null, {
-                        showSuccessAlert: true
-                    });
-                } else if (action === 'remove') {
-                    handleFormSubmission(form, 'friendAction.php', null, {
-                        requireConfirmation: true,
-                        confirmationMessage: 'Are you sure you want to remove this friend?',
-                        showSuccessAlert: true
-                    });
+                // Remove friend button
+                if (e.target.name === 'action' && e.target.value === 'remove') {
+                    e.preventDefault();
+                    if (confirm('Are you sure you want to remove this friend?')) {
+                        const form = e.target.closest('form');
+                        submitFriendAction(form);
+                    }
                 }
             });
 
             // ========== FORM HANDLING ==========
-            function handleFormSubmission(formElement, url, successCallback, options = {}) {
-                formElement.addEventListener("submit", function(event) {
-                    event.preventDefault();
+            function submitFriendAction(form) {
+                const formData = new FormData(form);
 
-                    // Check for confirmation requirement
-                    if (options.requireConfirmation) {
-                        if (!confirm(options.confirmationMessage || 'Are you sure?')) {
-                            return; // Abort if not confirmed
+                fetch('friendAction.php', {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            alert(data.message);
+                            location.reload(); // Refresh the page
+                        } else {
+                            alert(data.message || 'Error processing request');
                         }
-                    }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('An error occurred');
+                    });
+            }
 
-                    const formData = new FormData(formElement);
+            function handleFormSubmission(formId, url, successCallback) {
+                const form = document.getElementById(formId);
+                if (!form) return;
+
+                form.addEventListener("submit", function(event) {
+                    event.preventDefault();
+                    const formData = new FormData(form);
 
                     fetch(url, {
                             method: "POST",
@@ -458,20 +477,19 @@ if ($isLoggedIn) {
                         })
                         .then(response => {
                             if (!response.ok) throw new Error("Network response was not ok");
-                            return response.json(); // Changed from text() to json()
+                            return response.text();
                         })
                         .then(data => {
-                            if (data.success) {
-                                if (options.showSuccessAlert) {
-                                    alert(data.message || "Action completed successfully");
-                                }
-                                if (successCallback) {
-                                    successCallback(data);
+                            try {
+                                const jsonData = JSON.parse(data);
+                                if (jsonData.success) {
+                                    if (successCallback) successCallback();
                                 } else {
-                                    location.reload(); // Default callback is page refresh
+                                    alert(jsonData.message || "Action failed");
                                 }
-                            } else {
-                                alert(data.message || "Action failed");
+                            } catch (error) {
+                                console.error("Error parsing JSON:", error);
+                                alert("An unexpected error occurred");
                             }
                         })
                         .catch(error => {
