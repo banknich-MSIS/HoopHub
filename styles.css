@@ -348,13 +348,12 @@ h2.home-text {
 
 .see-court-button {
   background-color: var(--primary-color);
-  border: 1pn solid var(--primary-color);
   border-radius: 6px;
-  margin: 1% auto;
   color: var(--text-light);
   padding: 2% 12%;
   display: flex;
-  font-size: 1rem;
+  font-weight: bold;
+  justify-content: center;
 }
 
 .court-details-container-home {
