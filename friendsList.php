@@ -237,7 +237,8 @@ if ($isLoggedIn) {
                             <a href="viewProfile.php?userID=<?= $friend['userID'] ?>"><button>Message</button></a>
                             <form action="friendAction.php" method="POST" style="display:inline;">
                                 <input type="hidden" name="friendID" value="<?= $friend['userID'] ?>">
-                                <button name="action" value="cancel">Remove</button>
+                                <button onclick="closePopup(document.getElementById('removeFriendPopup'))">Cancel</button>
+
                             </form>
                         </div>
                     <?php endforeach; ?>
