@@ -337,6 +337,9 @@ if ($isLoggedIn) {
                     formData: Object.fromEntries(new FormData(form))
                 });
 
+                // Check if the action value is correct
+                console.log("Action value:", action);
+
                 if ((action === 'remove' || action === 'decline') &&
                     !confirm(`Are you sure you want to ${action} this friend?`)) {
                     console.log('User canceled action');
@@ -349,25 +352,17 @@ if ($isLoggedIn) {
                         method: 'POST',
                         body: formData
                     })
-                    .then(response => response.text()) // Get response as text first
-                    .then(text => {
-                        console.log('Raw response:', text);
-                        let data;
-                        try {
-                            data = JSON.parse(text); // Try to parse as JSON
-                        } catch (e) {
-                            throw new Error('Invalid JSON response: ' + e.message);
-                        }
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log('Processed response:', data);
 
-                        // Continue with processing the JSON data
                         if (data.success) {
                             alert(data.message);
-                            if (data.debug) console.debug('Success details:', data.debug);
                             location.reload();
                         } else {
                             let errorMsg = data.message || 'Action failed';
                             if (data.debug) {
-                                errorMsg += '\n\nDebug info available in console';
+                                errorMsg += '\n\nDebug info: ' + data.debug;
                                 console.error('Action failed with details:', data.debug);
                             }
                             throw new Error(errorMsg);
@@ -381,6 +376,7 @@ if ($isLoggedIn) {
                         alert(`Error: ${error.message}\nCheck console for details`);
                     });
             }
+
 
             // Initialize with debug info
             document.addEventListener('DOMContentLoaded', function() {

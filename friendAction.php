@@ -12,11 +12,13 @@ if (!isset($_SESSION['user']['userID'])) {
 }
 
 $response = ['success' => false, 'message' => 'Action failed', 'debug' => ''];
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $myID = (int)$_SESSION['user']['userID'];
     $friendID = (int)$_POST['friendID'];
     $action = $_POST['action'];
+
+    // Debug log to check action value
+    error_log("Received action: " . $action);
 
     // Validate the friendship exists and is pending
     $stmt = $con->prepare("SELECT * FROM Friendship 
