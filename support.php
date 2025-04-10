@@ -240,6 +240,7 @@ if (!$con) {
             <h2>Submit a Support Ticket</h2>
             <p>If you need further assistance, please submit a support ticket. Our team will review your request and respond as soon as possible.</p>
             <button id="openSupport">Submit a Support Ticket</button>
+            <button id="openFeedback">Submit Feedback</button>
         </div>
 
         <!-- Support Ticket Popup -->
@@ -248,8 +249,50 @@ if (!$con) {
                 <span class="close">&times;</span>
                 <h2>Submit a Support Ticket</h2>
                 <form id="supportForm">
-                    <textarea placeholder="Describe your issue here..." required></textarea>
-                    <button id="submitSupport" type="submit">Submit</button>
+                    <input type="hidden" name="type" value="support">
+                    <div class="form-group">
+                        <label for="supportSubject">Subject*</label>
+                        <input type="text" id="supportSubject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="supportCategory">Category*</label>
+                        <select id="supportCategory" name="category" required>
+                            <option value="account">Account Issues</option>
+                            <option value="technical">Technical Problems</option>
+                            <option value="payment">Payment Issues</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="supportMessage">Message*</label>
+                        <textarea id="supportMessage" name="message" required></textarea>
+                    </div>
+                    <button type="submit">Submit Ticket</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Feedback Popup -->
+        <div id="feedbackPopup" class="popup">
+            <div class="popup-content">
+                <span class="close">&times;</span>
+                <h2>Submit Feedback</h2>
+                <form id="feedbackForm">
+                    <input type="hidden" name="type" value="feedback">
+                    <div class="form-group">
+                        <label for="feedbackCategory">Category</label>
+                        <select id="feedbackCategory" name="category">
+                            <option value="suggestion">Feature Suggestion</option>
+                            <option value="bug">Bug Report</option>
+                            <option value="experience">User Experience</option>
+                            <option value="general">General Feedback</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="feedbackMessage">Your Feedback*</label>
+                        <textarea id="feedbackMessage" name="message" required></textarea>
+                    </div>
+                    <button type="submit">Submit Feedback</button>
                 </form>
             </div>
         </div>
@@ -457,9 +500,16 @@ if (!$con) {
             });
 
             // Handle support form submission
-            handleFormSubmission("supportForm", "submitSupportTicket.php", function() {
+            handleFormSubmission("supportForm", "submitRequest.php", function() {
                 closePopup(supportPopup);
                 toggleOverlay(false);
+                alert("Support ticket submitted successfully!");
+            });
+
+            handleFormSubmission("feedbackForm", "submitRequest.php", function() {
+                closePopup(feedbackPopup);
+                toggleOverlay(false);
+                alert("Thank you for your feedback!");
             });
 
             // Event delegation for popup close buttons
@@ -483,6 +533,11 @@ if (!$con) {
 
             document.getElementById("loginButton")?.addEventListener("click", function() {
                 openPopup(loginPopup); // Opens the login popup
+            });
+
+            // Add event listener for feedback button
+            document.getElementById("openFeedback")?.addEventListener("click", function() {
+                openPopupAuth(feedbackPopup);
             });
         });
 
