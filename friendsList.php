@@ -235,9 +235,10 @@ if ($isLoggedIn) {
                             <?php endif; ?>
                             <br><br>
                             <a href="viewProfile.php?userID=<?= $friend['userID'] ?>"><button>Message</button></a>
-                            <form action="friendAction.php" method="POST" style="display:inline;">
+                            <form action="friendAction.php" method="POST" style="display:inline;" onsubmit="return confirmRemoveFriend(this);">
                                 <input type="hidden" name="friendID" value="<?= $friend['userID'] ?>">
-                                <button name="action" value="remove">Remove</button>
+                                <input type="hidden" name="action" value="remove">
+                                <button type="submit">Remove</button>
                             </form>
                         </div>
                     <?php endforeach; ?>
@@ -245,18 +246,6 @@ if ($isLoggedIn) {
             </div>
         <?php endif; ?>
     </main>
-
-
-    <div id="removeFriendPopup" class="popup">
-        <div class="popup-content">
-            <span class="close">&times;</span>
-            <p>Are you sure you want to remove this user as a friend?</p>
-            <div class="popup-buttons">
-                <button id="confirmRemoveBtn">Yes</button>
-                <button onclick="closePopup(document.getElementById('removeFriendPopup'))">Cancel</button>
-            </div>
-        </div>
-    </div>
 
     <footer>
         <div class="banner"></div>
@@ -376,33 +365,35 @@ if ($isLoggedIn) {
                 openPopup(loginPopup);
             });
 
-            // Remove friend functionality
-            window.confirmRemove = function(userID) {
-                userIDToRemove = userID;
-                openPopup(removeFriendPopup);
+            function confirmRemoveFriend(form) {
+                if (confirm('Are you sure you want to remove this friend?')) {
+                    // Submit the form via fetch to avoid page reload
+                    const formData = new FormData(form);
+
+                    fetch('friendAction.php', {
+                            method: 'POST',
+                            body: formData
+                        })
+                        .then(response => {
+                            if (response.ok) {
+                                return response.text();
+                            }
+                            throw new Error('Network response was not ok');
+                        })
+                        .then(data => {
+                            alert('Friend removed successfully');
+                            // Remove the friend card from the UI immediately
+                            form.closest('.card').remove();
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                            alert('Error removing friend');
+                        });
+                }
+                return false; // Prevent default form submission
             }
 
-            document.getElementById("confirmRemoveBtn")?.addEventListener("click", function() {
-                // Create a form dynamically to submit the removal request
-                const form = document.createElement('form');
-                form.method = 'POST';
-                form.action = 'friendAction.php';
 
-                const friendID = document.createElement('input');
-                friendID.type = 'hidden';
-                friendID.name = 'friendID';
-                friendID.value = userIDToRemove;
-
-                const action = document.createElement('input');
-                action.type = 'hidden';
-                action.name = 'action';
-                action.value = 'remove';
-
-                form.appendChild(friendID);
-                form.appendChild(action);
-                document.body.appendChild(form);
-                form.submit();
-            });
             // ========== NAVIGATION MENU ==========
             function setOverlayTop() {
                 const headerHeight = header.offsetHeight;

@@ -6,8 +6,7 @@ if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
 if (!isset($_SESSION['user']['userID'])) {
-    header("Location: login.php");
-    exit();
+    die(json_encode(['success' => false, 'message' => 'Not logged in']));
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -29,19 +28,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     WHERE (userID1 = ? AND userID2 = ?) OR (userID1 = ? AND userID2 = ?)");
             $update->bind_param("iiii", $myID, $friendID, $friendID, $myID);
             $update->execute();
-            header("Location: friendsList.php?success=accepted");
+            echo json_encode(['success' => true, 'message' => 'Friend request accepted']);
         } elseif ($action === 'decline' || $action === 'remove') {
             // Delete the friendship record
             $delete = $con->prepare("DELETE FROM Friendship 
                                     WHERE (userID1 = ? AND userID2 = ?) OR (userID1 = ? AND userID2 = ?)");
             $delete->bind_param("iiii", $myID, $friendID, $friendID, $myID);
             $delete->execute();
-            header("Location: friendsList.php?success=removed");
+            echo json_encode(['success' => true, 'message' => 'Friend removed']);
         }
     } else {
-        header("Location: friendsList.php?error=not_found");
+        echo json_encode(['success' => false, 'message' => 'Friendship not found']);
     }
 } else {
-    header("Location: friendsList.php");
+    echo json_encode(['success' => false, 'message' => 'Invalid request']);
 }
 exit();
