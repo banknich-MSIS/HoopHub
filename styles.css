@@ -1141,15 +1141,6 @@ section.user-results-display p {
   padding-left: 5px;
 }
 
-/* Bottom Row Container */
-.bottom-row {
-  grid-column: 2 / 3; /* Second column */
-  grid-row: 2 / 3; /* Second row */
-  display: flex;
-  justify-content: space-between; /* Space between user info and button */
-  align-self: start;
-}
-
 .user-type-search {
   margin: 0;
   font-weight: normal;
@@ -1394,6 +1385,29 @@ label {
 }
 
 /*              /////////////   REVIEWS SECTION - COURT DETAILS    /////////////            */
+
+.player-popup-details {
+  margin: 0;
+  color: var(--text-light);
+  font-size: 1rem;
+}
+
+/* Username (Top-Right Column) */
+.player-popup-username {
+  grid-column: 2 / 3; /* Second column */
+  color: var(--text-light);
+  border-bottom: 2px solid var(--background-color);
+  margin: auto 15px;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+/* Bottom Row Container */
+.bottom-row {
+  padding-left: 5px;
+  grid-column: 2 / 3;
+  margin: auto 15px;
+}
 
 /* Style the form container */
 #reviewForm {

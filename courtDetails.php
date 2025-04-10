@@ -786,7 +786,7 @@ mysqli_close($con);
 
                 // Username
                 const username = document.createElement("div");
-                username.classList.add("username-search");
+                username.classList.add("player-popup-username");
                 username.textContent = player.userName || "Unknown User";
 
                 // Bottom Row Container
@@ -798,7 +798,7 @@ mysqli_close($con);
                 userInfo.classList.add("user-info-search");
 
                 const userType = document.createElement("h4");
-                userType.classList.add("user-type-search");
+                userType.classList.add("player-popup-details");
 
                 // Display full name and member since year
                 if (player.firstName && player.lastName) {
