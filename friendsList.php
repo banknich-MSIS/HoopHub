@@ -174,15 +174,22 @@ if ($isLoggedIn) {
             <p>You need to <a href="#" id="loginPrompt">log in</a> to view your friends and requests.</p>
         <?php else: ?>
             <div class="sidebar">
-                <h3>Pending Requests</h3>
-                <strong>Sent:</strong>
+                <h3>Sent Requests</h3>
                 <ul>
                     <?php foreach ($sentRequests as $req): ?>
-                        <li><?= htmlspecialchars($req['userName']) ?> - Pending</li>
+                        <li class="request-item">
+                            <?= htmlspecialchars($req['userName']) ?> - Pending
+                            <form action="friendAction.php" method="POST" style="display:inline;">
+                                <input type="hidden" name="friendID" value="<?= $req['userID'] ?>">
+                                <button type="submit" name="action" value="cancel" class="icon-button">
+                                    <img src="Images/Icons/temp-cancel-icon.svg" alt="Cancel Request" title="Cancel Request">
+                                </button>
+                            </form>
+                        </li>
                     <?php endforeach; ?>
                 </ul>
 
-                <strong>Incoming:</strong>
+                <strong>Incoming Requests</strong>
                 <ul>
                     <?php foreach ($incomingRequests as $req): ?>
                         <li>

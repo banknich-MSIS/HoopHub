@@ -51,6 +51,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 header("Location: friendsList.php?success=declined");
                 exit();
             }
+        } elseif ($action === 'cancel') {
+            // Delete the pending friend request
+            $delete = $con->prepare("DELETE FROM Friendship 
+                                    WHERE userID1 = ? AND userID2 = ? AND status = 'pending'");
+            $delete->bind_param("ii", $myID, $friendID);
+            if ($delete->execute()) {
+                header("Location: friendsList.php?success=canceled");
+                exit();
+            }
         }
     }
 }
