@@ -48,41 +48,12 @@ try {
     );
 
     if ($stmt->execute()) {
-        // Send email notification
-        $to = "nicholsonbanks@gmail.com";
-        $email_subject = "New $type Submission from HoopHub";
-        $email_message = "
-            <h2>New " . ucfirst($type) . " Submission</h2>
-            <p><strong>User ID:</strong> " . $_SESSION['user']['userID'] . "</p>
-            <p><strong>Type:</strong> " . ucfirst($type) . "</p>
-            <p><strong>Subject:</strong> " . htmlspecialchars($subject) . "</p>
-            <p><strong>Category:</strong> " . htmlspecialchars($category) . "</p>
-            <p><strong>Message:</strong></p>
-            <div style='padding:10px;background:#f5f5f5;border-radius:5px;'>
-                " . nl2br(htmlspecialchars($message)) . "
-            </div>
-            <p><small>Received at: " . date('Y-m-d H:i:s') . "</small></p>
-        ";
-
-        $headers = "From: HoopHub <noreply@hoophub.com>\r\n";
-        $headers .= "Reply-To: noreply@hoophub.com\r\n";
-        $headers .= "MIME-Version: 1.0\r\n";
-        $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
-
-        // Send email
-        $mail_sent = mail($to, $email_subject, $email_message, $headers);
-
-        if ($mail_sent) {
-            echo json_encode([
-                'success' => true
-            ]);
-        } else {
-            error_log("Failed to send email notification for $type submission");
-            echo json_encode([
-                'success' => true,
-                'message' => ucfirst($type) . ' submitted (email notification failed)'
-            ]);
-        }
+        // Success response without email
+        echo json_encode([
+            'success' => true,
+            'message' => ucfirst($type) . ' submitted successfully',
+            'submission_id' => $stmt->insert_id // Return ID for future reference
+        ]);
     } else {
         throw new Exception("Database execution failed");
     }
