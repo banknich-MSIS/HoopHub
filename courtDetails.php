@@ -35,6 +35,50 @@ if (!$court) {
     die("Court not found.");
 }
 
+// Fetch active players at this court
+$playersQuery = "
+    SELECT U.userID, U.userName, U.profilePicture, U.userTypeID, U.firstName, U.lastName, 
+           U.accountCreatedDate, T.specialty
+    FROM ActivePlayers AP
+    JOIN User U ON AP.userID = U.userID
+    LEFT JOIN Trainer T ON U.userID = T.userID
+    WHERE AP.courtID = ?
+    ORDER BY U.userName ASC
+";
+$stmt = $con->prepare($playersQuery);
+$stmt->bind_param("i", $courtID);
+$stmt->execute();
+$playersResult = $stmt->get_result();
+$players = [];
+while ($player = $playersResult->fetch_assoc()) {
+    $players[] = $player;
+}
+
+// Add friendship status if user is logged in
+if (isset($_SESSION['user']['userID'])) {
+    $loggedInUserID = $_SESSION['user']['userID'];
+    foreach ($players as &$player) {
+        $friendID = $player['userID'];
+
+        $friendshipQuery = "SELECT status, userID1 FROM Friendship 
+                           WHERE (userID1 = ? AND userID2 = ?) OR (userID1 = ? AND userID2 = ?)";
+        $stmt = $con->prepare($friendshipQuery);
+        $stmt->bind_param("iiii", $loggedInUserID, $friendID, $friendID, $loggedInUserID);
+        $stmt->execute();
+        $stmt->store_result();
+
+        if ($stmt->num_rows > 0) {
+            $stmt->bind_result($status, $requestSender);
+            $stmt->fetch();
+            $player['friendshipStatus'] = $status;
+            $player['requestSender'] = $requestSender;
+        } else {
+            $player['friendshipStatus'] = "none";
+            $player['requestSender'] = null;
+        }
+    }
+}
+
 // Fetch all reviews for this court
 $reviewQuery = "
     SELECT u.firstName, u.lastName, r.rating, r.description
@@ -224,6 +268,113 @@ mysqli_close($con);
             </div>
         </div>
 
+
+        <!-- View Players Popup -->
+        <div id="playerPopup-<?php echo $courtID; ?>" class="popup popup-view-players">
+            <h2 class="review-popup-h2">Players Currently at Court</h2>
+            <div class="popup-content popup-content-view-players">
+                <span class="close">&times;</span>
+                <div id="playerList-<?php echo $courtID; ?>" class="player-list">
+                    <?php if (!empty($players)): ?>
+                        <?php foreach ($players as $player): ?>
+                            <?php
+                            $friendshipStatus = $player['friendshipStatus'] ?? "none";
+                            $requestSender = $player['requestSender'] ?? null;
+                            $isLoggedInUser = isset($_SESSION["user"]["userID"]) && $_SESSION["user"]["userID"] == $player['userID'];
+
+                            // Determine button state
+                            $buttonText = "Add Friend";
+                            $disabled = false;
+                            $action = "send";
+                            $buttonClass = "btn-primary";
+
+                            if ($friendshipStatus == "pending") {
+                                if ($requestSender == ($_SESSION["user"]["userID"] ?? null)) {
+                                    $buttonText = "Request Sent (Cancel)";
+                                    $action = "cancel";
+                                    $buttonClass = "btn-secondary";
+                                } else {
+                                    $buttonText = "Accept Request";
+                                    $action = "accept";
+                                    $buttonClass = "btn-success";
+                                }
+                            } elseif ($friendshipStatus == "accepted") {
+                                $buttonText = "Friends";
+                                $disabled = true;
+                                $action = "";
+                                $buttonClass = "btn-disabled";
+                            }
+                            ?>
+                            <div class="user-card" data-username="<?php echo htmlspecialchars(strtolower($player['userName'] ?? '')); ?>">
+                                <!-- Left Section - Profile Picture -->
+                                <div class="user-card-left">
+                                    <a href="viewProfile.php?userID=<?php echo $player['userID']; ?>">
+                                        <img src="<?php echo !empty($player['profilePicture']) ? htmlspecialchars($player['profilePicture'] ?? '') : 'Images/Icons/blackpfp.svg'; ?>"
+                                            alt="Profile"
+                                            class="profile-pic-user-search">
+                                    </a>
+                                </div>
+
+                                <!-- Right Section - All Other Content -->
+                                <div class="user-card-right">
+                                    <a href="viewProfile.php?userID=<?php echo $player['userID']; ?>" class="user-card-link">
+                                        <div class="username-search-wrapper">
+                                            <div class="username-search"><?php echo htmlspecialchars($player['userName'] ?? ''); ?></div>
+                                        </div>
+
+                                        <div class="user-info-search">
+                                            <h4 class="user-type-search">
+                                                <?php
+                                                if ($player['userTypeID'] == 1) {
+                                                    echo htmlspecialchars(($player['firstName'] ?? '') . ' ' . ($player['lastName'] ?? ''));
+                                                    if (!empty($player['accountCreatedDate'])) {
+                                                        $accountCreatedYear = date("Y", strtotime($player['accountCreatedDate']));
+                                                        echo "<span class='member-since'>Member since " . $accountCreatedYear . "</span>";
+                                                    }
+                                                } elseif ($player['userTypeID'] == 2) {
+                                                    echo !empty($player["specialty"]) ? "<span class='specialty-search'>" . htmlspecialchars($player["specialty"] ?? '') . "</span>" : "<span class='specialty-search'>No Specialty Listed</span>";
+                                                }
+                                                ?>
+                                            </h4>
+                                        </div>
+                                    </a>
+                                </div>
+
+                                <!-- Friend Request Button -->
+                                <?php if (!$isLoggedInUser): ?>
+                                    <form class="user-search-request" method="POST" onsubmit="handleFriendRequest(event, <?php echo $player['userID']; ?>)">
+                                        <input type="hidden" name="friendID" value="<?php echo $player['userID']; ?>">
+                                        <input type="hidden" name="action" value="<?php echo $action; ?>">
+                                        <button type="submit" <?php echo ($disabled ? 'disabled' : ''); ?> class="<?php echo $buttonClass; ?>">
+                                            <?php echo $buttonText; ?>
+                                        </button>
+                                    </form>
+                                <?php endif; ?>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <p>No players currently at this court.</p>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Photo Popup -->
+        <div id="editPhotoPopup" class="popup">
+            <div class="popup-content">
+                <span class="close">&times;</span>
+                <h2 class="review-popup-h2">Edit Court Photo</h2>
+                <form id="editPhotoForm" method="POST" enctype="multipart/form-data" action="addCourtPhoto.php">
+                    <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
+                    <label for="courtPhoto">Upload New Photo:</label>
+                    <input type="file" id="courtPhoto" name="courtPhoto" accept="image/*" required>
+                    <span id="fileError" style="color: red;"></span>
+                    <button type="submit" class="upload-button-court-details">Upload</button>
+                    <button type="button" class="cancel-button-court-details" onclick="toggleEditPhotoForm()">Cancel</button>
+                </form>
+            </div>
+        </div>
+
         <!-- ///////////////////////////////////////////////////////////////////////////////////// -->
 
 
@@ -272,37 +423,12 @@ mysqli_close($con);
                     <!-- View Players Button -->
                     <button type="button" id="viewPlayers-<?php echo $courtID; ?>" class="check-btn view-players-btn" data-court-id="<?php echo $courtID; ?>">View Players</button>
                 </div>
-                <!-- View Players Popup -->
-                <div id="playerPopup-<?php echo $courtID; ?>" class="popup popup-view-players">
-                    <h2 class="review-popup-h2">Players Currently at Court</h2>
-                    <div class="popup-content popup-content-view-players">
-                        <span class="close">&times;</span>
-                        <div id="playerList-<?php echo $courtID; ?>" class="player-list">
-                            <!-- Player cards will be inserted here dynamically -->
-                        </div>
-                    </div>
-                </div>
 
                 <?php if (isset($_SESSION['user']['userID']) && $userTypeID === 3): ?>
                     <!-- Edit Photo Button and Popup Form -->
                     <div class="edit-photo-container">
                         <!-- Edit Photo Button -->
                         <button type="button" class="check-btn edit-photo-btn" onclick="toggleEditPhotoForm()">Edit Photo</button>
-                        <!-- Edit Photo Popup -->
-                        <div id="editPhotoPopup" class="popup">
-                            <div class="popup-content">
-                                <span class="close">&times;</span>
-                                <h2 class="review-popup-h2">Edit Court Photo</h2>
-                                <form id="editPhotoForm" method="POST" enctype="multipart/form-data" action="addCourtPhoto.php">
-                                    <input type="hidden" name="courtID" value="<?php echo $courtID; ?>">
-                                    <label for="courtPhoto">Upload New Photo:</label>
-                                    <input type="file" id="courtPhoto" name="courtPhoto" accept="image/*" required>
-                                    <span id="fileError" style="color: red;"></span>
-                                    <button type="submit" class="upload-button-court-details">Upload</button>
-                                    <button type="button" class="cancel-button-court-details" onclick="toggleEditPhotoForm()">Cancel</button>
-                                </form>
-                            </div>
-                        </div>
                     </div>
                 <?php endif; ?>
             </div>
@@ -617,11 +743,8 @@ mysqli_close($con);
             document.addEventListener("click", function(event) {
                 // Check if the clicked element is a view players button
                 if (event.target.classList.contains("view-players-btn")) {
-                    event.preventDefault(); // Prevent default behavior
-                    const courtID = event.target.getAttribute("data-court-id"); // Get courtID from data attribute
-
-                    // Fetch players and open the popup
-                    fetchPlayers(courtID);
+                    event.preventDefault();
+                    const courtID = event.target.getAttribute("data-court-id");
                     openPopup(document.getElementById(`playerPopup-${courtID}`));
                 }
             });
@@ -730,172 +853,6 @@ mysqli_close($con);
                     console.error('Error:', error);
                     alert("An error occurred. Please try again.");
                 });
-        }
-
-
-        function fetchPlayers(courtID) {
-            fetch(`getPlayers.php?courtID=${courtID}`)
-                .then((response) => {
-                    if (!response.ok) {
-                        throw new Error("Network response was not ok");
-                    }
-                    return response.json();
-                })
-                .then((data) => {
-                    if (data.success) {
-                        displayPlayers(data.players, courtID); // Display players in the popup
-                    } else {
-                        alert(data.message); // Show error message
-                    }
-                })
-                .catch((error) => {
-                    console.error("Error fetching players:", error);
-                    alert("An error occurred while fetching players.");
-                });
-        }
-
-        function displayPlayers(players, courtID) {
-            const playerList = document.getElementById(`playerList-${courtID}`);
-            playerList.innerHTML = ""; // Clear previous content
-
-            if (players.length === 0) {
-                playerList.innerHTML = "<p>No players currently at this court.</p>";
-                return;
-            }
-
-            // Add each player to the list
-            players.forEach((player) => {
-                // Create the user card container
-                const userCard = document.createElement("div");
-                userCard.className = "user-card";
-                userCard.setAttribute("data-username", player.userName.toLowerCase());
-
-                // Left Section - Profile Picture
-                const userCardLeft = document.createElement("div");
-                userCardLeft.className = "user-card-left";
-
-                const profileLink = document.createElement("a");
-                profileLink.href = `viewProfile.php?userID=${player.userID}`;
-
-                const profileImg = document.createElement("img");
-                profileImg.src = player.profilePicture || "Images/Icons/blackpfp.svg";
-                profileImg.alt = "Profile";
-                profileImg.className = "profile-pic-user-search";
-
-                profileLink.appendChild(profileImg);
-                userCardLeft.appendChild(profileLink);
-                userCard.appendChild(userCardLeft);
-
-                // Right Section - User Info
-                const userCardRight = document.createElement("div");
-                userCardRight.className = "user-card-right";
-
-                const userLink = document.createElement("a");
-                userLink.href = `viewProfile.php?userID=${player.userID}`;
-                userLink.className = "user-card-link";
-
-                // Username
-                const usernameWrapper = document.createElement("div");
-                usernameWrapper.className = "username-search-wrapper";
-
-                const username = document.createElement("div");
-                username.className = "username-search";
-                username.textContent = player.userName;
-
-                usernameWrapper.appendChild(username);
-                userLink.appendChild(usernameWrapper);
-
-                // User Info
-                const userInfo = document.createElement("div");
-                userInfo.className = "user-info-search";
-
-                const userType = document.createElement("h4");
-                userType.className = "user-type-search";
-
-                if (player.userTypeID == 1) { // Player
-                    const fullName = `${player.firstName || ''} ${player.lastName || ''}`.trim();
-                    userType.textContent = fullName;
-
-                    if (player.accountCreatedDate) {
-                        const year = new Date(player.accountCreatedDate).getFullYear();
-                        const memberSince = document.createElement("span");
-                        memberSince.className = "member-since";
-                        memberSince.textContent = `Member since ${year}`;
-                        userType.appendChild(document.createElement("br"));
-                        userType.appendChild(memberSince);
-                    }
-                } else if (player.userTypeID == 2) { // Trainer
-                    const specialty = document.createElement("span");
-                    specialty.className = "specialty-search";
-                    specialty.textContent = player.specialty || "No Specialty Listed";
-                    userType.appendChild(specialty);
-                }
-
-                userInfo.appendChild(userType);
-                userLink.appendChild(userInfo);
-                userCardRight.appendChild(userLink);
-                userCard.appendChild(userCardRight);
-
-                // Friend Request Button (if not current user)
-                if (player.userID != <?php echo $_SESSION['user']['userID'] ?? 0; ?>) {
-                    const friendshipStatus = player.friendshipStatus || "none";
-                    const requestSender = player.requestSender || null;
-
-                    let buttonText, action, buttonClass, disabled;
-
-                    if (friendshipStatus == "pending") {
-                        if (requestSender == (<?php echo $_SESSION['user']['userID'] ?? 0; ?>)) {
-                            buttonText = "Request Sent (Cancel)";
-                            action = "cancel";
-                            buttonClass = "btn-secondary";
-                            disabled = false;
-                        } else {
-                            buttonText = "Accept Request";
-                            action = "accept";
-                            buttonClass = "btn-success";
-                            disabled = false;
-                        }
-                    } else if (friendshipStatus == "accepted") {
-                        buttonText = "Friends";
-                        action = "";
-                        buttonClass = "btn-disabled";
-                        disabled = true;
-                    } else {
-                        buttonText = "Add Friend";
-                        action = "send";
-                        buttonClass = "btn-primary";
-                        disabled = false;
-                    }
-
-                    const friendForm = document.createElement("form");
-                    friendForm.className = "user-search-request";
-                    friendForm.method = "POST";
-                    friendForm.onsubmit = `handleFriendRequest(event, ${player.userID}); return false;`;
-
-                    const friendIDInput = document.createElement("input");
-                    friendIDInput.type = "hidden";
-                    friendIDInput.name = "friendID";
-                    friendIDInput.value = player.userID;
-
-                    const actionInput = document.createElement("input");
-                    actionInput.type = "hidden";
-                    actionInput.name = "action";
-                    actionInput.value = action;
-
-                    const submitButton = document.createElement("button");
-                    submitButton.type = "submit";
-                    submitButton.className = buttonClass;
-                    submitButton.disabled = disabled;
-                    submitButton.textContent = buttonText;
-
-                    friendForm.appendChild(friendIDInput);
-                    friendForm.appendChild(actionInput);
-                    friendForm.appendChild(submitButton);
-                    userCard.appendChild(friendForm);
-                }
-
-                playerList.appendChild(userCard);
-            });
         }
 
         // Function to fetch reviews for a specific courtID
