@@ -37,6 +37,7 @@ if ($userTypeID == 2 && !empty($_POST['specialty'])) {
 }
 
 // Name search: Match any name containing the search query (loose search)
+// Only add name search condition if searchQuery is not empty
 if (!empty($searchQuery)) {
     $whereClauses[] = "U.userName LIKE ?";
     $paramTypes .= "s";

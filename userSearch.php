@@ -390,10 +390,14 @@ mysqli_close($con);
             searchInput.addEventListener("input", function() {
                 const query = searchInput.value.trim();
                 currentPage = 1; // Reset to the first page when typing
-                if (query.length >= 2) { // Only search if the query has 2 or more characters
+                allUsersLoaded = false;
+
+                // If query is empty or has 2+ characters, fetch results
+                if (query.length === 0 || query.length >= 2) {
                     fetchLiveResults(query, currentPage);
                 } else {
-                    liveSearchResults.innerHTML = "<p>No users found.</p>"; // Clear results if the query is too short
+                    // For queries with 1 character, you might want to show a message
+                    liveSearchResults.innerHTML = "<p>Please enter at least 2 characters to search.</p>";
                     loadMoreButton.style.display = "none";
                 }
             });
