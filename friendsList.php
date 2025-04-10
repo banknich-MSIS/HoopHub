@@ -17,22 +17,35 @@ $sentRequests = [];
 $incomingRequests = [];
 if ($isLoggedIn) {
     $query = "
-        SELECT 
-            u.userID,
-            u.userName,
-            u.profilePicture,
-            f.status,
-            f.userID1,
-            f.userID2,
-            ap.courtID,
-            ap.checkInTime,
-            c.name AS courtName
-        FROM Friendship f
-        JOIN User u ON (u.userID = IF(f.userID1 = $myID, f.userID2, f.userID1))
-        LEFT JOIN ActivePlayers ap ON ap.userID = u.userID
-        LEFT JOIN Court c ON ap.courtID = c.courtID
-        WHERE f.userID1 = $myID OR f.userID2 = $myID
-    ";
+    SELECT 
+        u.userID,
+        u.userName,
+        u.profilePicture,
+        f.status,
+        f.userID1,
+        f.userID2,
+        ap.courtID AS activeCourtID,
+        ap.checkInTime AS activeCheckInTime,
+        c.name AS activeCourtName,
+        lp.courtID AS lastCourtID,
+        lp.checkOutTime AS lastPlayedTime,
+        lc.name AS lastCourtName
+    FROM Friendship f
+    JOIN User u ON (u.userID = IF(f.userID1 = $myID, f.userID2, f.userID1))
+    LEFT JOIN ActivePlayers ap ON ap.userID = u.userID
+    LEFT JOIN Court c ON ap.courtID = c.courtID
+    LEFT JOIN (
+        SELECT userID, courtID, checkOutTime
+        FROM lastPlayed
+        WHERE (userID, checkOutTime) IN (
+            SELECT userID, MAX(checkOutTime)
+            FROM lastPlayed
+            GROUP BY userID
+        )
+    ) lp ON lp.userID = u.userID
+    LEFT JOIN Court lc ON lp.courtID = lc.courtID
+    WHERE f.userID1 = $myID OR f.userID2 = $myID
+";
 
     $result = mysqli_query($con, $query);
 
@@ -52,6 +65,35 @@ if ($isLoggedIn) {
                 }
                 break;
         }
+    }
+}
+
+function formatLastPlayedTime($timestamp)
+{
+    if (!$timestamp) return "Never played";
+
+    // Get current time and the input timestamp
+    $now = time();
+    $then = strtotime($timestamp);
+
+    // Calculate the difference in seconds
+    $diff = $now - $then;
+
+    // Define time units
+    $days = floor($diff / (60 * 60 * 24));
+    $hours = floor(($diff % (60 * 60 * 24)) / (60 * 60));
+    $minutes = floor(($diff % (60 * 60)) / 60);
+
+    if ($days > 1) {
+        return "$days days ago";
+    } elseif ($days == 1) {
+        return "1 day ago";
+    } elseif ($hours > 0) {
+        return "$hours hour" . ($hours > 1 ? "s" : "") . " ago";
+    } elseif ($minutes > 0) {
+        return "$minutes minute" . ($minutes > 1 ? "s" : "") . " ago";
+    } else {
+        return "Just now";
     }
 }
 ?>
@@ -215,20 +257,21 @@ if ($isLoggedIn) {
                         <div class="card">
                             <img src="<?= htmlspecialchars($friend['profilePicture']) ?>" width="80"><br>
                             <strong><?= htmlspecialchars($friend['userName']) ?></strong><br>
-                            <?php if ($friend['courtID']): ?>
-                                Playing at <a href="courtDetails.php?courtID=<?= $friend['courtID'] ?>">
-                                    <?= htmlspecialchars($friend['courtName']) ?>
-                                </a>
+                            <?php if ($friend['activeCourtID']): ?>
+                                <span class="playing-status">Playing at
+                                    <a href="courtDetails.php?courtID=<?= $friend['activeCourtID'] ?>">
+                                        <?= htmlspecialchars($friend['activeCourtName']) ?>
+                                    </a>
+                                </span>
+                            <?php elseif ($friend['lastCourtID']): ?>
+                                <span class="last-played">Last played at
+                                    <a href="courtDetails.php?courtID=<?= $friend['lastCourtID'] ?>">
+                                        <?= htmlspecialchars($friend['lastCourtName']) ?>
+                                    </a>
+                                    <?= formatLastPlayedTime($friend['lastPlayedTime']) ?>
+                                </span>
                             <?php else: ?>
-                                <?php
-                                $lastSeen = strtotime($friend['checkInTime']);
-                                if ($lastSeen) {
-                                    $hoursAgo = floor((time() - $lastSeen) / 3600);
-                                    echo "Last seen playing at court {$friend['courtName']} {$hoursAgo} hour(s) ago";
-                                } else {
-                                    echo "Offline";
-                                }
-                                ?>
+                                <span class="last-played">Never played</span>
                             <?php endif; ?>
                             <br><br>
                             <a href="viewProfile.php?userID=<?= $friend['userID'] ?>"><button>Message</button></a>
@@ -411,6 +454,8 @@ if ($isLoggedIn) {
                 }
                 closePopup(removeFriendPopup);
             });
+
+
 
             // ========== NAVIGATION MENU ==========
             function setOverlayTop() {
