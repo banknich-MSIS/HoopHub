@@ -267,7 +267,7 @@ if (!$con) {
                         <label for="supportMessage">Message*</label>
                         <textarea id="supportMessage" name="message" required></textarea>
                     </div>
-                    <button type="submit">Submit Ticket</button>
+                    <button type="submit" class="submitSupportButton">Submit Ticket</button>
                 </form>
             </div>
         </div>

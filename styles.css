@@ -4149,3 +4149,45 @@ button.icon-button {
 .game-logs th {
   background-color: #ffb481;
 }
+
+/*///////////////////// Support Page //////////////////////////////////////// */
+
+div#feedbackPopup {
+  color: var(--text-primary);
+}
+
+select#feedbackCategory {
+  background: none;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 5px;
+}
+
+textarea#feedbackMessage {
+  width: 90%;
+  height: 150px;
+  overflow-y: auto;
+  background: none;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 6px;
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+.submitSupportButton {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 10px 20px;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.875rem; /* Changed from 14px to rem for responsiveness */
+  text-align: center;
+  width: 150px;
+  transition: background-color 0.3s;
+}
+
+.submitSupportButton:hover {
+  background-color: var(--background-color);
+}
