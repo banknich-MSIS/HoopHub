@@ -1120,7 +1120,7 @@ section.user-results-display p {
 }
 
 .profile-pic-user-search {
-  width: 100%;
+  width: 60px;
   height: auto;
   border-radius: 50%;
   aspect-ratio: 1/1;
