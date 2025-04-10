@@ -45,7 +45,8 @@ if (!empty($searchQuery)) {
 }
 
 // Final SQL Query with pagination and alphabetical order
-$sql = "SELECT U.userID, U.userName, U.profilePicture, U.userTypeID, U.firstName, U.lastName, U.accountCreatedDate, T.specialty
+$sql = "SELECT U.userID, U.userName, U.profilePicture, U.userTypeID, U.firstName, U.lastName, 
+               U.accountCreatedDate, T.specialty, T.experienceYears
         FROM User U
         $joinTrainer
         WHERE " . implode(" AND ", $whereClauses) . "
@@ -156,13 +157,30 @@ if (!empty($results)): ?>
                         <h4 class="user-type-search">
                             <?php
                             if ($user['userTypeID'] == 1) {
+                                // Player display
                                 echo htmlspecialchars(($user['firstName'] ?? '') . ' ' . ($user['lastName'] ?? ''));
                                 if (!empty($user['accountCreatedDate'])) {
                                     $accountCreatedYear = date("Y", strtotime($user['accountCreatedDate']));
                                     echo "<span class='member-since'>Member since " . $accountCreatedYear . "</span>";
                                 }
                             } elseif ($user['userTypeID'] == 2) {
-                                echo !empty($user["specialty"]) ? "<span class='specialty-search'>" . htmlspecialchars($user["specialty"] ?? '') . "</span>" : "<span class='specialty-search'>No Specialty Listed</span>";
+                                // Trainer display - specialty and years experience
+                                $trainerInfo = [];
+
+                                if (!empty($user["specialty"])) {
+                                    $trainerInfo[] = htmlspecialchars($user["specialty"]);
+                                }
+
+                                if (!empty($user["experienceYears"])) {
+                                    $years = $user["experienceYears"];
+                                    $trainerInfo[] = $years . " year" . ($years != 1 ? "s" : "") . " experience";
+                                }
+
+                                if (empty($trainerInfo)) {
+                                    $trainerInfo[] = "No specialty listed";
+                                }
+
+                                echo "<span class='specialty-search'>" . implode(" | ", $trainerInfo) . "</span>";
                             }
                             ?>
                         </h4>

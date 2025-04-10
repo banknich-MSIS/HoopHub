@@ -46,10 +46,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $params[] = &$searchPattern;
 
     // Final SQL Query
-    $sql = "SELECT U.userID, U.userName, U.profilePicture, U.userTypeID, T.specialty
-            FROM User U
-            $joinTrainer
-            WHERE " . implode(" AND ", $whereClauses);
+    $sql = "SELECT U.userID, U.userName, U.profilePicture, U.userTypeID, U.firstName, U.lastName, 
+        U.accountCreatedDate, T.specialty, T.experienceYears
+        FROM User U
+        $joinTrainer
+        WHERE " . implode(" AND ", $whereClauses);
 
     // Prepare & Execute Query
     if ($stmt = mysqli_prepare($con, $sql)) {
@@ -217,8 +218,7 @@ mysqli_close($con);
                     </div>
                     <div class="search-and-role">
                         <div class="search-container">
-                            <input type="text" name="searchQuery" autocomplete="off" id="searchInput" placeholder="Search For Other Users" value="">
-                            <button type="submit">
+                            <input type="text" name="searchQuery" autocomplete="off" id="searchInput" placeholder="Search For Other Users" value="<?php echo htmlspecialchars($searchQuery); ?>"><button type="submit">
                                 <img src="Images/Icons/searchIcon.svg" alt="searchIcon" style="width: 40px; height: 40px">
                             </button>
                         </div>
