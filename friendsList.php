@@ -235,7 +235,7 @@ if ($isLoggedIn) {
                             <?php endif; ?>
                             <br><br>
                             <a href="viewProfile.php?userID=<?= $friend['userID'] ?>"><button>Message</button></a>
-                            <form action="friendAction.php" method="POST" style="display:inline;" onsubmit="return confirmRemoveFriend(this);">
+                            <form action="friendAction.php" method="POST" style="display:inline;">
                                 <input type="hidden" name="friendID" value="<?= $friend['userID'] ?>">
                                 <input type="hidden" name="action" value="remove">
                                 <button type="submit">Remove</button>
@@ -422,14 +422,35 @@ if ($isLoggedIn) {
                 }
             });
 
-            // ========== FORM HANDLING ==========
-            function handleFormSubmission(formId, url, successCallback) {
-                const form = document.getElementById(formId);
-                if (!form) return;
+            document.querySelectorAll('form[action="friendAction.php"]').forEach(form => {
+                const action = form.querySelector('button[name="action"]')?.value;
 
-                form.addEventListener("submit", function(event) {
+                if (action === 'accept') {
+                    handleFormSubmission(form, 'friendAction.php', null, {
+                        showSuccessAlert: true
+                    });
+                } else if (action === 'remove') {
+                    handleFormSubmission(form, 'friendAction.php', null, {
+                        requireConfirmation: true,
+                        confirmationMessage: 'Are you sure you want to remove this friend?',
+                        showSuccessAlert: true
+                    });
+                }
+            });
+
+            // ========== FORM HANDLING ==========
+            function handleFormSubmission(formElement, url, successCallback, options = {}) {
+                formElement.addEventListener("submit", function(event) {
                     event.preventDefault();
-                    const formData = new FormData(form);
+
+                    // Check for confirmation requirement
+                    if (options.requireConfirmation) {
+                        if (!confirm(options.confirmationMessage || 'Are you sure?')) {
+                            return; // Abort if not confirmed
+                        }
+                    }
+
+                    const formData = new FormData(formElement);
 
                     fetch(url, {
                             method: "POST",
@@ -437,19 +458,20 @@ if ($isLoggedIn) {
                         })
                         .then(response => {
                             if (!response.ok) throw new Error("Network response was not ok");
-                            return response.text();
+                            return response.json(); // Changed from text() to json()
                         })
                         .then(data => {
-                            try {
-                                const jsonData = JSON.parse(data);
-                                if (jsonData.success) {
-                                    if (successCallback) successCallback();
-                                } else {
-                                    alert(jsonData.message || "Action failed");
+                            if (data.success) {
+                                if (options.showSuccessAlert) {
+                                    alert(data.message || "Action completed successfully");
                                 }
-                            } catch (error) {
-                                console.error("Error parsing JSON:", error);
-                                alert("An unexpected error occurred");
+                                if (successCallback) {
+                                    successCallback(data);
+                                } else {
+                                    location.reload(); // Default callback is page refresh
+                                }
+                            } else {
+                                alert(data.message || "Action failed");
                             }
                         })
                         .catch(error => {
