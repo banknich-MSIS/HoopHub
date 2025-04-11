@@ -1478,23 +1478,13 @@ unset($court); // Break the reference
                     })
                     .then(data => {
                         if (!data?.success) {
-                            console.error("Backend error:", data?.message);
                             throw new Error(data?.message || "Invalid event data");
                         }
-
-                        // Debug log to verify we're getting correct data
-                        console.log('Event details loaded:', {
-                            id: data.event.eventID,
-                            name: data.event.eventName,
-                            lat: data.event.latitude,
-                            lng: data.event.longitude,
-                            court: data.event.courtName
-                        });
 
                         // Open popup with the event data
                         openEventDetailsPopup(data.event);
 
-                        // Preserve existing RSVP button functionality
+                        // Setup RSVP button functionality
                         const rsvpButton = document.getElementById("eventDetailsRsvpButton");
                         if (rsvpButton) {
                             const userID = <?php echo $userID ?: 'null'; ?>;
@@ -1512,7 +1502,6 @@ unset($court); // Break the reference
                     })
                     .catch(error => {
                         console.error("Error loading event details:", error);
-                        // Only show alert if popup didn't open successfully
                         if (!document.getElementById("eventDetailsPopup").style.display === "block") {
                             alert("Error loading event details: " + error.message);
                         }
@@ -1726,6 +1715,7 @@ unset($court); // Break the reference
             // ========== CALENDAR INITIALIZATION ==========
             const calendarEvents = <?php echo $userID ? json_encode($calendarEvents) : '[]'; ?>;
             const formattedEvents = calendarEvents.map((event) => ({
+                id: event.eventID, // Add this line to include the event ID
                 title: event.eventName,
                 start: event.eventDate + "T" + event.eventTime,
                 extendedProps: {
@@ -1755,9 +1745,9 @@ unset($court); // Break the reference
                     },
 
                     eventClick: (info) => {
-                        // Open the event details popup
-                        const eventID = info.event.id; // Assuming eventID is passed to FullCalendar
-                        openEventDetailsPopup(eventID);
+                        const eventID = info.event.id; // This will now work since we added the id property
+                        fetchEventDetails(eventID); // Call your existing function to show details
+                        info.jsEvent.preventDefault(); // Prevent default behavior
                     },
 
                     eventMouseEnter: (info) => {
