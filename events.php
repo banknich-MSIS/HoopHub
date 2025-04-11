@@ -1716,17 +1716,18 @@ unset($court); // Break the reference
             const calendarEvents = <?php echo $userID ? json_encode($calendarEvents) : '[]'; ?>;
             const formattedEvents = calendarEvents.map((event) => ({
                 id: event.eventID,
-                title: event.eventName,
+                title: event.eventName, // Only the event name will be displayed
                 start: event.eventDate + "T" + event.eventTime,
+                display: 'auto', // This ensures only the title shows
                 extendedProps: {
                     description: event.courtName + " - " + event.fullAddress,
                     eventType: event.eventType,
                     isPublic: event.isPublic,
                 },
                 className: "fc-event-" + event.eventType.toLowerCase(),
-                backgroundColor: event.isPublic == 1 ? '#1E90FF' : '#FFD700', // Blue for public, gold for private
-                borderColor: event.isPublic == 1 ? '#1E90FF' : '#FFD700', // Match border to background
-                textColor: '#ffffff' // White text for better contrast
+                backgroundColor: event.isPublic == 1 ? '#1E90FF' : '#FFD700',
+                borderColor: event.isPublic == 1 ? '#1E90FF' : '#FFD700',
+                textColor: '#ffffff'
             }));
 
             const calendarEl = document.getElementById("calendar-events");
@@ -1739,13 +1740,38 @@ unset($court); // Break the reference
                         right: "dayGridMonth,timeGridWeek",
                     },
                     events: formattedEvents,
-                    eventDisplay: 'block', // Makes the color more visible
-                    eventColor: '#1E90FF', // Default color (overridden by individual events)
+                    eventDisplay: 'block',
+                    eventTimeFormat: { // This removes time display in all views
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        meridiem: false,
+                        hour12: false
+                    },
+                    eventContent: { // This customizes what's shown in the calendar cells
+                        html: false, // Don't use HTML
+                        text: function(arg) {
+                            return arg.event.title; // Only show the title
+                        }
+                    },
 
                     views: {
                         timeGridWeek: {
                             allDaySlot: false,
+                            slotLabelFormat: { // Format for week view time slots
+                                hour: '2-digit',
+                                minute: '2-digit',
+                                meridiem: false,
+                                hour12: false
+                            }
                         },
+                        dayGridMonth: {
+                            eventContent: { // Specifically for month view
+                                html: false,
+                                text: function(arg) {
+                                    return arg.event.title;
+                                }
+                            }
+                        }
                     },
 
                     eventClick: (info) => {
