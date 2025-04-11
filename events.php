@@ -1714,21 +1714,29 @@ unset($court); // Break the reference
 
             // ========== CALENDAR INITIALIZATION ==========
             const calendarEvents = <?php echo $userID ? json_encode($calendarEvents) : '[]'; ?>;
-            const formattedEvents = calendarEvents.map((event) => ({
-                id: event.eventID,
-                title: event.eventName, // Only the event name will be displayed
-                start: event.eventDate + "T" + event.eventTime,
-                display: 'auto', // This ensures only the title shows
-                extendedProps: {
-                    description: event.courtName + " - " + event.fullAddress,
-                    eventType: event.eventType,
-                    isPublic: event.isPublic,
-                },
-                className: "fc-event-" + event.eventType.toLowerCase(),
-                backgroundColor: event.isPublic == 1 ? '#1E90FF' : '#FFD700',
-                borderColor: event.isPublic == 1 ? '#1E90FF' : '#FFD700',
-                textColor: '#ffffff'
-            }));
+            const formattedEvents = calendarEvents.map((event) => {
+                // Define colors for each event type
+                const typeColors = {
+                    'Game': '#8A4F7D', // Muted Purple
+                    'Practice': '#5B9279', // Sage Green
+                    'Tournament': '#D45D27' // Vibrant Orange
+                };
+
+                return {
+                    id: event.eventID,
+                    title: event.eventName,
+                    start: event.eventDate + "T" + event.eventTime,
+                    extendedProps: {
+                        description: event.courtName + " - " + event.fullAddress,
+                        eventType: event.eventType,
+                        isPublic: event.isPublic,
+                    },
+                    className: "fc-event-" + event.eventType.toLowerCase(),
+                    backgroundColor: typeColors[event.eventType] || '#551144', // Fallback to primary color
+                    borderColor: typeColors[event.eventType] || '#551144', // Same as background
+                    textColor: '#ffffff' // White text for better contrast
+                };
+            });
 
             const calendarEl = document.getElementById("calendar-events");
             if (calendarEl) {
@@ -1741,35 +1749,21 @@ unset($court); // Break the reference
                     },
                     events: formattedEvents,
                     eventDisplay: 'block',
-                    eventTimeFormat: { // This removes time display in all views
-                        hour: '2-digit',
-                        minute: '2-digit',
-                        meridiem: false,
-                        hour12: false
-                    },
-                    eventContent: { // This customizes what's shown in the calendar cells
-                        html: false, // Don't use HTML
-                        text: function(arg) {
-                            return arg.event.title; // Only show the title
-                        }
+
+                    // Simplified event display configuration
+                    eventContent: function(arg) {
+                        return {
+                            html: `<div class="fc-event-title">${arg.event.title}</div>`
+                        };
                     },
 
                     views: {
                         timeGridWeek: {
                             allDaySlot: false,
-                            slotLabelFormat: { // Format for week view time slots
-                                hour: '2-digit',
-                                minute: '2-digit',
-                                meridiem: false,
-                                hour12: false
-                            }
-                        },
-                        dayGridMonth: {
-                            eventContent: { // Specifically for month view
-                                html: false,
-                                text: function(arg) {
-                                    return arg.event.title;
-                                }
+                            eventContent: function(arg) {
+                                return {
+                                    html: `<div class="fc-event-title">${arg.event.title}</div>`
+                                };
                             }
                         }
                     },
