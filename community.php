@@ -483,9 +483,9 @@ $userID = $_SESSION['userID'] ?? null;
                 ?>
 
                     <a href="courtDetails.php?courtID=<?php echo $courtID; ?>" class="court-card-link">
-                        <div class="court-card">
+                        <div class="community-court-card">
                             <img src="<?php echo $courtImage; ?>" alt="Court Image" class="court-card-image">
-                            <div class="court-banner">
+                            <div class="community-court-banner">
                                 <h2><?php echo htmlspecialchars($court['name']); ?></h2>
                                 <p><?php echo $fullAddress; ?></p>
                                 <p><strong>Players:</strong> <?php echo $court['playerCount']; ?></p>
