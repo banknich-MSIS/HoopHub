@@ -1715,7 +1715,7 @@ unset($court); // Break the reference
             // ========== CALENDAR INITIALIZATION ==========
             const calendarEvents = <?php echo $userID ? json_encode($calendarEvents) : '[]'; ?>;
             const formattedEvents = calendarEvents.map((event) => ({
-                id: event.eventID, // Add this line to include the event ID
+                id: event.eventID,
                 title: event.eventName,
                 start: event.eventDate + "T" + event.eventTime,
                 extendedProps: {
@@ -1724,7 +1724,9 @@ unset($court); // Break the reference
                     isPublic: event.isPublic,
                 },
                 className: "fc-event-" + event.eventType.toLowerCase(),
-                backgroundColor: event.isPublic ? '#1E90FF' : '#FFD700',
+                backgroundColor: event.isPublic == 1 ? '#1E90FF' : '#FFD700', // Blue for public, gold for private
+                borderColor: event.isPublic == 1 ? '#1E90FF' : '#FFD700', // Match border to background
+                textColor: '#ffffff' // White text for better contrast
             }));
 
             const calendarEl = document.getElementById("calendar-events");
@@ -1737,6 +1739,8 @@ unset($court); // Break the reference
                         right: "dayGridMonth,timeGridWeek",
                     },
                     events: formattedEvents,
+                    eventDisplay: 'block', // Makes the color more visible
+                    eventColor: '#1E90FF', // Default color (overridden by individual events)
 
                     views: {
                         timeGridWeek: {
@@ -1745,9 +1749,9 @@ unset($court); // Break the reference
                     },
 
                     eventClick: (info) => {
-                        const eventID = info.event.id; // This will now work since we added the id property
-                        fetchEventDetails(eventID); // Call your existing function to show details
-                        info.jsEvent.preventDefault(); // Prevent default behavior
+                        const eventID = info.event.id;
+                        fetchEventDetails(eventID);
+                        info.jsEvent.preventDefault();
                     },
 
                     eventMouseEnter: (info) => {
