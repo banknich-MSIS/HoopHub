@@ -894,7 +894,7 @@ div#playerList-18 {
 
 .grid-container-court-search {
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: 2fr 0.9fr;
   gap: 20px;
   padding-bottom: 20px;
 }
@@ -3084,7 +3084,8 @@ button.trainer-rsvp-button:hover {
     background-color 0.3s ease-in-out; /* Smooth transitions */
   border-radius: 8px;
   height: 400px;
-  min-width: 370px;
+  margin: 0 auto;
+  max-width: 400px;
   overflow: hidden; /* Ensure content stays within the card */
   background-color: var(--background-color);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
@@ -3137,7 +3138,7 @@ button.trainer-rsvp-button:hover {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  max-width: 370px;
+  max-width: 380px;
   border-bottom: 1.5px solid var(--accent-color);
   text-align: left;
   color: var(--text-light);
