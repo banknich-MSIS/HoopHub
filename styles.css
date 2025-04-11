@@ -3144,7 +3144,7 @@ button.trainer-rsvp-button:hover {
   border-radius: 8px;
   height: 400px;
   margin: 0 auto;
-  max-width: 400px;
+  max-width: 600px;
   overflow: hidden; /* Ensure content stays within the card */
   background-color: var(--background-color);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
@@ -3197,7 +3197,7 @@ button.trainer-rsvp-button:hover {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  max-width: 380px;
+  max-width: 550px;
   border-bottom: 1.5px solid var(--accent-color);
   text-align: left;
   color: var(--text-light);
