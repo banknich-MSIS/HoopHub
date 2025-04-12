@@ -1318,14 +1318,20 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
     </script>
 
     <script>
-    // Make toggleFilterDropdown globally accessible
     window.toggleFilterDropdown = function () {
+        console.log("🔁 Button was clicked!");
+
         const filterBar = document.getElementById("filterBar");
-        if (!filterBar) return;
+        if (!filterBar) {
+        console.log("❌ No element with id='filterBar' found.");
+        return;
+        }
+
+        // Toggle the class
         filterBar.classList.toggle("show");
+        console.log("✅ Toggled 'show' class:", filterBar.classList);
     };
     </script>
-
 </body>
 
 </html>
