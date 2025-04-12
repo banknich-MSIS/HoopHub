@@ -1037,25 +1037,23 @@ input#searchInput::placeholder {
 
 /* MOBILE COURT SEARCH*/
 @media (max-width: 768px) {
-    body {
-      background-color: red !important;
-    }
-  /* Change layout to vertical stacking */
+  /* Layout becomes vertical, no spacing between map + courts */
   .grid-container-court-search {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 0;
   }
 
-  /* Map full width + shorter for mobile */
+  /* Map: full width, shorter height, square corners */
   #map {
     width: 100%;
-    height: 300px;
+    height: 240px;
     margin: 0 auto;
     position: relative;
+    border-radius: 0;
   }
 
-  /* Resize the Add Court button for mobile */
+  /* Add Court button resized */
   .add-court-btn {
     bottom: 10px;
     left: 10px;
@@ -1063,26 +1061,30 @@ input#searchInput::placeholder {
     font-size: 14px;
   }
 
-  /* Featured courts section becomes horizontal scroll */
+  /* Featured courts container: taller, square corners */
   .court-search-right {
     overflow-x: scroll;
     overflow-y: hidden;
-    background: var(--accent-color2);
     padding: 10px 0;
+    border-radius: 0;
+    height: 310px;
   }
 
+  /* Scrollable court cards row */
   .court-window-display {
     display: flex;
     flex-direction: row;
-    gap: 1rem;
+    gap: 0.75rem;
     overflow-x: auto;
+    overflow-y: hidden;
     padding: 0 1rem;
     width: 100%;
-    height: 270px;
+    height: 100%;
   }
 
+  /* Individual cards */
   .court-card-link {
-    flex: 0 0 80%; /* 80% width card */
+    flex: 0 0 80%;
     max-width: 80%;
   }
 
@@ -1093,6 +1095,11 @@ input#searchInput::placeholder {
 
   .court-card img {
     height: 60%;
+    object-fit: cover;
+  }
+
+  .court-banner {
+    padding: 2%;
   }
 
   .court-banner h2 {
@@ -1102,8 +1109,15 @@ input#searchInput::placeholder {
   .court-banner p {
     font-size: 0.85rem;
   }
-}
 
+  /* Load More button: smaller + tighter, keep original styling */
+  .load-more {
+    padding: 6px 12px;
+    font-size: 14px;
+    margin-top: 8px;
+    border-radius: 4px;
+  }
+}
 /*////////////////////////////////// COURT DETAILS PAGE /////////////////////////////////////////*/
 
 .court-details-container {
