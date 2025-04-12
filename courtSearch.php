@@ -352,27 +352,39 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
 
         <!-- Filter Bar (Full Width, Above the Grid) -->
-        <section class="filter-bar">
+        <!-- MOBILE + DESKTOP FRIENDLY FILTER WRAPPER -->
+        <div class="mobile-filter-wrapper">
+        <!-- Mobile toggle button (hidden on desktop) -->
+        <button class="toggle-filter-btn" type="button" onclick="toggleFilterDropdown()">Search / Filter</button>
+
+        <!-- Filter bar (visible always on desktop, toggled on mobile) -->
+        <div class="filter-bar" id="filterBar">
             <form id="court-filter-form" method="GET" action="">
-                <label for="court-search-container">Search Courts:</label>
-                <div class="court-search-container">
-                    <input type="text" autocomplete="off" id="searchInput" name="searchInput" placeholder="Court name ..." value="<?php echo isset($_GET['searchInput']) ? htmlspecialchars($_GET['searchInput']) : ''; ?>">
-                </div>
-                <label for="court-type">Filter by Court Type:</label>
-                <select id="court-type" name="court-type">
-                    <option value="">All</option>
-                    <option value="indoor" <?php echo (isset($_GET['court-type']) && $_GET['court-type'] == 'indoor') ? 'selected' : ''; ?>>Indoor</option>
-                    <option value="outdoor" <?php echo (isset($_GET['court-type']) && $_GET['court-type'] == 'outdoor') ? 'selected' : ''; ?>>Outdoor</option>
-                </select>
-                <input type="text" id="location-search" name="location-search" placeholder="Enter Zip Code..." value="<?php echo isset($_GET['location-search']) ? htmlspecialchars($_GET['location-search']) : ''; ?>" />
-                <select id="radius" name="radius">
-                    <option value="5" <?php echo (isset($_GET['radius']) && $_GET['radius'] == '5') ? 'selected' : ''; ?>>5 miles</option>
-                    <option value="10" <?php echo (isset($_GET['radius']) && $_GET['radius'] == '10') ? 'selected' : ''; ?>>10 miles</option>
-                    <option value="25" <?php echo (isset($_GET['radius']) && $_GET['radius'] == '25') ? 'selected' : ''; ?>>25 miles</option>
-                </select>
-                <button type="submit">Apply Filter</button>
+            <label for="court-search-container">Search Courts:</label>
+            <div class="court-search-container">
+                <input type="text" autocomplete="off" id="searchInput" name="searchInput" placeholder="Court name ..." value="<?php echo isset($_GET['searchInput']) ? htmlspecialchars($_GET['searchInput']) : ''; ?>">
+            </div>
+
+            <label for="court-type">Filter by Court Type:</label>
+            <select id="court-type" name="court-type">
+                <option value="">All</option>
+                <option value="indoor" <?php echo (isset($_GET['court-type']) && $_GET['court-type'] == 'indoor') ? 'selected' : ''; ?>>Indoor</option>
+                <option value="outdoor" <?php echo (isset($_GET['court-type']) && $_GET['court-type'] == 'outdoor') ? 'selected' : ''; ?>>Outdoor</option>
+            </select>
+
+            <input type="text" id="location-search" name="location-search" placeholder="Enter Zip Code..." value="<?php echo isset($_GET['location-search']) ? htmlspecialchars($_GET['location-search']) : ''; ?>" />
+
+            <select id="radius" name="radius">
+                <option value="5" <?php echo (isset($_GET['radius']) && $_GET['radius'] == '5') ? 'selected' : ''; ?>>5 miles</option>
+                <option value="10" <?php echo (isset($_GET['radius']) && $_GET['radius'] == '10') ? 'selected' : ''; ?>>10 miles</option>
+                <option value="25" <?php echo (isset($_GET['radius']) && $_GET['radius'] == '25') ? 'selected' : ''; ?>>25 miles</option>
+            </select>
+
+            <button type="submit">Apply Filter</button>
             </form>
-        </section>
+        </div>
+        </div>
+
 
         <div class="grid-container-court-search">
 
@@ -1303,6 +1315,12 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             window.addEventListener("resize", setOverlayTop);
             setOverlayTop(); // Initial overlay positioning
         });
+
+        // Filter Dropdown Toggle for Mobile
+        function toggleFilterDropdown() {
+            const filterBar = document.getElementById("filterBar");
+            filterBar.classList.toggle("show");
+        }
     </script>
 
 </body>
