@@ -45,7 +45,7 @@ $page = isset($_GET['page']) ? intval($_GET['page']) : 1;
 $limit = 10; // Number of courts per page
 $offset = ($page - 1) * $limit; // Calculate the offset
 $searchTerm = isset($_GET['searchInput']) ? $_GET['searchInput'] : '';
-$courtType = isset($_GET['indoorOutdoor']) ? $_GET['indoorOutdoor'] : '';
+$courtType = isset($_GET['court-type']) ? $_GET['court-type'] : '';
 $locationSearch = isset($_GET['location-search']) ? $_GET['location-search'] : '';
 $radius = isset($_GET['radius']) ? $_GET['radius'] : '';
 
@@ -64,7 +64,7 @@ if (!empty($searchTerm)) {
 }
 
 if (!empty($courtType)) {
-    $scrollCourtsQuery .= " AND c.courtType = '$indoorOutdoor'";
+    $scrollCourtsQuery .= " AND c.courtType = '$courtType'";
 }
 
 if (!empty($locationSearch)) {
@@ -1318,20 +1318,14 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
     </script>
 
     <script>
+    // Make toggleFilterDropdown globally accessible
     window.toggleFilterDropdown = function () {
-        console.log("🔁 Button was clicked!");
-
         const filterBar = document.getElementById("filterBar");
-        if (!filterBar) {
-        console.log("❌ No element with id='filterBar' found.");
-        return;
-        }
-
-        // Toggle the class
+        if (!filterBar) return;
         filterBar.classList.toggle("show");
-        console.log("✅ Toggled 'show' class:", filterBar.classList);
     };
     </script>
+
 </body>
 
 </html>
