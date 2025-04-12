@@ -1315,12 +1315,15 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             window.addEventListener("resize", setOverlayTop);
             setOverlayTop(); // Initial overlay positioning
         });
+    </script>
 
-        // Filter Dropdown Toggle for Mobile
-        function toggleFilterDropdown() {
-            const filterBar = document.getElementById("filterBar");
-            filterBar.classList.toggle("show");
-        }
+    <script>
+    // Make toggleFilterDropdown globally accessible
+    window.toggleFilterDropdown = function () {
+        const filterBar = document.getElementById("filterBar");
+        if (!filterBar) return;
+        filterBar.classList.toggle("show");
+    };
     </script>
 
 </body>
