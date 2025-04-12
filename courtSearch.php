@@ -128,7 +128,6 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             cursor: pointer;
             z-index: 1000;
         }
-
         /* Mobile */
         @media (max-width: 768px) {
             #map {

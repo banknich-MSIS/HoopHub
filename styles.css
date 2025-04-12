@@ -753,6 +753,8 @@ nav ul li a img {
   }
 }
 /*////////////////////////////////// COURT SEARCH PAGE /////////////////////////////////////////*/ 
+/*////////////////////////////////// COURT SEARCH PAGE /////////////////////////////////////////*/
+  
 .court-banner {
   transition: background-color 0.3s ease-in-out; /* Smooth transitions */
   height: 45%; /* Banner takes up 30% of the square */
@@ -1035,7 +1037,96 @@ input#searchInput::placeholder {
   color: var(--text-primary);
 }
 
+/*////////////////////////////////// COURT DETAILS PAGE /////////////////////////////////////////*/
 
+.court-details-container {
+  margin-top: 4%;
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 2%;
+}
+
+.court-details-column-left {
+  flex: 1;
+  margin-left: 5%;
+  padding: 10px;
+  border: 1px solid var(--accent-color);
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+}
+
+.court-info {
+  margin-bottom: 10px;
+}
+
+.court-name {
+  margin-top: 0;
+  text-align: left;
+  margin-bottom: 5px;
+}
+
+.court-address {
+  font-size: 1.125rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.court-details-column-left p {
+  font-size: 1rem;
+}
+
+#map {
+  width: 100%;
+  height: 300px;
+  background: #ddd;
+  border-radius: 5px;
+}
+
+.court-details-column-right {
+  flex-direction: column;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.court-details-column-right .court-image {
+  width: 100%;
+  max-width: 750px;
+  height: auto;
+  border: 1px solid var(--accent-color);
+  border-radius: 5px;
+}
+
+.under-img-buttons {
+  display: flex;
+  width: 100%;
+  margin: 0 auto;
+  justify-content: center;
+  gap: 10%;
+}
+
+/* Media Queries for Court Details */
+@media (max-width: 768px) {
+  .court-details-container {
+    flex-direction: column; /* Stack columns vertically on smaller screens */
+  }
+
+  #map {
+    width: 98%;
+    border-radius: 5px;
+    background: #ddd;
+    height: 350px;
+  }
+
+  .court-details-column-left,
+  .court-details-column-right {
+    margin-left: 0;
+    min-width: 94%; /* Take full width on smaller screens */
+  }
+}
 /* MOBILE COURT SEARCH */
 @media (max-width: 768px) {
   .grid-container-court-search {
