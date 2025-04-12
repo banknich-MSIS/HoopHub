@@ -1036,6 +1036,7 @@ input#searchInput::placeholder {
 }
 
 /* MOBILE COURT SEARCH*/
+/* MOBILE COURT SEARCH*/
 @media (max-width: 768px) {
   /* Layout shifts to vertical */
   .grid-container-court-search {
@@ -1137,13 +1138,14 @@ input#searchInput::placeholder {
 
   .filter-bar {
     display: none;
-    padding: 1rem;
-    background-color: var(--background-color);
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
     border-bottom: 1px solid var(--accent-color);
   }
 
   .filter-bar.show {
-    display: block;
+    display: flex;
   }
 
   #court-filter-form {
@@ -1156,8 +1158,13 @@ input#searchInput::placeholder {
     font-weight: bold;
     font-size: 0.95rem;
   }
-}
 
+  /* Hide toggle button on desktop */
+  .toggle-filter-btn,
+  .mobile-filter-wrapper > .toggle-filter-btn {
+    display: block;
+  }
+}
 @media (min-width: 769px) {
   .toggle-filter-btn,
   .mobile-filter-wrapper > .toggle-filter-btn {
