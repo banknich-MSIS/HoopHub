@@ -132,9 +132,9 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
         /* Mobile */
         @media (max-width: 768px) {
             #map {
-            width: 95%;
+            width: 100%;
             height: 475px;
-            margin: 0;
+            margin-bottom: 5px;
             border-radius: 0;
             border: none;
             }
