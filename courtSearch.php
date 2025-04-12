@@ -106,6 +106,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
     <style>
+        /* desktop */
         #map {
             height: 650px;
             width: 90%;
@@ -126,6 +127,24 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             border-radius: 5px;
             cursor: pointer;
             z-index: 1000;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            #map {
+            width: 100%;
+            height: 200px;
+            margin: 0;
+            border-radius: 0;
+            border: none;
+            }
+
+            .add-court-btn {
+            bottom: 10px;
+            left: 10px;
+            padding: 8px 14px;
+            font-size: 14px;
+            }
         }
     </style>
 </head>
