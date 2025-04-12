@@ -1037,7 +1037,7 @@ input#searchInput::placeholder {
 
 /* MOBILE COURT SEARCH*/
 @media (max-width: 768px) {
-  /* Layout goes vertical */
+  /* Layout shifts to vertical */
   .grid-container-court-search {
     display: flex;
     flex-direction: column;
@@ -1117,6 +1117,11 @@ input#searchInput::placeholder {
     border: none;
   }
 
+  /* === Filter Dropdown (Mobile Only) === */
+  .mobile-filter-wrapper {
+    display: block;
+  }
+
   .toggle-filter-btn {
     display: block;
     width: 100%;
@@ -1150,6 +1155,19 @@ input#searchInput::placeholder {
   #court-filter-form label {
     font-weight: bold;
     font-size: 0.95rem;
+  }
+}
+
+@media (min-width: 769px) {
+  .toggle-filter-btn,
+  .mobile-filter-wrapper > .toggle-filter-btn {
+    display: none;
+  }
+
+  .filter-bar {
+    display: block !important;
+    padding: 0;
+    border: none;
   }
 }
 /*////////////////////////////////// COURT DETAILS PAGE /////////////////////////////////////////*/
