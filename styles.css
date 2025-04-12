@@ -752,8 +752,7 @@ nav ul li a img {
     max-width: 100%;
   }
 }
-/*////////////////////////////////// COURT SEARCH PAGE /////////////////////////////////////////*/
-
+/*////////////////////////////////// COURT SEARCH PAGE /////////////////////////////////////////*/ 
 .court-banner {
   transition: background-color 0.3s ease-in-out; /* Smooth transitions */
   height: 45%; /* Banner takes up 30% of the square */
@@ -1034,6 +1033,72 @@ input#searchInput::placeholder {
 .find-court-h1 {
   text-align: center;
   color: var(--text-primary);
+}
+
+/* MOBILE COURT SEARCH*/
+@media (max-width: 768px) {
+  /* Change layout to vertical stacking */
+  .grid-container-court-search {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Map full width + shorter for mobile */
+  #map {
+    width: 100%;
+    height: 300px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  /* Resize the Add Court button for mobile */
+  .add-court-btn {
+    bottom: 10px;
+    left: 10px;
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  /* Featured courts section becomes horizontal scroll */
+  .court-search-right {
+    overflow-x: scroll;
+    overflow-y: hidden;
+    background: var(--accent-color2);
+    padding: 10px 0;
+  }
+
+  .court-window-display {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    overflow-x: auto;
+    padding: 0 1rem;
+    width: 100%;
+    height: 270px;
+  }
+
+  .court-card-link {
+    flex: 0 0 80%; /* 80% width card */
+    max-width: 80%;
+  }
+
+  .court-card {
+    height: 250px;
+    font-size: 0.85rem;
+  }
+
+  .court-card img {
+    height: 60%;
+  }
+
+  .court-banner h2 {
+    font-size: 1rem;
+  }
+
+  .court-banner p {
+    font-size: 0.85rem;
+  }
 }
 
 /*////////////////////////////////// COURT DETAILS PAGE /////////////////////////////////////////*/
