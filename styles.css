@@ -1037,6 +1037,9 @@ input#searchInput::placeholder {
 
 /* MOBILE COURT SEARCH*/
 @media (max-width: 768px) {
+    body {
+      background-color: red !important;
+    }
   /* Change layout to vertical stacking */
   .grid-container-court-search {
     display: flex;
