@@ -355,7 +355,8 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
         <!-- MOBILE + DESKTOP FRIENDLY FILTER WRAPPER -->
         <div class="mobile-filter-wrapper">
         <!-- Mobile toggle button (hidden on desktop) -->
-        <button class="toggle-filter-btn" type="button">Search / Filter</button>
+        <button class="toggle-filter-btn" type="button" onclick="toggleFilterDropdown()">Search / Filter</button>
+
         <!-- Filter bar (visible always on desktop, toggled on mobile) -->
         <div class="filter-bar" id="filterBar">
             <form id="court-filter-form" method="GET" action="">
@@ -1313,22 +1314,14 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
             window.addEventListener("resize", setOverlayTop);
             setOverlayTop(); // Initial overlay positioning
+        });
 
-            // Hide filter bar on mobile by default
+        // Filter Dropdown Toggle for Mobile
+        function toggleFilterDropdown() {
             const filterBar = document.getElementById("filterBar");
-            if (window.innerWidth <= 768 && filterBar) {
-                filterBar.classList.remove("show");
-            }
-
-            // Toggle filter button event (mobile)
-            const toggleBtn = document.querySelector('.toggle-filter-btn');
-            if (toggleBtn && filterBar) {
-                toggleBtn.addEventListener('click', () => {
-                    filterBar.classList.toggle("show");
-                });
-            }
-            });
-            </script>
+            filterBar.classList.toggle("show");
+        }
+    </script>
 
 </body>
 
