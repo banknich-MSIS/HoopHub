@@ -45,7 +45,7 @@ $page = isset($_GET['page']) ? intval($_GET['page']) : 1;
 $limit = 10; // Number of courts per page
 $offset = ($page - 1) * $limit; // Calculate the offset
 $searchTerm = isset($_GET['searchInput']) ? $_GET['searchInput'] : '';
-$courtType = isset($_GET['court-type']) ? $_GET['court-type'] : '';
+$courtType = isset($_GET['indoorOutdoor']) ? $_GET['indoorOutdoor'] : '';
 $locationSearch = isset($_GET['location-search']) ? $_GET['location-search'] : '';
 $radius = isset($_GET['radius']) ? $_GET['radius'] : '';
 
@@ -64,7 +64,7 @@ if (!empty($searchTerm)) {
 }
 
 if (!empty($courtType)) {
-    $scrollCourtsQuery .= " AND c.courtType = '$courtType'";
+    $scrollCourtsQuery .= " AND c.courtType = '$indoorOutdoor'";
 }
 
 if (!empty($locationSearch)) {

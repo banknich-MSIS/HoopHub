@@ -1035,9 +1035,8 @@ input#searchInput::placeholder {
   color: var(--text-primary);
 }
 
-/* MOBILE COURT SEARCH*/
+/* MOBILE COURT SEARCH */
 @media (max-width: 768px) {
-  /* Layout shifts to vertical */
   .grid-container-court-search {
     display: flex;
     flex-direction: column;
@@ -1047,7 +1046,6 @@ input#searchInput::placeholder {
     padding: 0;
   }
 
-  /* Featured courts container: taller, clean edges */
   .court-search-right {
     width: 100%;
     overflow-x: scroll;
@@ -1059,7 +1057,6 @@ input#searchInput::placeholder {
     box-sizing: border-box;
   }
 
-  /* Horizontal scroll row */
   .court-window-display {
     display: flex;
     flex-direction: row;
@@ -1073,7 +1070,6 @@ input#searchInput::placeholder {
     align-items: flex-start;
   }
 
-  /* Cards = 80% width */
   .court-card-link {
     flex: 0 0 80%;
     max-width: 80%;
@@ -1101,7 +1097,6 @@ input#searchInput::placeholder {
     font-size: 0.85rem;
   }
 
-  /* Load More button = same size as cards, centered */
   .load-more {
     height: 250px;
     width: 80%;
@@ -1116,11 +1111,13 @@ input#searchInput::placeholder {
     text-align: center;
     border: none;
   }
+
   .mobile-filter-wrapper {
     display: block;
   }
 
-  .toggle-filter-btn {
+  .toggle-filter-btn,
+  .mobile-filter-wrapper > .toggle-filter-btn {
     display: block;
     width: 100%;
     background-color: var(--primary-color);
@@ -1155,27 +1152,22 @@ input#searchInput::placeholder {
     font-weight: bold;
     font-size: 0.95rem;
   }
-
-  /* Hide toggle button on desktop */
-  .toggle-filter-btn,
-  .mobile-filter-wrapper > .toggle-filter-btn {
-    display: block;
-  }
 }
 
+/* DESKTOP */
 @media (min-width: 769px) {
-  .toggle-filter-btn,
-  .mobile-filter-wrapper > .toggle-filter-btn {
-    display: none;
-  }
-
   .filter-bar {
-    display: flex !important;
+    display: flex;
     flex-direction: row;
     align-items: center;
     gap: 1rem;
     padding: 0;
     border: none;
+  }
+
+  .toggle-filter-btn,
+  .mobile-filter-wrapper > .toggle-filter-btn {
+    display: none;
   }
 }
 /*////////////////////////////////// COURT DETAILS PAGE /////////////////////////////////////////*/
