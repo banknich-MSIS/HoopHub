@@ -148,6 +148,217 @@ function formatLastPlayedTime($timestamp)
         border: none;
         background: none;
     }
+
+    /* Main Layout */
+    .main-content {
+        display: flex;
+        min-height: calc(100vh - 150px);
+        /* Adjust based on your header/footer */
+        padding: 20px;
+        gap: 20px;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .sidebar-section {
+        border: 2px solid #ddd;
+        border-radius: 10px;
+        padding: 15px;
+        overflow-y: auto;
+        max-height: 45vh;
+    }
+
+    /* Right Main Content */
+    .main {
+        flex: 1;
+        background-color: #f5f5f5;
+        border-radius: 10px;
+        padding: 20px;
+    }
+
+    /* Friend Cards */
+    .friend-container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .friend-card {
+        display: flex;
+        align-items: center;
+        background-color: white;
+        border-radius: 8px;
+        padding: 15px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        height: 100px;
+        position: relative;
+    }
+
+    .profile-pic-container {
+        position: relative;
+        width: 70px;
+        height: 70px;
+        margin-right: 15px;
+        flex-shrink: 0;
+    }
+
+    .profile-pic {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .status-icon {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 2px solid white;
+        background: white;
+    }
+
+    .friend-info {
+        flex-grow: 1;
+        min-width: 0;
+        /* Allows text truncation */
+    }
+
+    .friend-name {
+        font-size: 1.4rem;
+        font-weight: bold;
+        margin-bottom: 5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .friend-status {
+        font-size: 0.9rem;
+        color: #666;
+    }
+
+    .friend-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-left: auto;
+        padding-left: 15px;
+    }
+
+    .friend-actions button {
+        padding: 8px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .friend-actions button:first-child {
+        background-color: #4CAF50;
+        color: white;
+    }
+
+    .friend-actions button:last-child {
+        background-color: #f44336;
+        color: white;
+    }
+
+    /* Request Cards */
+    .request-card {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .request-pic {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 10px;
+    }
+
+    .request-info {
+        flex-grow: 1;
+    }
+
+    .request-name {
+        font-weight: bold;
+        font-size: 1.1rem;
+    }
+
+    .request-actions {
+        display: flex;
+        gap: 5px;
+    }
+
+    .request-actions button {
+        border: none;
+        border-radius: 5px;
+        padding: 5px 10px;
+        cursor: pointer;
+    }
+
+    .accept-btn {
+        background-color: #4CAF50;
+        color: white;
+    }
+
+    .decline-btn,
+    .cancel-btn {
+        background-color: #f44336;
+        color: white;
+    }
+
+    /* Headers */
+    h1 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+        color: #333;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+        color: #444;
+    }
+
+    h3 {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+        color: #555;
+    }
+
+    /* Scrollbars */
+    .sidebar-section::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .sidebar-section::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+    }
+
+    .sidebar-section::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 10px;
+    }
+
+    .sidebar-section::-webkit-scrollbar-thumb:hover {
+        background: #555;
+    }
 </style>
 
 <!-- Login Popup -->
@@ -250,93 +461,88 @@ function formatLastPlayedTime($timestamp)
     </header>
 
     <main class="main-content">
-        <h1>Friends List</h1>
-
-        <?php if (!$isLoggedIn): ?>
-            <p>You need to <a href="#" id="loginPrompt">log in</a> to view your friends and requests.</p>
-        <?php else: ?>
-            <div class="sidebar">
-                <h3>Sent Requests</h3>
-                <ul>
-                    <?php foreach ($sentRequests as $req): ?>
-                        <li class="request-item">
-                            <?= htmlspecialchars($req['userName']) ?> - Pending
+        <!-- Left Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-section">
+                <h3>Incoming Requests</h3>
+                <?php foreach ($incomingRequests as $req): ?>
+                    <div class="request-card">
+                        <img src="<?= htmlspecialchars($req['profilePicture']) ?>" class="request-pic">
+                        <div class="request-info">
+                            <div class="request-name"><?= htmlspecialchars($req['userName']) ?></div>
+                        </div>
+                        <div class="request-actions">
                             <form action="friendAction.php" method="POST" style="display:inline;">
                                 <input type="hidden" name="friendID" value="<?= $req['userID'] ?>">
-                                <button type="submit" name="action" value="cancel">
-                                    Cancel
-                                </button>
-                            </form>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
-
-                <strong>Incoming Requests</strong>
-                <ul>
-                    <?php foreach ($incomingRequests as $req): ?>
-                        <li>
-                            <?= htmlspecialchars($req['userName']) ?>
-                            <form action="friendAction.php" method="POST" style="display:inline;">
-                                <input type="hidden" name="friendID" value="<?= $req['userID'] ?>">
-                                <button type="submit" name="action" value="accept" class="icon-button">
-                                    <img src="Images/Icons/accept.svg" alt="Accept" title="Accept">
-                                </button>
-                                <button type="submit" name="action" value="decline" class="icon-button">
-                                    <img src="Images/Icons/decline.svg" alt="Decline" title="Decline">
-                                </button>
-                            </form>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
-            </div>
-
-            <div class="main">
-                <h2>Your Friends</h2>
-                <div class="friend-container">
-                    <?php foreach ($friends as $friend): ?>
-                        <div class="card">
-                            <div class="profile-pic-container">
-                                <img src="<?= htmlspecialchars($friend['profilePicture']) ?>" class="profile-pic">
-                                <?php if ($friend['isFavorite']): ?>
-                                    <img src="Images/Icons/<?= $friend['isOnline'] ? 'favoriteOnline.svg' : 'favoriteOffline.svg' ?>"
-                                        class="status-icon favorite-icon"
-                                        title="<?= $friend['isOnline'] ? 'Favorite (Online)' : 'Favorite (Offline)' ?>">
-                                <?php else: ?>
-                                    <img src="Images/Icons/<?= $friend['isOnline'] ? 'friendOnline.svg' : 'friendOffline.svg' ?>"
-                                        class="status-icon friend-icon"
-                                        title="<?= $friend['isOnline'] ? 'Online' : 'Offline' ?>">
-                                <?php endif; ?>
-                            </div>
-                            <strong><?= htmlspecialchars($friend['userName']) ?></strong><br>
-                            <?php if ($friend['activeCourtID']): ?>
-                                <span class="playing-status">Playing at
-                                    <a href="courtDetails.php?courtID=<?= $friend['activeCourtID'] ?>">
-                                        <?= htmlspecialchars($friend['activeCourtName']) ?>
-                                    </a>
-                                </span>
-                            <?php elseif ($friend['lastCourtID']): ?>
-                                <span class="last-played">Last played at
-                                    <a href="courtDetails.php?courtID=<?= $friend['lastCourtID'] ?>">
-                                        <?= htmlspecialchars($friend['lastCourtName']) ?>
-                                    </a>
-                                    <?= formatLastPlayedTime($friend['lastPlayedTime']) ?>
-                                </span>
-                            <?php else: ?>
-                                <span class="last-played">Never played</span>
-                            <?php endif; ?>
-                            <br><br>
-                            <a href="viewProfile.php?userID=<?= $friend['userID'] ?>"><button>Message</button></a>
-                            <form action="friendAction.php" method="POST" style="display:inline;">
-                                <input type="hidden" name="friendID" value="<?= $friend['userID'] ?>">
-                                <button type="button" onclick="confirmRemove(<?= $friend['userID'] ?>)">Remove</button>
+                                <button type="submit" name="action" value="accept" class="accept-btn">Accept</button>
+                                <button type="submit" name="action" value="decline" class="decline-btn">Decline</button>
                             </form>
                         </div>
-                    <?php endforeach; ?>
-                </div>
+                    </div>
+                <?php endforeach; ?>
             </div>
-        <?php endif; ?>
-    </main>
 
+            <div class="sidebar-section">
+                <h3>Sent Requests</h3>
+                <?php foreach ($sentRequests as $req): ?>
+                    <div class="request-card">
+                        <img src="<?= htmlspecialchars($req['profilePicture']) ?>" class="request-pic">
+                        <div class="request-info">
+                            <div class="request-name"><?= htmlspecialchars($req['userName']) ?></div>
+                            <div>Pending</div>
+                        </div>
+                        <div class="request-actions">
+                            <form action="friendAction.php" method="POST" style="display:inline;">
+                                <input type="hidden" name="friendID" value="<?= $req['userID'] ?>">
+                                <button type="submit" name="action" value="cancel" class="cancel-btn">Cancel</button>
+                            </form>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+
+        <!-- Right Main Content -->
+        <div class="main">
+            <h1>Friends List</h1>
+            <div class="friend-container">
+                <?php foreach ($friends as $friend): ?>
+                    <div class="friend-card">
+                        <div class="profile-pic-container">
+                            <img src="<?= htmlspecialchars($friend['profilePicture']) ?>" class="profile-pic">
+                            <?php if ($friend['isFavorite']): ?>
+                                <img src="Images/Icons/<?= $friend['isOnline'] ? 'favoriteOnline.svg' : 'favoriteOffline.svg' ?>"
+                                    class="status-icon favorite-icon"
+                                    title="<?= $friend['isOnline'] ? 'Favorite (Online)' : 'Favorite (Offline)' ?>">
+                            <?php else: ?>
+                                <img src="Images/Icons/<?= $friend['isOnline'] ? 'friendOnline.svg' : 'friendOffline.svg' ?>"
+                                    class="status-icon friend-icon"
+                                    title="<?= $friend['isOnline'] ? 'Online' : 'Offline' ?>">
+                            <?php endif; ?>
+                        </div>
+                        <div class="friend-info">
+                            <div class="friend-name"><?= htmlspecialchars($friend['userName']) ?></div>
+                            <div class="friend-status">
+                                <?php if ($friend['activeCourtID']): ?>
+                                    Playing at <?= htmlspecialchars($friend['activeCourtName']) ?>
+                                <?php elseif ($friend['lastCourtID']): ?>
+                                    Last played <?= formatLastPlayedTime($friend['lastPlayedTime']) ?>
+                                <?php else: ?>
+                                    Never played
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                        <div class="friend-actions">
+                            <a href="viewProfile.php?userID=<?= $friend['userID'] ?>">
+                                <button>Message</button>
+                            </a>
+                            <button type="button" onclick="confirmRemove(<?= $friend['userID'] ?>)">Remove</button>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </main>
 
     <div id="removeFriendPopup" class="popup">
         <div class="popup-content">
