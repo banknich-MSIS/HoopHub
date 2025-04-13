@@ -563,7 +563,7 @@ function formatLastPlayedTime($timestamp)
                             </div>
                         </div>
                         <div class="friend-actions">
-                            <a href="viewProfile.php?userID=<?= $friend['userID'] ?>">
+                            <a href="messageThread.php?recipient_id=<?= $friend['userID'] ?>">
                                 <button>Message</button>
                             </a>
                             <button type="button" onclick="confirmRemove(<?= $friend['userID'] ?>)">Remove</button>
