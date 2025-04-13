@@ -16,6 +16,14 @@ $friends = [];
 $sentRequests = [];
 $incomingRequests = [];
 if ($isLoggedIn) {
+    // First get favorite status for all friends
+    $favorites = [];
+    $favQuery = "SELECT targetID FROM Favorite WHERE userID = $myID AND targetType IN ('friend', 'trainer')";
+    $favResult = mysqli_query($con, $favQuery);
+    while ($row = mysqli_fetch_assoc($favResult)) {
+        $favorites[$row['targetID']] = true;
+    }
+
     $query = "
     SELECT 
         u.userID,
@@ -45,13 +53,17 @@ if ($isLoggedIn) {
     ) lp ON lp.userID = u.userID
     LEFT JOIN Court lc ON lp.courtID = lc.courtID
     WHERE f.userID1 = $myID OR f.userID2 = $myID
-";
+    ";
 
     $result = mysqli_query($con, $query);
 
     while ($row = mysqli_fetch_assoc($result)) {
         $friendID = $row['userID'];
         $isSender = $row['userID1'] == $myID;
+
+        // Add favorite status
+        $row['isFavorite'] = isset($favorites[$friendID]);
+        $row['isOnline'] = !empty($row['activeCourtID']);
 
         switch ($row['status']) {
             case 'accepted':
@@ -109,6 +121,34 @@ function formatLastPlayedTime($timestamp)
     <link rel="apple-touch-icon" href="Images\Icons\HoopHubBallIphoneIcon.png">
     <link href="styles.css" rel="stylesheet">
 </head>
+
+<style>
+    /* Add to your styles.css */
+    .profile-pic-container {
+        position: relative;
+        display: inline-block;
+        width: 80px;
+        height: 80px;
+    }
+
+    .profile-pic {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .status-icon {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 2px solid white;
+        background: white;
+    }
+</style>
 
 <!-- Login Popup -->
 <div id="loginPopup" class="popup">
@@ -255,7 +295,18 @@ function formatLastPlayedTime($timestamp)
                 <div class="friend-container">
                     <?php foreach ($friends as $friend): ?>
                         <div class="card">
-                            <img src="<?= htmlspecialchars($friend['profilePicture']) ?>" width="80"><br>
+                            <div class="profile-pic-container">
+                                <img src="<?= htmlspecialchars($friend['profilePicture']) ?>" class="profile-pic">
+                                <?php if ($friend['isFavorite']): ?>
+                                    <img src="Images/Icons/<?= $friend['isOnline'] ? 'favoriteOnline.svg' : 'favoriteOffline.svg' ?>"
+                                        class="status-icon favorite-icon"
+                                        title="<?= $friend['isOnline'] ? 'Favorite (Online)' : 'Favorite (Offline)' ?>">
+                                <?php else: ?>
+                                    <img src="Images/Icons/<?= $friend['isOnline'] ? 'friendOnline.svg' : 'friendOffline.svg' ?>"
+                                        class="status-icon friend-icon"
+                                        title="<?= $friend['isOnline'] ? 'Online' : 'Offline' ?>">
+                                <?php endif; ?>
+                            </div>
                             <strong><?= htmlspecialchars($friend['userName']) ?></strong><br>
                             <?php if ($friend['activeCourtID']): ?>
                                 <span class="playing-status">Playing at
@@ -281,14 +332,6 @@ function formatLastPlayedTime($timestamp)
                             </form>
                         </div>
                     <?php endforeach; ?>
-                </div>
-
-                <h2>Testing Icons</h2>
-                <div class="icons">
-                    <img src="Images/Icons/favoriteOffline.svg" alt="favoriteOffline">
-                    <img src="Images/Icons/favoriteOnline.svg" alt="favoriteOnline">
-                    <img src="Images/Icons/friendOffline.svg" alt="friendOffline">
-                    <img src="Images/Icons/friendOnline.svg" alt="friendOnline">
                 </div>
             </div>
         <?php endif; ?>
