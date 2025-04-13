@@ -278,6 +278,8 @@ function formatLastPlayedTime($timestamp)
     .request-name {
         font-weight: bold;
         font-size: 1.1rem;
+        color: #fff0bf;
+        margin-left: 15px;
     }
 
     .request-actions {
@@ -299,8 +301,8 @@ function formatLastPlayedTime($timestamp)
 
     .decline-btn,
     .cancel-btn {
-        background-color: var(--background-color);
-        color: #551144;
+        background-color: rgb(199, 34, 34);
+        color: white;
     }
 
     /* Headers */
