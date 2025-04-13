@@ -335,7 +335,7 @@ function formatLastPlayedTime($timestamp)
     }
 
     .sidebar-section::-webkit-scrollbar-thumb {
-        background-color: #888;
+        background-color: #551144;
         /* Keep thumb visible */
         border-radius: 6px;
         border: 3px solid transparent;
@@ -345,7 +345,7 @@ function formatLastPlayedTime($timestamp)
     }
 
     .sidebar-section::-webkit-scrollbar-thumb:hover {
-        background-color: #555;
+        background-color: #551144;
         /* Hover state for thumb */
     }
 
@@ -358,7 +358,7 @@ function formatLastPlayedTime($timestamp)
     .sidebar-section {
         scrollbar-width: thin;
         /* "auto" or "thin" */
-        scrollbar-color: #888 transparent;
+        scrollbar-color: #551144 transparent;
         /* thumb and track color */
     }
 
