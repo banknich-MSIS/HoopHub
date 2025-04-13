@@ -480,7 +480,7 @@ mysqli_close($con);
                         // Immediate UI updates without page refresh
                         if (action === 'send') {
                             // After sending request
-                            button.textContent = 'Request Sent (Cancel)';
+                            button.textContent = 'Request Sent';
                             button.className = 'btn-secondary';
                             form.querySelector('input[name="action"]').value = 'cancel';
                         } else if (action === 'cancel') {

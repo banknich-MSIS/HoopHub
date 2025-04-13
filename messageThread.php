@@ -5,6 +5,17 @@ if (!$con) {
     die("Error: Could not connect to the database.");
 }
 
+// Check if users are actually friends
+$stmt = $con->prepare("SELECT 1 FROM Friendship 
+                      WHERE ((userID1 = ? AND userID2 = ?) OR (userID1 = ? AND userID2 = ?))
+                      AND status = 'accepted'");
+$stmt->bind_param("iiii", $current_user_id, $recipient_id, $recipient_id, $current_user_id);
+$stmt->execute();
+
+if ($stmt->get_result()->num_rows === 0) {
+    die("You can only message friends.");
+}
+
 // Get recipient ID from URL
 $recipient_id = isset($_GET['recipient_id']) ? (int)$_GET['recipient_id'] : 0;
 
