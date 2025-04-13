@@ -282,6 +282,14 @@ function formatLastPlayedTime($timestamp)
                         </div>
                     <?php endforeach; ?>
                 </div>
+
+                <h2>Testing Icons</h2>
+                <div class="icons">
+                    <img src="Images/Icons/favoriteOffline.svg" alt="favoriteOffline">
+                    <img src="Images/Icons/favoriteOnline.svg" alt="favoriteOnline">
+                    <img src="Images/Icons/friendOffline.svg" alt="friendOffline">
+                    <img src="Images/Icons/friendOnline.svg" alt="friendOnline">
+                </div>
             </div>
         <?php endif; ?>
     </main>
