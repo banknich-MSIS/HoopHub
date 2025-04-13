@@ -193,11 +193,11 @@ function formatLastPlayedTime($timestamp)
     .friend-card {
         display: flex;
         align-items: center;
-        background-color: white;
+        background-color: #aa3509;
         border-radius: 8px;
         padding: 15px;
         box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        height: 100px;
+        height: 85px;
         position: relative;
     }
 
@@ -244,7 +244,7 @@ function formatLastPlayedTime($timestamp)
 
     .friend-actions button:last-child {
         background-color: #fff0bf;
-        color: white;
+        color: #551144;
     }
 
     /* Request Cards */
@@ -337,7 +337,7 @@ function formatLastPlayedTime($timestamp)
 
     /* Style for the court link */
     .court-link {
-        color: #1a73e8;
+        color: #aa3509;
         /* Google blue - recognizable as clickable */
         font-weight: bold;
         text-decoration: none;
@@ -345,7 +345,7 @@ function formatLastPlayedTime($timestamp)
     }
 
     .court-link:hover {
-        color: #0d5bbc;
+        color: #902a05;
         /* Slightly darker on hover */
         text-decoration: underline;
     }
