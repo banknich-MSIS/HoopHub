@@ -142,8 +142,8 @@ function formatLastPlayedTime($timestamp)
         position: absolute;
         bottom: 2px;
         right: 2px;
-        width: 24px;
-        height: 24px;
+        width: 20px;
+        height: 20px;
         border-radius: 50%;
         border: none;
         background: none;
