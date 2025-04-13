@@ -193,7 +193,7 @@ function calculateAge($dob)
 $age = calculateAge($user["dateOfBirth"] ?? "N/A");
 // Check if the user is favorited by the logged-in user and is a friend
 $isFavorited = false;
-$favoriteIcon = 'Images/Icons/favoriteEmptyStar.svg'; // Default empty star
+$favoriteIcon = 'Images/Icons/emptyFavoriteStar.svg'; // Default empty star
 $canFavorite = false; // Flag to determine if favoriting is allowed
 
 if ($loggedInUserID && $userID != $loggedInUserID) {
@@ -231,7 +231,7 @@ if ($loggedInUserID && $userID != $loggedInUserID) {
 
         // Set the appropriate icon
         if ($isFavorited) {
-            $favoriteIcon = $isOnline ? 'Images/Icons/favoriteOnlineStar.svg' : 'Images/Icons/favoriteOfflineStar.svg';
+            $favoriteIcon = $isOnline ? 'Images/Icons/favoriteOnline.svg' : 'Images/Icons/favoriteOffline.svg';
         }
     }
 }
@@ -385,7 +385,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["favorite_action"])) {
                                 </button>
                             <?php else: ?>
                                 <button type="submit" name="favorite_action" value="add" class="favorite-btn">
-                                    <img src="Images/Icons/favoriteEmptyStar.svg" alt="Add to favorites" class="favorite-icon">
+                                    <img src="Images/Icons/emptyFavoriteStar.svg" alt="Add to favorites" class="favorite-icon">
                                 </button>
                             <?php endif; ?>
                         </form>
