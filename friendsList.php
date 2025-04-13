@@ -257,6 +257,7 @@ function formatLastPlayedTime($timestamp)
         margin-bottom: 10px;
         border: none;
         background: #aa3509;
+        border-radius: 8px;
     }
 
     .request-pic {
@@ -463,8 +464,8 @@ function formatLastPlayedTime($timestamp)
     <main class="main-content">
         <!-- Left Sidebar -->
         <div class="sidebar">
+            <h3>Incoming Requests</h3>
             <div class="sidebar-section">
-                <h3>Incoming Requests</h3>
                 <?php foreach ($incomingRequests as $req): ?>
                     <div class="request-card">
                         <img src="<?= htmlspecialchars($req['profilePicture']) ?>" class="request-pic">
