@@ -340,30 +340,23 @@ function formatLastPlayedTime($timestamp)
     /* Style for the court link */
     .court-link {
         color: #f0d57d;
-        /* Google blue - recognizable as clickable */
         font-weight: bold;
         text-decoration: none;
-        transition: color 0.2s;
     }
 
     .court-link:hover {
-        color: rgb(222, 189, 80);
-        /* Slightly darker on hover */
         text-decoration: underline;
     }
 
     /* For last played court (less prominent but still clickable) */
     .last-played-link {
-        color: #5f6368;
-        /* Dark gray */
+        color: #f0d57d;
         font-weight: 600;
         /* Semi-bold */
         text-decoration: none;
     }
 
     .last-played-link:hover {
-        color: #3c4043;
-        /* Darker gray on hover */
         text-decoration: underline;
     }
 </style>
