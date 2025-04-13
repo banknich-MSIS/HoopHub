@@ -180,6 +180,7 @@ function formatLastPlayedTime($timestamp)
         background-color: #ffb481;
         border-radius: 10px;
         padding: 20px;
+        height: 680px;
     }
 
     /* Friend Cards */
@@ -188,6 +189,7 @@ function formatLastPlayedTime($timestamp)
         flex-direction: column;
         gap: 15px;
         margin-top: 20px;
+        height: 615px;
     }
 
     .friend-card {
