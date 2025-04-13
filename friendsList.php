@@ -140,8 +140,8 @@ function formatLastPlayedTime($timestamp)
 
     .status-icon {
         position: absolute;
-        bottom: 5px;
-        right: 5px;
+        bottom: 2px;
+        right: 2px;
         width: 24px;
         height: 24px;
         border-radius: 50%;
