@@ -204,6 +204,7 @@ function formatLastPlayedTime($timestamp)
     .friend-info {
         flex-grow: 1;
         min-width: 0;
+        margin-left: 20px;
         /* Allows text truncation */
     }
 
@@ -219,6 +220,7 @@ function formatLastPlayedTime($timestamp)
     .friend-status {
         font-size: 0.9rem;
         color: #fff0bf;
+        margin-left: 5px;
     }
 
     .friend-actions {
@@ -337,7 +339,7 @@ function formatLastPlayedTime($timestamp)
 
     /* Style for the court link */
     .court-link {
-        color: #aa3509;
+        color: #f0d57d;
         /* Google blue - recognizable as clickable */
         font-weight: bold;
         text-decoration: none;
@@ -345,7 +347,7 @@ function formatLastPlayedTime($timestamp)
     }
 
     .court-link:hover {
-        color: #902a05;
+        color: rgb(222, 189, 80);
         /* Slightly darker on hover */
         text-decoration: underline;
     }
