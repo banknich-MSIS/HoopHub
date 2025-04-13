@@ -163,11 +163,10 @@ function formatLastPlayedTime($timestamp)
         flex: 1;
         display: flex;
         flex-direction: column;
-        gap: 20px;
     }
 
     .sidebar-section {
-        border: 2px solid #ddd;
+        border: 2px solid #aa3509;
         border-radius: 10px;
         padding: 15px;
         overflow-y: auto;
@@ -483,8 +482,8 @@ function formatLastPlayedTime($timestamp)
                 <?php endforeach; ?>
             </div>
 
+            <h3>Sent Requests</h3>
             <div class="sidebar-section">
-                <h3>Sent Requests</h3>
                 <?php foreach ($sentRequests as $req): ?>
                     <div class="request-card">
                         <img src="<?= htmlspecialchars($req['profilePicture']) ?>" class="request-pic">
