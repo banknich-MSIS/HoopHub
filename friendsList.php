@@ -218,7 +218,7 @@ function formatLastPlayedTime($timestamp)
 
     .friend-status {
         font-size: 0.9rem;
-        color: var(--text-light);
+        color: #fff0bf;
     }
 
     .friend-actions {
@@ -243,7 +243,7 @@ function formatLastPlayedTime($timestamp)
     }
 
     .friend-actions button:last-child {
-        background-color: #f44336;
+        background-color: #fff0bf;
         color: white;
     }
 
@@ -253,7 +253,8 @@ function formatLastPlayedTime($timestamp)
         align-items: center;
         padding: 10px;
         margin-bottom: 10px;
-        border-bottom: 1px solid #eee;
+        border: none;
+        background: #aa3509;
     }
 
     .request-pic {
@@ -293,26 +294,26 @@ function formatLastPlayedTime($timestamp)
     .decline-btn,
     .cancel-btn {
         background-color: var(--background-color);
-        color: var(--text-secondary);
+        color: #551144;
     }
 
     /* Headers */
     h1 {
         font-size: 1.8rem;
         margin-bottom: 15px;
-        color: var(--text-primary);
+        color: #aa3509;
     }
 
     h2 {
         font-size: 1.5rem;
         margin-bottom: 15px;
-        color: var(--text-primary);
+        color: #aa3509;
     }
 
     h3 {
         font-size: 1.3rem;
         margin-bottom: 10px;
-        color: var(--text-primary);
+        color: #aa3509;
     }
 
     /* Scrollbars */
