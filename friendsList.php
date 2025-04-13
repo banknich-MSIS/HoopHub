@@ -273,6 +273,8 @@ function formatLastPlayedTime($timestamp)
 
     .request-info {
         flex-grow: 1;
+        color: #fff0bf;
+        margin-left: 5px;
     }
 
     .request-name {
@@ -322,7 +324,7 @@ function formatLastPlayedTime($timestamp)
         font-size: 1.3rem;
         margin-bottom: 10px;
         color: #aa3509;
-        margin-left: 15px;
+        margin-left: 5px;
     }
 
     /* For WebKit browsers (Chrome, Safari, Edge) */
