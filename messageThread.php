@@ -1,6 +1,9 @@
 <?php
 session_start();
-require_once 'db_connect.php'; // Your database connection file
+$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+if (!$con) {
+    die("Error: Could not connect to the database.");
+}
 
 // Get recipient ID from URL
 $recipient_id = isset($_GET['recipient_id']) ? (int)$_GET['recipient_id'] : 0;

@@ -1,6 +1,9 @@
 <?php
 session_start();
-require_once 'db_connect.php';
+$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+if (!$con) {
+    die("Error: Could not connect to the database.");
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_SESSION['user'])) {
     $sender_id = $_SESSION['user']['userID'];
