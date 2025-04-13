@@ -180,7 +180,7 @@ function formatLastPlayedTime($timestamp)
         background-color: #ffb481;
         border-radius: 10px;
         padding: 20px;
-        height: 680px;
+        height: 687px;
     }
 
     /* Friend Cards */
@@ -213,6 +213,7 @@ function formatLastPlayedTime($timestamp)
     .friend-name {
         font-size: 1.4rem;
         font-weight: bold;
+        color: #fff0bf;
         margin-bottom: 5px;
         white-space: nowrap;
         overflow: hidden;
@@ -322,23 +323,43 @@ function formatLastPlayedTime($timestamp)
         margin-left: 15px;
     }
 
-    /* Scrollbars */
+    /* For WebKit browsers (Chrome, Safari, Edge) */
     .sidebar-section::-webkit-scrollbar {
-        width: 8px;
+        width: 12px;
+        /* Keep scrollbar width */
     }
 
     .sidebar-section::-webkit-scrollbar-track {
-        background: #f1f1f1;
-        border-radius: 10px;
+        background: transparent;
+        /* Make track transparent */
     }
 
     .sidebar-section::-webkit-scrollbar-thumb {
-        background: #888;
-        border-radius: 10px;
+        background-color: #888;
+        /* Keep thumb visible */
+        border-radius: 6px;
+        border: 3px solid transparent;
+        /* Creates padding effect */
+        background-clip: content-box;
+        /* Contains thumb within padding */
     }
 
     .sidebar-section::-webkit-scrollbar-thumb:hover {
-        background: #555;
+        background-color: #555;
+        /* Hover state for thumb */
+    }
+
+    /* Hide scrollbar buttons (arrows) if you want */
+    .sidebar-section::-webkit-scrollbar-button {
+        display: none;
+    }
+
+    /* For Firefox */
+    .sidebar-section {
+        scrollbar-width: thin;
+        /* "auto" or "thin" */
+        scrollbar-color: #888 transparent;
+        /* thumb and track color */
     }
 
     /* Style for the court link */
@@ -471,7 +492,7 @@ function formatLastPlayedTime($timestamp)
             <div class="sidebar-section">
                 <?php foreach ($incomingRequests as $req): ?>
                     <div class="request-card">
-                        <img src="<?= htmlspecialchars($req['profilePicture']) ?>" class="request-pic">
+                        <img src="<?= htmlspecialchars($req['profilePicture'] ?? 'Images/Icons/blackpfp.svg') ?>" class="request-pic">
                         <div class="request-info">
                             <div class="request-name"><?= htmlspecialchars($req['userName']) ?></div>
                         </div>
@@ -490,7 +511,7 @@ function formatLastPlayedTime($timestamp)
             <div class="sidebar-section">
                 <?php foreach ($sentRequests as $req): ?>
                     <div class="request-card">
-                        <img src="<?= htmlspecialchars($req['profilePicture']) ?>" class="request-pic">
+                        <img src="<?= htmlspecialchars($req['profilePicture'] ?? 'Images/Icons/blackpfp.svg') ?>" class="request-pic">
                         <div class="request-info">
                             <div class="request-name"><?= htmlspecialchars($req['userName']) ?></div>
                             <div>Pending</div>
@@ -513,7 +534,7 @@ function formatLastPlayedTime($timestamp)
                 <?php foreach ($friends as $friend): ?>
                     <div class="friend-card">
                         <div class="profile-pic-container">
-                            <img src="<?= htmlspecialchars($friend['profilePicture']) ?>" class="profile-pic">
+                            <img src="<?= htmlspecialchars($friend['profilePicture'] ?? 'Images/Icons/blackpfp.svg') ?>" class="profile-pic">
                             <?php if ($friend['isFavorite']): ?>
                                 <img src="Images/Icons/<?= $friend['isOnline'] ? 'favoriteOnline.svg' : 'favoriteOffline.svg' ?>"
                                     class="status-icon favorite-icon"
