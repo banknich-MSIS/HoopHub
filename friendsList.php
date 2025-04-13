@@ -170,7 +170,8 @@ function formatLastPlayedTime($timestamp)
         border-radius: 10px;
         padding: 15px;
         overflow-y: auto;
-        max-height: 45vh;
+        height: 275px;
+        width: 90%;
     }
 
     /* Right Main Content */
@@ -316,6 +317,7 @@ function formatLastPlayedTime($timestamp)
         font-size: 1.3rem;
         margin-bottom: 10px;
         color: #aa3509;
+        margin-left: 15px;
     }
 
     /* Scrollbars */
@@ -504,7 +506,7 @@ function formatLastPlayedTime($timestamp)
 
         <!-- Right Main Content -->
         <div class="main">
-            <h1>Friends List</h1>
+            <h1>Friends</h1>
             <div class="friend-container">
                 <?php foreach ($friends as $friend): ?>
                     <div class="friend-card">
