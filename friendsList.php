@@ -315,7 +315,7 @@ function formatLastPlayedTime($timestamp)
         color: #aa3509;
     }
 
-    h3 {
+    .infoh3 {
         font-size: 1.3rem;
         margin-bottom: 10px;
         color: #aa3509;
@@ -467,7 +467,7 @@ function formatLastPlayedTime($timestamp)
     <main class="main-content">
         <!-- Left Sidebar -->
         <div class="sidebar">
-            <h3>Incoming Requests</h3>
+            <h3 class="infoh3">Incoming Requests</h3>
             <div class="sidebar-section">
                 <?php foreach ($incomingRequests as $req): ?>
                     <div class="request-card">
@@ -486,7 +486,7 @@ function formatLastPlayedTime($timestamp)
                 <?php endforeach; ?>
             </div>
 
-            <h3>Sent Requests</h3>
+            <h3 class="infoh3">Sent Requests</h3>
             <div class="sidebar-section">
                 <?php foreach ($sentRequests as $req): ?>
                     <div class="request-card">
@@ -507,8 +507,8 @@ function formatLastPlayedTime($timestamp)
         </div>
 
         <!-- Right Main Content -->
-        <h1>Friends</h1>
         <div class="main">
+            <h1>Friends</h1>
             <div class="friend-container">
                 <?php foreach ($friends as $friend): ?>
                     <div class="friend-card">
