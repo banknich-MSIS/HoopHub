@@ -507,8 +507,8 @@ function formatLastPlayedTime($timestamp)
         </div>
 
         <!-- Right Main Content -->
+        <h1>Friends</h1>
         <div class="main">
-            <h1>Friends</h1>
             <div class="friend-container">
                 <?php foreach ($friends as $friend): ?>
                     <div class="friend-card">
