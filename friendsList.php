@@ -177,7 +177,7 @@ function formatLastPlayedTime($timestamp)
     /* Right Main Content */
     .main {
         flex: 1;
-        background-color: #f5f5f5;
+        background-color: #ffb481;
         border-radius: 10px;
         padding: 20px;
     }
@@ -201,32 +201,6 @@ function formatLastPlayedTime($timestamp)
         position: relative;
     }
 
-    .profile-pic-container {
-        position: relative;
-        width: 70px;
-        height: 70px;
-        margin-right: 15px;
-        flex-shrink: 0;
-    }
-
-    .profile-pic {
-        width: 100%;
-        height: 100%;
-        border-radius: 50%;
-        object-fit: cover;
-    }
-
-    .status-icon {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 20px;
-        height: 20px;
-        border-radius: 50%;
-        border: 2px solid white;
-        background: white;
-    }
-
     .friend-info {
         flex-grow: 1;
         min-width: 0;
@@ -244,7 +218,7 @@ function formatLastPlayedTime($timestamp)
 
     .friend-status {
         font-size: 0.9rem;
-        color: #666;
+        color: var(--text-light);
     }
 
     .friend-actions {
@@ -318,27 +292,27 @@ function formatLastPlayedTime($timestamp)
 
     .decline-btn,
     .cancel-btn {
-        background-color: #f44336;
-        color: white;
+        background-color: var(--background-color);
+        color: var(--text-secondary);
     }
 
     /* Headers */
     h1 {
         font-size: 1.8rem;
         margin-bottom: 15px;
-        color: #333;
+        color: var(--text-primary);
     }
 
     h2 {
         font-size: 1.5rem;
         margin-bottom: 15px;
-        color: #444;
+        color: var(--text-primary);
     }
 
     h3 {
         font-size: 1.3rem;
         margin-bottom: 10px;
-        color: #555;
+        color: var(--text-primary);
     }
 
     /* Scrollbars */
@@ -358,6 +332,36 @@ function formatLastPlayedTime($timestamp)
 
     .sidebar-section::-webkit-scrollbar-thumb:hover {
         background: #555;
+    }
+
+    /* Style for the court link */
+    .court-link {
+        color: #1a73e8;
+        /* Google blue - recognizable as clickable */
+        font-weight: bold;
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+
+    .court-link:hover {
+        color: #0d5bbc;
+        /* Slightly darker on hover */
+        text-decoration: underline;
+    }
+
+    /* For last played court (less prominent but still clickable) */
+    .last-played-link {
+        color: #5f6368;
+        /* Dark gray */
+        font-weight: 600;
+        /* Semi-bold */
+        text-decoration: none;
+    }
+
+    .last-played-link:hover {
+        color: #3c4043;
+        /* Darker gray on hover */
+        text-decoration: underline;
     }
 </style>
 
@@ -524,9 +528,10 @@ function formatLastPlayedTime($timestamp)
                             <div class="friend-name"><?= htmlspecialchars($friend['userName']) ?></div>
                             <div class="friend-status">
                                 <?php if ($friend['activeCourtID']): ?>
-                                    Playing at <?= htmlspecialchars($friend['activeCourtName']) ?>
+                                    Playing at <a href="courtDetails.php?courtID=<?= $friend['activeCourtID'] ?>" class="court-link"><?= htmlspecialchars($friend['activeCourtName']) ?></a>
                                 <?php elseif ($friend['lastCourtID']): ?>
-                                    Last played <?= formatLastPlayedTime($friend['lastPlayedTime']) ?>
+                                    Last played at <a href="courtDetails.php?courtID=<?= $friend['lastCourtID'] ?>" class="last-played-link"><?= htmlspecialchars($friend['lastCourtName']) ?></a>
+                                    <?= formatLastPlayedTime($friend['lastPlayedTime']) ?>
                                 <?php else: ?>
                                     Never played
                                 <?php endif; ?>
