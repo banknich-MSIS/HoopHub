@@ -403,14 +403,13 @@ $userID = $_SESSION['userID'] ?? null;
             <div class="trainers-container">
                 <div class="trainers-column">
                     <?php
-                    // Fetch 2-3 trainers or teams
                     $trainersQuery = "
-                    SELECT u.userID, u.firstName, u.lastName, u.profilePicture, t.specialty, t.experienceYears
-                    FROM User u
-                    JOIN Trainer t ON u.userID = t.userID
-                    WHERE u.userTypeID = 2 -- Assuming userTypeID 2 is for trainers
-                    LIMIT 3;
-                ";
+                SELECT u.userID, u.firstName, u.lastName, u.profilePicture, t.specialty, t.experienceYears
+                FROM User u
+                JOIN Trainer t ON u.userID = t.userID
+                WHERE u.userTypeID = 2
+                LIMIT 3;
+            ";
                     $trainersResult = mysqli_query($con, $trainersQuery);
                     if (!$trainersResult) {
                         die("Database error: " . mysqli_error($con));
@@ -420,33 +419,37 @@ $userID = $_SESSION['userID'] ?? null;
                     foreach ($trainers as $trainer):
                     ?>
                         <div class="trainer-card">
-                            <!-- Profile Picture with Default (uncommented and updated) -->
-                            <img src="<?php echo htmlspecialchars($trainer['profilePicture'] ?? 'Images/Icons/blackpfp.svg'); ?>"
-                                alt="Profile Picture"
-                                class="trainer-image">
+                            <!-- Clickable Profile Picture and Name -->
+                            <a href="viewProfile.php?userID=<?= $trainer['userID'] ?>" class="trainer-profile-link">
+                                <img src="<?= htmlspecialchars($trainer['profilePicture'] ?? 'Images/Icons/blackpfp.svg') ?>"
+                                    alt="Profile Picture"
+                                    class="trainer-image">
+                            </a>
 
                             <div class="trainer-details">
-                                <h2><?php echo htmlspecialchars($trainer['firstName'] . ' ' . $trainer['lastName']); ?></h2>
-                                <h3><?php echo htmlspecialchars($trainer['specialty']); ?></h3>
-                                <h3><?php echo htmlspecialchars($trainer['experienceYears'] . ' years experience'); ?></h3>
+                                <a href="viewProfile.php?userID=<?= $trainer['userID'] ?>" class="trainer-profile-link">
+                                    <h2><?= htmlspecialchars($trainer['firstName'] . ' ' . $trainer['lastName']) ?></h2>
+                                    <h3><?= htmlspecialchars($trainer['specialty']) ?></h3>
+                                    <h3><?= htmlspecialchars($trainer['experienceYears'] . ' years experience') ?></h3>
+                                </a>
                             </div>
 
-                            <!-- Updated RSVP Button with Conditional Action -->
+                            <!-- Contact Button (unchanged) -->
                             <button class="trainer-rsvp-button"
                                 <?php if (isset($_SESSION['user'])): ?>
-                                onclick="window.location.href='messageThread.php?recipient_id=<?php echo $trainer['userID']; ?>'"
+                                onclick="window.location.href='messageThread.php?recipient_id=<?= $trainer['userID'] ?>'"
                                 <?php else: ?>
                                 onclick="showLoginPopup()"
                                 <?php endif; ?>>
-                                <?php echo isset($_SESSION['user']) ? 'Contact' : 'Log In to Contact'; ?>
+                                <?= isset($_SESSION['user']) ? 'Contact' : 'Log In to Contact' ?>
                             </button>
                         </div>
                     <?php endforeach; ?>
-                </div> <!-- Close the trainers-column div -->
+                </div>
                 <div class="trainers-img-column">
                     <img src="Images/trainingPhotoCommunityPageCropped.png" alt="Training Photo">
                 </div>
-            </div> <!-- Close the trainers-container div -->
+            </div>
         </section>
 
         <!-- Busy Courts Near You Section -->
