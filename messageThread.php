@@ -220,35 +220,36 @@ $recipient['profilePicture'] = $recipient['profilePicture'] ?? 'Images/Icons/bla
             </ul>
         </nav>
     </header>
+    <div class="main">
+        <div class="message-thread">
+            <div class="thread-header">
+                <img src="<?= htmlspecialchars($recipient['profilePicture']) ?>" alt="<?= htmlspecialchars($recipient['userName']) ?>">
+                <h3><?= htmlspecialchars($recipient['userName'] ?? 'Unknown User') ?></h3>
+            </div>
 
-    <div class="message-thread">
-        <div class="thread-header">
-            <img src="<?= htmlspecialchars($recipient['profilePicture']) ?>" alt="<?= htmlspecialchars($recipient['userName']) ?>">
-            <h3><?= htmlspecialchars($recipient['userName'] ?? 'Unknown User') ?></h3>
-        </div>
+            <div class="messages-container" id="messagesContainer">
+                <!-- Messages load here via AJAX -->
+                <?php include 'fetchMessages.php'; ?>
+            </div>
 
-        <div class="messages-container" id="messagesContainer">
-            <!-- Messages load here via AJAX -->
-            <?php include 'fetchMessages.php'; ?>
-        </div>
-
-        <div class="message-input-area">
-            <form id="messageForm" onsubmit="sendMessage(event)">
-                <div class="input-group">
-                    <textarea
-                        id="messageText"
-                        placeholder="Type your message..."
-                        rows="1"
-                        oninput="autoGrow(this)"
-                        required></textarea>
-                    <button type="submit" id="sendButton">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="22" y1="2" x2="11" y2="13"></line>
-                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                        </svg>
-                    </button>
-                </div>
-            </form>
+            <div class="message-input-area">
+                <form id="messageForm" onsubmit="sendMessage(event)">
+                    <div class="input-group">
+                        <textarea
+                            id="messageText"
+                            placeholder="Type your message..."
+                            rows="1"
+                            oninput="autoGrow(this)"
+                            required></textarea>
+                        <button type="submit" id="sendButton">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 
