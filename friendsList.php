@@ -537,6 +537,8 @@ function formatLastPlayedTime($timestamp)
             <div class="sidebar-section">
                 <?php foreach ($incomingRequests as $req): ?>
                     <div class="request-card">
+                        <a href="viewProfile.php?userID=<?= $req['userID'] ?>" class="card-link"></a>
+
                         <img src="<?= htmlspecialchars($req['profilePicture'] ?? 'Images/Icons/blackpfp.svg') ?>" class="request-pic">
                         <div class="request-info">
                             <div class="request-name"><?= htmlspecialchars($req['userName']) ?></div>
@@ -554,7 +556,7 @@ function formatLastPlayedTime($timestamp)
 
             <h3 class="infoh3">Sent Requests</h3>
             <div class="sidebar-section">
-                <?php foreach ($incomingRequests as $req): ?>
+                <?php foreach ($sentRequests as $req): ?>
                     <div class="request-card">
                         <!-- Wrapper link for entire card (except buttons) -->
                         <a href="viewProfile.php?userID=<?= $req['userID'] ?>" class="card-link"></a>
@@ -566,8 +568,7 @@ function formatLastPlayedTime($timestamp)
                         <div class="request-actions">
                             <form action="friendAction.php" method="POST" style="display:inline;">
                                 <input type="hidden" name="friendID" value="<?= $req['userID'] ?>">
-                                <button type="submit" name="action" value="accept" class="accept-btn">Accept</button>
-                                <button type="submit" name="action" value="decline" class="decline-btn">Decline</button>
+                                <button type="submit" name="action" value="cancel" class="cancel-btn">Cancel</button>
                             </form>
                         </div>
                     </div>
