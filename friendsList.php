@@ -390,6 +390,45 @@ function formatLastPlayedTime($timestamp)
     .last-played-link:hover {
         text-decoration: underline;
     }
+
+    .friend-card,
+    .request-card {
+        position: relative;
+    }
+
+    .card-link {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1;
+        opacity: 0;
+    }
+
+    /* Make sure buttons stay clickable */
+    .friend-actions,
+    .request-actions,
+    .friend-actions *,
+    .request-actions * {
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Hover effects */
+    .friend-card:hover,
+    .request-card:hover {
+        background-color: #9a2e08;
+        /* Slightly darker */
+        cursor: pointer;
+    }
+
+    /* Prevent nested links from breaking layout */
+    .friend-info a,
+    .friend-status a {
+        position: relative;
+        z-index: 2;
+    }
 </style>
 
 <!-- Login Popup -->
@@ -515,17 +554,20 @@ function formatLastPlayedTime($timestamp)
 
             <h3 class="infoh3">Sent Requests</h3>
             <div class="sidebar-section">
-                <?php foreach ($sentRequests as $req): ?>
+                <?php foreach ($incomingRequests as $req): ?>
                     <div class="request-card">
+                        <!-- Wrapper link for entire card (except buttons) -->
+                        <a href="viewProfile.php?userID=<?= $req['userID'] ?>" class="card-link"></a>
+
                         <img src="<?= htmlspecialchars($req['profilePicture'] ?? 'Images/Icons/blackpfp.svg') ?>" class="request-pic">
                         <div class="request-info">
                             <div class="request-name"><?= htmlspecialchars($req['userName']) ?></div>
-                            <div>Pending</div>
                         </div>
                         <div class="request-actions">
                             <form action="friendAction.php" method="POST" style="display:inline;">
                                 <input type="hidden" name="friendID" value="<?= $req['userID'] ?>">
-                                <button type="submit" name="action" value="cancel" class="cancel-btn">Cancel</button>
+                                <button type="submit" name="action" value="accept" class="accept-btn">Accept</button>
+                                <button type="submit" name="action" value="decline" class="decline-btn">Decline</button>
                             </form>
                         </div>
                     </div>
@@ -539,6 +581,9 @@ function formatLastPlayedTime($timestamp)
             <div class="friend-container">
                 <?php foreach ($friends as $friend): ?>
                     <div class="friend-card">
+                        <!-- Wrapper link for entire card (except buttons) -->
+                        <a href="viewProfile.php?userID=<?= $friend['userID'] ?>" class="card-link"></a>
+
                         <div class="profile-pic-container">
                             <img src="<?= htmlspecialchars($friend['profilePicture'] ?? 'Images/Icons/blackpfp.svg') ?>" class="profile-pic">
                             <?php if ($friend['isFavorite']): ?>
@@ -770,6 +815,23 @@ function formatLastPlayedTime($timestamp)
                 if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) {
                     if (navLinks.classList.contains("active")) {
                         toggleNav();
+                    }
+                }
+            });
+
+            document.addEventListener('click', function(e) {
+                // If clicked on a card link
+                if (e.target.classList.contains('card-link')) {
+                    e.preventDefault();
+                    window.location.href = e.target.getAttribute('href');
+                }
+
+                // If clicked inside a card but not on a button/link
+                const card = e.target.closest('.friend-card, .request-card');
+                if (card && !e.target.closest('.friend-actions, .request-actions, a')) {
+                    const link = card.querySelector('.card-link');
+                    if (link) {
+                        window.location.href = link.getAttribute('href');
                     }
                 }
             });
