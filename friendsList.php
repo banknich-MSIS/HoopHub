@@ -581,8 +581,8 @@ function formatLastPlayedTime($timestamp)
             <span class="close">&times;</span>
             <p>Are you sure you want to remove this user as a friend?</p>
             <div class="popup-buttons">
-                <button id="confirmRemoveBtn">Yes</button>
-                <button id="cancelRemoveBtn">Cancel</button>
+                <button id="confirmRemoveBtn" class="trainer-rsvp-button">Yes</button>
+                <button id="cancelRemoveBtn" class="trainer-rsvp-button">Cancel</button>
             </div>
         </div>
     </div>
