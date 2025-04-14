@@ -420,15 +420,25 @@ $userID = $_SESSION['userID'] ?? null;
                     foreach ($trainers as $trainer):
                     ?>
                         <div class="trainer-card">
-                            <!--<img src="< ?php echo htmlspecialchars($trainer['profilePicture'] ?? 'Images/Icons/profileIcon.svg'); ?>" alt="Profile Picture" class="trainer-image"> -->
+                            <!-- Profile Picture with Default -->
+                            <img src="<?= htmlspecialchars($trainer['profilePicture'] ?? 'Images/Icons/blackpfp.svg') ?>"
+                                alt="Profile Picture"
+                                class="trainer-image">
+
                             <div class="trainer-details">
-                                <h2><?php echo htmlspecialchars($trainer['firstName'] . ' ' . $trainer['lastName']); ?></h2>
-                                <h3><?php echo htmlspecialchars($trainer['specialty']); ?></h3>
-                                <h3><?php echo htmlspecialchars($trainer['experienceYears'] . ' years experience'); ?></h3>
+                                <h2><?= htmlspecialchars($trainer['firstName'] . ' ' . $trainer['lastName']) ?></h2>
+                                <h3><?= htmlspecialchars($trainer['specialty']) ?></h3>
+                                <h3><?= htmlspecialchars($trainer['experienceYears'] . ' years experience') ?></h3>
                             </div>
-                            <button class="trainer-rsvp-button" data-trainer-id="<?php echo $trainer['userID']; ?>">
-                                <?php echo isset($_SESSION['user']) ? 'Contact' : 'Log In to Contact'; ?>
-                            </button>
+
+                            <!-- Conditional Contact Button -->
+                            <?php if (isset($_SESSION['user'])): ?>
+                                <a href="messageThread.php?recipient_id=<?= $trainer['userID'] ?>">
+                                    <button>Message</button>
+                                </a>
+                            <?php else: ?>
+                                <button onclick="showLoginPopup()">Login to Contact</button>
+                            <?php endif; ?>
                         </div>
                     <?php endforeach; ?>
                 </div> <!-- Close the trainers-column div -->
