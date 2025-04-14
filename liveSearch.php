@@ -121,7 +121,7 @@ if (!empty($results)): ?>
 
         if ($friendshipStatus == "pending") {
             if ($requestSender == ($_SESSION["user"]["userID"] ?? null)) {
-                $buttonText = "Request Sent (Cancel)";
+                $buttonText = "Request Sent";
                 $action = "cancel";
                 $buttonClass = "btn-secondary";
             } else {

@@ -235,8 +235,9 @@ function formatLastPlayedTime($timestamp)
     }
 
     .friend-actions button {
-        padding: 8px 15px;
+        padding: 10px 30px;
         border: none;
+        font-weight: bold;
         border-radius: 5px;
         cursor: pointer;
         white-space: nowrap;
@@ -292,7 +293,8 @@ function formatLastPlayedTime($timestamp)
     .request-actions button {
         border: none;
         border-radius: 5px;
-        padding: 5px 10px;
+        padding: 10px 30px;
+        font-weight: bold;
         cursor: pointer;
     }
 

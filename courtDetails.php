@@ -281,7 +281,7 @@ mysqli_close($con);
 
                             if ($friendshipStatus == "pending") {
                                 if ($requestSender == ($_SESSION["user"]["userID"] ?? null)) {
-                                    $buttonText = "Request Sent (Cancel)";
+                                    $buttonText = "Request Sent";
                                     $action = "cancel";
                                     $buttonClass = "btn-secondary";
                                 } else {
@@ -818,7 +818,7 @@ mysqli_close($con);
 
                         // Update UI based on action
                         if (action === 'send') {
-                            button.textContent = 'Request Sent (Cancel)';
+                            button.textContent = 'Request Sent';
                             button.className = 'btn-secondary';
                             form.querySelector('input[name="action"]').value = 'cancel';
                         } else if (action === 'cancel') {
