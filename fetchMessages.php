@@ -4,6 +4,7 @@ $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds"
 if (!$con) {
     die("Error: Could not connect to the database.");
 }
+
 $recipient_id = (int)$_GET['recipient_id'];
 $user_id = $_SESSION['user']['userID'] ?? 0;
 
@@ -20,6 +21,10 @@ if ($user_id > 0 && $recipient_id > 0) {
     $stmt->execute();
     $messages = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 
+    if (empty($messages)) {
+        echo '<div class="no-messages">Start a new conversation!</div>';
+    }
+
     foreach ($messages as $msg) {
         $is_sender = $msg['sender_id'] == $user_id;
         $profilePic = $msg['profilePicture'] ?? 'Images/Icons/blackpfp.svg';
@@ -35,5 +40,7 @@ if ($user_id > 0 && $recipient_id > 0) {
         </div>
 <?php
     }
+} else {
+    echo '<div class="no-messages">Unable to load messages</div>';
 }
 ?>

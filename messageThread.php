@@ -112,6 +112,64 @@ if ($recipient_id > 0) {
             padding: 0 20px;
             border-radius: 20px;
         }
+
+        .message-input-area {
+            padding: 12px 16px;
+            background: #fff;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        #messageText {
+            flex: 1;
+            min-height: 40px;
+            max-height: 120px;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            resize: none;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        #messageText:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        #sendButton {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        #sendButton:hover {
+            background: #0069d9;
+        }
+
+        #sendButton svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        #sendButton:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+        }
     </style>
 </head>
 
@@ -164,9 +222,23 @@ if ($recipient_id > 0) {
             <?php include 'fetchMessages.php'; ?>
         </div>
 
-        <div class="message-input">
-            <textarea id="messageText" placeholder="Type your message..."></textarea>
-            <button id="sendButton" onclick="sendMessage()">Send</button>
+        <div class="message-input-area">
+            <form id="messageForm" onsubmit="sendMessage(event)">
+                <div class="input-group">
+                    <textarea
+                        id="messageText"
+                        placeholder="Type your message..."
+                        rows="1"
+                        oninput="autoGrow(this)"
+                        required></textarea>
+                    <button type="submit" id="sendButton">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -225,21 +297,36 @@ if ($recipient_id > 0) {
                 });
         }
 
-        function sendMessage() {
-            const message = document.getElementById('messageText').value.trim();
+        async function sendMessage(event) {
+            event.preventDefault();
+
+            const messageInput = document.getElementById('messageText');
+            const message = messageInput.value.trim();
+            const sendButton = document.getElementById('sendButton');
+
             if (message === '') return;
 
-            fetch('sendMessage.php', {
+            sendButton.disabled = true;
+
+            try {
+                const response = await fetch('sendMessage.php', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
                     },
                     body: `recipient_id=<?= $recipient_id ?>&message=${encodeURIComponent(message)}`
-                })
-                .then(() => {
-                    document.getElementById('messageText').value = '';
-                    loadMessages();
                 });
+
+                if (response.ok) {
+                    messageInput.value = '';
+                    messageInput.style.height = 'auto';
+                    loadMessages();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            } finally {
+                sendButton.disabled = false;
+            }
         }
 
         function scrollToBottom() {
@@ -251,6 +338,10 @@ if ($recipient_id > 0) {
         document.addEventListener('DOMContentLoaded', () => {
             loadMessages();
             scrollToBottom();
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('messageText').focus();
         });
     </script>
 </body>
