@@ -159,6 +159,7 @@ $recipient['profilePicture'] = $recipient['profilePicture'] ?? 'Images/Icons/bla
             font-family: inherit;
             font-size: 14px;
             transition: border-color 0.3s;
+            transition: height 0.2s ease-out;
         }
 
         #messageText:focus {
@@ -253,9 +254,10 @@ $recipient['profilePicture'] = $recipient['profilePicture'] ?? 'Images/Icons/bla
                             placeholder="Type your message..."
                             rows="1"
                             oninput="autoGrow(this)"
+                            style="height: 40px; overflow-y: hidden;"
                             required></textarea>
                         <button type="submit" id="sendButton">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <line x1="22" y1="2" x2="11" y2="13"></line>
                                 <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
                             </svg>
@@ -321,6 +323,18 @@ $recipient['profilePicture'] = $recipient['profilePicture'] ?? 'Images/Icons/bla
                 });
         }
 
+        function autoGrow(element) {
+            element.style.height = "auto";
+            element.style.height = (element.scrollHeight) + "px";
+
+            // Limit to max-height
+            if (element.scrollHeight > 120) {
+                element.style.overflowY = 'auto';
+            } else {
+                element.style.overflowY = 'hidden';
+            }
+        }
+
         async function sendMessage(event) {
             event.preventDefault();
 
@@ -362,6 +376,12 @@ $recipient['profilePicture'] = $recipient['profilePicture'] ?? 'Images/Icons/bla
         document.addEventListener('DOMContentLoaded', () => {
             loadMessages();
             scrollToBottom();
+        });
+
+        document.getElementById('messageText').addEventListener('paste', function(e) {
+            setTimeout(() => {
+                autoGrow(this);
+            }, 0);
         });
 
         document.addEventListener('DOMContentLoaded', () => {
