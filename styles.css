@@ -754,287 +754,287 @@ nav ul li a img {
 }
 
 /*////////////////////////////////// COURT SEARCH PAGE /////////////////////////////////////////*/
- .court-banner {
-    transition: background-color 0.3s ease-in-out; /* Smooth transitions */
-    height: 45%; /* Banner takes up 30% of the square */
-    padding: 3%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background-color: var(--primary-color);
-    position: relative;
-  }
-  
-  .court-banner:hover {
-    background-color: var(--button-hover-color-1);
-  }
-  
-  .court-banner h2 {
-    margin: 0;
-    font-size: x-large;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    max-width: 380px;
-    border-bottom: 1.5px solid var(--accent-color);
-    text-align: left;
-    color: var(--text-light);
-  }
-  
-  .court-banner p {
-    margin: 0;
-    font-size: 20px; /* Responsive font size */
-    text-align: left;
-    color: var(--text-light);
-  }
-  
-  .court-banner p strong {
-    font-weight: bold;
-  }
-  
-  .court-card {
-    display: flex;
-    flex-direction: column;
-    border: 1.5px solid var(--accent-color);
-    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out,
-      background-color 0.3s ease-in-out; /* Smooth transitions */
-    border-radius: 8px;
-    height: 400px;
-    margin: 0 auto;
-    max-width: 400px;
-    overflow: hidden; /* Ensure content stays within the card */
-    background-color: var(--background-color);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  }
-  
-  .court-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    background-color: var(--button-hover-color-1);
-  }
-  
-  .pagination-container {
-    display: flex;
-    justify-content: center;
-    gap: 5px;
-    margin: 20px 0;
-    padding: 10px;
-  }
-  
-  .pagination-container button {
-    padding: 8px 12px;
-    border: 1px solid #aa3509;
-    background: white;
-    color: #aa3509;
-    border-radius: 4px;
-    cursor: pointer;
-  }
-  
-  .pagination-container button.active {
-    background: #aa3509;
-    color: white;
-  }
-  
-  .pagination-container button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-  
-  input#location-search {
-    background: none;
-    border: 1px solid var(--secondary-color);
-    color: var(--text-secondary);
-    padding: 9px;
-    border-radius: 5px;
-  }
-  
-  #location-search::placeholder {
-    color: var(--text-secondary);
-    opacity: 1; /* Ensures full opacity */
-  }
-  
-  .popup-view-players {
-    display: none;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background-color: var(--background-color);
-    padding: 40px !important;
-    padding-top: 20px !important;
-    border-radius: 10px;
-    border: 2px solid var(--accent-color);
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-    z-index: 1002;
-    width: 550px !important;
-    height: auto;
-    text-align: left !important;
-  }
-  
-  .popup-content-view-players {
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-    max-height: 700px;
-  }
-  
-  div#playerList-18 {
-    gap: 15px;
-    display: grid;
-  }
-  
-  #addCourtPopup {
-    display: none; /* Hidden by default */
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background-color: var(--background-color);
-    padding: 35px;
-    border-radius: 10px;
-    border: 2px solid var(--accent-color);
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-    z-index: 1002; /* Ensure it's above other content */
-    width: 600px; /* Default width */
-    height: auto;
-    text-align: center;
-  }
-  
-  .popup-label-add-court {
-    text-align: left;
-    margin-left: 6%;
-    margin-top: 3%;
-    color: var(--accent-color);
-    font-weight: bold;
-  }
-  
-  .popup-content-add-court {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-  }
-  
-  .court-card-link {
-    text-decoration: none; /* Remove underline */
-    color: inherit; /* Inherit text color */
-    display: block; /* Make the link fill the container */
-  }
-  
-  /* Grid Layout for the Form */
-  .add-court-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr; /* Two equal columns */
-    gap: 0px 25px; /* Space between rows and columns */
-  }
-  
-  /* Style for Each Form Field */
-  .add-court-content .form-field {
-    display: flex;
-    flex-direction: column; /* Stack label above input */
-  }
-  
-  /* Alternate Fields Between Columns */
-  .add-court-content .form-field:nth-child(odd) {
-    grid-column: 1; /* Place odd-numbered fields in the first column */
-  }
-  
-  .add-court-content .form-field:nth-child(even) {
-    grid-column: 2; /* Place even-numbered fields in the second column */
-  }
-  
-  .add-court-content .form-field:last-child {
-    grid-column: 1 / -1; /* Span across all columns */
-    text-align: center; /* Center the button */
-  }
-  
-  .add-court-content .popup-input {
-    width: 100%;
-  }
-  
-  .grid-container-court-search {
-    display: grid;
-    grid-template-columns: 2fr 0.9fr;
-    gap: 20px;
-    padding-bottom: 20px;
-  }
-  
-  .court-card-image {
-    width: 100%;
-    height: 65%;
-    object-fit: cover;
-  }
-  
-  .court-search-right {
-    overflow-y: auto;
-    background: var(--accent-color2);
-    border-radius: 8px;
-  }
-  
-  .court-window-display {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    padding: 2rem;
-    height: 65vh;
-  }
-  
-  .court-search-container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 35px;
-    width: 90%;
-    max-width: 550px;
-    border-radius: 4px;
-    border: 1px solid var(--secondary-color);
-  }
-  
-  input#searchInput {
-    width: 100%;
-    color: var(--text-secondary);
-    padding: 9px;
-    background: none;
-    border: none;
-    margin-left: 5px;
-  }
-  
-  button#searchBtn {
-    border: none;
-    background: none;
-  }
-  
-  input#searchInput::placeholder {
-    color: var(--text-secondary);
-  }
-  
-  #map {
-    height: 50vh; /* Changed from 650px to viewport height for responsiveness */
-    width: 90%; /* Changed from 75% to percentage for responsiveness */
-    margin-top: 20px;
-    margin-left: auto;
-    margin-right: auto;
-    border-radius: 10px;
-    border: 2px solid var(--accent-color);
-    position: relative;
-  }
-  
-  .add-court-btn {
-    position: absolute;
-    bottom: 2%; /* Changed from 20px to percentage for responsiveness */
-    left: 2%; /* Changed from 20px to percentage for responsiveness */
-    background-color: var(--text-primary);
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    z-index: 1000;
-  }
-  
-  .find-court-h1 {
-    text-align: center;
-    color: var(--text-primary);
-  }
+.court-banner {
+  transition: background-color 0.3s ease-in-out; /* Smooth transitions */
+  height: 45%; /* Banner takes up 30% of the square */
+  padding: 3%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--primary-color);
+  position: relative;
+}
+
+.court-banner:hover {
+  background-color: var(--button-hover-color-1);
+}
+
+.court-banner h2 {
+  margin: 0;
+  font-size: x-large;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 380px;
+  border-bottom: 1.5px solid var(--accent-color);
+  text-align: left;
+  color: var(--text-light);
+}
+
+.court-banner p {
+  margin: 0;
+  font-size: 20px; /* Responsive font size */
+  text-align: left;
+  color: var(--text-light);
+}
+
+.court-banner p strong {
+  font-weight: bold;
+}
+
+.court-card {
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid var(--accent-color);
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out,
+    background-color 0.3s ease-in-out; /* Smooth transitions */
+  border-radius: 8px;
+  height: 400px;
+  margin: 0 auto;
+  max-width: 400px;
+  overflow: hidden; /* Ensure content stays within the card */
+  background-color: var(--background-color);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.court-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  background-color: var(--button-hover-color-1);
+}
+
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin: 20px 0;
+  padding: 10px;
+}
+
+.pagination-container button {
+  padding: 8px 12px;
+  border: 1px solid #aa3509;
+  background: white;
+  color: #aa3509;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pagination-container button.active {
+  background: #aa3509;
+  color: white;
+}
+
+.pagination-container button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input#location-search {
+  background: none;
+  border: 1px solid var(--secondary-color);
+  color: var(--text-secondary);
+  padding: 9px;
+  border-radius: 5px;
+}
+
+#location-search::placeholder {
+  color: var(--text-secondary);
+  opacity: 1; /* Ensures full opacity */
+}
+
+.popup-view-players {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--background-color);
+  padding: 40px !important;
+  padding-top: 20px !important;
+  border-radius: 10px;
+  border: 2px solid var(--accent-color);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  z-index: 1002;
+  width: 550px !important;
+  height: auto;
+  text-align: left !important;
+}
+
+.popup-content-view-players {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  max-height: 700px;
+}
+
+div#playerList-18 {
+  gap: 15px;
+  display: grid;
+}
+
+#addCourtPopup {
+  display: none; /* Hidden by default */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--background-color);
+  padding: 35px;
+  border-radius: 10px;
+  border: 2px solid var(--accent-color);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  z-index: 1002; /* Ensure it's above other content */
+  width: 600px; /* Default width */
+  height: auto;
+  text-align: center;
+}
+
+.popup-label-add-court {
+  text-align: left;
+  margin-left: 6%;
+  margin-top: 3%;
+  color: var(--accent-color);
+  font-weight: bold;
+}
+
+.popup-content-add-court {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.court-card-link {
+  text-decoration: none; /* Remove underline */
+  color: inherit; /* Inherit text color */
+  display: block; /* Make the link fill the container */
+}
+
+/* Grid Layout for the Form */
+.add-court-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Two equal columns */
+  gap: 0px 25px; /* Space between rows and columns */
+}
+
+/* Style for Each Form Field */
+.add-court-content .form-field {
+  display: flex;
+  flex-direction: column; /* Stack label above input */
+}
+
+/* Alternate Fields Between Columns */
+.add-court-content .form-field:nth-child(odd) {
+  grid-column: 1; /* Place odd-numbered fields in the first column */
+}
+
+.add-court-content .form-field:nth-child(even) {
+  grid-column: 2; /* Place even-numbered fields in the second column */
+}
+
+.add-court-content .form-field:last-child {
+  grid-column: 1 / -1; /* Span across all columns */
+  text-align: center; /* Center the button */
+}
+
+.add-court-content .popup-input {
+  width: 100%;
+}
+
+.grid-container-court-search {
+  display: grid;
+  grid-template-columns: 2fr 0.9fr;
+  gap: 20px;
+  padding-bottom: 20px;
+}
+
+.court-card-image {
+  width: 100%;
+  height: 65%;
+  object-fit: cover;
+}
+
+.court-search-right {
+  overflow-y: auto;
+  background: var(--accent-color2);
+  border-radius: 8px;
+}
+
+.court-window-display {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding: 2rem;
+  height: 65vh;
+}
+
+.court-search-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 35px;
+  width: 90%;
+  max-width: 550px;
+  border-radius: 4px;
+  border: 1px solid var(--secondary-color);
+}
+
+input#searchInput {
+  width: 100%;
+  color: var(--text-secondary);
+  padding: 9px;
+  background: none;
+  border: none;
+  margin-left: 5px;
+}
+
+button#searchBtn {
+  border: none;
+  background: none;
+}
+
+input#searchInput::placeholder {
+  color: var(--text-secondary);
+}
+
+#map {
+  height: 50vh; /* Changed from 650px to viewport height for responsiveness */
+  width: 90%; /* Changed from 75% to percentage for responsiveness */
+  margin-top: 20px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 10px;
+  border: 2px solid var(--accent-color);
+  position: relative;
+}
+
+.add-court-btn {
+  position: absolute;
+  bottom: 2%; /* Changed from 20px to percentage for responsiveness */
+  left: 2%; /* Changed from 20px to percentage for responsiveness */
+  background-color: var(--text-primary);
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+.find-court-h1 {
+  text-align: center;
+  color: var(--text-primary);
+}
 /*/////////////////////////// MOBILE COURT SEARCH ///////////////////////////*/
 
 @media (max-width: 768px) {
@@ -1154,7 +1154,6 @@ nav ul li a img {
     font-size: 0.95rem;
   }
 }
-
 
 /*/////////////////////////// DESKTOP OVERRIDES ///////////////////////////*/
 
@@ -1366,7 +1365,7 @@ nav ul li a img {
     gap: 10px;
     padding: 10px;
     border-bottom: 1px solid var(--accent-color);
-  }  
+  }
 
   .filter-bar.show {
     display: flex;
@@ -3367,122 +3366,129 @@ textarea#event-description {
   font-size: 2.5rem;
 }
 
-.trainers-img-column {
-  position: relative;
-  overflow: hidden; /* Hide overflowing parts */
-  width: 100%;
-  height: 80%;
-  border-radius: 8px;
-  margin: auto;
-}
-
-.trainers-img-column img {
-  height: 100%;
-  width: auto;
-  position: absolute;
-  border-radius: 8px;
-  right: 0;
-  max-width: none !important; /* Remove any forced width restrictions */
-  max-height: 100%;
-  object-fit: cover; /* Ensures cropping instead of squishing */
-}
-
-.trainers-text {
-  text-align: center;
-  margin-bottom: 2%;
-}
-
+/* Trainers Section Container */
 .trainers-container {
   display: grid;
-  grid-template-columns: 2fr 1fr; /* Two columns */
+  grid-template-columns: 2fr 1fr;
   gap: 3%;
   height: 40vw;
+  margin: 0 auto;
+  max-width: 1200px;
 }
 
 .trainers-column {
   display: flex;
-  justify-content: center;
   flex-direction: column;
-  width: 70%;
+  gap: 2%;
+  width: 90%;
   margin: 0 auto;
-  gap: 5%;
 }
 
-.trainers-text-column {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2vw;
-  color: var(--text-color);
-  text-align: center;
-}
-
+/* Trainer Card Layout */
 .trainer-card {
   display: flex;
   align-items: center;
+  gap: 3%;
+  padding: 2%;
   border: 1.5px solid var(--accent-color);
   border-radius: 8px;
-  padding: 3%;
-  position: relative;
   background-color: var(--primary-color);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
+/* Profile Image */
 .trainer-image {
-  position: absolute;
-  width: 15%;
-  height: 15%;
+  width: 60px;
+  height: 60px;
+  min-width: 60px;
   border-radius: 50%;
   object-fit: cover;
-  margin-right: 5%;
+  border: 2px solid var(--accent-color);
 }
 
+/* Text Details */
 .trainer-details {
   flex-grow: 1;
-  text-align: left;
-  margin-right: 5%;
+  padding-right: 2%;
 }
 
 .trainer-details h2 {
-  margin: 0;
+  margin: 0 0 8px 0;
+  padding-bottom: 8px;
   border-bottom: 1.5px solid var(--accent-color);
-  white-space: nowrap;
-  font-size: 1.5vw;
+  font-size: 1.2rem;
   color: var(--text-light);
-}
-
-button.trainer-rsvp-button {
-  background: var(--accent-color);
-  border: none;
-  cursor: pointer;
-  padding: 2% 4%;
-  color: var(--text-light);
-  border-radius: 8px;
-  font-weight: bold;
-}
-
-button.trainer-rsvp-button:hover {
-  background-color: var(--button-hover-color-2);
 }
 
 .trainer-details h3 {
-  margin: 0;
-  white-space: nowrap;
-  font-weight: 100;
-  font-size: 1vw;
+  margin: 4px 0;
+  font-weight: normal;
+  font-size: 0.9rem;
   color: var(--text-light);
 }
 
-.trainer-button {
-  font-size: 1vw;
-  padding: 2% 7%;
-  border: none;
-  border-radius: 8px;
+/* Contact Button */
+.trainer-rsvp-button {
   background: var(--accent-color);
+  border: none;
+  cursor: pointer;
+  padding: 8px 16px;
   color: var(--text-light);
-  text-decoration: none;
-  margin-left: auto;
-  margin-right: 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  white-space: nowrap;
+  transition: background-color 0.3s;
+}
+
+.trainer-rsvp-button:hover {
+  background-color: var(--button-hover-color-2);
+}
+
+/* Image Column */
+.trainers-img-column {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  height: 100%;
+}
+
+.trainers-img-column img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Text Column */
+.trainers-text-column {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--text-color);
+  text-align: center;
+  padding: 5%;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .trainers-container {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .trainer-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .trainer-details {
+    padding-right: 0;
+    margin-bottom: 10px;
+  }
+
+  .trainer-details h2 {
+    text-align: center;
+  }
 }
 
 /* Courts Section */

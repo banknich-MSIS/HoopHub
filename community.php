@@ -1179,24 +1179,6 @@ $userID = $_SESSION['userID'] ?? null;
 
         });
 
-        // Add event listeners to trainer button
-        document.addEventListener("click", function(event) {
-            if (event.target.classList.contains("trainer-rsvp-button")) {
-                event.preventDefault();
-                const trainerID = event.target.getAttribute("data-trainer-id");
-                const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
-
-                if (!isLoggedIn) {
-                    openPopup(document.getElementById("loginPopup"));
-                    return;
-                }
-
-                console.log("Contacting trainer with ID:", trainerID);
-                // Here you would implement the actual contact functionality
-                alert("You are now contacting the trainer!");
-            }
-        });
-
         // Function to handle check-in/check-out
         function handleCheckIn() {
             requireLogin(function() {
