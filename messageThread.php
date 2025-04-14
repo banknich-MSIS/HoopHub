@@ -5,30 +5,40 @@ if (!$con) {
     die("Error: Could not connect to the database.");
 }
 
-// Check if users are actually friends
-$stmt = $con->prepare("SELECT 1 FROM Friendship 
-                      WHERE ((userID1 = ? AND userID2 = ?) OR (userID1 = ? AND userID2 = ?))
-                      AND status = 'accepted'");
-$stmt->bind_param("iiii", $current_user_id, $recipient_id, $recipient_id, $current_user_id);
-$stmt->execute();
+// Get current user ID from session
+$current_user_id = $_SESSION['user']['userID'] ?? 0;
+$recipient_id = isset($_GET['recipient_id']) ? (int)$_GET['recipient_id'] : 0;
 
-if ($stmt->get_result()->num_rows === 0) {
-    die("You can only message friends.");
+// Verify both IDs are valid
+if ($current_user_id <= 0 || $recipient_id <= 0) {
+    die("Invalid user identification.");
 }
 
-// Get recipient ID from URL
-$recipient_id = isset($_GET['recipient_id']) ? (int)$_GET['recipient_id'] : 0;
+// Check friendship status (case-insensitive and with debug)
+$stmt = $con->prepare("SELECT status FROM Friendship 
+                      WHERE ((userID1 = ? AND userID2 = ?) OR (userID1 = ? AND userID2 = ?))");
+$stmt->bind_param("iiii", $current_user_id, $recipient_id, $recipient_id, $current_user_id);
+$stmt->execute();
+$result = $stmt->get_result();
+
+if ($result->num_rows === 0) {
+    die("No friendship exists between these users.");
+}
+
+$friendship = $result->fetch_assoc();
+if (strtolower($friendship['status']) !== 'accepted') {
+    die("Friendship status is: " . htmlspecialchars($friendship['status']) . ". Only accepted friends can message each other.");
+}
 
 // Fetch recipient info
 $recipient = [];
-if ($recipient_id > 0) {
-    $stmt = $con->prepare("SELECT userID, userName, profilePicture FROM User WHERE userID = ?");
-    $stmt->bind_param("i", $recipient_id);
-    $stmt->execute();
-    $recipient = $stmt->get_result()->fetch_assoc();
-    $recipient['profilePicture'] = $recipient['profilePicture'] ?? 'Images/Icons/blackpfp.svg';
-}
+$stmt = $con->prepare("SELECT userID, userName, profilePicture FROM User WHERE userID = ?");
+$stmt->bind_param("i", $recipient_id);
+$stmt->execute();
+$recipient = $stmt->get_result()->fetch_assoc();
+$recipient['profilePicture'] = $recipient['profilePicture'] ?? 'Images/Icons/blackpfp.svg';
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
