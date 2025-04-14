@@ -103,14 +103,14 @@ $recipient['profilePicture'] = $recipient['profilePicture'] ?? 'Images/Icons/bla
         }
 
         .sent {
-            background: #007bff;
+            background: #aa3509;
             color: white;
             margin-left: auto;
             border-bottom-right-radius: 0;
         }
 
         .received {
-            background: #e9ecef;
+            background: #fff0bf;
             margin-right: auto;
             border-bottom-left-radius: 0;
         }
@@ -164,14 +164,14 @@ $recipient['profilePicture'] = $recipient['profilePicture'] ?? 'Images/Icons/bla
 
         #messageText:focus {
             outline: none;
-            border-color: #007bff;
+            border-color: #aa3509;
         }
 
         #sendButton {
             width: 40px;
             height: 40px;
             border-radius: 50%;
-            background: #007bff;
+            background: #aa3509;
             color: white;
             border: none;
             cursor: pointer;
@@ -182,7 +182,7 @@ $recipient['profilePicture'] = $recipient['profilePicture'] ?? 'Images/Icons/bla
         }
 
         #sendButton:hover {
-            background: #0069d9;
+            background: #9a2e08;
         }
 
         #sendButton svg {
