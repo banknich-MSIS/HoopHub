@@ -14,20 +14,33 @@ if ($current_user_id <= 0 || $recipient_id <= 0) {
     die("Invalid user identification.");
 }
 
-// Check friendship status (case-insensitive and with debug)
-$stmt = $con->prepare("SELECT status FROM Friendship 
-                      WHERE ((userID1 = ? AND userID2 = ?) OR (userID1 = ? AND userID2 = ?))");
-$stmt->bind_param("iiii", $current_user_id, $recipient_id, $recipient_id, $current_user_id);
+// First check if recipient is a special type (trainer/admin)
+$stmt = $con->prepare("SELECT userTypeID FROM User WHERE userID = ?");
+$stmt->bind_param("i", $recipient_id);
 $stmt->execute();
-$result = $stmt->get_result();
+$recipient_type = $stmt->get_result()->fetch_assoc()['userTypeID'] ?? 0;
 
-if ($result->num_rows === 0) {
-    die("No friendship exists between these users.");
-}
+// Define allowed special types (trainer, admin)
+$allowed_special_types = [2, 3]; // Trainer and Admin
 
-$friendship = $result->fetch_assoc();
-if (strtolower($friendship['status']) !== 'accepted') {
-    die("Friendship status is: " . htmlspecialchars($friendship['status']) . ". Only accepted friends can message each other.");
+// Skip friendship check if recipient is a trainer/admin
+if (!in_array($recipient_type, $allowed_special_types)) {
+    // Regular member-to-member check
+    $stmt = $con->prepare("SELECT status FROM Friendship 
+                          WHERE ((userID1 = ? AND userID2 = ?) OR (userID1 = ? AND userID2 = ?))");
+    $stmt->bind_param("iiii", $current_user_id, $recipient_id, $recipient_id, $current_user_id);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    if ($result->num_rows === 0) {
+        die("No friendship exists between these users.");
+    }
+
+    $friendship = $result->fetch_assoc();
+    if (strtolower($friendship['status']) !== 'accepted') {
+        die("Friendship status is: " . htmlspecialchars($friendship['status']) .
+            ". Only accepted friends can message each other.");
+    }
 }
 
 // Fetch recipient info
