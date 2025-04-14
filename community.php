@@ -420,25 +420,26 @@ $userID = $_SESSION['userID'] ?? null;
                     foreach ($trainers as $trainer):
                     ?>
                         <div class="trainer-card">
-                            <!-- Profile Picture with Default -->
-                            <img src="<?= htmlspecialchars($trainer['profilePicture'] ?? 'Images/Icons/blackpfp.svg') ?>"
+                            <!-- Profile Picture with Default (uncommented and updated) -->
+                            <img src="<?php echo htmlspecialchars($trainer['profilePicture'] ?? 'Images/Icons/blackpfp.svg'); ?>"
                                 alt="Profile Picture"
                                 class="trainer-image">
 
                             <div class="trainer-details">
-                                <h2><?= htmlspecialchars($trainer['firstName'] . ' ' . $trainer['lastName']) ?></h2>
-                                <h3><?= htmlspecialchars($trainer['specialty']) ?></h3>
-                                <h3><?= htmlspecialchars($trainer['experienceYears'] . ' years experience') ?></h3>
+                                <h2><?php echo htmlspecialchars($trainer['firstName'] . ' ' . $trainer['lastName']); ?></h2>
+                                <h3><?php echo htmlspecialchars($trainer['specialty']); ?></h3>
+                                <h3><?php echo htmlspecialchars($trainer['experienceYears'] . ' years experience'); ?></h3>
                             </div>
 
-                            <!-- Conditional Contact Button -->
-                            <?php if (isset($_SESSION['user'])): ?>
-                                <a href="messageThread.php?recipient_id=<?= $trainer['userID'] ?>">
-                                    <button>Message</button>
-                                </a>
-                            <?php else: ?>
-                                <button onclick="showLoginPopup()">Login to Contact</button>
-                            <?php endif; ?>
+                            <!-- Updated RSVP Button with Conditional Action -->
+                            <button class="trainer-rsvp-button"
+                                <?php if (isset($_SESSION['user'])): ?>
+                                onclick="window.location.href='messageThread.php?recipient_id=<?php echo $trainer['userID']; ?>'"
+                                <?php else: ?>
+                                onclick="showLoginPopup()"
+                                <?php endif; ?>>
+                                <?php echo isset($_SESSION['user']) ? 'Contact' : 'Log In to Contact'; ?>
+                            </button>
                         </div>
                     <?php endforeach; ?>
                 </div> <!-- Close the trainers-column div -->
