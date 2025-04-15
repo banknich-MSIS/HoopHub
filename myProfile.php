@@ -280,7 +280,7 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
         .settings-header {
             padding: 20px;
             margin: 0;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid #551144;
             font-size: 1.5rem;
         }
 
@@ -291,7 +291,7 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
 
         .settings-sidebar {
             width: 30%;
-            border-right: 1px solid #eee;
+            border-right: 1px solid #551144;
             overflow-y: auto;
         }
 
@@ -316,11 +316,11 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
         }
 
         .menu-item:hover {
-            background-color: #f5f5f5;
+            background-color: #f0d57d;
         }
 
         .menu-item.active {
-            background-color: #f0f0f0;
+            background-color: #f0d57d;
             border-left: 3px solid var(--accent-color);
         }
 
