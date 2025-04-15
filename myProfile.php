@@ -526,7 +526,7 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                     <div class="settings-sidebar">
                         <ul class="settings-menu">
                             <li class="menu-item active" data-section="profile">
-                                <img src="Images/Icons/user-icon.svg" alt="Profile">
+                                <img src="Images/Icons/profileIcon.svg" alt="Profile">
                                 <span>Profile Information</span>
                             </li>
                             <li class="menu-item" data-section="account">
