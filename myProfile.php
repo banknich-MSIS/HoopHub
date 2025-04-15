@@ -1398,38 +1398,7 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                 });
             }
 
-            document.getElementById('profileForm').addEventListener('submit', async (e) => {
-                e.preventDefault();
 
-                const form = e.target;
-                const formData = new FormData(form);
-
-                try {
-                    const response = await fetch('updateProfile.php', {
-                        method: 'POST',
-                        body: formData
-                    });
-
-                    const data = await response.json();
-
-                    if (!response.ok) {
-                        throw new Error(data.message || 'Update failed');
-                    }
-
-                    if (data.success) {
-                        alert('Profile updated successfully!');
-                        if (data.data.newPicture) {
-                            // Update profile picture in UI
-                            document.querySelectorAll('.profile-pic').forEach(img => {
-                                img.src = data.data.newPicture + '?t=' + Date.now();
-                            });
-                        }
-                    }
-                } catch (error) {
-                    console.error('Error:', error);
-                    alert(error.message);
-                }
-            });
 
             document.getElementById('profilePictureUpload').addEventListener('change', function(e) {
                 const file = e.target.files[0];
