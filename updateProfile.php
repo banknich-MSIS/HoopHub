@@ -114,7 +114,7 @@ try {
             }
 
             // Verify current password
-            $sql = "SELECT password FROM User WHERE userID = ?";
+            $sql = "SELECT userPassword FROM User WHERE userID = ?";
             $stmt = mysqli_prepare($con, $sql);
             mysqli_stmt_bind_param($stmt, "i", $loggedInUserID);
             mysqli_stmt_execute($stmt);
@@ -127,7 +127,7 @@ try {
 
             // Update password
             $hashedPassword = password_hash($newPassword, PASSWORD_DEFAULT);
-            $sql = "UPDATE User SET password = ? WHERE userID = ?";
+            $sql = "UPDATE User SET userPassword = ? WHERE userID = ?";
             $stmt = mysqli_prepare($con, $sql);
             mysqli_stmt_bind_param($stmt, "si", $hashedPassword, $loggedInUserID);
 
