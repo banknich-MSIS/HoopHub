@@ -1900,6 +1900,9 @@ unset($court); // Break the reference
                     if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) closeNav();
                 });
             }
+
+            // Initialize the calendar
+            initializeCalendar();
         });
     </script>
 </body>
