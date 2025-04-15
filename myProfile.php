@@ -499,9 +499,8 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                 <h2 class="popup-header">Login Required</h2>
                 <form id="loginForm">
                     <label for="email" class="popup-label">Email:</label>
-                    <input type="email" name="email" id="email"
-                        value="<?php echo htmlspecialchars($_SESSION['user']['email'] ?? ''); ?>"
-                        required class="popup-input">
+                    <input type="email" id="login-email" name="email" required class="popup-input"
+                        maxlength="45" autocomplete="email">
 
                     <label for="password" class="popup-label">Password:</label>
                     <input type="password" id="login-password" name="password" required class="popup-input">
@@ -624,11 +623,12 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                                         <input type="text" id="lastName" name="lastName" value="<?php echo htmlspecialchars($user['lastName'] ?? ''); ?>">
                                     </div>
                                 </div>
-
                                 <!-- Email -->
                                 <div class="form-field">
                                     <label for="email">Email</label>
-                                    <input type="email" id="email" name="email" value="<?php echo htmlspecialchars($user['email'] ?? ''); ?>">
+                                    <input type="email" id="email" name="email"
+                                        value="<?php echo htmlspecialchars($user['email'] ?? $_SESSION['user']['email'] ?? ''); ?>"
+                                        required>
                                 </div>
 
                                 <!-- Bio -->
