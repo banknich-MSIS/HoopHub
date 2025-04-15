@@ -17,7 +17,6 @@ if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
 
-
 // Fetch events for the calendar (only if a user is logged in)
 if ($userID) {
     // For logged-in users: show events they're registered for
@@ -1404,17 +1403,6 @@ unset($court); // Break the reference
                     .catch(error => console.error('Error checking registration:', error));
             }
 
-            function formatEventDate(dateStr) {
-                const date = new Date(dateStr);
-                return date.toLocaleDateString('en-US', {
-                    weekday: 'short',
-                    month: 'short',
-                    day: 'numeric',
-                    year: 'numeric'
-                });
-            }
-
-
             function formatEventDateTime(dateStr, timeStr) {
                 const date = new Date(`${dateStr}T${timeStr}`);
                 return date.toLocaleString('en-US', {
@@ -1425,33 +1413,6 @@ unset($court); // Break the reference
                     hour: '2-digit',
                     minute: '2-digit'
                 });
-            }
-
-            function showEventTooltip(info) {
-                const tooltip = document.createElement('div');
-                tooltip.className = 'event-tooltip';
-                tooltip.innerHTML = `
-        <strong>${info.event.title}</strong>
-        <p>${info.event.extendedProps.description}</p>
-        <p>${formatEventDateTime(info.event.startStr, info.event.extendedProps.eventTime)}</p>
-    `;
-
-                document.body.appendChild(tooltip);
-                positionTooltip(tooltip, info.el);
-                info.el.addEventListener('mouseleave', () => tooltip.remove());
-            }
-
-            // Style events based on type
-            function styleEvent(info) {
-                const typeColors = {
-                    'Game': '#8A4F7D',
-                    'Practice': '#5B9279',
-                    'Tournament': '#D45D27'
-                };
-
-                info.el.style.backgroundColor = typeColors[info.event.extendedProps.eventType] || '#551144';
-                info.el.style.borderColor = typeColors[info.event.extendedProps.eventType] || '#551144';
-                info.el.style.color = '#ffffff';
             }
 
             function fetchEventAttendees(eventID) {
@@ -1509,66 +1470,66 @@ unset($court); // Break the reference
                     });
             }
 
-            async function fetchEventDetails(eventID) {
-                const popup = document.getElementById('eventDetailsPopup');
-                if (!popup) return;
+            function fetchEventDetails(eventID) {
+                fetch(`getEventDetails.php?eventID=${eventID}`)
+                    .then(response => {
+                        if (!response.ok) throw new Error('Network response was not ok');
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (!data?.success) {
+                            throw new Error(data?.message || "Invalid event data");
+                        }
 
-                try {
-                    // Show loading state
-                    popup.querySelector('.popup-content').innerHTML = '<div class="loading-state">Loading event details...</div>';
+                        // Open popup with the event data
+                        openEventDetailsPopup(data.event);
 
-                    const response = await fetch(`getEventDetails.php?eventID=${eventID}`);
-                    if (!response.ok) throw new Error('Network response was not ok');
-
-                    const data = await response.json();
-                    if (!data?.success) throw new Error(data?.message || 'Invalid event data');
-
-                    renderEventDetails(data.event);
-                    setupEventMap(data.event);
-                    checkUserRegistration(data.event.eventID);
-                    fetchEventAttendees(data.event.eventID);
-
-                } catch (error) {
-                    console.error('Error loading event details:', error);
-                    popup.querySelector('.popup-content').innerHTML = `
-            <div class="error-state">
-                <p>Failed to load event details</p>
-                <button onclick="fetchEventDetails(${eventID})">Retry</button>
-            </div>
-        `;
-                }
+                        // Setup RSVP button functionality
+                        const rsvpButton = document.getElementById("eventDetailsRsvpButton");
+                        if (rsvpButton) {
+                            const userID = <?php echo $userID ?: 'null'; ?>;
+                            if (!userID) {
+                                rsvpButton.textContent = "Login to RSVP";
+                                rsvpButton.onclick = function() {
+                                    openPopupAuth(document.getElementById("loginPopup"), function() {
+                                        rsvpForEvent(eventID);
+                                    });
+                                };
+                            } else {
+                                checkUserRegistration(eventID, userID);
+                            }
+                        }
+                    })
+                    .catch(error => {
+                        console.error("Error loading event details:", error);
+                        if (!document.getElementById("eventDetailsPopup").style.display === "block") {
+                            alert("Error loading event details: " + error.message);
+                        }
+                    });
             }
 
-            function renderEventDetails(event) {
-                document.getElementById('eventDetailsTitle').textContent = `${event.eventName} - ${event.courtName}`;
-                document.getElementById('eventDetailsDateTime').textContent = formatEventDateTime(event.eventDate, event.eventTime);
-                document.getElementById('eventDetailsAddress').textContent = event.fullAddress;
-                document.getElementById('eventDetailsType').textContent = event.eventType;
-                document.getElementById('eventDetailsStatus').textContent = event.status;
-                document.getElementById('eventDetailsDeadline').textContent = event.registrationDeadline ?
-                    new Date(event.registrationDeadline).toLocaleString() :
-                    'N/A';
-                document.getElementById('eventDetailsDescription').textContent = event.eventDescription || 'No description provided';
-            }
-
-            // Full RSVP handler with all states and UI updates
             async function rsvpForEvent(eventID) {
-                const rsvpButton = document.getElementById('eventDetailsRsvpButton');
+                const rsvpButton = document.getElementById("eventDetailsRsvpButton");
                 if (!rsvpButton) return;
 
+                const userID = <?php echo $userID ?: 'null'; ?>;
+                if (!userID) {
+                    openPopupAuth(document.getElementById("loginPopup"), () => rsvpForEvent(eventID));
+                    return;
+                }
+
                 try {
-                    // Set loading state
+                    // Visual feedback
                     rsvpButton.disabled = true;
                     const originalText = rsvpButton.textContent;
-                    rsvpButton.innerHTML = '<span class="loading-spinner"></span> Processing...';
+                    rsvpButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
 
-                    const isCanceling = originalText.includes('Cancel');
-                    const endpoint = isCanceling ? 'cancelRegistration.php' : 'registerForEvent.php';
-                    const userID = <?php echo $userID ?? 'null'; ?>;
+                    const isCanceling = originalText.includes("Cancel");
+                    const endpoint = isCanceling ? "cancelRegistration.php" : "registerForEvent.php";
 
-                    // 1. Update registration status
+                    // 1. Update registration
                     const response = await fetch(endpoint, {
-                        method: 'POST',
+                        method: "POST",
                         headers: {
                             'Content-Type': 'application/json'
                         },
@@ -1578,105 +1539,145 @@ unset($court); // Break the reference
                         })
                     });
 
-                    if (!response.ok) throw new Error(await response.text() || 'Request failed');
+                    if (!response.ok) {
+                        const errorText = await response.text();
+                        throw new Error(`Server error: ${response.status} - ${errorText}`);
+                    }
 
                     const result = await response.json();
-                    if (!result.success) throw new Error(result.message || 'Operation failed');
+                    if (!result?.success) {
+                        throw new Error(result?.message || 'Operation failed');
+                    }
 
-                    // 2. Update all UI components
-                    await Promise.all([
-                        updateCalendarEvent(eventID, !isCanceling),
-                        updateEventDetailsUI(eventID, !isCanceling),
-                        updateUpcomingEventsList()
-                    ]);
+                    // 2. Remove the event card from the right column
+                    const eventCard = document.querySelector(`.event-card-page[data-event-id="${eventID}"]`);
+                    if (eventCard) {
+                        eventCard.remove();
+                    }
 
-                    // 3. Update RSVP button state
-                    rsvpButton.textContent = isCanceling ? 'RSVP for this Event' : 'Cancel Registration';
-                    rsvpButton.classList.toggle('cancel-rsvp', !isCanceling);
+                    // 3. Update UI in the popup
+                    rsvpButton.textContent = isCanceling ? "RSVP for this Event" : "Cancel Registration";
+                    rsvpButton.classList.toggle("cancel-rsvp", !isCanceling);
+
+                    // 4. Update attendees list
+                    await fetchEventAttendees(eventID);
+
+                    // 5. Refresh upcoming events list
+                    try {
+                        await loadUpcomingEvents();
+                    } catch (refreshError) {
+                        console.warn("Background refresh failed (non-critical):", refreshError);
+                    }
 
                 } catch (error) {
-                    console.error('RSVP Error:', error);
-                    showAlert(`Error: ${error.message}`, 'error');
+                    console.error("RSVP Error:", error);
+                    alert(`Failed to update RSVP: ${error.message}`);
+
+                    // Reset button to previous state
+                    rsvpButton.textContent = originalText;
+                    rsvpButton.classList.toggle("cancel-rsvp", isCanceling);
                 } finally {
                     rsvpButton.disabled = false;
                 }
             }
 
-            // Update specific calendar event
-            async function updateCalendarEvent(eventID, isRegistered) {
-                if (!window.calendar) return;
 
-                const event = window.calendar.getEventById(eventID);
-                if (event) {
-                    event.setProp('backgroundColor', isRegistered ? '#8A4F7D' : '#5B9279');
-                    event.setExtendedProp('isRegistered', isRegistered);
-                } else {
-                    window.calendar.refetchEvents();
-                }
-            }
-
-
-            // Full upcoming events loader with error handling
             async function loadUpcomingEvents() {
-                const container = document.getElementById('upcomingEventsContainer');
+                const userID = Number(<?php echo isset($userID) ? json_encode($userID) : 'null'; ?>);
+                if (!userID || isNaN(userID)) return;
+
+                const container = document.querySelector('.upcoming-events-list');
                 if (!container) return;
 
                 try {
+                    // Show loading state
                     container.innerHTML = '<div class="loading-events">Loading your events...</div>';
 
-                    const userID = <?php echo $userID ?? 'null'; ?>;
                     const response = await fetch(`getUpcomingEvents.php?userID=${userID}`);
-                    if (!response.ok) throw new Error('Network response was not ok');
+
+                    // Handle HTTP errors
+                    if (!response.ok) {
+                        const error = await response.text().catch(() => null);
+                        throw new Error(error || 'Network response was not ok');
+                    }
 
                     const data = await response.json();
-                    if (!data?.success) throw new Error(data?.message || 'Invalid data format');
 
-                    renderUpcomingEvents(data.events);
+                    // Handle application errors
+                    if (!data?.success) {
+                        throw new Error(data?.message || 'Failed to load events');
+                    }
 
+                    // Clear existing events
+                    container.innerHTML = '';
+
+                    // Populate events or show empty state
+                    if (data.events?.length > 0) {
+                        data.events.forEach(event => {
+                            const eventDate = new Date(`${event.eventDate}T${event.eventTime}`);
+
+                            // Ensure currentRegistrations and maxParticipants are numbers and default to 0 if undefined
+                            const currentRegistrations = event.registeredCount || 0; // use registeredCount here
+                            const maxParticipants = event.maxParticipants || 0;
+
+                            const registrationText = `${currentRegistrations} / ${maxParticipants} registered`;
+
+                            const eventCard = document.createElement('div');
+                            eventCard.className = 'upcoming-event-card';
+                            eventCard.dataset.eventId = event.eventID;
+
+                            // Format the event date and time for a better display
+                            const formattedDate = eventDate.toLocaleString('en-US', {
+                                weekday: 'long', // e.g., "Monday"
+                                year: 'numeric',
+                                month: 'short', // e.g., "Apr"
+                                day: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit',
+                                hour12: true
+                            });
+
+                            eventCard.innerHTML = `
+                    <div class="event-header">
+                        <h3>${event.eventName}</h3>
+                        <span class="event-type-badge ${event.eventType.toLowerCase()}">
+                            ${event.eventType}
+                        </span>
+                    </div>
+                    <div class="event-details">
+                        <p><i class="far fa-calendar-alt"></i> ${formattedDate}</p>
+                        <p><i class="fas fa-map-marker-alt"></i> ${event.courtName}</p>
+                        <p><i class="fas fa-location-arrow"></i> ${event.fullAddress}</p>
+                        <p><i class="fas fa-users"></i> ${registrationText}</p>
+                    </div>
+                `;
+
+                            eventCard.addEventListener('click', () => fetchEventDetails(event.eventID));
+                            container.appendChild(eventCard);
+                        });
+                    } else {
+                        container.innerHTML = `
+                <div class="no-events">
+                    <i class="far fa-calendar-times"></i>
+                    <p>No upcoming events scheduled</p>
+                </div>
+            `;
+                    }
                 } catch (error) {
-                    console.error('Failed to load upcoming events:', error);
+                    console.error('Full error details:', error);
                     container.innerHTML = `
             <div class="error-state">
+                <i class="fas fa-exclamation-triangle"></i>
                 <p>Failed to load events</p>
-                <button onclick="loadUpcomingEvents()">Try Again</button>
                 <p class="error-detail">${error.message}</p>
+                <button class="retry-btn" onclick="loadUpcomingEvents()">
+                    <i class="fas fa-sync-alt"></i> Try Again
+                </button>
             </div>
         `;
                 }
             }
 
-            // Render upcoming events list
-            function renderUpcomingEvents(events) {
-                const container = document.getElementById('upcomingEventsContainer');
-                if (!container) return;
-
-                if (!events || events.length === 0) {
-                    container.innerHTML = `
-            <div class="no-events">
-                <i class="far fa-calendar-times"></i>
-                <p>No upcoming events scheduled</p>
-            </div>
-        `;
-                    return;
-                }
-
-                container.innerHTML = events.map(event => `
-        <div class="upcoming-event-card" data-event-id="${event.eventID}" onclick="fetchEventDetails(${event.eventID})">
-            <div class="event-header">
-                <h3>${event.eventName}</h3>
-                <span class="event-type-badge ${event.eventType.toLowerCase()}">
-                    ${event.eventType}
-                </span>
-            </div>
-            <div class="event-details">
-                <p><i class="far fa-calendar-alt"></i> ${formatEventDate(event.eventDate)}</p>
-                <p><i class="fas fa-map-marker-alt"></i> ${event.courtName}</p>
-                <p><i class="fas fa-users"></i> ${event.registeredCount}/${event.maxParticipants || '∞'} registered</p>
-            </div>
-        </div>
-    `).join('');
-
-            }
 
 
 
@@ -1737,31 +1738,25 @@ unset($court); // Break the reference
                 };
             });
 
-            function initializeCalendar() {
-                const calendarEl = document.getElementById('calendar-events');
-                if (!calendarEl) return;
-
-                window.calendar = new FullCalendar.Calendar(calendarEl, {
-                    initialView: 'dayGridMonth',
+            const calendarEl = document.getElementById("calendar-events");
+            if (calendarEl) {
+                const calendar = new FullCalendar.Calendar(calendarEl, {
+                    initialView: "dayGridMonth",
                     headerToolbar: {
-                        left: 'prev,next today',
-                        center: 'title',
-                        right: 'dayGridMonth,timeGridWeek'
+                        left: "prev,next today",
+                        center: "title",
+                        right: "dayGridMonth,timeGridWeek",
                     },
-                    events: function(fetchInfo, successCallback, failureCallback) {
-                        fetchEvents(fetchInfo.start, fetchInfo.end)
-                            .then(events => successCallback(events))
-                            .catch(error => {
-                                console.error('Error fetching events:', error);
-                                failureCallback(error);
-                            });
-                    },
+                    events: formattedEvents,
                     eventDisplay: 'block',
+
+                    // Simplified event display configuration
                     eventContent: function(arg) {
                         return {
                             html: `<div class="fc-event-title">${arg.event.title}</div>`
                         };
                     },
+
                     views: {
                         timeGridWeek: {
                             allDaySlot: false,
@@ -1772,11 +1767,27 @@ unset($court); // Break the reference
                             }
                         }
                     },
-                    eventClick: handleEventClick,
-                    eventMouseEnter: showEventTooltip,
-                    eventDidMount: styleEvent
-                });
 
+                    eventClick: (info) => {
+                        const eventID = info.event.id;
+                        fetchEventDetails(eventID);
+                        info.jsEvent.preventDefault();
+                    },
+
+                    eventMouseEnter: (info) => {
+                        const tooltip = document.createElement("div");
+                        tooltip.className = "event-tooltip";
+                        tooltip.innerHTML = `<strong>${info.event.title}</strong><br>${info.event.extendedProps.description}`;
+                        document.body.appendChild(tooltip);
+
+                        const rect = info.el.getBoundingClientRect();
+                        tooltip.style.position = "absolute";
+                        tooltip.style.top = `${rect.top + window.scrollY - tooltip.offsetHeight - 10}px`;
+                        tooltip.style.left = `${rect.left + window.scrollX}px`;
+
+                        info.el.addEventListener("mouseleave", () => tooltip.remove());
+                    },
+                });
                 calendar.render();
             }
 
@@ -1900,10 +1911,6 @@ unset($court); // Break the reference
                     if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) closeNav();
                 });
             }
-
-            console.log("Calendar events data:", formattedEvents);
-            // Initialize the calendar
-            initializeCalendar();
         });
     </script>
 </body>
