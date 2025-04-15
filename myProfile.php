@@ -784,18 +784,18 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                         <!-- Password Section -->
                         <div class="settings-section" id="password-section">
                             <h3>Change Password</h3>
-                            <form id="passwordForm" method="POST" action="changePassword.php">
+                            <form id="passwordForm" method="POST">
                                 <div class="form-field">
                                     <label for="currentPassword">Current Password</label>
                                     <input type="password" id="currentPassword" name="currentPassword" required>
                                 </div>
                                 <div class="form-field">
                                     <label for="newPassword">New Password</label>
-                                    <input type="password" id="newPassword" name="newPassword" required>
+                                    <input type="password" id="newPassword" name="newPassword" required minlength="8">
                                 </div>
                                 <div class="form-field">
                                     <label for="confirmPassword">Confirm New Password</label>
-                                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                                    <input type="password" id="confirmPassword" name="confirmPassword" required minlength="8">
                                 </div>
                                 <button type="submit" class="save-button">Change Password</button>
                             </form>
@@ -1360,10 +1360,51 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                 location.reload();
             });
 
-            handleFormSubmission("changePasswordForm", "changePassword.php", function() {
-                closePopup(changePassword);
-                toggleOverlay();
-                location.reload();
+            // Handle password form submission
+            document.getElementById('passwordForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Client-side validation
+                const currentPassword = document.getElementById('currentPassword').value;
+                const newPassword = document.getElementById('newPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+
+                if (!currentPassword || !newPassword || !confirmPassword) {
+                    alert('All fields are required');
+                    return;
+                }
+
+                if (newPassword !== confirmPassword) {
+                    alert('New passwords must match');
+                    return;
+                }
+
+                if (newPassword.length < 8) {
+                    alert('Password must be at least 8 characters');
+                    return;
+                }
+
+                // Submit via AJAX
+                const formData = new FormData(this);
+                formData.append('formType', 'password');
+
+                fetch('updateProfile.php', {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            alert(data.message);
+                            document.getElementById('passwordForm').reset();
+                        } else {
+                            alert('Error: ' + data.message);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('An error occurred');
+                    });
             });
 
             // Event delegation for popup close buttons
