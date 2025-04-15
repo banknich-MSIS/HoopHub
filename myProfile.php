@@ -1289,7 +1289,6 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
             }
 
             // Handle form submissions
-            // Replace the existing handleFormSubmission function with this:
             function handleFormSubmission(formId, url, successCallback) {
                 const form = document.getElementById(formId);
                 if (!form) return;
@@ -1387,10 +1386,6 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                     window.location.href = `viewStats.php?userID=${userID}`;
                 });
             }
-
-            document.getElementById('uploadPhotoButton').addEventListener('click', function() {
-                document.getElementById('profilePictureUpload').click();
-            });
 
             document.getElementById('profilePictureUpload').addEventListener('change', function(e) {
                 const file = e.target.files[0];
