@@ -251,7 +251,7 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
     <style>
         /* Settings Popup Styles */
 
-        .popup {
+        .settingsPopup {
             display: none;
             /* Hidden by default */
             position: fixed;
@@ -513,8 +513,7 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
         </div>
 
         <!-- Settings Popup -->
-        <!-- Settings Popup -->
-        <div id="settingsPopup" class="popup">
+        <div id="settingsPopup" class="settingsPopup">
             <div class="popup-content settings-container">
                 <!-- Close Button -->
                 <span class="close">&times;</span>
