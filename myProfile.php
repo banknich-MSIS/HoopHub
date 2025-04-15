@@ -316,7 +316,7 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
         }
 
         .menu-item:hover {
-            background-color: #f0d57d;
+            background-color: rgb(247, 225, 151);
         }
 
         .menu-item.active {
