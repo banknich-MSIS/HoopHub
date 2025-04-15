@@ -1901,6 +1901,7 @@ unset($court); // Break the reference
                 });
             }
 
+            console.log("Calendar events data:", formattedEvents);
             // Initialize the calendar
             initializeCalendar();
         });
