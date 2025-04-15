@@ -634,6 +634,7 @@ unset($court); // Break the reference
 
             loadUpcomingEvents();
 
+            let calendar; // Declare calendar variable globally
             let openPopups = [];
 
             // ========== POPUP MANAGEMENT FUNCTIONS ==========
@@ -1562,12 +1563,8 @@ unset($court); // Break the reference
                     // 4. Update attendees list
                     await fetchEventAttendees(eventID);
 
-                    // 5. Refresh upcoming events list
-                    try {
-                        await loadUpcomingEvents();
-                    } catch (refreshError) {
-                        console.warn("Background refresh failed (non-critical):", refreshError);
-                    }
+                    // 5. Refresh all components
+                    await refreshAllComponents();
 
                 } catch (error) {
                     console.error("RSVP Error:", error);
@@ -1580,6 +1577,136 @@ unset($court); // Break the reference
                     rsvpButton.disabled = false;
                 }
             }
+
+            async function refreshAllComponents() {
+                try {
+                    // Refresh upcoming events
+                    await loadUpcomingEvents();
+
+                    // Refresh calendar
+                    if (calendar) {
+                        // Fetch updated events data
+                        const response = await fetch('getCalendarEvents.php');
+                        const data = await response.json();
+
+                        // Remove all existing events
+                        calendar.getEvents().forEach(event => event.remove());
+
+                        // Add new events
+                        if (data.success && data.events) {
+                            data.events.forEach(event => {
+                                calendar.addEvent({
+                                    id: event.eventID,
+                                    title: event.eventName,
+                                    start: event.eventDate + "T" + event.eventTime,
+                                    extendedProps: {
+                                        description: event.courtName + " - " + event.fullAddress,
+                                        eventType: event.eventType,
+                                        isPublic: event.isPublic,
+                                    },
+                                    className: "fc-event-" + event.eventType.toLowerCase(),
+                                    backgroundColor: getEventColor(event.eventType),
+                                    borderColor: getEventColor(event.eventType),
+                                    textColor: '#ffffff'
+                                });
+                            });
+                        }
+                    }
+
+                    // Refresh right column events
+                    await refreshRightColumnEvents();
+
+                } catch (error) {
+                    console.error("Error refreshing components:", error);
+                }
+            }
+
+            // Helper function for event colors
+            function getEventColor(eventType) {
+                const typeColors = {
+                    'Game': '#8A4F7D',
+                    'Practice': '#5B9279',
+                    'Tournament': '#D45D27'
+                };
+                return typeColors[eventType] || '#551144';
+            }
+
+            // Function to refresh right column events
+            async function refreshRightColumnEvents() {
+                try {
+                    const userID = <?php echo $userID ?: 'null'; ?>;
+                    const eventType = new URLSearchParams(window.location.search).get("event-type") || '';
+                    const response = await fetch(`getPublicEvents.php?event-type=${eventType}&userID=${userID}`);
+                    const data = await response.json();
+
+                    if (data.success && data.events) {
+                        const eventsContainer = document.getElementById('events-container');
+                        // Clear existing events (except the header)
+                        const header = eventsContainer.querySelector('h1');
+                        eventsContainer.innerHTML = '';
+                        if (header) eventsContainer.appendChild(header);
+
+                        // Add new events
+                        data.events.forEach(event => {
+                            const eventCard = document.createElement('div');
+                            eventCard.className = 'event-card-page';
+                            eventCard.dataset.lat = event.latitude;
+                            eventCard.dataset.lng = event.longitude;
+                            eventCard.dataset.eventId = event.eventID;
+
+                            eventCard.innerHTML = `
+                    <div class="event-header">
+                        <h2>${escapeHtml(event.eventName)}</h2>
+                        <p class="event-type">${escapeHtml(event.eventType)}</p>
+                    </div>
+                    <div class="event-details-page">
+                        <p><strong>Date:</strong> ${formatDate(event.eventDate)}</p>
+                        <p><strong>Time:</strong> ${formatTime(event.eventTime)}</p>
+                        <p><strong>Court:</strong> ${escapeHtml(event.courtName)}</p>
+                        <p><strong>Description:</strong> ${escapeHtml(event.eventDescription)}</p>
+                        <button class="details-button" data-event-id="${event.eventID}">
+                            See Details
+                        </button>
+                    </div>
+                `;
+
+                            eventsContainer.appendChild(eventCard);
+                        });
+                    }
+                } catch (error) {
+                    console.error("Error refreshing right column:", error);
+                }
+            }
+
+
+            // Helper functions for formatting and escaping
+            function escapeHtml(unsafe) {
+                return unsafe ? unsafe.toString()
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;") : '';
+            }
+
+            function formatDate(dateStr) {
+                const date = new Date(dateStr);
+                return date.toLocaleDateString('en-US', {
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric'
+                });
+            }
+
+            function formatTime(timeStr) {
+                const time = new Date(`2000-01-01T${timeStr}`);
+                return time.toLocaleTimeString('en-US', {
+                    hour: 'numeric',
+                    minute: '2-digit'
+                });
+            }
+
+
 
 
             async function loadUpcomingEvents() {
@@ -1740,7 +1867,7 @@ unset($court); // Break the reference
 
             const calendarEl = document.getElementById("calendar-events");
             if (calendarEl) {
-                const calendar = new FullCalendar.Calendar(calendarEl, {
+                calendar = new FullCalendar.Calendar(calendarEl, {
                     initialView: "dayGridMonth",
                     headerToolbar: {
                         left: "prev,next today",
