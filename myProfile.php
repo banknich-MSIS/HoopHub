@@ -250,6 +250,25 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
     </header>
     <style>
         /* Settings Popup Styles */
+
+        .popup {
+            display: none;
+            /* Hidden by default */
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: var(--background-color);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid var(--accent-color);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            z-index: 1002;
+            width: 400px;
+            height: auto;
+            text-align: center;
+        }
+
         .settings-container {
             width: 80vw;
             max-width: 1000px;
@@ -344,9 +363,9 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
         .form-field input,
         .form-field textarea,
         .form-field select {
-            width: 100%;
+            width: 96%;
             padding: 10px;
-            border: 1px solid #ddd;
+            border: 1px solid #aa3509;
             border-radius: 4px;
             font-size: 0.95rem;
         }
