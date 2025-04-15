@@ -264,7 +264,6 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
             border: 2px solid var(--accent-color);
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
             z-index: 1002;
-            width: 400px;
             height: auto;
             text-align: center;
         }
