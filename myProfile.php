@@ -647,7 +647,6 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                                     </div>
                                     <input type="hidden" id="profilePicture" name="profilePicture" value="<?php echo htmlspecialchars($user['profilePicture'] ?? ''); ?>">
                                 </div>
-                                <input type="file" name="profilePictureUpload" id="profilePictureUpload" accept="image/*">
                                 <button type="submit" class="save-button">Save Changes</button>
                             </form>
                         </div>
@@ -1276,29 +1275,16 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                     fileInput.click();
                 });
 
-                fileInput.addEventListener('change', function(e) {
-                    const file = e.target.files[0];
-                    errorElement.textContent = '';
+                fileInput.addEventListener('change', function() {
+                    if (this.files && this.files[0]) {
+                        const reader = new FileReader();
 
-                    if (!file) return;
+                        reader.onload = function(e) {
+                            profilePic.src = e.target.result;
+                        }
 
-                    // Basic validation
-                    if (!file.type.match('image.*')) {
-                        errorElement.textContent = 'Please select an image file';
-                        return;
+                        reader.readAsDataURL(this.files[0]);
                     }
-
-                    if (file.size > 2 * 1024 * 1024) { // 2MB limit
-                        errorElement.textContent = 'File size must be less than 2MB';
-                        return;
-                    }
-
-                    // Just preview the image - don't upload yet
-                    const reader = new FileReader();
-                    reader.onload = function(event) {
-                        profilePic.src = event.target.result;
-                    };
-                    reader.readAsDataURL(file);
                 });
             }
 
@@ -1342,37 +1328,14 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                 // Optional callback after notification settings save
             });
 
-            handleFormSubmission("profileForm", "updateProfile.php", function(e) {
-                e.preventDefault();
-
-                const formData = new FormData(this);
-
-                // If a new file was selected, add it to the form data
-                if (fileInput.files[0]) {
-                    formData.append('profilePhoto', fileInput.files[0]);
+            handleFormSubmission("profileForm", "updateProfile.php", function(data) {
+                // Optional: Update any dynamic content on the page if needed
+                if (data.newPicture) {
+                    document.getElementById('currentProfilePic').src = data.newPicture;
+                    // Update profile picture in other parts of the page if needed
+                    const profilePics = document.querySelectorAll('.profile-pic-in-header');
+                    profilePics.forEach(pic => pic.src = data.newPicture);
                 }
-
-                fetch('updateProfile.php', {
-                        method: 'POST',
-                        body: formData
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.success) {
-                            alert('Profile updated successfully!');
-                            if (data.filePath) {
-                                // Update the profile picture display
-                                profilePic.src = data.filePath;
-                                document.getElementById('profilePicture').value = data.filePath;
-                            }
-                        } else {
-                            alert(data.message || 'Error updating profile');
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Error:', error);
-                        alert('An error occurred. Please try again.');
-                    });
             });
 
             // Handle login form submission

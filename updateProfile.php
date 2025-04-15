@@ -4,190 +4,181 @@ session_start();
 // Enable error reporting for debugging
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
-header('Content-Type: application/json');
 
-// Validate session and user authentication
+// Check if the user is logged in
 if (!isset($_SESSION['user']['userID'])) {
-    http_response_code(401);
     die(json_encode([
         "success" => false,
-        "message" => "Authentication required",
-        "code" => "AUTH_REQUIRED"
+        "message" => "You must be logged in to update your profile.",
+        "debug" => "No userID in session"
     ]));
 }
 
-$userID = $_SESSION['user']['userID'];
+$loggedInUserID = $_SESSION['user']['userID'];
 
-// Database configuration
-$dbHost = "db.luddy.indiana.edu";
-$dbUser = "i494f24_team44";
-$dbPass = "snack0817burds";
-$dbName = "i494f24_team44";
-
-// Establish database connection
-$con = mysqli_connect($dbHost, $dbUser, $dbPass, $dbName);
-if (mysqli_connect_errno()) {
-    http_response_code(500);
+// Connect to the database
+$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
+if (!$con) {
     die(json_encode([
         "success" => false,
-        "message" => "Database connection failed",
-        "error" => mysqli_connect_error(),
-        "code" => "DB_CONNECTION_FAILED"
+        "message" => "Database connection failed.",
+        "error" => mysqli_connect_error()
     ]));
 }
 
-// Initialize response structure
-$response = [
-    "success" => false,
-    "message" => "",
-    "data" => [
-        "updatedFields" => [],
-        "newPicture" => null
-    ]
-];
+// Initialize response array
+$response = ["success" => false, "message" => "No action taken"];
 
 try {
-    // Start transaction
-    mysqli_begin_transaction($con);
+    // Determine which form was submitted
+    $formType = $_POST['formType'] ?? 'profile';
 
-    // Process profile updates
-    $updatableFields = ['userName', 'firstName', 'lastName', 'email', 'userBio'];
-    $updates = [];
-    $bindParams = [];
-    $bindTypes = "";
+    switch ($formType) {
+        case 'profile':
+            // Handle profile information update
+            $userName = mysqli_real_escape_string($con, $_POST['userName'] ?? '');
+            $firstName = mysqli_real_escape_string($con, $_POST['firstName'] ?? '');
+            $lastName = mysqli_real_escape_string($con, $_POST['lastName'] ?? '');
+            $email = mysqli_real_escape_string($con, $_POST['email'] ?? '');
+            $userBio = mysqli_real_escape_string($con, $_POST['userBio'] ?? '');
 
-    // Build dynamic update query for text fields
-    foreach ($updatableFields as $field) {
-        if (isset($_POST[$field])) {
-            $updates[] = "{$field} = ?";
-            $bindParams[] = $_POST[$field];
-            $bindTypes .= "s";
-            $response['data']['updatedFields'][] = $field;
-        }
-    }
+            // Handle file upload if present
+            $profilePicture = $_SESSION['user']['profilePicture'] ?? ''; // Keep current if no new upload
 
-    // Process profile picture if uploaded
-    if (!empty($_FILES['profilePicture']['tmp_name'])) {
-        $uploadConfig = [
-            'directory' => 'Images/ProfilePics/',
-            'maxSize' => 2 * 1024 * 1024, // 2MB
-            'allowedTypes' => [
-                'image/jpeg' => 'jpg',
-                'image/png' => 'png',
-                'image/gif' => 'gif',
-                'image/webp' => 'webp'
-            ]
-        ];
+            if (!empty($_FILES['profilePictureUpload']['name'])) {
+                $uploadDir = "uploads/profile_pics/";
+                if (!file_exists($uploadDir)) {
+                    mkdir($uploadDir, 0755, true);
+                }
 
-        // Validate upload directory
-        if (!is_dir($uploadConfig['directory'])) {
-            if (!mkdir($uploadConfig['directory'], 0755, true)) {
-                throw new Exception("Could not create upload directory", 1001);
+                $fileName = uniqid() . '_' . basename($_FILES["profilePictureUpload"]["name"]);
+                $targetFile = $uploadDir . $fileName;
+
+                // Validate image file
+                $check = getimagesize($_FILES["profilePictureUpload"]["tmp_name"]);
+                if ($check !== false) {
+                    if (move_uploaded_file($_FILES["profilePictureUpload"]["tmp_name"], $targetFile)) {
+                        $profilePicture = $targetFile;
+                    } else {
+                        throw new Exception("Failed to upload profile picture");
+                    }
+                } else {
+                    throw new Exception("File is not an image");
+                }
             }
-        }
 
-        // Validate file
-        $fileInfo = finfo_open(FILEINFO_MIME_TYPE);
-        $mimeType = finfo_file($fileInfo, $_FILES['profilePicture']['tmp_name']);
-        finfo_close($fileInfo);
+            $sql = "UPDATE User 
+                    SET userName = ?, firstName = ?, lastName = ?, email = ?, userBio = ?, profilePicture = ?
+                    WHERE userID = ?";
+            $stmt = mysqli_prepare($con, $sql);
+            mysqli_stmt_bind_param(
+                $stmt,
+                "ssssssi",
+                $userName,
+                $firstName,
+                $lastName,
+                $email,
+                $userBio,
+                $profilePicture,
+                $loggedInUserID
+            );
 
-        if (!array_key_exists($mimeType, $uploadConfig['allowedTypes'])) {
-            throw new Exception("Invalid file type. Only JPG, PNG, GIF, and WebP are allowed", 1002);
-        }
+            if (mysqli_stmt_execute($stmt)) {
+                // Update session data
+                $_SESSION['user']['userName'] = $userName;
+                $_SESSION['user']['firstName'] = $firstName;
+                $_SESSION['user']['lastName'] = $lastName;
+                $_SESSION['user']['email'] = $email;
+                $_SESSION['user']['userBio'] = $userBio;
+                $_SESSION['user']['profilePicture'] = $profilePicture;
 
-        if ($_FILES['profilePicture']['size'] > $uploadConfig['maxSize']) {
-            throw new Exception("File size exceeds 2MB limit", 1003);
-        }
-
-        // Generate unique filename
-        $extension = $uploadConfig['allowedTypes'][$mimeType];
-        $newFilename = "user_{$userID}_" . time() . ".{$extension}";
-        $targetPath = $uploadConfig['directory'] . $newFilename;
-
-        // Move uploaded file
-        if (!move_uploaded_file($_FILES['profilePicture']['tmp_name'], $targetPath)) {
-            throw new Exception("Failed to save uploaded file", 1004);
-        }
-
-        // Delete old picture if it exists and isn't the default
-        $oldPicture = $_SESSION['user']['profilePicture'] ?? '';
-        if ($oldPicture && $oldPicture !== 'Images/Icons/profileIcon.svg' && file_exists($oldPicture)) {
-            unlink($oldPicture);
-        }
-
-        // Add to update query
-        $updates[] = "profilePicture = ?";
-        $bindParams[] = $targetPath;
-        $bindTypes .= "s";
-        $response['data']['updatedFields'][] = 'profilePicture';
-        $response['data']['newPicture'] = $targetPath;
-    }
-
-    // Only proceed if there are updates
-    if (!empty($updates)) {
-        // Prepare and execute update query
-        $query = "UPDATE User SET " . implode(", ", $updates) . " WHERE userID = ?";
-        $bindParams[] = $userID;
-        $bindTypes .= "i";
-
-        $stmt = mysqli_prepare($con, $query);
-        if (!$stmt) {
-            throw new Exception("Database preparation failed: " . mysqli_error($con), 2001);
-        }
-
-        mysqli_stmt_bind_param($stmt, $bindTypes, ...$bindParams);
-
-        if (!mysqli_stmt_execute($stmt)) {
-            throw new Exception("Database execution failed: " . mysqli_stmt_error($stmt), 2002);
-        }
-
-        // Update session data
-        foreach ($updatableFields as $field) {
-            if (isset($_POST[$field])) {
-                $_SESSION['user'][$field] = $_POST[$field];
+                $response = [
+                    "success" => true,
+                    "message" => "Profile updated successfully",
+                    "newPicture" => $profilePicture
+                ];
+            } else {
+                throw new Exception("Database update failed: " . mysqli_error($con));
             }
-        }
+            break;
 
-        if (!empty($response['data']['newPicture'])) {
-            $_SESSION['user']['profilePicture'] = $response['data']['newPicture'];
-        }
+        case 'password':
+            // Handle password change
+            $currentPassword = $_POST['currentPassword'] ?? '';
+            $newPassword = $_POST['newPassword'] ?? '';
+            $confirmPassword = $_POST['confirmPassword'] ?? '';
 
-        // Commit transaction
-        mysqli_commit($con);
+            // Validate passwords
+            if ($newPassword !== $confirmPassword) {
+                throw new Exception("New passwords don't match");
+            }
 
-        $response['success'] = true;
-        $response['message'] = "Profile updated successfully";
-    } else {
-        $response['success'] = true;
-        $response['message'] = "No changes detected";
+            // Verify current password
+            $sql = "SELECT userPassword FROM User WHERE userID = ?";
+            $stmt = mysqli_prepare($con, $sql);
+            mysqli_stmt_bind_param($stmt, "i", $loggedInUserID);
+            mysqli_stmt_execute($stmt);
+            $result = mysqli_stmt_get_result($stmt);
+            $user = mysqli_fetch_assoc($result);
+
+            if (!password_verify($currentPassword, $user['password'])) {
+                throw new Exception("Current password is incorrect");
+            }
+
+            // Update password
+            $hashedPassword = password_hash($newPassword, PASSWORD_DEFAULT);
+            $sql = "UPDATE User SET userPassword = ? WHERE userID = ?";
+            $stmt = mysqli_prepare($con, $sql);
+            mysqli_stmt_bind_param($stmt, "si", $hashedPassword, $loggedInUserID);
+
+            if (mysqli_stmt_execute($stmt)) {
+                $response = [
+                    "success" => true,
+                    "message" => "Password changed successfully"
+                ];
+            } else {
+                throw new Exception("Failed to update password");
+            }
+            break;
+
+        case 'account':
+            // Handle account settings (language, theme, etc.)
+            $language = mysqli_real_escape_string($con, $_POST['language'] ?? 'en');
+            $theme = mysqli_real_escape_string($con, $_POST['theme'] ?? 'light');
+
+            $sql = "UPDATE UserSettings 
+                    SET language = ?, theme = ?
+                    WHERE userID = ?";
+            $stmt = mysqli_prepare($con, $sql);
+            mysqli_stmt_bind_param($stmt, "ssi", $language, $theme, $loggedInUserID);
+
+            if (mysqli_stmt_execute($stmt)) {
+                $_SESSION['user_settings']['language'] = $language;
+                $_SESSION['user_settings']['theme'] = $theme;
+
+                $response = [
+                    "success" => true,
+                    "message" => "Account settings updated"
+                ];
+            } else {
+                throw new Exception("Failed to update account settings");
+            }
+            break;
+
+        default:
+            throw new Exception("Invalid form type");
     }
 } catch (Exception $e) {
-    // Rollback transaction on error
-    if (isset($con)) {
-        mysqli_rollback($con);
-    }
-
-    // Clean up failed file upload if it exists
-    if (isset($targetPath)) {
-        @unlink($targetPath);
-    }
-
-    http_response_code(400);
     $response = [
         "success" => false,
         "message" => $e->getMessage(),
-        "code" => $e->getCode(),
-        "errorDetails" => [
-            "file" => $e->getFile(),
-            "line" => $e->getLine()
-        ]
+        "error" => $e->getCode()
     ];
-} finally {
-    // Close database connection
-    if (isset($con)) {
-        mysqli_close($con);
-    }
 }
 
+// Close connection
+mysqli_close($con);
+
 // Return JSON response
-echo json_encode($response, JSON_PRETTY_PRINT);
+header('Content-Type: application/json');
+echo json_encode($response);
