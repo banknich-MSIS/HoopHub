@@ -128,21 +128,22 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             cursor: pointer;
             z-index: 1000;
         }
+
         /* Mobile */
         @media (max-width: 768px) {
             #map {
-            width: 100%;
-            height: 525px;
-            margin-bottom: 5px;
-            border-radius: 0;
-            border: none;
+                width: 100%;
+                height: 525px;
+                margin-bottom: 5px;
+                border-radius: 0;
+                border: none;
             }
 
             .add-court-btn {
-            bottom: 10px;
-            left: 10px;
-            padding: 8px 14px;
-            font-size: 14px;
+                bottom: 10px;
+                left: 10px;
+                padding: 8px 14px;
+                font-size: 14px;
             }
         }
     </style>
@@ -324,9 +325,6 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 <label for="password" class="popup-label">Password:</label>
                 <input type="password" id="password" name="password" required class="popup-input">
 
-                <label for="phoneNumber" class="popup-label">Phone Number:</label>
-                <input type="text" id="phoneNumber" name="phoneNumber" class="popup-input">
-
                 <label for="dateOfBirth" class="popup-label">Date of Birth:</label>
                 <input type="date" id="dateOfBirth" name="dateOfBirth" class="popup-input">
 
@@ -353,35 +351,35 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
         <!-- Filter Bar (Full Width, Above the Grid) -->
         <!-- MOBILE + DESKTOP FRIENDLY FILTER WRAPPER -->
         <div class="mobile-filter-wrapper">
-        <!-- Mobile toggle button (hidden on desktop) -->
-        <button class="toggle-filter-btn" type="button" onclick="toggleFilterDropdown()">Search / Filter</button>
+            <!-- Mobile toggle button (hidden on desktop) -->
+            <button class="toggle-filter-btn" type="button" onclick="toggleFilterDropdown()">Search / Filter</button>
 
-        <!-- Filter bar (visible always on desktop, toggled on mobile) -->
-        <div class="filter-bar" id="filterBar">
-            <form id="court-filter-form" method="GET" action="">
-            <label for="court-search-container">Search Courts:</label>
-            <div class="court-search-container">
-                <input type="text" autocomplete="off" id="searchInput" name="searchInput" placeholder="Court name ..." value="<?php echo isset($_GET['searchInput']) ? htmlspecialchars($_GET['searchInput']) : ''; ?>">
+            <!-- Filter bar (visible always on desktop, toggled on mobile) -->
+            <div class="filter-bar" id="filterBar">
+                <form id="court-filter-form" method="GET" action="">
+                    <label for="court-search-container">Search Courts:</label>
+                    <div class="court-search-container">
+                        <input type="text" autocomplete="off" id="searchInput" name="searchInput" placeholder="Court name ..." value="<?php echo isset($_GET['searchInput']) ? htmlspecialchars($_GET['searchInput']) : ''; ?>">
+                    </div>
+
+                    <label for="court-type">Filter by Court Type:</label>
+                    <select id="court-type" name="court-type">
+                        <option value="">All</option>
+                        <option value="indoor" <?php echo (isset($_GET['court-type']) && $_GET['court-type'] == 'indoor') ? 'selected' : ''; ?>>Indoor</option>
+                        <option value="outdoor" <?php echo (isset($_GET['court-type']) && $_GET['court-type'] == 'outdoor') ? 'selected' : ''; ?>>Outdoor</option>
+                    </select>
+
+                    <input type="text" id="location-search" name="location-search" placeholder="Enter Zip Code..." value="<?php echo isset($_GET['location-search']) ? htmlspecialchars($_GET['location-search']) : ''; ?>" />
+
+                    <select id="radius" name="radius">
+                        <option value="5" <?php echo (isset($_GET['radius']) && $_GET['radius'] == '5') ? 'selected' : ''; ?>>5 miles</option>
+                        <option value="10" <?php echo (isset($_GET['radius']) && $_GET['radius'] == '10') ? 'selected' : ''; ?>>10 miles</option>
+                        <option value="25" <?php echo (isset($_GET['radius']) && $_GET['radius'] == '25') ? 'selected' : ''; ?>>25 miles</option>
+                    </select>
+
+                    <button type="submit">Apply Filter</button>
+                </form>
             </div>
-
-            <label for="court-type">Filter by Court Type:</label>
-            <select id="court-type" name="court-type">
-                <option value="">All</option>
-                <option value="indoor" <?php echo (isset($_GET['court-type']) && $_GET['court-type'] == 'indoor') ? 'selected' : ''; ?>>Indoor</option>
-                <option value="outdoor" <?php echo (isset($_GET['court-type']) && $_GET['court-type'] == 'outdoor') ? 'selected' : ''; ?>>Outdoor</option>
-            </select>
-
-            <input type="text" id="location-search" name="location-search" placeholder="Enter Zip Code..." value="<?php echo isset($_GET['location-search']) ? htmlspecialchars($_GET['location-search']) : ''; ?>" />
-
-            <select id="radius" name="radius">
-                <option value="5" <?php echo (isset($_GET['radius']) && $_GET['radius'] == '5') ? 'selected' : ''; ?>>5 miles</option>
-                <option value="10" <?php echo (isset($_GET['radius']) && $_GET['radius'] == '10') ? 'selected' : ''; ?>>10 miles</option>
-                <option value="25" <?php echo (isset($_GET['radius']) && $_GET['radius'] == '25') ? 'selected' : ''; ?>>25 miles</option>
-            </select>
-
-            <button type="submit">Apply Filter</button>
-            </form>
-        </div>
         </div>
 
 

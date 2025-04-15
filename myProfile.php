@@ -489,11 +489,6 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                     <input type="password" id="signup-password" name="password" required class="popup-input"
                         minlength="8" autocomplete="new-password">
 
-                    <!-- Optional Fields -->
-                    <label for="signup-phoneNumber" class="popup-label">Phone Number:</label>
-                    <input type="tel" id="signup-phoneNumber" name="phoneNumber" class="popup-input"
-                        maxlength="20" pattern="[0-9+\- ]+" autocomplete="tel">
-
                     <label for="signup-dateOfBirth" class="popup-label">Date of Birth:</label>
                     <input type="date" id="signup-dateOfBirth" name="dateOfBirth" class="popup-input" autocomplete="bday">
 

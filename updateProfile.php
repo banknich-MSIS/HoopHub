@@ -40,7 +40,6 @@ try {
             $firstName = mysqli_real_escape_string($con, $_POST['firstName'] ?? '');
             $lastName = mysqli_real_escape_string($con, $_POST['lastName'] ?? '');
             $email = mysqli_real_escape_string($con, $_POST['email'] ?? '');
-            $phoneNumber = mysqli_real_escape_string($con, $_POST['phoneNumber'] ?? '');
             $userBio = mysqli_real_escape_string($con, $_POST['userBio'] ?? '');
 
             // Handle file upload if present
@@ -69,18 +68,16 @@ try {
             }
 
             $sql = "UPDATE User 
-                    SET userName = ?, firstName = ?, lastName = ?, email = ?, 
-                        phoneNumber = ?, userBio = ?, profilePicture = ?
+                    SET userName = ?, firstName = ?, lastName = ?, email = ?, userBio = ?, profilePicture = ?
                     WHERE userID = ?";
             $stmt = mysqli_prepare($con, $sql);
             mysqli_stmt_bind_param(
                 $stmt,
-                "sssssssi",
+                "ssssssi",
                 $userName,
                 $firstName,
                 $lastName,
                 $email,
-                $phoneNumber,
                 $userBio,
                 $profilePicture,
                 $loggedInUserID
@@ -92,7 +89,6 @@ try {
                 $_SESSION['user']['firstName'] = $firstName;
                 $_SESSION['user']['lastName'] = $lastName;
                 $_SESSION['user']['email'] = $email;
-                $_SESSION['user']['phoneNumber'] = $phoneNumber;
                 $_SESSION['user']['userBio'] = $userBio;
                 $_SESSION['user']['profilePicture'] = $profilePicture;
 

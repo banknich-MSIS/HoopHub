@@ -377,8 +377,7 @@ unset($court); // Break the reference
                     <label for="password" class="popup-label">Password:</label>
                     <input type="password" id="password" name="password" required class="popup-input">
 
-                    <label for="phoneNumber" class="popup-label">Phone Number:</label>
-                    <input type="text" id="phoneNumber" name="phoneNumber" class="popup-input">
+
 
                     <label for="dateOfBirth" class="popup-label">Date of Birth:</label>
                     <input type="date" id="dateOfBirth" name="dateOfBirth" class="popup-input">
