@@ -1378,7 +1378,7 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
 
             document.addEventListener("click", function(event) {
                 if (event.target.classList.contains("close")) {
-                    const popup = event.target.closest(".settings-popup");
+                    const popup = event.target.closest(".settingsPopup");
                     if (popup) {
                         closePopup(popup);
                     }
