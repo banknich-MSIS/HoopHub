@@ -280,7 +280,7 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
         .settings-header {
             padding: 20px;
             margin: 0;
-            border-bottom: 1px solid #551144;
+            border-bottom: 1px solid #aa3509;
             font-size: 1.5rem;
         }
 
@@ -291,7 +291,7 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
 
         .settings-sidebar {
             width: 30%;
-            border-right: 1px solid #551144;
+            border-right: 1px solid #aa3509;
             overflow-y: auto;
         }
 
@@ -530,23 +530,23 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                                 <span>Profile Information</span>
                             </li>
                             <li class="menu-item" data-section="account">
-                                <img src="Images/Icons/settings-icon.svg" alt="Account">
+                                <img src="Images/Icons/settingsWheel.svg" alt="Account">
                                 <span>Account Settings</span>
                             </li>
                             <li class="menu-item" data-section="privacy">
-                                <img src="Images/Icons/lock-icon.svg" alt="Privacy">
+                                <img src="Images/Icons/lockIcon.png" alt="Privacy">
                                 <span>Privacy & Security</span>
                             </li>
                             <li class="menu-item" data-section="notifications">
-                                <img src="Images/Icons/bell-icon.svg" alt="Notifications">
+                                <img src="Images/Icons/bellIcon.png" alt="Notifications">
                                 <span>Notifications</span>
                             </li>
                             <li class="menu-item" data-section="password">
-                                <img src="Images/Icons/key-icon.svg" alt="Password">
+                                <img src="Images/Icons/keyIcon.png" alt="Password">
                                 <span>Change Password</span>
                             </li>
                             <li class="menu-item" data-section="logout">
-                                <img src="Images/Icons/logout-icon.svg" alt="Logout">
+                                <img src="Images/Icons/exitIcon.png" alt="Logout">
                                 <span>Logout</span>
                             </li>
                         </ul>
