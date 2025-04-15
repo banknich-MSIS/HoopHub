@@ -17,6 +17,7 @@ if (!$con) {
     die("Couldn't connect to database: " . mysqli_connect_error());
 }
 
+
 // Fetch events for the calendar (only if a user is logged in)
 if ($userID) {
     // For logged-in users: show events they're registered for
