@@ -248,6 +248,178 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
             </ul>
         </nav>
     </header>
+    <style>
+        /* Settings Popup Styles */
+        .settings-container {
+            width: 80vw;
+            max-width: 1000px;
+            height: 80vh;
+            max-height: 700px;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .settings-header {
+            padding: 20px;
+            margin: 0;
+            border-bottom: 1px solid #eee;
+            font-size: 1.5rem;
+        }
+
+        .settings-layout {
+            display: flex;
+            height: calc(100% - 70px);
+        }
+
+        .settings-sidebar {
+            width: 30%;
+            border-right: 1px solid #eee;
+            overflow-y: auto;
+        }
+
+        .settings-content {
+            width: 70%;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .settings-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .menu-item:hover {
+            background-color: #f5f5f5;
+        }
+
+        .menu-item.active {
+            background-color: #f0f0f0;
+            border-left: 3px solid var(--accent-color);
+        }
+
+        .menu-item img {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            opacity: 0.7;
+        }
+
+        .menu-item.active img {
+            opacity: 1;
+        }
+
+        .menu-item span {
+            font-size: 0.95rem;
+        }
+
+        .settings-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .settings-section.active {
+            display: block;
+        }
+
+        .form-field {
+            margin-bottom: 20px;
+        }
+
+        .form-field label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-field input,
+        .form-field textarea,
+        .form-field select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+
+        .form-field textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-field {
+            flex: 1;
+        }
+
+        .profile-picture-upload {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .current-profile-pic {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .save-button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: background-color 0.2s;
+        }
+
+        .save-button:hover {
+            background-color: #0056b3;
+        }
+
+        .logout-button {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: background-color 0.2s;
+        }
+
+        .logout-button:hover {
+            background-color: #c82333;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
 
     <main class="main-content" id="profile-page">
 
@@ -323,96 +495,153 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
         </div>
 
         <!-- Settings Popup -->
+        <!-- Settings Popup -->
         <div id="settingsPopup" class="popup">
-            <div class="popup-content">
+            <div class="popup-content settings-container">
                 <!-- Close Button -->
                 <span class="close">&times;</span>
 
-                <!-- Popup Header -->
-                <h2 class="popup-header">Settings</h2>
+                <!-- Settings Header -->
+                <h2 class="settings-header">Settings</h2>
 
-                <!-- Settings Form -->
-                <form id="settingsForm" method="POST" action="updateProfile.php">
-                    <!-- User Information Section -->
-                    <div class="settings-section">
-                        <h3>Profile Information</h3>
-
-                        <!-- Username -->
-                        <label for="userName" class="popup-label">Username:</label>
-                        <input type="text" id="userName" name="userName" class="popup-input" value="<?php echo htmlspecialchars($user['userName'] ?? ''); ?>" required>
-
-                        <!-- First Name -->
-                        <label for="firstName" class="popup-label">First Name:</label>
-                        <input type="text" id="firstName" name="firstName" class="popup-input" value="<?php echo htmlspecialchars($user['firstName'] ?? ''); ?>" required>
-
-                        <!-- Last Name -->
-                        <label for="lastName" class="popup-label">Last Name:</label>
-                        <input type="text" id="lastName" name="lastName" class="popup-input" value="<?php echo htmlspecialchars($user['lastName'] ?? ''); ?>" required>
-
-                        <!-- Email -->
-                        <label for="email" class="popup-label">Email:</label>
-                        <input type="email" id="email" name="email" class="popup-input" value="<?php echo htmlspecialchars($user['email'] ?? ''); ?>" required>
-
-                        <!-- Phone Number -->
-                        <label for="phoneNumber" class="popup-label">Phone Number:</label>
-                        <input type="text" id="phoneNumber" name="phoneNumber" class="popup-input" value="<?php echo htmlspecialchars($user['phoneNumber'] ?? ''); ?>">
-
-                        <!-- Bio -->
-                        <label for="userBio" class="popup-label">Bio:</label>
-                        <textarea id="userBio" name="userBio" class="popup-input" rows="4"><?php echo htmlspecialchars($user['userBio'] ?? ''); ?></textarea>
-
-                        <!-- Profile Picture -->
-                        <label for="profilePicture" class="popup-label">Profile Picture:</label>
-                        <div class="profile-picture-upload">
-                            <input type="file" id="profilePictureUpload" name="profilePictureUpload" accept="image/*" style="display: none;">
-                            <button type="button" id="uploadPhotoButton" class="popup-button">Upload Photo</button>
-                            <span id="profilePictureFileName"></span>
-                        </div>
-                        <input type="hidden" id="profilePicture" name="profilePicture" value="<?php echo htmlspecialchars($user['profilePicture'] ?? ''); ?>">
+                <div class="settings-layout">
+                    <!-- Left Sidebar Navigation -->
+                    <div class="settings-sidebar">
+                        <ul class="settings-menu">
+                            <li class="menu-item active" data-section="profile">
+                                <img src="Images/Icons/user-icon.svg" alt="Profile">
+                                <span>Profile Information</span>
+                            </li>
+                            <li class="menu-item" data-section="account">
+                                <img src="Images/Icons/settings-icon.svg" alt="Account">
+                                <span>Account Settings</span>
+                            </li>
+                            <li class="menu-item" data-section="privacy">
+                                <img src="Images/Icons/lock-icon.svg" alt="Privacy">
+                                <span>Privacy & Security</span>
+                            </li>
+                            <li class="menu-item" data-section="notifications">
+                                <img src="Images/Icons/bell-icon.svg" alt="Notifications">
+                                <span>Notifications</span>
+                            </li>
+                            <li class="menu-item" data-section="password">
+                                <img src="Images/Icons/key-icon.svg" alt="Password">
+                                <span>Change Password</span>
+                            </li>
+                            <li class="menu-item" data-section="logout">
+                                <img src="Images/Icons/logout-icon.svg" alt="Logout">
+                                <span>Logout</span>
+                            </li>
+                        </ul>
                     </div>
 
-                    <!-- Parent ID Section (Only for users under 18) -->
-                    <?php if ($age < 18): ?>
-                        <div class="settings-section">
-                            <h3>Parent/Guardian</h3>
+                    <!-- Right Content Area -->
+                    <div class="settings-content">
+                        <!-- Profile Section (default visible) -->
+                        <div class="settings-section active" id="profile-section">
+                            <h3>Profile Information</h3>
+                            <form id="profileForm" method="POST" action="updateProfile.php">
+                                <!-- Username -->
+                                <div class="form-field">
+                                    <label for="userName">Username</label>
+                                    <input type="text" id="userName" name="userName" value="<?php echo htmlspecialchars($user['userName'] ?? ''); ?>">
+                                </div>
 
-                            <!-- Parent ID Selection -->
-                            <label for="parentID" class="popup-label">Select Parent/Guardian:</label>
-                            <select id="parentID" name="parentID" class="popup-input">
-                                <option value="">-- Select a Parent/Guardian --</option>
-                                <?php
-                                // Fetch users over 21 from the database
-                                $sql = "SELECT userID, userName, firstName, lastName FROM User WHERE TIMESTAMPDIFF(YEAR, dateOfBirth, CURDATE()) > 21";
-                                $result = mysqli_query($con, $sql);
-                                while ($row = mysqli_fetch_assoc($result)) {
-                                    $selected = ($row['userID'] == $user['parentID']) ? "selected" : "";
-                                    echo "<option value='{$row['userID']}' $selected>{$row['firstName']} {$row['lastName']} (@{$row['userName']})</option>";
-                                }
-                                ?>
-                            </select>
-                            <p class="note">An invite will be sent to the selected user to confirm.</p>
+                                <!-- Name Fields -->
+                                <div class="form-row">
+                                    <div class="form-field">
+                                        <label for="firstName">First Name</label>
+                                        <input type="text" id="firstName" name="firstName" value="<?php echo htmlspecialchars($user['firstName'] ?? ''); ?>">
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="lastName">Last Name</label>
+                                        <input type="text" id="lastName" name="lastName" value="<?php echo htmlspecialchars($user['lastName'] ?? ''); ?>">
+                                    </div>
+                                </div>
+
+                                <!-- Email -->
+                                <div class="form-field">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" name="email" value="<?php echo htmlspecialchars($user['email'] ?? ''); ?>">
+                                </div>
+
+                                <!-- Bio -->
+                                <div class="form-field">
+                                    <label for="userBio">Bio</label>
+                                    <textarea id="userBio" name="userBio"><?php echo htmlspecialchars($user['userBio'] ?? ''); ?></textarea>
+                                </div>
+
+                                <!-- Profile Picture -->
+                                <div class="form-field">
+                                    <label>Profile Picture</label>
+                                    <div class="profile-picture-upload">
+                                        <img src="<?php echo htmlspecialchars($user['profilePicture'] ?? 'Images/Icons/profileIcon.svg'); ?>"
+                                            alt="Profile" class="current-profile-pic">
+                                        <input type="file" id="profilePictureUpload" name="profilePictureUpload" accept="image/*">
+                                        <button type="button" id="uploadPhotoButton">Change Photo</button>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="save-button">Save Changes</button>
+                            </form>
                         </div>
-                    <?php endif; ?>
 
-                    <!-- Submit Button -->
-                    <button type="submit" class="popup-button" id="submitSettings">Save Changes</button>
-                </form>
+                        <!-- Account Settings Section (hidden by default) -->
+                        <div class="settings-section" id="account-section">
+                            <h3>Account Settings</h3>
+                            <div class="account-options">
+                                <div class="option-item">
+                                    <h4>Language Preferences</h4>
+                                    <select class="language-select">
+                                        <option>English</option>
+                                        <option>Spanish</option>
+                                        <option>French</option>
+                                    </select>
+                                </div>
+                                <div class="option-item">
+                                    <h4>Theme</h4>
+                                    <div class="theme-options">
+                                        <button class="theme-option light">Light</button>
+                                        <button class="theme-option dark">Dark</button>
+                                        <button class="theme-option system">System</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
-                <!-- Separator -->
-                <div class="separator">
-                    <span>Account Actions</span>
-                </div>
+                        <!-- Other sections would go here (privacy, notifications, etc.) -->
 
-                <!-- Change Password Button -->
-                <div class="account-actions">
-                    <button id="changePasswordButton" class="popup-button">Change Password</button>
-                </div>
+                        <!-- Password Section -->
+                        <div class="settings-section" id="password-section">
+                            <h3>Change Password</h3>
+                            <form id="passwordForm" method="POST" action="changePassword.php">
+                                <div class="form-field">
+                                    <label for="currentPassword">Current Password</label>
+                                    <input type="password" id="currentPassword" name="currentPassword" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="newPassword">New Password</label>
+                                    <input type="password" id="newPassword" name="newPassword" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="confirmPassword">Confirm New Password</label>
+                                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                                </div>
+                                <button type="submit" class="save-button">Change Password</button>
+                            </form>
+                        </div>
 
-                <!-- Logout Button -->
-                <div class="account-actions">
-                    <form method="POST" action="logout.php">
-                        <button type="submit" name="action" value="logout" class="popup-button logout-button">Logout</button>
-                    </form>
+                        <!-- Logout Section -->
+                        <div class="settings-section" id="logout-section">
+                            <h3>Logout</h3>
+                            <div class="logout-content">
+                                <p>Are you sure you want to log out?</p>
+                                <form method="POST" action="logout.php">
+                                    <button type="submit" class="logout-button">Logout</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -838,6 +1067,57 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                 } else {
                     openPopup(loginPopup); // Open login popup if not logged in
                 }
+            }
+
+            const menuItems = document.querySelectorAll('.settings-menu .menu-item');
+
+            menuItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Remove active class from all items
+                    menuItems.forEach(i => i.classList.remove('active'));
+
+                    // Add active class to clicked item
+                    this.classList.add('active');
+
+                    // Get the section to show
+                    const sectionId = this.getAttribute('data-section') + '-section';
+
+                    // Hide all sections
+                    document.querySelectorAll('.settings-section').forEach(section => {
+                        section.classList.remove('active');
+                    });
+
+                    // Show the selected section
+                    document.getElementById(sectionId).classList.add('active');
+
+                    // Special handling for logout
+                    if (this.getAttribute('data-section') === 'logout') {
+                        // You might want to add confirmation logic here
+                    }
+                });
+            });
+
+            // Profile picture upload
+            const uploadButton = document.getElementById('uploadPhotoButton');
+            const fileInput = document.getElementById('profilePictureUpload');
+            const profilePic = document.querySelector('.current-profile-pic');
+
+            if (uploadButton && fileInput) {
+                uploadButton.addEventListener('click', function() {
+                    fileInput.click();
+                });
+
+                fileInput.addEventListener('change', function() {
+                    if (this.files && this.files[0]) {
+                        const reader = new FileReader();
+
+                        reader.onload = function(e) {
+                            profilePic.src = e.target.result;
+                        }
+
+                        reader.readAsDataURL(this.files[0]);
+                    }
+                });
             }
 
             // Handle form submissions
