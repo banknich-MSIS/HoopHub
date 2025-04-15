@@ -1376,6 +1376,15 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                 }
             });
 
+            document.addEventListener("click", function(event) {
+                if (event.target.classList.contains("close")) {
+                    const popup = event.target.closest(".settings-popup");
+                    if (popup) {
+                        closePopup(popup);
+                    }
+                }
+            });
+
             function handleSeeFriends() {
                 requireLogin(function() {
                     // Redirect to friendsList.php
