@@ -1304,7 +1304,6 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                         .then(response => response.json())
                         .then(data => {
                             if (data.success) {
-                                // Show success message in a popup instead of redirecting
                                 alert(data.message || "Changes saved successfully!");
                                 if (typeof successCallback === 'function') {
                                     successCallback(data);
@@ -1327,6 +1326,16 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
 
             handleFormSubmission("notificationsForm", "updateNotifications.php", function(data) {
                 // Optional callback after notification settings save
+            });
+
+            handleFormSubmission("profileForm", "updateProfile.php", function(data) {
+                // Optional: Update any dynamic content on the page if needed
+                if (data.newPicture) {
+                    document.getElementById('currentProfilePic').src = data.newPicture;
+                    // Update profile picture in other parts of the page if needed
+                    const profilePics = document.querySelectorAll('.profile-pic-in-header');
+                    profilePics.forEach(pic => pic.src = data.newPicture);
+                }
             });
 
             // Handle login form submission
