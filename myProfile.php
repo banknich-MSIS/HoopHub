@@ -499,7 +499,9 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                 <h2 class="popup-header">Login Required</h2>
                 <form id="loginForm">
                     <label for="email" class="popup-label">Email:</label>
-                    <input type="email" id="login-email" name="email" required class="popup-input">
+                    <input type="email" name="email" id="email"
+                        value="<?php echo htmlspecialchars($_SESSION['user']['email'] ?? ''); ?>"
+                        required class="popup-input">
 
                     <label for="password" class="popup-label">Password:</label>
                     <input type="password" id="login-password" name="password" required class="popup-input">
@@ -1395,6 +1397,39 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                     window.location.href = `viewStats.php?userID=${userID}`;
                 });
             }
+
+            document.getElementById('profileForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const form = e.target;
+                const formData = new FormData(form);
+
+                try {
+                    const response = await fetch('updateProfile.php', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(data.message || 'Update failed');
+                    }
+
+                    if (data.success) {
+                        alert('Profile updated successfully!');
+                        if (data.data.newPicture) {
+                            // Update profile picture in UI
+                            document.querySelectorAll('.profile-pic').forEach(img => {
+                                img.src = data.data.newPicture + '?t=' + Date.now();
+                            });
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert(error.message);
+                }
+            });
 
             document.getElementById('profilePictureUpload').addEventListener('change', function(e) {
                 const file = e.target.files[0];
