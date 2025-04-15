@@ -635,17 +635,18 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                                     <textarea id="userBio" name="userBio"><?php echo htmlspecialchars($user['userBio'] ?? ''); ?></textarea>
                                 </div>
 
-                                <!-- Profile Picture -->
+                                <!-- Profile Picture Section -->
                                 <div class="form-field">
                                     <label>Profile Picture</label>
                                     <div class="profile-picture-upload">
                                         <img src="<?php echo htmlspecialchars($user['profilePicture'] ?? 'Images/Icons/profileIcon.svg'); ?>"
-                                            alt="Profile" class="current-profile-pic">
-                                        <input type="file" id="profilePictureUpload" name="profilePictureUpload" accept="image/*">
-                                        <button type="button" id="uploadPhotoButton">Change Photo</button>
+                                            alt="Profile" class="current-profile-pic" id="currentProfilePic">
+                                        <input type="file" id="profilePictureUpload" name="profilePictureUpload" accept="image/*" style="display: none;">
+                                        <button type="button" id="uploadPhotoButton" class="upload-button">Change Photo</button>
+                                        <span id="profilePhotoError" style="color: red; display: block; margin-top: 5px;"></span>
                                     </div>
+                                    <input type="hidden" id="profilePicture" name="profilePicture" value="<?php echo htmlspecialchars($user['profilePicture'] ?? ''); ?>">
                                 </div>
-
                                 <button type="submit" class="save-button">Save Changes</button>
                             </form>
                         </div>
@@ -1387,14 +1388,67 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                 });
             }
 
-            document.getElementById("uploadPhotoButton")?.addEventListener("click", function() {
-                document.getElementById("profilePictureUpload").click();
+            document.getElementById('uploadPhotoButton').addEventListener('click', function() {
+                document.getElementById('profilePictureUpload').click();
             });
 
-            document.getElementById("profilePictureUpload")?.addEventListener("change", function() {
-                const fileName = this.files[0]?.name || "No file selected";
-                document.getElementById("profilePictureFileName").textContent = fileName;
+            document.getElementById('profilePictureUpload').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                const errorElement = document.getElementById('profilePhotoError');
+                errorElement.textContent = '';
+
+                // Basic validation
+                if (!file) return;
+
+                if (!file.type.match('image.*')) {
+                    errorElement.textContent = 'Please select an image file';
+                    return;
+                }
+
+                if (file.size > 2 * 1024 * 1024) { // 2MB limit
+                    errorElement.textContent = 'File size must be less than 2MB';
+                    return;
+                }
+
+                // Preview the image
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('currentProfilePic').src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+
+                // Upload the image immediately
+                uploadProfilePicture(file);
             });
+
+            function uploadProfilePicture(file) {
+                const formData = new FormData();
+                formData.append('profilePhoto', file);
+                formData.append('userID', <?php echo $loggedInUserID ?? 0; ?>);
+
+                fetch('updateProfilePicture.php', {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        const errorElement = document.getElementById('profilePhotoError');
+                        if (data.success) {
+                            // Update the hidden field and display success
+                            document.getElementById('profilePicture').value = data.filePath;
+                            document.getElementById('currentProfilePic').src = data.filePath;
+                            errorElement.textContent = '';
+                            alert('Profile picture updated successfully!');
+                        } else {
+                            errorElement.textContent = data.message || 'Error uploading photo';
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        document.getElementById('profilePhotoError').textContent = 'An error occurred during upload';
+                    });
+            }
+
 
             document.getElementById("changePasswordButton")?.addEventListener("click", function() {
                 openPopup(changePassword);
