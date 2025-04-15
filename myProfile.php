@@ -437,6 +437,65 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                 transform: translateX(0);
             }
         }
+
+        /* Add to your existing CSS */
+        .switch-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            justify-content: space-between;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+            margin-left: 10px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--accent-color);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(26px);
+        }
+
+        .switch-label {
+            margin-left: 10px;
+            font-size: 0.9rem;
+        }
     </style>
 
     <main class="main-content" id="profile-page">
@@ -621,8 +680,111 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                             </div>
                         </div>
 
-                        <!-- Other sections would go here (privacy, notifications, etc.) -->
+                        <!-- Privacy Section -->
+                        <div class="settings-section" id="privacy-section">
+                            <h3>Privacy Settings</h3>
+                            <form id="privacyForm">
+                                <div class="form-field">
+                                    <label class="switch-container">
+                                        <span>Profile Visibility</span>
+                                        <label class="switch">
+                                            <input type="checkbox" name="profilePublic" checked>
+                                            <span class="slider round"></span>
+                                        </label>
+                                        <span class="switch-label">Public Profile</span>
+                                    </label>
+                                </div>
 
+                                <div class="form-field">
+                                    <label class="switch-container">
+                                        <span>Activity Visibility</span>
+                                        <label class="switch">
+                                            <input type="checkbox" name="activityPublic" checked>
+                                            <span class="slider round"></span>
+                                        </label>
+                                        <span class="switch-label">Show My Activity</span>
+                                    </label>
+                                </div>
+
+                                <div class="form-field">
+                                    <label class="switch-container">
+                                        <span>Friend Requests</span>
+                                        <label class="switch">
+                                            <input type="checkbox" name="allowFriendRequests" checked>
+                                            <span class="slider round"></span>
+                                        </label>
+                                        <span class="switch-label">Allow Friend Requests</span>
+                                    </label>
+                                </div>
+
+                                <div class="form-field">
+                                    <label class="switch-container">
+                                        <span>Message Privacy</span>
+                                        <select name="messagePrivacy" class="popup-input">
+                                            <option value="all">Everyone can message me</option>
+                                            <option value="friends">Friends only</option>
+                                            <option value="none">No one</option>
+                                        </select>
+                                    </label>
+                                </div>
+
+                                <button type="submit" class="save-button">Save Privacy Settings</button>
+                            </form>
+                        </div>
+
+                        <!-- Notifications Section -->
+                        <div class="settings-section" id="notifications-section">
+                            <h3>Notification Preferences</h3>
+                            <form id="notificationsForm">
+                                <div class="form-field">
+                                    <h4>Email Notifications</h4>
+                                    <label class="switch-container">
+                                        <span>Event Invitations</span>
+                                        <label class="switch">
+                                            <input type="checkbox" name="emailEventInvites" checked>
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </label>
+
+                                    <label class="switch-container">
+                                        <span>Friend Requests</span>
+                                        <label class="switch">
+                                            <input type="checkbox" name="emailFriendRequests" checked>
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </label>
+
+                                    <label class="switch-container">
+                                        <span>Game Updates</span>
+                                        <label class="switch">
+                                            <input type="checkbox" name="emailGameUpdates" checked>
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </label>
+                                </div>
+
+                                <div class="form-field">
+                                    <h4>Push Notifications</h4>
+                                    <label class="switch-container">
+                                        <span>New Messages</span>
+                                        <label class="switch">
+                                            <input type="checkbox" name="pushMessages" checked>
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </label>
+
+                                    <label class="switch-container">
+                                        <span>Upcoming Events</span>
+                                        <label class="switch">
+                                            <input type="checkbox" name="pushEventReminders" checked>
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </label>
+                                </div>
+
+                                <button type="submit" class="save-button">Save Notification Settings</button>
+                            </form>
+                        </div>
                         <!-- Password Section -->
                         <div class="settings-section" id="password-section">
                             <h3>Change Password</h3>
@@ -1133,57 +1295,46 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
             }
 
             // Handle form submissions
+            // Replace the existing handleFormSubmission function with this:
             function handleFormSubmission(formId, url, successCallback) {
-                const form = document.getElementById(formId); // Get the form element by ID
-                if (!form) {
-                    console.error(`Form with ID ${formId} not found!`);
-                    return;
-                }
+                const form = document.getElementById(formId);
+                if (!form) return;
 
-                // Attach an event listener to the form's submit event
                 form.addEventListener("submit", function(event) {
-                    event.preventDefault(); // Prevent the default form submission behavior
+                    event.preventDefault();
+                    const formData = new FormData(form);
 
-                    const formData = new FormData(form); // Collect form data
-
-                    // Log form data for debugging
-                    for (let [key, value] of formData.entries()) {
-                        console.log(key, value); // Debugging
-                    }
-
-                    // Send the form data to the server using fetch
                     fetch(url, {
                             method: "POST",
                             body: formData,
                         })
-                        .then((response) => {
-                            console.log("Raw response:", response); // Debugging
-                            if (!response.ok) {
-                                throw new Error("Network response was not ok");
-                            }
-                            return response.text(); // Use .text() for debugging
-                        })
-                        .then((data) => {
-                            console.log("Response data:", data); // Debugging
-                            try {
-                                const jsonData = JSON.parse(data); // Parse the response as JSON
-                                if (jsonData.success) {
-                                    alert(jsonData.message);
-                                    if (successCallback) successCallback();
-                                } else {
-                                    alert(jsonData.message);
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                // Show success message in a popup instead of redirecting
+                                alert(data.message || "Changes saved successfully!");
+                                if (typeof successCallback === 'function') {
+                                    successCallback(data);
                                 }
-                            } catch (error) {
-                                console.error("Error parsing JSON:", error);
-                                alert("An unexpected error occurred. Please try again.");
+                            } else {
+                                alert(data.message || "Error saving changes");
                             }
                         })
-                        .catch((error) => {
+                        .catch(error => {
                             console.error("Error:", error);
                             alert("An error occurred. Please try again.");
                         });
                 });
             }
+
+            // Add these after your existing handleFormSubmission calls
+            handleFormSubmission("privacyForm", "updatePrivacy.php", function(data) {
+                // Optional callback after privacy settings save
+            });
+
+            handleFormSubmission("notificationsForm", "updateNotifications.php", function(data) {
+                // Optional callback after notification settings save
+            });
 
             // Handle login form submission
             handleFormSubmission("loginForm", "login.php", function() {
