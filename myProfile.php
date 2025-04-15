@@ -352,13 +352,6 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
             margin-bottom: 20px;
         }
 
-        .form-field label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 500;
-            color: #333;
-        }
-
         .form-field input,
         .form-field textarea,
         .form-field select {
@@ -720,7 +713,7 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                                 <div class="form-field">
                                     <label class="switch-container">
                                         <span>Message Privacy</span>
-                                        <select name="messagePrivacy" class="popup-input">
+                                        <select name="messagePrivacy" class="popup-input" style="width: 35% !important;">
                                             <option value="all">Everyone can message me</option>
                                             <option value="friends">Friends only</option>
                                             <option value="none">No one</option>
