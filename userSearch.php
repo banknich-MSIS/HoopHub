@@ -193,7 +193,7 @@ mysqli_close($con);
     <main class="user-search-main-content">
         <!-- Filter Bar -->
         <section class="filter-bar-user">
-            <form method="POST" id="user-search-form" onsubmit="event.preventDefault();">
+            <form method="POST" id="user-search-form">
                 <!-- Specialty Filters -->
                 <div class="filters">
                     <div id="trainer-filter" class="trainer-filter" style="display: none;">

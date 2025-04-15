@@ -15,7 +15,7 @@ $searchQuery = isset($_POST["searchQuery"]) ? trim($_POST["searchQuery"]) : "";
 $userType = isset($_POST["role"]) ? trim($_POST["role"]) : "player";
 $userTypeID = ($userType == "trainer") ? 2 : 1;
 $page = isset($_POST["page"]) ? intval($_POST["page"]) : 1;
-$limit = 20; // Number of users per page
+$limit = 50; // Number of users per page
 $offset = ($page - 1) * $limit;
 
 // Initialize conditions for SQL query
@@ -25,6 +25,7 @@ $paramTypes = "i";
 
 // Join Trainer table to get specialty information
 $joinTrainer = "LEFT JOIN Trainer T ON U.userID = T.userID";
+$groupBy = "GROUP BY U.userID";
 
 // Specialty Filter: If user selects multiple specialties, use IN (...)
 if ($userTypeID == 2 && !empty($_POST['specialty'])) {
@@ -37,7 +38,6 @@ if ($userTypeID == 2 && !empty($_POST['specialty'])) {
 }
 
 // Name search: Match any name containing the search query (loose search)
-// Only add name search condition if searchQuery is not empty
 if (!empty($searchQuery)) {
     $whereClauses[] = "U.userName LIKE ?";
     $paramTypes .= "s";
@@ -46,10 +46,12 @@ if (!empty($searchQuery)) {
 
 // Final SQL Query with pagination and alphabetical order
 $sql = "SELECT U.userID, U.userName, U.profilePicture, U.userTypeID, U.firstName, U.lastName, 
-               U.accountCreatedDate, T.specialty, T.experienceYears
+               U.accountCreatedDate, GROUP_CONCAT(T.specialty) as specialties, 
+               MAX(T.experienceYears) as experienceYears
         FROM User U
         $joinTrainer
         WHERE " . implode(" AND ", $whereClauses) . "
+        $groupBy
         ORDER BY U.userName ASC
         LIMIT ? OFFSET ?";
 $paramTypes .= "ii"; // Add types for limit and offset
