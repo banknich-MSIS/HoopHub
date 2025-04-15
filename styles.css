@@ -1905,7 +1905,6 @@ body {
   overflow-x: hidden;
 }
 
-
 /*              /////////////   REVIEWS SECTION - COURT DETAILS    /////////////            */
 
 .player-popup-details {
@@ -4158,8 +4157,7 @@ button.icon-button {
   margin-left: auto;
 }
 
-.see-friends-btn,
-.add-friends-btn {
+.orange-button {
   cursor: pointer;
   background-color: var(--accent-color);
   color: white;
@@ -4170,12 +4168,8 @@ button.icon-button {
   transition: background-color 0.3s ease;
 }
 
-.see-friends-btn:hover,
-.see-friends-btn:hover {
-  background-color: darken(
-    var(--accent-color),
-    10%
-  ); /* Slightly darker on hover */
+.orange-button:hover {
+  background-color: var(--button-hover-color-2);
 }
 
 .friends-section {

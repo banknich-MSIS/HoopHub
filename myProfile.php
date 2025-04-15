@@ -861,8 +861,8 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                     </div>
                     <!-- Friends Section -->
                     <div class="friends-section">
-                        <button class="see-friends-btn" id="seeFriendsButton">See Friends</button>
-                        <button class="see-friends-btn" id="addFriendsButton">Add Friends</button>
+                        <button class="orange-button" id="seeFriendsButton">See Friends</button>
+                        <button class="orange-button" id="addFriendsButton">Add Friends</button>
                     </div>
                 </div>
 
