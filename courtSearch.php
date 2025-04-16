@@ -666,65 +666,62 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             // Add this right after your map initialization code
             console.log("Script loaded"); // Debugging - make sure script runs
 
-            document.addEventListener('DOMContentLoaded', function() {
-                console.log("DOM fully loaded"); // Debugging
+            const loadMoreBtn = document.getElementById('load-more-button');
 
-                const loadMoreBtn = document.getElementById('load-more-button');
+            if (loadMoreBtn) {
+                console.log("Load more button found"); // Debugging
 
-                if (loadMoreBtn) {
-                    console.log("Load more button found"); // Debugging
+                loadMoreBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log("Load more clicked"); // Debugging
 
-                    loadMoreBtn.addEventListener('click', function(e) {
-                        e.preventDefault();
-                        console.log("Load more clicked"); // Debugging
+                    const nextPage = this.getAttribute('data-page');
+                    console.log("Attempting to load page:", nextPage); // Debugging
 
-                        const nextPage = this.getAttribute('data-page');
-                        console.log("Attempting to load page:", nextPage); // Debugging
+                    // Simple fetch without filters first
+                    fetch(`loadMoreCourts.php?page=${nextPage}`)
+                        .then(response => {
+                            console.log("Response received"); // Debugging
+                            if (!response.ok) {
+                                throw new Error('Network response was not ok');
+                            }
+                            return response.text();
+                        })
+                        .then(data => {
+                            console.log("Data received:", data); // Debugging
 
-                        // Simple fetch without filters first
-                        fetch(`loadMoreCourts.php?page=${nextPage}`)
-                            .then(response => {
-                                console.log("Response received"); // Debugging
-                                if (!response.ok) {
-                                    throw new Error('Network response was not ok');
-                                }
-                                return response.text();
-                            })
-                            .then(data => {
-                                console.log("Data received:", data); // Debugging
+                            if (data.trim() === '') {
+                                console.log("No more data"); // Debugging
+                                this.textContent = 'No more courts';
+                                this.disabled = true;
+                                return;
+                            }
 
-                                if (data.trim() === '') {
-                                    console.log("No more data"); // Debugging
-                                    this.textContent = 'No more courts';
-                                    this.disabled = true;
-                                    return;
-                                }
+                            // Create temporary container
+                            const tempDiv = document.createElement('div');
+                            tempDiv.innerHTML = data;
 
-                                // Create temporary container
-                                const tempDiv = document.createElement('div');
-                                tempDiv.innerHTML = data;
+                            // Get the display container and load more button
+                            const courtDisplay = document.querySelector('.court-window-display');
+                            const loadMoreButton = document.getElementById('load-more-button');
 
-                                // Get the display container and load more button
-                                const courtDisplay = document.querySelector('.court-window-display');
-                                const loadMoreButton = document.getElementById('load-more-button');
-
-                                // Append new courts before the load more button
-                                tempDiv.querySelectorAll('.court-card-link').forEach(card => {
-                                    courtDisplay.insertBefore(card, loadMoreButton);
-                                });
-
-                                // Update page number
-                                this.setAttribute('data-page', parseInt(nextPage) + 1);
-                            })
-                            .catch(error => {
-                                console.error('Error:', error);
-                                alert('Error loading more courts. See console for details.');
+                            // Append new courts before the load more button
+                            tempDiv.querySelectorAll('.court-card-link').forEach(card => {
+                                courtDisplay.insertBefore(card, loadMoreButton);
                             });
-                    });
-                } else {
-                    console.log("Load more button NOT found"); // Debugging
-                }
-            });
+
+                            // Update page number
+                            this.setAttribute('data-page', parseInt(nextPage) + 1);
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                            alert('Error loading more courts. See console for details.');
+                        });
+                });
+            } else {
+                console.log("Load more button NOT found"); // Debugging
+            }
+
 
             /*** Initialize Map ***/
             var map = L.map("map").setView([39.1658, -86.5260], 13);
