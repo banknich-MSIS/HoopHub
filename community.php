@@ -924,11 +924,9 @@ $userID = $_SESSION['userID'] ?? null;
                 document.getElementById("eventDetailsTitle").textContent =
                     `${eventData.eventName || "Event"} - ${eventData.courtName || "Court"}`;
 
-                // Format the date and time properly
-                const eventDateTime = formatEventDateTime(eventData.eventDate, eventData.eventTime);
-
                 // Main details section
-                document.getElementById("eventDetailsDateTime").textContent = eventDateTime;
+                document.getElementById("eventDetailsDateTime").textContent =
+                    formatEventDateTime(eventData.eventDate, eventData.eventTime);
                 document.getElementById("eventDetailsAddress").textContent =
                     eventData.fullAddress || `${eventData.street}, ${eventData.city}, ${eventData.state} ${eventData.zip}`;
                 document.getElementById("eventDetailsType").textContent =
@@ -948,7 +946,7 @@ $userID = $_SESSION['userID'] ?? null;
                     initEventDetailsMap(lat, lng, eventData.eventName);
                 } else {
                     console.error("Invalid coordinates for event:", eventData);
-                    document.getElementById("eventDetailsAddress").textContent += " (Exact location not available)";
+                    document.getElementById("eventDetailsAddress").textContent += " (Exact address not available)";
                 }
 
                 // 4. Setup action buttons
@@ -982,20 +980,8 @@ $userID = $_SESSION['userID'] ?? null;
                 }
 
                 // 5. Load attendees and open popup
-                fetchEventAttendees(eventData.eventID)
-                    .then(() => {
-                        // After attendees are loaded, open the popup
-                        openPopup(eventDetailsPopup);
-
-                        // Set focus to the popup for accessibility
-                        eventDetailsPopup.setAttribute('tabindex', '-1');
-                        eventDetailsPopup.focus();
-                    })
-                    .catch(error => {
-                        console.error("Error loading attendees:", error);
-                        // Still open popup even if attendees fail to load
-                        openPopup(eventDetailsPopup);
-                    });
+                fetchEventAttendees(eventData.eventID);
+                openPopup(eventDetailsPopup);
             }
 
             // Helper function to format date and time
@@ -1199,6 +1185,7 @@ $userID = $_SESSION['userID'] ?? null;
                 });
         }
 
+
         function fetchEventDetails(eventID) {
             fetch(`getEventDetails.php?eventID=${eventID}`)
                 .then(response => {
@@ -1207,23 +1194,13 @@ $userID = $_SESSION['userID'] ?? null;
                 })
                 .then(data => {
                     if (!data?.success) {
-                        console.error("Backend error:", data?.message);
                         throw new Error(data?.message || "Invalid event data");
                     }
-
-                    // Debug log to verify we're getting correct data
-                    console.log('Event details loaded:', {
-                        id: data.event.eventID,
-                        name: data.event.eventName,
-                        lat: data.event.latitude,
-                        lng: data.event.longitude,
-                        court: data.event.courtName
-                    });
 
                     // Open popup with the event data
                     openEventDetailsPopup(data.event);
 
-                    // Handle RSVP button
+                    // Setup RSVP button functionality
                     const rsvpButton = document.getElementById("eventDetailsRsvpButton");
                     if (rsvpButton) {
                         const userID = <?php echo $userID ?: 'null'; ?>;
@@ -1236,22 +1213,16 @@ $userID = $_SESSION['userID'] ?? null;
                             };
                         } else {
                             checkUserRegistration(eventID, userID);
-                            rsvpButton.onclick = function() {
-                                rsvpForEvent(eventID);
-                            };
                         }
                     }
                 })
                 .catch(error => {
                     console.error("Error loading event details:", error);
-                    // Only show alert if popup didn't open successfully
                     if (!document.getElementById("eventDetailsPopup").style.display === "block") {
                         alert("Error loading event details: " + error.message);
                     }
                 });
         }
-
-
 
 
         // ========== CALENDAR INITIALIZATION ==========
