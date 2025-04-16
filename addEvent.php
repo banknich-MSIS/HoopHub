@@ -23,7 +23,7 @@ $eventType = isset($_POST['event-type']) ? trim($_POST['event-type']) : '';
 $eventDescription = isset($_POST['event-description']) ? trim($_POST['event-description']) : '';
 $courtID = isset($_POST['court-id']) ? intval($_POST['court-id']) : 0;
 $maxParticipants = isset($_POST['max-participants']) ? intval($_POST['max-participants']) : null;
-$isPublic = isset($_POST['is-public']) ? 1 : 0;
+$isPublic = isset($_POST['event-visibility']) ? (int)$_POST['event-visibility'] : 0;
 $registrationDeadline = isset($_POST['registration-deadline']) ? trim($_POST['registration-deadline']) : null;
 
 // Validate required fields
@@ -80,11 +80,12 @@ $courtCheck = mysqli_prepare($con, "
     WHERE c.courtID = ?
     AND a.addressType = 'Court'");
 
-mysqli_stmt_bind_param($courtCheck, "i", $courtID);
 mysqli_stmt_execute($courtCheck);
-if (!mysqli_stmt_fetch($courtCheck)) {
+mysqli_stmt_store_result($courtCheck);
+if (mysqli_stmt_num_rows($courtCheck) === 0) {
     die(json_encode(['success' => false, 'message' => 'Invalid court selected']));
 }
+
 mysqli_stmt_close($courtCheck);
 
 // Handle registration deadline

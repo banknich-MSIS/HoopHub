@@ -189,6 +189,71 @@ unset($court); // Break the reference
             display: grid;
             grid-template-columns: 1fr 1fr;
         }
+
+        /* Left Column Styles */
+        .form-column {
+            padding: 20px;
+            width: 100%;
+        }
+
+        .form-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-control {
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .form-control:focus {
+            border-color: #8A4F7D;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(138, 79, 125, 0.2);
+        }
+
+        label {
+            font-weight: 500;
+            color: #333;
+            font-size: 14px;
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 16px;
+            padding-right: 30px;
+        }
+
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Remove the switch-container styles since we're replacing it with dropdown */
     </style>
 
 </head>
@@ -251,27 +316,27 @@ unset($court); // Break the reference
                     <form id="event-form" class="create-event-left" action="addEvent.php" method="POST">
                         <div class="form-stack">
                             <!-- Event Name -->
-                            <div class="form-item">
+                            <div class="form-group">
                                 <label for="event-name">Event Name*</label>
-                                <input type="text" id="event-name" name="event-name" required>
+                                <input type="text" id="event-name" name="event-name" class="form-control" required>
                             </div>
 
-                            <!-- Date -->
-                            <div class="form-item">
-                                <label for="event-date">Date*</label>
-                                <input type="date" id="event-date" name="event-date" required>
-                            </div>
-
-                            <!-- Time -->
-                            <div class="form-item">
-                                <label for="event-time">Time*</label>
-                                <input type="time" id="event-time" name="event-time" required>
+                            <!-- Date and Time Row -->
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="event-date">Date*</label>
+                                    <input type="date" id="event-date" name="event-date" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="event-time">Time*</label>
+                                    <input type="time" id="event-time" name="event-time" class="form-control" required>
+                                </div>
                             </div>
 
                             <!-- Event Type -->
-                            <div class="form-item">
+                            <div class="form-group">
                                 <label for="event-type">Event Type*</label>
-                                <select id="event-type" name="event-type" required>
+                                <select id="event-type" name="event-type" class="form-control" required>
                                     <option value="Game">Game</option>
                                     <option value="Practice">Practice</option>
                                     <option value="Tournament">Tournament</option>
@@ -279,25 +344,24 @@ unset($court); // Break the reference
                             </div>
 
                             <!-- Max Participants -->
-                            <div class="form-item">
+                            <div class="form-group">
                                 <label for="max-participants">Max Participants</label>
-                                <input type="number" id="max-participants" name="max-participants" min="1">
+                                <input type="number" id="max-participants" name="max-participants" class="form-control" min="1">
                             </div>
 
-                            <!-- Public Event Toggle -->
-                            <div class="form-item">
-                                <div class="switch-container">
-                                    <label for="is-public">Public Event</label>
-                                    <label class="switch">
-                                        <input type="checkbox" id="is-public" name="is-public" checked>
-                                        <span class="slider round"></span>
-                                    </label>
-                                </div>
+                            <!-- Event Visibility -->
+                            <div class="form-group">
+                                <label for="event-visibility">Event Visibility*</label>
+                                <select id="event-visibility" name="event-visibility" class="form-control" required>
+                                    <option value="1">Public (Visible to everyone)</option>
+                                    <option value="0">Private (Only invited users)</option>
+                                </select>
                             </div>
 
-                            <div class="form-item">
+                            <!-- Event Description -->
+                            <div class="form-group">
                                 <label for="event-description">Event Description</label>
-                                <textarea id="event-description" name="event-description" rows="4"
+                                <textarea id="event-description" name="event-description" class="form-control" rows="4"
                                     placeholder="Enter details about your event (format, rules, special instructions, etc.)"></textarea>
                             </div>
                         </div>
