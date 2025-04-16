@@ -1037,14 +1037,9 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             /*** Handle Search ***/
             document.getElementById('court-filter-form').addEventListener('submit', function(event) {
                 event.preventDefault();
-
-                const searchText = document.getElementById('searchInput').value.trim();
-                const courtType = document.getElementById('court-type').value;
-                const locationSearch = document.getElementById('location-search').value.trim();
-                const radius = document.getElementById('radius').value;
-
-                updateCourts(searchText, locationSearch, radius, courtType);
+                loadCourts(1, true);
             });
+
 
             /*** Focus Map on Zip Code ***/
             function focusMapOnZip(zipCode) {
@@ -1058,16 +1053,9 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             }
 
             document.getElementById("searchInput").addEventListener("keyup", function(event) {
-                console.log("Key pressed:", event.key); // Debugging
                 if (event.key === "Enter") {
-                    event.preventDefault(); // Prevent form submission
-                    const searchText = event.target.value.trim();
-                    if (searchText === "") {
-                        // Reset to show all courts
-                        updateCourts("");
-                    } else {
-                        updateCourts(searchText);
-                    }
+                    event.preventDefault();
+                    loadCourts(1, true);
                 }
             });
 
