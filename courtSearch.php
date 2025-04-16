@@ -94,6 +94,45 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 font-size: 14px;
             }
         }
+
+        /* Court display container */
+        .court-window-display {
+            height: 650px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding-bottom: 15px;
+        }
+
+        /* Load More button */
+        .load-more {
+            display: block;
+            margin: 20px auto 0;
+            padding: 12px 25px;
+            background: #AA3509;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .load-more:hover {
+            background: #8a2b07;
+        }
+
+        .load-more:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .court-window-display {
+                height: 525px;
+            }
+        }
     </style>
 </head>
 
@@ -344,9 +383,9 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             <!-- court window right 1fr -->
             <div class="court-search-right">
                 <section class="court-window-display" id="courtWindowDisplay">
-                    <!-- Courts will be loaded here via JavaScript -->
-                    <button class="load-more" id="load-more-button" data-page="1">Load More</button>
+                    <!-- Courts will load here -->
                 </section>
+                <button class="load-more" id="load-more-button" data-page="1">Load More</button>
             </div>
 
         </div>
@@ -687,12 +726,11 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             }
 
             /*** Consolidated Court Loading System ***/
-            const courtWindowDisplay = document.getElementById('courtWindowDisplay');
-            const loadMoreBtn = document.getElementById('load-more-button');
-            let isLoading = false;
-
-            // Main function to load courts (initial and paginated)
             function loadCourts(page = 1, isInitialLoad = false) {
+                const courtWindowDisplay = document.getElementById('courtWindowDisplay');
+                const loadMoreBtn = document.getElementById('load-more-button');
+                const defaultImage = 'Images/Courts/basketballBackground.jpg';
+
                 if (isLoading) return;
                 isLoading = true;
 
@@ -720,48 +758,85 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
                 fetch(`loadMoreCourts.php?${params.toString()}`)
                     .then(response => {
-                        if (!response.ok) throw new Error('Network response was not ok');
+                        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
                         return response.json();
                     })
                     .then(data => {
-                        if (!data.success) throw new Error(data.error || 'Unknown error');
+                        if (!data.success) throw new Error(data.error || 'Failed to load courts');
 
                         if (isInitialLoad) {
                             courtWindowDisplay.innerHTML = ''; // Clear loading indicator
                         }
 
-                        // Process courts
-                        // Inside your loadCourts() function's success handler:
-                        if (data.data && data.data.length > 0) {
-                            const fragment = document.createDocumentFragment();
+                        // Create document fragment for batch insertion
+                        const fragment = document.createDocumentFragment();
 
+                        // Process and append new courts
+                        if (data.data && data.data.length > 0) {
                             data.data.forEach(court => {
-                                const courtCard = createCourtCard(court);
+                                const fullAddress = court.full_address || 'Address not available';
+                                const courtImage = court.profilePicture || defaultImage;
+
+                                const courtCard = document.createElement('a');
+                                courtCard.href = `courtDetails.php?courtID=${court.courtID}`;
+                                courtCard.className = 'court-card-link';
+                                courtCard.innerHTML = `
+                        <div class="court-card">
+                            <img src="${courtImage}" alt="Court Image" class="court-card-image">
+                            <div class="court-banner">
+                                <h2>${court.name}</h2>
+                                <p>${fullAddress}</p>
+                                <p><strong>Players:</strong> ${court.playerCount}</p>
+                            </div>
+                        </div>
+                    `;
                                 fragment.appendChild(courtCard);
                             });
 
-                            // Insert all new cards at once before the load more button
-                            courtWindowDisplay.insertBefore(fragment, loadMoreBtn);
-
-                            // Update pagination
-                            loadMoreBtn.dataset.page = page + 1;
-                            loadMoreBtn.style.display = data.hasMore ? 'block' : 'none';
-
+                            courtWindowDisplay.appendChild(fragment);
                         } else if (isInitialLoad) {
-                            courtWindowDisplay.innerHTML = '<p>No courts found matching your criteria.</p>';
-                            loadMoreBtn.style.display = 'none';
+                            courtWindowDisplay.innerHTML = '<p class="no-courts">No courts found matching your criteria.</p>';
                         }
+
+                        // Update button state
+                        loadMoreBtn.dataset.page = page + 1;
+                        loadMoreBtn.style.display = data.hasMore ? 'block' : 'none';
+                        loadMoreBtn.disabled = false;
+                        loadMoreBtn.textContent = 'Load More';
                     })
                     .catch(error => {
-                        console.error('Error:', error);
-                        courtWindowDisplay.innerHTML = `<p class="error-message">Error loading courts: ${error.message}</p>`;
+                        console.error('Court loading error:', error);
+                        courtWindowDisplay.innerHTML = `
+                <div class="error-message">
+                    Error loading courts: ${error.message}
+                    <button onclick="loadCourts(1, true)" class="retry-btn">Try Again</button>
+                </div>
+            `;
+                        loadMoreBtn.style.display = 'none';
                     })
                     .finally(() => {
                         isLoading = false;
-                        loadMoreBtn.disabled = false;
-                        loadMoreBtn.textContent = 'Load More';
                     });
             }
+
+            // Initialize loading on page load
+            let isLoading = false;
+            document.addEventListener('DOMContentLoaded', () => {
+                loadCourts(1, true);
+
+                // Load more button handler
+                document.getElementById('load-more-button').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const nextPage = parseInt(e.target.dataset.page);
+                    loadCourts(nextPage);
+                });
+
+                // Filter form handler
+                document.getElementById('court-filter-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    loadCourts(1, true);
+                });
+            });
 
             // Helper to create court card HTML
             function createCourtCard(court) {
@@ -785,21 +860,6 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
                 return courtCardLink;
             }
-
-            // Initial load
-            loadCourts(1, true);
-
-            // Load more button handler
-            loadMoreBtn.addEventListener('click', (e) => {
-                e.preventDefault();
-                loadCourts(parseInt(loadMoreBtn.dataset.page));
-            });
-
-            // Filter form submission
-            document.getElementById('court-filter-form').addEventListener('submit', (e) => {
-                e.preventDefault();
-                loadCourts(1, true);
-            });
 
             // Initialize all markers at first
             courts.forEach(function(court) {
