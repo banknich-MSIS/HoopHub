@@ -12,6 +12,65 @@ if (!$con) {
 
 $loggedInUserID = isset($_SESSION['userID']) ? $_SESSION['userID'] : null;
 
+// Function to fetch courts with consistent filtering
+function fetchCourts($con, $page = 1, $limit = 10, $filters = [])
+{
+    $offset = ($page - 1) * $limit;
+
+    $query = "
+        SELECT c.courtID, c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address, 
+               c.latitude, c.longitude, c.profilePicture, COUNT(ap.userID) AS playerCount
+        FROM Court c
+        JOIN Address a ON c.addressID = a.addressID
+        LEFT JOIN ActivePlayers ap ON c.courtID = ap.courtID
+        WHERE a.addressType = 'Court'
+    ";
+
+    // Apply filters
+    if (!empty($filters['searchTerm'])) {
+        $searchTerm = mysqli_real_escape_string($con, $filters['searchTerm']);
+        $query .= " AND (c.name LIKE '%$searchTerm%' OR a.city LIKE '%$searchTerm%' OR a.state LIKE '%$searchTerm%')";
+    }
+
+    if (!empty($filters['courtType'])) {
+        $courtType = mysqli_real_escape_string($con, $filters['courtType']);
+        $query .= " AND c.courtType = '$courtType'";
+    }
+
+    if (!empty($filters['locationSearch'])) {
+        $locationSearch = mysqli_real_escape_string($con, $filters['locationSearch']);
+        $query .= " AND a.zip = '$locationSearch'";
+    }
+
+    // Group and paginate
+    $query .= "
+        GROUP BY c.courtID, c.name, a.street, a.city, a.state, a.zip, c.latitude, c.longitude, c.profilePicture
+        ORDER BY playerCount DESC
+        LIMIT $limit OFFSET $offset
+    ";
+
+    $result = mysqli_query($con, $query);
+    if (!$result) {
+        die("Error with SQL query: " . mysqli_error($con));
+    }
+
+    $courts = [];
+    while ($row = mysqli_fetch_assoc($result)) {
+        $row['needs_geocoding'] = (empty($row['latitude']) || empty($row['longitude']));
+        $courts[] = $row;
+    }
+
+    return $courts;
+}
+
+// Get filters from request
+$filters = [
+    'searchTerm' => isset($_GET['searchInput']) ? $_GET['searchInput'] : '',
+    'courtType' => isset($_GET['court-type']) ? $_GET['court-type'] : '',
+    'locationSearch' => isset($_GET['location-search']) ? $_GET['location-search'] : '',
+    'radius' => isset($_GET['radius']) ? $_GET['radius'] : ''
+];
+
 // Fetch all courts for the map (no pagination)
 $mapCourtsQuery = "
     SELECT c.courtID, c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address, 
@@ -31,62 +90,13 @@ if (!$mapResult) {
 
 $courts = [];
 while ($row = mysqli_fetch_assoc($mapResult)) {
-    // If lat/lng is missing, queue for geocoding
-    if (empty($row['latitude']) || empty($row['longitude'])) {
-        $row['needs_geocoding'] = true;
-    } else {
-        $row['needs_geocoding'] = false;
-    }
-    $courts[] = $row; // For the map
+    $row['needs_geocoding'] = (empty($row['latitude']) || empty($row['longitude']));
+    $courts[] = $row;
 }
 
 // Fetch limited courts for the scroll wheel (with pagination)
 $page = isset($_GET['page']) ? intval($_GET['page']) : 1;
-$limit = 10; // Number of courts per page
-$offset = ($page - 1) * $limit; // Calculate the offset
-$searchTerm = isset($_GET['searchInput']) ? $_GET['searchInput'] : '';
-$courtType = isset($_GET['indoorOutdoor']) ? $_GET['indoorOutdoor'] : '';
-$locationSearch = isset($_GET['location-search']) ? $_GET['location-search'] : '';
-$radius = isset($_GET['radius']) ? $_GET['radius'] : '';
-
-$scrollCourtsQuery = "
-    SELECT c.courtID, c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address, 
-           c.latitude, c.longitude, c.profilePicture, COUNT(ap.userID) AS playerCount
-    FROM Court c
-    JOIN Address a ON c.addressID = a.addressID
-    LEFT JOIN ActivePlayers ap ON c.courtID = ap.courtID
-    WHERE a.addressType = 'Court'
-";
-
-// Apply filters
-if (!empty($searchTerm)) {
-    $scrollCourtsQuery .= " AND (c.name LIKE '%$searchTerm%' OR a.city LIKE '%$searchTerm%' OR a.state LIKE '%$searchTerm%')";
-}
-
-if (!empty($courtType)) {
-    $scrollCourtsQuery .= " AND c.courtType = '$indoorOutdoor'";
-}
-
-if (!empty($locationSearch)) {
-    $scrollCourtsQuery .= " AND a.zip = '$locationSearch'";
-}
-
-// Group and paginate
-$scrollCourtsQuery .= "
-    GROUP BY c.courtID, c.name, a.street, a.city, a.state, a.zip, c.latitude, c.longitude, c.profilePicture
-    ORDER BY playerCount DESC
-    LIMIT $limit OFFSET $offset
-";
-
-$scrollResult = mysqli_query($con, $scrollCourtsQuery);
-if (!$scrollResult) {
-    die("Error with SQL query: " . mysqli_error($con));
-}
-
-$courtsWindow = [];
-while ($row = mysqli_fetch_assoc($scrollResult)) {
-    $courtsWindow[] = $row; // For the scroll wheel
-}
+$courtsWindow = fetchCourts($con, $page, 10, $filters);
 
 $defaultImage = 'Images/Courts/basketballBackground.jpg';
 ?>
@@ -485,7 +495,9 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             // Track open popups
             let openPopups = [];
 
-            // Function to toggle overlay visibility
+            // Track overlay click handler at a higher scope
+            let overlayClickHandler = null;
+
             function toggleOverlay() {
                 if (!popupOverlay) {
                     console.error("Overlay element not found!");
@@ -496,22 +508,31 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 popupOverlay.style.display = openPopups.length > 0 ? "block" : "none";
                 document.body.classList.toggle("nav-open", openPopups.length > 0);
 
-                // Add event listener to close popups when the overlay is clicked
-                popupOverlay.addEventListener("click", function(event) {
-                    // Ensure the click is on the overlay itself, not its children
-                    if (event.target === popupOverlay) {
-                        // Close all open popups
-                        openPopups.forEach(popup => {
-                            popup.style.display = "none";
-                        });
+                // Remove previous listener if it exists
+                if (overlayClickHandler) {
+                    popupOverlay.removeEventListener('click', overlayClickHandler);
+                }
 
-                        // Clear the list of open popups
-                        openPopups = [];
+                // Only add new listener if there are popups to close
+                if (openPopups.length > 0) {
+                    overlayClickHandler = function(event) {
+                        // Ensure the click is on the overlay itself, not its children
+                        if (event.target === popupOverlay) {
+                            // Close all open popups
+                            openPopups.forEach(popup => {
+                                popup.style.display = "none";
+                            });
 
-                        // Hide the overlay
-                        toggleOverlay();
-                    }
-                });
+                            // Clear the list of open popups
+                            openPopups = [];
+
+                            // Hide the overlay
+                            toggleOverlay();
+                        }
+                    };
+
+                    popupOverlay.addEventListener('click', overlayClickHandler);
+                }
             }
 
             // Function to open a specific popup (general use)
@@ -1186,27 +1207,57 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                     });
                 }
 
-                // Load More button logic - always at bottom if more courts exist
-                const loadMoreButton = document.getElementById("load-more-button");
-                if (allCourts.length > courtsToShow.length) {
-                    if (!loadMoreButton) {
-                        const button = document.createElement("button");
-                        button.id = "load-more-button";
-                        button.className = "load-more";
-                        button.textContent = "Load More";
-                        button.onclick = () => {
-                            const searchText = document.getElementById("searchInput").value.trim();
-                            const zipCode = document.getElementById("location-search").value.trim();
-                            const radius = document.getElementById("radius").value;
-                            const courtType = document.getElementById("court-type").value;
+                // load more button
+                document.getElementById('load-more-button')?.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const nextPage = parseInt(this.getAttribute('data-page'));
 
-                            updateCourts(searchText, zipCode, radius, courtType, currentPage + 1, true);
-                        };
-                        scrollWheelSection.appendChild(button);
-                    }
-                } else if (loadMoreButton) {
-                    loadMoreButton.remove();
-                }
+                    // Get all current filter values
+                    const searchText = document.getElementById('searchInput').value.trim();
+                    const courtType = document.getElementById('court-type').value;
+                    const locationSearch = document.getElementById('location-search').value.trim();
+                    const radius = document.getElementById('radius').value;
+
+                    // Build query parameters
+                    const params = new URLSearchParams();
+                    params.append('page', nextPage);
+                    if (searchText) params.append('searchInput', searchText);
+                    if (courtType) params.append('court-type', courtType);
+                    if (locationSearch) params.append('location-search', locationSearch);
+                    if (radius) params.append('radius', radius);
+
+                    fetch(`loadMoreCourts.php?${params.toString()}`)
+                        .then(response => {
+                            if (!response.ok) throw new Error('Network response was not ok');
+                            return response.text();
+                        })
+                        .then(data => {
+                            if (data.trim() === '') {
+                                this.textContent = 'No more courts';
+                                this.disabled = true;
+                                return;
+                            }
+
+                            // Insert new courts before the load more button
+                            const tempDiv = document.createElement('div');
+                            tempDiv.innerHTML = data;
+
+                            const courtDisplay = document.querySelector('.court-window-display');
+                            const loadMoreButton = document.getElementById('load-more-button');
+
+                            // Append all new court cards
+                            tempDiv.querySelectorAll('.court-card-link').forEach(card => {
+                                courtDisplay.insertBefore(card, loadMoreButton);
+                            });
+
+                            // Update page number
+                            this.setAttribute('data-page', nextPage + 1);
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                            alert('Error loading more courts. See console for details.');
+                        });
+                });
             }
 
             /*** Handle Search ***/
