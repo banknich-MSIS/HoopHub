@@ -192,8 +192,11 @@ unset($court); // Break the reference
 
         /* Left Column Styles */
         .form-column {
-            padding: 20px;
             width: 100%;
+        }
+
+        .map-column {
+            margin: auto 0;
         }
 
         .form-stack {

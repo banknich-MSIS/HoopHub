@@ -991,7 +991,7 @@ div#playerList-18 {
 
 input#searchInput {
   width: 100%;
-  color: black;
+  color: #333;
   padding: 9px;
   background: none;
   border: none;
@@ -2425,8 +2425,9 @@ div#eventDetailsMap {
 
 .map-footer {
   display: flex;
-  justify-content: left;
-  margin-left: 15px;
+  justify-content: center;
+  gap: 20px;
+  align-items: baseline;
 }
 
 .selected-court-diplay {
@@ -3178,7 +3179,7 @@ p#eventDetailsDescription {
   color: #666 !important; /* Darker gray for disabled text */
 }
 .fc-toolbar-title {
-  color: black;
+  color: #333;
   font-size: 1.5em;
 }
 
@@ -3208,10 +3209,8 @@ p#eventDetailsDescription {
 }
 
 form#event-form {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 20px;
-  color: var(--primary-color);
+  justify-content: center;
 }
 
 div#event-popup {
