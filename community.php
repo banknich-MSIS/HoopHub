@@ -860,7 +860,7 @@ $userID = $_SESSION['userID'] ?? null;
 
                 const userID = <?php echo $userID ?: 'null'; ?>;
                 if (!userID) {
-                    openPopupAuth(document.getElementById("loginPopup"), () => rsvpForEvent(eventID));
+                    openPopup(document.getElementById("loginPopup"));
                     return;
                 }
 
@@ -873,7 +873,6 @@ $userID = $_SESSION['userID'] ?? null;
                     const isCanceling = originalText.includes("Cancel");
                     const endpoint = isCanceling ? "cancelRegistration.php" : "registerForEvent.php";
 
-                    // 1. Update registration
                     const response = await fetch(endpoint, {
                         method: "POST",
                         headers: {
@@ -895,25 +894,16 @@ $userID = $_SESSION['userID'] ?? null;
                         throw new Error(result?.message || 'Operation failed');
                     }
 
-                    // 2. Update UI
+                    // Update UI
                     rsvpButton.textContent = isCanceling ? "RSVP for this Event" : "Cancel Registration";
                     rsvpButton.classList.toggle("cancel-rsvp", !isCanceling);
 
-                    // 3. Update attendees list
+                    // Update attendees list
                     await fetchEventAttendees(eventID);
-
-                    // 4. Refresh events with error handling
-                    try {
-                        await loadUpcomingEvents();
-                    } catch (refreshError) {
-                        console.warn("Background refresh failed (non-critical):", refreshError);
-                    }
 
                 } catch (error) {
                     console.error("RSVP Error:", error);
                     alert(`Failed to update RSVP: ${error.message}`);
-
-                    // Reset button to previous state
                     rsvpButton.textContent = originalText;
                     rsvpButton.classList.toggle("cancel-rsvp", isCanceling);
                 } finally {
@@ -922,7 +912,7 @@ $userID = $_SESSION['userID'] ?? null;
             }
 
             function openEventDetailsPopup(eventData) {
-                // 1. First completely reset the map container
+                // 1. Reset map container if it exists
                 const mapContainer = document.getElementById('eventDetailsMap');
                 if (mapContainer._map) {
                     mapContainer._map.remove();
@@ -930,14 +920,21 @@ $userID = $_SESSION['userID'] ?? null;
                 }
                 mapContainer.innerHTML = '';
 
-                // 2. Set ALL event details
+                // 2. Set event details
                 document.getElementById("eventDetailsTitle").textContent =
                     `${eventData.eventName || "Event"} - ${eventData.courtName || "Court"}`;
 
-                // Format the date and time properly
-                const eventDateTime = formatEventDateTime(eventData.eventDate, eventData.eventTime);
+                // Format date and time
+                const eventDate = new Date(`${eventData.eventDate}T${eventData.eventTime}`);
+                const eventDateTime = eventDate.toLocaleString('en-US', {
+                    weekday: 'long',
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
 
-                // Main details section
                 document.getElementById("eventDetailsDateTime").textContent = eventDateTime;
                 document.getElementById("eventDetailsAddress").textContent =
                     eventData.fullAddress || `${eventData.street}, ${eventData.city}, ${eventData.state} ${eventData.zip}`;
@@ -955,10 +952,28 @@ $userID = $_SESSION['userID'] ?? null;
                 const lng = parseFloat(eventData.longitude);
 
                 if (!isNaN(lat) && !isNaN(lng)) {
-                    initEventDetailsMap(lat, lng, eventData.eventName);
-                } else {
-                    console.error("Invalid coordinates for event:", eventData);
-                    document.getElementById("eventDetailsAddress").textContent += " (Exact location not available)";
+                    const map = L.map(mapContainer, {
+                        center: [lat, lng],
+                        zoom: 17,
+                        dragging: false
+                    });
+
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '© OpenStreetMap contributors'
+                    }).addTo(map);
+
+                    const customIcon = L.icon({
+                        iconUrl: "Images/Icons/basketballPingIcon.svg",
+                        iconSize: [32, 32],
+                        iconAnchor: [16, 32]
+                    });
+
+                    L.marker([lat, lng], {
+                        icon: customIcon
+                    }).addTo(map);
+
+                    // Store reference
+                    mapContainer._map = map;
                 }
 
                 // 4. Setup action buttons
@@ -968,45 +983,43 @@ $userID = $_SESSION['userID'] ?? null;
                     if (!userID) {
                         rsvpButton.textContent = "Login to RSVP";
                         rsvpButton.onclick = function() {
-                            openPopupAuth(document.getElementById("loginPopup"), function() {
-                                rsvpForEvent(eventData.eventID);
-                            });
+                            openPopup(document.getElementById("loginPopup"));
                         };
                     } else {
+                        checkUserRegistration(eventData.eventID, userID);
                         rsvpButton.onclick = function() {
                             rsvpForEvent(eventData.eventID);
                         };
-                        checkUserRegistration(eventData.eventID, userID);
                     }
                 }
 
-                const deleteButton = document.getElementById("eventDetailsDeleteButton");
-                if (deleteButton) {
-                    const isCreator = <?php echo $userID ?: 'null'; ?> === eventData.createdByUserID;
-                    deleteButton.style.display = isCreator ? "block" : "none";
-                    deleteButton.onclick = function() {
-                        if (confirm("Are you sure you want to delete this event?")) {
-                            deleteEvent(eventData.eventID);
-                        }
-                    };
-                }
-
-                // 5. Load attendees and open popup
-                fetchEventAttendees(eventData.eventID)
-                    .then(() => {
-                        // After attendees are loaded, open the popup
-                        openPopup(eventDetailsPopup);
-
-                        // Set focus to the popup for accessibility
-                        eventDetailsPopup.setAttribute('tabindex', '-1');
-                        eventDetailsPopup.focus();
-                    })
-                    .catch(error => {
-                        console.error("Error loading attendees:", error);
-                        // Still open popup even if attendees fail to load
-                        openPopup(eventDetailsPopup);
-                    });
+                // 5. Open the popup
+                openPopup(document.getElementById("eventDetailsPopup"));
             }
+
+            function checkUserRegistration(eventID, userID) {
+                if (!userID) return;
+
+                fetch(`checkRegistration.php?eventID=${eventID}&userID=${userID}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (!data.success) return;
+
+                        const rsvpButton = document.getElementById("eventDetailsRsvpButton");
+                        if (rsvpButton) {
+                            if (data.isRegistered) {
+                                rsvpButton.textContent = "Cancel Registration";
+                                rsvpButton.classList.add("cancel-rsvp");
+                            } else {
+                                rsvpButton.textContent = "RSVP for this Event";
+                                rsvpButton.classList.remove("cancel-rsvp");
+                            }
+                            rsvpButton.disabled = false;
+                        }
+                    })
+                    .catch(error => console.error('Error checking registration:', error));
+            }
+
 
             // Helper function to format date and time
             function formatEventDateTime(dateStr, timeStr) {
