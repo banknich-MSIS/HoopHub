@@ -12,7 +12,7 @@ if (!$con) {
 
 $eventType = htmlspecialchars($_GET['eventType'] ?? '');
 $zipCode = htmlspecialchars($_GET['zipCode'] ?? '');
-$userID = $_SESSION['userID'] ?? null;
+$userID = $_SESSION['user']['userID'] ?? null;
 
 ?>
 
