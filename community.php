@@ -432,12 +432,7 @@ $userID = $_SESSION['userID'] ?? null;
                             </div>
 
                             <!-- Contact Button (unchanged) -->
-                            <button class="trainer-rsvp-button"
-                                <?php if (isset($_SESSION['user'])): ?>
-                                onclick="window.location.href='messageThread.php?recipient_id=<?= $trainer['userID'] ?>'"
-                                <?php else: ?>
-                                openPopup(loginPopup)
-                                <?php endif; ?>>
+                            <button class="trainer-rsvp-button" data-trainer-id="<?= $trainer['userID'] ?>">
                                 <?= isset($_SESSION['user']) ? 'Contact' : 'Log In to Contact' ?>
                             </button>
                         </div>
@@ -990,6 +985,21 @@ $userID = $_SESSION['userID'] ?? null;
                     // Fetch players and open the popup
                     fetchPlayers(courtID);
                     openPopup(document.getElementById(`playerPopup-${courtID}`));
+                }
+            });
+
+            // Add this to your existing event delegation code
+            document.addEventListener("click", function(event) {
+                // Handle trainer contact buttons
+                const trainerButton = event.target.closest('.trainer-rsvp-button');
+                if (trainerButton) {
+                    event.preventDefault();
+                    const trainerID = trainerButton.dataset.trainerId;
+
+                    requireLogin(function() {
+                        // User is logged in, proceed to messaging
+                        window.location.href = `messageThread.php?recipient_id=${trainerID}`;
+                    });
                 }
             });
 
