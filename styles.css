@@ -1810,20 +1810,19 @@ label {
   }
 
   .user-card {
-    grid-template-columns: 1fr; /* Stack image and info vertically */
+    grid-template-columns: 0.6fr 2fr;
     gap: 10px;
+    margin-bottom: 15px;
   }
 
   .user-card-left {
     width: 100%;
     display: flex;
     justify-content: center;
-    margin-bottom: 10px;
   }
 
   .user-card-right {
-    align-items: center;
-    text-align: center;
+    display: flex;
   }
 
   .user-search-request {

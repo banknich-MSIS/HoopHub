@@ -268,9 +268,12 @@ mysqli_close($con);
                     <?php if (!empty($players)): ?>
                         <?php foreach ($players as $player): ?>
                             <?php
+                            $loggedInUserID = $_SESSION["user"]["userID"] ?? null;
+                            $playerID = $player['userID'] ?? null;
+                            $isLoggedInUser = $loggedInUserID === $playerID;
+
                             $friendshipStatus = $player['friendshipStatus'] ?? "none";
                             $requestSender = $player['requestSender'] ?? null;
-                            $isLoggedInUser = isset($_SESSION["user"]["userID"]) && $_SESSION["user"]["userID"] == $player['userID'];
 
                             // Determine button state
                             $buttonText = "Add Friend";
@@ -278,8 +281,8 @@ mysqli_close($con);
                             $action = "send";
                             $buttonClass = "btn-primary";
 
-                            if ($friendshipStatus == "pending") {
-                                if ($requestSender == ($_SESSION["user"]["userID"] ?? null)) {
+                            if ($friendshipStatus === "pending") {
+                                if ($requestSender == $loggedInUserID) {
                                     $buttonText = "Request Sent";
                                     $action = "cancel";
                                     $buttonClass = "btn-secondary";
@@ -288,7 +291,7 @@ mysqli_close($con);
                                     $action = "accept";
                                     $buttonClass = "btn-success";
                                 }
-                            } elseif ($friendshipStatus == "accepted") {
+                            } elseif ($friendshipStatus === "accepted") {
                                 $buttonText = "Friends";
                                 $disabled = true;
                                 $action = "";
@@ -298,16 +301,16 @@ mysqli_close($con);
                             <div class="user-card" data-username="<?php echo htmlspecialchars(strtolower($player['userName'] ?? '')); ?>">
                                 <!-- Left Section - Profile Picture -->
                                 <div class="user-card-left">
-                                    <a href="viewProfile.php?userID=<?php echo $player['userID']; ?>">
-                                        <img src="<?php echo !empty($player['profilePicture']) ? htmlspecialchars($player['profilePicture'] ?? '') : 'Images/Icons/blackpfp.svg'; ?>"
+                                    <a href="viewProfile.php?userID=<?php echo $playerID; ?>">
+                                        <img src="<?php echo !empty($player['profilePicture']) ? htmlspecialchars($player['profilePicture']) : 'Images/Icons/blackpfp.svg'; ?>"
                                             alt="Profile"
                                             class="profile-pic-user-search">
                                     </a>
                                 </div>
 
-                                <!-- Right Section - All Other Content -->
+                                <!-- Right Section - Username, Info -->
                                 <div class="user-card-right">
-                                    <a href="viewProfile.php?userID=<?php echo $player['userID']; ?>" class="user-card-link">
+                                    <a href="viewProfile.php?userID=<?php echo $playerID; ?>" class="user-card-link">
                                         <div class="username-search-wrapper">
                                             <div class="username-search"><?php echo htmlspecialchars($player['userName'] ?? ''); ?></div>
                                         </div>
@@ -322,7 +325,9 @@ mysqli_close($con);
                                                         echo "<span class='member-since'>Member since " . $accountCreatedYear . "</span>";
                                                     }
                                                 } elseif ($player['userTypeID'] == 2) {
-                                                    echo !empty($player["specialty"]) ? "<span class='specialty-search'>" . htmlspecialchars($player["specialty"] ?? '') . "</span>" : "<span class='specialty-search'>No Specialty Listed</span>";
+                                                    echo !empty($player["specialty"])
+                                                        ? "<span class='specialty-search'>" . htmlspecialchars($player["specialty"]) . "</span>"
+                                                        : "<span class='specialty-search'>No Specialty Listed</span>";
                                                 }
                                                 ?>
                                             </h4>
@@ -332,8 +337,8 @@ mysqli_close($con);
 
                                 <!-- Friend Request Button -->
                                 <?php if (!$isLoggedInUser): ?>
-                                    <form class="user-search-request" method="POST" onsubmit="handleFriendRequest(event, <?php echo $player['userID']; ?>)">
-                                        <input type="hidden" name="friendID" value="<?php echo $player['userID']; ?>">
+                                    <form class="user-search-request" method="POST" onsubmit="handleFriendRequest(event, <?php echo $playerID; ?>)">
+                                        <input type="hidden" name="friendID" value="<?php echo $playerID; ?>">
                                         <input type="hidden" name="action" value="<?php echo $action; ?>">
                                         <button type="submit" <?php echo ($disabled ? 'disabled' : ''); ?> class="<?php echo $buttonClass; ?>">
                                             <?php echo $buttonText; ?>
