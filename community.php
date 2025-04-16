@@ -1315,13 +1315,10 @@ $userID = $_SESSION['userID'] ?? null;
                     }
                 },
 
-                // Updated event click handler
-                eventClick: function(info) {
-                    info.jsEvent.preventDefault();
+                eventClick: (info) => {
                     const eventID = info.event.id;
-                    if (eventID) {
-                        fetchEventDetails(eventID);
-                    }
+                    fetchEventDetails(eventID);
+                    info.jsEvent.preventDefault();
                 },
 
                 eventMouseEnter: (info) => {
