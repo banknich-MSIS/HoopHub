@@ -663,73 +663,66 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 openPopupAuth(addCourtPopup); // Does not require login
             });
 
-            // Replace the existing load more button event listener with this:
+            // Add this right after your map initialization code
+            console.log("Script loaded"); // Debugging - make sure script runs
+
             document.addEventListener('DOMContentLoaded', function() {
-                const loadMoreButton = document.getElementById('load-more-button');
+                console.log("DOM fully loaded"); // Debugging
 
-                if (loadMoreButton) {
-                    loadMoreButton.addEventListener('click', function(e) {
+                const loadMoreBtn = document.getElementById('load-more-button');
+
+                if (loadMoreBtn) {
+                    console.log("Load more button found"); // Debugging
+
+                    loadMoreBtn.addEventListener('click', function(e) {
                         e.preventDefault();
+                        console.log("Load more clicked"); // Debugging
+
                         const nextPage = this.getAttribute('data-page');
-                        const searchTerm = document.getElementById('searchInput').value.trim();
-                        const courtType = document.getElementById('court-type').value;
-                        const locationSearch = document.getElementById('location-search').value.trim();
-                        const radius = document.getElementById('radius').value;
+                        console.log("Attempting to load page:", nextPage); // Debugging
 
-                        // Disable button during load
-                        this.disabled = true;
-                        this.textContent = 'Loading...';
-
-                        // Create form data
-                        const formData = new FormData();
-                        formData.append('page', nextPage);
-                        if (searchTerm) formData.append('searchInput', searchTerm);
-                        if (courtType) formData.append('court-type', courtType);
-                        if (locationSearch) formData.append('location-search', locationSearch);
-                        if (radius) formData.append('radius', radius);
-
-                        fetch('loadMoreCourts.php', {
-                                method: 'POST',
-                                body: formData
-                            })
+                        // Simple fetch without filters first
+                        fetch(`loadMoreCourts.php?page=${nextPage}`)
                             .then(response => {
+                                console.log("Response received"); // Debugging
                                 if (!response.ok) {
                                     throw new Error('Network response was not ok');
                                 }
                                 return response.text();
                             })
                             .then(data => {
+                                console.log("Data received:", data); // Debugging
+
                                 if (data.trim() === '') {
-                                    // No more courts to load
-                                    loadMoreButton.textContent = 'No more courts';
-                                    loadMoreButton.disabled = true;
+                                    console.log("No more data"); // Debugging
+                                    this.textContent = 'No more courts';
+                                    this.disabled = true;
                                     return;
                                 }
 
-                                // Append new courts to the display
+                                // Create temporary container
                                 const tempDiv = document.createElement('div');
                                 tempDiv.innerHTML = data;
-                                const courtWindowDisplay = document.querySelector('.court-window-display');
 
-                                // Insert before the load more button
+                                // Get the display container and load more button
+                                const courtDisplay = document.querySelector('.court-window-display');
+                                const loadMoreButton = document.getElementById('load-more-button');
+
+                                // Append new courts before the load more button
                                 tempDiv.querySelectorAll('.court-card-link').forEach(card => {
-                                    courtWindowDisplay.insertBefore(card, loadMoreButton);
+                                    courtDisplay.insertBefore(card, loadMoreButton);
                                 });
 
                                 // Update page number
-                                loadMoreButton.setAttribute('data-page', parseInt(nextPage) + 1);
-
-                                // Re-enable button
-                                loadMoreButton.disabled = false;
-                                loadMoreButton.textContent = 'Load More';
+                                this.setAttribute('data-page', parseInt(nextPage) + 1);
                             })
                             .catch(error => {
-                                console.error('Error loading more courts:', error);
-                                loadMoreButton.disabled = false;
-                                loadMoreButton.textContent = 'Load More';
-                                alert('Error loading more courts. Please try again.');
+                                console.error('Error:', error);
+                                alert('Error loading more courts. See console for details.');
                             });
                     });
+                } else {
+                    console.log("Load more button NOT found"); // Debugging
                 }
             });
 
