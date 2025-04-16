@@ -255,11 +255,11 @@ function formatLastPlayedTime($timestamp)
         border-radius: 5px;
         cursor: pointer;
         white-space: nowrap;
+        transition: background-color 0.3s ease;
     }
 
-    .friend-actions button:first-child {
-        background-color: #4CAF50;
-        color: white;
+    .friend-actions button:hover {
+        background-color: rgb(239, 221, 162);
     }
 
     .friend-actions button:last-child {
@@ -317,8 +317,7 @@ function formatLastPlayedTime($timestamp)
         color: white;
     }
 
-    .decline-btn,
-    .cancel-btn {
+    .decline-btn {
         background-color: rgb(199, 34, 34);
         color: white;
     }
