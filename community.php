@@ -3,12 +3,7 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-session_start([
-    'cookie_secure' => true, // Only send cookies over HTTPS
-    'cookie_httponly' => true, // Prevent JavaScript access to cookies
-    'use_strict_mode' => true // Prevent session fixation attacks
-]);
-error_log("User ID in session: " . ($_SESSION['user']['userID'] ?? 'Not set'));
+session_start();
 
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team44", "snack0817burds", "i494f24_team44");
 if (!$con) {
