@@ -550,6 +550,12 @@ $userID = $_SESSION['userID'] ?? null;
     <div class="overlay" id="popupOverlay"></div>
 
     <script>
+        const customIcon = L.icon({
+            iconUrl: "Images/Icons/basketballPingIcon.svg",
+            iconSize: [32, 32],
+            iconAnchor: [16, 32],
+            popupAnchor: [0, -32]
+        });
         document.addEventListener("DOMContentLoaded", function() {
             // Constants for DOM elements
             const popupOverlay = document.getElementById("popupOverlay");
@@ -1369,11 +1375,6 @@ $userID = $_SESSION['userID'] ?? null;
         });
 
         // 2. Map Initialization (for all cards)
-        const customIcon = L.icon({
-            iconUrl: "Images/Icons/basketballPingIcon.svg",
-            iconSize: [32, 32],
-            iconAnchor: [16, 32]
-        });
 
         cards.forEach(card => {
             const eventID = card.dataset.eventId;
