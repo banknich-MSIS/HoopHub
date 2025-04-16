@@ -575,7 +575,7 @@ function formatLastPlayedTime($timestamp)
                         <div class="request-actions">
                             <form action="friendAction.php" method="POST" style="display:inline;">
                                 <input type="hidden" name="friendID" value="<?= $req['userID'] ?>">
-                                <button type="submit" name="action" value="cancel" class="friend-action-btn">Cancel</button>
+                                <button type="submit" name="action" value="cancel" class="friend-page-btn">Cancel</button>
                             </form>
                         </div>
                     </div>
@@ -619,9 +619,9 @@ function formatLastPlayedTime($timestamp)
                         </div>
                         <div class="friend-actions">
                             <a href="messageThread.php?recipient_id=<?= $friend['userID'] ?>">
-                                <button class="friend-action-btn">Message</button>
+                                <button class="friend-page-btn">Message</button>
                             </a>
-                            <button type="button" onclick="confirmRemove(<?= $friend['userID'] ?>)" class="friend-action-btn">Remove</button>
+                            <button type="button" onclick="confirmRemove(<?= $friend['userID'] ?>)" class="friend-page-btn">Remove</button>
                         </div>
                     </div>
                 <?php endforeach; ?>
