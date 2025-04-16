@@ -1326,21 +1326,6 @@ input#searchInput::placeholder {
     font-size: 0.85rem;
   }
 
-  .load-more {
-    height: 250px;
-    width: 80%;
-    max-width: 80%;
-    margin: 0 auto;
-    font-size: 14px;
-    padding: 6px 12px;
-    border-radius: 8px;
-    display: block;
-    background-color: var(--primary-color);
-    color: var(--text-light);
-    text-align: center;
-    border: none;
-  }
-
   .mobile-filter-wrapper {
     display: block;
   }

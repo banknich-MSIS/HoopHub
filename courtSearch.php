@@ -94,6 +94,14 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 font-size: 14px;
             }
         }
+
+        .load-buttun-courts {
+            background-color: #AA3509;
+            transition: background .3s ease;
+            border: none;
+            border-radius: 8px;
+            justify-content: right;
+        }
     </style>
 </head>
 
@@ -349,7 +357,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                     </section>
                 </div>
             </div>
-            <button class="load-more" id="load-more-button" data-page="1">Load More</button>
+            <button class="load-button-courts" id="load-more-button" data-page="1">Load More</button>
 
         </div>
 
