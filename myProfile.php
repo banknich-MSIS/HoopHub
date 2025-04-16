@@ -1091,7 +1091,7 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                 <!-- Add Stats Button -->
                 <div class="stats-section">
                     <button id="addStatsButton" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">Add Stats</button>
-                    <button id="seeGameLog" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">Game Log</button>
+                    <!-- <button id="seeGameLog">Game Log</button>   REMOVED GAME LOG BUTTON FOR NOW-->
                 </div>
             </div>
     </main>

@@ -4080,8 +4080,8 @@ button.icon-button {
 
 /*///////////////////////////////////// VIEW MY PROFILE PAGE /////////////////////////////////////////*/
 .profile-container {
-  max-width: 90%; /* Changed from 900px to percentage for responsiveness */
-  margin: 5% auto;
+  max-width: 1200px; /* Changed from 900px to percentage for responsiveness */
+  margin: 2% auto;
   background: var(--background-color);
   border-radius: 10px;
   padding: 2%;
