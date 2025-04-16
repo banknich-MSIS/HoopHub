@@ -155,7 +155,7 @@ $userID = $_SESSION['userID'] ?? null;
                     <span>Already have an account?</span>
                 </div>
                 <div class="login-prompt">
-                    <button onclick="openLoginPopup();" class="popup-button">Login</button>
+                    <button id="loginButton" class="popup-button">Login</button>
                 </div>
             </div>
         </div>
@@ -434,9 +434,10 @@ $userID = $_SESSION['userID'] ?? null;
                             <!-- Contact Button (unchanged) -->
                             <button class="trainer-rsvp-button"
                                 data-trainer-id="<?= $trainer['userID'] ?>"
-                                onclick="requireLogin(() => window.location.href='messageThread.php?recipient_id=<?= $trainer['userID'] ?>')">
+                                onclick="openTrainerMessage(<?= $trainer['userID'] ?>)">
                                 <?= isset($_SESSION['user']) ? 'Contact' : 'Log In to Contact' ?>
                             </button>
+
                         </div>
                     <?php endforeach; ?>
                 </div>
@@ -629,6 +630,12 @@ $userID = $_SESSION['userID'] ?? null;
                         }
                     }
                     openPopup(popupElement);
+                });
+            }
+
+            function openTrainerMessage(trainerID) {
+                requireLogin(() => {
+                    window.location.href = `messageThread.php?recipient_id=${trainerID}`;
                 });
             }
 
