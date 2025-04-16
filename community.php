@@ -1216,111 +1216,125 @@ $userID = $_SESSION['userID'] ?? null;
 
 
         document.addEventListener("DOMContentLoaded", function() {
-            const filterForm = document.getElementById("filterForm");
+            // ========== CALENDAR INITIALIZATION ==========
+            const calendarEvents = <?php echo json_encode($calendarEvents); ?>;
 
-            // Handle form submission
-            filterForm.addEventListener("submit", function(event) {
-                event.preventDefault(); // Prevent page reload
-                const eventType = document.getElementById("eventType").value;
-                const zipCode = document.getElementById("zipCode").value;
-                window.location.href = `community.php?eventType=${eventType}&zipCode=${zipCode}`;
+            // Function to get color based on event type
+            function getEventColor(eventType) {
+                const typeColors = {
+                    'Game': '#8A4F7D', // Muted Purple
+                    'Practice': '#5B9279', // Sage Green
+                    'Tournament': '#D45D27' // Vibrant Orange
+                };
+                return typeColors[eventType] || '#551144'; // Fallback color
+            }
+
+            // Format events for FullCalendar
+            const formattedEvents = calendarEvents.map((event) => {
+                return {
+                    id: event.eventID,
+                    title: event.eventName,
+                    start: event.eventDate + "T" + event.eventTime,
+                    extendedProps: {
+                        description: event.courtName + " - " + event.fullAddress,
+                        eventType: event.eventType,
+                        isPublic: event.isPublic,
+                    },
+                    className: "fc-event-" + event.eventType.toLowerCase(),
+                    backgroundColor: getEventColor(event.eventType),
+                    borderColor: getEventColor(event.eventType),
+                    textColor: '#ffffff' // White text for better contrast
+                };
             });
 
             // Initialize FullCalendar
-            var calendarEvents = <?php echo json_encode($calendarEvents); ?>;
-            var formattedEvents = calendarEvents.map(function(event) {
-                return {
-                    title: event.eventName,
-                    start: event.eventDate + 'T' + event.eventTime,
-                    extendedProps: {
-                        description: event.courtName + ' - ' + event.fullAddress,
-                        url: '#',
-                        eventType: event.eventType
+            const calendarEl = document.getElementById("calendar");
+            if (calendarEl) {
+                const calendar = new FullCalendar.Calendar(calendarEl, {
+                    initialView: "dayGridMonth",
+                    headerToolbar: {
+                        left: "prev,next today",
+                        center: "title",
+                        right: "dayGridMonth,timeGridWeek",
                     },
-                    className: 'fc-event-' + event.eventType.toLowerCase()
-                };
-            });
+                    events: formattedEvents,
+                    eventDisplay: 'block',
 
-            var calendarEl = document.getElementById('calendar');
-            var calendar = new FullCalendar.Calendar(calendarEl, {
-                initialView: 'dayGridMonth',
-                headerToolbar: {
-                    left: 'prev,next today',
-                    center: 'title',
-                    right: 'dayGridMonth,timeGridWeek'
-                },
-                events: formattedEvents,
-                eventClick: function(info) {
-                    window.location.href = info.event.extendedProps.url;
-                },
-                eventMouseEnter: function(info) {
-                    var tooltip = document.createElement('div');
-                    tooltip.className = 'event-tooltip';
-                    tooltip.innerHTML = `<strong>${info.event.title}</strong><br>${info.event.extendedProps.description}`;
-                    document.body.appendChild(tooltip);
-
-                    var rect = info.el.getBoundingClientRect();
-                    tooltip.style.position = 'absolute';
-                    tooltip.style.top = rect.top + window.scrollY - tooltip.offsetHeight - 10 + 'px';
-                    tooltip.style.left = rect.left + window.scrollX + 'px';
-
-                    info.el.addEventListener('mouseleave', function() {
-                        tooltip.remove();
-                    });
-                }
-            });
-
-            calendar.render();
-        });
-
-        document.addEventListener("DOMContentLoaded", function() {
-            // Fetch events from PHP for the calendar
-            var calendarEvents = <?php echo json_encode($calendarEvents); ?>;
-
-            // Format events for FullCalendar
-            var formattedEvents = calendarEvents.map(function(event) {
-                return {
-                    title: event.eventName,
-                    start: event.eventDate + 'T' + event.eventTime, // Combine date and time
-                    extendedProps: {
-                        description: event.courtName + ' - ' + event.fullAddress,
-                        url: '#', // Redirect to event page (replace with actual URL later)
-                        eventType: event.eventType // Add event type
+                    // Simplified event display
+                    eventContent: function(arg) {
+                        return {
+                            html: `<div class="fc-event-title">${arg.event.title}</div>`
+                        };
                     },
-                    className: 'fc-event-' + event.eventType.toLowerCase() // Add class for event type
-                };
-            });
 
-        });
+                    // Week view configuration
+                    views: {
+                        timeGridWeek: {
+                            allDaySlot: false,
+                            eventContent: function(arg) {
+                                return {
+                                    html: `<div class="fc-event-title">${arg.event.title}</div>`
+                                };
+                            }
+                        }
+                    },
 
-        document.addEventListener("DOMContentLoaded", function() {
-            // Define a custom icon for the map markers
-            var customIcon = L.icon({
+                    // Event click handler - opens details popup
+                    eventClick: (info) => {
+                        const eventID = info.event.id;
+                        fetchEventDetails(eventID);
+                        info.jsEvent.preventDefault();
+                    },
+
+                    // Tooltip on hover
+                    eventMouseEnter: (info) => {
+                        const tooltip = document.createElement("div");
+                        tooltip.className = "event-tooltip";
+                        tooltip.innerHTML = `<strong>${info.event.title}</strong><br>${info.event.extendedProps.description}`;
+                        document.body.appendChild(tooltip);
+
+                        const rect = info.el.getBoundingClientRect();
+                        tooltip.style.position = "absolute";
+                        tooltip.style.top = `${rect.top + window.scrollY - tooltip.offsetHeight - 10}px`;
+                        tooltip.style.left = `${rect.left + window.scrollX}px`;
+
+                        info.el.addEventListener("mouseleave", () => tooltip.remove());
+                    },
+                });
+
+                calendar.render();
+            }
+
+
+            // ========== CAROUSEL MAP INITIALIZATION ==========
+            const customIcon = L.icon({
                 iconUrl: "Images/Icons/basketballPingIcon.svg",
                 iconSize: [32, 32],
                 iconAnchor: [16, 32],
                 popupAnchor: [0, -32]
             });
 
-            // Loop through each event and initialize a map
             <?php foreach ($carouselEvents as $event): ?>
-                var eventID = <?php echo $event['eventID']; ?>;
-                var latitude = <?php echo $event['latitude']; ?>;
-                var longitude = <?php echo $event['longitude']; ?>;
+                    (function() {
+                        const eventID = <?php echo $event['eventID']; ?>;
+                        const latitude = <?php echo $event['latitude']; ?>;
+                        const longitude = <?php echo $event['longitude']; ?>;
 
-                if (latitude && longitude) {
-                    var map = L.map(`map-${eventID}`).setView([latitude, longitude], 17);
-                    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-                        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-                        detectRetina: true
-                    }).addTo(map);
+                        if (latitude && longitude) {
+                            const map = L.map(`map-${eventID}`).setView([latitude, longitude], 17);
+                            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                                detectRetina: true
+                            }).addTo(map);
 
-                    L.marker([latitude, longitude], {
-                        icon: customIcon
-                    }).addTo(map);
-                }
+                            L.marker([latitude, longitude], {
+                                icon: customIcon
+                            }).addTo(map);
+                        }
+                    })();
             <?php endforeach; ?>
         });
+
 
 
 
