@@ -1165,10 +1165,6 @@ $userID = $_SESSION['userID'] ?? null;
                 return urlParams.get('courtID'); // Returns the courtID as a string (or null if not found)
             }
 
-            document.getElementById("carouselRSVP")?.addEventListener("click", function() {
-                openPopupAuth(eventRSVPPopup);
-            });
-
             document.getElementById("signupButton")?.addEventListener("click", function() {
                 openPopup(signupPopup); // Does not require login
             });
@@ -1260,14 +1256,12 @@ $userID = $_SESSION['userID'] ?? null;
                     events: formattedEvents,
                     eventDisplay: 'block',
 
-                    // Simplified event display
                     eventContent: function(arg) {
                         return {
                             html: `<div class="fc-event-title">${arg.event.title}</div>`
                         };
                     },
 
-                    // Week view configuration
                     views: {
                         timeGridWeek: {
                             allDaySlot: false,
@@ -1279,14 +1273,15 @@ $userID = $_SESSION['userID'] ?? null;
                         }
                     },
 
-                    // Event click handler - opens details popup
-                    eventClick: (info) => {
-                        const eventID = info.event.id;
-                        fetchEventDetails(eventID);
+                    // Updated event click handler
+                    eventClick: function(info) {
                         info.jsEvent.preventDefault();
+                        const eventID = info.event.id;
+                        if (eventID) {
+                            fetchEventDetails(eventID);
+                        }
                     },
 
-                    // Tooltip on hover
                     eventMouseEnter: (info) => {
                         const tooltip = document.createElement("div");
                         tooltip.className = "event-tooltip";
@@ -1304,7 +1299,6 @@ $userID = $_SESSION['userID'] ?? null;
 
                 calendar.render();
             }
-
 
             // ========== CAROUSEL MAP INITIALIZATION ==========
             const customIcon = L.icon({
