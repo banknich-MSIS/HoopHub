@@ -11,82 +11,88 @@ if (!$con) {
 
 $myID = $isLoggedIn ? (int)$_SESSION['user']['userID'] : 0;
 
-// Get all friendships where this user is involved if logged in
+// First get favorite status for all friends (keep this part)
+$favorites = [];
+$favQuery = "SELECT targetID FROM Favorite WHERE userID = $myID AND targetType IN ('friend', 'trainer')";
+$favResult = mysqli_query($con, $favQuery);
+while ($row = mysqli_fetch_assoc($favResult)) {
+    $favorites[$row['targetID']] = true;
+}
+
+// Modified query for friends with proper sorting
+$query = "
+SELECT 
+    u.userID,
+    u.userName,
+    u.profilePicture,
+    f.status,
+    f.userID1,
+    f.userID2,
+    ap.courtID AS activeCourtID,
+    ap.checkInTime AS activeCheckInTime,
+    c.name AS activeCourtName,
+    lp.courtID AS lastCourtID,
+    lp.checkOutTime AS lastPlayedTime,
+    lc.name AS lastCourtName
+FROM Friendship f
+JOIN User u ON (u.userID = IF(f.userID1 = $myID, f.userID2, f.userID1))
+LEFT JOIN ActivePlayers ap ON ap.userID = u.userID
+LEFT JOIN Court c ON ap.courtID = c.courtID
+LEFT JOIN (
+    SELECT userID, courtID, checkOutTime
+    FROM lastPlayed
+    WHERE (userID, checkOutTime) IN (
+        SELECT userID, MAX(checkOutTime)
+        FROM lastPlayed
+        GROUP BY userID
+    )
+) lp ON lp.userID = u.userID
+LEFT JOIN Court lc ON lp.courtID = lc.courtID
+WHERE f.userID1 = $myID OR f.userID2 = $myID
+";
+
+$result = mysqli_query($con, $query);
+
+// Process results with manual sorting
 $friends = [];
 $sentRequests = [];
 $incomingRequests = [];
-if ($isLoggedIn) {
-    // First get favorite status for all friends
-    $favorites = [];
-    $favQuery = "SELECT targetID FROM Favorite WHERE userID = $myID AND targetType IN ('friend', 'trainer')";
-    $favResult = mysqli_query($con, $favQuery);
-    while ($row = mysqli_fetch_assoc($favResult)) {
-        $favorites[$row['targetID']] = true;
-    }
 
-    $query = "
-    SELECT 
-        u.userID,
-        u.userName,
-        u.profilePicture,
-        f.status,
-        f.userID1,
-        f.userID2,
-        ap.courtID AS activeCourtID,
-        ap.checkInTime AS activeCheckInTime,
-        c.name AS activeCourtName,
-        lp.courtID AS lastCourtID,
-        lp.checkOutTime AS lastPlayedTime,
-        lc.name AS lastCourtName,
-        CASE 
-            WHEN EXISTS (SELECT 1 FROM Favorite WHERE userID = $myID AND targetID = u.userID AND targetType IN ('friend', 'trainer')) THEN 1
-            ELSE 0
-        END AS isFavorite
-    FROM Friendship f
-    JOIN User u ON (u.userID = IF(f.userID1 = $myID, f.userID2, f.userID1))
-    LEFT JOIN ActivePlayers ap ON ap.userID = u.userID
-    LEFT JOIN Court c ON ap.courtID = c.courtID
-    LEFT JOIN (
-        SELECT userID, courtID, checkOutTime
-        FROM lastPlayed
-        WHERE (userID, checkOutTime) IN (
-            SELECT userID, MAX(checkOutTime)
-            FROM lastPlayed
-            GROUP BY userID
-        )
-    ) lp ON lp.userID = u.userID
-    LEFT JOIN Court lc ON lp.courtID = lc.courtID
-    WHERE (f.userID1 = $myID OR f.userID2 = $myID) AND f.status = 'accepted'
-    ORDER BY 
-        CASE WHEN ap.userID IS NOT NULL THEN 0 ELSE 1 END, -- Online first
-        isFavorite DESC, -- Favorites first
-        u.userName ASC -- Alphabetical
-    ";
+while ($row = mysqli_fetch_assoc($result)) {
+    $friendID = $row['userID'];
+    $isSender = $row['userID1'] == $myID;
 
-    $result = mysqli_query($con, $query);
+    // Add favorite status
+    $row['isFavorite'] = isset($favorites[$friendID]);
+    $row['isOnline'] = !empty($row['activeCourtID']);
 
-    while ($row = mysqli_fetch_assoc($result)) {
-        $friendID = $row['userID'];
-        $isSender = $row['userID1'] == $myID;
-
-        // These are now set in the SQL query
-        $row['isFavorite'] = (bool)$row['isFavorite']; // Convert to boolean
-        $row['isOnline'] = !empty($row['activeCourtID']);
-
-        switch ($row['status']) {
-            case 'accepted':
-                $friends[] = $row;
-                break;
-            case 'pending':
-                if ($isSender) {
-                    $sentRequests[] = $row;
-                } else {
-                    $incomingRequests[] = $row;
-                }
-                break;
-        }
+    switch ($row['status']) {
+        case 'accepted':
+            $friends[] = $row;
+            break;
+        case 'pending':
+            if ($isSender) {
+                $sentRequests[] = $row;
+            } else {
+                $incomingRequests[] = $row;
+            }
+            break;
     }
 }
+
+// Custom sorting function for friends
+usort($friends, function ($a, $b) {
+    // Favorites come first
+    if ($a['isFavorite'] && !$b['isFavorite']) return -1;
+    if (!$a['isFavorite'] && $b['isFavorite']) return 1;
+
+    // Online comes before offline
+    if ($a['isOnline'] && !$b['isOnline']) return -1;
+    if (!$a['isOnline'] && $b['isOnline']) return 1;
+
+    // Alphabetical by username
+    return strcasecmp($a['userName'], $b['userName']);
+});
 
 function formatLastPlayedTime($timestamp)
 {
