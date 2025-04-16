@@ -770,7 +770,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                     .finally(() => {
                         isLoading = false;
                         loadMoreBtn.disabled = false;
-                        loadMoreBtn.textContent = 'Load More';
+                        loadMoreBtn.textContent = 'Load More Courts';
                     });
             }
 
