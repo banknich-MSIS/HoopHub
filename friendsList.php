@@ -69,8 +69,8 @@ if ($isLoggedIn) {
         $friendID = $row['userID'];
         $isSender = $row['userID1'] == $myID;
 
-        // Add favorite status
-        $row['isFavorite'] = isset($favorites[$friendID]);
+        // These are now set in the SQL query
+        $row['isFavorite'] = (bool)$row['isFavorite']; // Convert to boolean
         $row['isOnline'] = !empty($row['activeCourtID']);
 
         switch ($row['status']) {
