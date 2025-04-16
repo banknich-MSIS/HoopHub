@@ -94,53 +94,6 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 font-size: 14px;
             }
         }
-
-        /* Court Window Container */
-        .court-window-display {
-            height: 650px;
-            /* Match your map height */
-            overflow-y: auto;
-            /* Enable scrolling */
-            position: relative;
-            /* For absolute positioning of button */
-            padding-bottom: 60px;
-            /* Space for button */
-        }
-
-        /* Load More Button */
-        .load-more {
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: #AA3509;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            margin: 20px auto;
-            z-index: 10;
-            width: 150px;
-            text-align: center;
-        }
-
-        .load-more:hover {
-            background-color: #8a2b07;
-        }
-
-        /* Mobile adjustments */
-        @media (max-width: 768px) {
-            .court-window-display {
-                height: 525px;
-                /* Match mobile map height */
-            }
-
-            .load-more {
-                width: 120px;
-                padding: 8px 15px;
-            }
-        }
     </style>
 </head>
 
@@ -392,8 +345,8 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             <div class="court-search-right">
                 <section class="court-window-display" id="courtWindowDisplay">
                     <!-- Courts will be loaded here via JavaScript -->
+                    <button class="load-more" id="load-more-button" data-page="1">Load More</button>
                 </section>
-                <button class="load-more" id="load-more-button" data-page="1">Load More</button>
             </div>
 
         </div>
@@ -778,15 +731,22 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                         }
 
                         // Process courts
+                        // Inside your loadCourts() function's success handler:
                         if (data.data && data.data.length > 0) {
+                            const fragment = document.createDocumentFragment();
+
                             data.data.forEach(court => {
                                 const courtCard = createCourtCard(court);
-                                courtWindowDisplay.insertBefore(courtCard, loadMoreBtn);
+                                fragment.appendChild(courtCard);
                             });
+
+                            // Insert all new cards at once before the load more button
+                            courtWindowDisplay.insertBefore(fragment, loadMoreBtn);
 
                             // Update pagination
                             loadMoreBtn.dataset.page = page + 1;
                             loadMoreBtn.style.display = data.hasMore ? 'block' : 'none';
+
                         } else if (isInitialLoad) {
                             courtWindowDisplay.innerHTML = '<p>No courts found matching your criteria.</p>';
                             loadMoreBtn.style.display = 'none';
