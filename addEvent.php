@@ -80,6 +80,7 @@ $courtCheck = mysqli_prepare($con, "
     WHERE c.courtID = ?
     AND a.addressType = 'Court'");
 
+mysqli_stmt_bind_param($courtCheck, "i", $courtID);
 mysqli_stmt_execute($courtCheck);
 mysqli_stmt_store_result($courtCheck);
 if (mysqli_stmt_num_rows($courtCheck) === 0) {

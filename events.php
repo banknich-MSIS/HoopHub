@@ -1065,47 +1065,6 @@ unset($court); // Break the reference
                 }
             }
 
-            function addCourtMarkers(map, courts, clickHandler = null) {
-                const bounds = L.latLngBounds([]);
-                let hasValidMarkers = false;
-
-                courts.forEach(court => {
-                    const lat = parseFloat(court.latitude);
-                    const lon = parseFloat(court.longitude);
-
-                    // Validate coordinates
-                    if (lat === null || lon === null || isNaN(lat) || isNaN(lon)) {
-                        console.error(`Invalid coordinates for court: ${court.name}`);
-                        return;
-                    }
-
-                    var marker = L.marker([lat, lon], {
-                            icon: customIcon
-                        })
-                        .addTo(map)
-                        .bindPopup(
-                            `<b>${court.name}</b><br>${court.full_address}<br>
-                <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`, {
-                                className: "custom-popup"
-                            }
-                        );
-
-                    if (clickHandler) {
-                        marker.on('click', () => clickHandler(court));
-                    }
-
-                    bounds.extend([lat, lon]);
-                    hasValidMarkers = true;
-                });
-
-                if (hasValidMarkers && typeof bounds.getSouthWest === 'function') {
-                    map.fitBounds(bounds, {
-                        padding: [50, 50]
-                    });
-                }
-            }
-
-
             // Initialize event creation map
             function initEventCreationMap() {
                 const container = document.getElementById('map-event-popup');
@@ -1170,6 +1129,46 @@ unset($court); // Break the reference
                         }
                     });
                 });
+            }
+
+            function addCourtMarkers(map, courts, clickHandler = null) {
+                const bounds = L.latLngBounds([]);
+                let hasValidMarkers = false;
+
+                courts.forEach(court => {
+                    const lat = parseFloat(court.latitude);
+                    const lon = parseFloat(court.longitude);
+
+                    // Validate coordinates
+                    if (lat === null || lon === null || isNaN(lat) || isNaN(lon)) {
+                        console.error(`Invalid coordinates for court: ${court.name}`);
+                        return;
+                    }
+
+                    var marker = L.marker([lat, lon], {
+                            icon: customIcon
+                        })
+                        .addTo(map)
+                        .bindPopup(
+                            `<b>${court.name}</b><br>${court.full_address}<br>
+                <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`, {
+                                className: "custom-popup"
+                            }
+                        );
+
+                    if (clickHandler) {
+                        marker.on('click', () => clickHandler(court));
+                    }
+
+                    bounds.extend([lat, lon]);
+                    hasValidMarkers = true;
+                });
+
+                if (hasValidMarkers && typeof bounds.getSouthWest === 'function') {
+                    map.fitBounds(bounds, {
+                        padding: [50, 50]
+                    });
+                }
             }
 
             // Global cleanup handler
