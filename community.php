@@ -696,6 +696,61 @@ $userID = $_SESSION['userID'] ?? null;
                 });
         }
 
+        function fetchEventAttendees(eventID) {
+            return fetch(`getRegisteredUsers.php?eventID=${eventID}`)
+                .then(response => response.json())
+                .then(data => {
+                    const attendeesContainer = document.getElementById("eventDetailsAttendees");
+                    attendeesContainer.innerHTML = '';
+
+                    if (data.users && data.users.length > 0) {
+                        data.users.forEach(user => {
+                            const userElement = document.createElement("div");
+                            userElement.className = "user-card";
+
+                            // Profile picture with fallback
+                            const profilePic = user.photoURL ?
+                                `<img src="${user.photoURL}" alt="Profile" class="user-photo">` :
+                                `<img src="Images/Icons/profileIcon.svg" alt="Profile" class="user-photo">`;
+
+                            // Star icon for creator (using is_creator from SQL)
+                            const starIcon = user.is_creator === 1 ?
+                                '<img src="Images/Icons/star.svg" alt="Event Creator" class="star-icon">' :
+                                '';
+
+                            userElement.innerHTML = `
+                        <div class="user-avatar">
+                            ${profilePic}
+                        </div>
+                        <div class="user-info">
+                            <strong>${user.firstName} ${user.lastName}</strong>
+                            <span>@${user.userName}</span>
+                            ${starIcon}
+                        </div>
+                        <a href="viewProfile.php?userID=${user.userID}" class="profile-link"></a>
+                    `;
+                            attendeesContainer.appendChild(userElement);
+                        });
+                    } else {
+                        attendeesContainer.innerHTML = '<div class="no-attendees">No players registered yet</div>';
+                    }
+
+                    // Update count display
+                    const countContainer = document.getElementById("eventDetailsAttendeeCount");
+                    const countText = data.maxParticipants > 0 ?
+                        `${data.registeredCount}/${data.maxParticipants}` :
+                        `${data.registeredCount}`;
+                    countContainer.textContent = countText;
+
+                    return data;
+                })
+                .catch(error => {
+                    console.error("Error fetching attendees:", error);
+                    document.getElementById("eventDetailsAttendeeCount").textContent = "Error";
+                    throw error;
+                });
+        }
+
         function initEventDetailsMap(lat, lng, eventName) {
             const mapContainer = document.getElementById('eventDetailsMap');
 
@@ -1065,61 +1120,6 @@ $userID = $_SESSION['userID'] ?? null;
                 } finally {
                     rsvpButton.disabled = false;
                 }
-            }
-
-            function fetchEventAttendees(eventID) {
-                return fetch(`getRegisteredUsers.php?eventID=${eventID}`)
-                    .then(response => response.json())
-                    .then(data => {
-                        const attendeesContainer = document.getElementById("eventDetailsAttendees");
-                        attendeesContainer.innerHTML = '';
-
-                        if (data.users && data.users.length > 0) {
-                            data.users.forEach(user => {
-                                const userElement = document.createElement("div");
-                                userElement.className = "user-card";
-
-                                // Profile picture with fallback
-                                const profilePic = user.photoURL ?
-                                    `<img src="${user.photoURL}" alt="Profile" class="user-photo">` :
-                                    `<img src="Images/Icons/profileIcon.svg" alt="Profile" class="user-photo">`;
-
-                                // Star icon for creator (using is_creator from SQL)
-                                const starIcon = user.is_creator === 1 ?
-                                    '<img src="Images/Icons/star.svg" alt="Event Creator" class="star-icon">' :
-                                    '';
-
-                                userElement.innerHTML = `
-                        <div class="user-avatar">
-                            ${profilePic}
-                        </div>
-                        <div class="user-info">
-                            <strong>${user.firstName} ${user.lastName}</strong>
-                            <span>@${user.userName}</span>
-                            ${starIcon}
-                        </div>
-                        <a href="viewProfile.php?userID=${user.userID}" class="profile-link"></a>
-                    `;
-                                attendeesContainer.appendChild(userElement);
-                            });
-                        } else {
-                            attendeesContainer.innerHTML = '<div class="no-attendees">No players registered yet</div>';
-                        }
-
-                        // Update count display
-                        const countContainer = document.getElementById("eventDetailsAttendeeCount");
-                        const countText = data.maxParticipants > 0 ?
-                            `${data.registeredCount}/${data.maxParticipants}` :
-                            `${data.registeredCount}`;
-                        countContainer.textContent = countText;
-
-                        return data;
-                    })
-                    .catch(error => {
-                        console.error("Error fetching attendees:", error);
-                        document.getElementById("eventDetailsAttendeeCount").textContent = "Error";
-                        throw error;
-                    });
             }
 
             function checkUserRegistration(eventID, userID) {
