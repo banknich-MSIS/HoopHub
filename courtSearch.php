@@ -95,7 +95,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             }
         }
 
-        .load-buttun-courts {
+        .load-button-courts {
             background-color: #AA3509;
             transition: background .3s ease;
             border: none;
