@@ -436,7 +436,7 @@ $userID = $_SESSION['userID'] ?? null;
                                 <?php if (isset($_SESSION['user'])): ?>
                                 onclick="window.location.href='messageThread.php?recipient_id=<?= $trainer['userID'] ?>'"
                                 <?php else: ?>
-                                onclick="showLoginPopup()"
+                                openPopup(loginPopup)
                                 <?php endif; ?>>
                                 <?= isset($_SESSION['user']) ? 'Contact' : 'Log In to Contact' ?>
                             </button>
@@ -900,9 +900,6 @@ $userID = $_SESSION['userID'] ?? null;
             const signupPopup = document.getElementById("signupPopup");
             const eventRSVPPopup = document.getElementById("eventRSVPPopup");
             const trainerRSVPButtons = document.querySelectorAll(".trainer-rsvp-button");
-
-
-
 
             // Handle form submissions
             function handleFormSubmission(formId, url, successCallback) {
