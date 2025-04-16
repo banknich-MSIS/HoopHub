@@ -663,12 +663,14 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 openPopupAuth(addCourtPopup); // Does not require login
             });
 
+            // Replace the existing load more button event listener with this:
             document.addEventListener('DOMContentLoaded', function() {
                 const loadMoreButton = document.getElementById('load-more-button');
 
                 if (loadMoreButton) {
-                    loadMoreButton.addEventListener('click', function() {
-                        const page = this.getAttribute('data-page');
+                    loadMoreButton.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const nextPage = this.getAttribute('data-page');
                         const searchTerm = document.getElementById('searchInput').value.trim();
                         const courtType = document.getElementById('court-type').value;
                         const locationSearch = document.getElementById('location-search').value.trim();
@@ -678,8 +680,18 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                         this.disabled = true;
                         this.textContent = 'Loading...';
 
-                        // Fetch the next set of courts with filters
-                        fetch(`loadMoreCourts.php?page=${page}&searchInput=${encodeURIComponent(searchTerm)}&court-type=${courtType}&location-search=${locationSearch}&radius=${radius}`)
+                        // Create form data
+                        const formData = new FormData();
+                        formData.append('page', nextPage);
+                        if (searchTerm) formData.append('searchInput', searchTerm);
+                        if (courtType) formData.append('court-type', courtType);
+                        if (locationSearch) formData.append('location-search', locationSearch);
+                        if (radius) formData.append('radius', radius);
+
+                        fetch('loadMoreCourts.php', {
+                                method: 'POST',
+                                body: formData
+                            })
                             .then(response => {
                                 if (!response.ok) {
                                     throw new Error('Network response was not ok');
@@ -689,29 +701,25 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                             .then(data => {
                                 if (data.trim() === '') {
                                     // No more courts to load
-                                    loadMoreButton.style.display = 'none';
+                                    loadMoreButton.textContent = 'No more courts';
+                                    loadMoreButton.disabled = true;
                                     return;
                                 }
 
-                                // Create a temporary container to parse the HTML
+                                // Append new courts to the display
                                 const tempDiv = document.createElement('div');
                                 tempDiv.innerHTML = data;
-
-                                // Get all the court cards from the response
-                                const newCourtCards = tempDiv.querySelectorAll('.court-card-link');
-
-                                // Get the container and the load more button
                                 const courtWindowDisplay = document.querySelector('.court-window-display');
 
-                                // Insert new courts before the load more button
-                                newCourtCards.forEach(card => {
+                                // Insert before the load more button
+                                tempDiv.querySelectorAll('.court-card-link').forEach(card => {
                                     courtWindowDisplay.insertBefore(card, loadMoreButton);
                                 });
 
-                                // Update the page number for the next fetch
-                                loadMoreButton.setAttribute('data-page', parseInt(page) + 1);
+                                // Update page number
+                                loadMoreButton.setAttribute('data-page', parseInt(nextPage) + 1);
 
-                                // Re-enable the button
+                                // Re-enable button
                                 loadMoreButton.disabled = false;
                                 loadMoreButton.textContent = 'Load More';
                             })
@@ -719,6 +727,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                                 console.error('Error loading more courts:', error);
                                 loadMoreButton.disabled = false;
                                 loadMoreButton.textContent = 'Load More';
+                                alert('Error loading more courts. Please try again.');
                             });
                     });
                 }
