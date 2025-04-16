@@ -24,7 +24,9 @@ $params = [$userTypeID];
 $paramTypes = "i";
 
 // Join Trainer table to get specialty information
-$joinTrainer = "LEFT JOIN Trainer T ON U.userID = T.userID";
+$joinTrainer = "LEFT JOIN (SELECT userID, GROUP_CONCAT(specialty) as specialties, 
+                          MAX(experienceYears) as experienceYears 
+                          FROM Trainer GROUP BY userID) T ON U.userID = T.userID";
 $groupBy = "GROUP BY U.userID";
 
 // Specialty Filter: If user selects multiple specialties, use IN (...)
@@ -45,13 +47,12 @@ if (!empty($searchQuery)) {
 }
 
 // Final SQL Query with pagination and alphabetical order
-$sql = "SELECT U.userID, U.userName, U.profilePicture, U.userTypeID, U.firstName, U.lastName, 
-               U.accountCreatedDate, GROUP_CONCAT(T.specialty) as specialties, 
-               MAX(T.experienceYears) as experienceYears
+$sql = "SELECT DISTINCT U.userID, U.userName, U.profilePicture, U.userTypeID, 
+               U.firstName, U.lastName, U.accountCreatedDate,
+               (SELECT GROUP_CONCAT(specialty) FROM Trainer WHERE userID = U.userID) AS specialties,
+               (SELECT MAX(experienceYears) FROM Trainer WHERE userID = U.userID) AS experienceYears
         FROM User U
-        $joinTrainer
         WHERE " . implode(" AND ", $whereClauses) . "
-        $groupBy
         ORDER BY U.userName ASC
         LIMIT ? OFFSET ?";
 $paramTypes .= "ii"; // Add types for limit and offset

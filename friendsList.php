@@ -37,7 +37,11 @@ if ($isLoggedIn) {
         c.name AS activeCourtName,
         lp.courtID AS lastCourtID,
         lp.checkOutTime AS lastPlayedTime,
-        lc.name AS lastCourtName
+        lc.name AS lastCourtName,
+        CASE 
+            WHEN EXISTS (SELECT 1 FROM Favorite WHERE userID = $myID AND targetID = u.userID AND targetType IN ('friend', 'trainer')) THEN 1
+            ELSE 0
+        END AS isFavorite
     FROM Friendship f
     JOIN User u ON (u.userID = IF(f.userID1 = $myID, f.userID2, f.userID1))
     LEFT JOIN ActivePlayers ap ON ap.userID = u.userID
@@ -52,7 +56,11 @@ if ($isLoggedIn) {
         )
     ) lp ON lp.userID = u.userID
     LEFT JOIN Court lc ON lp.courtID = lc.courtID
-    WHERE f.userID1 = $myID OR f.userID2 = $myID
+    WHERE (f.userID1 = $myID OR f.userID2 = $myID) AND f.status = 'accepted'
+    ORDER BY 
+        CASE WHEN ap.userID IS NOT NULL THEN 0 ELSE 1 END, -- Online first
+        isFavorite DESC, -- Favorites first
+        u.userName ASC -- Alphabetical
     ";
 
     $result = mysqli_query($con, $query);
