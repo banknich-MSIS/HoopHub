@@ -557,6 +557,96 @@ $userID = $_SESSION['userID'] ?? null;
             popupAnchor: [0, -32]
         });
 
+        let openPopups = [];
+
+        // Function to toggle overlay visibility
+        function toggleOverlay() {
+            if (!popupOverlay) {
+                console.error("Overlay element not found!");
+                return;
+            }
+
+            // Show or hide the overlay based on the number of open popups
+            popupOverlay.style.display = openPopups.length > 0 ? "block" : "none";
+            document.body.classList.toggle("nav-open", openPopups.length > 0);
+
+            // Add event listener to close popups when the overlay is clicked
+            popupOverlay.addEventListener("click", function(event) {
+                // Ensure the click is on the overlay itself, not its children
+                if (event.target === popupOverlay) {
+                    // Close all open popups
+                    openPopups.forEach(popup => {
+                        popup.style.display = "none";
+                    });
+
+                    // Clear the list of open popups
+                    openPopups = [];
+
+                    // Hide the overlay
+                    toggleOverlay();
+                }
+            });
+        }
+
+        // Function to open a specific popup (general use)
+        function openPopup(popupElement) {
+            if (!popupElement) {
+                console.error("Popup element not found!");
+                return;
+            }
+
+            // Close all other popups
+            openPopups.forEach(popup => {
+                if (popup !== popupElement) {
+                    popup.style.display = "none";
+                }
+            });
+
+            // Open the requested popup
+            popupElement.style.display = "block";
+            openPopups = [popupElement]; // Reset the list of open popups
+            toggleOverlay();
+        }
+
+        // Function to open a specific popup (requires login)
+        function openPopupAuth(popupElement, courtID = null) {
+            requireLogin(function() {
+                if (courtID) {
+                    console.log("Court ID:", courtID); // Log the courtID for debugging
+                    // Set the courtID in the hidden input field (if applicable)
+                    const courtIDInput = popupElement.querySelector("#courtID");
+                    if (courtIDInput) {
+                        courtIDInput.value = courtID;
+                        console.log("Hidden input value set to:", courtIDInput.value); // Debugging
+                    } else {
+                        console.error("Hidden input for courtID not found!"); // Debugging
+                    }
+                }
+                openPopup(popupElement);
+            });
+        }
+
+        // Function to close a specific popup
+        function closePopup(popupElement) {
+            if (!popupElement) {
+                console.error("Popup element not found!");
+                return;
+            }
+            popupElement.style.display = "none";
+            openPopups = openPopups.filter(popup => popup !== popupElement);
+            toggleOverlay();
+        }
+
+        // Check if the user is logged in
+        function requireLogin(callback) {
+            const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
+            if (isLoggedIn) {
+                callback();
+            } else {
+                openPopup(loginPopup); // Open login popup if not logged in
+            }
+        }
+
         function fetchEventDetails(eventID) {
             fetch(`getEventDetails.php?eventID=${eventID}`)
                 .then(response => {
@@ -812,96 +902,7 @@ $userID = $_SESSION['userID'] ?? null;
             const trainerRSVPButtons = document.querySelectorAll(".trainer-rsvp-button");
 
 
-            // Track open popups
-            let openPopups = [];
 
-            // Function to toggle overlay visibility
-            function toggleOverlay() {
-                if (!popupOverlay) {
-                    console.error("Overlay element not found!");
-                    return;
-                }
-
-                // Show or hide the overlay based on the number of open popups
-                popupOverlay.style.display = openPopups.length > 0 ? "block" : "none";
-                document.body.classList.toggle("nav-open", openPopups.length > 0);
-
-                // Add event listener to close popups when the overlay is clicked
-                popupOverlay.addEventListener("click", function(event) {
-                    // Ensure the click is on the overlay itself, not its children
-                    if (event.target === popupOverlay) {
-                        // Close all open popups
-                        openPopups.forEach(popup => {
-                            popup.style.display = "none";
-                        });
-
-                        // Clear the list of open popups
-                        openPopups = [];
-
-                        // Hide the overlay
-                        toggleOverlay();
-                    }
-                });
-            }
-
-            // Function to open a specific popup (general use)
-            function openPopup(popupElement) {
-                if (!popupElement) {
-                    console.error("Popup element not found!");
-                    return;
-                }
-
-                // Close all other popups
-                openPopups.forEach(popup => {
-                    if (popup !== popupElement) {
-                        popup.style.display = "none";
-                    }
-                });
-
-                // Open the requested popup
-                popupElement.style.display = "block";
-                openPopups = [popupElement]; // Reset the list of open popups
-                toggleOverlay();
-            }
-
-            // Function to open a specific popup (requires login)
-            function openPopupAuth(popupElement, courtID = null) {
-                requireLogin(function() {
-                    if (courtID) {
-                        console.log("Court ID:", courtID); // Log the courtID for debugging
-                        // Set the courtID in the hidden input field (if applicable)
-                        const courtIDInput = popupElement.querySelector("#courtID");
-                        if (courtIDInput) {
-                            courtIDInput.value = courtID;
-                            console.log("Hidden input value set to:", courtIDInput.value); // Debugging
-                        } else {
-                            console.error("Hidden input for courtID not found!"); // Debugging
-                        }
-                    }
-                    openPopup(popupElement);
-                });
-            }
-
-            // Function to close a specific popup
-            function closePopup(popupElement) {
-                if (!popupElement) {
-                    console.error("Popup element not found!");
-                    return;
-                }
-                popupElement.style.display = "none";
-                openPopups = openPopups.filter(popup => popup !== popupElement);
-                toggleOverlay();
-            }
-
-            // Check if the user is logged in
-            function requireLogin(callback) {
-                const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
-                if (isLoggedIn) {
-                    callback();
-                } else {
-                    openPopup(loginPopup); // Open login popup if not logged in
-                }
-            }
 
             // Handle form submissions
             function handleFormSubmission(formId, url, successCallback) {
