@@ -1413,13 +1413,7 @@ $userID = $_SESSION['userID'] ?? null;
                 if (eventID) fetchEventDetails(eventID);
             }
         });
-        // Add event listeners for progress dots
-        progressDots.forEach((dot, index) => {
-            dot.addEventListener('click', () => {
-                stopAutoSlide();
-                startAutoSlide();
-            });
-        });
+
         document.addEventListener("DOMContentLoaded", function() {
             const hamburger = document.querySelector(".hamburger");
             const navLinks = document.getElementById("nav-links");
