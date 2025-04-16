@@ -991,7 +991,7 @@ div#playerList-18 {
 
 input#searchInput {
   width: 100%;
-  color: var(--text-secondary);
+  color: black;
   padding: 9px;
   background: none;
   border: none;
@@ -2459,7 +2459,6 @@ div#eventDetailsMap {
 
 .create-event-left {
   display: flex !important;
-  color: var(--primary-color);
   justify-content: center;
   text-align: left;
 }
@@ -3216,7 +3215,6 @@ form#event-form {
 }
 
 div#event-popup {
-  color: var(--primary-color);
   width: 80%;
 }
 
