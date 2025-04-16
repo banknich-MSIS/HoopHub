@@ -93,6 +93,53 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 padding: 8px 14px;
                 font-size: 14px;
             }
+
+            .court-window-display {
+                height: calc(100% - 60px);
+                /* Account for button space */
+            }
+
+            .load-more {
+                margin: 10px auto;
+                padding: 10px 20px;
+            }
+        }
+
+        .court-display-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .court-window-display {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding-bottom: 15px;
+        }
+
+        .load-more {
+            margin: 15px auto;
+            padding: 12px 25px;
+            background: #AA3509;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 80%;
+            max-width: 200px;
+        }
+
+        .load-more:hover {
+            background: #8a2b07;
+        }
+
+        .load-more:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
         }
     </style>
 </head>
@@ -343,10 +390,12 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
             <!-- court window right 1fr -->
             <div class="court-search-right">
-                <section class="court-window-display" id="courtWindowDisplay">
-                    <!-- Courts will be loaded here via JavaScript -->
-                </section>
-                <button class="load-more" id="load-more-button" data-page="1">Load More</button>
+                <div class="court-display-container">
+                    <section class="court-window-display" id="courtWindowDisplay">
+                        <!-- Courts will be loaded here via JavaScript -->
+                    </section>
+                    <button class="load-more" id="load-more-button" data-page="1">Load More</button>
+                </div>
             </div>
 
         </div>
