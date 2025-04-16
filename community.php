@@ -802,58 +802,6 @@ $userID = $_SESSION['userID'] ?? null;
                 }
             });
 
-            function fetchEventDetails(eventID) {
-                fetch(`getEventDetails.php?eventID=${eventID}`)
-                    .then(response => {
-                        if (!response.ok) throw new Error('Network response was not ok');
-                        return response.json();
-                    })
-                    .then(data => {
-                        if (!data?.success) {
-                            console.error("Backend error:", data?.message);
-                            throw new Error(data?.message || "Invalid event data");
-                        }
-
-                        // Debug log to verify we're getting correct data
-                        console.log('Event details loaded:', {
-                            id: data.event.eventID,
-                            name: data.event.eventName,
-                            lat: data.event.latitude,
-                            lng: data.event.longitude,
-                            court: data.event.courtName
-                        });
-
-                        // Open popup with the event data
-                        openEventDetailsPopup(data.event);
-
-                        // Handle RSVP button
-                        const rsvpButton = document.getElementById("eventDetailsRsvpButton");
-                        if (rsvpButton) {
-                            const userID = <?php echo $userID ?: 'null'; ?>;
-                            if (!userID) {
-                                rsvpButton.textContent = "Login to RSVP";
-                                rsvpButton.onclick = function() {
-                                    openPopupAuth(document.getElementById("loginPopup"), function() {
-                                        rsvpForEvent(eventID);
-                                    });
-                                };
-                            } else {
-                                checkUserRegistration(eventID, userID);
-                                rsvpButton.onclick = function() {
-                                    rsvpForEvent(eventID);
-                                };
-                            }
-                        }
-                    })
-                    .catch(error => {
-                        console.error("Error loading event details:", error);
-                        // Only show alert if popup didn't open successfully
-                        if (!document.getElementById("eventDetailsPopup").style.display === "block") {
-                            alert("Error loading event details: " + error.message);
-                        }
-                    });
-            }
-
             async function rsvpForEvent(eventID) {
                 const rsvpButton = document.getElementById("eventDetailsRsvpButton");
                 if (!rsvpButton) return;
@@ -1209,6 +1157,58 @@ $userID = $_SESSION['userID'] ?? null;
                 });
         }
 
+        function fetchEventDetails(eventID) {
+            fetch(`getEventDetails.php?eventID=${eventID}`)
+                .then(response => {
+                    if (!response.ok) throw new Error('Network response was not ok');
+                    return response.json();
+                })
+                .then(data => {
+                    if (!data?.success) {
+                        console.error("Backend error:", data?.message);
+                        throw new Error(data?.message || "Invalid event data");
+                    }
+
+                    // Debug log to verify we're getting correct data
+                    console.log('Event details loaded:', {
+                        id: data.event.eventID,
+                        name: data.event.eventName,
+                        lat: data.event.latitude,
+                        lng: data.event.longitude,
+                        court: data.event.courtName
+                    });
+
+                    // Open popup with the event data
+                    openEventDetailsPopup(data.event);
+
+                    // Handle RSVP button
+                    const rsvpButton = document.getElementById("eventDetailsRsvpButton");
+                    if (rsvpButton) {
+                        const userID = <?php echo $userID ?: 'null'; ?>;
+                        if (!userID) {
+                            rsvpButton.textContent = "Login to RSVP";
+                            rsvpButton.onclick = function() {
+                                openPopupAuth(document.getElementById("loginPopup"), function() {
+                                    rsvpForEvent(eventID);
+                                });
+                            };
+                        } else {
+                            checkUserRegistration(eventID, userID);
+                            rsvpButton.onclick = function() {
+                                rsvpForEvent(eventID);
+                            };
+                        }
+                    }
+                })
+                .catch(error => {
+                    console.error("Error loading event details:", error);
+                    // Only show alert if popup didn't open successfully
+                    if (!document.getElementById("eventDetailsPopup").style.display === "block") {
+                        alert("Error loading event details: " + error.message);
+                    }
+                });
+        }
+
 
 
         document.addEventListener("DOMContentLoaded", function() {
@@ -1424,7 +1424,6 @@ $userID = $_SESSION['userID'] ?? null;
         }
 
         // Initialize the carousel
-        showEvent(currentEventIndex);
         startAutoSlide();
 
         // Add event listeners for progress dots
