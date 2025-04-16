@@ -1112,45 +1112,6 @@ $userID = $_SESSION['userID'] ?? null;
                 });
         }
 
-
-        function fetchEventDetails(eventID) {
-            fetch(`getEventDetails.php?eventID=${eventID}`)
-                .then(response => {
-                    if (!response.ok) throw new Error('Network response was not ok');
-                    return response.json();
-                })
-                .then(data => {
-                    if (!data?.success) {
-                        throw new Error(data?.message || "Invalid event data");
-                    }
-
-                    // Open popup with the event data
-                    openEventDetailsPopup(data.event);
-
-                    // Setup RSVP button functionality
-                    const rsvpButton = document.getElementById("eventDetailsRsvpButton");
-                    if (rsvpButton) {
-                        const userID = <?php echo $userID ?: 'null'; ?>;
-                        if (!userID) {
-                            rsvpButton.textContent = "Login to RSVP";
-                            rsvpButton.onclick = function() {
-                                openPopupAuth(document.getElementById("loginPopup"), function() {
-                                    rsvpForEvent(eventID);
-                                });
-                            };
-                        } else {
-                            checkUserRegistration(eventID, userID);
-                        }
-                    }
-                })
-                .catch(error => {
-                    console.error("Error loading event details:", error);
-                    if (!document.getElementById("eventDetailsPopup").style.display === "block") {
-                        alert("Error loading event details: " + error.message);
-                    }
-                });
-        }
-
         function openEventDetailsPopup(eventData) {
             // 1. First completely reset the map container
             const mapContainer = document.getElementById('eventDetailsMap');
@@ -1222,6 +1183,45 @@ $userID = $_SESSION['userID'] ?? null;
             // 5. Load attendees and open popup
             fetchEventAttendees(eventData.eventID);
             openPopup(eventDetailsPopup);
+        }
+
+
+        function fetchEventDetails(eventID) {
+            fetch(`getEventDetails.php?eventID=${eventID}`)
+                .then(response => {
+                    if (!response.ok) throw new Error('Network response was not ok');
+                    return response.json();
+                })
+                .then(data => {
+                    if (!data?.success) {
+                        throw new Error(data?.message || "Invalid event data");
+                    }
+
+                    // Open popup with the event data
+                    openEventDetailsPopup(data.event);
+
+                    // Setup RSVP button functionality
+                    const rsvpButton = document.getElementById("eventDetailsRsvpButton");
+                    if (rsvpButton) {
+                        const userID = <?php echo $userID ?: 'null'; ?>;
+                        if (!userID) {
+                            rsvpButton.textContent = "Login to RSVP";
+                            rsvpButton.onclick = function() {
+                                openPopupAuth(document.getElementById("loginPopup"), function() {
+                                    rsvpForEvent(eventID);
+                                });
+                            };
+                        } else {
+                            checkUserRegistration(eventID, userID);
+                        }
+                    }
+                })
+                .catch(error => {
+                    console.error("Error loading event details:", error);
+                    if (!document.getElementById("eventDetailsPopup").style.display === "block") {
+                        alert("Error loading event details: " + error.message);
+                    }
+                });
         }
 
 
