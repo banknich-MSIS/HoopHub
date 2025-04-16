@@ -704,7 +704,7 @@ $userID = $_SESSION['userID'] ?? null;
                 });
             }
 
-            // login form handling 
+            // Login Form
             document.getElementById('loginForm')?.addEventListener('submit', function(e) {
                 e.preventDefault();
 
@@ -714,12 +714,9 @@ $userID = $_SESSION['userID'] ?? null;
                 fetch('login.php', {
                         method: 'POST',
                         headers: {
-                            'Content-Type': 'application/json',
+                            'Content-Type': 'application/x-www-form-urlencoded',
                         },
-                        body: JSON.stringify({
-                            email,
-                            password
-                        })
+                        body: `email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
                     })
                     .then(response => response.json())
                     .then(data => {
