@@ -551,24 +551,6 @@ $userID = $_SESSION['userID'] ?? null;
 
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-
-            const customIcon = L.icon({
-                iconUrl: "Images/Icons/basketballPingIcon.svg",
-                iconSize: [32, 32],
-                iconAnchor: [16, 32]
-            });
-            const calendarEvents = <?php echo json_encode($calendarEvents); ?>;
-            let currentIndex = 0;
-            const calendarEl = document.getElementById("calendar");
-            const cards = document.querySelectorAll('.event-card');
-            const dots = document.querySelectorAll('.progress-dot');
-            let autoSlide = setInterval(nextSlide, 5000);
-            const hamburger = document.querySelector(".hamburger");
-            const navLinks = document.getElementById("nav-links");
-            const overlay = document.getElementById("overlay");
-            const body = document.body;
-            const header = document.querySelector("header");
-
             // Constants for DOM elements
             const popupOverlay = document.getElementById("popupOverlay");
             const loginPopup = document.getElementById("loginPopup");
@@ -1231,6 +1213,8 @@ $userID = $_SESSION['userID'] ?? null;
 
 
         // ========== CALENDAR INITIALIZATION ==========
+        const calendarEvents = <?php echo json_encode($calendarEvents); ?>;
+
         // Function to get color based on event type
         function getEventColor(eventType) {
             const typeColors = {
@@ -1260,6 +1244,7 @@ $userID = $_SESSION['userID'] ?? null;
         });
 
         // Initialize FullCalendar
+        const calendarEl = document.getElementById("calendar");
         if (calendarEl) {
             const calendar = new FullCalendar.Calendar(calendarEl, {
                 initialView: "dayGridMonth",
@@ -1315,7 +1300,7 @@ $userID = $_SESSION['userID'] ?? null;
             calendar.render();
         }
 
-        // ========== CAROUSEL MAP INITIALIZATION ==========
+        // ========== CAROUSEL MAP INITIALIZATION =========
         <?php foreach ($carouselEvents as $event): ?>
                 (function() {
                     const eventID = <?php echo $event['eventID']; ?>;
@@ -1335,6 +1320,11 @@ $userID = $_SESSION['userID'] ?? null;
                     }
                 })();
         <?php endforeach; ?>
+
+        let currentIndex = 0;
+        const cards = document.querySelectorAll('.event-card');
+        const dots = document.querySelectorAll('.progress-dot');
+        let autoSlide = setInterval(nextSlide, 5000);
 
         function updateCarousel(index) {
             // Update active states
@@ -1379,6 +1369,11 @@ $userID = $_SESSION['userID'] ?? null;
         });
 
         // 2. Map Initialization (for all cards)
+        const customIcon = L.icon({
+            iconUrl: "Images/Icons/basketballPingIcon.svg",
+            iconSize: [32, 32],
+            iconAnchor: [16, 32]
+        });
 
         cards.forEach(card => {
             const eventID = card.dataset.eventId;
@@ -1407,6 +1402,13 @@ $userID = $_SESSION['userID'] ?? null;
                 if (eventID) fetchEventDetails(eventID);
             }
         });
+
+
+        const hamburger = document.querySelector(".hamburger");
+        const navLinks = document.getElementById("nav-links");
+        const overlay = document.getElementById("overlay");
+        const body = document.body;
+        const header = document.querySelector("header");
 
         // Function to open the navigation menu
         function openNav() {
