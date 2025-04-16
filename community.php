@@ -1211,126 +1211,115 @@ $userID = $_SESSION['userID'] ?? null;
 
 
 
-        document.addEventListener("DOMContentLoaded", function() {
-            // ========== CALENDAR INITIALIZATION ==========
-            const calendarEvents = <?php echo json_encode($calendarEvents); ?>;
 
-            // Function to get color based on event type
-            function getEventColor(eventType) {
-                const typeColors = {
-                    'Game': '#8A4F7D', // Muted Purple
-                    'Practice': '#5B9279', // Sage Green
-                    'Tournament': '#D45D27' // Vibrant Orange
-                };
-                return typeColors[eventType] || '#551144'; // Fallback color
-            }
+        // ========== CALENDAR INITIALIZATION ==========
+        const calendarEvents = <?php echo json_encode($calendarEvents); ?>;
 
-            // Format events for FullCalendar
-            const formattedEvents = calendarEvents.map((event) => {
-                return {
-                    id: event.eventID,
-                    title: event.eventName,
-                    start: event.eventDate + "T" + event.eventTime,
-                    extendedProps: {
-                        description: event.courtName + " - " + event.fullAddress,
-                        eventType: event.eventType,
-                        isPublic: event.isPublic,
-                    },
-                    className: "fc-event-" + event.eventType.toLowerCase(),
-                    backgroundColor: getEventColor(event.eventType),
-                    borderColor: getEventColor(event.eventType),
-                    textColor: '#ffffff' // White text for better contrast
-                };
-            });
+        // Function to get color based on event type
+        function getEventColor(eventType) {
+            const typeColors = {
+                'Game': '#8A4F7D', // Muted Purple
+                'Practice': '#5B9279', // Sage Green
+                'Tournament': '#D45D27' // Vibrant Orange
+            };
+            return typeColors[eventType] || '#551144'; // Fallback color
+        }
 
-            // Initialize FullCalendar
-            const calendarEl = document.getElementById("calendar");
-            if (calendarEl) {
-                const calendar = new FullCalendar.Calendar(calendarEl, {
-                    initialView: "dayGridMonth",
-                    headerToolbar: {
-                        left: "prev,next today",
-                        center: "title",
-                        right: "dayGridMonth,timeGridWeek",
-                    },
-                    events: formattedEvents,
-                    eventDisplay: 'block',
-
-                    eventContent: function(arg) {
-                        return {
-                            html: `<div class="fc-event-title">${arg.event.title}</div>`
-                        };
-                    },
-
-                    views: {
-                        timeGridWeek: {
-                            allDaySlot: false,
-                            eventContent: function(arg) {
-                                return {
-                                    html: `<div class="fc-event-title">${arg.event.title}</div>`
-                                };
-                            }
-                        }
-                    },
-
-                    // Updated event click handler
-                    eventClick: function(info) {
-                        info.jsEvent.preventDefault();
-                        const eventID = info.event.id;
-                        if (eventID) {
-                            fetchEventDetails(eventID);
-                        }
-                    },
-
-                    eventMouseEnter: (info) => {
-                        const tooltip = document.createElement("div");
-                        tooltip.className = "event-tooltip";
-                        tooltip.innerHTML = `<strong>${info.event.title}</strong><br>${info.event.extendedProps.description}`;
-                        document.body.appendChild(tooltip);
-
-                        const rect = info.el.getBoundingClientRect();
-                        tooltip.style.position = "absolute";
-                        tooltip.style.top = `${rect.top + window.scrollY - tooltip.offsetHeight - 10}px`;
-                        tooltip.style.left = `${rect.left + window.scrollX}px`;
-
-                        info.el.addEventListener("mouseleave", () => tooltip.remove());
-                    },
-                });
-
-                calendar.render();
-            }
-
-            // ========== CAROUSEL MAP INITIALIZATION ==========
-            const customIcon = L.icon({
-                iconUrl: "Images/Icons/basketballPingIcon.svg",
-                iconSize: [32, 32],
-                iconAnchor: [16, 32],
-                popupAnchor: [0, -32]
-            });
-
-            <?php foreach ($carouselEvents as $event): ?>
-                    (function() {
-                        const eventID = <?php echo $event['eventID']; ?>;
-                        const latitude = <?php echo $event['latitude']; ?>;
-                        const longitude = <?php echo $event['longitude']; ?>;
-
-                        if (latitude && longitude) {
-                            const map = L.map(`map-${eventID}`).setView([latitude, longitude], 17);
-                            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-                                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-                                detectRetina: true
-                            }).addTo(map);
-
-                            L.marker([latitude, longitude], {
-                                icon: customIcon
-                            }).addTo(map);
-                        }
-                    })();
-            <?php endforeach; ?>
+        // Format events for FullCalendar
+        const formattedEvents = calendarEvents.map((event) => {
+            return {
+                id: event.eventID,
+                title: event.eventName,
+                start: event.eventDate + "T" + event.eventTime,
+                extendedProps: {
+                    description: event.courtName + " - " + event.fullAddress,
+                    eventType: event.eventType,
+                    isPublic: event.isPublic,
+                },
+                className: "fc-event-" + event.eventType.toLowerCase(),
+                backgroundColor: getEventColor(event.eventType),
+                borderColor: getEventColor(event.eventType),
+                textColor: '#ffffff' // White text for better contrast
+            };
         });
 
+        // Initialize FullCalendar
+        const calendarEl = document.getElementById("calendar");
+        if (calendarEl) {
+            const calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: "dayGridMonth",
+                headerToolbar: {
+                    left: "prev,next today",
+                    center: "title",
+                    right: "dayGridMonth,timeGridWeek",
+                },
+                events: formattedEvents,
+                eventDisplay: 'block',
 
+                eventContent: function(arg) {
+                    return {
+                        html: `<div class="fc-event-title">${arg.event.title}</div>`
+                    };
+                },
 
+                views: {
+                    timeGridWeek: {
+                        allDaySlot: false,
+                        eventContent: function(arg) {
+                            return {
+                                html: `<div class="fc-event-title">${arg.event.title}</div>`
+                            };
+                        }
+                    }
+                },
+
+                // Updated event click handler
+                eventClick: function(info) {
+                    info.jsEvent.preventDefault();
+                    const eventID = info.event.id;
+                    if (eventID) {
+                        fetchEventDetails(eventID);
+                    }
+                },
+
+                eventMouseEnter: (info) => {
+                    const tooltip = document.createElement("div");
+                    tooltip.className = "event-tooltip";
+                    tooltip.innerHTML = `<strong>${info.event.title}</strong><br>${info.event.extendedProps.description}`;
+                    document.body.appendChild(tooltip);
+
+                    const rect = info.el.getBoundingClientRect();
+                    tooltip.style.position = "absolute";
+                    tooltip.style.top = `${rect.top + window.scrollY - tooltip.offsetHeight - 10}px`;
+                    tooltip.style.left = `${rect.left + window.scrollX}px`;
+
+                    info.el.addEventListener("mouseleave", () => tooltip.remove());
+                },
+            });
+
+            calendar.render();
+        }
+
+        // ========== CAROUSEL MAP INITIALIZATION ==========
+        <?php foreach ($carouselEvents as $event): ?>
+                (function() {
+                    const eventID = <?php echo $event['eventID']; ?>;
+                    const latitude = <?php echo $event['latitude']; ?>;
+                    const longitude = <?php echo $event['longitude']; ?>;
+
+                    if (latitude && longitude) {
+                        const map = L.map(`map-${eventID}`).setView([latitude, longitude], 17);
+                        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            detectRetina: true
+                        }).addTo(map);
+
+                        L.marker([latitude, longitude], {
+                            icon: customIcon
+                        }).addTo(map);
+                    }
+                })();
+        <?php endforeach; ?>
 
         let currentIndex = 0;
         const cards = document.querySelectorAll('.event-card');
@@ -1414,60 +1403,59 @@ $userID = $_SESSION['userID'] ?? null;
             }
         });
 
-        document.addEventListener("DOMContentLoaded", function() {
-            const hamburger = document.querySelector(".hamburger");
-            const navLinks = document.getElementById("nav-links");
-            const overlay = document.getElementById("overlay");
-            const body = document.body;
-            const header = document.querySelector("header");
 
-            // Function to open the navigation menu
-            function openNav() {
-                navLinks.classList.add("active");
-                overlay.style.display = "block"; // Show overlay
-                body.classList.add("nav-open"); // Prevent scrolling
-                setOverlayTop(); // Ensure overlay is positioned correctly
+        const hamburger = document.querySelector(".hamburger");
+        const navLinks = document.getElementById("nav-links");
+        const overlay = document.getElementById("overlay");
+        const body = document.body;
+        const header = document.querySelector("header");
+
+        // Function to open the navigation menu
+        function openNav() {
+            navLinks.classList.add("active");
+            overlay.style.display = "block"; // Show overlay
+            body.classList.add("nav-open"); // Prevent scrolling
+            setOverlayTop(); // Ensure overlay is positioned correctly
+        }
+
+        // Function to close the navigation menu
+        function closeNav() {
+            navLinks.classList.remove("active");
+            overlay.style.display = "none"; // Hide overlay
+            body.classList.remove("nav-open"); // Allow scrolling
+        }
+
+        // Function to set the overlay's top position
+        function setOverlayTop() {
+            const headerHeight = header.offsetHeight; // Get the height of the header
+            overlay.style.top = `${headerHeight}px`; // Set the overlay's top value
+        }
+
+        // Hamburger menu click event
+        hamburger.addEventListener("click", function(event) {
+            event.stopPropagation(); // Prevent the click from bubbling up to the overlay
+            if (navLinks.classList.contains("active")) {
+                closeNav();
+            } else {
+                openNav();
             }
-
-            // Function to close the navigation menu
-            function closeNav() {
-                navLinks.classList.remove("active");
-                overlay.style.display = "none"; // Hide overlay
-                body.classList.remove("nav-open"); // Allow scrolling
-            }
-
-            // Function to set the overlay's top position
-            function setOverlayTop() {
-                const headerHeight = header.offsetHeight; // Get the height of the header
-                overlay.style.top = `${headerHeight}px`; // Set the overlay's top value
-            }
-
-            // Hamburger menu click event
-            hamburger.addEventListener("click", function(event) {
-                event.stopPropagation(); // Prevent the click from bubbling up to the overlay
-                if (navLinks.classList.contains("active")) {
-                    closeNav();
-                } else {
-                    openNav();
-                }
-            });
-
-            // Overlay click event
-            overlay.addEventListener("click", closeNav);
-
-            // Close the nav if clicking outside of it
-            document.addEventListener("click", function(event) {
-                if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) {
-                    closeNav();
-                }
-            });
-
-            // Set the initial top value for the overlay
-            setOverlayTop();
-
-            // Update the top value on window resize (in case the header height changes)
-            window.addEventListener("resize", setOverlayTop);
         });
+
+        // Overlay click event
+        overlay.addEventListener("click", closeNav);
+
+        // Close the nav if clicking outside of it
+        document.addEventListener("click", function(event) {
+            if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) {
+                closeNav();
+            }
+        });
+
+        // Set the initial top value for the overlay
+        setOverlayTop();
+
+        // Update the top value on window resize (in case the header height changes)
+        window.addEventListener("resize", setOverlayTop);
     </script>
 </body>
 
