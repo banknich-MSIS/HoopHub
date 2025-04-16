@@ -1041,15 +1041,33 @@ unset($court); // Break the reference
 
             // Initialize event creation map
             function initEventCreationMap() {
-                // Initialize the map with draggable set to true
-                const map = initMap('map-event-popup', [39.1658, -86.5264], 13, true);
-                if (!map) return null;
-
-                // Set explicit size for creation map
                 const container = document.getElementById('map-event-popup');
-                container.style.height = '400px';
 
-                // Add court markers to the map
+                // Clear any existing map instance
+                if (container._map) {
+                    container._map.remove();
+                }
+
+                // Initialize the map with draggable enabled
+                const map = L.map(container, {
+                    center: [39.1658, -86.5264],
+                    zoom: 13,
+                    dragging: true, // Ensure dragging is enabled
+                    scrollWheelZoom: true,
+                    touchZoom: true
+                });
+
+                // Add tile layer
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; OpenStreetMap contributors',
+                    noWrap: true,
+                    detectRetina: true
+                }).addTo(map);
+
+                // Store reference to map
+                container._map = map;
+
+                // Add court markers
                 addCourtMarkers(map, <?php echo json_encode($courts); ?>, (court) => {
                     selectedCourt = {
                         id: court.courtID,
@@ -1060,8 +1078,13 @@ unset($court); // Break the reference
                     updateSelectedCourtDisplay();
                 });
 
-                // Set up map search input functionality
+                // Setup map search
                 setupMapSearch(map, 'searchInput');
+
+                // Force resize after a small delay
+                setTimeout(() => {
+                    map.invalidateSize(true);
+                }, 100);
 
                 return map;
             }
@@ -1120,31 +1143,12 @@ unset($court); // Break the reference
 
                     // Initialize map after popup is fully rendered
                     setTimeout(() => {
-                        // Make sure the popup is visible and the container has a height
                         const mapContainer = document.getElementById('map-event-popup');
-                        mapContainer.style.height = '400px'; // Ensure height is set
-
-                        const map = initEventCreationMap(); // Ensure this function initializes correctly
-
-                        if (map) {
-                            addCourtMarkers(map, <?php echo json_encode($courts); ?>, (court) => {
-                                selectedCourt = {
-                                    id: court.courtID,
-                                    name: court.name,
-                                    address: court.full_address
-                                };
-                                document.getElementById('court-id').value = court.courtID;
-                                updateSelectedCourtDisplay();
-                            });
-
-                            // Setup map search
-                            setupMapSearch(map, 'searchInput');
-
-                            // Force resize to make sure map is initialized correctly
-                            setTimeout(() => {
-                                map.invalidateSize(true);
-                                map.setView([39.1658, -86.5264], 13); // Reset map view (optional)
-                            }, 150);
+                        if (!mapContainer._map) {
+                            initEventCreationMap();
+                        } else {
+                            // If map already exists, just invalidate size
+                            mapContainer._map.invalidateSize(true);
                         }
                     }, 100);
                 });
@@ -1153,9 +1157,9 @@ unset($court); // Break the reference
             // Cleanup when popup closes
             document.querySelector('#event-popup .close').addEventListener('click', function() {
                 const mapContainer = document.getElementById('map-event-popup');
+                // Don't remove the map, just invalidate size when reopened
                 if (mapContainer._map) {
-                    mapContainer._map.remove();
-                    mapContainer._map = null;
+                    mapContainer._map.invalidateSize(true);
                 }
                 closePopup(document.getElementById("event-popup"));
             });
@@ -1976,12 +1980,6 @@ unset($court); // Break the reference
             }
 
             // ========== MAP INITIALIZATION AND MARKERS ==========
-            const map = L.map("map-event-popup").setView([39.1658, -86.5260], 13);
-
-            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-            }).addTo(map);
-
             const customIcon = L.icon({
                 iconUrl: "Images/Icons/basketballPingIcon.svg",
                 iconSize: [32, 32],
