@@ -1413,19 +1413,6 @@ $userID = $_SESSION['userID'] ?? null;
                 if (eventID) fetchEventDetails(eventID);
             }
         });
-        // Auto-cycle every 5 seconds
-        function startAutoSlide() {
-            autoSlideInterval = setInterval(nextEvent, 5000); // 5 seconds
-        }
-
-        // Stop auto-cycling when the user interacts with the carousel
-        function stopAutoSlide() {
-            clearInterval(autoSlideInterval);
-        }
-
-        // Initialize the carousel
-        startAutoSlide();
-
         // Add event listeners for progress dots
         progressDots.forEach((dot, index) => {
             dot.addEventListener('click', () => {
