@@ -357,7 +357,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                     </section>
                 </div>
             </div>
-            <button class="load-button-courts" id="load-more-button" data-page="1">Load More</button>
+            <button class="load-button-courts" id="load-more-court" data-page="1">Load More</button>
 
         </div>
 
@@ -698,7 +698,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
             /*** Consolidated Court Loading System ***/
             const courtWindowDisplay = document.getElementById('courtWindowDisplay');
-            const loadMoreBtn = document.getElementById('load-more-button');
+            const loadMoreBtn = document.getElementById('load-more-court');
             let isLoading = false;
 
             // Main function to load courts (initial and paginated)
