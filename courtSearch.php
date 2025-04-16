@@ -12,65 +12,6 @@ if (!$con) {
 
 $loggedInUserID = isset($_SESSION['userID']) ? $_SESSION['userID'] : null;
 
-// Function to fetch courts with consistent filtering
-function fetchCourts($con, $page = 1, $limit = 10, $filters = [])
-{
-    $offset = ($page - 1) * $limit;
-
-    $query = "
-        SELECT c.courtID, c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address, 
-               c.latitude, c.longitude, c.profilePicture, COUNT(ap.userID) AS playerCount
-        FROM Court c
-        JOIN Address a ON c.addressID = a.addressID
-        LEFT JOIN ActivePlayers ap ON c.courtID = ap.courtID
-        WHERE a.addressType = 'Court'
-    ";
-
-    // Apply filters
-    if (!empty($filters['searchTerm'])) {
-        $searchTerm = mysqli_real_escape_string($con, $filters['searchTerm']);
-        $query .= " AND (c.name LIKE '%$searchTerm%' OR a.city LIKE '%$searchTerm%' OR a.state LIKE '%$searchTerm%')";
-    }
-
-    if (!empty($filters['courtType'])) {
-        $courtType = mysqli_real_escape_string($con, $filters['courtType']);
-        $query .= " AND c.courtType = '$courtType'";
-    }
-
-    if (!empty($filters['locationSearch'])) {
-        $locationSearch = mysqli_real_escape_string($con, $filters['locationSearch']);
-        $query .= " AND a.zip = '$locationSearch'";
-    }
-
-    // Group and paginate
-    $query .= "
-        GROUP BY c.courtID, c.name, a.street, a.city, a.state, a.zip, c.latitude, c.longitude, c.profilePicture
-        ORDER BY playerCount DESC
-        LIMIT $limit OFFSET $offset
-    ";
-
-    $result = mysqli_query($con, $query);
-    if (!$result) {
-        die("Error with SQL query: " . mysqli_error($con));
-    }
-
-    $courts = [];
-    while ($row = mysqli_fetch_assoc($result)) {
-        $row['needs_geocoding'] = (empty($row['latitude']) || empty($row['longitude']));
-        $courts[] = $row;
-    }
-
-    return $courts;
-}
-
-// Get filters from request
-$filters = [
-    'searchTerm' => isset($_GET['searchInput']) ? $_GET['searchInput'] : '',
-    'courtType' => isset($_GET['court-type']) ? $_GET['court-type'] : '',
-    'locationSearch' => isset($_GET['location-search']) ? $_GET['location-search'] : '',
-    'radius' => isset($_GET['radius']) ? $_GET['radius'] : ''
-];
-
 // Fetch all courts for the map (no pagination)
 $mapCourtsQuery = "
     SELECT c.courtID, c.name, CONCAT(a.street, ', ', a.city, ', ', a.state, ' ', a.zip) AS full_address, 
@@ -94,12 +35,9 @@ while ($row = mysqli_fetch_assoc($mapResult)) {
     $courts[] = $row;
 }
 
-// Fetch limited courts for the scroll wheel (with pagination)
-$page = isset($_GET['page']) ? intval($_GET['page']) : 1;
-$courtsWindow = fetchCourts($con, $page, 10, $filters);
-
 $defaultImage = 'Images/Courts/basketballBackground.jpg';
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -405,32 +343,10 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
             <!-- court window right 1fr -->
             <div class="court-search-right">
-                <!-- court card Display -->
-                <section class="court-window-display">
-                    <?php
-                    // Output the courts
-                    foreach ($courtsWindow as $court):
-                        $fullAddress = isset($court['full_address']) ? htmlspecialchars($court['full_address']) : 'Address not available';
-                        $courtImage = isset($court['profilePicture']) ? htmlspecialchars($court['profilePicture']) : $defaultImage;
-                        $courtID = isset($court['courtID']) ? $court['courtID'] : null;
-                    ?>
-                        <!-- Wrap the court card in an anchor tag -->
-                        <a href="courtDetails.php?courtID=<?php echo $courtID; ?>" class="court-card-link">
-                            <div class="court-card">
-                                <img src="<?php echo $courtImage; ?>" alt="Court Image" class="court-card-image">
-                                <div class="court-banner">
-                                    <h2><?php echo htmlspecialchars($court['name']); ?></h2>
-                                    <p><?php echo $fullAddress; ?></p>
-                                    <p><strong>Players:</strong> <?php echo $court['playerCount']; ?></p>
-                                </div>
-                            </div>
-                        </a>
-                    <?php endforeach; ?>
-                    <!-- Load More Button -->
-                    <?php if (count($courtsWindow) >= $limit): ?>
-                        <button class="load-more" id="load-more-button" data-page="<?php echo $page + 1; ?>">Load More</button>
-                    <?php endif; ?>
+                <section class="court-window-display" id="courtWindowDisplay">
+                    <!-- Courts will be loaded here via JavaScript -->
                 </section>
+                <button class="load-more" id="load-more-button" data-page="1">Load More</button>
             </div>
 
         </div>
@@ -684,65 +600,6 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 openPopupAuth(addCourtPopup); // Does not require login
             });
 
-            // Add this right after your map initialization code
-            console.log("Script loaded"); // Debugging - make sure script runs
-
-            const loadMoreBtn = document.getElementById('load-more-button');
-
-            if (loadMoreBtn) {
-                console.log("Load more button found"); // Debugging
-
-                loadMoreBtn.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    console.log("Load more clicked"); // Debugging
-
-                    const nextPage = this.getAttribute('data-page');
-                    console.log("Attempting to load page:", nextPage); // Debugging
-
-                    // Simple fetch without filters first
-                    fetch(`loadMoreCourts.php?page=${nextPage}`)
-                        .then(response => {
-                            console.log("Response received"); // Debugging
-                            if (!response.ok) {
-                                throw new Error('Network response was not ok');
-                            }
-                            return response.text();
-                        })
-                        .then(data => {
-                            console.log("Data received:", data); // Debugging
-
-                            if (data.trim() === '') {
-                                console.log("No more data"); // Debugging
-                                this.textContent = 'No more courts';
-                                this.disabled = true;
-                                return;
-                            }
-
-                            // Create temporary container
-                            const tempDiv = document.createElement('div');
-                            tempDiv.innerHTML = data;
-
-                            // Get the display container and load more button
-                            const courtDisplay = document.querySelector('.court-window-display');
-                            const loadMoreButton = document.getElementById('load-more-button');
-
-                            // Append new courts before the load more button
-                            tempDiv.querySelectorAll('.court-card-link').forEach(card => {
-                                courtDisplay.insertBefore(card, loadMoreButton);
-                            });
-
-                            // Update page number
-                            this.setAttribute('data-page', parseInt(nextPage) + 1);
-                        })
-                        .catch(error => {
-                            console.error('Error:', error);
-                            alert('Error loading more courts. See console for details.');
-                        });
-                });
-            } else {
-                console.log("Load more button NOT found"); // Debugging
-            }
-
 
             /*** Initialize Map ***/
             var map = L.map("map").setView([39.1658, -86.5260], 13);
@@ -828,6 +685,114 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                     court
                 }); // Store marker with court data
             }
+
+            /*** Consolidated Court Loading System ***/
+            const courtWindowDisplay = document.getElementById('courtWindowDisplay');
+            const loadMoreBtn = document.getElementById('load-more-button');
+            let isLoading = false;
+
+            // Main function to load courts (initial and paginated)
+            function loadCourts(page = 1, isInitialLoad = false) {
+                if (isLoading) return;
+                isLoading = true;
+
+                // Show loading state
+                if (isInitialLoad) {
+                    courtWindowDisplay.innerHTML = '<div class="loading-spinner">Loading courts...</div>';
+                } else {
+                    loadMoreBtn.disabled = true;
+                    loadMoreBtn.textContent = 'Loading...';
+                }
+
+                // Get current filters
+                const searchText = document.getElementById('searchInput').value.trim();
+                const courtType = document.getElementById('court-type').value;
+                const locationSearch = document.getElementById('location-search').value.trim();
+                const radius = document.getElementById('radius').value;
+
+                // Build API request
+                const params = new URLSearchParams();
+                params.append('page', page);
+                if (searchText) params.append('searchInput', searchText);
+                if (courtType) params.append('court-type', courtType);
+                if (locationSearch) params.append('location-search', locationSearch);
+                if (radius) params.append('radius', radius);
+
+                fetch(`loadMoreCourts.php?${params.toString()}`)
+                    .then(response => {
+                        if (!response.ok) throw new Error('Network response was not ok');
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (!data.success) throw new Error(data.error || 'Unknown error');
+
+                        if (isInitialLoad) {
+                            courtWindowDisplay.innerHTML = ''; // Clear loading indicator
+                        }
+
+                        // Process courts
+                        if (data.data && data.data.length > 0) {
+                            data.data.forEach(court => {
+                                const courtCard = createCourtCard(court);
+                                courtWindowDisplay.appendChild(courtCard);
+                            });
+
+                            // Update pagination
+                            loadMoreBtn.dataset.page = page + 1;
+                            loadMoreBtn.style.display = data.hasMore ? 'block' : 'none';
+                        } else if (isInitialLoad) {
+                            courtWindowDisplay.innerHTML = '<p>No courts found matching your criteria.</p>';
+                            loadMoreBtn.style.display = 'none';
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        courtWindowDisplay.innerHTML = `<p class="error-message">Error loading courts: ${error.message}</p>`;
+                    })
+                    .finally(() => {
+                        isLoading = false;
+                        loadMoreBtn.disabled = false;
+                        loadMoreBtn.textContent = 'Load More';
+                    });
+            }
+
+            // Helper to create court card HTML
+            function createCourtCard(court) {
+                const fullAddress = court.full_address || 'Address not available';
+                const courtImage = court.profilePicture || '<?php echo $defaultImage; ?>';
+
+                const courtCardLink = document.createElement("a");
+                courtCardLink.href = `courtDetails.php?courtID=${court.courtID}`;
+                courtCardLink.className = "court-card-link";
+
+                courtCardLink.innerHTML = `
+        <div class="court-card">
+            <img src="${courtImage}" alt="Court Image" class="court-card-image">
+            <div class="court-banner">
+                <h2>${court.name}</h2>
+                <p>${fullAddress}</p>
+                <p><strong>Players:</strong> ${court.playerCount}</p>
+            </div>
+        </div>
+    `;
+
+                return courtCardLink;
+            }
+
+            // Initial load
+            loadCourts(1, true);
+
+            // Load more button handler
+            loadMoreBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                loadCourts(parseInt(loadMoreBtn.dataset.page));
+            });
+
+            // Filter form submission
+            document.getElementById('court-filter-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                loadCourts(1, true);
+            });
 
             // Initialize all markers at first
             courts.forEach(function(court) {
@@ -919,96 +884,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                     });
             }
 
-            function updateCourts(searchText, zipCode, radius, courtType, page = 1, isLoadMore = false) {
-                console.log("Updating courts with:", {
-                    searchText,
-                    zipCode,
-                    radius,
-                    courtType,
-                    page,
-                    isLoadMore
-                });
 
-                // Clear existing markers only if not loading more
-                if (!isLoadMore) {
-                    markers.forEach(({
-                        marker
-                    }) => map.removeLayer(marker));
-                    markers = [];
-                }
-
-                // Show loading indicator (only for initial load)
-                let loadingControl;
-                if (!isLoadMore) {
-                    loadingControl = L.control({
-                        position: 'topright'
-                    });
-                    loadingControl.onAdd = function() {
-                        this._div = L.DomUtil.create('div', 'loading-control');
-                        this._div.innerHTML = '<div class="loading-spinner">Loading courts...</div>';
-                        return this._div;
-                    };
-                    loadingControl.addTo(map);
-                }
-
-                // Build query parameters
-                const params = new URLSearchParams();
-                params.append('searchInput', searchText);
-                if (courtType) params.append('court-type', courtType);
-                if (zipCode) params.append('location-search', zipCode);
-                params.append('page', page); // Always include page parameter
-
-                fetch(`filterCourts.php?${params.toString()}`)
-                    .then(response => {
-                        if (!response.ok) throw new Error(`Server returned ${response.status}`);
-                        return response.json();
-                    })
-                    .then(data => {
-                        if (!data.success) throw new Error(data.error || 'Unknown server error');
-
-                        // Handle zip code radius filtering
-                        if (zipCode && radius) {
-                            getCoordinatesFromZip(zipCode, (centerLat, centerLon) => {
-                                // Fallback to default coordinates if needed
-                                if (!centerLat || !centerLon) {
-                                    centerLat = 39.1653;
-                                    centerLon = -86.5264;
-                                }
-
-                                // Apply radius filter using Haversine formula
-                                const filteredCourts = filterCourtsByRadius(data.data, centerLat, centerLon, radius);
-
-                                // Update UI
-                                if (!isLoadMore) {
-                                    addCourtsToMap(filteredCourts);
-                                    centerMapOnCourts(filteredCourts);
-                                }
-                                updateScrollWheel(filteredCourts, page, true, isLoadMore);
-
-                                if (loadingControl) loadingControl.remove();
-                            });
-                        } else {
-                            // No zip/radius filtering
-                            if (!isLoadMore) {
-                                addCourtsToMap(data.data);
-                                centerMapOnCourts(data.data);
-                            }
-                            updateScrollWheel(data.data, page, true, isLoadMore);
-                            if (loadingControl) loadingControl.remove();
-                        }
-                    })
-                    .catch(error => {
-                        console.error("Court loading failed:", error);
-                        if (loadingControl) loadingControl.remove();
-
-                        // Show error to user but don't block UI
-                        const errorDisplay = document.createElement('div');
-                        errorDisplay.className = 'error-message';
-                        errorDisplay.textContent = `Error loading courts: ${error.message}`;
-                        document.querySelector('.court-window-display').prepend(errorDisplay);
-                        setTimeout(() => errorDisplay.remove(), 5000);
-                    });
-            }
             // YOUR ORIGINAL HAVERSINE FUNCTION (keep this exactly as you had it)
             function filterCourtsByRadius(courts, centerLat, centerLon, radiusMiles) {
                 return courts.filter(court => {
@@ -1112,30 +988,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 }
             }
 
-            // Original addMarker function (should remain unchanged)
-            function addMarker(lat, lon, court) {
-                if (lat === null || lon === null || isNaN(lat) || isNaN(lon)) {
-                    console.error(`Invalid coordinates for court: ${court.name}`);
-                    return null;
-                }
 
-                const marker = L.marker([lat, lon], {
-                        icon: customIcon
-                    }).addTo(map)
-                    .bindPopup(
-                        `<b>${court.name}</b><br>${court.full_address}<br>
-         <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`, {
-                            className: "custom-popup"
-                        }
-                    );
-
-                markers.push({
-                    marker,
-                    court
-                });
-                return marker;
-            }
-            // Modify your addMarker function to return the marker
             function addMarker(lat, lon, court) {
                 // Validate latitude and longitude
                 if (lat === null || lon === null || isNaN(lat) || isNaN(lon)) {
@@ -1162,103 +1015,6 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                 return marker;
             }
 
-            /*** Update Scroll Wheel Section ***/
-            function updateScrollWheel(allCourts, currentPage, isFiltered = false, isLoadMore = false) {
-                const scrollWheelSection = document.querySelector(".court-window-display");
-                const defaultImage = 'Images/Courts/basketballBackground.jpg';
-
-                // Clear existing cards only if not loading more
-                if (!isLoadMore) {
-                    scrollWheelSection.innerHTML = "";
-                }
-
-                // Calculate which courts to show (10 per page)
-                const courtsPerPage = 10;
-                const startIdx = 0;
-                const endIdx = currentPage * courtsPerPage;
-                const courtsToShow = allCourts.slice(startIdx, endIdx);
-
-                // Create court cards (only new ones if loading more)
-                if (!isLoadMore || currentPage === 1) {
-                    courtsToShow.forEach(court => {
-                        const fullAddress = court.full_address || 'Address not available';
-                        const courtImage = court.profilePicture || defaultImage;
-                        const courtID = court.courtID;
-
-                        // Create court card link
-                        const courtCardLink = document.createElement("a");
-                        courtCardLink.href = `courtDetails.php?courtID=${courtID}`;
-                        courtCardLink.className = "court-card-link";
-
-                        // Create court card
-                        const courtCard = document.createElement("div");
-                        courtCard.className = "court-card";
-                        courtCard.innerHTML = `
-                <img src="${courtImage}" alt="Court Image" class="court-card-image">
-                <div class="court-banner">
-                    <h2>${court.name}</h2>
-                    <p>${fullAddress}</p>
-                    <p><strong>Players:</strong> ${court.playerCount}</p>
-                </div>
-            `;
-
-                        courtCardLink.appendChild(courtCard);
-                        scrollWheelSection.appendChild(courtCardLink);
-                    });
-                }
-
-                // load more button
-                document.getElementById('load-more-button')?.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const nextPage = parseInt(this.getAttribute('data-page'));
-
-                    // Get all current filter values
-                    const searchText = document.getElementById('searchInput').value.trim();
-                    const courtType = document.getElementById('court-type').value;
-                    const locationSearch = document.getElementById('location-search').value.trim();
-                    const radius = document.getElementById('radius').value;
-
-                    // Build query parameters
-                    const params = new URLSearchParams();
-                    params.append('page', nextPage);
-                    if (searchText) params.append('searchInput', searchText);
-                    if (courtType) params.append('court-type', courtType);
-                    if (locationSearch) params.append('location-search', locationSearch);
-                    if (radius) params.append('radius', radius);
-
-                    fetch(`loadMoreCourts.php?${params.toString()}`)
-                        .then(response => {
-                            if (!response.ok) throw new Error('Network response was not ok');
-                            return response.text();
-                        })
-                        .then(data => {
-                            if (data.trim() === '') {
-                                this.textContent = 'No more courts';
-                                this.disabled = true;
-                                return;
-                            }
-
-                            // Insert new courts before the load more button
-                            const tempDiv = document.createElement('div');
-                            tempDiv.innerHTML = data;
-
-                            const courtDisplay = document.querySelector('.court-window-display');
-                            const loadMoreButton = document.getElementById('load-more-button');
-
-                            // Append all new court cards
-                            tempDiv.querySelectorAll('.court-card-link').forEach(card => {
-                                courtDisplay.insertBefore(card, loadMoreButton);
-                            });
-
-                            // Update page number
-                            this.setAttribute('data-page', nextPage + 1);
-                        })
-                        .catch(error => {
-                            console.error('Error:', error);
-                            alert('Error loading more courts. See console for details.');
-                        });
-                });
-            }
 
             /*** Handle Search ***/
             document.getElementById('court-filter-form').addEventListener('submit', function(event) {
