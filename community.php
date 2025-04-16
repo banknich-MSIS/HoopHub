@@ -854,6 +854,7 @@ $userID = $_SESSION['userID'] ?? null;
                     });
             }
 
+
             async function rsvpForEvent(eventID) {
                 const rsvpButton = document.getElementById("eventDetailsRsvpButton");
                 if (!rsvpButton) return;
