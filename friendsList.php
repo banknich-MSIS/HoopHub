@@ -248,7 +248,9 @@ function formatLastPlayedTime($timestamp)
         padding-left: 15px;
     }
 
-    .friend-actions button {
+    .friend-page-btn {
+        background-color: #fff0bf;
+        color: #551144;
         padding: 10px 30px;
         border: none;
         font-weight: bold;
@@ -258,13 +260,8 @@ function formatLastPlayedTime($timestamp)
         transition: background-color 0.3s ease;
     }
 
-    .friend-actions button:hover {
-        background-color: rgb(239, 221, 162);
-    }
-
-    .friend-actions button:last-child {
-        background-color: #fff0bf;
-        color: #551144;
+    .friend-page-btn:hover {
+        background-color: rgb(239, 221, 162) !important;
     }
 
     /* Request Cards */
@@ -578,7 +575,7 @@ function formatLastPlayedTime($timestamp)
                         <div class="request-actions">
                             <form action="friendAction.php" method="POST" style="display:inline;">
                                 <input type="hidden" name="friendID" value="<?= $req['userID'] ?>">
-                                <button type="submit" name="action" value="cancel" class="cancel-btn">Cancel</button>
+                                <button type="submit" name="action" value="cancel" class="friend-action-btn">Cancel</button>
                             </form>
                         </div>
                     </div>
@@ -622,9 +619,9 @@ function formatLastPlayedTime($timestamp)
                         </div>
                         <div class="friend-actions">
                             <a href="messageThread.php?recipient_id=<?= $friend['userID'] ?>">
-                                <button>Message</button>
+                                <button class="friend-action-btn">Message</button>
                             </a>
-                            <button type="button" onclick="confirmRemove(<?= $friend['userID'] ?>)">Remove</button>
+                            <button type="button" onclick="confirmRemove(<?= $friend['userID'] ?>)" class="friend-action-btn">Remove</button>
                         </div>
                     </div>
                 <?php endforeach; ?>
