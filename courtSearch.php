@@ -347,8 +347,8 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                     <section class="court-window-display" id="courtWindowDisplay">
                         <!-- Courts will be loaded here via JavaScript -->
                     </section>
-                    <button class="load-more" id="load-more-button" data-page="1">Load More</button>
                 </div>
+                <button class="load-more" id="load-more-button" data-page="1">Load More</button>
             </div>
 
         </div>
