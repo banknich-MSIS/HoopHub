@@ -2045,7 +2045,37 @@ unset($court); // Break the reference
                 loadMoreContainer.appendChild(loadMoreBtn);
             }
 
+            // ========== MAP INITIALIZATION AND MARKERS ==========
+            const customIcon = L.icon({
+                iconUrl: "Images/Icons/basketballPingIcon.svg",
+                iconSize: [32, 32],
+                iconAnchor: [16, 32],
+                popupAnchor: [0, -32],
+            });
 
+            const courts = <?php echo json_encode($courts); ?>;
+            let markers = [];
+
+            function addMarker(lat, lon, court) {
+                const marker = L.marker([lat, lon], {
+                        icon: customIcon
+                    })
+                    .addTo(map)
+                    .bindPopup(
+                        `<b>${court.name}</b><br>${court.full_address}<br>
+             <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`);
+
+                markers.push({
+                    marker,
+                    court
+                });
+            }
+
+            courts.forEach((court) => {
+                if (court.latitude && court.longitude) {
+                    addMarker(court.latitude, court.longitude, court);
+                }
+            });
 
             // ========== HAMBURGER MENU FUNCTIONALITY ==========
             if (hamburger && navLinks && overlay && header) {

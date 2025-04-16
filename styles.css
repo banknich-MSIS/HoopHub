@@ -849,7 +849,7 @@ input#location-search {
 }
 
 #location-search::placeholder {
-  color: var(--text-secondary);
+  color: #333;
   opacity: 1; /* Ensures full opacity */
 }
 
@@ -1004,7 +1004,7 @@ button#searchBtn {
 }
 
 input#searchInput::placeholder {
-  color: var(--text-secondary);
+  color: #333;
 }
 
 #map {
@@ -1727,7 +1727,7 @@ label {
 }
 
 .search-container input::placeholder {
-  color: var(--text-secondary);
+  color: #333;
 }
 
 .search-container button {
@@ -2425,6 +2425,7 @@ div#eventDetailsMap {
 
 .map-footer {
   display: flex;
+  color: #333;
   justify-content: center;
   gap: 20px;
   align-items: baseline;
@@ -2839,7 +2840,7 @@ input#court-search {
 }
 
 input#court-search::placeholder {
-  color: var(--text-secondary);
+  color: #333;
 }
 
 input#event-search {
@@ -2913,7 +2914,7 @@ option {
 }
 
 input#event-search::placeholder {
-  color: var(--text-secondary);
+  color: #333;
 }
 
 /* Events Display */
@@ -3116,7 +3117,7 @@ p#eventDetailsDescription {
 }
 
 .filter-group input[type="text"]::placeholder {
-  color: #999; /* Light gray placeholder text */
+  color: #333; /* Light gray placeholder text */
 }
 
 .apply-button {
