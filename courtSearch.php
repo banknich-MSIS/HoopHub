@@ -100,7 +100,15 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             transition: background .3s ease;
             border: none;
             border-radius: 8px;
-            justify-content: right;
+            color: white;
+            padding: 10px 30px;
+            font-weight: bold;
+            margin-left: 114%;
+            width: 200px;
+        }
+
+        .load-button-courts:hover {
+            background-color: #902a05;
         }
     </style>
 </head>
