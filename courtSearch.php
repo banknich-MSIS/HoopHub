@@ -103,8 +103,8 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             color: white;
             padding: 10px 30px;
             font-weight: bold;
-            margin-left: 114%;
-            width: 200px;
+            margin-left: 111%;
+            width: 250px;
         }
 
         .load-button-courts:hover {
@@ -365,7 +365,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                     </section>
                 </div>
             </div>
-            <button class="load-button-courts" id="load-more-court" data-page="1">Load More</button>
+            <button class="load-button-courts" id="load-more-court" data-page="1">Load More Courts</button>
 
         </div>
 
