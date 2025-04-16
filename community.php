@@ -709,11 +709,36 @@ $userID = $_SESSION['userID'] ?? null;
                 });
             }
 
-            // Handle login form submission
-            handleFormSubmission("loginForm", "login.php", function() {
-                closePopup(loginPopup);
-                toggleOverlay();
-                location.reload();
+            // login form handling 
+            document.getElementById('loginForm')?.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+
+                fetch('login.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            email,
+                            password
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            closePopup(loginPopup);
+                            location.reload(); // Refresh to update session state
+                        } else {
+                            alert(data.message || 'Login failed');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('An error occurred during login');
+                    });
             });
 
             // Handle signup form submission
