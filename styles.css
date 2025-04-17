@@ -4093,6 +4093,23 @@ button.icon-button {
 }
 
 /*///////////////////////////////////// VIEW MY PROFILE PAGE /////////////////////////////////////////*/
+
+.addStatsPopup {
+  display: none; /* Hidden by default */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--background-color);
+  padding: 20px;
+  border-radius: 10px;
+  border: 2px solid var(--accent-color);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  z-index: 1002; /* Ensure it's above other content */
+  width: 600px; /* Default width */
+  height: 800px;
+  text-align: center;
+}
 .profile-container {
   max-width: 1200px; /* Changed from 900px to percentage for responsiveness */
   margin: 2% auto;

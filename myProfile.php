@@ -961,7 +961,7 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                 </div>
 
                 <!-- Popup Container -->
-                <div id="addStatsPopup" class="popup" style="display: none;">
+                <div id="addStatsPopup" class="addStatsPopup" style="display: none;">
                     <div class="popup-content">
                         <!-- Close Button -->
                         <span class="close">&times;</span>
@@ -1411,6 +1411,15 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
             document.addEventListener("click", function(event) {
                 if (event.target.classList.contains("close")) {
                     const popup = event.target.closest(".popup");
+                    if (popup) {
+                        closePopup(popup);
+                    }
+                }
+            });
+
+            document.addEventListener("click", function(event) {
+                if (event.target.classList.contains("close")) {
+                    const popup = event.target.closest(".addStatsPopup");
                     if (popup) {
                         closePopup(popup);
                     }
