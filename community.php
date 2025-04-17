@@ -32,20 +32,34 @@ $userID = $_SESSION['user']['userID'] ?? null;
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
     <style>
         /* Carousel button states */
-        .event-card:not(.active) .carousel-rsvp-button {
-            opacity: 0.5;
+        /* Replace all button-related CSS with just this: */
+        .carousel-rsvp-button {
+            cursor: pointer;
+            opacity: 0.8;
             transition: opacity 0.3s ease;
+            position: relative;
+            /* Ensures z-index works */
         }
 
         .event-card.active .carousel-rsvp-button {
             opacity: 1;
         }
 
+        /* Remove any :not(.active) rules completely */
+
         /* Button hover states for all cards */
         .event-card .carousel-rsvp-button:hover {
             background-color: #2c7be5;
             transform: translateY(-2px);
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .carousel-rsvp-button {
+            background: rgba(255, 0, 0, 0.2) !important;
+            /* Visual debug */
+            position: relative !important;
+            z-index: 9999 !important;
+            /* Force above other elements */
         }
     </style>
 </head>
@@ -1395,12 +1409,24 @@ $userID = $_SESSION['user']['userID'] ?? null;
             });
 
             // 3. Event Details Handling
+            // Replace your current click handler with this:
             document.addEventListener('click', function(e) {
-                const button = e.target.closest('.carousel-rsvp-button');
+                // Traverse up to 3 parent levels to find the button
+                const button = e.target.closest('.carousel-rsvp-button') ||
+                    e.target.parentElement?.closest('.carousel-rsvp-button') ||
+                    e.target.parentElement?.parentElement?.closest('.carousel-rsvp-button');
+
                 if (button) {
+                    console.log('Button clicked - ID:', button.dataset.eventId); // Debug log
+                    e.stopPropagation(); // Prevent event bubbling issues
                     e.preventDefault();
+
                     const eventID = button.dataset.eventId;
-                    if (eventID) fetchEventDetails(eventID);
+                    if (eventID) {
+                        fetchEventDetails(eventID);
+                    } else {
+                        console.warn('Button has no eventID:', button);
+                    }
                 }
             });
 
