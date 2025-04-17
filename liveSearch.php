@@ -214,7 +214,7 @@ if (!empty($results)): ?>
                         <button class="btn-primary" onclick="requireLogin(function() {
                             window.location.reload();
                         });">
-                            Add Friend
+                            Login to Add Friend
                         </button>
                     <?php endif; ?>
                 <?php endif; ?>
