@@ -3353,7 +3353,7 @@ textarea#event-description {
   font-weight: bold;
   width: 50%;
   margin: 15px auto;
-  font-size: 25px;
+  font-size: 20px;
 }
 
 .carousel-rsvp-button:hover {
@@ -3649,7 +3649,7 @@ textarea#event-description {
 
 .community-court-banner p {
   margin: 0;
-  font-size: 20px; /* Responsive font size */
+  font-size: 20px;
   text-align: left;
   color: var(--text-light);
 }
@@ -3673,7 +3673,7 @@ textarea#event-description {
   cursor: pointer;
   width: 15vw;
   margin-top: 5%;
-  font-size: 25px; /* Responsive font size */
+  font-size: 25px;
 }
 
 @media (max-width: 768px) {
@@ -3692,14 +3692,14 @@ textarea#event-description {
 .see-more-button {
   display: inline-block;
   margin-top: 3%;
-  padding: 20px 70px;
+  padding: 10px 40px;
   background-color: var(--accent-color);
   color: var(--text-light);
   text-decoration: none;
   border-radius: 8px;
   border: 1px solid var(--accent-color);
   font-weight: bold;
-  font-size: 25px; /* Responsive font size */
+  font-size: 20px;
 }
 
 .see-more-button:hover {
