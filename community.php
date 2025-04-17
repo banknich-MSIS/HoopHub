@@ -999,44 +999,35 @@ $userID = $_SESSION['user']['userID'] ?? null;
 
             function initEventDetailsMap(lat, lng, eventName) {
                 const mapContainer = document.getElementById('eventDetailsMap');
+                if (!mapContainer) return null;
 
-                // Clear previous map if exists
-                if (mapContainer._map) {
-                    mapContainer._map.remove();
-                }
-
-                // Verify container exists and coordinates are valid
-                if (!mapContainer || isNaN(lat) || isNaN(lng)) {
-                    console.warn('Invalid map container or coordinates');
-                    return null;
-                }
-
-                // Initialize new map
                 const map = L.map(mapContainer, {
                     center: [lat, lng],
                     zoom: 17,
-                    dragging: false
+                    dragging: false,
+                    tap: false // Fixes touch device issues
                 });
 
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                    attribution: '© OpenStreetMap contributors'
-                }).addTo(map);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
 
                 L.marker([lat, lng], {
-                    icon: customIcon
+                    icon: customIcon,
+                    keyboard: false // Reduces Leaflet errors
                 }).addTo(map);
 
                 // Store reference and handle resize
                 mapContainer._map = map;
+
                 setTimeout(() => {
-                    if (map && !map._destroyed) {
+                    try {
                         map.invalidateSize();
+                    } catch (e) {
+                        console.warn('Map resize failed:', e);
                     }
                 }, 100);
 
                 return map;
             }
-
 
 
 
@@ -1122,76 +1113,98 @@ $userID = $_SESSION['user']['userID'] ?? null;
             }
 
             function openEventDetailsPopup(eventData) {
-                // 1. First completely reset the map container
-                const mapContainer = document.getElementById('eventDetailsMap');
-                if (mapContainer._map) {
-                    mapContainer._map.remove();
-                    mapContainer._map = null;
-                }
-                mapContainer.innerHTML = '';
-
-                // 2. Set ALL event details
-                document.getElementById("eventDetailsTitle").textContent =
-                    `${eventData.eventName || "Event"} - ${eventData.courtName || "Court"}`;
-
-                // Main details section
-                document.getElementById("eventDetailsDateTime").textContent =
-                    formatEventDateTime(eventData.eventDate, eventData.eventTime);
-                document.getElementById("eventDetailsAddress").textContent =
-                    eventData.fullAddress || `${eventData.street}, ${eventData.city}, ${eventData.state} ${eventData.zip}`;
-                document.getElementById("eventDetailsType").textContent =
-                    eventData.eventType || "N/A";
-                document.getElementById("eventDetailsStatus").textContent =
-                    eventData.status || "Upcoming";
-                document.getElementById("eventDetailsDeadline").textContent =
-                    eventData.registrationDeadline ? new Date(eventData.registrationDeadline).toLocaleString() : "N/A";
-                document.getElementById("eventDetailsDescription").textContent =
-                    eventData.eventDescription || "No description provided";
-
-                // 3. Initialize map if coordinates are valid
-                const lat = parseFloat(eventData.latitude);
-                const lng = parseFloat(eventData.longitude);
-
-                if (!isNaN(lat) && !isNaN(lng)) {
-                    initEventDetailsMap(lat, lng, eventData.eventName);
-                } else {
-                    console.error("Invalid coordinates for event:", eventData);
-                    document.getElementById("eventDetailsAddress").textContent += " (Exact address not available)";
-                }
-
-                // 4. Setup action buttons
-                const rsvpButton = document.getElementById("eventDetailsRsvpButton");
-                if (rsvpButton) {
-                    const userID = <?php echo $userID ?: 'null'; ?>;
-                    if (!userID) {
-                        rsvpButton.textContent = "Login to RSVP";
-                        rsvpButton.onclick = function() {
-                            openPopupAuth(document.getElementById("loginPopup"), function() {
-                                rsvpForEvent(eventData.eventID);
-                            });
-                        };
-                    } else {
-                        rsvpButton.onclick = function() {
-                            rsvpForEvent(eventData.eventID);
-                        };
-                        checkUserRegistration(eventData.eventID, userID);
+                try {
+                    // 1. Safely reset map container
+                    const mapContainer = document.getElementById('eventDetailsMap');
+                    if (mapContainer) {
+                        // Clean up existing map
+                        if (mapContainer._map) {
+                            try {
+                                mapContainer._map.remove();
+                            } catch (e) {
+                                console.warn('Error removing existing map:', e);
+                            }
+                            mapContainer._map = null;
+                        }
+                        mapContainer.innerHTML = '';
                     }
-                }
 
-                const deleteButton = document.getElementById("eventDetailsDeleteButton");
-                if (deleteButton) {
-                    const isCreator = <?php echo $userID ?: 'null'; ?> === eventData.createdByUserID;
-                    deleteButton.style.display = isCreator ? "block" : "none";
-                    deleteButton.onclick = function() {
-                        if (confirm("Are you sure you want to delete this event?")) {
-                            deleteEvent(eventData.eventID);
+                    // 2. Set event details with null checks
+                    const setTextContent = (id, text, fallback = 'N/A') => {
+                        const el = document.getElementById(id);
+                        if (el) el.textContent = text || fallback;
+                    };
+
+                    setTextContent("eventDetailsTitle",
+                        `${eventData.eventName || "Event"} - ${eventData.courtName || "Court"}`);
+                    setTextContent("eventDetailsDateTime",
+                        formatEventDateTime(eventData.eventDate, eventData.eventTime));
+                    setTextContent("eventDetailsAddress",
+                        eventData.fullAddress || `${eventData.street}, ${eventData.city}, ${eventData.state} ${eventData.zip}`);
+                    setTextContent("eventDetailsType", eventData.eventType);
+                    setTextContent("eventDetailsStatus", eventData.status || "Upcoming");
+                    setTextContent("eventDetailsDeadline",
+                        eventData.registrationDeadline ? new Date(eventData.registrationDeadline).toLocaleString() : null);
+                    setTextContent("eventDetailsDescription", eventData.eventDescription);
+
+                    // 3. Initialize map with validation
+                    const lat = parseFloat(eventData.latitude);
+                    const lng = parseFloat(eventData.longitude);
+
+                    if (mapContainer && !isNaN(lat) && !isNaN(lng)) {
+                        setTimeout(() => { // Allow DOM to update
+                            try {
+                                initEventDetailsMap(lat, lng, eventData.eventName);
+                            } catch (e) {
+                                console.error('Map initialization failed:', e);
+                                if (document.getElementById("eventDetailsAddress")) {
+                                    document.getElementById("eventDetailsAddress").textContent += " (Map unavailable)";
+                                }
+                            }
+                        }, 50);
+                    } else if (mapContainer) {
+                        document.getElementById("eventDetailsAddress").textContent += " (Exact location not available)";
+                    }
+
+                    // 4. Setup action buttons safely
+                    const setupButton = (id, handler, showCondition = true) => {
+                        const button = document.getElementById(id);
+                        if (button) {
+                            button.style.display = showCondition ? 'block' : 'none';
+                            button.onclick = handler;
                         }
                     };
-                }
 
-                // 5. Load attendees and open popup
-                fetchEventAttendees(eventData.eventID);
-                openPopup(eventDetailsPopup);
+                    const userID = <?php echo $userID ?: 'null'; ?>;
+
+                    setupButton(
+                        "eventDetailsRsvpButton",
+                        () => userID ? rsvpForEvent(eventData.eventID) : openPopupAuth(document.getElementById("loginPopup")),
+                        true
+                    );
+
+                    if (userID) {
+                        checkUserRegistration(eventData.eventID, userID);
+                    }
+
+                    setupButton(
+                        "eventDetailsDeleteButton",
+                        () => confirm("Are you sure you want to delete this event?") && deleteEvent(eventData.eventID),
+                        userID === eventData.createdByUserID
+                    );
+
+                    // 5. Load attendees and open popup
+                    fetchEventAttendees(eventData.eventID).catch(e => {
+                        console.error('Error loading attendees:', e);
+                    });
+
+                    openPopup(eventDetailsPopup);
+
+                } catch (error) {
+                    console.error('Error in openEventDetailsPopup:', error);
+                    // Fallback - at least open the popup without details
+                    openPopup(eventDetailsPopup);
+                }
             }
 
 
