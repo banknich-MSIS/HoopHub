@@ -43,13 +43,12 @@ $userID = $_SESSION['user']['userID'] ?? null;
         }
 
         .event-card .carousel-rsvp-button:hover {
-            background-color: #2c7be5;
-            transform: translateY(-2px);
+            background-color: #902a05;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
         }
 
         .carousel-rsvp-button {
-            background: rgba(255, 0, 0, 0.2) !important;
+            background: #aa3509 !important;
             position: relative !important;
             z-index: 9999 !important;
             /* Force above other elements */
