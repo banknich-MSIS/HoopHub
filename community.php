@@ -996,37 +996,61 @@ $userID = $_SESSION['user']['userID'] ?? null;
                     });
             }
 
-
             function initEventDetailsMap(lat, lng, eventName) {
                 const mapContainer = document.getElementById('eventDetailsMap');
                 if (!mapContainer) return null;
 
-                const map = L.map(mapContainer, {
-                    center: [lat, lng],
-                    zoom: 17,
-                    dragging: false,
-                    tap: false // Fixes touch device issues
-                });
-
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
-
-                L.marker([lat, lng], {
-                    icon: customIcon,
-                    keyboard: false // Reduces Leaflet errors
-                }).addTo(map);
-
-                // Store reference and handle resize
-                mapContainer._map = map;
-
-                setTimeout(() => {
+                // Completely destroy any existing map
+                if (mapContainer._map) {
                     try {
-                        map.invalidateSize();
+                        mapContainer._map.remove();
+                        mapContainer._map = null;
                     } catch (e) {
-                        console.warn('Map resize failed:', e);
+                        console.warn('Error removing existing map:', e);
                     }
-                }, 100);
+                    mapContainer.innerHTML = ''; // Clear container completely
+                }
 
-                return map;
+                // Create fresh container element
+                const newContainer = document.createElement('div');
+                newContainer.id = 'eventDetailsMap';
+                newContainer.style.height = '250px';
+                newContainer.style.width = '100%';
+                mapContainer.replaceWith(newContainer);
+
+                // Initialize new map
+                try {
+                    const map = L.map(newContainer, {
+                        center: [lat, lng],
+                        zoom: 17,
+                        dragging: false
+                    });
+
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '© OpenStreetMap contributors'
+                    }).addTo(map);
+
+                    L.marker([lat, lng], {
+                        icon: customIcon
+                    }).addTo(map);
+
+                    // Store reference
+                    newContainer._map = map;
+
+                    // Handle resize after a short delay
+                    setTimeout(() => {
+                        try {
+                            map.invalidateSize();
+                        } catch (e) {
+                            console.warn('Map resize error:', e);
+                        }
+                    }, 100);
+
+                    return map;
+                } catch (e) {
+                    console.error('Map initialization failed:', e);
+                    return null;
+                }
             }
 
 
@@ -1151,20 +1175,27 @@ $userID = $_SESSION['user']['userID'] ?? null;
                     const lat = parseFloat(eventData.latitude);
                     const lng = parseFloat(eventData.longitude);
 
-                    if (mapContainer && !isNaN(lat) && !isNaN(lng)) {
-                        setTimeout(() => { // Allow DOM to update
+                    if (!isNaN(lat) && !isNaN(lng)) {
+                        // Delay map initialization to ensure DOM is ready
+                        setTimeout(() => {
                             try {
                                 initEventDetailsMap(lat, lng, eventData.eventName);
                             } catch (e) {
                                 console.error('Map initialization failed:', e);
-                                if (document.getElementById("eventDetailsAddress")) {
-                                    document.getElementById("eventDetailsAddress").textContent += " (Map unavailable)";
+                                const addressEl = document.getElementById("eventDetailsAddress");
+                                if (addressEl) {
+                                    addressEl.textContent += " (Map unavailable)";
                                 }
                             }
                         }, 50);
-                    } else if (mapContainer) {
-                        document.getElementById("eventDetailsAddress").textContent += " (Exact location not available)";
+                    } else {
+                        console.warn("Invalid coordinates for event:", eventData);
+                        const addressEl = document.getElementById("eventDetailsAddress");
+                        if (addressEl) {
+                            addressEl.textContent += " (Exact address not available)";
+                        }
                     }
+
 
                     // 4. Setup action buttons safely
                     const setupButton = (id, handler, showCondition = true) => {
