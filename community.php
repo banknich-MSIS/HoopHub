@@ -33,13 +33,11 @@ $userID = $_SESSION['user']['userID'] ?? null;
     <style>
         /* Carousel button states */
         .event-card:not(.active) .carousel-rsvp-button {
-            pointer-events: none;
             opacity: 0.5;
             transition: opacity 0.3s ease;
         }
 
         .event-card.active .carousel-rsvp-button {
-            pointer-events: auto;
             opacity: 1;
         }
 
@@ -1399,7 +1397,7 @@ $userID = $_SESSION['user']['userID'] ?? null;
             // 3. Event Details Handling
             document.addEventListener('click', function(e) {
                 const button = e.target.closest('.carousel-rsvp-button');
-                if (button && !button.disabled) {
+                if (button) {
                     e.preventDefault();
                     const eventID = button.dataset.eventId;
                     if (eventID) fetchEventDetails(eventID);
