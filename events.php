@@ -477,13 +477,13 @@ unset($court); // Break the reference
                     <option value="Practice" <?= ($_GET['event-type'] ?? '') === 'Practice' ? 'selected' : '' ?>>Practice</option>
                     <option value="Tournament" <?= ($_GET['event-type'] ?? '') === 'Tournament' ? 'selected' : '' ?>>Tournament</option>
                 </select>
-                <input type="text" id="event-search" placeholder="Search events..." />
+                <!-- <input type="text" id="event-search" placeholder="Search events..." /> -->
                 <input type="text" id="court-search" placeholder="Enter Zip Code..." />
-                <select id="radius">
+                <!-- <select id="radius">
                     <option value="5">5 miles</option>
                     <option value="10">10 miles</option>
                     <option value="25">25 miles</option>
-                </select>
+                </select> -->
                 <button type="submit">Apply Filter</button>
             </form>
         </section>
