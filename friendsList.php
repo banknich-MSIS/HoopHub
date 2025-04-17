@@ -320,11 +320,11 @@ function formatLastPlayedTime($timestamp)
     }
 
     .accept-btn:hover {
-        background-color: rgb(57, 143, 60) !important;
+        background-color: rgb(71, 184, 75) !important;
     }
 
     .decline-btn:hover {
-        background-color: rgb(155, 27, 27) !important;
+        background-color: rgb(190, 42, 42) !important;
     }
 
     /* Headers */
