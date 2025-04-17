@@ -188,7 +188,16 @@ if (!empty($results)): ?>
 
             <!-- Action Buttons Container -->
             <div class="user-card-actions">
+                <?php if ($isTrainer && !$isLoggedInUser): ?>
+                    <!-- Contact Trainer Button -->
+                    <button class="contact-trainer-button"
+                        data-trainer-id="<?php echo $user['userID']; ?>">
+                        <?php echo isset($_SESSION['user']) ? 'Contact' : 'Login to Contact'; ?>
+                    </button>
+                <?php endif; ?>
+
                 <?php if (!$isTrainer && !$isLoggedInUser): ?>
+                    <!-- Friend Request Button -->
                     <?php if (isset($_SESSION['user'])): ?>
                         <form class="user-search-request" method="POST">
                             <input type="hidden" name="friendID" value="<?php echo $user['userID']; ?>">

@@ -1658,8 +1658,10 @@ h4.member-since {
 }
 
 form.user-search-request button[type="submit"] {
-  height: 40px;
-  width: auto;
+  position: absolute;
+  bottom: 4px;
+  right: 5px;
+  width: 160px;
   padding: 5px 20px;
   border: none;
   color: var(--text-secondary);
