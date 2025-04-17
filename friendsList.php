@@ -19,7 +19,7 @@ while ($row = mysqli_fetch_assoc($favResult)) {
     $favorites[$row['targetID']] = true;
 }
 
-// Modified query for friends with proper sorting
+// Modified query for friends with unread message info
 $query = "
 SELECT 
     u.userID,
@@ -33,7 +33,9 @@ SELECT
     c.name AS activeCourtName,
     lp.courtID AS lastCourtID,
     lp.checkOutTime AS lastPlayedTime,
-    lc.name AS lastCourtName
+    lc.name AS lastCourtName,
+    (SELECT COUNT(*) FROM Messages 
+     WHERE sender_id = u.userID AND receiver_id = $myID AND is_read = 0) AS unreadCount
 FROM Friendship f
 JOIN User u ON (u.userID = IF(f.userID1 = $myID, f.userID2, f.userID1))
 LEFT JOIN ActivePlayers ap ON ap.userID = u.userID
@@ -476,6 +478,56 @@ function formatLastPlayedTime($timestamp)
     .empty-message .friend-page-btn:hover {
         background-color: rgb(239, 221, 162);
     }
+
+    /* Message button with notification dot */
+    .message-btn-wrapper {
+        position: relative;
+        display: inline-block;
+    }
+
+    .unread-message-dot {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        width: 12px;
+        height: 12px;
+        background-color: #ff0000;
+        border-radius: 50%;
+        border: 2px solid #fff0bf;
+        display: none;
+    }
+
+    .unread-message-dot.visible {
+        display: block;
+    }
+
+    /* Tooltip for unread count */
+    .tooltip {
+        position: relative;
+        display: inline-block;
+    }
+
+    .tooltip .tooltiptext {
+        visibility: hidden;
+        width: 120px;
+        background-color: #555;
+        color: #fff;
+        text-align: center;
+        border-radius: 6px;
+        padding: 5px;
+        position: absolute;
+        z-index: 1;
+        bottom: 125%;
+        left: 50%;
+        margin-left: -60px;
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    .tooltip:hover .tooltiptext {
+        visibility: visible;
+        opacity: 1;
+    }
 </style>
 
 <!-- Login Popup -->
@@ -663,9 +715,18 @@ function formatLastPlayedTime($timestamp)
                                 </div>
                             </div>
                             <div class="friend-actions">
-                                <a href="messageThread.php?recipient_id=<?= $friend['userID'] ?>">
-                                    <button class="friend-page-btn">Message</button>
-                                </a>
+                                <div class="message-btn-wrapper tooltip">
+                                    <a href="messageThread.php?recipient_id=<?= $friend['userID'] ?>">
+                                        <button class="friend-page-btn">Message</button>
+                                        <?php if ($friend['unreadCount'] > 0): ?>
+                                            <span class="unread-message-dot visible"
+                                                data-count="<?= $friend['unreadCount'] ?>"></span>
+                                            <span class="tooltiptext">
+                                                <?= $friend['unreadCount'] ?> unread <?= ($friend['unreadCount'] == 1) ? 'message' : 'messages' ?>
+                                            </span>
+                                        <?php endif; ?>
+                                    </a>
+                                </div>
                                 <button type="button" onclick="confirmRemove(<?= $friend['userID'] ?>)" class="friend-page-btn">Remove</button>
                             </div>
                         </div>
@@ -846,6 +907,17 @@ function formatLastPlayedTime($timestamp)
                     form.submit();
                 }
                 closePopup(removeFriendPopup);
+            });
+
+            // Add hover effect for unread dots
+            document.addEventListener('DOMContentLoaded', function() {
+                const dots = document.querySelectorAll('.unread-message-dot');
+                dots.forEach(dot => {
+                    dot.addEventListener('mouseover', function() {
+                        const count = this.getAttribute('data-count');
+                        this.setAttribute('title', count + ' unread message' + (count > 1 ? 's' : ''));
+                    });
+                });
             });
 
 
