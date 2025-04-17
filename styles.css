@@ -1661,9 +1661,9 @@ form.user-search-request button[type="submit"] {
   position: absolute;
   bottom: 4px;
   right: 5px;
-  width: 135px;
+  width: 145px;
   text-wrap: nowrap;
-  padding: 10px 30px;
+  padding: 10px 20px;
   border: none;
   color: var(--text-secondary);
   background-color: var(--secondary-color);
