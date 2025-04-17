@@ -279,7 +279,7 @@ mysqli_close($con);
                             $requestSender = $player['requestSender'] ?? null;
                             $isLoggedInUser = isset($_SESSION["user"]["userID"]) && $_SESSION["user"]["userID"] == $player['userID'];
 
-                            // Determine button state (keeping your original logic)
+                            // Determine button state
                             $buttonText = "Add Friend";
                             $disabled = false;
                             $action = "send";
@@ -337,7 +337,7 @@ mysqli_close($con);
                                     </a>
                                 </div>
 
-                                <!-- Friend Request Button -->
+                                <!-- Friend Request Button - Only show for non-coaches and not the logged-in user -->
                                 <?php if (!$isLoggedInUser && $player['userTypeID'] != 2): ?>
                                     <form class="user-search-request" method="POST" onsubmit="handleFriendRequest(event, <?php echo $player['userID']; ?>)">
                                         <input type="hidden" name="friendID" value="<?php echo $player['userID']; ?>">
