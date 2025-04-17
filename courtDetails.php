@@ -36,8 +36,9 @@ if (!$court) {
 }
 
 // Fetch active players at this court
+// Fetch active players at this court
 $playersQuery = "
-    SELECT U.userID, U.userName, U.profilePicture, U.userTypeID, U.firstName, U.lastName, 
+    SELECT DISTINCT U.userID, U.userName, U.profilePicture, U.userTypeID, U.firstName, U.lastName, 
            U.accountCreatedDate, T.specialty
     FROM ActivePlayers AP
     JOIN User U ON AP.userID = U.userID
@@ -331,7 +332,7 @@ mysqli_close($con);
                                 </div>
 
                                 <!-- Friend Request Button -->
-                                <?php if (!$isLoggedInUser): ?>
+                                <?php if (!$isLoggedInUser && $player['userTypeID'] != 2): ?>
                                     <form class="user-search-request" method="POST" onsubmit="handleFriendRequest(event, <?php echo $player['userID']; ?>)">
                                         <input type="hidden" name="friendID" value="<?php echo $player['userID']; ?>">
                                         <input type="hidden" name="action" value="<?php echo $action; ?>">
