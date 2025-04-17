@@ -32,9 +32,14 @@ $userID = $_SESSION['user']['userID'] ?? null;
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
     <style>
         /* Carousel button states */
-        .event-card:not(.active) .carousel-rsvp-button {
-            pointer-events: none;
-            opacity: 0.5;
+        .event-card .carousel-rsvp-button {
+            pointer-events: auto;
+            opacity: 1;
+            /* Other styles remain the same */
+        }
+
+        .event-card:not(.active) {
+            opacity: 0.7;
             transition: opacity 0.3s ease;
         }
 
@@ -1340,16 +1345,35 @@ $userID = $_SESSION['user']['userID'] ?? null;
                     const isActive = i === index;
                     card.classList.toggle('active', isActive);
 
-                    // Enable/disable buttons based on active state
-                    const button = card.querySelector('.carousel-rsvp-button');
-                    if (button) {
-                        button.disabled = !isActive;
-                        button.style.opacity = isActive ? '1' : '0.5';
+                    // Initialize map only when card becomes active
+                    if (isActive) {
+                        initCarouselMap(card);
                     }
                 });
 
                 dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
             }
+
+            function initCarouselMap(card) {
+                const mapElement = card.querySelector('.event-map-carousel');
+                const lat = parseFloat(card.dataset.lat);
+                const lng = parseFloat(card.dataset.lng);
+                const eventID = card.dataset.eventId;
+
+                // Only initialize if not already done
+                if (mapElement && !mapElement._map && !isNaN(lat) && !isNaN(lng)) {
+                    const map = L.map(`map-${eventID}`).setView([lat, lng], 17);
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+                    L.marker([lat, lng], {
+                        icon: customIcon
+                    }).addTo(map);
+
+                    // Store reference and force resize
+                    mapElement._map = map;
+                    setTimeout(() => map.invalidateSize(), 50);
+                }
+            }
+
 
             function nextSlide() {
                 currentIndex = (currentIndex + 1) % cards.length;
@@ -1376,33 +1400,17 @@ $userID = $_SESSION['user']['userID'] ?? null;
                 dot.addEventListener('click', () => goToSlide(i));
             });
 
-            // 2. Map Initialization (for all cards)
-
-            cards.forEach(card => {
-                const eventID = card.dataset.eventId;
-                const mapElement = card.querySelector('.event-map');
-
-                // Get coordinates from data attributes
-                const lat = parseFloat(card.dataset.lat);
-                const lng = parseFloat(card.dataset.lng);
-
-                if (mapElement && !isNaN(lat) && !isNaN(lng)) {
-                    const map = L.map(mapElement).setView([lat, lng], 17);
-                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
-                    L.marker([lat, lng], {
-                        icon: customIcon
-                    }).addTo(map);
-                    mapElement._map = map;
-                }
-            });
 
             // 3. Event Details Handling
             document.addEventListener('click', function(e) {
+                // Works for both active and inactive cards
                 const button = e.target.closest('.carousel-rsvp-button');
-                if (button && !button.disabled) {
+                if (button) {
                     e.preventDefault();
                     const eventID = button.dataset.eventId;
-                    if (eventID) fetchEventDetails(eventID);
+                    if (eventID) {
+                        fetchEventDetails(eventID);
+                    }
                 }
             });
 
