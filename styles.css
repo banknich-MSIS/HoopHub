@@ -2813,11 +2813,11 @@ main.events-main-content {
 }
 
 .filter-bar select {
-  padding: 0.5rem;
-  border: 1px solid var(--secondary-color); /* Light Yellow */
-  border-radius: 4px;
-  background-color: var(--background-color); /* Light Beige */
-  color: var(--text-secondary); /* Dark Purple */
+  padding: 0.5rem !important;
+  border: 1px solid var(--secondary-color) !important;
+  border-radius: 4px !important;
+  background-color: var(--background-color) !important;
+  color: var(--text-secondary);
 }
 
 .filter-bar button {
