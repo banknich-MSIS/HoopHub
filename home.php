@@ -118,7 +118,7 @@ $reviewCount = $avgReviewData['reviewCount'];
                 <h2 class="home-text">
                     Find local courts, connect with players, and take your basketball experience to the next level!
                 </h2>
-                <h3 class="homeExploreLink" href="community.php">Explore Now!</h3>
+                <a class="homeExploreLink" href="community.php">Explore Now!</a>
             </div>
         </section>
 
@@ -132,7 +132,7 @@ $reviewCount = $avgReviewData['reviewCount'];
                 <button class="taskSuggBtn" onclick="location.href='userSearch.php'">Connect With Others &rarr;</button>
             </div>
             <div class="task-item">
-                <img src="Images/Icons/calendarIcon.png" class="task-icon">
+                <img src="Images/Icons/calendarIcon.svg" class="task-icon">
                 <button class="taskSuggBtn" onclick="location.href='newStat.php'">Explore & Schedule Events &rarr;</button>
             </div>
         </section>
