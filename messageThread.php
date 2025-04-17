@@ -173,7 +173,6 @@ $recipient['profilePicture'] = $recipient['profilePicture'] ?? 'Images/Icons/bla
             border-radius: 50%;
             background: #aa3509;
             color: white;
-            /* This controls the arrow color via currentColor */
             border: none;
             cursor: pointer;
             display: flex;
@@ -191,12 +190,13 @@ $recipient['profilePicture'] = $recipient['profilePicture'] ?? 'Images/Icons/bla
 
         #sendButton:hover {
             background: #9a2e08;
-            transform: translateX(2px);
-            /* Small animation on hover */
+            transform: translateY(-2px);
+            /* Upward hover effect */
         }
 
         #sendButton:active {
-            transform: translateX(4px);
+            transform: translateY(1px);
+            /* Pressed down effect */
         }
 
         #sendButton:disabled {
@@ -267,8 +267,8 @@ $recipient['profilePicture'] = $recipient['profilePicture'] ?? 'Images/Icons/bla
                             required></textarea>
                         <button type="submit" id="sendButton">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="5" y1="12" x2="19" y2="12"></line>
-                                <polyline points="12 5 19 12 12 19"></polyline>
+                                <line x1="12" y1="19" x2="12" y2="5"></line>
+                                <polyline points="5 12 12 5 19 12"></polyline>
                             </svg>
                         </button>
                     </div>
