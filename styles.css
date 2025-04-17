@@ -4106,7 +4106,7 @@ button.icon-button {
   border: 2px solid var(--accent-color);
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
   z-index: 1002; /* Ensure it's above other content */
-  width: 600px; /* Default width */
+  width: 725px; /* Default width */
   height: 800px;
   text-align: center;
 }
@@ -4561,8 +4561,8 @@ button.icon-button {
 /* Grid layout for the last 6 inputs */
 .grid-container {
   display: grid;
-  grid-template-columns: repeat(2, 1fr); /* 2 columns */
-  gap: 20px; /* Space between grid items */
+  grid-template-columns: repeat(3, 1fr); /* 2 columns */
+  gap: 18px; /* Space between grid items */
   margin-bottom: 20px; /* Space below the grid */
 }
 
