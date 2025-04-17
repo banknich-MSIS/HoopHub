@@ -3429,6 +3429,7 @@ textarea#event-description {
   color: var(--text-light);
   border: none;
   width: 50%;
+  margin: 0 auto;
   padding: 10px 30px;
   border-radius: 8px;
   cursor: pointer;

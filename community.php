@@ -50,8 +50,7 @@ $userID = $_SESSION['user']['userID'] ?? null;
         .carousel-rsvp-button {
             background: #aa3509 !important;
             position: relative !important;
-            z-index: 9999 !important;
-            /* Force above other elements */
+            z-index: 999 !important;
         }
     </style>
 </head>
