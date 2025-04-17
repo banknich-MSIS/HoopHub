@@ -319,6 +319,14 @@ function formatLastPlayedTime($timestamp)
         color: white;
     }
 
+    .accept-btn:hover {
+        background-color: rgb(57, 143, 60) !important;
+    }
+
+    .decline-btn:hover {
+        background-color: rgb(155, 27, 27) !important;
+    }
+
     /* Headers */
     h1 {
         font-size: 1.8rem;
