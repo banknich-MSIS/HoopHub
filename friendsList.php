@@ -442,14 +442,14 @@ function formatLastPlayedTime($timestamp)
 
     .empty-message {
         text-align: center;
-        padding: 40px 20px;
         color: #aa3509;
         font-size: 1.1rem;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        height: 100%;
+        height: 30%;
+        font-style: italic;
     }
 
     .empty-message p {
