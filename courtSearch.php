@@ -1144,8 +1144,6 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             }
 
             /*** Update Scroll Wheel Section ***/
-            
-            let currentPage = 1;
 
             function updateScrollWheel(allCourts, currentPage, isFiltered = false, isLoadMore = false) {
                 const scrollWheelSection = document.querySelector(".court-window-display");
