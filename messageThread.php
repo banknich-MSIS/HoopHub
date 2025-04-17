@@ -173,36 +173,35 @@ $recipient['profilePicture'] = $recipient['profilePicture'] ?? 'Images/Icons/bla
             border-radius: 50%;
             background: #aa3509;
             color: white;
+            /* This controls the arrow color via currentColor */
             border: none;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: background 0.3s;
+            transition: all 0.3s ease;
             padding: 0;
             margin-left: 10px;
         }
 
         #sendButton svg {
             width: 20px;
-            /* Slightly larger for better visibility */
             height: 20px;
-            fill: white;
-            /* Ensure the arrow is white */
         }
 
         #sendButton:hover {
             background: #9a2e08;
+            transform: translateX(2px);
+            /* Small animation on hover */
+        }
+
+        #sendButton:active {
+            transform: translateX(4px);
         }
 
         #sendButton:disabled {
             background: #cccccc;
             cursor: not-allowed;
-        }
-
-        #sendButton:disabled svg {
-            fill: #888888;
-            /* Gray out the icon when disabled */
         }
     </style>
 </head>
@@ -266,9 +265,10 @@ $recipient['profilePicture'] = $recipient['profilePicture'] ?? 'Images/Icons/bla
                             oninput="autoGrow(this)"
                             style="height: 40px; overflow-y: hidden;"
                             required></textarea>
-                        <button type="submit" id="sendButton" aria-label="Send message">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
-                                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" fill="currentColor" />
+                        <button type="submit" id="sendButton">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
                             </svg>
                         </button>
                     </div>
