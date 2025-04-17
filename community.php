@@ -1000,41 +1000,40 @@ $userID = $_SESSION['user']['userID'] ?? null;
             function initEventDetailsMap(lat, lng, eventName) {
                 const mapContainer = document.getElementById('eventDetailsMap');
 
-                // Set fixed size
-                mapContainer.style.height = '250px';
-                mapContainer.style.width = '100%';
+                // Clear previous map if exists
+                if (mapContainer._map) {
+                    mapContainer._map.remove();
+                }
 
-                // Initialize map
+                // Verify container exists and coordinates are valid
+                if (!mapContainer || isNaN(lat) || isNaN(lng)) {
+                    console.warn('Invalid map container or coordinates');
+                    return null;
+                }
+
+                // Initialize new map
                 const map = L.map(mapContainer, {
                     center: [lat, lng],
                     zoom: 17,
                     dragging: false
                 });
 
-                // Add tile layer
                 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                     attribution: '© OpenStreetMap contributors'
                 }).addTo(map);
-
-                // Add simple marker (no popup as requested)
-                const customIcon = L.icon({
-                    iconUrl: "Images/Icons/basketballPingIcon.svg",
-                    iconSize: [32, 32],
-                    iconAnchor: [16, 32]
-                });
 
                 L.marker([lat, lng], {
                     icon: customIcon
                 }).addTo(map);
 
-                // Force resize
-                setTimeout(() => {
-                    map.invalidateSize(true);
-                    map.setView([lat, lng], 17);
-                }, 150);
-
-                // Store reference
+                // Store reference and handle resize
                 mapContainer._map = map;
+                setTimeout(() => {
+                    if (map && !map._destroyed) {
+                        map.invalidateSize();
+                    }
+                }, 100);
+
                 return map;
             }
 
@@ -1409,23 +1408,13 @@ $userID = $_SESSION['user']['userID'] ?? null;
             });
 
             // 3. Event Details Handling
-            // Replace your current click handler with this:
             document.addEventListener('click', function(e) {
-                // Traverse up to 3 parent levels to find the button
-                const button = e.target.closest('.carousel-rsvp-button') ||
-                    e.target.parentElement?.closest('.carousel-rsvp-button') ||
-                    e.target.parentElement?.parentElement?.closest('.carousel-rsvp-button');
-
+                const button = e.target.closest('.carousel-rsvp-button');
                 if (button) {
-                    console.log('Button clicked - ID:', button.dataset.eventId); // Debug log
-                    e.stopPropagation(); // Prevent event bubbling issues
                     e.preventDefault();
-
                     const eventID = button.dataset.eventId;
                     if (eventID) {
                         fetchEventDetails(eventID);
-                    } else {
-                        console.warn('Button has no eventID:', button);
                     }
                 }
             });
