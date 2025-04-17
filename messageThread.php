@@ -179,20 +179,30 @@ $recipient['profilePicture'] = $recipient['profilePicture'] ?? 'Images/Icons/bla
             align-items: center;
             justify-content: center;
             transition: background 0.3s;
+            padding: 0;
+            margin-left: 10px;
+        }
+
+        #sendButton svg {
+            width: 20px;
+            /* Slightly larger for better visibility */
+            height: 20px;
+            fill: white;
+            /* Ensure the arrow is white */
         }
 
         #sendButton:hover {
             background: #9a2e08;
         }
 
-        #sendButton svg {
-            width: 18px;
-            height: 18px;
-        }
-
         #sendButton:disabled {
             background: #cccccc;
             cursor: not-allowed;
+        }
+
+        #sendButton:disabled svg {
+            fill: #888888;
+            /* Gray out the icon when disabled */
         }
     </style>
 </head>
@@ -256,10 +266,9 @@ $recipient['profilePicture'] = $recipient['profilePicture'] ?? 'Images/Icons/bla
                             oninput="autoGrow(this)"
                             style="height: 40px; overflow-y: hidden;"
                             required></textarea>
-                        <button type="submit" id="sendButton">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="22" y1="2" x2="11" y2="13"></line>
-                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        <button type="submit" id="sendButton" aria-label="Send message">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" fill="currentColor" />
                             </svg>
                         </button>
                     </div>
