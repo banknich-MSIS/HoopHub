@@ -443,7 +443,7 @@ function formatLastPlayedTime($timestamp)
     .empty-message {
         text-align: center;
         padding: 40px 20px;
-        color: #fff0bf;
+        color: #aa3509;
         font-size: 1.1rem;
         display: flex;
         flex-direction: column;
@@ -457,7 +457,7 @@ function formatLastPlayedTime($timestamp)
     }
 
     .empty-message .friend-page-btn {
-        background-color: #fff0bf;
+        background-color: #f0d57d;
         color: #551144;
         padding: 10px 20px;
         border-radius: 5px;
