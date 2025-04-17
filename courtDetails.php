@@ -35,15 +35,15 @@ if (!$court) {
     die("Court not found.");
 }
 
-// Fetch active players at this court
-// Fetch active players at this court
+// Fetch active players at this court - using DISTINCT to ensure uniqueness
 $playersQuery = "
-    SELECT DISTINCT U.userID, U.userName, U.profilePicture, U.userTypeID, U.firstName, U.lastName, 
+    SELECT U.userID, U.userName, U.profilePicture, U.userTypeID, U.firstName, U.lastName, 
            U.accountCreatedDate, T.specialty
     FROM ActivePlayers AP
     JOIN User U ON AP.userID = U.userID
     LEFT JOIN Trainer T ON U.userID = T.userID
     WHERE AP.courtID = ?
+    GROUP BY U.userID  -- Using GROUP BY instead of DISTINCT for better performance
     ORDER BY U.userName ASC
 ";
 $stmt = $con->prepare($playersQuery);
@@ -55,20 +55,14 @@ while ($player = $playersResult->fetch_assoc()) {
     $players[] = $player;
 }
 
-// After fetching players, let's add debug output to verify the data
-error_log("Fetched players: " . print_r($players, true));
-
-// Make sure we're not modifying the array reference incorrectly
-$players = array_values($players); // Re-index the array
-
 // Consolidated user session check
 $isLoggedIn = isset($_SESSION['user']['userID']);
 $loggedInUserID = $isLoggedIn ? $_SESSION['user']['userID'] : null;
 $userTypeID = $isLoggedIn ? ($_SESSION['user']['userTypeID'] ?? null) : null;
 
-// Add friendship status if user is logged in
+// Add friendship status if user is logged in - using array keys instead of references
 if ($isLoggedIn) {
-    foreach ($players as &$player) {
+    foreach ($players as $key => $player) {
         $friendID = $player['userID'];
 
         $friendshipQuery = "SELECT status, userID1 FROM Friendship 
@@ -81,11 +75,11 @@ if ($isLoggedIn) {
         if ($stmt->num_rows > 0) {
             $stmt->bind_result($status, $requestSender);
             $stmt->fetch();
-            $player['friendshipStatus'] = $status;
-            $player['requestSender'] = $requestSender;
+            $players[$key]['friendshipStatus'] = $status;
+            $players[$key]['requestSender'] = $requestSender;
         } else {
-            $player['friendshipStatus'] = "none";
-            $player['requestSender'] = null;
+            $players[$key]['friendshipStatus'] = "none";
+            $players[$key]['requestSender'] = null;
         }
     }
 }
