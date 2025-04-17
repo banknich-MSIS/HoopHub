@@ -417,9 +417,6 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                         </a>
                     <?php endforeach; ?>
                     <!-- Load More Button -->
-                    <?php if (count($courtsWindow) >= $limit): ?>
-                        <button class="load-more" id="load-more-button" data-page="<?php echo $page + 1; ?>">Load More</button>
-                    <?php endif; ?>
                 </section>
             </div>
 
@@ -1196,6 +1193,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                         button.id = "load-more-button";
                         button.className = "load-more";
                         button.textContent = "Load More";
+                        
                         button.onclick = () => {
                             const searchText = document.getElementById("searchInput").value.trim();
                             const zipCode = document.getElementById("location-search").value.trim();
