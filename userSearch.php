@@ -778,34 +778,39 @@ mysqli_close($con);
                 });
             }
 
-            // Enhanced requireLogin with callbacks
+            // Add this to your existing JavaScript code
             function requireLogin(successCallback, failureCallback) {
                 const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
+
                 if (isLoggedIn) {
-                    successCallback();
+                    // User is already logged in
+                    if (typeof successCallback === 'function') {
+                        successCallback();
+                    }
                 } else {
-                    // Use your popup system instead of alert/confirm
+                    // User needs to login - show your popup
                     const loginPopup = document.getElementById("loginPopup");
 
-                    // Store the callbacks in the popup for later use
-                    loginPopup.successCallback = successCallback;
-                    loginPopup.failureCallback = failureCallback;
+                    // Store the callbacks to call after successful login
+                    loginPopup._successCallback = successCallback;
+                    loginPopup._failureCallback = failureCallback;
 
                     // Show the login popup
                     openPopup(loginPopup);
 
-                    // Modify the login form submission to handle the callbacks
+                    // Modify the login form to handle the callback after successful login
                     const loginForm = document.getElementById("loginForm");
                     const originalSubmit = loginForm.onsubmit;
 
                     loginForm.onsubmit = function(e) {
                         e.preventDefault();
-                        // Your existing login handling code
+                        // Your existing login handling
                         handleFormSubmission("loginForm", "login.php", function() {
                             closePopup(loginPopup);
                             toggleOverlay();
-                            if (loginPopup.successCallback) {
-                                loginPopup.successCallback();
+                            // Execute the success callback if it exists
+                            if (loginPopup._successCallback) {
+                                loginPopup._successCallback();
                             }
                             // Restore original form handler
                             loginForm.onsubmit = originalSubmit;
@@ -813,6 +818,8 @@ mysqli_close($con);
                     };
                 }
             }
+
+            window.requireLogin = requireLogin;
 
             const hamburger = document.querySelector(".hamburger");
             const navLinks = document.getElementById("nav-links");
