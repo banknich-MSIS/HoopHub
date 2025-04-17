@@ -156,6 +156,19 @@ mysqli_close($con);
         font-size: 1rem;
         border-radius: 6px;
     }
+
+    button.btn-primary {
+        height: 40px;
+        width: auto;
+        padding: 5px 20px;
+        border: none;
+        color: #551144;
+        background-color: #f0d57d;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 1rem;
+    }
 </style>
 
 <body>

@@ -211,9 +211,7 @@ if (!empty($results)): ?>
                             </button>
                         </form>
                     <?php else: ?>
-                        <!-- Not logged in - show button that triggers login popup -->
                         <button class="btn-primary" onclick="requireLogin(function() {
-                            // After login, reload the page or refresh the search results
                             window.location.reload();
                         });">
                             Add Friend
