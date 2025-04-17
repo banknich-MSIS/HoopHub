@@ -3047,17 +3047,15 @@ p#eventDetailsDescription {
 
 .events-carousel {
   position: relative;
-  width: 75%;
+  width: 550px;
   margin: 0 auto;
   height: 450px;
 }
 
 .event-card {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  width: 550px;
+  height: auto;
   opacity: 0;
   transition: opacity 1s ease-in-out; /* Slower transition (1 second) */
   display: flex;
@@ -3389,7 +3387,7 @@ textarea#event-description {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-top: 2%;
+  margin-top: 25px;
 }
 
 .progress-dot {
