@@ -696,15 +696,34 @@ mysqli_close($con);
             });
 
 
+            // Update the event delegation for friend requests
+            document.addEventListener('click', function(event) {
+                // Handle friend requests
+                if (event.target.closest('.user-search-request button')) {
+                    const form = event.target.closest('form');
+                    const friendID = form.querySelector('input[name="friendID"]').value;
+                    event.preventDefault();
+                    event.stopPropagation();
+                    handleFriendRequest(event, friendID);
+                }
 
+                // Handle trainer contact
+                if (event.target.classList.contains('contact-trainer-button')) {
+                    const trainerID = event.target.getAttribute('data-trainer-id');
+                    event.preventDefault();
+                    event.stopPropagation();
+                    handleTrainerContact(event, trainerID);
+                }
+            });
+
+            // Update the handleFriendRequest function
+            // Update the handleFriendRequest function to match your backend
             function handleFriendRequest(event, friendID) {
                 event.preventDefault();
                 event.stopPropagation();
 
-                // Check login status first
                 requireLogin(function() {
-                    // User is logged in - proceed with friend request
-                    const form = event.target;
+                    const form = event.target.closest('form');
                     const formData = new FormData(form);
                     const button = form.querySelector('button');
                     const originalText = button.textContent;
@@ -729,19 +748,30 @@ mysqli_close($con);
                             if (data.success) {
                                 const action = formData.get('action');
 
-                                // Immediate UI updates without page refresh
-                                if (action === 'send') {
-                                    button.textContent = 'Request Sent';
-                                    button.className = 'btn-secondary';
-                                    form.querySelector('input[name="action"]').value = 'cancel';
-                                } else if (action === 'cancel') {
-                                    button.textContent = 'Add Friend';
-                                    button.className = 'btn-primary';
-                                    form.querySelector('input[name="action"]').value = 'send';
-                                } else if (action === 'accept') {
-                                    button.textContent = 'Friends';
-                                    button.className = 'btn-disabled';
-                                    button.disabled = true;
+                                // Update UI based on action
+                                switch (action) {
+                                    case 'send':
+                                        button.textContent = 'Request Sent';
+                                        button.className = 'btn-secondary';
+                                        form.querySelector('input[name="action"]').value = 'cancel';
+                                        break;
+                                    case 'cancel':
+                                        button.textContent = 'Add Friend';
+                                        button.className = 'btn-primary';
+                                        form.querySelector('input[name="action"]').value = 'send';
+                                        break;
+                                    case 'accept':
+                                        button.textContent = 'Friends';
+                                        button.className = 'btn-disabled';
+                                        button.disabled = true;
+                                        break;
+                                    case 'decline':
+                                        // Remove the button or card if declining
+                                        const card = button.closest('.user-card');
+                                        if (card) {
+                                            card.remove();
+                                        }
+                                        break;
                                 }
                             } else {
                                 alert(data.message || 'Request failed');
@@ -758,12 +788,11 @@ mysqli_close($con);
                             button.disabled = false;
                         });
                 }, function() {
-                    // Login failed/cancelled - do nothing
                     console.log("Friend request cancelled - user not logged in");
                 });
             }
 
-            // Add to your existing JavaScript
+            // Update the handleTrainerContact function
             function handleTrainerContact(event, trainerID) {
                 event.preventDefault();
                 event.stopPropagation();
@@ -776,7 +805,6 @@ mysqli_close($con);
                 button.textContent = 'Loading...';
 
                 requireLogin(function() {
-                    // User is logged in - redirect to messaging
                     window.location.href = `messageThread.php?recipient_id=${trainerID}`;
 
                     // Reset button if navigation fails
@@ -785,7 +813,6 @@ mysqli_close($con);
                         button.textContent = originalText;
                     }, 3000);
                 }, function() {
-                    // Login failed/cancelled
                     button.disabled = false;
                     button.textContent = originalText;
                 });

@@ -188,30 +188,19 @@ if (!empty($results)): ?>
 
             <!-- Action Buttons Container -->
             <div class="user-card-actions">
-                <?php if ($isTrainer && !$isLoggedInUser): ?>
-                    <!-- Contact Trainer Button -->
-                    <button class="contact-trainer-button"
-                        data-trainer-id="<?php echo $user['userID']; ?>"
-                        onclick="handleTrainerContact(event, <?php echo $user['userID']; ?>)">
-                        <?php echo isset($_SESSION['user']) ? 'Contact' : 'Login to Contact'; ?>
-                    </button>
-                <?php endif; ?>
-
                 <?php if (!$isTrainer && !$isLoggedInUser): ?>
-                    <!-- Friend Request Button -->
                     <?php if (isset($_SESSION['user'])): ?>
-                        <!-- Logged in user - show proper friend request button -->
-                        <form class="user-search-request" method="POST" onsubmit="handleFriendRequest(event, <?php echo $user['userID']; ?>)">
+                        <form class="user-search-request" method="POST">
                             <input type="hidden" name="friendID" value="<?php echo $user['userID']; ?>">
                             <input type="hidden" name="action" value="<?php echo $action; ?>">
-                            <button type="submit" <?php echo ($disabled ? 'disabled' : ''); ?> class="<?php echo $buttonClass; ?>">
+                            <button type="submit" <?php echo ($disabled ? 'disabled' : ''); ?>
+                                class="<?php echo $buttonClass; ?>">
                                 <?php echo $buttonText; ?>
                             </button>
                         </form>
                     <?php else: ?>
-                        <button class="btn-primary" onclick="requireLogin(function() {
-                            window.location.reload();
-                        });">
+                        <button class="btn-primary"
+                            onclick="requireLogin(function() { window.location.reload(); });">
                             Login to Add
                         </button>
                     <?php endif; ?>
