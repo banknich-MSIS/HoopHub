@@ -3353,7 +3353,7 @@ textarea#event-description {
   font-weight: bold;
   width: 50%;
   margin: 15px auto;
-  font-size: 1.5vw;
+  font-size: 25px;
 }
 
 .carousel-rsvp-button:hover {
@@ -3673,7 +3673,7 @@ textarea#event-description {
   cursor: pointer;
   width: 15vw;
   margin-top: 5%;
-  font-size: 1.5vw; /* Responsive font size */
+  font-size: 25px; /* Responsive font size */
 }
 
 @media (max-width: 768px) {
@@ -3699,7 +3699,7 @@ textarea#event-description {
   border-radius: 8px;
   border: 1px solid var(--accent-color);
   font-weight: bold;
-  font-size: 1.5vw; /* Responsive font size */
+  font-size: 25px; /* Responsive font size */
 }
 
 .see-more-button:hover {
