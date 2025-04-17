@@ -167,20 +167,17 @@ if (!empty($results)): ?>
                                     echo "<span class='member-since'>Member since " . $accountCreatedYear . "</span>";
                                 }
                             } elseif ($user['userTypeID'] == 2) {
-                                // Trainer display - specialty and years experience on separate lines
+                                // Trainer display
                                 echo '<div class="trainer-info-container">';
-
                                 if (!empty($user["specialty"])) {
                                     echo '<div class="trainer-specialty">' . htmlspecialchars($user["specialty"]) . '</div>';
                                 } else {
                                     echo '<div class="trainer-specialty">No specialty listed</div>';
                                 }
-
                                 if (!empty($user["experienceYears"])) {
                                     $years = $user["experienceYears"];
                                     echo '<div class="trainer-experience">' . $years . ' year' . ($years != 1 ? 's' : '') . ' experience</div>';
                                 }
-
                                 echo '</div>';
                             }
                             ?>
@@ -189,16 +186,28 @@ if (!empty($results)): ?>
                 </a>
             </div>
 
-            <!-- Friend Request Button - Only show for players and if not current user -->
-            <?php if (!$isLoggedInUser && !$isTrainer): ?>
-                <form class="user-search-request" method="POST" onsubmit="handleFriendRequest(event, <?php echo $user['userID']; ?>)">
-                    <input type="hidden" name="friendID" value="<?php echo $user['userID']; ?>">
-                    <input type="hidden" name="action" value="<?php echo $action; ?>">
-                    <button type="submit" <?php echo ($disabled ? 'disabled' : ''); ?> class="<?php echo $buttonClass; ?>">
-                        <?php echo $buttonText; ?>
+            <!-- Action Buttons Container -->
+            <div class="user-card-actions">
+                <?php if ($isTrainer && !$isLoggedInUser): ?>
+                    <!-- Contact Trainer Button -->
+                    <button class="contact-trainer-button"
+                        data-trainer-id="<?php echo $user['userID']; ?>"
+                        onclick="handleTrainerContact(event, <?php echo $user['userID']; ?>)">
+                        <?php echo isset($_SESSION['user']) ? 'Contact' : 'Login to Contact'; ?>
                     </button>
-                </form>
-            <?php endif; ?>
+                <?php endif; ?>
+
+                <?php if (!$isTrainer && !$isLoggedInUser): ?>
+                    <!-- Friend Request Button -->
+                    <form class="user-search-request" method="POST" onsubmit="handleFriendRequest(event, <?php echo $user['userID']; ?>)">
+                        <input type="hidden" name="friendID" value="<?php echo $user['userID']; ?>">
+                        <input type="hidden" name="action" value="<?php echo $action; ?>">
+                        <button type="submit" <?php echo ($disabled ? 'disabled' : ''); ?> class="<?php echo $buttonClass; ?>">
+                            <?php echo $buttonText; ?>
+                        </button>
+                    </form>
+                <?php endif; ?>
+            </div>
         </div>
     <?php endforeach; ?>
 <?php else: ?>

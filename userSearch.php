@@ -515,6 +515,49 @@ mysqli_close($con);
             return false;
         }
 
+        // Add to your existing JavaScript
+        function handleTrainerContact(event, trainerID) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            const button = event.target;
+            const originalText = button.textContent;
+
+            // Show loading state
+            button.disabled = true;
+            button.textContent = 'Loading...';
+
+            requireLogin(function() {
+                // User is logged in - redirect to messaging
+                window.location.href = `messageThread.php?recipient_id=${trainerID}`;
+
+                // Reset button if navigation fails
+                setTimeout(() => {
+                    button.disabled = false;
+                    button.textContent = originalText;
+                }, 3000);
+            }, function() {
+                // Login failed/cancelled
+                button.disabled = false;
+                button.textContent = originalText;
+            });
+        }
+
+        // Enhanced requireLogin with callbacks
+        function requireLogin(successCallback, failureCallback) {
+            const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
+            if (isLoggedIn) {
+                successCallback();
+            } else {
+                const loginConfirmed = confirm('You need to login to contact this trainer. Go to login page?');
+                if (loginConfirmed) {
+                    window.location.href = 'login.php?return=' + encodeURIComponent(window.location.href);
+                } else if (failureCallback) {
+                    failureCallback();
+                }
+            }
+        }
+
         document.addEventListener("DOMContentLoaded", function() {
             const hamburger = document.querySelector(".hamburger");
             const navLinks = document.getElementById("nav-links");
