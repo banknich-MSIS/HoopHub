@@ -158,16 +158,16 @@ mysqli_close($con);
     }
 
     button.btn-primary {
-        height: 40px;
-        width: auto;
-        padding: 5px 20px;
-        border: none;
-        color: #551144;
-        background-color: #f0d57d;
-        border-radius: 6px;
-        cursor: pointer;
+        position: absolute;
+        bottom: 12px;
+        right: 12px;
+        padding: 10px 30px;
         font-weight: bold;
+        background: #f0d57d;
+        color: #551144;
+        border: none;
         font-size: 1rem;
+        border-radius: 6px;
     }
 </style>
 
