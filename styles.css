@@ -1492,12 +1492,13 @@ input#searchInput::placeholder {
 /*////////////////////////////////// USER SEARCH PAGE /////////////////////////////////////////*/
 
 button#load-more-button {
-  padding: 10px;
+  padding: 10px 30px;
+  font-weight: bold;
   color: var(--text-light);
   background: var(--accent-color);
   transition: var(--background-color) 0.3s ease;
   border: none;
-  width: 100%;
+  width: 300px;
   border-radius: 6px;
   font-size: x-large;
 }
@@ -1611,6 +1612,7 @@ h4.member-since {
 .user-card {
   position: relative;
   display: grid;
+  color: var(--text-light);
   grid-template-columns: auto 1fr;
   border-radius: 8px;
   background-color: var(--accent-color);
@@ -3953,12 +3955,6 @@ button.icon-button {
   border: 1px solid var(--accent-color);
   width: 90%;
   max-width: 700px;
-}
-
-/* User information section */
-.user-info {
-  text-align: left;
-  flex-grow: 1;
 }
 
 /* Username */
