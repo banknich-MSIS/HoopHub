@@ -682,139 +682,138 @@ mysqli_close($con);
                 }
             });
 
-        });
 
-        function handleFriendRequest(event, friendID) {
-            event.preventDefault();
-            event.stopPropagation();
 
-            // Check login status first
-            requireLogin(function() {
-                // User is logged in - proceed with friend request
-                const form = event.target;
-                const formData = new FormData(form);
-                const button = form.querySelector('button');
+            function handleFriendRequest(event, friendID) {
+                event.preventDefault();
+                event.stopPropagation();
+
+                // Check login status first
+                requireLogin(function() {
+                    // User is logged in - proceed with friend request
+                    const form = event.target;
+                    const formData = new FormData(form);
+                    const button = form.querySelector('button');
+                    const originalText = button.textContent;
+                    const originalClass = button.className;
+
+                    // Show loading state
+                    button.disabled = true;
+                    button.textContent = 'Processing...';
+                    button.className = 'btn-processing';
+
+                    fetch('addFriend.php', {
+                            method: 'POST',
+                            body: formData
+                        })
+                        .then(response => {
+                            if (!response.ok) {
+                                throw new Error('Network response was not ok');
+                            }
+                            return response.json();
+                        })
+                        .then(data => {
+                            if (data.success) {
+                                const action = formData.get('action');
+
+                                // Immediate UI updates without page refresh
+                                if (action === 'send') {
+                                    button.textContent = 'Request Sent';
+                                    button.className = 'btn-secondary';
+                                    form.querySelector('input[name="action"]').value = 'cancel';
+                                } else if (action === 'cancel') {
+                                    button.textContent = 'Add Friend';
+                                    button.className = 'btn-primary';
+                                    form.querySelector('input[name="action"]').value = 'send';
+                                } else if (action === 'accept') {
+                                    button.textContent = 'Friends';
+                                    button.className = 'btn-disabled';
+                                    button.disabled = true;
+                                }
+                            } else {
+                                alert(data.message || 'Request failed');
+                                button.textContent = originalText;
+                                button.className = originalClass;
+                            }
+                            button.disabled = false;
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                            alert('Request failed. Please try again.');
+                            button.textContent = originalText;
+                            button.className = originalClass;
+                            button.disabled = false;
+                        });
+                }, function() {
+                    // Login failed/cancelled - do nothing
+                    console.log("Friend request cancelled - user not logged in");
+                });
+            }
+
+            // Add to your existing JavaScript
+            function handleTrainerContact(event, trainerID) {
+                event.preventDefault();
+                event.stopPropagation();
+
+                const button = event.target;
                 const originalText = button.textContent;
-                const originalClass = button.className;
 
                 // Show loading state
                 button.disabled = true;
-                button.textContent = 'Processing...';
-                button.className = 'btn-processing';
+                button.textContent = 'Loading...';
 
-                fetch('addFriend.php', {
-                        method: 'POST',
-                        body: formData
-                    })
-                    .then(response => {
-                        if (!response.ok) {
-                            throw new Error('Network response was not ok');
-                        }
-                        return response.json();
-                    })
-                    .then(data => {
-                        if (data.success) {
-                            const action = formData.get('action');
+                requireLogin(function() {
+                    // User is logged in - redirect to messaging
+                    window.location.href = `messageThread.php?recipient_id=${trainerID}`;
 
-                            // Immediate UI updates without page refresh
-                            if (action === 'send') {
-                                button.textContent = 'Request Sent';
-                                button.className = 'btn-secondary';
-                                form.querySelector('input[name="action"]').value = 'cancel';
-                            } else if (action === 'cancel') {
-                                button.textContent = 'Add Friend';
-                                button.className = 'btn-primary';
-                                form.querySelector('input[name="action"]').value = 'send';
-                            } else if (action === 'accept') {
-                                button.textContent = 'Friends';
-                                button.className = 'btn-disabled';
-                                button.disabled = true;
-                            }
-                        } else {
-                            alert(data.message || 'Request failed');
-                            button.textContent = originalText;
-                            button.className = originalClass;
-                        }
+                    // Reset button if navigation fails
+                    setTimeout(() => {
                         button.disabled = false;
-                    })
-                    .catch(error => {
-                        console.error('Error:', error);
-                        alert('Request failed. Please try again.');
                         button.textContent = originalText;
-                        button.className = originalClass;
-                        button.disabled = false;
-                    });
-            }, function() {
-                // Login failed/cancelled - do nothing
-                console.log("Friend request cancelled - user not logged in");
-            });
-        }
-
-        // Add to your existing JavaScript
-        function handleTrainerContact(event, trainerID) {
-            event.preventDefault();
-            event.stopPropagation();
-
-            const button = event.target;
-            const originalText = button.textContent;
-
-            // Show loading state
-            button.disabled = true;
-            button.textContent = 'Loading...';
-
-            requireLogin(function() {
-                // User is logged in - redirect to messaging
-                window.location.href = `messageThread.php?recipient_id=${trainerID}`;
-
-                // Reset button if navigation fails
-                setTimeout(() => {
+                    }, 3000);
+                }, function() {
+                    // Login failed/cancelled
                     button.disabled = false;
                     button.textContent = originalText;
-                }, 3000);
-            }, function() {
-                // Login failed/cancelled
-                button.disabled = false;
-                button.textContent = originalText;
-            });
-        }
-
-        // Enhanced requireLogin with callbacks
-        function requireLogin(successCallback, failureCallback) {
-            const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
-            if (isLoggedIn) {
-                successCallback();
-            } else {
-                // Use your popup system instead of alert/confirm
-                const loginPopup = document.getElementById("loginPopup");
-
-                // Store the callbacks in the popup for later use
-                loginPopup.successCallback = successCallback;
-                loginPopup.failureCallback = failureCallback;
-
-                // Show the login popup
-                openPopup(loginPopup);
-
-                // Modify the login form submission to handle the callbacks
-                const loginForm = document.getElementById("loginForm");
-                const originalSubmit = loginForm.onsubmit;
-
-                loginForm.onsubmit = function(e) {
-                    e.preventDefault();
-                    // Your existing login handling code
-                    handleFormSubmission("loginForm", "login.php", function() {
-                        closePopup(loginPopup);
-                        toggleOverlay();
-                        if (loginPopup.successCallback) {
-                            loginPopup.successCallback();
-                        }
-                        // Restore original form handler
-                        loginForm.onsubmit = originalSubmit;
-                    });
-                };
+                });
             }
-        }
 
-        document.addEventListener("DOMContentLoaded", function() {
+            // Enhanced requireLogin with callbacks
+            function requireLogin(successCallback, failureCallback) {
+                const isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
+                if (isLoggedIn) {
+                    successCallback();
+                } else {
+                    // Use your popup system instead of alert/confirm
+                    const loginPopup = document.getElementById("loginPopup");
+
+                    // Store the callbacks in the popup for later use
+                    loginPopup.successCallback = successCallback;
+                    loginPopup.failureCallback = failureCallback;
+
+                    // Show the login popup
+                    openPopup(loginPopup);
+
+                    // Modify the login form submission to handle the callbacks
+                    const loginForm = document.getElementById("loginForm");
+                    const originalSubmit = loginForm.onsubmit;
+
+                    loginForm.onsubmit = function(e) {
+                        e.preventDefault();
+                        // Your existing login handling code
+                        handleFormSubmission("loginForm", "login.php", function() {
+                            closePopup(loginPopup);
+                            toggleOverlay();
+                            if (loginPopup.successCallback) {
+                                loginPopup.successCallback();
+                            }
+                            // Restore original form handler
+                            loginForm.onsubmit = originalSubmit;
+                        });
+                    };
+                }
+            }
+
             const hamburger = document.querySelector(".hamburger");
             const navLinks = document.getElementById("nav-links");
             const overlay = document.getElementById("overlay");

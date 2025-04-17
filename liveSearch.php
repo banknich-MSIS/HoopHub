@@ -115,10 +115,6 @@ if (!empty($results)): ?>
         $requestSender = $user['requestSender'] ?? null;
         $isLoggedInUser = isset($_SESSION["user"]["userID"]) && $_SESSION["user"]["userID"] == $user['userID'];
         $isTrainer = $user['userTypeID'] == 2;
-        $isFriend = $friendshipStatus == "accepted";
-        $isPending = $friendshipStatus == "pending";
-        $isRequestSentByMe = $isPending && $requestSender == ($_SESSION["user"]["userID"] ?? null);
-        $isRequestReceived = $isPending && !$isRequestSentByMe;
 
         // Determine button state
         $buttonText = "Add Friend";
@@ -126,15 +122,17 @@ if (!empty($results)): ?>
         $action = "send";
         $buttonClass = "btn-primary";
 
-        if ($isRequestSentByMe) {
-            $buttonText = "Request Sent";
-            $action = "cancel";
-            $buttonClass = "btn-secondary";
-        } elseif ($isRequestReceived) {
-            $buttonText = "Accept Request";
-            $action = "accept";
-            $buttonClass = "btn-success";
-        } elseif ($isFriend) {
+        if ($friendshipStatus == "pending") {
+            if ($requestSender == ($_SESSION["user"]["userID"] ?? null)) {
+                $buttonText = "Request Sent";
+                $action = "cancel";
+                $buttonClass = "btn-secondary";
+            } else {
+                $buttonText = "Accept Request";
+                $action = "accept";
+                $buttonClass = "btn-success";
+            }
+        } elseif ($friendshipStatus == "accepted") {
             $buttonText = "Friends";
             $disabled = true;
             $action = "";
@@ -201,24 +199,13 @@ if (!empty($results)): ?>
 
                 <?php if (!$isTrainer && !$isLoggedInUser): ?>
                     <!-- Friend Request Button -->
-                    <?php if (isset($_SESSION['user'])): ?>
-                        <!-- Logged in user - show proper friend request button -->
-                        <form class="user-search-request" method="POST" onsubmit="handleFriendRequest(event, <?php echo $user['userID']; ?>)">
-                            <input type="hidden" name="friendID" value="<?php echo $user['userID']; ?>">
-                            <input type="hidden" name="action" value="<?php echo $action; ?>">
-                            <button type="submit" <?php echo ($disabled ? 'disabled' : ''); ?> class="<?php echo $buttonClass; ?>">
-                                <?php echo $buttonText; ?>
-                            </button>
-                        </form>
-                    <?php else: ?>
-                        <!-- Not logged in - show button that triggers login popup -->
-                        <button class="btn-primary" onclick="requireLogin(function() {
-                            // After login, reload the page or refresh the search results
-                            window.location.reload();
-                        });">
-                            Add Friend
+                    <form class="user-search-request" method="POST" onsubmit="handleFriendRequest(event, <?php echo $user['userID']; ?>)">
+                        <input type="hidden" name="friendID" value="<?php echo $user['userID']; ?>">
+                        <input type="hidden" name="action" value="<?php echo $action; ?>">
+                        <button type="submit" <?php echo ($disabled ? 'disabled' : ''); ?> class="<?php echo $buttonClass; ?>">
+                            <?php echo $buttonText; ?>
                         </button>
-                    <?php endif; ?>
+                    </form>
                 <?php endif; ?>
             </div>
         </div>
