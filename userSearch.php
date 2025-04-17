@@ -143,6 +143,19 @@ mysqli_close($con);
         pointer-events: auto;
         /* But allow clicks on child elements */
     }
+
+    button.contact-trainer-button {
+        position: absolute;
+        bottom: 12px;
+        right: 12px;
+        padding: 10px 30px;
+        font-weight: bold;
+        background: #f0d57d;
+        color: #551144;
+        border: none;
+        font-size: 1rem;
+        border-radius: 6px;
+    }
 </style>
 
 <body>
