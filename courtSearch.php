@@ -417,9 +417,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                         </a>
                     <?php endforeach; ?>
                     <!-- Load More Button -->
-                    <?php if (count($courtsWindow) >= $limit): ?>
-                        <button class="load-more" id="load-more-button" data-page="<?php echo $page + 1; ?>">Load More</button>
-                    <?php endif; ?>
+
                 </section>
             </div>
 
@@ -1144,6 +1142,8 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
             /*** Update Scroll Wheel Section ***/
             
+            let currentPage = 1;
+
             function updateScrollWheel(allCourts, currentPage, isFiltered = false, isLoadMore = false) {
                 const scrollWheelSection = document.querySelector(".court-window-display");
                 const defaultImage = 'Images/Courts/basketballBackground.jpg';
@@ -1196,21 +1196,38 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                         button.id = "load-more-button";
                         button.className = "load-more";
                         button.textContent = "Load More";
-                        
-                        button.onclick = () => {
-                            const searchText = document.getElementById("searchInput").value.trim();
-                            const zipCode = document.getElementById("location-search").value.trim();
-                            const radius = document.getElementById("radius").value;
-                            const courtType = document.getElementById("court-type").value;
 
-                            updateCourts(searchText, zipCode, radius, courtType, currentPage + 1, true);
+                        button.onclick = () => {
+                            const nextPage = currentPage + 1;
+
+                            fetch(`loadMoreCourts.php?page=${nextPage}`)  // ✅ use backticks here!
+                                .then(response => response.text())
+                                .then(html => {
+                                    const parser = new DOMParser();
+                                    const doc = parser.parseFromString(html, 'text/html');
+                                    const newCards = doc.body.childNodes;
+
+                                    newCards.forEach(card => {
+                                        scrollWheelSection.appendChild(card);
+                                    });
+
+                                    currentPage = nextPage;
+
+                                    if (html.trim() === '') {
+                                        button.remove();
+                                    }
+                                })
+                                .catch(err => {
+                                    console.error("Failed to load more courts:", err);
+                                });
                         };
-                        scrollWheelSection.appendChild(button);
+
+                        scrollWheelSection.appendChild(button); // ✅ don't forget to append it!
                     }
                 } else if (loadMoreButton) {
                     loadMoreButton.remove();
                 }
-            }
+
 
             /*** Handle Search ***/
             document.getElementById('court-filter-form').addEventListener('submit', function(event) {
