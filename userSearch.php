@@ -159,6 +159,67 @@ mysqli_close($con);
 </style>
 
 <body>
+    <!-- Login Popup -->
+    <div id="loginPopup" class="popup">
+        <div class="popup-content">
+            <span class="close">&times;</span>
+            <h2 class="popup-header">Login Required</h2>
+            <form id="loginForm">
+                <label for="email" class="popup-label">Email:</label>
+                <input type="email" id="email" name="email" required class="popup-input">
+
+                <label for="password" class="popup-label">Password:</label>
+                <input type="password" id="password" name="password" required class="popup-input">
+
+                <button type="submit" class="popup-button" style="margin-top: 45px;">Login</button>
+            </form>
+
+            <div class="separator">
+                <span>Don't have an account?</span>
+            </div>
+            <!-- New Section: Sign Up Prompt -->
+            <div class="signup-prompt">
+                <button class="popup-button" id="signupButton">Sign Up</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Popup -->
+    <div id="signupPopup" class="popup">
+        <div class="popup-content">
+            <span class="close">&times;</span>
+            <h2 class="popup-header">Sign Up</h2>
+            <form id="signupForm">
+                <label for="firstName" class="popup-label">First Name:</label>
+                <input type="text" id="firstName" name="firstName" required class="popup-input">
+
+                <label for="lastName" class="popup-label">Last Name:</label>
+                <input type="text" id="lastName" name="lastName" required class="popup-input">
+
+                <label for="email" class="popup-label">Email:</label>
+                <input type="email" id="email" name="email" required class="popup-input">
+
+                <label for="password" class="popup-label">Password:</label>
+                <input type="password" id="password" name="password" required class="popup-input">
+
+
+
+                <label for="dateOfBirth" class="popup-label">Date of Birth:</label>
+                <input type="date" id="dateOfBirth" name="dateOfBirth" class="popup-input">
+
+                <button type="submit" class="popup-button">Sign Up</button>
+            </form>
+
+            <div class="separator">
+                <span>Already have an account?</span>
+            </div>
+            <div class="login-prompt">
+                <button class="popup-button" id="loginButton">Login</button>
+            </div>
+        </div>
+    </div>
+
+
     <div class="overlay" id="overlay"></div>
     <header>
         <nav>
@@ -303,8 +364,13 @@ mysqli_close($con);
         </div>
     </footer>
 
+    <div class="overlay" id="popupOverlay"></div>
+
     <script>
         document.addEventListener("DOMContentLoaded", function() {
+            const popupOverlay = document.getElementById("popupOverlay");
+            const loginPopup = document.getElementById("loginPopup");
+            const signupPopup = document.getElementById("signupPopup");
             const searchInput = document.getElementById("searchInput");
             const liveSearchResults = document.getElementById("live-search-results");
             const playerRadio = document.getElementById("player-radio");
@@ -323,6 +389,163 @@ mysqli_close($con);
                     trainerFilter.style.display = "none";
                 }
             }
+
+            let openPopups = [];
+
+            // ========== POPUP MANAGEMENT FUNCTIONS ==========
+            function toggleOverlay() {
+                if (!popupOverlay) {
+                    console.error("Overlay element not found!");
+                    return;
+                }
+
+                popupOverlay.style.display = openPopups.length > 0 ? "block" : "none";
+                document.body.classList.toggle("nav-open", openPopups.length > 0);
+
+                popupOverlay.addEventListener("click", function(event) {
+                    if (event.target === popupOverlay) {
+                        openPopups.forEach(popup => {
+                            popup.style.display = "none";
+                        });
+                        openPopups = [];
+                        toggleOverlay();
+                    }
+                });
+            }
+
+            function openPopup(popupElement) {
+                if (!popupElement) {
+                    console.error("Popup element not found!");
+                    return;
+                }
+
+                openPopups.forEach(popup => {
+                    if (popup !== popupElement) {
+                        popup.style.display = "none";
+                    }
+                });
+
+                popupElement.style.display = "block";
+                openPopups = [popupElement];
+                toggleOverlay();
+            }
+
+            function openPopupAuth(popupElement, courtID = null, callback = null) {
+                requireLogin(function() {
+                    if (courtID && popupElement) {
+                        console.log("Court ID:", courtID);
+                        const courtIDInput = popupElement.querySelector("#courtID");
+                        if (courtIDInput) {
+                            courtIDInput.value = courtID;
+                        }
+                    }
+                    if (popupElement) {
+                        openPopup(popupElement);
+
+                        // Delay map initialization to ensure the popup is fully displayed
+                        setTimeout(() => {
+                            if (typeof callback === "function") {
+                                callback();
+                            }
+                        }, 150); // Slight delay ensures proper rendering
+                    }
+                });
+            }
+
+            function closePopup(popupElement) {
+                if (!popupElement) return;
+
+                popupElement.style.display = 'none';
+                openPopups = openPopups.filter(popup => popup !== popupElement);
+
+                if (openPopups.length === 0) {
+                    popupOverlay.style.display = 'none';
+                    document.body.classList.remove('nav-open');
+                }
+            }
+
+            function handleFormSubmission(formId, url, successCallback) {
+                const form = document.getElementById(formId); // Get the form element by ID
+                if (!form) {
+                    console.error(`Form with ID ${formId} not found!`);
+                    return;
+                }
+
+                // Attach an event listener to the form's submit event
+                form.addEventListener("submit", function(event) {
+                    event.preventDefault(); // Prevent the default form submission behavior
+
+                    const formData = new FormData(form); // Collect form data
+
+                    // Log form data for debugging
+                    for (let [key, value] of formData.entries()) {
+                        console.log(key, value); // Debugging
+                    }
+
+                    // Send the form data to the server using fetch
+                    fetch(url, {
+                            method: "POST",
+                            body: formData,
+                        })
+                        .then((response) => {
+                            console.log("Raw response:", response); // Debugging
+                            if (!response.ok) {
+                                throw new Error("Network response was not ok");
+                            }
+                            return response.text(); // Use .text() for debugging
+                        })
+                        .then((data) => {
+                            console.log("Response data:", data); // Debugging
+                            try {
+                                const jsonData = JSON.parse(data); // Parse the response as JSON
+                                if (jsonData.success) {
+                                    alert(jsonData.message);
+                                    if (successCallback) successCallback();
+                                } else {
+                                    alert(jsonData.message);
+                                }
+                            } catch (error) {
+                                console.error("Error parsing JSON:", error);
+                                alert("An unexpected error occurred. Please try again.");
+                            }
+                        })
+                        .catch((error) => {
+                            console.error("Error:", error);
+                            alert("An error occurred. Please try again.");
+                        });
+                });
+            }
+
+            // ========== FORM SUBMISSIONS ==========
+            handleFormSubmission("loginForm", "login.php", function() {
+                closePopup(loginPopup);
+                toggleOverlay();
+                location.reload();
+            });
+
+            handleFormSubmission("signupForm", "signUp.php", function() {
+                closePopup(signupPopup);
+                toggleOverlay();
+                openPopup(loginPopup);
+            });
+
+            document.addEventListener("click", function(event) {
+                if (event.target.classList.contains("close")) {
+                    const popup = event.target.closest(".popup");
+                    if (popup) {
+                        closePopup(popup);
+                    }
+                }
+            });
+
+            document.getElementById("signupButton")?.addEventListener("click", function() {
+                openPopup(signupPopup);
+            });
+
+            document.getElementById("loginButton")?.addEventListener("click", function() {
+                openPopup(loginPopup);
+            });
+
 
             toggleTrainerFilters();
 
@@ -465,67 +688,66 @@ mysqli_close($con);
             event.preventDefault();
             event.stopPropagation();
 
-            const form = event.target;
-            const formData = new FormData(form);
-            const button = form.querySelector('button');
-            const originalText = button.textContent;
-            const originalClass = button.className;
+            // Check login status first
+            requireLogin(function() {
+                // User is logged in - proceed with friend request
+                const form = event.target;
+                const formData = new FormData(form);
+                const button = form.querySelector('button');
+                const originalText = button.textContent;
+                const originalClass = button.className;
 
-            // Show loading state
-            button.disabled = true;
-            button.textContent = 'Processing...';
-            button.className = 'btn-processing'; // Add a loading state class if needed
+                // Show loading state
+                button.disabled = true;
+                button.textContent = 'Processing...';
+                button.className = 'btn-processing';
 
-            fetch('addFriend.php', {
-                    method: 'POST',
-                    body: formData
-                })
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error('Network response was not ok');
-                    }
-                    return response.json();
-                })
-                .then(data => {
-                    if (data.success) {
-                        const action = formData.get('action');
-
-                        // Immediate UI updates without page refresh
-                        if (action === 'send') {
-                            // After sending request
-                            button.textContent = 'Request Sent';
-                            button.className = 'btn-secondary';
-                            form.querySelector('input[name="action"]').value = 'cancel';
-                        } else if (action === 'cancel') {
-                            // After canceling request
-                            button.textContent = 'Add Friend';
-                            button.className = 'btn-primary';
-                            form.querySelector('input[name="action"]').value = 'send';
-                        } else if (action === 'accept') {
-                            // If you implement accept functionality later
-                            button.textContent = 'Friends';
-                            button.className = 'btn-disabled';
-                            button.disabled = true;
+                fetch('addFriend.php', {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Network response was not ok');
                         }
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (data.success) {
+                            const action = formData.get('action');
 
+                            // Immediate UI updates without page refresh
+                            if (action === 'send') {
+                                button.textContent = 'Request Sent';
+                                button.className = 'btn-secondary';
+                                form.querySelector('input[name="action"]').value = 'cancel';
+                            } else if (action === 'cancel') {
+                                button.textContent = 'Add Friend';
+                                button.className = 'btn-primary';
+                                form.querySelector('input[name="action"]').value = 'send';
+                            } else if (action === 'accept') {
+                                button.textContent = 'Friends';
+                                button.className = 'btn-disabled';
+                                button.disabled = true;
+                            }
+                        } else {
+                            alert(data.message || 'Request failed');
+                            button.textContent = originalText;
+                            button.className = originalClass;
+                        }
                         button.disabled = false;
-                    } else {
-                        // Show error but maintain current state
-                        alert(data.message || 'Request failed');
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('Request failed. Please try again.');
                         button.textContent = originalText;
                         button.className = originalClass;
                         button.disabled = false;
-                    }
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                    alert('Request failed. Please try again.');
-                    button.textContent = originalText;
-                    button.className = originalClass;
-                    button.disabled = false;
-                });
-
-            return false;
+                    });
+            }, function() {
+                // Login failed/cancelled - do nothing
+                console.log("Friend request cancelled - user not logged in");
+            });
         }
 
         // Add to your existing JavaScript
@@ -562,12 +784,33 @@ mysqli_close($con);
             if (isLoggedIn) {
                 successCallback();
             } else {
-                const loginConfirmed = confirm('You need to login to contact this trainer. Go to login page?');
-                if (loginConfirmed) {
-                    window.location.href = 'login.php?return=' + encodeURIComponent(window.location.href);
-                } else if (failureCallback) {
-                    failureCallback();
-                }
+                // Use your popup system instead of alert/confirm
+                const loginPopup = document.getElementById("loginPopup");
+
+                // Store the callbacks in the popup for later use
+                loginPopup.successCallback = successCallback;
+                loginPopup.failureCallback = failureCallback;
+
+                // Show the login popup
+                openPopup(loginPopup);
+
+                // Modify the login form submission to handle the callbacks
+                const loginForm = document.getElementById("loginForm");
+                const originalSubmit = loginForm.onsubmit;
+
+                loginForm.onsubmit = function(e) {
+                    e.preventDefault();
+                    // Your existing login handling code
+                    handleFormSubmission("loginForm", "login.php", function() {
+                        closePopup(loginPopup);
+                        toggleOverlay();
+                        if (loginPopup.successCallback) {
+                            loginPopup.successCallback();
+                        }
+                        // Restore original form handler
+                        loginForm.onsubmit = originalSubmit;
+                    });
+                };
             }
         }
 
