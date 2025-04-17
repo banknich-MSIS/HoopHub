@@ -23,16 +23,12 @@ $whereClauses = ["U.userTypeID = ?"];
 $params = [$userTypeID];
 $paramTypes = "i";
 
-// Join Trainer table to get specialty information
-$joinTrainer = "LEFT JOIN (SELECT userID, GROUP_CONCAT(specialty) as specialties, 
-                          MAX(experienceYears) as experienceYears 
-                          FROM Trainer GROUP BY userID) T ON U.userID = T.userID";
-$groupBy = "GROUP BY U.userID";
-
 // Specialty Filter: If user selects multiple specialties, use IN (...)
 if ($userTypeID == 2 && !empty($_POST['specialty'])) {
     $specialtyPlaceholders = implode(',', array_fill(0, count($_POST['specialty']), '?'));
-    $whereClauses[] = "T.specialty IN ($specialtyPlaceholders)";
+    $whereClauses[] = "U.userID IN (
+        SELECT DISTINCT userID FROM Trainer WHERE specialty IN ($specialtyPlaceholders)
+    )";
 
     // Bind each selected specialty dynamically
     $paramTypes .= str_repeat("s", count($_POST['specialty']));
@@ -49,7 +45,8 @@ if (!empty($searchQuery)) {
 // Final SQL Query with pagination and alphabetical order
 $sql = "SELECT DISTINCT U.userID, U.userName, U.profilePicture, U.userTypeID, 
                U.firstName, U.lastName, U.accountCreatedDate,
-               (SELECT GROUP_CONCAT(specialty) FROM Trainer WHERE userID = U.userID) AS specialties,
+               (SELECT GROUP_CONCAT(DISTINCT specialty SEPARATOR ', ') 
+                FROM Trainer WHERE userID = U.userID) AS specialties,
                (SELECT MAX(experienceYears) FROM Trainer WHERE userID = U.userID) AS experienceYears
         FROM User U
         WHERE " . implode(" AND ", $whereClauses) . "
@@ -58,6 +55,7 @@ $sql = "SELECT DISTINCT U.userID, U.userName, U.profilePicture, U.userTypeID,
 $paramTypes .= "ii"; // Add types for limit and offset
 $params[] = $limit;
 $params[] = $offset;
+
 
 // Prepare & Execute Query
 $stmt = mysqli_prepare($con, $sql);
