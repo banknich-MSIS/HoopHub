@@ -55,6 +55,12 @@ while ($player = $playersResult->fetch_assoc()) {
     $players[] = $player;
 }
 
+// After fetching players, let's add debug output to verify the data
+error_log("Fetched players: " . print_r($players, true));
+
+// Make sure we're not modifying the array reference incorrectly
+$players = array_values($players); // Re-index the array
+
 // Consolidated user session check
 $isLoggedIn = isset($_SESSION['user']['userID']);
 $loggedInUserID = $isLoggedIn ? $_SESSION['user']['userID'] : null;
