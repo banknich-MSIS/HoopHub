@@ -32,14 +32,9 @@ $userID = $_SESSION['user']['userID'] ?? null;
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
     <style>
         /* Carousel button states */
-        .event-card .carousel-rsvp-button {
-            pointer-events: auto;
-            opacity: 1;
-            /* Other styles remain the same */
-        }
-
-        .event-card:not(.active) {
-            opacity: 0.7;
+        .event-card:not(.active) .carousel-rsvp-button {
+            pointer-events: none;
+            opacity: 0.5;
             transition: opacity 0.3s ease;
         }
 
@@ -1400,8 +1395,6 @@ $userID = $_SESSION['user']['userID'] ?? null;
                 dot.addEventListener('click', () => goToSlide(i));
             });
 
-
-            // 3. Event Details Handling
             document.addEventListener('click', function(e) {
                 // Works for both active and inactive cards
                 const button = e.target.closest('.carousel-rsvp-button');
@@ -1413,7 +1406,6 @@ $userID = $_SESSION['user']['userID'] ?? null;
                     }
                 }
             });
-
 
             const hamburger = document.querySelector(".hamburger");
             const navLinks = document.getElementById("nav-links");
