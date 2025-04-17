@@ -577,10 +577,13 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                                 <img src="Images/Icons/profileIcon.svg" alt="Profile">
                                 <span>Profile Information</span>
                             </li>
-                            <li class="menu-item" data-section="account">
+                            <!--
+                             <li class="menu-item" data-section="account">
                                 <img src="Images/Icons/settingsWheel.svg" alt="Account">
                                 <span>Account Settings</span>
                             </li>
+    -->
+
                             <li class="menu-item" data-section="privacy">
                                 <img src="Images/Icons/lockIcon.png" alt="Privacy">
                                 <span>Privacy & Security</span>
@@ -653,7 +656,7 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                             </form>
                         </div>
 
-                        <!-- Account Settings Section (hidden by default) -->
+                        <!-- Account Settings Section (hidden by default) 
                         <div class="settings-section" id="account-section">
                             <h3>Account Settings</h3>
                             <div class="account-options">
@@ -675,6 +678,8 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                                 </div>
                             </div>
                         </div>
+
+                        -->
 
                         <!-- Privacy Section -->
                         <div class="settings-section" id="privacy-section">
