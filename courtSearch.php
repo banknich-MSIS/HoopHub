@@ -1143,10 +1143,8 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
             }
 
             /*** Update Scroll Wheel Section ***/
-
-            let currentPage = 1;
-
-            function updateScrollWheel(allCourts, currentPageParam, isFiltered = false, isLoadMore = false) {
+            
+            function updateScrollWheel(allCourts, currentPage, isFiltered = false, isLoadMore = false) {
                 const scrollWheelSection = document.querySelector(".court-window-display");
                 const defaultImage = 'Images/Courts/basketballBackground.jpg';
 
@@ -1204,8 +1202,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                             const radius = document.getElementById("radius").value;
                             const courtType = document.getElementById("court-type").value;
 
-                            currentPage++;
-                            updateCourts(searchText, zipCode, radius, courtType, currentPage, true);
+                            updateCourts(searchText, zipCode, radius, courtType, currentPage + 1, true);
                         };
                         scrollWheelSection.appendChild(button);
                     }
