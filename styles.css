@@ -3051,6 +3051,14 @@ p#eventDetailsDescription {
   background-color: var(--button-hover-color-2);
 }
 
+.public-events-title-mobile {
+  display: none;
+}
+
+.public-events-title-desktop {
+  display: block;
+}
+
 @media (max-width: 768px) {
   /* Layout */
   .grid-container-events {
@@ -3067,9 +3075,14 @@ p#eventDetailsDescription {
     border: none;
   }
 
-  /* Public Events Title (Mobile Only) */
+  /* Hide inline desktop public events title on mobile */
+  .public-events-title-desktop {
+    display: none !important;
+  }
+
+  /* Show public events title above cards on mobile */
   .public-events-title-mobile {
-    display: block;
+    display: block !important;
     text-align: center;
     font-size: 1.3rem;
     font-weight: bold;
@@ -3098,7 +3111,7 @@ p#eventDetailsDescription {
     min-width: 280px;
     height: auto;
     min-height: 350px;
-    padding-top: 0.75rem; /* Adds breathing room above text */
+    padding-top: 0.75rem;
   }
 
   .event-details-page {
@@ -3184,6 +3197,7 @@ p#eventDetailsDescription {
     font-size: 0.9rem;
   }
 }
+
 
 /*////////////////////////////////// COMMUNITY PAGE /////////////////////////////////////////*/
 /* Events Section */
