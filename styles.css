@@ -1963,8 +1963,8 @@ label {
 
   .user-search-request button,
   .contact-trainer-button {
-    font-size: 0.72rem;
-    padding: 6px 10px;
+    font-size: 0.68rem;
+    padding: 5px 10px;
     max-width: fit-content;
     background-color: var(--background-color);
     color: var(--text-secondary);
@@ -1976,12 +1976,11 @@ label {
     line-height: 1.1;
   }
 
-  /* === RESTORED ORIGINAL FILTER BAR + SEARCH BAR === */
+  /* === RESTORED PERFECT SEARCH BAR & FILTER LAYOUT === */
   .search-and-role {
-    display: flex;
-    flex-direction: row;
-    width: 75%;
-    margin: 20px auto;
+    flex-direction: column;
+    width: 90%;
+    margin: 20px auto 0 auto;
     align-items: center;
   }
 
@@ -1989,14 +1988,13 @@ label {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 10px auto;
-    margin-right: 30px;
     height: 65px;
-    width: 90%;
+    width: 100%;
     max-width: 650px;
     background-color: var(--secondary-color);
     border-radius: 10px;
     border: 2px solid var(--accent-color);
+    margin-bottom: 15px;
   }
 
   .search-container input {
@@ -2022,13 +2020,26 @@ label {
     color: var(--text-primary);
   }
 
+  /* PLAYER / TRAINER FILTERS: BELOW SEARCH BAR + IN A ROW */
   .role-filters {
-    margin-left: 10px;
-    font-size: 1.5rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+    font-size: 1.1rem;
   }
 
   .role-filters label {
-    font-size: 1.3rem;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  input#trainer-radio,
+  input#player-radio {
+    scale: 1.2;
   }
 
   /* === FIX: TRAINER FILTER CONTAINER WIDTH === */
