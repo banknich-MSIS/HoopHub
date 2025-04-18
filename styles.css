@@ -1961,44 +1961,31 @@ label {
     flex-wrap: wrap;
   }
 
-  /* Friend request buttons only (form buttons inside user-search-request) */
-  .user-search-request button.btn-primary,
-  .user-search-request button.btn-secondary,
-  .user-search-request button.btn-success,
-  .user-search-request button.btn-disabled {
-    font-size: 0.66rem;
-    padding: 5px 10px;
-    width: 35%;
+  /* ===== UNIFIED ACTION BUTTONS ===== */
+  .user-search-request button,
+  .contact-trainer-button,
+  .btn-primary:not(form button) {
+    position: static !important;
+    font-size: 0.68rem;
+    padding: 6px 10px;
+    width: 38%;
     font-weight: 600;
+    border-radius: 6px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    background-color: var(--background-color);
+    color: var(--text-secondary);
   }
 
-  /* Login to Add button (btn-primary NOT inside a form) */
-  .user-card .btn-primary:not(form button) {
-    font-size: 0.6rem;
-    padding: 4px 6px;
-    width: 22%;
-    font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  /* Login to Add — slightly bigger */
+  .btn-primary:not(form button):not(.contact-trainer-button) {
+    width: 44%;
+    font-size: 0.7rem;
+    padding: 7px 12px;
   }
 
-  /* Login to Contact button */
-  .contact-trainer-button {
-    font-size: 0.65rem;
-    padding: 6px 12px;
-    width: fit-content;
-    max-width: 45%;
-    font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  /* SEARCH + FILTERS */
+  /* === SEARCH BAR === */
   .search-and-role {
     flex-direction: column;
     width: 90%;
@@ -2048,7 +2035,7 @@ label {
     height: 20px;
   }
 
-  /* PLAYER / TRAINER FILTERS: BELOW SEARCH BAR + IN A ROW */
+  /* === PLAYER / TRAINER FILTERS === */
   .role-filters {
     display: flex;
     flex-direction: row;
@@ -2070,7 +2057,7 @@ label {
     scale: 1.2;
   }
 
-  /* TRAINER FILTER CONTAINER WIDTH */
+  /* === TRAINER FILTERS === */
   .filters {
     width: 90%;
     padding: 10px;
