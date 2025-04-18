@@ -1894,29 +1894,90 @@ label {
 
 /* Media Queries for User Search */
 @media (max-width: 768px) {
+  .results-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  section.user-results-display {
+    width: 80%;
+    margin: 0 auto;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    background-color: var(--accent-color2);
+    border: 2px solid var(--accent-color);
+    border-top: none;
+    box-sizing: border-box;
+  }
+
   .user-card {
+    background-color: var(--accent-color);
+    width: 95%;
+    margin: 10px auto;
     padding: 12px;
+    display: flex;
+    flex-direction: column;
     gap: 6px;
     font-size: 0.85rem;
+    border-radius: 10px;
+    box-sizing: border-box;
+  }
+
+  .user-card-left {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .user-card-right {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .username-search {
+    font-size: 1rem;
+    font-weight: bold;
+  }
+
+  .user-type-search,
+  .member-since,
+  .specialty-search {
+    font-size: 0.8rem;
+  }
+
+  .user-search-request {
+    margin-top: 10px;
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
   }
 
   .user-card-actions {
     display: flex;
     flex-wrap: wrap;
+    justify-content: flex-start;
     gap: 10px;
     margin-top: 10px;
   }
 
-  /* === UNIFIED BUTTON STYLING FOR ALL FOUR BUTTONS === */
+  /* ✅ UNIFIED ACTION BUTTON STYLING */
   .user-search-request button,
   .contact-trainer-button,
-  .user-card .btn-primary:not(form button) {
+  .btn-primary:not(form button) {
     position: static !important;
     display: inline-block;
     font-size: 0.7rem;
     padding: 8px 12px;
-    width: 42%;
-    max-width: 100%;
+    width: 44%;
     font-weight: 600;
     text-align: center;
     border-radius: 6px;
@@ -1925,11 +1986,6 @@ label {
     text-overflow: ellipsis;
     background-color: var(--background-color);
     color: var(--text-secondary);
-  }
-
-  /* Optional tweak: allow slight flex spacing */
-  .user-card-actions button {
-    flex-shrink: 1;
   }
 
   /* === SEARCH BAR === */
@@ -2004,6 +2060,7 @@ label {
     scale: 1.2;
   }
 
+  /* === TRAINER FILTERS === */
   .filters {
     width: 90%;
     padding: 10px;
@@ -2041,6 +2098,10 @@ label {
     padding: 10px;
     width: 90%;
     max-width: 300px;
+  }
+
+  .filter-bar-user form {
+    gap: 0.5rem;
   }
 
   label {
