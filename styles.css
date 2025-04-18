@@ -1963,9 +1963,9 @@ label {
 
   .user-search-request button,
   .contact-trainer-button {
-    font-size: 0.66rem;
-    padding: 5px 10px;
-    width: 35%;
+    font-size: 0.62rem;
+    padding: 4px 8px;
+    width: 25%;
     background-color: var(--background-color);
     color: var(--text-secondary);
     font-weight: 600;
@@ -1976,7 +1976,7 @@ label {
     line-height: 1.1;
   }
 
-  /* === RESTORED PERFECT SEARCH BAR & FILTER LAYOUT === */
+  /* === SEARCH BAR & FILTERS LAYOUT === */
   .search-and-role {
     flex-direction: column;
     width: 90%;
@@ -1988,7 +1988,7 @@ label {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 65px;
+    height: 55px; /* Slightly reduced height */
     width: 100%;
     max-width: 650px;
     background-color: var(--secondary-color);
@@ -2002,7 +2002,7 @@ label {
     border: none;
     outline: none;
     padding: 8px;
-    font-size: 1rem; /* Shrunk font size */
+    font-size: 1rem;
     border-radius: 8px;
     background-color: var(--secondary-color);
   }
@@ -2015,15 +2015,15 @@ label {
     background: none;
     border: none;
     cursor: pointer;
-    padding: 8px;
+    padding: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
   .search-container button img {
-    width: 24px;  /* Smaller search icon */
-    height: 24px;
+    width: 20px;  /* Smaller search icon */
+    height: 20px;
   }
 
   /* PLAYER / TRAINER FILTERS: BELOW SEARCH BAR + IN A ROW */
@@ -2048,7 +2048,7 @@ label {
     scale: 1.2;
   }
 
-  /* === FIX: TRAINER FILTER CONTAINER WIDTH === */
+  /* === TRAINER FILTER CONTAINER WIDTH === */
   .filters {
     width: 90%;
     padding: 10px;
