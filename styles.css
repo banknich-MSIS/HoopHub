@@ -2815,8 +2815,8 @@ main.events-main-content {
   display: flex;
   width: 100%;
   margin: auto;
-  background-color: var(--background-color); /* Light Beige */
-  border-bottom: 1px solid var(--secondary-color); /* Light Yellow */
+  background-color: var(--primary-color); /* Purple Background */
+  border-bottom: 1px solid var(--secondary-color);
   margin-bottom: 1rem;
 }
 
@@ -3118,14 +3118,14 @@ p#eventDetailsDescription {
     padding: 1rem;
   }
 
-  /* Filter Bar */
-  .filter-bar {
+  /* Filter Bar (mobile override) */
+  .event-filter-bar {
     flex-direction: column;
     gap: 10px;
     align-items: flex-start;
   }
 
-  .filter-bar form {
+  .event-filter-bar form {
     flex-direction: column;
     width: 100%;
     gap: 10px;
@@ -3192,29 +3192,8 @@ p#eventDetailsDescription {
     padding: 6px 12px !important;
     font-size: 0.9rem;
   }
-}
 
-/* FILTER TOGGLE BUTTON (Mobile only) */
-.mobile-filter-toggle {
-  display: none;
-  width: 100%;
-  padding: 12px;
-  font-size: 1.2rem;
-  font-weight: bold;
-  background-color: var(--accent-color);
-  color: var(--text-light);
-  border: none;
-  border-bottom: 1px solid var(--secondary-color);
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
-
-.mobile-filter-toggle:hover {
-  background-color: var(--button-hover-color-2);
-}
-
-/* Hide filter bar by default on mobile */
-@media (max-width: 768px) {
+  /* Mobile filter toggle visibility */
   .mobile-filter-toggle {
     display: block;
   }

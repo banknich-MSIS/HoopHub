@@ -472,7 +472,7 @@ unset($court); // Break the reference
         <button class="mobile-filter-toggle" id="filterToggleButton">Filter Events</button>
 
         <!-- Filter Form Container -->
-        <section class="filter-bar" id="filterFormSection">
+        <section class="event-filter-bar" id="filterFormSection">
             <form id="event-filter-form">
                 <label for="event-type">Filter by Event Type:</label>
                 <select id="event-type" name="event-type">
