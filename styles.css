@@ -3075,12 +3075,12 @@ p#eventDetailsDescription {
     border: none;
   }
 
-  /* Hide inline desktop public events title on mobile */
+  /* Hide inline desktop public events title */
   .public-events-title-desktop {
     display: none !important;
   }
 
-  /* Show public events title above cards on mobile */
+  /* Show mobile-only title */
   .public-events-title-mobile {
     display: block !important;
     text-align: center;
@@ -3093,7 +3093,7 @@ p#eventDetailsDescription {
     width: 90%;
   }
 
-  /* Horizontal Scroll for Event Cards */
+  /* Horizontal scroll cards */
   .events-display {
     display: flex;
     flex-direction: row;
@@ -3105,8 +3105,8 @@ p#eventDetailsDescription {
   }
 
   .event-card-page {
-    flex: 0 0 80%;
-    max-width: 80%;
+    flex: 0 0 88%; /* Slightly larger cards */
+    max-width: 88%;
     scroll-snap-align: start;
     min-width: 280px;
     height: auto;
@@ -3169,7 +3169,7 @@ p#eventDetailsDescription {
     width: 90%;
   }
 
-  /* Calendar Toolbar Cleanup */
+  /* Calendar toolbar layout */
   .fc-header-toolbar {
     display: flex !important;
     flex-direction: column;
@@ -3182,14 +3182,14 @@ p#eventDetailsDescription {
     text-align: center;
     font-weight: bold;
     font-size: 1.5rem;
+    margin-bottom: 5px;
   }
 
-  .fc-toolbar-chunk:first-child,
-  .fc-toolbar-chunk:last-child {
-    order: 1;
+  .fc-toolbar-chunk {
     display: flex;
     justify-content: center;
     gap: 8px;
+    flex-wrap: wrap;
   }
 
   .fc-button {
