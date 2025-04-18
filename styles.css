@@ -4162,6 +4162,29 @@ textarea#event-description {
 }
 
 /*////////////////////////////////// FRIENDS LIST PAGE /////////////////////////////////////////*/
+.friends-page .main-content {
+  display: flex;
+  flex-direction: column;
+  height: auto !important;
+  min-height: 100vh;
+  padding-bottom: 120px; /* Give breathing room above footer */
+  box-sizing: border-box;
+}
+
+.friends-page .main {
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.friends-page .friend-container {
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.friends-page footer {
+  position: relative;
+  margin-top: auto;
+}
 
 button.icon-button {
   border: none;
