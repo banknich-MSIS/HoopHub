@@ -1963,8 +1963,8 @@ label {
 
   .user-search-request button,
   .contact-trainer-button {
-    font-size: 0.78rem;
-    padding: 8px 14px;
+    font-size: 0.72rem;
+    padding: 6px 10px;
     max-width: fit-content;
     background-color: var(--background-color);
     color: var(--text-secondary);
@@ -1973,27 +1973,65 @@ label {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    line-height: 1.1;
+  }
+
+  /* === RESTORED ORIGINAL FILTER BAR + SEARCH BAR === */
+  .search-and-role {
+    display: flex;
+    flex-direction: row;
+    width: 75%;
+    margin: 20px auto;
+    align-items: center;
   }
 
   .search-container {
-    width: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     margin: 10px auto;
-    height: 45px;
+    margin-right: 30px;
+    height: 65px;
+    width: 90%;
+    max-width: 650px;
     background-color: var(--secondary-color);
+    border-radius: 10px;
+    border: 2px solid var(--accent-color);
   }
 
   .search-container input {
-    font-size: 1rem;
-    padding: 6px;
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 10px;
+    font-size: 1.5rem;
+    border-radius: 8px;
+    background-color: var(--secondary-color);
+  }
+
+  .search-container input::placeholder {
+    color: #333;
+  }
+
+  .search-container button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 10px;
+    color: var(--text-primary);
   }
 
   .role-filters {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    font-size: 0.85rem;
+    margin-left: 10px;
+    font-size: 1.5rem;
   }
 
+  .role-filters label {
+    font-size: 1.3rem;
+  }
+
+  /* === FIX: TRAINER FILTER CONTAINER WIDTH === */
   .filters {
     width: 90%;
     padding: 10px;
