@@ -575,6 +575,7 @@ unset($court); // Break the reference
             <!-- Right Column (1fr) -->
             <div class="right-column-events">
                 <!-- Events Display -->
+                <div class="public-events-title-mobile">Public Events Near You</div>
                 <section class="events-display" id="events-container">
                     <h1 class="event-section-header">Public Events Near You</h1>
                     <?php
