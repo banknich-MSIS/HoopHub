@@ -3051,111 +3051,147 @@ p#eventDetailsDescription {
   background-color: var(--button-hover-color-2);
 }
 
-@media (max-width: 768px) {
-  .grid-container-events {
-    display: flex;
-    flex-direction: column;
-    padding: 10px;
-    gap: 30px;
-  }
-
-  .left-column-events,
-  .right-column-events {
-    width: 100%;
-    padding: 0;
-    border: none;
-  }
-
-  .events-display {
-    display: flex;
-    flex-direction: row;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    gap: 1rem;
-    padding: 1rem;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .event-card-page {
-    flex: 0 0 80%;
-    max-width: 80%;
-    scroll-snap-align: start;
-    min-width: 280px;
-    height: auto;
-  }
-
-  .filter-bar {
-    flex-direction: column;
-    gap: 10px;
-    align-items: flex-start;
-  }
-
-  .filter-bar form {
-    flex-direction: column;
-    width: 100%;
-    gap: 10px;
-  }
-
-  .event-section-header {
-    font-size: 1.5rem;
-    text-align: left;
-    margin-left: 1rem;
-  }
-
-  .create-event-button {
-    width: 100%;
-    font-size: 1rem;
-    padding: 12px;
-    margin-bottom: 15px;
-  }
-  .event-card-page {
-    height: auto; 
-    min-height: 350px; 
-  }
-
-  #load-more-container {
-    width: 100%;
-    padding: 1rem;
-    margin-top: -20px;
-    text-align: center;
-  }
-
-  #load-more-button {
-    font-size: 1rem;
-    padding: 10px 30px;
-    width: 90%;
-  }
-
-  #calendarLoginButton {
-    width: 100%;
-    padding: 14px;
-    font-size: 1.1rem;
-  }
-
-  .fc-toolbar {
-    flex-direction: column !important;
-    align-items: center !important;
-    gap: 10px;
-  }
-
-  .fc-toolbar-title {
-    order: -1; 
-    font-size: 1.5rem;
-    text-align: center;
-  }
-
-  .fc-toolbar .fc-toolbar-chunk {
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .fc-button {
-    padding: 6px 12px !important;
-    font-size: 0.9rem;
-  }
-
-}
+  @media (max-width: 768px) {
+    /* Grid and column layout */
+    .grid-container-events {
+      display: flex;
+      flex-direction: column;
+      padding: 10px;
+      gap: 30px;
+    }
+  
+    .left-column-events,
+    .right-column-events {
+      width: 100%;
+      padding: 0;
+      border: none;
+    }
+  
+    /* Horizontal scroll for event cards */
+    .events-display {
+      display: flex;
+      flex-direction: row;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 1rem;
+      padding: 1rem;
+      -webkit-overflow-scrolling: touch;
+      position: relative;
+    }
+  
+    .events-display::before {
+      content: "Public Events Near You";
+      position: absolute;
+      top: -40px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: var(--accent-color);
+      border-bottom: 2px solid var(--accent-color);
+      padding-bottom: 5px;
+      background-color: var(--background-color);
+    }
+  
+    .event-card-page {
+      flex: 0 0 80%;
+      max-width: 80%;
+      scroll-snap-align: start;
+      min-width: 280px;
+      height: auto;
+      min-height: 350px;
+    }
+  
+    .event-details-page {
+      padding-top: 1.5rem;
+    }
+  
+    /* Filter bar responsiveness */
+    .filter-bar {
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+    }
+  
+    .filter-bar form {
+      flex-direction: column;
+      width: 100%;
+      gap: 10px;
+    }
+  
+    .event-section-header {
+      color: var(--accent-color);
+      border-bottom: 2px solid var(--accent-color);
+      font-size: 30px;
+      text-align: center;
+      margin: 1rem 0 0.5rem 0;
+      padding: 0 1rem;
+      width: 100%;
+    }
+  
+    .create-event-button {
+      width: 100%;
+      font-size: 1rem;
+      padding: 12px;
+      margin-bottom: 15px;
+    }
+  
+    /* Load more button styling */
+    #load-more-container {
+      width: 100%;
+      padding: 1rem;
+      margin-top: -20px;
+      text-align: center;
+    }
+  
+    #load-more-button {
+      font-size: 1rem;
+      padding: 10px 30px;
+      width: 90%;
+    }
+  
+    /* Login button full width */
+    #calendarLoginButton {
+      width: 100%;
+      padding: 14px;
+      font-size: 1.1rem;
+    }
+  
+    /* Calendar toolbar layout */
+    .fc-header-toolbar {
+      display: flex !important;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+  
+    .fc-toolbar-chunk:first-child {
+      order: 1;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+  
+    .fc-toolbar-title {
+      order: 0;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+  
+    .fc-toolbar-chunk:last-child {
+      order: 2;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+  
+    .fc-button {
+      padding: 6px 12px !important;
+      font-size: 0.9rem;
+    }
+  }  
 
 /*////////////////////////////////// COMMUNITY PAGE /////////////////////////////////////////*/
 /* Events Section */
