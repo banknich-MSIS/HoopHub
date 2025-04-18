@@ -191,6 +191,89 @@ function calculateAge($dob)
 
 // Calculate the age
 $age = calculateAge($user["dateOfBirth"] ?? "N/A");
+// Check if the user is favorited by the logged-in user and is a friend
+$isFavorited = false;
+$favoriteIcon = 'Images/Icons/emptyFavoriteStar.svg'; // Default empty star
+$canFavorite = false; // Flag to determine if favoriting is allowed
+
+if ($loggedInUserID && $userID != $loggedInUserID) {
+    // Check if users are friends (accepted friendship)
+    $sql = "SELECT friendshipID FROM Friendship 
+            WHERE ((userID1 = ? AND userID2 = ?) OR (userID1 = ? AND userID2 = ?))
+            AND status = 'accepted'";
+    $stmt = mysqli_prepare($con, $sql);
+    mysqli_stmt_bind_param($stmt, "iiii", $loggedInUserID, $userID, $userID, $loggedInUserID);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    $canFavorite = mysqli_num_rows($result) > 0;
+    mysqli_stmt_close($stmt);
+
+    if ($canFavorite) {
+        // Check if this user is favorited
+        $sql = "SELECT favoriteID FROM Favorite 
+                WHERE userID = ? AND targetID = ? 
+                AND targetType IN ('friend', 'trainer')";
+        $stmt = mysqli_prepare($con, $sql);
+        mysqli_stmt_bind_param($stmt, "ii", $loggedInUserID, $userID);
+        mysqli_stmt_execute($stmt);
+        $result = mysqli_stmt_get_result($stmt);
+        $isFavorited = mysqli_num_rows($result) > 0;
+        mysqli_stmt_close($stmt);
+
+        // Check if the user is checked into any court (online)
+        $sql = "SELECT courtID FROM ActivePlayers WHERE userID = ?";
+        $stmt = mysqli_prepare($con, $sql);
+        mysqli_stmt_bind_param($stmt, "i", $userID);
+        mysqli_stmt_execute($stmt);
+        $result = mysqli_stmt_get_result($stmt);
+        $isOnline = mysqli_num_rows($result) > 0;
+        mysqli_stmt_close($stmt);
+
+        // Set the appropriate icon
+        if ($isFavorited) {
+            $favoriteIcon = $isOnline ? 'Images/Icons/favoriteOnline.svg' : 'Images/Icons/favoriteOffline.svg';
+        }
+    }
+}
+
+// Handle favorite toggle
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["favorite_action"])) {
+    // Verify friendship exists before processing
+    $sql = "SELECT friendshipID FROM Friendship 
+            WHERE ((userID1 = ? AND userID2 = ?) OR (userID1 = ? AND userID2 = ?))
+            AND status = 'accepted'";
+    $stmt = mysqli_prepare($con, $sql);
+    mysqli_stmt_bind_param($stmt, "iiii", $loggedInUserID, $userID, $userID, $loggedInUserID);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    $canFavorite = mysqli_num_rows($result) > 0;
+    mysqli_stmt_close($stmt);
+
+    if ($canFavorite) {
+        $action = $_POST["favorite_action"];
+
+        if ($action == "add") {
+            // Add to favorites
+            $targetType = ($user["userTypeID"] == 1) ? "friend" : "trainer";
+            $sql = "INSERT INTO Favorite (userID, targetID, targetType) VALUES (?, ?, ?)";
+            $stmt = mysqli_prepare($con, $sql);
+            mysqli_stmt_bind_param($stmt, "iis", $loggedInUserID, $userID, $targetType);
+            mysqli_stmt_execute($stmt);
+            mysqli_stmt_close($stmt);
+        } elseif ($action == "remove") {
+            // Remove from favorites
+            $sql = "DELETE FROM Favorite WHERE userID = ? AND targetID = ? AND targetType IN ('friend', 'trainer')";
+            $stmt = mysqli_prepare($con, $sql);
+            mysqli_stmt_bind_param($stmt, "ii", $loggedInUserID, $userID);
+            mysqli_stmt_execute($stmt);
+            mysqli_stmt_close($stmt);
+        }
+    }
+
+    // Refresh the page to update the icon
+    header("Location: viewProfile.php?userID=$userID");
+    exit();
+}
 ?>
 
 <!DOCTYPE html>
@@ -207,6 +290,33 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
 <style>
     .main-content {
         background-color: #551144;
+    }
+
+    .favorite-star {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+    }
+
+    .favorite-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+    }
+
+    .favorite-icon {
+        width: 30px;
+        height: 30px;
+        transition: transform 0.2s;
+    }
+
+    .favorite-btn:hover .favorite-icon {
+        transform: scale(1.2);
+    }
+
+    .profile-header {
+        position: relative;
     }
 </style>
 
@@ -264,6 +374,23 @@ $age = calculateAge($user["dateOfBirth"] ?? "N/A");
                     <h2><?php echo htmlspecialchars($user["userName"] ?? "Unknown User"); ?></h2>
                     <h3><?php echo ($user["userTypeID"] == 1) ? "Player" : "Trainer"; ?></h3>
                 </div>
+
+                <!-- Favorite Star - Only show if logged in, viewing someone else, and friends -->
+                <?php if ($loggedInUserID && $userID != $loggedInUserID && $canFavorite): ?>
+                    <div class="favorite-star">
+                        <form method="POST">
+                            <?php if ($isFavorited): ?>
+                                <button type="submit" name="favorite_action" value="remove" class="favorite-btn">
+                                    <img src="<?php echo $favoriteIcon; ?>" alt="Favorite" class="favorite-icon">
+                                </button>
+                            <?php else: ?>
+                                <button type="submit" name="favorite_action" value="add" class="favorite-btn">
+                                    <img src="Images/Icons/emptyFavoriteStar.svg" alt="Add to favorites" class="favorite-icon">
+                                </button>
+                            <?php endif; ?>
+                        </form>
+                    </div>
+                <?php endif; ?>
 
                 <!-- Friend Request Actions -->
                 <div class="profile-actions">

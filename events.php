@@ -189,6 +189,77 @@ unset($court); // Break the reference
             display: grid;
             grid-template-columns: 1fr 1fr;
         }
+
+        /* Left Column Styles */
+        .form-column {
+            width: 100%;
+        }
+
+        .map-column {
+            margin: auto 0;
+        }
+
+        .form-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-control {
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .form-control:focus {
+            border-color: #8A4F7D;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(138, 79, 125, 0.2);
+        }
+
+        label {
+            font-weight: 500;
+            color: #333;
+            font-size: 14px;
+        }
+
+        select.form-control {
+            appearance: none;
+            background-color: var(--background-color);
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 16px;
+            border: 1px solid var(--accent-color);
+            padding-right: 30px;
+        }
+
+
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Remove the switch-container styles since we're replacing it with dropdown */
     </style>
 
 </head>
@@ -251,27 +322,27 @@ unset($court); // Break the reference
                     <form id="event-form" class="create-event-left" action="addEvent.php" method="POST">
                         <div class="form-stack">
                             <!-- Event Name -->
-                            <div class="form-item">
+                            <div class="form-group">
                                 <label for="event-name">Event Name*</label>
-                                <input type="text" id="event-name" name="event-name" required>
+                                <input type="text" id="event-name" name="event-name" class="form-control" required>
                             </div>
 
-                            <!-- Date -->
-                            <div class="form-item">
-                                <label for="event-date">Date*</label>
-                                <input type="date" id="event-date" name="event-date" required>
-                            </div>
-
-                            <!-- Time -->
-                            <div class="form-item">
-                                <label for="event-time">Time*</label>
-                                <input type="time" id="event-time" name="event-time" required>
+                            <!-- Date and Time Row -->
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="event-date">Date*</label>
+                                    <input type="date" id="event-date" name="event-date" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="event-time">Time*</label>
+                                    <input type="time" id="event-time" name="event-time" class="form-control" required>
+                                </div>
                             </div>
 
                             <!-- Event Type -->
-                            <div class="form-item">
+                            <div class="form-group">
                                 <label for="event-type">Event Type*</label>
-                                <select id="event-type" name="event-type" required>
+                                <select id="event-type" name="event-type" class="form-control" required>
                                     <option value="Game">Game</option>
                                     <option value="Practice">Practice</option>
                                     <option value="Tournament">Tournament</option>
@@ -279,25 +350,24 @@ unset($court); // Break the reference
                             </div>
 
                             <!-- Max Participants -->
-                            <div class="form-item">
+                            <div class="form-group">
                                 <label for="max-participants">Max Participants</label>
-                                <input type="number" id="max-participants" name="max-participants" min="1">
+                                <input type="number" id="max-participants" name="max-participants" class="form-control" min="1">
                             </div>
 
-                            <!-- Public Event Toggle -->
-                            <div class="form-item">
-                                <div class="switch-container">
-                                    <label for="is-public">Public Event</label>
-                                    <label class="switch">
-                                        <input type="checkbox" id="is-public" name="is-public" checked>
-                                        <span class="slider round"></span>
-                                    </label>
-                                </div>
+                            <!-- Event Visibility -->
+                            <div class="form-group">
+                                <label for="event-visibility">Event Visibility*</label>
+                                <select id="event-visibility" name="event-visibility" class="form-control" required>
+                                    <option value="1">Public (Visible to everyone)</option>
+                                    <option value="0">Private (Only invited users)</option>
+                                </select>
                             </div>
 
-                            <div class="form-item">
+                            <!-- Event Description -->
+                            <div class="form-group">
                                 <label for="event-description">Event Description</label>
-                                <textarea id="event-description" name="event-description" rows="4"
+                                <textarea id="event-description" name="event-description" class="form-control" rows="4"
                                     placeholder="Enter details about your event (format, rules, special instructions, etc.)"></textarea>
                             </div>
                         </div>
@@ -377,8 +447,7 @@ unset($court); // Break the reference
                     <label for="password" class="popup-label">Password:</label>
                     <input type="password" id="password" name="password" required class="popup-input">
 
-                    <label for="phoneNumber" class="popup-label">Phone Number:</label>
-                    <input type="text" id="phoneNumber" name="phoneNumber" class="popup-input">
+
 
                     <label for="dateOfBirth" class="popup-label">Date of Birth:</label>
                     <input type="date" id="dateOfBirth" name="dateOfBirth" class="popup-input">
@@ -408,13 +477,13 @@ unset($court); // Break the reference
                     <option value="Practice" <?= ($_GET['event-type'] ?? '') === 'Practice' ? 'selected' : '' ?>>Practice</option>
                     <option value="Tournament" <?= ($_GET['event-type'] ?? '') === 'Tournament' ? 'selected' : '' ?>>Tournament</option>
                 </select>
-                <input type="text" id="event-search" placeholder="Search events..." />
+                <!-- <input type="text" id="event-search" placeholder="Search events..." /> -->
                 <input type="text" id="court-search" placeholder="Enter Zip Code..." />
-                <select id="radius">
+                <!-- <select id="radius">
                     <option value="5">5 miles</option>
                     <option value="10">10 miles</option>
                     <option value="25">25 miles</option>
-                </select>
+                </select> -->
                 <button type="submit">Apply Filter</button>
             </form>
         </section>
@@ -634,6 +703,7 @@ unset($court); // Break the reference
 
             loadUpcomingEvents();
 
+            let calendar; // Declare calendar variable globally
             let openPopups = [];
 
             // ========== POPUP MANAGEMENT FUNCTIONS ==========
@@ -995,61 +1065,35 @@ unset($court); // Break the reference
                 }
             }
 
-            function addCourtMarkers(map, courts, clickHandler = null) {
-                const bounds = L.latLngBounds([]);
-                const customIcon = L.icon({
-                    iconUrl: "Images/Icons/basketballPingIcon.svg",
-                    iconSize: [32, 32],
-                    iconAnchor: [16, 32]
-                });
-
-                let hasValidMarkers = false;
-
-                courts.forEach(court => {
-                    if (court.latitude && court.longitude) {
-                        const lat = parseFloat(court.latitude);
-                        const lng = parseFloat(court.longitude);
-
-                        if (!isNaN(lat) && !isNaN(lng)) {
-                            const marker = L.marker([lat, lng], {
-                                    icon: customIcon
-                                })
-                                .addTo(map)
-                                .bindPopup(`<b>${court.name}</b><br>${court.full_address}`, {
-                                    className: "custom-popup"
-                                });
-
-                            if (clickHandler) {
-                                marker.on('click', () => clickHandler(court));
-                            }
-
-                            bounds.extend([lat, lng]);
-                            hasValidMarkers = true;
-                        }
-                    }
-                });
-
-                // More compatible bounds check
-                if (hasValidMarkers && typeof bounds.getSouthWest === 'function') {
-                    map.fitBounds(bounds, {
-                        padding: [50, 50]
-                    });
-                }
-
-                return map;
-            }
-
             // Initialize event creation map
             function initEventCreationMap() {
-                // Initialize the map with draggable set to true
-                const map = initMap('map-event-popup', [39.1658, -86.5264], 13, true);
-                if (!map) return null;
-
-                // Set explicit size for creation map
                 const container = document.getElementById('map-event-popup');
-                container.style.height = '400px';
 
-                // Add court markers to the map
+                // Clear any existing map instance
+                if (container._map) {
+                    container._map.remove();
+                }
+
+                // Initialize the map with draggable enabled
+                const map = L.map(container, {
+                    center: [39.1658, -86.5264],
+                    zoom: 13,
+                    dragging: true, // Ensure dragging is enabled
+                    scrollWheelZoom: true,
+                    touchZoom: true
+                });
+
+                // Add tile layer
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; OpenStreetMap contributors',
+                    noWrap: true,
+                    detectRetina: true
+                }).addTo(map);
+
+                // Store reference to map
+                container._map = map;
+
+                // Add court markers
                 addCourtMarkers(map, <?php echo json_encode($courts); ?>, (court) => {
                     selectedCourt = {
                         id: court.courtID,
@@ -1060,8 +1104,13 @@ unset($court); // Break the reference
                     updateSelectedCourtDisplay();
                 });
 
-                // Set up map search input functionality
+                // Setup map search
                 setupMapSearch(map, 'searchInput');
+
+                // Force resize after a small delay
+                setTimeout(() => {
+                    map.invalidateSize(true);
+                }, 100);
 
                 return map;
             }
@@ -1080,6 +1129,46 @@ unset($court); // Break the reference
                         }
                     });
                 });
+            }
+
+            function addCourtMarkers(map, courts, clickHandler = null) {
+                const bounds = L.latLngBounds([]);
+                let hasValidMarkers = false;
+
+                courts.forEach(court => {
+                    const lat = parseFloat(court.latitude);
+                    const lon = parseFloat(court.longitude);
+
+                    // Validate coordinates
+                    if (lat === null || lon === null || isNaN(lat) || isNaN(lon)) {
+                        console.error(`Invalid coordinates for court: ${court.name}`);
+                        return;
+                    }
+
+                    var marker = L.marker([lat, lon], {
+                            icon: customIcon
+                        })
+                        .addTo(map)
+                        .bindPopup(
+                            `<b>${court.name}</b><br>${court.full_address}<br>
+                <a href="courtDetails.php?courtID=${court.courtID}">View Details</a>`, {
+                                className: "custom-popup"
+                            }
+                        );
+
+                    if (clickHandler) {
+                        marker.on('click', () => clickHandler(court));
+                    }
+
+                    bounds.extend([lat, lon]);
+                    hasValidMarkers = true;
+                });
+
+                if (hasValidMarkers && typeof bounds.getSouthWest === 'function') {
+                    map.fitBounds(bounds, {
+                        padding: [50, 50]
+                    });
+                }
             }
 
             // Global cleanup handler
@@ -1120,31 +1209,12 @@ unset($court); // Break the reference
 
                     // Initialize map after popup is fully rendered
                     setTimeout(() => {
-                        // Make sure the popup is visible and the container has a height
                         const mapContainer = document.getElementById('map-event-popup');
-                        mapContainer.style.height = '400px'; // Ensure height is set
-
-                        const map = initEventCreationMap(); // Ensure this function initializes correctly
-
-                        if (map) {
-                            addCourtMarkers(map, <?php echo json_encode($courts); ?>, (court) => {
-                                selectedCourt = {
-                                    id: court.courtID,
-                                    name: court.name,
-                                    address: court.full_address
-                                };
-                                document.getElementById('court-id').value = court.courtID;
-                                updateSelectedCourtDisplay();
-                            });
-
-                            // Setup map search
-                            setupMapSearch(map, 'searchInput');
-
-                            // Force resize to make sure map is initialized correctly
-                            setTimeout(() => {
-                                map.invalidateSize(true);
-                                map.setView([39.1658, -86.5264], 13); // Reset map view (optional)
-                            }, 150);
+                        if (!mapContainer._map) {
+                            initEventCreationMap();
+                        } else {
+                            // If map already exists, just invalidate size
+                            mapContainer._map.invalidateSize(true);
                         }
                     }, 100);
                 });
@@ -1153,9 +1223,9 @@ unset($court); // Break the reference
             // Cleanup when popup closes
             document.querySelector('#event-popup .close').addEventListener('click', function() {
                 const mapContainer = document.getElementById('map-event-popup');
+                // Don't remove the map, just invalidate size when reopened
                 if (mapContainer._map) {
-                    mapContainer._map.remove();
-                    mapContainer._map = null;
+                    mapContainer._map.invalidateSize(true);
                 }
                 closePopup(document.getElementById("event-popup"));
             });
@@ -1403,17 +1473,6 @@ unset($court); // Break the reference
                     .catch(error => console.error('Error checking registration:', error));
             }
 
-            function formatEventDate(dateStr) {
-                const date = new Date(dateStr);
-                return date.toLocaleDateString('en-US', {
-                    weekday: 'short',
-                    month: 'short',
-                    day: 'numeric',
-                    year: 'numeric'
-                });
-            }
-
-
             function formatEventDateTime(dateStr, timeStr) {
                 const date = new Date(`${dateStr}T${timeStr}`);
                 return date.toLocaleString('en-US', {
@@ -1424,33 +1483,6 @@ unset($court); // Break the reference
                     hour: '2-digit',
                     minute: '2-digit'
                 });
-            }
-
-            function showEventTooltip(info) {
-                const tooltip = document.createElement('div');
-                tooltip.className = 'event-tooltip';
-                tooltip.innerHTML = `
-        <strong>${info.event.title}</strong>
-        <p>${info.event.extendedProps.description}</p>
-        <p>${formatEventDateTime(info.event.startStr, info.event.extendedProps.eventTime)}</p>
-    `;
-
-                document.body.appendChild(tooltip);
-                positionTooltip(tooltip, info.el);
-                info.el.addEventListener('mouseleave', () => tooltip.remove());
-            }
-
-            // Style events based on type
-            function styleEvent(info) {
-                const typeColors = {
-                    'Game': '#8A4F7D',
-                    'Practice': '#5B9279',
-                    'Tournament': '#D45D27'
-                };
-
-                info.el.style.backgroundColor = typeColors[info.event.extendedProps.eventType] || '#551144';
-                info.el.style.borderColor = typeColors[info.event.extendedProps.eventType] || '#551144';
-                info.el.style.color = '#ffffff';
             }
 
             function fetchEventAttendees(eventID) {
@@ -1508,66 +1540,66 @@ unset($court); // Break the reference
                     });
             }
 
-            async function fetchEventDetails(eventID) {
-                const popup = document.getElementById('eventDetailsPopup');
-                if (!popup) return;
+            function fetchEventDetails(eventID) {
+                fetch(`getEventDetails.php?eventID=${eventID}`)
+                    .then(response => {
+                        if (!response.ok) throw new Error('Network response was not ok');
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (!data?.success) {
+                            throw new Error(data?.message || "Invalid event data");
+                        }
 
-                try {
-                    // Show loading state
-                    popup.querySelector('.popup-content').innerHTML = '<div class="loading-state">Loading event details...</div>';
+                        // Open popup with the event data
+                        openEventDetailsPopup(data.event);
 
-                    const response = await fetch(`getEventDetails.php?eventID=${eventID}`);
-                    if (!response.ok) throw new Error('Network response was not ok');
-
-                    const data = await response.json();
-                    if (!data?.success) throw new Error(data?.message || 'Invalid event data');
-
-                    renderEventDetails(data.event);
-                    setupEventMap(data.event);
-                    checkUserRegistration(data.event.eventID);
-                    fetchEventAttendees(data.event.eventID);
-
-                } catch (error) {
-                    console.error('Error loading event details:', error);
-                    popup.querySelector('.popup-content').innerHTML = `
-            <div class="error-state">
-                <p>Failed to load event details</p>
-                <button onclick="fetchEventDetails(${eventID})">Retry</button>
-            </div>
-        `;
-                }
+                        // Setup RSVP button functionality
+                        const rsvpButton = document.getElementById("eventDetailsRsvpButton");
+                        if (rsvpButton) {
+                            const userID = <?php echo $userID ?: 'null'; ?>;
+                            if (!userID) {
+                                rsvpButton.textContent = "Login to RSVP";
+                                rsvpButton.onclick = function() {
+                                    openPopupAuth(document.getElementById("loginPopup"), function() {
+                                        rsvpForEvent(eventID);
+                                    });
+                                };
+                            } else {
+                                checkUserRegistration(eventID, userID);
+                            }
+                        }
+                    })
+                    .catch(error => {
+                        console.error("Error loading event details:", error);
+                        if (!document.getElementById("eventDetailsPopup").style.display === "block") {
+                            alert("Error loading event details: " + error.message);
+                        }
+                    });
             }
 
-            function renderEventDetails(event) {
-                document.getElementById('eventDetailsTitle').textContent = `${event.eventName} - ${event.courtName}`;
-                document.getElementById('eventDetailsDateTime').textContent = formatEventDateTime(event.eventDate, event.eventTime);
-                document.getElementById('eventDetailsAddress').textContent = event.fullAddress;
-                document.getElementById('eventDetailsType').textContent = event.eventType;
-                document.getElementById('eventDetailsStatus').textContent = event.status;
-                document.getElementById('eventDetailsDeadline').textContent = event.registrationDeadline ?
-                    new Date(event.registrationDeadline).toLocaleString() :
-                    'N/A';
-                document.getElementById('eventDetailsDescription').textContent = event.eventDescription || 'No description provided';
-            }
-
-            // Full RSVP handler with all states and UI updates
             async function rsvpForEvent(eventID) {
-                const rsvpButton = document.getElementById('eventDetailsRsvpButton');
+                const rsvpButton = document.getElementById("eventDetailsRsvpButton");
                 if (!rsvpButton) return;
 
+                const userID = <?php echo $userID ?: 'null'; ?>;
+                if (!userID) {
+                    openPopupAuth(document.getElementById("loginPopup"), () => rsvpForEvent(eventID));
+                    return;
+                }
+
                 try {
-                    // Set loading state
+                    // Visual feedback
                     rsvpButton.disabled = true;
                     const originalText = rsvpButton.textContent;
-                    rsvpButton.innerHTML = '<span class="loading-spinner"></span> Processing...';
+                    rsvpButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
 
-                    const isCanceling = originalText.includes('Cancel');
-                    const endpoint = isCanceling ? 'cancelRegistration.php' : 'registerForEvent.php';
-                    const userID = <?php echo $userID ?? 'null'; ?>;
+                    const isCanceling = originalText.includes("Cancel");
+                    const endpoint = isCanceling ? "cancelRegistration.php" : "registerForEvent.php";
 
-                    // 1. Update registration status
+                    // 1. Update registration
                     const response = await fetch(endpoint, {
-                        method: 'POST',
+                        method: "POST",
                         headers: {
                             'Content-Type': 'application/json'
                         },
@@ -1577,105 +1609,271 @@ unset($court); // Break the reference
                         })
                     });
 
-                    if (!response.ok) throw new Error(await response.text() || 'Request failed');
+                    if (!response.ok) {
+                        const errorText = await response.text();
+                        throw new Error(`Server error: ${response.status} - ${errorText}`);
+                    }
 
                     const result = await response.json();
-                    if (!result.success) throw new Error(result.message || 'Operation failed');
+                    if (!result?.success) {
+                        throw new Error(result?.message || 'Operation failed');
+                    }
 
-                    // 2. Update all UI components
-                    await Promise.all([
-                        updateCalendarEvent(eventID, !isCanceling),
-                        updateEventDetailsUI(eventID, !isCanceling),
-                        updateUpcomingEventsList()
-                    ]);
+                    // 2. Remove the event card from the right column
+                    const eventCard = document.querySelector(`.event-card-page[data-event-id="${eventID}"]`);
+                    if (eventCard) {
+                        eventCard.remove();
+                    }
 
-                    // 3. Update RSVP button state
-                    rsvpButton.textContent = isCanceling ? 'RSVP for this Event' : 'Cancel Registration';
-                    rsvpButton.classList.toggle('cancel-rsvp', !isCanceling);
+                    // 3. Update UI in the popup
+                    rsvpButton.textContent = isCanceling ? "RSVP for this Event" : "Cancel Registration";
+                    rsvpButton.classList.toggle("cancel-rsvp", !isCanceling);
+
+                    // 4. Update attendees list
+                    await fetchEventAttendees(eventID);
+
+                    // 5. Refresh all components
+                    await refreshAllComponents();
 
                 } catch (error) {
-                    console.error('RSVP Error:', error);
-                    showAlert(`Error: ${error.message}`, 'error');
+                    console.error("RSVP Error:", error);
+                    alert(`Failed to update RSVP: ${error.message}`);
+
+                    // Reset button to previous state
+                    rsvpButton.textContent = originalText;
+                    rsvpButton.classList.toggle("cancel-rsvp", isCanceling);
                 } finally {
                     rsvpButton.disabled = false;
                 }
             }
 
-            // Update specific calendar event
-            async function updateCalendarEvent(eventID, isRegistered) {
-                if (!window.calendar) return;
+            async function refreshAllComponents() {
+                try {
+                    // Refresh upcoming events
+                    await loadUpcomingEvents();
 
-                const event = window.calendar.getEventById(eventID);
-                if (event) {
-                    event.setProp('backgroundColor', isRegistered ? '#8A4F7D' : '#5B9279');
-                    event.setExtendedProp('isRegistered', isRegistered);
-                } else {
-                    window.calendar.refetchEvents();
+                    // Refresh calendar
+                    if (calendar) {
+                        // Fetch updated events data
+                        const response = await fetch('getCalendarEvents.php');
+                        const data = await response.json();
+
+                        // Remove all existing events
+                        calendar.getEvents().forEach(event => event.remove());
+
+                        // Add new events
+                        if (data.success && data.events) {
+                            data.events.forEach(event => {
+                                calendar.addEvent({
+                                    id: event.eventID,
+                                    title: event.eventName,
+                                    start: event.eventDate + "T" + event.eventTime,
+                                    extendedProps: {
+                                        description: event.courtName + " - " + event.fullAddress,
+                                        eventType: event.eventType,
+                                        isPublic: event.isPublic,
+                                    },
+                                    className: "fc-event-" + event.eventType.toLowerCase(),
+                                    backgroundColor: getEventColor(event.eventType),
+                                    borderColor: getEventColor(event.eventType),
+                                    textColor: '#ffffff'
+                                });
+                            });
+                        }
+                    }
+
+                    // Refresh right column events
+                    await refreshRightColumnEvents();
+
+                } catch (error) {
+                    console.error("Error refreshing components:", error);
+                }
+            }
+
+            // Helper function for event colors
+            function getEventColor(eventType) {
+                const typeColors = {
+                    'Game': '#8A4F7D',
+                    'Practice': '#5B9279',
+                    'Tournament': '#D45D27'
+                };
+                return typeColors[eventType] || '#551144';
+            }
+
+            // Function to refresh right column events
+            async function refreshRightColumnEvents() {
+                try {
+                    const userID = <?php echo $userID ?: 'null'; ?>;
+                    const eventType = new URLSearchParams(window.location.search).get("event-type") || '';
+                    const response = await fetch(`getPublicEvents.php?event-type=${eventType}&userID=${userID}`);
+                    const data = await response.json();
+
+                    if (data.success && data.events) {
+                        const eventsContainer = document.getElementById('events-container');
+                        // Clear existing events (except the header)
+                        const header = eventsContainer.querySelector('h1');
+                        eventsContainer.innerHTML = '';
+                        if (header) eventsContainer.appendChild(header);
+
+                        // Add new events
+                        data.events.forEach(event => {
+                            const eventCard = document.createElement('div');
+                            eventCard.className = 'event-card-page';
+                            eventCard.dataset.lat = event.latitude;
+                            eventCard.dataset.lng = event.longitude;
+                            eventCard.dataset.eventId = event.eventID;
+
+                            eventCard.innerHTML = `
+                    <div class="event-header">
+                        <h2>${escapeHtml(event.eventName)}</h2>
+                        <p class="event-type">${escapeHtml(event.eventType)}</p>
+                    </div>
+                    <div class="event-details-page">
+                        <p><strong>Date:</strong> ${formatDate(event.eventDate)}</p>
+                        <p><strong>Time:</strong> ${formatTime(event.eventTime)}</p>
+                        <p><strong>Court:</strong> ${escapeHtml(event.courtName)}</p>
+                        <p><strong>Description:</strong> ${escapeHtml(event.eventDescription)}</p>
+                        <button class="details-button" data-event-id="${event.eventID}">
+                            See Details
+                        </button>
+                    </div>
+                `;
+
+                            eventsContainer.appendChild(eventCard);
+                        });
+                    }
+                } catch (error) {
+                    console.error("Error refreshing right column:", error);
                 }
             }
 
 
-            // Full upcoming events loader with error handling
+            // Helper functions for formatting and escaping
+            function escapeHtml(unsafe) {
+                return unsafe ? unsafe.toString()
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;") : '';
+            }
+
+            function formatDate(dateStr) {
+                const date = new Date(dateStr);
+                return date.toLocaleDateString('en-US', {
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric'
+                });
+            }
+
+            function formatTime(timeStr) {
+                const time = new Date(`2000-01-01T${timeStr}`);
+                return time.toLocaleTimeString('en-US', {
+                    hour: 'numeric',
+                    minute: '2-digit'
+                });
+            }
+
+
+
+
             async function loadUpcomingEvents() {
-                const container = document.getElementById('upcomingEventsContainer');
+                const userID = Number(<?php echo isset($userID) ? json_encode($userID) : 'null'; ?>);
+                if (!userID || isNaN(userID)) return;
+
+                const container = document.querySelector('.upcoming-events-list');
                 if (!container) return;
 
                 try {
+                    // Show loading state
                     container.innerHTML = '<div class="loading-events">Loading your events...</div>';
 
-                    const userID = <?php echo $userID ?? 'null'; ?>;
                     const response = await fetch(`getUpcomingEvents.php?userID=${userID}`);
-                    if (!response.ok) throw new Error('Network response was not ok');
+
+                    // Handle HTTP errors
+                    if (!response.ok) {
+                        const error = await response.text().catch(() => null);
+                        throw new Error(error || 'Network response was not ok');
+                    }
 
                     const data = await response.json();
-                    if (!data?.success) throw new Error(data?.message || 'Invalid data format');
 
-                    renderUpcomingEvents(data.events);
+                    // Handle application errors
+                    if (!data?.success) {
+                        throw new Error(data?.message || 'Failed to load events');
+                    }
 
+                    // Clear existing events
+                    container.innerHTML = '';
+
+                    // Populate events or show empty state
+                    if (data.events?.length > 0) {
+                        data.events.forEach(event => {
+                            const eventDate = new Date(`${event.eventDate}T${event.eventTime}`);
+
+                            // Ensure currentRegistrations and maxParticipants are numbers and default to 0 if undefined
+                            const currentRegistrations = event.registeredCount || 0; // use registeredCount here
+                            const maxParticipants = event.maxParticipants || 0;
+
+                            const registrationText = `${currentRegistrations} / ${maxParticipants} registered`;
+
+                            const eventCard = document.createElement('div');
+                            eventCard.className = 'upcoming-event-card';
+                            eventCard.dataset.eventId = event.eventID;
+
+                            // Format the event date and time for a better display
+                            const formattedDate = eventDate.toLocaleString('en-US', {
+                                weekday: 'long', // e.g., "Monday"
+                                year: 'numeric',
+                                month: 'short', // e.g., "Apr"
+                                day: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit',
+                                hour12: true
+                            });
+
+                            eventCard.innerHTML = `
+                    <div class="event-header">
+                        <h3>${event.eventName}</h3>
+                        <span class="event-type-badge ${event.eventType.toLowerCase()}">
+                            ${event.eventType}
+                        </span>
+                    </div>
+                    <div class="event-details">
+                        <p><i class="far fa-calendar-alt"></i> ${formattedDate}</p>
+                        <p><i class="fas fa-map-marker-alt"></i> ${event.courtName}</p>
+                        <p><i class="fas fa-location-arrow"></i> ${event.fullAddress}</p>
+                        <p><i class="fas fa-users"></i> ${registrationText}</p>
+                    </div>
+                `;
+
+                            eventCard.addEventListener('click', () => fetchEventDetails(event.eventID));
+                            container.appendChild(eventCard);
+                        });
+                    } else {
+                        container.innerHTML = `
+                <div class="no-events">
+                    <i class="far fa-calendar-times"></i>
+                    <p>No upcoming events scheduled</p>
+                </div>
+            `;
+                    }
                 } catch (error) {
-                    console.error('Failed to load upcoming events:', error);
+                    console.error('Full error details:', error);
                     container.innerHTML = `
             <div class="error-state">
+                <i class="fas fa-exclamation-triangle"></i>
                 <p>Failed to load events</p>
-                <button onclick="loadUpcomingEvents()">Try Again</button>
                 <p class="error-detail">${error.message}</p>
+                <button class="retry-btn" onclick="loadUpcomingEvents()">
+                    <i class="fas fa-sync-alt"></i> Try Again
+                </button>
             </div>
         `;
                 }
             }
 
-            // Render upcoming events list
-            function renderUpcomingEvents(events) {
-                const container = document.getElementById('upcomingEventsContainer');
-                if (!container) return;
-
-                if (!events || events.length === 0) {
-                    container.innerHTML = `
-            <div class="no-events">
-                <i class="far fa-calendar-times"></i>
-                <p>No upcoming events scheduled</p>
-            </div>
-        `;
-                    return;
-                }
-
-                container.innerHTML = events.map(event => `
-        <div class="upcoming-event-card" data-event-id="${event.eventID}" onclick="fetchEventDetails(${event.eventID})">
-            <div class="event-header">
-                <h3>${event.eventName}</h3>
-                <span class="event-type-badge ${event.eventType.toLowerCase()}">
-                    ${event.eventType}
-                </span>
-            </div>
-            <div class="event-details">
-                <p><i class="far fa-calendar-alt"></i> ${formatEventDate(event.eventDate)}</p>
-                <p><i class="fas fa-map-marker-alt"></i> ${event.courtName}</p>
-                <p><i class="fas fa-users"></i> ${event.registeredCount}/${event.maxParticipants || '∞'} registered</p>
-            </div>
-        </div>
-    `).join('');
-
-            }
 
 
 
@@ -1736,31 +1934,25 @@ unset($court); // Break the reference
                 };
             });
 
-            function initializeCalendar() {
-                const calendarEl = document.getElementById('calendar-events');
-                if (!calendarEl) return;
-
-                window.calendar = new FullCalendar.Calendar(calendarEl, {
-                    initialView: 'dayGridMonth',
+            const calendarEl = document.getElementById("calendar-events");
+            if (calendarEl) {
+                calendar = new FullCalendar.Calendar(calendarEl, {
+                    initialView: "dayGridMonth",
                     headerToolbar: {
-                        left: 'prev,next today',
-                        center: 'title',
-                        right: 'dayGridMonth,timeGridWeek'
+                        left: "prev,next today",
+                        center: "title",
+                        right: "dayGridMonth,timeGridWeek",
                     },
-                    events: function(fetchInfo, successCallback, failureCallback) {
-                        fetchEvents(fetchInfo.start, fetchInfo.end)
-                            .then(events => successCallback(events))
-                            .catch(error => {
-                                console.error('Error fetching events:', error);
-                                failureCallback(error);
-                            });
-                    },
+                    events: formattedEvents,
                     eventDisplay: 'block',
+
+                    // Simplified event display configuration
                     eventContent: function(arg) {
                         return {
                             html: `<div class="fc-event-title">${arg.event.title}</div>`
                         };
                     },
+
                     views: {
                         timeGridWeek: {
                             allDaySlot: false,
@@ -1771,11 +1963,27 @@ unset($court); // Break the reference
                             }
                         }
                     },
-                    eventClick: handleEventClick,
-                    eventMouseEnter: showEventTooltip,
-                    eventDidMount: styleEvent
-                });
 
+                    eventClick: (info) => {
+                        const eventID = info.event.id;
+                        fetchEventDetails(eventID);
+                        info.jsEvent.preventDefault();
+                    },
+
+                    eventMouseEnter: (info) => {
+                        const tooltip = document.createElement("div");
+                        tooltip.className = "event-tooltip";
+                        tooltip.innerHTML = `<strong>${info.event.title}</strong><br>${info.event.extendedProps.description}`;
+                        document.body.appendChild(tooltip);
+
+                        const rect = info.el.getBoundingClientRect();
+                        tooltip.style.position = "absolute";
+                        tooltip.style.top = `${rect.top + window.scrollY - tooltip.offsetHeight - 10}px`;
+                        tooltip.style.left = `${rect.left + window.scrollX}px`;
+
+                        info.el.addEventListener("mouseleave", () => tooltip.remove());
+                    },
+                });
                 calendar.render();
             }
 
@@ -1838,12 +2046,6 @@ unset($court); // Break the reference
             }
 
             // ========== MAP INITIALIZATION AND MARKERS ==========
-            const map = L.map("map-event-popup").setView([39.1658, -86.5260], 13);
-
-            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-            }).addTo(map);
-
             const customIcon = L.icon({
                 iconUrl: "Images/Icons/basketballPingIcon.svg",
                 iconSize: [32, 32],

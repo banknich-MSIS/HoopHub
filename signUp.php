@@ -19,7 +19,6 @@ $lastName = $_POST['lastName'] ?? '';
 $userName = $_POST['userName'] ?? '';
 $email = $_POST['email'] ?? '';
 $password = $_POST['password'] ?? '';
-$phoneNumber = $_POST['phoneNumber'] ?? '';
 $dateOfBirth = $_POST['dateOfBirth'] ?? '';
 $userBio = $_POST['userBio'] ?? null;
 $userTypeID = 1; // Default to player
@@ -93,17 +92,16 @@ $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
 // Insert user
 $stmt = $con->prepare("INSERT INTO User 
-    (firstName, lastName, userName, email, userPassword, phoneNumber, 
+    (firstName, lastName, userName, email, userPassword, 
      dateOfBirth, userBio, userTypeID, profilePicture, accountCreatedDate) 
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURDATE())");
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, CURDATE())");
 $stmt->bind_param(
-    "ssssssssis",
+    "sssssssis",
     $firstName,
     $lastName,
     $userName,
     $email,
     $hashedPassword,
-    $phoneNumber,
     $dateOfBirth,
     $userBio,
     $userTypeID,

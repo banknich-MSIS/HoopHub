@@ -248,6 +248,248 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
             </ul>
         </nav>
     </header>
+    <style>
+        /* Settings Popup Styles */
+
+        .settingsPopup {
+            display: none;
+            /* Hidden by default */
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: var(--background-color);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid var(--accent-color);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            z-index: 1002;
+            height: auto;
+            text-align: center;
+        }
+
+        .settings-container {
+            width: 80vw;
+            max-width: 1000px;
+            height: 80vh;
+            max-height: 700px;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .settings-header {
+            padding: 20px;
+            margin: 0;
+            border-bottom: 1px solid #aa3509;
+            font-size: 1.5rem;
+        }
+
+        .settings-layout {
+            display: flex;
+            height: calc(100% - 70px);
+        }
+
+        .settings-sidebar {
+            width: 30%;
+            border-right: 1px solid #aa3509;
+            overflow-y: auto;
+        }
+
+        .settings-content {
+            width: 70%;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .settings-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .menu-item:hover {
+            background-color: rgb(247, 225, 151);
+        }
+
+        .menu-item.active {
+            background-color: #f0d57d;
+            border-left: 3px solid var(--accent-color);
+        }
+
+        .menu-item img {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            opacity: 0.7;
+        }
+
+        .menu-item.active img {
+            opacity: 1;
+        }
+
+        .menu-item span {
+            font-size: 0.95rem;
+        }
+
+        .settings-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .settings-section.active {
+            display: block;
+        }
+
+        .form-field {
+            margin-bottom: 20px;
+        }
+
+        .form-field input,
+        .form-field textarea,
+        .form-field select {
+            width: 96%;
+            padding: 10px;
+            border: 1px solid #aa3509;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+
+        .form-field textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-field {
+            flex: 1;
+        }
+
+        .profile-picture-upload {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .current-profile-pic {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .save-button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: background-color 0.2s;
+        }
+
+        .save-button:hover {
+            background-color: #0056b3;
+        }
+
+        .logout-button {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: background-color 0.2s;
+        }
+
+        .logout-button:hover {
+            background-color: #c82333;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Add to your existing CSS */
+        .switch-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            justify-content: space-between;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+            margin-left: 10px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--accent-color);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(26px);
+        }
+
+        .switch-label {
+            margin-left: 10px;
+            font-size: 0.9rem;
+        }
+    </style>
 
     <main class="main-content" id="profile-page">
 
@@ -257,7 +499,8 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                 <h2 class="popup-header">Login Required</h2>
                 <form id="loginForm">
                     <label for="email" class="popup-label">Email:</label>
-                    <input type="email" id="login-email" name="email" required class="popup-input">
+                    <input type="email" id="login-email" name="email" required class="popup-input"
+                        maxlength="45" autocomplete="email">
 
                     <label for="password" class="popup-label">Password:</label>
                     <input type="password" id="login-password" name="password" required class="popup-input">
@@ -299,11 +542,6 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                     <input type="password" id="signup-password" name="password" required class="popup-input"
                         minlength="8" autocomplete="new-password">
 
-                    <!-- Optional Fields -->
-                    <label for="signup-phoneNumber" class="popup-label">Phone Number:</label>
-                    <input type="tel" id="signup-phoneNumber" name="phoneNumber" class="popup-input"
-                        maxlength="20" pattern="[0-9+\- ]+" autocomplete="tel">
-
                     <label for="signup-dateOfBirth" class="popup-label">Date of Birth:</label>
                     <input type="date" id="signup-dateOfBirth" name="dateOfBirth" class="popup-input" autocomplete="bday">
 
@@ -323,96 +561,262 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
         </div>
 
         <!-- Settings Popup -->
-        <div id="settingsPopup" class="popup">
-            <div class="popup-content">
+        <div id="settingsPopup" class="settingsPopup">
+            <div class="popup-content settings-container">
                 <!-- Close Button -->
                 <span class="close">&times;</span>
 
-                <!-- Popup Header -->
-                <h2 class="popup-header">Settings</h2>
+                <!-- Settings Header -->
+                <h2 class="settings-header">Settings</h2>
 
-                <!-- Settings Form -->
-                <form id="settingsForm" method="POST" action="updateProfile.php">
-                    <!-- User Information Section -->
-                    <div class="settings-section">
-                        <h3>Profile Information</h3>
+                <div class="settings-layout">
+                    <!-- Left Sidebar Navigation -->
+                    <div class="settings-sidebar">
+                        <ul class="settings-menu">
+                            <li class="menu-item active" data-section="profile">
+                                <img src="Images/Icons/profileIcon.svg" alt="Profile">
+                                <span>Profile Information</span>
+                            </li>
+                            <!--
+                             <li class="menu-item" data-section="account">
+                                <img src="Images/Icons/settingsWheel.svg" alt="Account">
+                                <span>Account Settings</span>
+                            </li>
+    -->
 
-                        <!-- Username -->
-                        <label for="userName" class="popup-label">Username:</label>
-                        <input type="text" id="userName" name="userName" class="popup-input" value="<?php echo htmlspecialchars($user['userName'] ?? ''); ?>" required>
-
-                        <!-- First Name -->
-                        <label for="firstName" class="popup-label">First Name:</label>
-                        <input type="text" id="firstName" name="firstName" class="popup-input" value="<?php echo htmlspecialchars($user['firstName'] ?? ''); ?>" required>
-
-                        <!-- Last Name -->
-                        <label for="lastName" class="popup-label">Last Name:</label>
-                        <input type="text" id="lastName" name="lastName" class="popup-input" value="<?php echo htmlspecialchars($user['lastName'] ?? ''); ?>" required>
-
-                        <!-- Email -->
-                        <label for="email" class="popup-label">Email:</label>
-                        <input type="email" id="email" name="email" class="popup-input" value="<?php echo htmlspecialchars($user['email'] ?? ''); ?>" required>
-
-                        <!-- Phone Number -->
-                        <label for="phoneNumber" class="popup-label">Phone Number:</label>
-                        <input type="text" id="phoneNumber" name="phoneNumber" class="popup-input" value="<?php echo htmlspecialchars($user['phoneNumber'] ?? ''); ?>">
-
-                        <!-- Bio -->
-                        <label for="userBio" class="popup-label">Bio:</label>
-                        <textarea id="userBio" name="userBio" class="popup-input" rows="4"><?php echo htmlspecialchars($user['userBio'] ?? ''); ?></textarea>
-
-                        <!-- Profile Picture -->
-                        <label for="profilePicture" class="popup-label">Profile Picture:</label>
-                        <div class="profile-picture-upload">
-                            <input type="file" id="profilePictureUpload" name="profilePictureUpload" accept="image/*" style="display: none;">
-                            <button type="button" id="uploadPhotoButton" class="popup-button">Upload Photo</button>
-                            <span id="profilePictureFileName"></span>
-                        </div>
-                        <input type="hidden" id="profilePicture" name="profilePicture" value="<?php echo htmlspecialchars($user['profilePicture'] ?? ''); ?>">
+                            <li class="menu-item" data-section="privacy">
+                                <img src="Images/Icons/lockIcon.png" alt="Privacy">
+                                <span>Privacy & Security</span>
+                            </li>
+                            <li class="menu-item" data-section="notifications">
+                                <img src="Images/Icons/bellIcon.png" alt="Notifications">
+                                <span>Notifications</span>
+                            </li>
+                            <li class="menu-item" data-section="password">
+                                <img src="Images/Icons/keyIcon.png" alt="Password">
+                                <span>Change Password</span>
+                            </li>
+                            <li class="menu-item" data-section="logout">
+                                <img src="Images/Icons/exitIcon.png" alt="Logout">
+                                <span>Logout</span>
+                            </li>
+                        </ul>
                     </div>
 
-                    <!-- Parent ID Section (Only for users under 18) -->
-                    <?php if ($age < 18): ?>
-                        <div class="settings-section">
-                            <h3>Parent/Guardian</h3>
+                    <!-- Right Content Area -->
+                    <div class="settings-content">
+                        <!-- Profile Section (default visible) -->
+                        <div class="settings-section active" id="profile-section">
+                            <h3>Profile Information</h3>
+                            <form id="profileForm" method="POST" action="updateProfile.php">
+                                <!-- Username -->
+                                <div class="form-field">
+                                    <label for="userName">Username</label>
+                                    <input type="text" id="userName" name="userName" value="<?php echo htmlspecialchars($user['userName'] ?? ''); ?>">
+                                </div>
 
-                            <!-- Parent ID Selection -->
-                            <label for="parentID" class="popup-label">Select Parent/Guardian:</label>
-                            <select id="parentID" name="parentID" class="popup-input">
-                                <option value="">-- Select a Parent/Guardian --</option>
-                                <?php
-                                // Fetch users over 21 from the database
-                                $sql = "SELECT userID, userName, firstName, lastName FROM User WHERE TIMESTAMPDIFF(YEAR, dateOfBirth, CURDATE()) > 21";
-                                $result = mysqli_query($con, $sql);
-                                while ($row = mysqli_fetch_assoc($result)) {
-                                    $selected = ($row['userID'] == $user['parentID']) ? "selected" : "";
-                                    echo "<option value='{$row['userID']}' $selected>{$row['firstName']} {$row['lastName']} (@{$row['userName']})</option>";
-                                }
-                                ?>
-                            </select>
-                            <p class="note">An invite will be sent to the selected user to confirm.</p>
+                                <!-- Name Fields -->
+                                <div class="form-row">
+                                    <div class="form-field">
+                                        <label for="firstName">First Name</label>
+                                        <input type="text" id="firstName" name="firstName" value="<?php echo htmlspecialchars($user['firstName'] ?? ''); ?>">
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="lastName">Last Name</label>
+                                        <input type="text" id="lastName" name="lastName" value="<?php echo htmlspecialchars($user['lastName'] ?? ''); ?>">
+                                    </div>
+                                </div>
+                                <!-- Email -->
+                                <div class="form-field">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" name="email"
+                                        value="<?php echo htmlspecialchars($user['email'] ?? $_SESSION['user']['email'] ?? ''); ?>"
+                                        required>
+                                </div>
+
+                                <!-- Bio -->
+                                <div class="form-field">
+                                    <label for="userBio">Bio</label>
+                                    <textarea id="userBio" name="userBio"><?php echo htmlspecialchars($user['userBio'] ?? ''); ?></textarea>
+                                </div>
+
+                                <!-- Profile Picture Section -->
+                                <div class="form-field">
+                                    <label>Profile Picture</label>
+                                    <div class="profile-picture-upload">
+                                        <img src="<?php echo htmlspecialchars($user['profilePicture'] ?? 'Images/Icons/profileIcon.svg'); ?>"
+                                            alt="Profile" class="current-profile-pic" id="currentProfilePic">
+                                        <input type="file" id="profilePictureUpload" name="profilePictureUpload" accept="image/*" style="display: none;">
+                                        <button type="button" id="uploadPhotoButton" class="upload-button">Change Photo</button>
+                                        <span id="profilePhotoError" style="color: red; display: block; margin-top: 5px;"></span>
+                                    </div>
+                                    <input type="hidden" id="profilePicture" name="profilePicture" value="<?php echo htmlspecialchars($user['profilePicture'] ?? ''); ?>">
+                                </div>
+                                <button type="submit" class="save-button">Save Changes</button>
+                            </form>
                         </div>
-                    <?php endif; ?>
 
-                    <!-- Submit Button -->
-                    <button type="submit" class="popup-button" id="submitSettings">Save Changes</button>
-                </form>
+                        <!-- Account Settings Section (hidden by default) 
+                        <div class="settings-section" id="account-section">
+                            <h3>Account Settings</h3>
+                            <div class="account-options">
+                                <div class="option-item">
+                                    <h4>Language Preferences</h4>
+                                    <select class="language-select">
+                                        <option>English</option>
+                                        <option>Spanish</option>
+                                        <option>French</option>
+                                    </select>
+                                </div>
+                                <div class="option-item">
+                                    <h4>Theme</h4>
+                                    <div class="theme-options">
+                                        <button class="theme-option light">Light</button>
+                                        <button class="theme-option dark">Dark</button>
+                                        <button class="theme-option system">System</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
-                <!-- Separator -->
-                <div class="separator">
-                    <span>Account Actions</span>
-                </div>
+                        -->
 
-                <!-- Change Password Button -->
-                <div class="account-actions">
-                    <button id="changePasswordButton" class="popup-button">Change Password</button>
-                </div>
+                        <!-- Privacy Section -->
+                        <div class="settings-section" id="privacy-section">
+                            <h3>Privacy Settings</h3>
+                            <form id="privacyForm">
+                                <div class="form-field">
+                                    <label class="switch-container">
+                                        <span>Profile Visibility</span>
+                                        <label class="switch">
+                                            <input type="checkbox" name="profilePublic" checked>
+                                            <span class="slider round"></span>
+                                        </label>
+                                        <span class="switch-label">Public Profile</span>
+                                    </label>
+                                </div>
 
-                <!-- Logout Button -->
-                <div class="account-actions">
-                    <form method="POST" action="logout.php">
-                        <button type="submit" name="action" value="logout" class="popup-button logout-button">Logout</button>
-                    </form>
+                                <div class="form-field">
+                                    <label class="switch-container">
+                                        <span>Activity Visibility</span>
+                                        <label class="switch">
+                                            <input type="checkbox" name="activityPublic" checked>
+                                            <span class="slider round"></span>
+                                        </label>
+                                        <span class="switch-label">Show My Activity</span>
+                                    </label>
+                                </div>
+
+                                <div class="form-field">
+                                    <label class="switch-container">
+                                        <span>Friend Requests</span>
+                                        <label class="switch">
+                                            <input type="checkbox" name="allowFriendRequests" checked>
+                                            <span class="slider round"></span>
+                                        </label>
+                                        <span class="switch-label">Allow Friend Requests</span>
+                                    </label>
+                                </div>
+
+                                <div class="form-field">
+                                    <label class="switch-container">
+                                        <span>Message Privacy</span>
+                                        <select name="messagePrivacy" class="popup-input" style="width: 35% !important;">
+                                            <option value="all">Everyone can message me</option>
+                                            <option value="friends">Friends only</option>
+                                            <option value="none">No one</option>
+                                        </select>
+                                    </label>
+                                </div>
+
+                                <button type="submit" class="save-button">Save Privacy Settings</button>
+                            </form>
+                        </div>
+
+                        <!-- Notifications Section -->
+                        <div class="settings-section" id="notifications-section">
+                            <h3>Notification Preferences</h3>
+                            <form id="notificationsForm">
+                                <div class="form-field">
+                                    <h4>Email Notifications</h4>
+                                    <label class="switch-container">
+                                        <span>Event Invitations</span>
+                                        <label class="switch">
+                                            <input type="checkbox" name="emailEventInvites" checked>
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </label>
+
+                                    <label class="switch-container">
+                                        <span>Friend Requests</span>
+                                        <label class="switch">
+                                            <input type="checkbox" name="emailFriendRequests" checked>
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </label>
+
+                                    <label class="switch-container">
+                                        <span>Game Updates</span>
+                                        <label class="switch">
+                                            <input type="checkbox" name="emailGameUpdates" checked>
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </label>
+                                </div>
+
+                                <div class="form-field">
+                                    <h4>Push Notifications</h4>
+                                    <label class="switch-container">
+                                        <span>New Messages</span>
+                                        <label class="switch">
+                                            <input type="checkbox" name="pushMessages" checked>
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </label>
+
+                                    <label class="switch-container">
+                                        <span>Upcoming Events</span>
+                                        <label class="switch">
+                                            <input type="checkbox" name="pushEventReminders" checked>
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </label>
+                                </div>
+
+                                <button type="submit" class="save-button">Save Notification Settings</button>
+                            </form>
+                        </div>
+                        <!-- Password Section -->
+                        <div class="settings-section" id="password-section">
+                            <h3>Change Password</h3>
+                            <form id="passwordForm" method="POST">
+                                <div class="form-field">
+                                    <label for="currentPassword">Current Password</label>
+                                    <input type="password" id="currentPassword" name="currentPassword" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="newPassword">New Password</label>
+                                    <input type="password" id="newPassword" name="newPassword" required minlength="8">
+                                </div>
+                                <div class="form-field">
+                                    <label for="confirmPassword">Confirm New Password</label>
+                                    <input type="password" id="confirmPassword" name="confirmPassword" required minlength="8">
+                                </div>
+                                <button type="submit" class="save-button">Change Password</button>
+                            </form>
+                        </div>
+
+                        <!-- Logout Section -->
+                        <div class="settings-section" id="logout-section">
+                            <h3>Logout</h3>
+                            <div class="logout-content">
+                                <p>Are you sure you want to log out?</p>
+                                <form method="POST" action="logout.php">
+                                    <button type="submit" class="logout-button">Logout</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -462,8 +866,8 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                     </div>
                     <!-- Friends Section -->
                     <div class="friends-section">
-                        <button class="see-friends-btn" id="seeFriendsButton">See Friends</button>
-                        <button class="see-friends-btn" id="addFriendsButton">Add Friends</button>
+                        <button class="orange-button" id="seeFriendsButton">See Friends</button>
+                        <button class="orange-button" id="addFriendsButton">Add Friends</button>
                     </div>
                 </div>
 
@@ -562,7 +966,7 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                 </div>
 
                 <!-- Popup Container -->
-                <div id="addStatsPopup" class="popup" style="display: none;">
+                <div id="addStatsPopup" class="addStatsPopup" style="display: none;">
                     <div class="popup-content">
                         <!-- Close Button -->
                         <span class="close">&times;</span>
@@ -692,7 +1096,7 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                 <!-- Add Stats Button -->
                 <div class="stats-section">
                     <button id="addStatsButton" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">Add Stats</button>
-                    <button id="seeGameLog" style="background-color: var(--accent-color); color: white; font-size: 18px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">Game Log</button>
+                    <!-- <button id="seeGameLog">Game Log</button>   REMOVED GAME LOG BUTTON FOR NOW-->
                 </div>
             </div>
     </main>
@@ -840,58 +1244,106 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                 }
             }
 
+            const menuItems = document.querySelectorAll('.settings-menu .menu-item');
+
+            menuItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Remove active class from all items
+                    menuItems.forEach(i => i.classList.remove('active'));
+
+                    // Add active class to clicked item
+                    this.classList.add('active');
+
+                    // Get the section to show
+                    const sectionId = this.getAttribute('data-section') + '-section';
+
+                    // Hide all sections
+                    document.querySelectorAll('.settings-section').forEach(section => {
+                        section.classList.remove('active');
+                    });
+
+                    // Show the selected section
+                    document.getElementById(sectionId).classList.add('active');
+
+                    // Special handling for logout
+                    if (this.getAttribute('data-section') === 'logout') {
+                        // You might want to add confirmation logic here
+                    }
+                });
+            });
+
+            // Profile picture upload
+            const uploadButton = document.getElementById('uploadPhotoButton');
+            const fileInput = document.getElementById('profilePictureUpload');
+            const profilePic = document.querySelector('.current-profile-pic');
+
+            if (uploadButton && fileInput) {
+                uploadButton.addEventListener('click', function() {
+                    fileInput.click();
+                });
+
+                fileInput.addEventListener('change', function() {
+                    if (this.files && this.files[0]) {
+                        const reader = new FileReader();
+
+                        reader.onload = function(e) {
+                            profilePic.src = e.target.result;
+                        }
+
+                        reader.readAsDataURL(this.files[0]);
+                    }
+                });
+            }
+
             // Handle form submissions
             function handleFormSubmission(formId, url, successCallback) {
-                const form = document.getElementById(formId); // Get the form element by ID
-                if (!form) {
-                    console.error(`Form with ID ${formId} not found!`);
-                    return;
-                }
+                const form = document.getElementById(formId);
+                if (!form) return;
 
-                // Attach an event listener to the form's submit event
                 form.addEventListener("submit", function(event) {
-                    event.preventDefault(); // Prevent the default form submission behavior
+                    event.preventDefault();
+                    const formData = new FormData(form);
 
-                    const formData = new FormData(form); // Collect form data
-
-                    // Log form data for debugging
-                    for (let [key, value] of formData.entries()) {
-                        console.log(key, value); // Debugging
-                    }
-
-                    // Send the form data to the server using fetch
                     fetch(url, {
                             method: "POST",
                             body: formData,
                         })
-                        .then((response) => {
-                            console.log("Raw response:", response); // Debugging
-                            if (!response.ok) {
-                                throw new Error("Network response was not ok");
-                            }
-                            return response.text(); // Use .text() for debugging
-                        })
-                        .then((data) => {
-                            console.log("Response data:", data); // Debugging
-                            try {
-                                const jsonData = JSON.parse(data); // Parse the response as JSON
-                                if (jsonData.success) {
-                                    alert(jsonData.message);
-                                    if (successCallback) successCallback();
-                                } else {
-                                    alert(jsonData.message);
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                alert(data.message || "Changes saved successfully!");
+                                if (typeof successCallback === 'function') {
+                                    successCallback(data);
                                 }
-                            } catch (error) {
-                                console.error("Error parsing JSON:", error);
-                                alert("An unexpected error occurred. Please try again.");
+                            } else {
+                                alert(data.message || "Error saving changes");
                             }
                         })
-                        .catch((error) => {
+                        .catch(error => {
                             console.error("Error:", error);
                             alert("An error occurred. Please try again.");
                         });
                 });
             }
+
+            // Add these after your existing handleFormSubmission calls
+            handleFormSubmission("privacyForm", "updatePrivacy.php", function(data) {
+                // Optional callback after privacy settings save
+            });
+
+            handleFormSubmission("notificationsForm", "updateNotifications.php", function(data) {
+                // Optional callback after notification settings save
+            });
+
+            handleFormSubmission("profileForm", "updateProfile.php", function(data) {
+                // Optional: Update any dynamic content on the page if needed
+                if (data.newPicture) {
+                    document.getElementById('currentProfilePic').src = data.newPicture;
+                    // Update profile picture in other parts of the page if needed
+                    const profilePics = document.querySelectorAll('.profile-pic-in-header');
+                    profilePics.forEach(pic => pic.src = data.newPicture);
+                }
+            });
 
             // Handle login form submission
             handleFormSubmission("loginForm", "login.php", function() {
@@ -913,16 +1365,75 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                 location.reload();
             });
 
-            handleFormSubmission("changePasswordForm", "changePassword.php", function() {
-                closePopup(changePassword);
-                toggleOverlay();
-                location.reload();
+            // Handle password form submission
+            document.getElementById('passwordForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Client-side validation
+                const currentPassword = document.getElementById('currentPassword').value;
+                const newPassword = document.getElementById('newPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+
+                if (!currentPassword || !newPassword || !confirmPassword) {
+                    alert('All fields are required');
+                    return;
+                }
+
+                if (newPassword !== confirmPassword) {
+                    alert('New passwords must match');
+                    return;
+                }
+
+                if (newPassword.length < 8) {
+                    alert('Password must be at least 8 characters');
+                    return;
+                }
+
+                // Submit via AJAX
+                const formData = new FormData(this);
+                formData.append('formType', 'password');
+
+                fetch('updateProfile.php', {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            alert(data.message);
+                            document.getElementById('passwordForm').reset();
+                        } else {
+                            alert('Error: ' + data.message);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('An error occurred');
+                    });
             });
 
             // Event delegation for popup close buttons
             document.addEventListener("click", function(event) {
                 if (event.target.classList.contains("close")) {
                     const popup = event.target.closest(".popup");
+                    if (popup) {
+                        closePopup(popup);
+                    }
+                }
+            });
+
+            document.addEventListener("click", function(event) {
+                if (event.target.classList.contains("close")) {
+                    const popup = event.target.closest(".addStatsPopup");
+                    if (popup) {
+                        closePopup(popup);
+                    }
+                }
+            });
+
+            document.addEventListener("click", function(event) {
+                if (event.target.classList.contains("close")) {
+                    const popup = event.target.closest(".settingsPopup");
                     if (popup) {
                         closePopup(popup);
                     }
@@ -951,14 +1462,65 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
                 });
             }
 
-            document.getElementById("uploadPhotoButton")?.addEventListener("click", function() {
-                document.getElementById("profilePictureUpload").click();
+
+
+            document.getElementById('profilePictureUpload').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                const errorElement = document.getElementById('profilePhotoError');
+                errorElement.textContent = '';
+
+                // Basic validation
+                if (!file) return;
+
+                if (!file.type.match('image.*')) {
+                    errorElement.textContent = 'Please select an image file';
+                    return;
+                }
+
+                if (file.size > 2 * 1024 * 1024) { // 2MB limit
+                    errorElement.textContent = 'File size must be less than 2MB';
+                    return;
+                }
+
+                // Preview the image
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('currentProfilePic').src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+
+                // Upload the image immediately
+                uploadProfilePicture(file);
             });
 
-            document.getElementById("profilePictureUpload")?.addEventListener("change", function() {
-                const fileName = this.files[0]?.name || "No file selected";
-                document.getElementById("profilePictureFileName").textContent = fileName;
-            });
+            function uploadProfilePicture(file) {
+                const formData = new FormData();
+                formData.append('profilePhoto', file);
+                formData.append('userID', <?php echo $loggedInUserID ?? 0; ?>);
+
+                fetch('updateProfilePicture.php', {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        const errorElement = document.getElementById('profilePhotoError');
+                        if (data.success) {
+                            // Update the hidden field and display success
+                            document.getElementById('profilePicture').value = data.filePath;
+                            document.getElementById('currentProfilePic').src = data.filePath;
+                            errorElement.textContent = '';
+                            alert('Profile picture updated successfully!');
+                        } else {
+                            errorElement.textContent = data.message || 'Error uploading photo';
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        document.getElementById('profilePhotoError').textContent = 'An error occurred during upload';
+                    });
+            }
+
 
             document.getElementById("changePasswordButton")?.addEventListener("click", function() {
                 openPopup(changePassword);

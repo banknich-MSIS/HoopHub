@@ -15,7 +15,7 @@ $searchQuery = isset($_POST["searchQuery"]) ? trim($_POST["searchQuery"]) : "";
 $userType = isset($_POST["role"]) ? trim($_POST["role"]) : "player";
 $userTypeID = ($userType == "trainer") ? 2 : 1;
 $page = isset($_POST["page"]) ? intval($_POST["page"]) : 1;
-$limit = 20; // Number of users per page
+$limit = 50; // Number of users per page
 $offset = ($page - 1) * $limit;
 
 // Initialize conditions for SQL query
@@ -23,13 +23,12 @@ $whereClauses = ["U.userTypeID = ?"];
 $params = [$userTypeID];
 $paramTypes = "i";
 
-// Join Trainer table to get specialty information
-$joinTrainer = "LEFT JOIN Trainer T ON U.userID = T.userID";
-
 // Specialty Filter: If user selects multiple specialties, use IN (...)
 if ($userTypeID == 2 && !empty($_POST['specialty'])) {
     $specialtyPlaceholders = implode(',', array_fill(0, count($_POST['specialty']), '?'));
-    $whereClauses[] = "T.specialty IN ($specialtyPlaceholders)";
+    $whereClauses[] = "U.userID IN (
+        SELECT DISTINCT userID FROM Trainer WHERE specialty IN ($specialtyPlaceholders)
+    )";
 
     // Bind each selected specialty dynamically
     $paramTypes .= str_repeat("s", count($_POST['specialty']));
@@ -37,7 +36,6 @@ if ($userTypeID == 2 && !empty($_POST['specialty'])) {
 }
 
 // Name search: Match any name containing the search query (loose search)
-// Only add name search condition if searchQuery is not empty
 if (!empty($searchQuery)) {
     $whereClauses[] = "U.userName LIKE ?";
     $paramTypes .= "s";
@@ -45,10 +43,18 @@ if (!empty($searchQuery)) {
 }
 
 // Final SQL Query with pagination and alphabetical order
-$sql = "SELECT U.userID, U.userName, U.profilePicture, U.userTypeID, U.firstName, U.lastName, 
-               U.accountCreatedDate, T.specialty, T.experienceYears
+$sql = "SELECT DISTINCT U.userID, U.userName, U.profilePicture, U.userTypeID, 
+               U.firstName, U.lastName, U.accountCreatedDate,
+               COALESCE(
+                   (SELECT GROUP_CONCAT(DISTINCT specialty SEPARATOR ', ') 
+                    FROM Trainer WHERE userID = U.userID),
+                   'No specialty listed'
+               ) AS specialties,
+               COALESCE(
+                   (SELECT MAX(experienceYears) FROM Trainer WHERE userID = U.userID),
+                   0
+               ) AS experienceYears
         FROM User U
-        $joinTrainer
         WHERE " . implode(" AND ", $whereClauses) . "
         ORDER BY U.userName ASC
         LIMIT ? OFFSET ?";
@@ -112,6 +118,10 @@ if (!empty($results)): ?>
         $requestSender = $user['requestSender'] ?? null;
         $isLoggedInUser = isset($_SESSION["user"]["userID"]) && $_SESSION["user"]["userID"] == $user['userID'];
         $isTrainer = $user['userTypeID'] == 2;
+        $isFriend = $friendshipStatus == "accepted";
+        $isPending = $friendshipStatus == "pending";
+        $isRequestSentByMe = $isPending && $requestSender == ($_SESSION["user"]["userID"] ?? null);
+        $isRequestReceived = $isPending && !$isRequestSentByMe;
 
         // Determine button state
         $buttonText = "Add Friend";
@@ -119,17 +129,15 @@ if (!empty($results)): ?>
         $action = "send";
         $buttonClass = "btn-primary";
 
-        if ($friendshipStatus == "pending") {
-            if ($requestSender == ($_SESSION["user"]["userID"] ?? null)) {
-                $buttonText = "Request Sent (Cancel)";
-                $action = "cancel";
-                $buttonClass = "btn-secondary";
-            } else {
-                $buttonText = "Accept Request";
-                $action = "accept";
-                $buttonClass = "btn-success";
-            }
-        } elseif ($friendshipStatus == "accepted") {
+        if ($isRequestSentByMe) {
+            $buttonText = "Request Sent";
+            $action = "cancel";
+            $buttonClass = "btn-secondary";
+        } elseif ($isRequestReceived) {
+            $buttonText = "Accept Request";
+            $action = "accept";
+            $buttonClass = "btn-success";
+        } elseif ($isFriend) {
             $buttonText = "Friends";
             $disabled = true;
             $action = "";
@@ -155,47 +163,60 @@ if (!empty($results)): ?>
 
                     <div class="user-info-search">
                         <h4 class="user-type-search">
-                            <?php
-                            if ($user['userTypeID'] == 1) {
-                                // Player display
-                                echo htmlspecialchars(($user['firstName'] ?? '') . ' ' . ($user['lastName'] ?? ''));
-                                if (!empty($user['accountCreatedDate'])) {
-                                    $accountCreatedYear = date("Y", strtotime($user['accountCreatedDate']));
-                                    echo "<span class='member-since'>Member since " . $accountCreatedYear . "</span>";
-                                }
-                            } elseif ($user['userTypeID'] == 2) {
-                                // Trainer display - specialty and years experience on separate lines
-                                echo '<div class="trainer-info-container">';
-
-                                if (!empty($user["specialty"])) {
-                                    echo '<div class="trainer-specialty">' . htmlspecialchars($user["specialty"]) . '</div>';
-                                } else {
-                                    echo '<div class="trainer-specialty">No specialty listed</div>';
-                                }
-
-                                if (!empty($user["experienceYears"])) {
-                                    $years = $user["experienceYears"];
-                                    echo '<div class="trainer-experience">' . $years . ' year' . ($years != 1 ? 's' : '') . ' experience</div>';
-                                }
-
-                                echo '</div>';
-                            }
-                            ?>
+                            <?php if ($user['userTypeID'] == 1): ?>
+                                <!-- Player display -->
+                                <?php echo htmlspecialchars(($user['firstName'] ?? '') . ' ' . ($user['lastName'] ?? '')); ?>
+                                <?php if (!empty($user['accountCreatedDate'])): ?>
+                                    <?php $accountCreatedYear = date("Y", strtotime($user['accountCreatedDate'])); ?>
+                                    <span class='member-since'>Member since <?php echo $accountCreatedYear; ?></span>
+                                <?php endif; ?>
+                            <?php elseif ($user['userTypeID'] == 2): ?>
+                                <!-- Trainer display -->
+                                <div class="trainer-info-container">
+                                    <div class="trainer-specialty">
+                                        <?php echo htmlspecialchars($user['specialties']); ?>
+                                    </div>
+                                    <?php if (!empty($user['experienceYears']) && $user['experienceYears'] > 0): ?>
+                                        <div class="trainer-experience">
+                                            <?php echo $user['experienceYears'] . ' year' . ($user['experienceYears'] != 1 ? 's' : '') . ' experience'; ?>
+                                        </div>
+                                    <?php endif; ?>
+                                </div>
+                            <?php endif; ?>
                         </h4>
                     </div>
                 </a>
             </div>
 
-            <!-- Friend Request Button - Only show for players and if not current user -->
-            <?php if (!$isLoggedInUser && !$isTrainer): ?>
-                <form class="user-search-request" method="POST" onsubmit="handleFriendRequest(event, <?php echo $user['userID']; ?>)">
-                    <input type="hidden" name="friendID" value="<?php echo $user['userID']; ?>">
-                    <input type="hidden" name="action" value="<?php echo $action; ?>">
-                    <button type="submit" <?php echo ($disabled ? 'disabled' : ''); ?> class="<?php echo $buttonClass; ?>">
-                        <?php echo $buttonText; ?>
+            <!-- Action Buttons Container -->
+            <div class="user-card-actions">
+                <?php if ($isTrainer && !$isLoggedInUser): ?>
+                    <!-- Contact Trainer Button -->
+                    <button class="contact-trainer-button"
+                        data-trainer-id="<?php echo $user['userID']; ?>">
+                        <?php echo isset($_SESSION['user']) ? 'Contact' : 'Login to Contact'; ?>
                     </button>
-                </form>
-            <?php endif; ?>
+                <?php endif; ?>
+
+                <?php if (!$isTrainer && !$isLoggedInUser): ?>
+                    <!-- Friend Request Button -->
+                    <?php if (isset($_SESSION['user'])): ?>
+                        <form class="user-search-request" method="POST">
+                            <input type="hidden" name="friendID" value="<?php echo $user['userID']; ?>">
+                            <input type="hidden" name="action" value="<?php echo $action; ?>">
+                            <button type="submit" <?php echo ($disabled ? 'disabled' : ''); ?>
+                                class="<?php echo $buttonClass; ?>">
+                                <?php echo $buttonText; ?>
+                            </button>
+                        </form>
+                    <?php else: ?>
+                        <button class="btn-primary"
+                            onclick="requireLogin(function() { window.location.reload(); });">
+                            Login to Add
+                        </button>
+                    <?php endif; ?>
+                <?php endif; ?>
+            </div>
         </div>
     <?php endforeach; ?>
 <?php else: ?>

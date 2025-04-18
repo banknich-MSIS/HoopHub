@@ -35,7 +35,7 @@ if (!$court) {
     die("Court not found.");
 }
 
-// Fetch active players at this court
+// Fetch active players at this court - using DISTINCT to ensure uniqueness
 $playersQuery = "
     SELECT U.userID, U.userName, U.profilePicture, U.userTypeID, U.firstName, U.lastName, 
            U.accountCreatedDate, T.specialty
@@ -43,6 +43,7 @@ $playersQuery = "
     JOIN User U ON AP.userID = U.userID
     LEFT JOIN Trainer T ON U.userID = T.userID
     WHERE AP.courtID = ?
+    GROUP BY U.userID  -- Using GROUP BY instead of DISTINCT for better performance
     ORDER BY U.userName ASC
 ";
 $stmt = $con->prepare($playersQuery);
@@ -59,9 +60,9 @@ $isLoggedIn = isset($_SESSION['user']['userID']);
 $loggedInUserID = $isLoggedIn ? $_SESSION['user']['userID'] : null;
 $userTypeID = $isLoggedIn ? ($_SESSION['user']['userTypeID'] ?? null) : null;
 
-// Add friendship status if user is logged in
+// Add friendship status if user is logged in - using array keys instead of references
 if ($isLoggedIn) {
-    foreach ($players as &$player) {
+    foreach ($players as $key => $player) {
         $friendID = $player['userID'];
 
         $friendshipQuery = "SELECT status, userID1 FROM Friendship 
@@ -74,11 +75,11 @@ if ($isLoggedIn) {
         if ($stmt->num_rows > 0) {
             $stmt->bind_result($status, $requestSender);
             $stmt->fetch();
-            $player['friendshipStatus'] = $status;
-            $player['requestSender'] = $requestSender;
+            $players[$key]['friendshipStatus'] = $status;
+            $players[$key]['requestSender'] = $requestSender;
         } else {
-            $player['friendshipStatus'] = "none";
-            $player['requestSender'] = null;
+            $players[$key]['friendshipStatus'] = "none";
+            $players[$key]['requestSender'] = null;
         }
     }
 }
@@ -241,8 +242,7 @@ mysqli_close($con);
                     <label for="password" class="popup-label">Password:</label>
                     <input type="password" id="password" name="password" required class="popup-input">
 
-                    <label for="phoneNumber" class="popup-label">Phone Number:</label>
-                    <input type="text" id="phoneNumber" name="phoneNumber" class="popup-input">
+
 
                     <label for="dateOfBirth" class="popup-label">Date of Birth:</label>
                     <input type="date" id="dateOfBirth" name="dateOfBirth" class="popup-input">
@@ -262,10 +262,10 @@ mysqli_close($con);
 
         <!-- View Players Popup -->
         <div id="playerPopup-<?php echo $courtID; ?>" class="popup popup-view-players">
-            <h2 class="review-popup-h2">Players Currently at Court</h2>
             <div class="popup-content popup-content-view-players">
                 <span class="close">&times;</span>
-                <div id="playerList-<?php echo $courtID; ?>" class="player-list">
+                <h2 class="review-popup-h2">Players Currently at Court</h2>
+                <div class="player-list">
                     <?php if (!empty($players)): ?>
                         <?php foreach ($players as $player): ?>
                             <?php
@@ -281,7 +281,7 @@ mysqli_close($con);
 
                             if ($friendshipStatus == "pending") {
                                 if ($requestSender == ($_SESSION["user"]["userID"] ?? null)) {
-                                    $buttonText = "Request Sent (Cancel)";
+                                    $buttonText = "Request Sent";
                                     $action = "cancel";
                                     $buttonClass = "btn-secondary";
                                 } else {
@@ -296,11 +296,11 @@ mysqli_close($con);
                                 $buttonClass = "btn-disabled";
                             }
                             ?>
-                            <div class="user-card" data-username="<?php echo htmlspecialchars(strtolower($player['userName'] ?? '')); ?>">
+                            <div class="user-card">
                                 <!-- Left Section - Profile Picture -->
                                 <div class="user-card-left">
                                     <a href="viewProfile.php?userID=<?php echo $player['userID']; ?>">
-                                        <img src="<?php echo !empty($player['profilePicture']) ? htmlspecialchars($player['profilePicture'] ?? '') : 'Images/Icons/blackpfp.svg'; ?>"
+                                        <img src="<?php echo !empty($player['profilePicture']) ? htmlspecialchars($player['profilePicture']) : 'Images/Icons/blackpfp.svg'; ?>"
                                             alt="Profile"
                                             class="profile-pic-user-search">
                                     </a>
@@ -331,8 +331,8 @@ mysqli_close($con);
                                     </a>
                                 </div>
 
-                                <!-- Friend Request Button -->
-                                <?php if (!$isLoggedInUser): ?>
+                                <!-- Friend Request Button - Only show for non-coaches and not the logged-in user -->
+                                <?php if (!$isLoggedInUser && $player['userTypeID'] != 2): ?>
                                     <form class="user-search-request" method="POST" onsubmit="handleFriendRequest(event, <?php echo $player['userID']; ?>)">
                                         <input type="hidden" name="friendID" value="<?php echo $player['userID']; ?>">
                                         <input type="hidden" name="action" value="<?php echo $action; ?>">
@@ -818,7 +818,7 @@ mysqli_close($con);
 
                         // Update UI based on action
                         if (action === 'send') {
-                            button.textContent = 'Request Sent (Cancel)';
+                            button.textContent = 'Request Sent';
                             button.className = 'btn-secondary';
                             form.querySelector('input[name="action"]').value = 'cancel';
                         } else if (action === 'cancel') {
