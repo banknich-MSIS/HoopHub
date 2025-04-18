@@ -4336,6 +4336,114 @@ button.icon-button {
   color: var(--primary-color);
 }
 
+@media (max-width: 768px) {
+  .main-content {
+    flex-direction: column;
+    padding: 10px;
+  }
+
+  .sidebar, .main {
+    width: 100%;
+    padding: 10px 5px;
+    height: auto;
+  }
+
+  .sidebar-section {
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+    padding: 10px;
+  }
+
+  .friend-card {
+    flex-direction: column;
+    align-items: flex-start;
+    height: auto;
+    padding: 12px;
+  }
+
+  .friend-info {
+    margin-left: 0;
+    margin-top: 10px;
+    width: 100%;
+  }
+
+  .friend-name {
+    font-size: 1.1rem;
+  }
+
+  .friend-status {
+    font-size: 0.85rem;
+    margin-left: 0;
+    margin-top: 4px;
+  }
+
+  .friend-actions {
+    margin-left: 0;
+    margin-top: 12px;
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .friend-page-btn {
+    width: 100%;
+    padding: 10px 0;
+    font-size: 1rem;
+  }
+
+  .profile-pic-container {
+    width: 65px;
+    height: 65px;
+  }
+
+  .request-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px;
+  }
+
+  .request-info {
+    margin-left: 0;
+    margin-top: 8px;
+  }
+
+  .request-name {
+    font-size: 1rem;
+  }
+
+  .request-actions {
+    margin-top: 10px;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .request-actions button {
+    width: 100%;
+    padding: 10px 0;
+    font-size: 1rem;
+  }
+
+  .empty-message {
+    font-size: 1rem;
+    padding: 15px;
+  }
+
+  .filter-container {
+    width: 95%;
+    padding: 10px;
+  }
+
+  .filter-container label {
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+  }
+
+  .filter-container button {
+    width: 100%;
+    font-size: 1rem;
+  }
+}
 /*///////////////////////////////////// VIEW MY PROFILE PAGE /////////////////////////////////////////*/
 
 .addStatsPopup {
