@@ -3171,21 +3171,19 @@ p#eventDetailsDescription {
   /* Calendar toolbar layout fix */
   .events-main-content .fc-header-toolbar {
     display: flex !important;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 6px;
   }
-
-  .events-main-content  .fc-toolbar-chunk {
+  
+  .events-main-content .fc-toolbar-chunk {
     display: flex !important;
     justify-content: center !important;
     align-items: center !important;
     flex-wrap: wrap;
     gap: 6px;
-    order: 1;
-  }
+    width: 100%;
+  }  
 
   .events-main-content .fc-button {
     padding: 4px 10px !important;
