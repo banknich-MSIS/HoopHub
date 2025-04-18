@@ -1573,22 +1573,21 @@ input#searchInput::placeholder {
 /*////////////////////////////////// USER SEARCH PAGE /////////////////////////////////////////*/
 
 button#load-more-button {
-  padding: 10px 30px;
+  padding: 10px 20px;
   font-weight: bold;
   color: var(--text-light);
   background: var(--accent-color);
   transition: var(--background-color) 0.3s ease;
   border: none;
-  width: 300px;
+  width: 250px;
   border-radius: 6px;
-  font-size: x-large;
+  font-size: 1.2rem;
 }
 
 button#load-more-button:hover {
   background: var(--button-hover-color-2);
 }
 
-/* Load More button wrapper */
 .load-more-wrapper {
   position: absolute;
   bottom: 0;
@@ -1618,7 +1617,7 @@ main.user-search-main-content {
 section.user-results-display p {
   color: var(--text-primary);
   font-weight: bold;
-  font-size: x-large;
+  font-size: 1.4rem;
 }
 
 .user-result-link {
@@ -1643,26 +1642,19 @@ section.user-results-display p {
   object-fit: cover;
 }
 
-/* Username (Top-Right Column) */
 .username-search {
-  margin-top: 20px;
-  grid-column: 2 / 3; /* Second column */
   color: var(--text-light);
   text-decoration: none;
   border-bottom: 2px solid var(--background-color);
-  grid-row: 1 / 2; /* First row */
-  margin: 0;
-  font-size: 2rem;
+  font-size: 1.8rem;
   font-weight: bold;
+  margin: 0;
   padding-left: 5px;
 }
 
 .user-type-search {
-  margin: 0;
-  font-weight: normal;
-  text-decoration: none;
-  color: var(--text-light);
   font-size: 1rem;
+  color: var(--text-light);
   padding-left: 5px;
   padding-top: 5px;
   display: flex;
@@ -1674,13 +1666,8 @@ h4.member-since {
   margin-top: 0;
 }
 
-.user-search-request button:disabled {
-  background-color: #ccc;
-  cursor: not-allowed;
-}
-
 .user-card-left {
-  width: 70px;
+  width: 60px;
   margin: auto 0;
 }
 
@@ -1693,12 +1680,12 @@ h4.member-since {
 .user-card {
   position: relative;
   display: grid;
-  color: var(--text-light);
   grid-template-columns: auto 1fr;
   border-radius: 8px;
   background-color: var(--accent-color);
+  color: var(--text-light);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  padding: 15px;
+  padding: 12px;
   transition: background-color 0.3s ease-in-out;
 }
 
@@ -1708,7 +1695,7 @@ h4.member-since {
 
 .filters {
   width: 90%;
-  padding: 1% 2%;
+  padding: 2%;
   background-color: var(--accent-color);
   color: var(--text-light);
   border-radius: 10px;
@@ -1722,57 +1709,29 @@ h4.member-since {
 .member-since,
 .specialty-search {
   font-size: 1rem;
-  text-decoration: none;
   color: var(--text-light);
 }
 
 .user-search-request {
   position: absolute;
-  margin: 0;
-  bottom: 15px;
-  right: 15px;
-  z-index: 2;
-}
-
-.user-search-request button:disabled {
-  background-color: #ccc;
-  cursor: not-allowed;
-}
-
-.specialty-filters {
-  color: var(--text-light);
-}
-
-.results {
-  width: 65%;
-  background-color: var(--primary-color);
-  color: var(--secondary-color);
-  padding: 20px;
-  border-radius: 10px;
-  text-align: center;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-  border: 1.5px solid var(--accent-color);
+  bottom: 10px;
+  right: 10px;
 }
 
 form.user-search-request button[type="submit"] {
-  position: absolute;
-  bottom: 4px;
-  right: 5px;
-  width: 145px;
-  text-wrap: nowrap;
-  padding: 10px 20px;
+  width: 120px;
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  border-radius: 6px;
   border: none;
   color: var(--text-secondary);
   background-color: var(--background-color);
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: bold;
-  font-size: 1rem;
 }
 
 .role-filters {
   margin-left: 10px;
-  font-size: 1.5rem;
+  font-size: 1.2rem;
 }
 
 .search-and-role {
@@ -1781,25 +1740,21 @@ form.user-search-request button[type="submit"] {
   width: 75%;
   margin: 20px auto;
   align-items: center;
+  gap: 1rem;
 }
 
-input#trainer-radio {
-  scale: 1.5;
-}
-
+input#trainer-radio,
 input#player-radio {
-  scale: 1.5;
+  scale: 1.3;
 }
 
 .search-container {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 10px auto;
-  margin-right: 30px;
-  height: 65px;
-  width: 90%; /* Changed from 50% to percentage for responsiveness */
-  max-width: 650px; /* Ensure it doesn't get too wide */
+  height: 55px;
+  width: 100%;
+  max-width: 600px;
   background-color: var(--secondary-color);
   border-radius: 10px;
   border: 2px solid var(--accent-color);
@@ -1807,23 +1762,11 @@ input#player-radio {
 
 .search-container input {
   flex: 1;
-  border: none;
-  outline: none;
+  font-size: 1.2rem;
   padding: 10px;
-  font-size: 1.5rem; /* Changed from 1rem to rem for responsiveness */
   border-radius: 8px;
-  border: none !important;
+  border: none;
   background-color: var(--secondary-color);
-}
-
-.specialty-search {
-  margin-top: auto;
-}
-
-label {
-  display: block;
-  white-space: nowrap;
-  font-size: 1.3rem;
 }
 
 .search-container input::placeholder {
@@ -1831,98 +1774,101 @@ label {
 }
 
 .search-container button {
+  font-size: 1rem;
+  padding: 8px;
   background: none;
   border: none;
+  color: var(--text-primary);
   cursor: pointer;
-  font-size: 1.2rem; /* Changed from 1.2rem to rem for responsiveness */
-  padding: 10px;
-  color: var(--text-primary);
-}
-
-.user-result {
-  display: flex;
-  align-items: center;
-  background-color: var(--secondary-color);
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px solid var(--accent-color);
-  margin-bottom: 10px;
-}
-
-.profile-pic {
-  width: 50px;
-  height: 50px;
-  grid-row: span 2;
-  border-radius: 50%;
-  margin-right: 10px;
-}
-
-.user-info {
-  text-align: left;
-}
-
-.username {
-  font-weight: bold;
-  font-size: 1.2rem; /* Changed from 1.2rem to rem for responsiveness */
-  color: var(--text-primary);
-}
-
-.user-type {
-  font-size: 0.9rem; /* Changed from 0.9rem to rem for responsiveness */
-  color: var(--text-primary);
 }
 
 .specialty-checkboxes {
   display: grid;
-  grid-template-columns: repeat(3, 1fr); /* 3 columns */
-  width: 85%;
-  margin: auto;
-  margin-top: 20px;
-  gap: 10px; /* Space between items */
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
   padding: 10px;
+  margin-top: 10px;
+  width: 100%;
+  box-sizing: border-box;
   border-radius: 8px;
-  border: 1.5px solid var(--secondary-color);
+  border: 1px solid var(--secondary-color);
 }
 
 .trainer-only-label {
+  font-size: 1.4rem;
   color: var(--text-light);
   font-weight: bold;
-  font-size: 1.75rem;
-  margin: auto;
   text-align: center;
 }
 
-/* Media Queries for User Search */
+.username {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}
+
+.user-type {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+label {
+  font-size: 1.1rem;
+  white-space: normal;
+}
+
+/* Media Queries for Mobile Fixes */
 @media (max-width: 768px) {
   .filters,
   .results {
-    width: 90%;
+    width: 95%;
     padding: 3%;
     margin: 0 auto;
+  }
+
+  .search-and-role {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .search-container {
+    width: 95%;
+  }
+
+  .specialty-checkboxes {
+    grid-template-columns: 1fr;
+    padding: 5px;
+  }
+
+  .trainer-only-label {
+    font-size: 1.1rem;
   }
 }
 
 @media (max-width: 480px) {
   section.user-results-display {
-    grid-template-columns: 1fr; /* One column on small screens */
+    grid-template-columns: 1fr;
     width: 95%;
     padding: 5%;
   }
 
   .user-card {
-    grid-template-columns: 0.6fr 2fr;
-    gap: 10px;
-    margin-bottom: 15px;
+    grid-template-columns: 0.4fr 2.5fr;
+    gap: 6px;
+    padding: 10px;
   }
 
   .user-card-left {
     width: 100%;
-    display: flex;
     justify-content: center;
   }
 
-  .user-card-right {
-    display: flex;
+  .username-search {
+    font-size: 1.2rem;
+  }
+
+  .user-type-search {
+    font-size: 0.85rem;
   }
 
   .user-search-request {
@@ -1931,57 +1877,26 @@ label {
   }
 
   form.user-search-request button[type="submit"] {
-    width: 100%; /* Full width button */
-    padding: 10px;
-  }
-
-  .search-and-role {
-    flex-direction: column;
-    align-items: stretch;
-    width: 95%;
-  }
-
-  .search-container {
     width: 100%;
-    margin: 10px auto;
-  }
-
-  .specialty-checkboxes {
-    grid-template-columns: 1fr 1fr; /* 2 columns instead of 3 for tight screens */
-  }
-
-  .filter-bar-user form {
-    gap: 0.5rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .username-search {
-    font-size: 1.5rem;
-  }
-
-  .user-type-search,
-  .member-since,
-  .specialty-search {
+    padding: 8px;
     font-size: 0.9rem;
   }
 
-  .username {
-    font-size: 1.1rem;
-  }
-
-  .user-type {
-    font-size: 0.8rem;
-  }
-
-  .add-btn,
-  button#load-more-button {
+  .search-container input {
     font-size: 1rem;
-    padding: 10px;
   }
 
-  .trainer-only-label {
-    font-size: 1.25rem;
+  .search-container button {
+    font-size: 1rem;
+  }
+
+  .specialty-checkboxes {
+    grid-template-columns: 1fr;
+    font-size: 0.9rem;
+  }
+
+  label {
+    font-size: 1rem;
   }
 }
 
