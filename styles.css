@@ -3105,7 +3105,7 @@ p#eventDetailsDescription {
   }
 
   .event-card-page {
-    flex: 0 0 88%; /* Slightly larger cards */
+    flex: 0 0 88%;
     max-width: 88%;
     scroll-snap-align: start;
     min-width: 280px;
@@ -3133,13 +3133,7 @@ p#eventDetailsDescription {
 
   /* Section Headers */
   .event-section-header {
-    color: var(--accent-color);
-    border-bottom: 2px solid var(--accent-color);
-    font-size: 30px;
-    text-align: center;
-    margin: 1rem 0 0.5rem 0;
-    padding: 0 1rem;
-    width: 100%;
+    display: none; /* Hides "Public Events Near You" inside the scroll row */
   }
 
   /* Buttons */
@@ -3169,7 +3163,7 @@ p#eventDetailsDescription {
     width: 90%;
   }
 
-  /* Calendar toolbar layout */
+  /* Calendar toolbar layout fix */
   .fc-header-toolbar {
     display: flex !important;
     flex-direction: column;
@@ -3181,15 +3175,17 @@ p#eventDetailsDescription {
     order: 0;
     text-align: center;
     font-weight: bold;
-    font-size: 1.5rem;
+    font-size: 1.2rem;
     margin-bottom: 5px;
   }
 
   .fc-toolbar-chunk {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
     flex-wrap: wrap;
+    gap: 6px;
+    order: 1;
   }
 
   .fc-button {
@@ -3197,7 +3193,6 @@ p#eventDetailsDescription {
     font-size: 0.9rem;
   }
 }
-
 
 /*////////////////////////////////// COMMUNITY PAGE /////////////////////////////////////////*/
 /* Events Section */
