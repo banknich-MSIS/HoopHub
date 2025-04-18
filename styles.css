@@ -4162,6 +4162,16 @@ textarea#event-description {
 }
 
 /*////////////////////////////////// FRIENDS LIST PAGE /////////////////////////////////////////*/
+.friends-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.friends-wrapper .main-content {
+  flex-grow: 1;
+}
+
 button.icon-button {
   border: none;
   background: none;
@@ -4359,7 +4369,7 @@ button.icon-button {
     position: relative;
     margin-top: auto;
   }
-  
+
   .main-content {
     flex-direction: column;
     padding: 10px;
