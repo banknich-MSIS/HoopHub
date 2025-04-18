@@ -1896,17 +1896,20 @@ label {
 @media (max-width: 768px) {
   .results-container {
     width: 100%;
-    padding: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
+    padding: 0;
+    box-sizing: border-box;
   }
 
   section.user-results-display {
-    grid-template-columns: 1fr;
     width: 80%;
     margin: 0 auto;
     padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
     background-color: var(--accent-color2);
     border: 2px solid var(--accent-color);
     border-top: none;
@@ -1917,12 +1920,12 @@ label {
     background-color: var(--accent-color);
     width: 95%;
     margin: 10px auto;
-    padding: 8px;
-    display: grid;
-    grid-template-columns: 0.6fr 2fr;
-    gap: 8px;
-    font-size: 0.8rem;
-    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.85rem;
+    border-radius: 10px;
     box-sizing: border-box;
   }
 
@@ -1930,12 +1933,13 @@ label {
     display: flex;
     justify-content: center;
     align-items: center;
+    margin-bottom: 6px;
   }
 
   .user-card-right {
-    width: 100%;
     display: flex;
     flex-direction: column;
+    gap: 4px;
   }
 
   .username-search {
@@ -1946,49 +1950,29 @@ label {
   .user-type-search,
   .member-since,
   .specialty-search {
-    font-size: 0.7rem;
+    font-size: 0.8rem;
   }
 
-  /* Make buttons small and inline */
   .user-search-request {
-    margin-top: 6px;
+    margin-top: 10px;
     display: flex;
     justify-content: flex-start;
+    gap: 10px;
     flex-wrap: wrap;
-    gap: 5px;
   }
 
   .user-search-request button,
   .contact-trainer-button {
-    font-size: 0.7rem;
-    padding: 6px 10px;
-    max-width: 45%;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    border-radius: 5px;
+    font-size: 0.78rem;
+    padding: 8px 14px;
+    max-width: fit-content;
     background-color: var(--background-color);
     color: var(--text-secondary);
     font-weight: 600;
-  }
-
-  /* Drop buttons below if not enough space */
-  @media (max-width: 420px) {
-    .user-search-request {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .user-search-request button,
-    .contact-trainer-button {
-      max-width: 100%;
-    }
-  }
-
-  .search-and-role {
-    flex-direction: column;
-    align-items: stretch;
-    width: 100%;
+    border-radius: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .search-container {
@@ -2006,7 +1990,7 @@ label {
   .role-filters {
     display: flex;
     justify-content: center;
-    gap: 8px;
+    gap: 10px;
     font-size: 0.85rem;
   }
 
@@ -2016,7 +2000,6 @@ label {
     box-sizing: border-box;
   }
 
-  /* FIX: Trainer filters box stays smaller than the parent */
   #trainer-filter {
     width: 100%;
     max-width: 100%;
@@ -2037,7 +2020,7 @@ label {
     flex-direction: column;
     gap: 6px;
     padding: 8px;
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     border: 1px solid var(--secondary-color);
     width: 100%;
     box-sizing: border-box;
@@ -2045,7 +2028,7 @@ label {
 
   #load-more-button {
     font-size: 0.9rem;
-    padding: 8px;
+    padding: 10px;
     width: 90%;
     max-width: 300px;
   }
