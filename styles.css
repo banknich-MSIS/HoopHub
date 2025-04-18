@@ -1961,22 +1961,44 @@ label {
     flex-wrap: wrap;
   }
 
-  .user-search-request button,
-  .contact-trainer-button {
-    font-size: 0.62rem;
-    padding: 4px 8px;
-    width: 25%;
-    background-color: var(--background-color);
-    color: var(--text-secondary);
+  /* Friend request buttons only (form buttons inside user-search-request) */
+  .user-search-request button.btn-primary,
+  .user-search-request button.btn-secondary,
+  .user-search-request button.btn-success,
+  .user-search-request button.btn-disabled {
+    font-size: 0.66rem;
+    padding: 5px 10px;
+    width: 35%;
     font-weight: 600;
-    border-radius: 6px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    line-height: 1.1;
   }
 
-  /* === SEARCH BAR & FILTERS LAYOUT === */
+  /* Login to Add button (btn-primary NOT inside a form) */
+  .user-card .btn-primary:not(form button) {
+    font-size: 0.6rem;
+    padding: 4px 6px;
+    width: 22%;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Login to Contact button */
+  .contact-trainer-button {
+    font-size: 0.65rem;
+    padding: 6px 12px;
+    width: fit-content;
+    max-width: 45%;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* SEARCH + FILTERS */
   .search-and-role {
     flex-direction: column;
     width: 90%;
@@ -1988,7 +2010,7 @@ label {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 55px; /* Slightly reduced height */
+    height: 55px;
     width: 100%;
     max-width: 650px;
     background-color: var(--secondary-color);
@@ -2022,7 +2044,7 @@ label {
   }
 
   .search-container button img {
-    width: 20px;  /* Smaller search icon */
+    width: 20px;
     height: 20px;
   }
 
@@ -2048,7 +2070,7 @@ label {
     scale: 1.2;
   }
 
-  /* === TRAINER FILTER CONTAINER WIDTH === */
+  /* TRAINER FILTER CONTAINER WIDTH */
   .filters {
     width: 90%;
     padding: 10px;
