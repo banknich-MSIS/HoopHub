@@ -350,12 +350,12 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
         <!-- Filter Bar (Full Width, Above the Grid) -->
         <!-- MOBILE + DESKTOP FRIENDLY FILTER WRAPPER -->
-        <div class="mobile-filter-wrapper">
+        <div class="mobile-filter-wrapper court-filter-wrapper">
             <!-- Mobile toggle button (hidden on desktop) -->
             <button class="toggle-filter-btn" type="button" onclick="toggleFilterDropdown()">Search / Filter</button>
 
             <!-- Filter bar (visible always on desktop, toggled on mobile) -->
-            <div class="filter-bar" id="filterBar">
+            <div class="court-filter-bar" id="filterBar">
                 <form id="court-filter-form" method="GET" action="">
                     <label for="court-search-container">Search Courts:</label>
                     <div class="court-search-container">
