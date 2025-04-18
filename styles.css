@@ -4340,31 +4340,47 @@ button.icon-button {
   .main-content {
     flex-direction: column;
     padding: 10px;
+    gap: 15px;
   }
 
   .sidebar, .main {
     width: 100%;
-    padding: 10px 5px;
+    padding: 10px 12px;
     height: auto;
   }
 
   .sidebar-section {
     width: 100%;
-    height: auto;
-    max-height: 300px;
     padding: 10px;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .friend-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: auto;
+    overflow: visible;
   }
 
   .friend-card {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    align-items: center;
     height: auto;
-    padding: 12px;
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .profile-pic-container {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
   }
 
   .friend-info {
-    margin-left: 0;
-    margin-top: 10px;
+    margin: 0;
     width: 100%;
   }
 
@@ -4374,38 +4390,30 @@ button.icon-button {
 
   .friend-status {
     font-size: 0.85rem;
-    margin-left: 0;
-    margin-top: 4px;
+    margin-top: 3px;
   }
 
   .friend-actions {
-    margin-left: 0;
-    margin-top: 12px;
     flex-direction: column;
-    width: 100%;
-    gap: 10px;
+    gap: 5px;
+    margin-left: 10px;
   }
 
   .friend-page-btn {
     width: 100%;
-    padding: 10px 0;
-    font-size: 1rem;
-  }
-
-  .profile-pic-container {
-    width: 65px;
-    height: 65px;
+    font-size: 0.95rem;
+    padding: 8px 0;
   }
 
   .request-card {
     flex-direction: column;
     align-items: flex-start;
-    padding: 12px;
+    padding: 10px;
+    gap: 8px;
   }
 
   .request-info {
     margin-left: 0;
-    margin-top: 8px;
   }
 
   .request-name {
@@ -4413,37 +4421,27 @@ button.icon-button {
   }
 
   .request-actions {
-    margin-top: 10px;
     flex-direction: column;
+    gap: 5px;
     width: 100%;
   }
 
   .request-actions button {
     width: 100%;
-    padding: 10px 0;
-    font-size: 1rem;
+    font-size: 0.95rem;
+    padding: 8px 0;
   }
 
   .empty-message {
-    font-size: 1rem;
-    padding: 15px;
-  }
-
-  .filter-container {
-    width: 95%;
+    font-size: 0.95rem;
     padding: 10px;
   }
 
-  .filter-container label {
-    font-size: 0.95rem;
-    margin-bottom: 8px;
-  }
-
-  .filter-container button {
-    width: 100%;
-    font-size: 1rem;
+  .footer {
+    position: relative;
   }
 }
+
 /*///////////////////////////////////// VIEW MY PROFILE PAGE /////////////////////////////////////////*/
 
 .addStatsPopup {
