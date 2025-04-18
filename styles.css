@@ -1902,17 +1902,37 @@ label {
   }
 }
 
-@media (max-width: 480px) {
-  section.user-results-display {
-    grid-template-columns: 1fr; /* One column on small screens */
-    width: 95%;
-    padding: 5%;
+@media (max-width: 768px) {
+  /* Layout container fix */
+  .results-container {
+    width: 100%;
+    padding: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
+  /* Results section container */
+  section.user-results-display {
+    grid-template-columns: 1fr;
+    width: 84%;
+    padding: 0;
+    margin: 0 auto;
+    box-sizing: border-box;
+    background-color: transparent;
+    border: none;
+  }
+
+  /* Individual user cards */
   .user-card {
+    width: 95%;
+    max-width: 100%;
+    margin: 12px auto;
+    padding: 10px;
     grid-template-columns: 0.6fr 2fr;
     gap: 10px;
-    margin-bottom: 15px;
+    font-size: 0.85rem;
   }
 
   .user-card-left {
@@ -1922,71 +1942,115 @@ label {
   }
 
   .user-card-right {
-    display: flex;
+    width: 100%;
   }
 
-  .user-search-request {
-    position: static;
-    margin-top: 10px;
-  }
-
-  form.user-search-request button[type="submit"] {
-    width: 100%; /* Full width button */
-    padding: 10px;
-  }
-
-  .search-and-role {
-    flex-direction: column;
-    align-items: stretch;
-    width: 95%;
-  }
-
+  /* Search bar shrink */
   .search-container {
     width: 100%;
     margin: 10px auto;
+    height: 55px;
   }
 
+  .search-container input {
+    font-size: 1rem;
+    padding: 6px;
+  }
+
+  .search-container button img {
+    width: 30px;
+    height: 30px;
+  }
+
+  /* Radio filters in row with smaller labels */
+  .role-filters {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 5px;
+    margin-left: 0;
+    font-size: 1rem;
+  }
+
+  .role-filters label {
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  input#trainer-radio,
+  input#player-radio {
+    scale: 1.2;
+  }
+
+  /* Specialty filters column layout */
   .specialty-checkboxes {
-    grid-template-columns: 1fr 1fr; /* 2 columns instead of 3 for tight screens */
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 8px;
+    gap: 6px;
+    font-size: 0.9rem;
   }
 
-  .filter-bar-user form {
-    gap: 0.5rem;
+  .trainer-only-label {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
   }
-}
 
-@media (max-width: 480px) {
+  /* Shrink text in cards */
   .username-search {
-    font-size: 1.5rem;
+    font-size: 1.2rem;
   }
 
   .user-type-search,
   .member-since,
   .specialty-search {
-    font-size: 0.9rem;
-  }
-
-  .username {
-    font-size: 1.1rem;
-  }
-
-  .user-type {
     font-size: 0.8rem;
   }
 
-  .add-btn,
-  button#load-more-button {
+  /* Button cleanup to prevent overlap */
+  .user-search-request {
+    position: static;
+    margin-top: 10px;
+    width: 100%;
+  }
+
+  form.user-search-request button[type="submit"],
+  .contact-trainer-button {
+    width: 100%;
+    padding: 10px;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Load more button smaller */
+  #load-more-button {
     font-size: 1rem;
     padding: 10px;
+    width: 90%;
+    max-width: 300px;
   }
 
-  .trainer-only-label {
-    font-size: 1.25rem;
+  /* Overall layout flex fix */
+  .search-and-role {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
   }
-}
 
-body {
-  overflow-x: hidden;
+  .filter-bar-user form {
+    gap: 0.5rem;
+  }
+
+  label {
+    font-size: 0.9rem;
+  }
 }
 
 /*              /////////////   REVIEWS SECTION - COURT DETAILS    /////////////            */
