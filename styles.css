@@ -2107,6 +2107,9 @@ label {
   label {
     font-size: 0.85rem;
   }
+  .contact-trainer-button {
+    font-size: 0.7rem !important;
+  }
 }
 
 /*              /////////////   REVIEWS SECTION - COURT DETAILS    /////////////            */
