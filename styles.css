@@ -1894,17 +1894,14 @@ label {
 
 /* Media Queries for User Search */
 @media (max-width: 768px) {
-  /* Container for all results */
   .results-container {
     width: 100%;
     padding: 0;
-    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: center;
   }
 
-  /* Shrink entire grid of results */
   section.user-results-display {
     grid-template-columns: 1fr;
     width: 80%;
@@ -1916,17 +1913,17 @@ label {
     box-sizing: border-box;
   }
 
-  /* Individual user card */
   .user-card {
     background-color: var(--accent-color);
     width: 95%;
     margin: 10px auto;
     padding: 8px;
-    grid-template-columns: 0.5fr 2fr;
+    display: grid;
+    grid-template-columns: 0.6fr 2fr;
     gap: 8px;
     font-size: 0.8rem;
-    box-sizing: border-box;
     border-radius: 8px;
+    box-sizing: border-box;
   }
 
   .user-card-left {
@@ -1937,10 +1934,12 @@ label {
 
   .user-card-right {
     width: 100%;
+    display: flex;
+    flex-direction: column;
   }
 
   .username-search {
-    font-size: 0.95rem;
+    font-size: 1rem;
     font-weight: bold;
   }
 
@@ -1950,7 +1949,42 @@ label {
     font-size: 0.7rem;
   }
 
-  /* Search and role filter layout */
+  /* Make buttons small and inline */
+  .user-search-request {
+    margin-top: 6px;
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .user-search-request button,
+  .contact-trainer-button {
+    font-size: 0.7rem;
+    padding: 6px 10px;
+    max-width: 45%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-radius: 5px;
+    background-color: var(--background-color);
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  /* Drop buttons below if not enough space */
+  @media (max-width: 420px) {
+    .user-search-request {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .user-search-request button,
+    .contact-trainer-button {
+      max-width: 100%;
+    }
+  }
+
   .search-and-role {
     flex-direction: column;
     align-items: stretch;
@@ -1969,33 +2003,27 @@ label {
     padding: 6px;
   }
 
-  .search-container button img {
-    width: 24px;
-    height: 24px;
-  }
-
   .role-filters {
     display: flex;
     justify-content: center;
     gap: 8px;
-    margin-top: 5px;
     font-size: 0.85rem;
-  }
-
-  .role-filters label {
-    font-size: 0.85rem;
-    gap: 4px;
-  }
-
-  input#trainer-radio,
-  input#player-radio {
-    scale: 1.1;
   }
 
   .filters {
     width: 90%;
     padding: 10px;
     box-sizing: border-box;
+  }
+
+  /* FIX: Trainer filters box stays smaller than the parent */
+  #trainer-filter {
+    width: 100%;
+    max-width: 100%;
+    padding: 10px;
+    background-color: var(--accent-color);
+    box-sizing: border-box;
+    overflow-x: hidden;
   }
 
   .trainer-only-label {
@@ -2012,29 +2040,9 @@ label {
     font-size: 0.8rem;
     border: 1px solid var(--secondary-color);
     width: 100%;
-  }
-
-  /* THE BIGGEST FIX - BUTTON SIZE */
-  .user-search-request {
-    position: static;
-    margin-top: 8px;
-    width: 100%;
-  }
-
-  .user-search-request button,
-  .contact-trainer-button {
-    width: 100%;
-    padding: 6px 10px;
-    font-size: 0.8rem;
-    font-weight: 600;
     box-sizing: border-box;
-    border-radius: 6px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
-  /* Load more button fix */
   #load-more-button {
     font-size: 0.9rem;
     padding: 8px;
