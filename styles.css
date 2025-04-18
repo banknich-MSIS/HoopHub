@@ -3169,22 +3169,16 @@ p#eventDetailsDescription {
   }
 
   /* Calendar toolbar layout fix */
-  .fc-header-toolbar {
+  .events-main-content .fc-header-toolbar {
     display: flex !important;
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
     gap: 5px;
   }
 
-  .fc-toolbar-title {
-    order: 0;
-    text-align: center;
-    font-weight: bold;
-    font-size: 1.2rem;
-    margin-bottom: 5px;
-  }
-
-  .fc-toolbar-chunk {
+  .events-main-content  .fc-toolbar-chunk {
     display: flex !important;
     justify-content: center !important;
     align-items: center !important;
@@ -3193,9 +3187,9 @@ p#eventDetailsDescription {
     order: 1;
   }
 
-  .fc-button {
-    padding: 6px 12px !important;
-    font-size: 0.9rem;
+  .events-main-content .fc-button {
+    padding: 4px 10px !important;
+    font-size: 0.85rem;
   }
 
   /* Mobile filter toggle visibility */
