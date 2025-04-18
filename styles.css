@@ -3108,6 +3108,53 @@ p#eventDetailsDescription {
     padding: 12px;
     margin-bottom: 15px;
   }
+  .event-card-page {
+    height: auto; 
+    min-height: 350px; 
+  }
+
+  #load-more-container {
+    width: 100%;
+    padding: 1rem;
+    margin-top: -20px;
+    text-align: center;
+  }
+
+  #load-more-button {
+    font-size: 1rem;
+    padding: 10px 30px;
+    width: 90%;
+  }
+
+  #calendarLoginButton {
+    width: 100%;
+    padding: 14px;
+    font-size: 1.1rem;
+  }
+
+  .fc-toolbar {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 10px;
+  }
+
+  .fc-toolbar-title {
+    order: -1; 
+    font-size: 1.5rem;
+    text-align: center;
+  }
+
+  .fc-toolbar .fc-toolbar-chunk {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .fc-button {
+    padding: 6px 12px !important;
+    font-size: 0.9rem;
+  }
+
 }
 
 /*////////////////////////////////// COMMUNITY PAGE /////////////////////////////////////////*/
