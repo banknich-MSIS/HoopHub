@@ -1963,9 +1963,9 @@ label {
 
   .user-search-request button,
   .contact-trainer-button {
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     padding: 5px 10px;
-    max-width: fit-content;
+    width: 35%;
     background-color: var(--background-color);
     color: var(--text-secondary);
     font-weight: 600;
@@ -2001,8 +2001,8 @@ label {
     flex: 1;
     border: none;
     outline: none;
-    padding: 10px;
-    font-size: 1.5rem;
+    padding: 8px;
+    font-size: 1rem; /* Shrunk font size */
     border-radius: 8px;
     background-color: var(--secondary-color);
   }
@@ -2015,9 +2015,15 @@ label {
     background: none;
     border: none;
     cursor: pointer;
-    font-size: 1.2rem;
-    padding: 10px;
-    color: var(--text-primary);
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .search-container button img {
+    width: 24px;  /* Smaller search icon */
+    height: 24px;
   }
 
   /* PLAYER / TRAINER FILTERS: BELOW SEARCH BAR + IN A ROW */
