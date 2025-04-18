@@ -3194,6 +3194,43 @@ p#eventDetailsDescription {
   }
 }
 
+/* FILTER TOGGLE BUTTON (Mobile only) */
+.mobile-filter-toggle {
+  display: none;
+  width: 100%;
+  padding: 12px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  background-color: var(--accent-color);
+  color: var(--text-light);
+  border: none;
+  border-bottom: 1px solid var(--secondary-color);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.mobile-filter-toggle:hover {
+  background-color: var(--button-hover-color-2);
+}
+
+/* Hide filter bar by default on mobile */
+@media (max-width: 768px) {
+  .mobile-filter-toggle {
+    display: block;
+  }
+
+  #filterFormSection {
+    display: none;
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--background-color);
+    border-bottom: 1px solid var(--secondary-color);
+  }
+
+  #filterFormSection.active {
+    display: block;
+  }
+}
 /*////////////////////////////////// COMMUNITY PAGE /////////////////////////////////////////*/
 /* Events Section */
 .events-section {

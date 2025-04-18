@@ -468,7 +468,11 @@ unset($court); // Break the reference
 
 
         <!-- Filter Bar (Full Width, Above the Grid) -->
-        <section class="filter-bar">
+        <!-- Filter Button for Mobile -->
+        <button class="mobile-filter-toggle" id="filterToggleButton">Filter Events</button>
+
+        <!-- Filter Form Container -->
+        <section class="filter-bar" id="filterFormSection">
             <form id="event-filter-form">
                 <label for="event-type">Filter by Event Type:</label>
                 <select id="event-type" name="event-type">
@@ -477,13 +481,8 @@ unset($court); // Break the reference
                     <option value="Practice" <?= ($_GET['event-type'] ?? '') === 'Practice' ? 'selected' : '' ?>>Practice</option>
                     <option value="Tournament" <?= ($_GET['event-type'] ?? '') === 'Tournament' ? 'selected' : '' ?>>Tournament</option>
                 </select>
-                <!-- <input type="text" id="event-search" placeholder="Search events..." /> -->
-                <input type="text" id="court-search" placeholder="Enter Zip Code..." />
-                <!-- <select id="radius">
-                    <option value="5">5 miles</option>
-                    <option value="10">10 miles</option>
-                    <option value="25">25 miles</option>
-                </select> -->
+
+                <input type="text" id="court-search" name="court-search" placeholder="Enter Zip Code..." />
                 <button type="submit">Apply Filter</button>
             </form>
         </section>
@@ -706,7 +705,15 @@ unset($court); // Break the reference
 
             let calendar; // Declare calendar variable globally
             let openPopups = [];
+            // ========== FILTER TOGGLE FOR MOBILE ==========
+            const filterToggleButton = document.getElementById("filterToggleButton");
+            const filterFormSection = document.getElementById("filterFormSection");
 
+            if (filterToggleButton && filterFormSection) {
+            filterToggleButton.addEventListener("click", function () {
+                filterFormSection.classList.toggle("active");
+            });
+            }
             // ========== POPUP MANAGEMENT FUNCTIONS ==========
             function toggleOverlay() {
                 if (!popupOverlay) {
