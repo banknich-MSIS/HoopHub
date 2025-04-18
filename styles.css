@@ -3059,6 +3059,10 @@ p#eventDetailsDescription {
   display: block;
 }
 
+/* Hide mobile filter button on desktop */
+.mobile-filter-toggle {
+  display: none;
+}
 @media (max-width: 768px) {
   /* Layout */
   .grid-container-events {
@@ -3123,6 +3127,7 @@ p#eventDetailsDescription {
     flex-direction: column;
     gap: 10px;
     align-items: flex-start;
+    margin-top: 0 !important;
   }
 
   .event-filter-bar form {
@@ -3195,6 +3200,18 @@ p#eventDetailsDescription {
 
   /* Mobile filter toggle visibility */
   .mobile-filter-toggle {
+    display: block;
+    width: 100%;
+    padding: 14px 0;
+    font-size: 1.1rem;
+    font-weight: bold;
+    background-color: var(--primary-color); /* Purple */
+    color: var(--text-light);
+    border: none;
+    text-align: center;
+    border-bottom: 1px solid var(--secondary-color);
+    margin: 0;
+    cursor: pointer;
     display: block;
   }
 
