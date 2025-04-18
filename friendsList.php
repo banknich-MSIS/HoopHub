@@ -588,168 +588,166 @@ function formatLastPlayedTime($timestamp)
     </div>
 </div>
 
-<body class="friends-page"
-    <div class="friends-wrapper">
-        <header>
-            <nav>
-                <!-- Mobile-Specific Elements -->
-                <div class="mobile-nav">
-                    <div class="overlay" id="overlay"></div>
-                    <!-- Hamburger Menu Icon -->
-                    <div class="hamburger">☰</div>
+<body>
+    <header>
+        <nav>
+            <!-- Mobile-Specific Elements -->
+            <div class="mobile-nav">
+                <div class="overlay" id="overlay"></div>
+                <!-- Hamburger Menu Icon -->
+                <div class="hamburger">☰</div>
 
-                    <div class="hoop-hub-text">
-                        <a href="home.php"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo">Hoop Hub</a>
-                    </div>
-                    <div class="user-icon">
-                        <a href="myProfile.php"><img src="Images/Icons/profileIcon.svg" alt="User Icon"></a>
-                    </div>
+                <div class="hoop-hub-text">
+                    <a href="home.php"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo">Hoop Hub</a>
                 </div>
-                <ul id="nav-links">
-                    <li>
-                        <a href="home.php" class="hoop-hub-button">
-                            <span class="icon"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo"></span>
-                            <span class="text">Home</span>
-                        </a>
-                    </li>
-                    <li><a href="courtSearch.php">Find Courts</a></li>
-                    <li><a href="community.php">Community</a></li>
-                    <li><a href="events.php">Events</a></li>
-                    <li><a href="userSearch.php">User Search</a></li>
-                    <!--<li><a href="gameInvite.php">Games</a></li>-->
-                    <li><a href="friendsList.php">Friends List</a></li>
-                    <li>
-                        <a href="myProfile.php" class="user-account-button">
-                            <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
-                        </a>
-                    </li>
-                </ul>
-            </nav>
-        </header>
-
-        <main class="main-content">
-            <!-- Left Sidebar -->
-            <div class="sidebar">
-                <h3 class="infoh3">Incoming Requests</h3>
-                <div class="sidebar-section">
-                    <?php if (!empty($incomingRequests)): ?>
-                        <?php foreach ($incomingRequests as $req): ?>
-                            <div class="request-card">
-                                <a href="viewProfile.php?userID=<?= $req['userID'] ?>" class="card-link"></a>
-                                <img src="<?= htmlspecialchars($req['profilePicture'] ?? 'Images/Icons/blackpfp.svg') ?>" class="request-pic">
-                                <div class="request-info">
-                                    <div class="request-name"><?= htmlspecialchars($req['userName']) ?></div>
-                                </div>
-                                <div class="request-actions">
-                                    <form action="friendAction.php" method="POST" style="display:inline;">
-                                        <input type="hidden" name="friendID" value="<?= $req['userID'] ?>">
-                                        <button type="submit" name="action" value="accept" class="accept-btn">Accept</button>
-                                        <button type="submit" name="action" value="decline" class="decline-btn">Decline</button>
-                                    </form>
-                                </div>
-                            </div>
-                        <?php endforeach; ?>
-                    <?php else: ?>
-                        <div class="empty-message">
-                            <p>No incoming friend requests at this time</p>
-                        </div>
-                    <?php endif; ?>
-                </div>
-
-                <h3 class="infoh3">Sent Requests</h3>
-                <div class="sidebar-section">
-                    <?php if (!empty($sentRequests)): ?>
-                        <?php foreach ($sentRequests as $req): ?>
-                            <div class="request-card">
-                                <a href="viewProfile.php?userID=<?= $req['userID'] ?>" class="card-link"></a>
-                                <img src="<?= htmlspecialchars($req['profilePicture'] ?? 'Images/Icons/blackpfp.svg') ?>" class="request-pic">
-                                <div class="request-info">
-                                    <div class="request-name"><?= htmlspecialchars($req['userName']) ?></div>
-                                </div>
-                                <div class="request-actions">
-                                    <form action="friendAction.php" method="POST" style="display:inline;">
-                                        <input type="hidden" name="friendID" value="<?= $req['userID'] ?>">
-                                        <button type="submit" name="action" value="cancel" class="friend-page-btn">Cancel</button>
-                                    </form>
-                                </div>
-                            </div>
-                        <?php endforeach; ?>
-                    <?php else: ?>
-                        <div class="empty-message">
-                            <p>No pending friend requests</p>
-                        </div>
-                    <?php endif; ?>
+                <div class="user-icon">
+                    <a href="myProfile.php"><img src="Images/Icons/profileIcon.svg" alt="User Icon"></a>
                 </div>
             </div>
+            <ul id="nav-links">
+                <li>
+                    <a href="home.php" class="hoop-hub-button">
+                        <span class="icon"><img src="Images/Icons/hoopHubBallLogo.svg" alt="HoopHub Logo"></span>
+                        <span class="text">Home</span>
+                    </a>
+                </li>
+                <li><a href="courtSearch.php">Find Courts</a></li>
+                <li><a href="community.php">Community</a></li>
+                <li><a href="events.php">Events</a></li>
+                <li><a href="userSearch.php">User Search</a></li>
+                <!--<li><a href="gameInvite.php">Games</a></li>-->
+                <li><a href="friendsList.php">Friends List</a></li>
+                <li>
+                    <a href="myProfile.php" class="user-account-button">
+                        <span class="icon"><img src="Images/Icons/profileIcon.svg" alt="Profile Icon"></span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
 
-            <!-- Right Main Content -->
-            <div class="main">
-                <h1>Friends</h1>
-                <div class="friend-container">
-                    <?php if (!empty($friends)): ?>
-                        <?php foreach ($friends as $friend): ?>
-                            <div class="friend-card">
-                                <a href="viewProfile.php?userID=<?= $friend['userID'] ?>" class="card-link"></a>
-                                <div class="profile-pic-container">
-                                    <img src="<?= htmlspecialchars($friend['profilePicture'] ?? 'Images/Icons/blackpfp.svg') ?>" class="profile-pic">
-                                    <?php if ($friend['isFavorite']): ?>
-                                        <img src="Images/Icons/<?= $friend['isOnline'] ? 'favoriteOnline.svg' : 'favoriteOffline.svg' ?>"
-                                            class="status-icon favorite-icon"
-                                            title="<?= $friend['isOnline'] ? 'Favorite (Online)' : 'Favorite (Offline)' ?>">
+    <main class="main-content">
+        <!-- Left Sidebar -->
+        <div class="sidebar">
+            <h3 class="infoh3">Incoming Requests</h3>
+            <div class="sidebar-section">
+                <?php if (!empty($incomingRequests)): ?>
+                    <?php foreach ($incomingRequests as $req): ?>
+                        <div class="request-card">
+                            <a href="viewProfile.php?userID=<?= $req['userID'] ?>" class="card-link"></a>
+                            <img src="<?= htmlspecialchars($req['profilePicture'] ?? 'Images/Icons/blackpfp.svg') ?>" class="request-pic">
+                            <div class="request-info">
+                                <div class="request-name"><?= htmlspecialchars($req['userName']) ?></div>
+                            </div>
+                            <div class="request-actions">
+                                <form action="friendAction.php" method="POST" style="display:inline;">
+                                    <input type="hidden" name="friendID" value="<?= $req['userID'] ?>">
+                                    <button type="submit" name="action" value="accept" class="accept-btn">Accept</button>
+                                    <button type="submit" name="action" value="decline" class="decline-btn">Decline</button>
+                                </form>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <div class="empty-message">
+                        <p>No incoming friend requests at this time</p>
+                    </div>
+                <?php endif; ?>
+            </div>
+
+            <h3 class="infoh3">Sent Requests</h3>
+            <div class="sidebar-section">
+                <?php if (!empty($sentRequests)): ?>
+                    <?php foreach ($sentRequests as $req): ?>
+                        <div class="request-card">
+                            <a href="viewProfile.php?userID=<?= $req['userID'] ?>" class="card-link"></a>
+                            <img src="<?= htmlspecialchars($req['profilePicture'] ?? 'Images/Icons/blackpfp.svg') ?>" class="request-pic">
+                            <div class="request-info">
+                                <div class="request-name"><?= htmlspecialchars($req['userName']) ?></div>
+                            </div>
+                            <div class="request-actions">
+                                <form action="friendAction.php" method="POST" style="display:inline;">
+                                    <input type="hidden" name="friendID" value="<?= $req['userID'] ?>">
+                                    <button type="submit" name="action" value="cancel" class="friend-page-btn">Cancel</button>
+                                </form>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <div class="empty-message">
+                        <p>No pending friend requests</p>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </div>
+
+        <!-- Right Main Content -->
+        <div class="main">
+            <h1>Friends</h1>
+            <div class="friend-container">
+                <?php if (!empty($friends)): ?>
+                    <?php foreach ($friends as $friend): ?>
+                        <div class="friend-card">
+                            <a href="viewProfile.php?userID=<?= $friend['userID'] ?>" class="card-link"></a>
+                            <div class="profile-pic-container">
+                                <img src="<?= htmlspecialchars($friend['profilePicture'] ?? 'Images/Icons/blackpfp.svg') ?>" class="profile-pic">
+                                <?php if ($friend['isFavorite']): ?>
+                                    <img src="Images/Icons/<?= $friend['isOnline'] ? 'favoriteOnline.svg' : 'favoriteOffline.svg' ?>"
+                                        class="status-icon favorite-icon"
+                                        title="<?= $friend['isOnline'] ? 'Favorite (Online)' : 'Favorite (Offline)' ?>">
+                                <?php else: ?>
+                                    <img src="Images/Icons/<?= $friend['isOnline'] ? 'friendOnline.svg' : 'friendOffline.svg' ?>"
+                                        class="status-icon friend-icon"
+                                        title="<?= $friend['isOnline'] ? 'Online' : 'Offline' ?>">
+                                <?php endif; ?>
+                            </div>
+                            <div class="friend-info">
+                                <div class="friend-name"><?= htmlspecialchars($friend['userName']) ?></div>
+                                <div class="friend-status">
+                                    <?php if ($friend['activeCourtID']): ?>
+                                        Playing at <a href="courtDetails.php?courtID=<?= $friend['activeCourtID'] ?>" class="court-link"><?= htmlspecialchars($friend['activeCourtName']) ?></a>
+                                    <?php elseif ($friend['lastCourtID']): ?>
+                                        Last played at <a href="courtDetails.php?courtID=<?= $friend['lastCourtID'] ?>" class="last-played-link"><?= htmlspecialchars($friend['lastCourtName']) ?></a>
+                                        <?= formatLastPlayedTime($friend['lastPlayedTime']) ?>
                                     <?php else: ?>
-                                        <img src="Images/Icons/<?= $friend['isOnline'] ? 'friendOnline.svg' : 'friendOffline.svg' ?>"
-                                            class="status-icon friend-icon"
-                                            title="<?= $friend['isOnline'] ? 'Online' : 'Offline' ?>">
+                                        Never played
                                     <?php endif; ?>
                                 </div>
-                                <div class="friend-info">
-                                    <div class="friend-name"><?= htmlspecialchars($friend['userName']) ?></div>
-                                    <div class="friend-status">
-                                        <?php if ($friend['activeCourtID']): ?>
-                                            Playing at <a href="courtDetails.php?courtID=<?= $friend['activeCourtID'] ?>" class="court-link"><?= htmlspecialchars($friend['activeCourtName']) ?></a>
-                                        <?php elseif ($friend['lastCourtID']): ?>
-                                            Last played at <a href="courtDetails.php?courtID=<?= $friend['lastCourtID'] ?>" class="last-played-link"><?= htmlspecialchars($friend['lastCourtName']) ?></a>
-                                            <?= formatLastPlayedTime($friend['lastPlayedTime']) ?>
-                                        <?php else: ?>
-                                            Never played
-                                        <?php endif; ?>
-                                    </div>
-                                </div>
-                                <div class="friend-actions">
-                                    <div class="message-btn-wrapper tooltip">
-                                        <a href="messageThread.php?recipient_id=<?= $friend['userID'] ?>">
-                                            <button class="friend-page-btn">Message</button>
-                                            <?php if ($friend['unreadCount'] > 0): ?>
-                                                <span class="unread-message-dot visible"
-                                                    data-count="<?= $friend['unreadCount'] ?>"></span>
-                                                <span class="tooltiptext">
-                                                    <?= $friend['unreadCount'] ?> unread <?= ($friend['unreadCount'] == 1) ? 'message' : 'messages' ?>
-                                                </span>
-                                            <?php endif; ?>
-                                        </a>
-                                    </div>
-                                    <button type="button" onclick="confirmRemove(<?= $friend['userID'] ?>)" class="friend-page-btn">Remove</button>
-                                </div>
                             </div>
-                        <?php endforeach; ?>
-                    <?php else: ?>
-                        <div class="empty-message">
-                            <p>Add friends to see where they're playing and connect on the court!</p>
-                            <a href="userSearch.php" class="friend-page-btn">Find Friends</a>
+                            <div class="friend-actions">
+                                <div class="message-btn-wrapper tooltip">
+                                    <a href="messageThread.php?recipient_id=<?= $friend['userID'] ?>">
+                                        <button class="friend-page-btn">Message</button>
+                                        <?php if ($friend['unreadCount'] > 0): ?>
+                                            <span class="unread-message-dot visible"
+                                                data-count="<?= $friend['unreadCount'] ?>"></span>
+                                            <span class="tooltiptext">
+                                                <?= $friend['unreadCount'] ?> unread <?= ($friend['unreadCount'] == 1) ? 'message' : 'messages' ?>
+                                            </span>
+                                        <?php endif; ?>
+                                    </a>
+                                </div>
+                                <button type="button" onclick="confirmRemove(<?= $friend['userID'] ?>)" class="friend-page-btn">Remove</button>
+                            </div>
                         </div>
-                    <?php endif; ?>
-                </div>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <div class="empty-message">
+                        <p>Add friends to see where they're playing and connect on the court!</p>
+                        <a href="userSearch.php" class="friend-page-btn">Find Friends</a>
+                    </div>
+                <?php endif; ?>
             </div>
-        </main>
+        </div>
+    </main>
 
-        <div id="removeFriendPopup" class="popup">
-            <div class="popup-content">
-                <span class="close">&times;</span>
-                <p>Are you sure you want to remove this user as a friend?</p>
-                <div class="popup-buttons">
-                    <button id="confirmRemoveBtn" class="trainer-rsvp-button">Yes</button>
-                    <button id="cancelRemoveBtn" class="trainer-rsvp-button">Cancel</button>
-                </div>
+    <div id="removeFriendPopup" class="popup">
+        <div class="popup-content">
+            <span class="close">&times;</span>
+            <p>Are you sure you want to remove this user as a friend?</p>
+            <div class="popup-buttons">
+                <button id="confirmRemoveBtn" class="trainer-rsvp-button">Yes</button>
+                <button id="cancelRemoveBtn" class="trainer-rsvp-button">Cancel</button>
             </div>
         </div>
     </div>
