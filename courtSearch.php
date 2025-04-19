@@ -416,10 +416,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                             </div>
                         </a>
                     <?php endforeach; ?>
-                    <!-- Load More Button -->
-                    <?php if (count($courtsWindow) >= $limit): ?>
-                        <button class="load-more" id="load-more-button" data-page="<?php echo $page + 1; ?>">Load More</button>
-                    <?php endif; ?>
+                    <!-- Load More Button in The Future -->
 
                 </section>
             </div>
