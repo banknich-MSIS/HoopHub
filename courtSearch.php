@@ -271,6 +271,12 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
                     <input type="text" id="court-count" name="court-count" required class="popup-input" pattern="^\d+(\.5)?$" title="Please enter a whole number (e.g., 1) or a number ending with .5 (e.g., 1.5)." placeholder="e.g., 1, 1.5, 2">
                 </div>
 
+                <div class="form-field">
+                    <label for="courtPhoto" class="popup-label-add-court">Upload Court Photo</label>
+                    <input type="file" id="courtPhoto" name="courtPhoto" accept="image/*" class="popup-input">
+                </div>
+
+
                 <!-- Submit Button -->
                 <div class="form-field">
                     <button type="submit" class="popup-button">Add Court</button>
