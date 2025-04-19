@@ -198,7 +198,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
         <div class="popup-content-add-court">
             <span class="close">&times;</span>
             <h2 class="popup-header">Add a Basketball Court</h2>
-            <form method="post" action="addCourt.php" class="add-court-content">
+            <form method="post" action="addCourt.php" class="add-court-content" enctype="multipart/form-data">
                 <!-- Address Fields -->
                 <div class="form-field">
                     <label for="street" class="popup-label-add-court">Street Address<span style="color:red">*</span></label>
