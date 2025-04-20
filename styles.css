@@ -4047,24 +4047,6 @@ textarea#event-description {
 
 @media (max-width: 768px) {
   /* CALENDAR AREA */
-  body.page-community .events-container {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    align-items: center;
-    width: 100%;
-  }
-
-  body.page-community .events-calendar {
-    width: 90%;
-    margin: 0 auto;
-  }
-
-  body.page-community .events-content {
-    width: 100%;
-    margin-top: 10px;
-  }
-
   body.page-community #calendar {
     height: 500px;
     padding: 10px;
@@ -4080,6 +4062,7 @@ textarea#event-description {
 
   body.page-community .fc-toolbar-title {
     font-size: 1.2rem;
+    font-weight: bold;
     text-align: center;
   }
 
@@ -4095,110 +4078,114 @@ textarea#event-description {
 
   body.page-community .fc-col-header-cell {
     font-size: 0.8rem;
+    padding: 6px 0;
   }
 
-  /* FILTER SECTION */
+  /* STACK EVENTS CORRECTLY */
+  body.page-community .events-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    width: 100%;
+  }
+
+  /* FILTER FIX */
   body.page-community .filter-form {
     flex-direction: column;
     width: 100%;
     padding: 10px;
-    margin-bottom: 15px;
-    background-color: var(--accent-color2);
     box-sizing: border-box;
+    background-color: var(--accent-color2);
+    margin-bottom: 15px;
+  }
+
+  body.page-community .filter-section {
+    width: 100%;
+    text-align: center;
   }
 
   body.page-community .filter-group {
-    width: 90%;
+    width: 100%;
     justify-content: center;
-    margin: 5px auto;
   }
 
-  /* CAROUSEL */
+  /* CAROUSEL FIX */
   body.page-community .events-carousel {
     width: 95%;
     margin: 0 auto;
+    position: relative;
+    z-index: 2;
   }
 
   body.page-community .event-card {
-    position: relative;
+    position: absolute;
     width: 100%;
-    margin-bottom: 20px;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+  }
+
+  body.page-community .event-card.active {
+    opacity: 1;
+    position: absolute;
   }
 
   body.page-community .carousel-rsvp-button {
     width: 80%;
     font-size: 14px;
-    margin: 10px auto 0 auto;
   }
 
   body.page-community .carousel-progress {
-    margin-top: 12px;
-    margin-bottom: 20px;
-    text-align: center;
+    margin-top: 10px;
   }
 
   body.page-community .see-more-button {
     width: 80%;
     margin: 20px auto 10px auto;
     display: block;
+    z-index: 2;
+    position: relative;
   }
 
-  /* TRAINERS SECTION FIX */
-  body.page-community .trainers-section {
-    padding-top: 30px;
+  /* TRAINERS SECTION: CLEAN CENTERED CARDS */
+  body.page-community .trainers-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
   }
 
   body.page-community .trainers-img-column {
-    display: none;
     width: 0;
+    display: none;
   }
 
   body.page-community .trainers-column {
     width: 95%;
     gap: 15px;
     padding: 10px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
     align-items: center;
   }
 
   body.page-community .trainer-card {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 15px;
+    flex-direction: column;
+    text-align: center;
     width: 100%;
-    max-width: 600px;
-    box-sizing: border-box;
-  }
-
-  body.page-community .trainer-image {
-    width: 40px;
-    height: 40px;
-    min-width: 40px;
+    max-width: 500px;
   }
 
   body.page-community .trainer-details h2 {
     font-size: 1rem;
-    margin-bottom: 5px;
   }
 
   body.page-community .trainer-details h3 {
     font-size: 0.85rem;
-    margin: 0;
-  }
-
-  body.page-community .trainer-rsvp-button {
-    padding: 6px 12px;
-    font-size: 0.8rem;
   }
 
   .trainers-section h1 {
     font-size: 1.4rem;
     text-align: center;
-    margin-bottom: 10px;
   }
 
   /* COURTS SECTION */
@@ -4225,15 +4212,15 @@ textarea#event-description {
     padding: 3%;
   }
 
-  /* SECTION SPACING GUARD */
-  body.page-community .events-section,
-  body.page-community .trainers-section,
-  body.page-community .courts-section {
-    padding-bottom: 30px;
+  /* GENERAL STACK CLEANUP */
+  body.page-community .community-container {
+    display: flex;
+    flex-direction: column;
   }
 
-  body.page-community .main-content {
-    overflow-x: hidden;
+  body.page-community .events-near-you,
+  body.page-community .calendar-section {
+    width: 100%;
   }
 }
 
