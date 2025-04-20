@@ -2086,6 +2086,12 @@ unset($court); // Break the reference
             });
 
             // ========== HAMBURGER MENU FUNCTIONALITY ==========
+            const hamburger = document.querySelector(".hamburger");
+            const navLinks = document.getElementById("nav-links");
+            const overlay = document.getElementById("overlay");
+            const body = document.body;
+            const header = document.querySelector("header");
+
             if (hamburger && navLinks && overlay && header) {
                 function openNav() {
                     navLinks.classList.add("active");
