@@ -726,6 +726,9 @@ unset($court); // Break the reference
                 }
             });
 
+            // Overlay click event
+            overlay.addEventListener("click", closeNav);
+
 
 
             loadUpcomingEvents();
