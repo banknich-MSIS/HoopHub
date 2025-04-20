@@ -4682,7 +4682,7 @@ button.icon-button {
   color: var(--primary-color);
 }
 
-/* Base layout fix */
+/* ========== BASE LAYOUT FIXES FOR FRIENDS PAGE ========== */
 body.page-friends {
   display: flex;
   flex-direction: column;
@@ -4695,11 +4695,19 @@ body.page-friends main.main-content {
   flex-direction: column;
 }
 
-body.page-friends .friend-container {
-  padding-bottom: 100px; /* Leaves room for footer to breathe */
+body.page-friends footer {
+  flex-shrink: 0; /* THIS IS THE KEY FOOTER FIX */
 }
 
-/* MOBILE VIEW */
+body.page-friends .friend-container {
+  padding-bottom: 100px; /* Leaves room for footer to breathe */
+  gap: 15px; /* Consistent card spacing for desktop too */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ========== MOBILE VIEW FIXES ========== */
 @media (max-width: 768px) {
   html, body {
     width: 100%;
@@ -4744,7 +4752,7 @@ body.page-friends .friend-container {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 15px; /* SPACING BETWEEN CARDS – restored */
+    gap: 15px; /* SPACING BETWEEN CARDS */
     padding-bottom: 100px; /* Avoid footer overlap */
     box-sizing: border-box;
   }
