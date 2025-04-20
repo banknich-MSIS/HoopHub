@@ -267,6 +267,7 @@ unset($court); // Break the reference
 <body>
 
     <header>
+    <div class="overlay" id="overlay"></div>
         <nav>
             <!-- Mobile-Specific Elements -->
             <div class="mobile-nav">
