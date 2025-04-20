@@ -4683,44 +4683,66 @@ button.icon-button {
 }
 
 @media (max-width: 768px) {
-  body.page-friends .main-content {
+  html, body {
+    width: 100%;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+  }
+
+  body.page-friends {
+    display: flex;
     flex-direction: column;
+    min-height: 100vh;
+  }
+
+  body.page-friends main.main-content {
+    flex-grow: 1;
+    width: 100%;
     padding: 10px;
+    box-sizing: border-box;
   }
 
   body.page-friends .sidebar,
   body.page-friends .main {
     width: 100%;
     padding: 10px;
+    box-sizing: border-box;
   }
 
   body.page-friends .sidebar-section {
-    width: 100%;
+    width: 90%;
+    max-width: 100%;
     height: auto;
-    max-height: none;
     padding: 10px;
-    margin-bottom: 20px;
+    margin: 0 auto 20px auto;
+    box-sizing: border-box;
   }
 
   body.page-friends .friend-container {
     width: 100%;
-    height: auto;
-    overflow-y: visible;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 80px; /* crucial padding to avoid footer overlap */
+    box-sizing: border-box;
   }
 
   body.page-friends .friend-card,
   body.page-friends .request-card {
+    width: 85%;
     flex-direction: row;
     align-items: center;
-    height: auto;
     padding: 10px;
     gap: 10px;
+    box-sizing: border-box;
   }
 
   body.page-friends .profile-pic-container,
   body.page-friends .request-pic {
-    width: 50px !important;
-    height: 50px !important;
+    width: 45px !important;
+    height: 45px !important;
   }
 
   body.page-friends .profile-pic,
@@ -4743,7 +4765,7 @@ button.icon-button {
   }
 
   body.page-friends .friend-status {
-    font-size: 0.8rem;
+    font-size: 0.75rem;
   }
 
   body.page-friends .friend-actions,
@@ -4756,7 +4778,7 @@ button.icon-button {
 
   body.page-friends .friend-page-btn,
   body.page-friends .request-actions button {
-    padding: 6px 14px;
+    padding: 6px 12px;
     font-size: 0.75rem;
     width: 100%;
   }
@@ -4764,6 +4786,7 @@ button.icon-button {
   body.page-friends .empty-message {
     font-size: 1rem;
     padding: 10px 5px;
+    text-align: center;
   }
 
   body.page-friends .tooltip .tooltiptext {
