@@ -3670,21 +3670,6 @@ textarea#event-description {
   white-space: nowrap;
 }
 
-@media (max-width: 768px) {
-  #calendar {
-    height: 400px; /* Adjust height for smaller screens */
-  }
-
-  .fc-header-toolbar {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .fc-toolbar-title {
-    font-size: 1.2em;
-  }
-}
-
 .event-details {
   height: 40%; /* Banner takes up 40% of the card */
   padding: 3%;
@@ -3932,28 +3917,6 @@ textarea#event-description {
   padding: 5%;
 }
 
-/* Responsive Adjustments */
-@media (max-width: 768px) {
-  .trainers-container {
-    grid-template-columns: 1fr;
-    height: auto;
-  }
-
-  .trainer-card {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .trainer-details {
-    padding-right: 0;
-    margin-bottom: 10px;
-  }
-
-  .trainer-details h2 {
-    text-align: center;
-  }
-}
-
 /* Courts Section */
 .courts-section {
   padding: 3%;
@@ -4065,19 +4028,6 @@ textarea#event-description {
   font-size: 25px;
 }
 
-@media (max-width: 768px) {
-  .check-btn {
-    background-color: var(--accent-color);
-    color: white;
-    border: none;
-    padding: 3%;
-    border-radius: 5px;
-    cursor: pointer;
-    width: 35vw;
-    font-size: 3.5vw;
-  }
-}
-
 .see-more-button {
   display: inline-block;
   margin-top: 3%;
@@ -4096,94 +4046,178 @@ textarea#event-description {
 }
 
 @media (max-width: 768px) {
-  .community-container {
-    display: flex;
-    flex-direction: column;
-  }
-
-
-  .events-near-you {
-    order: 1;
-    width: 100%;
-  }
- 
-  .calendar-section {
-    order: 2;
-    width: 100%;
-  }
-
-}
-
-@media (max-width: 768px) {
-  #calendar {
+  /* Scope only to community page */
+  body.page-community #calendar {
     height: auto;
     padding: 10px;
     font-size: 0.9rem;
   }
 
-  .fc-dayGridMonth-view .fc-scrollgrid {
-    border-radius: 8px;
-    overflow: hidden;
-  }
-
-  .fc-header-toolbar {
+  body.page-community .fc-header-toolbar {
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
     padding: 10px 0;
   }
 
-  .fc-toolbar-title {
+  body.page-community .fc-toolbar-title {
     font-size: 1.3rem;
     font-weight: bold;
   }
-  
-  .fc-button {
+
+  body.page-community .fc-button {
     font-size: 0.8rem;
     padding: 6px 10px;
   }
 
-    /* Day Numbers */
-  .fc-daygrid-day-number {
+  body.page-community .fc-daygrid-day-number {
     font-size: 0.75rem;
     padding: 2px 5px;
   }
 
-    /* Cell Content */
-  .fc-daygrid-day-frame {
+  body.page-community .fc-daygrid-day-frame {
     padding: 6px;
   }
 
-      /* Event Appearance */
-  .fc-daygrid-event {
+  body.page-community .fc-daygrid-event {
     font-size: 0.75rem;
     padding: 3px 6px;
     line-height: 1.2;
-    white-space: normal; /* Let event titles wrap */
+    white-space: normal;
     border-radius: 4px;
   }
 
-  .fc-daygrid-event-dot {
+  body.page-community .fc-daygrid-event-dot {
     width: 6px;
     height: 6px;
     margin-top: 1px;
   }
 
-  .fc-daygrid-event-harness {
+  body.page-community .fc-daygrid-event-harness {
     margin-bottom: 2px;
   }
 
-  .fc-event-title {
+  body.page-community .fc-event-title {
     line-height: 1.2;
     overflow-wrap: break-word;
   }
 
-  /* Column Headers (e.g., Sun, Mon, etc.) */
-  .fc-col-header-cell {
+  body.page-community .fc-col-header-cell {
     font-size: 0.8rem;
     padding: 6px 0;
   }
 
+  /* EVENTS SECTION STACKING */
+  body.page-community .events-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  body.page-community .filter-form {
+    flex-direction: column;
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+  }
+
+  body.page-community .events-carousel {
+    width: 100%;
+    height: auto;
+  }
+
+  body.page-community .event-card {
+    position: relative;
+    width: 100%;
+  }
+
+  body.page-community .carousel-rsvp-button {
+    width: 80%;
+    font-size: 16px;
+  }
+
+  body.page-community .carousel-progress {
+    margin-top: 10px;
+  }
+
+  body.page-community .see-more-button {
+    width: 80%;
+    margin: 15px auto;
+    display: block;
+  }
+
+  /* TRAINERS SECTION: IMAGE ABOVE CARDS */
+  body.page-community .trainers-container {
+    flex-direction: column;
+    height: auto;
+    max-width: 100%;
+  }
+
+  body.page-community .trainers-img-column {
+    order: -1;
+    width: 100%;
+    height: auto;
+  }
+
+  body.page-community .trainers-img-column img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  body.page-community .trainers-column {
+    width: 100%;
+    gap: 15px;
+    padding: 10px;
+  }
+
+  body.page-community .trainer-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  body.page-community .trainer-details {
+    padding-right: 0;
+    margin-bottom: 10px;
+  }
+
+  body.page-community .trainer-details h2 {
+    text-align: center;
+  }
+
+  /* COURT SECTION: SINGLE COLUMN */
+  body.page-community .courts-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  body.page-community .community-court-card {
+    width: 100%;
+    height: auto;
+  }
+
+  body.page-community .community-court-banner h2,
+  body.page-community .community-court-banner p {
+    font-size: 16px;
+  }
+
+  /* CHECK-IN BUTTON */
+  body.page-community .check-btn {
+    width: 35vw;
+    font-size: 3.5vw;
+    padding: 3%;
+  }
+
+  /* Optional: container stacking helpers */
+  body.page-community .community-container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  body.page-community .events-near-you,
+  body.page-community .calendar-section {
+    width: 100%;
+  }
 }
 
 /*////////////////////////////////// GAME INVITE PAGE /////////////////////////////////////////*/
