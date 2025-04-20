@@ -55,7 +55,7 @@ $userID = $_SESSION['user']['userID'] ?? null;
     </style>
 </head>
 
-<body>
+<body class="page-community">
     <header>
         <nav>
             <!-- Mobile-Specific Elements -->
