@@ -701,6 +701,14 @@ unset($court); // Break the reference
             const deleteButton = document.getElementById("eventDetailsDeleteButton");
             const createEvent = document.getElementById("event-popup");
 
+            // Function to open the navigation menu
+            function openNav() {
+                navLinks.classList.add("active");
+                overlay.style.display = "block"; // Show overlay
+                body.classList.add("nav-open"); // Prevent scrolling
+                setOverlayTop(); // Ensure overlay is positioned correctly
+            }
+
 
 
             loadUpcomingEvents();
