@@ -233,30 +233,32 @@ $userID = $_SESSION['user']['userID'] ?? null;
                 <!-- Right Column (2fr) -->
                 <div class="events-content">
                     <!-- Filter Section -->
-                    <!-- Mobile Filter Toggle Button -->
+                   <!-- Mobile Toggle Button -->
+                    <button type="button" class="toggle-event-filter-btn">Search / Filter</button>
+
+                    <!-- Filter Section Wrapper -->
                     <div class="event-mobile-filter-wrapper">
-                        <button type="button" class="toggle-event-filter-btn">Search / Filter Events</button>
-                        <div id="eventFilterBar" class="event-filter-bar">
-                            <!-- Original Filter Form -->
-                            <form id="filterForm" class="filter-form">
-                                <div class="filter-group">
-                                    <label for="eventType">Event Type:</label>
-                                    <select id="eventType" name="eventType">
-                                        <option value="" <?php echo (empty($eventType)) ? 'selected' : ''; ?>>All</option>
-                                        <option value="Game" <?php echo ($eventType === 'Game') ? 'selected' : ''; ?>>Game</option>
-                                        <option value="Practice" <?php echo ($eventType === 'Practice') ? 'selected' : ''; ?>>Practice</option>
-                                        <option value="Tournament" <?php echo ($eventType === 'Tournament') ? 'selected' : ''; ?>>Tournament</option>
-                                    </select>
-                                </div>
+                    <div id="eventFilterBar" class="event-filter-bar">
+                        <h2 class="filter-heading">Filter Events</h2>
+                        <form id="filterForm" class="filter-form">
+                            <!-- Your original filters go here -->
+                            <div class="filter-group">
+                                <label for="eventType">Event Type:</label>
+                                <select id="eventType" name="eventType">
+                                    <option value="" <?php echo (empty($eventType)) ? 'selected' : ''; ?>>All</option>
+                                    <option value="Game" <?php echo ($eventType === 'Game') ? 'selected' : ''; ?>>Game</option>
+                                    <option value="Practice" <?php echo ($eventType === 'Practice') ? 'selected' : ''; ?>>Practice</option>
+                                    <option value="Tournament" <?php echo ($eventType === 'Tournament') ? 'selected' : ''; ?>>Tournament</option>
+                                </select>
+                            </div>
 
-                                <div class="filter-group">
-                                    <label for="zipCode">Zip Code:</label>
-                                    <input type="text" id="zipCode" name="zipCode" placeholder="Enter your zip code" value="<?php echo htmlspecialchars($zipCode); ?>">
-                                </div>
+                            <div class="filter-group">
+                                <label for="zipCode">Zip Code:</label>
+                                <input type="text" id="zipCode" name="zipCode" placeholder="Enter your zip code" value="<?php echo htmlspecialchars($zipCode); ?>">
+                            </div>
 
-                                <button type="submit" class="apply-button">Apply Filters</button>
-                            </form>
-                        </div>
+                            <button type="submit" class="apply-button">Apply Filters</button>
+                        </form>
                     </div>
 
                     <div class="events-carousel">
@@ -590,15 +592,6 @@ $userID = $_SESSION['user']['userID'] ?? null;
 
                         // Hide the overlay
                         toggleOverlay();
-                    }
-
-                    const toggleBtn = document.querySelector('.toggle-event-filter-btn');
-                    const filterBar = document.getElementById('eventFilterBar');
-
-                    if (toggleBtn && filterBar) {
-                        toggleBtn.addEventListener('click', function () {
-                            filterBar.classList.toggle('show');
-                        });
                     }
                 });
             }
@@ -1518,6 +1511,15 @@ $userID = $_SESSION['user']['userID'] ?? null;
             // Update the top value on window resize (in case the header height changes)
             window.addEventListener("resize", setOverlayTop);
 
+            const toggleBtn = document.querySelector('.toggle-event-filter-btn');
+            const filterBar = document.getElementById('eventFilterBar');
+
+            if (toggleBtn && filterBar) {
+                toggleBtn.addEventListener('click', () => {
+                    filterBar.classList.toggle('show');
+                });
+            }
+        
         });
     </script>
 </body>
