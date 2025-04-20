@@ -4102,8 +4102,9 @@ textarea#event-description {
     font-size: 0.9rem;
   }
 
-  .fc {
-    font-size: 0.85rem;
+  .fc-dayGridMonth-view .fc-scrollgrid {
+    border-radius: 8px;
+    overflow: hidden;
   }
 
   .fc-header-toolbar {
