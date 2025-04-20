@@ -4100,6 +4100,11 @@ textarea#event-description {
     display: flex;
     flex-direction: column;
   }
+
+  .calendar-section {
+    order: 1;
+  }
+
 }
 
 @media (max-width: 768px) {
