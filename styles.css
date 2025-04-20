@@ -4118,16 +4118,22 @@ textarea#event-description {
     font-size: 1.3rem;
     font-weight: bold;
   }
+  
   .fc-button {
     font-size: 0.8rem;
     padding: 6px 10px;
   }
 
     /* Day Numbers */
-    .fc-daygrid-day-number {
-      font-size: 0.75rem;
-      padding: 2px 5px;
-    }
+  .fc-daygrid-day-number {
+    font-size: 0.75rem;
+    padding: 2px 5px;
+  }
+
+    /* Cell Content */
+  .fc-daygrid-day-frame {
+    padding: 6px;
+  }
 
       /* Event Appearance */
   .fc-daygrid-event {
