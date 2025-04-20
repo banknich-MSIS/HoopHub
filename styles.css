@@ -4123,6 +4123,11 @@ textarea#event-description {
     padding: 6px 10px;
   }
 
+    /* Day Numbers */
+    .fc-daygrid-day-number {
+      font-size: 0.75rem;
+      padding: 2px 5px;
+    }
 
 }
 
