@@ -4566,7 +4566,6 @@ button.icon-button {
   align-items: center;
 }
 
-/* Status circle for active users */
 .status-circle.active {
   background-color: green;
   width: 10px;
@@ -4576,7 +4575,6 @@ button.icon-button {
   margin-right: 5px;
 }
 
-/* Status circle for inactive users */
 .status-circle.inactive {
   background-color: red;
   width: 10px;
@@ -4586,7 +4584,6 @@ button.icon-button {
   margin-right: 5px;
 }
 
-/* Status text */
 .status-text.green {
   color: green;
   font-weight: bold;
@@ -4645,7 +4642,6 @@ button.icon-button {
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
 }
 
-/* Filter Options - Radio Buttons */
 .filter-container label {
   font-size: 1rem;
   margin-right: 15px;
@@ -4655,14 +4651,12 @@ button.icon-button {
   align-items: center;
 }
 
-/* Style radio buttons */
 .filter-container input[type="radio"] {
   margin-right: 5px;
   accent-color: var(--primary-color);
   transform: scale(1.2);
 }
 
-/* Apply Filters Button */
 .filter-container button {
   background-color: var(--primary-color);
   color: white;
@@ -4682,32 +4676,30 @@ button.icon-button {
   color: var(--primary-color);
 }
 
-/* ========== BASE LAYOUT FIXES FOR FRIENDS PAGE ========== */
+/* ======= FINALIZED PAGE STRUCTURE (NON-FLEX) ======= */
 body.page-friends {
-  display: flex;
-  flex-direction: column;
   min-height: 100vh;
+  display: block;
 }
 
 body.page-friends main.main-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
+  width: 100%;
+  display: block;
 }
 
 body.page-friends footer {
-  flex-shrink: 0; /* THIS IS THE KEY FOOTER FIX */
+  margin-top: 40px;
 }
 
 body.page-friends .friend-container {
-  padding-bottom: 100px; /* Leaves room for footer to breathe */
-  gap: 15px; /* Consistent card spacing for desktop too */
+  padding-bottom: 100px;
+  gap: 15px;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-/* ========== MOBILE VIEW FIXES ========== */
+/* ======= MOBILE VIEW FIXES ======= */
 @media (max-width: 768px) {
   html, body {
     width: 100%;
@@ -4717,15 +4709,13 @@ body.page-friends .friend-container {
   }
 
   body.page-friends {
-    display: flex;
-    flex-direction: column;
     min-height: 100vh;
+    display: block;
   }
 
   body.page-friends main.main-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
+    width: 100%;
+    display: block;
     padding: 10px;
     box-sizing: border-box;
   }
@@ -4752,8 +4742,8 @@ body.page-friends .friend-container {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 15px; /* SPACING BETWEEN CARDS */
-    padding-bottom: 100px; /* Avoid footer overlap */
+    gap: 15px;
+    padding-bottom: 100px;
     box-sizing: border-box;
   }
 
