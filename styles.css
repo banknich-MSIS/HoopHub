@@ -4787,7 +4787,16 @@ button.icon-button {
   body.page-friends .tooltip .tooltiptext {
     font-size: 0.65rem;
   }
-} /* END MOBILE VIEW */
+
+  body.page-friends .main {
+    order: 1; /* show first */
+  }
+  
+  body.page-friends .sidebar {
+    order: 2; /* show second */
+  }
+
+} 
 
 /*///////////////////////////////////// VIEW MY PROFILE PAGE /////////////////////////////////////////*/
 
