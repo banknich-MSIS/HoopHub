@@ -709,6 +709,13 @@ unset($court); // Break the reference
                 setOverlayTop(); // Ensure overlay is positioned correctly
             }
 
+            // Function to close the navigation menu
+            function closeNav() {
+                navLinks.classList.remove("active");
+                overlay.style.display = "none"; // Hide overlay
+                body.classList.remove("nav-open"); // Allow scrolling
+            }
+
 
 
             loadUpcomingEvents();
