@@ -716,6 +716,12 @@ unset($court); // Break the reference
                 body.classList.remove("nav-open"); // Allow scrolling
             }
 
+            // Function to set the overlay's top position
+            function setOverlayTop() {
+                const headerHeight = header.offsetHeight; // Get the height of the header
+                overlay.style.top = `${headerHeight}px`; // Set the overlay's top value
+            }
+
             // Hamburger menu click event
             hamburger.addEventListener("click", function(event) {
                 event.stopPropagation(); // Prevent the click from bubbling up to the overlay
