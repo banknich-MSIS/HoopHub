@@ -4705,6 +4705,7 @@ button.icon-button {
   body.page-friends .friend-container {
     width: 100%;
     height: auto;
+    overflow-y: visible;
   }
 
   body.page-friends .friend-card,
