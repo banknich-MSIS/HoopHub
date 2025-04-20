@@ -2085,45 +2085,46 @@ unset($court); // Break the reference
             });
 
             // ========== HAMBURGER MENU FUNCTIONALITY ==========
-            document.addEventListener("DOMContentLoaded", function() {
             const hamburger = document.querySelector(".hamburger");
             const navLinks = document.getElementById("nav-links");
             const overlay = document.getElementById("overlay");
             const body = document.body;
             const header = document.querySelector("header");
 
-            function openNav() {
-                navLinks.classList.add("active");
-                overlay.style.display = "block";
-                body.classList.add("nav-open");
-                setOverlayTop();
-            }
-
-            function closeNav() {
-                navLinks.classList.remove("active");
-                overlay.style.display = "none";
-                body.classList.remove("nav-open");
-            }
-
             function setOverlayTop() {
-                overlay.style.top = `${header.offsetHeight}px`;
+                const overlay = document.getElementById("overlay");
+                const header = document.querySelector("header");
+                if (overlay && header) {
+                    overlay.style.top = `${header.offsetHeight}px`;
+                }
             }
 
-            hamburger.addEventListener("click", function(event) {
-                event.stopPropagation();
-                navLinks.classList.contains("active") ? closeNav() : openNav();
-            });
-
-            overlay.addEventListener("click", closeNav);
-
-            document.addEventListener("click", function(event) {
-                if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) {
-                    closeNav();
-                }
-            });
-
-            setOverlayTop();
             window.addEventListener("resize", setOverlayTop);
+            setOverlayTop();
+
+            if (hamburger && navLinks && overlay && header) {
+                function openNav() {
+                    navLinks.classList.add("active");
+                    overlay.style.display = "block";
+                    body.classList.add("nav-open");
+                }
+
+                function closeNav() {
+                    navLinks.classList.remove("active");
+                    overlay.style.display = "none";
+                    body.classList.remove("nav-open");
+                }
+
+                hamburger.addEventListener("click", (event) => {
+                    event.stopPropagation();
+                    navLinks.classList.contains("active") ? closeNav() : openNav();
+                });
+
+                overlay.addEventListener("click", closeNav);
+                document.addEventListener("click", (event) => {
+                    if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) closeNav();
+                });
+            }
         });
     </script>
 </body>
