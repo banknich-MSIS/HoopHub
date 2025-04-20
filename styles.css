@@ -4103,6 +4103,7 @@ textarea#event-description {
 
   .calendar-section {
     order: 1;
+    width: 100%;
   }
 
   .events-near-you {
