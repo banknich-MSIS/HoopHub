@@ -719,6 +719,12 @@ unset($court); // Break the reference
             // Hamburger menu click event
             hamburger.addEventListener("click", function(event) {
                 event.stopPropagation(); // Prevent the click from bubbling up to the overlay
+                if (navLinks.classList.contains("active")) {
+                    closeNav();
+                } else {
+                    openNav();
+                }
+            });
 
 
 
