@@ -4094,6 +4094,19 @@ textarea#event-description {
 .see-more-button:hover {
   background-color: var(--button-hover-color-2);
 }
+
+@media (max-width: 768px) {
+  #calendar {
+    height: auto;
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+
+  .fc {
+    font-size: 0.85rem;
+  }
+}
+  
 /*////////////////////////////////// GAME INVITE PAGE /////////////////////////////////////////*/
 
 .game-invite-page {
