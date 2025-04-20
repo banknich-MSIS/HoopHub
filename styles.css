@@ -4118,6 +4118,11 @@ textarea#event-description {
     font-size: 1.3rem;
     font-weight: bold;
   }
+  .fc-button {
+    font-size: 0.8rem;
+    padding: 6px 10px;
+  }
+
 
 }
 
