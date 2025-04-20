@@ -4159,6 +4159,11 @@ textarea#event-description {
     overflow-wrap: break-word;
   }
 
+  /* Column Headers (e.g., Sun, Mon, etc.) */
+  .fc-col-header-cell {
+    font-size: 0.8rem;
+    padding: 6px 0;
+  }
 
 }
 
