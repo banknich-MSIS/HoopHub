@@ -588,7 +588,7 @@ function formatLastPlayedTime($timestamp)
     </div>
 </div>
 
-<body>
+<body class="page-friends">
     <header>
         <nav>
             <!-- Mobile-Specific Elements -->
