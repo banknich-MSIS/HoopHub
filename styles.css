@@ -4113,6 +4113,11 @@ textarea#event-description {
     padding: 10px 0;
   }
 
+  .fc-toolbar-title {
+    font-size: 1.3rem;
+    font-weight: bold;
+  }
+
 }
 
 /*////////////////////////////////// GAME INVITE PAGE /////////////////////////////////////////*/
