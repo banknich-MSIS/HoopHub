@@ -265,13 +265,11 @@ unset($court); // Break the reference
 </head>
 
 <body>
-
-    <header>
     <div class="overlay" id="overlay"></div>
+    <header>
         <nav>
             <!-- Mobile-Specific Elements -->
             <div class="mobile-nav">
-                <div class="overlay" id="overlay"></div>
                 <!-- Hamburger Menu Icon -->
                 <div class="hamburger">☰</div>
 
