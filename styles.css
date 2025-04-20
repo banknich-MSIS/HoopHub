@@ -4129,6 +4129,15 @@ textarea#event-description {
       padding: 2px 5px;
     }
 
+      /* Event Appearance */
+  .fc-daygrid-event {
+    font-size: 0.75rem;
+    padding: 3px 6px;
+    line-height: 1.2;
+    white-space: normal; /* Let event titles wrap */
+    border-radius: 4px;
+  }
+
 }
 
 /*////////////////////////////////// GAME INVITE PAGE /////////////////////////////////////////*/
