@@ -4125,7 +4125,7 @@ textarea#event-description {
   /* FILTER TOGGLE + DROPDOWN MOBILE ONLY */
   .toggle-event-filter-btn {
     display: block;
-    border-radius: 10px;
+    border-radius: 10px 10px 0 0;
     margin-bottom: 0;
   }
 
