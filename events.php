@@ -716,6 +716,10 @@ unset($court); // Break the reference
                 body.classList.remove("nav-open"); // Allow scrolling
             }
 
+            // Hamburger menu click event
+            hamburger.addEventListener("click", function(event) {
+                event.stopPropagation(); // Prevent the click from bubbling up to the overlay
+
 
 
             loadUpcomingEvents();
