@@ -4046,7 +4046,16 @@ textarea#event-description {
 }
 
 @media (max-width: 768px) {
-  /* CALENDAR AREA */
+  /* === GENERAL FIXES === */
+  body.page-community .events-container,
+  body.page-community .trainers-container,
+  body.page-community .courts-section {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto;
+  }
+
+  /* === CALENDAR === */
   body.page-community #calendar {
     height: 500px;
     padding: 10px;
@@ -4081,36 +4090,28 @@ textarea#event-description {
     padding: 6px 0;
   }
 
-  /* STACK EVENTS CORRECTLY */
-  body.page-community .events-container {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    align-items: center;
-    width: 100%;
-  }
-
-  /* FILTER FIX */
-  body.page-community .filter-form {
-    flex-direction: column;
-    width: 100%;
-    padding: 10px;
-    box-sizing: border-box;
-    background-color: var(--accent-color2);
-    margin-bottom: 15px;
-  }
-
+  /* === FILTER FORM === */
   body.page-community .filter-section {
     width: 100%;
     text-align: center;
   }
 
-  body.page-community .filter-group {
+  body.page-community .filter-form {
+    flex-direction: column;
     width: 100%;
-    justify-content: center;
+    padding: 10px;
+    margin: 0 auto 15px auto;
+    background-color: var(--accent-color2);
+    box-sizing: border-box;
   }
 
-  /* CAROUSEL FIX */
+  body.page-community .filter-group {
+    width: 90%;
+    justify-content: center;
+    margin: 5px auto;
+  }
+
+  /* === EVENTS CAROUSEL === */
   body.page-community .events-carousel {
     width: 95%;
     margin: 0 auto;
@@ -4136,59 +4137,76 @@ textarea#event-description {
   }
 
   body.page-community .carousel-progress {
-    margin-top: 10px;
+    margin-top: 15px; /* added spacing */
   }
 
   body.page-community .see-more-button {
     width: 80%;
-    margin: 20px auto 10px auto;
+    margin: 25px auto 10px auto;
     display: block;
     z-index: 2;
     position: relative;
   }
 
-  /* TRAINERS SECTION: CLEAN CENTERED CARDS */
-  body.page-community .trainers-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    max-width: 100%;
+  /* === TRAINERS SECTION === */
+  body.page-community .trainers-section {
+    position: relative;
+    z-index: 1;
   }
 
   body.page-community .trainers-img-column {
+    display: none !important;
     width: 0;
-    display: none;
   }
 
   body.page-community .trainers-column {
     width: 95%;
-    gap: 15px;
+    gap: 12px;
     padding: 10px;
+    display: flex;
+    flex-direction: column;
     align-items: center;
   }
 
   body.page-community .trainer-card {
-    flex-direction: column;
-    text-align: center;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    padding: 10px 15px;
     width: 100%;
-    max-width: 500px;
+    max-width: 700px;
+  }
+
+  body.page-community .trainer-image {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
   }
 
   body.page-community .trainer-details h2 {
-    font-size: 1rem;
+    font-size: 0.95rem;
+    margin-bottom: 5px;
   }
 
   body.page-community .trainer-details h3 {
-    font-size: 0.85rem;
+    font-size: 0.8rem;
+    margin: 0;
   }
 
   .trainers-section h1 {
     font-size: 1.4rem;
     text-align: center;
+    margin-bottom: 10px;
   }
 
-  /* COURTS SECTION */
+  body.page-community .trainer-rsvp-button {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  /* === COURTS SECTION === */
   body.page-community .courts-grid {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -4205,25 +4223,26 @@ textarea#event-description {
     font-size: 16px;
   }
 
-  /* CHECK-IN BUTTON */
+  /* === CHECK-IN BUTTON === */
   body.page-community .check-btn {
     width: 35vw;
     font-size: 3.5vw;
     padding: 3%;
   }
 
-  /* GENERAL STACK CLEANUP */
-  body.page-community .community-container {
-    display: flex;
-    flex-direction: column;
+  /* === STABILITY FIX FOR STACKING === */
+  body.page-community .events-section,
+  body.page-community .trainers-section,
+  body.page-community .courts-section {
+    position: relative;
+    z-index: 0;
+    padding-bottom: 25px;
   }
 
-  body.page-community .events-near-you,
-  body.page-community .calendar-section {
-    width: 100%;
+  body.page-community .main-content {
+    overflow-x: hidden;
   }
 }
-
 /*////////////////////////////////// GAME INVITE PAGE /////////////////////////////////////////*/
 
 .game-invite-page {
