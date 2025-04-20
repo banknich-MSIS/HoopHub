@@ -4090,6 +4090,13 @@ textarea#event-description {
     width: 100%;
   }
 
+  /* FIX EVENTS CONTENT WIDTH */
+  body.page-community .events-content {
+    width: 100% !important;
+    padding: 0 10px;
+    box-sizing: border-box;
+  }
+
   /* FILTER FIX */
   body.page-community .filter-form {
     flex-direction: column;
@@ -4135,8 +4142,18 @@ textarea#event-description {
     font-size: 14px;
   }
 
+  /* FIX CAROUSEL DOTS */
   body.page-community .carousel-progress {
-    margin-top: 10px;
+    margin-top: 15px !important;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+  }
+
+  body.page-community .progress-dot {
+    width: 12px;
+    height: 12px;
+    margin: 0 5px;
   }
 
   body.page-community .see-more-button {
@@ -4147,11 +4164,12 @@ textarea#event-description {
     position: relative;
   }
 
-  /* TRAINERS SECTION: CLEAN CENTERED CARDS */
+  /* TRAINERS SECTION FIX */
   body.page-community .trainers-container {
-    display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 20px;
+    padding: 0 10px;
     width: 100%;
     max-width: 100%;
   }
@@ -4169,18 +4187,33 @@ textarea#event-description {
   }
 
   body.page-community .trainer-card {
-    flex-direction: column;
-    text-align: center;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
     width: 100%;
     max-width: 500px;
+    padding: 10px;
+    gap: 10px;
+  }
+
+  body.page-community .trainer-image {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
   }
 
   body.page-community .trainer-details h2 {
-    font-size: 1rem;
+    font-size: 0.95rem;
+    margin-bottom: 4px;
   }
 
   body.page-community .trainer-details h3 {
-    font-size: 0.85rem;
+    font-size: 0.75rem;
+  }
+
+  body.page-community .trainer-rsvp-button {
+    font-size: 0.8rem;
+    padding: 6px 12px;
   }
 
   .trainers-section h1 {
