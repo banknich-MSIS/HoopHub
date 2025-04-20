@@ -4676,29 +4676,6 @@ button.icon-button {
   color: var(--primary-color);
 }
 
-/* ======= FINALIZED PAGE STRUCTURE (NON-FLEX) ======= */
-body.page-friends {
-  min-height: 100vh;
-  display: block;
-}
-
-body.page-friends main.main-content {
-  width: 100%;
-  display: block;
-}
-
-body.page-friends footer {
-  margin-top: 40px;
-}
-
-body.page-friends .friend-container {
-  padding-bottom: 100px;
-  gap: 15px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
 /* ======= MOBILE VIEW FIXES ======= */
 @media (max-width: 768px) {
   html, body {
@@ -4810,7 +4787,7 @@ body.page-friends .friend-container {
   body.page-friends .tooltip .tooltiptext {
     font-size: 0.65rem;
   }
-}
+} /* END MOBILE VIEW */
 
 /*///////////////////////////////////// VIEW MY PROFILE PAGE /////////////////////////////////////////*/
 
