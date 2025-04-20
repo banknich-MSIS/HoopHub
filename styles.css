@@ -4261,7 +4261,7 @@ textarea#event-description {
   body.page-community .calendar-section {
     width: 100%;
   }
-  
+
   body.page-community .trainers-container {
     display: flex;
     flex-direction: column;
@@ -4270,6 +4270,52 @@ textarea#event-description {
     align-items: center;
     padding: 0 10px;
     box-sizing: border-box;
+  }
+}
+
+/*================== EVENT PAGE MOBILE FILTER DROPDOWN ==================*/
+.event-mobile-filter-wrapper {
+  display: none;
+}
+
+.toggle-event-filter-btn {
+  display: none;
+  width: 100%;
+  background-color: var(--accent-color);
+  color: var(--text-light);
+  font-weight: bold;
+  border: none;
+  padding: 12px;
+  font-size: 1rem;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .toggle-event-filter-btn {
+    display: block;
+    margin-top: 0;
+    border-top: 1px solid var(--accent-color);
+  }
+
+  .event-mobile-filter-wrapper {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .event-filter-bar {
+    display: none;
+    background-color: var(--accent-color2);
+    padding: 10px;
+  }
+
+  .event-filter-bar.show {
+    display: block;
+  }
+
+  #filterForm.filter-form {
+    margin: 0;
   }
 }
 
