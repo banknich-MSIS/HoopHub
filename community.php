@@ -234,7 +234,7 @@ $userID = $_SESSION['user']['userID'] ?? null;
                 <div class="events-content">
                     <!-- Filter Section -->
                    <!-- Mobile Toggle Button -->
-                    <button type="button" class="toggle-event-filter-btn">Search / Filter</button>
+                    <button type="button" class="toggle-event-filter-btn">Event Filters</button>
 
                     <!-- Filter Section Wrapper -->
                     <div class="event-mobile-filter-wrapper">
