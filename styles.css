@@ -4101,12 +4101,13 @@ textarea#event-description {
     flex-direction: column;
   }
 
-  .calendar-section {
+
+  .events-near-you {
     order: 1;
     width: 100%;
   }
-
-  .events-near-you {
+ 
+  .calendar-section {
     order: 2;
     width: 100%;
   }
