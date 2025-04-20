@@ -4055,7 +4055,7 @@ textarea#event-description {
 
   body.page-community .fc-header-toolbar {
     flex-direction: column;
-    align-items: center; /* centered */
+    align-items: center;
     gap: 10px;
     padding: 10px 0;
   }
@@ -4067,31 +4067,13 @@ textarea#event-description {
   }
 
   body.page-community .fc-button {
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     padding: 4px 8px;
   }
 
-  body.page-community .fc-daygrid-day-number {
-    font-size: 0.75rem;
-    padding: 2px 5px;
-  }
-
-  body.page-community .fc-daygrid-day-frame {
-    padding: 6px;
-  }
-
   body.page-community .fc-daygrid-event {
-    font-size: 0.75rem;
-    padding: 3px 6px;
-    line-height: 1.2;
-    white-space: normal;
-    border-radius: 4px;
-  }
-
-  body.page-community .fc-daygrid-event-dot {
-    width: 6px;
-    height: 6px;
-    margin-top: 1px;
+    font-size: 0.65rem;
+    padding: 2px 5px;
   }
 
   body.page-community .fc-col-header-cell {
@@ -4099,32 +4081,46 @@ textarea#event-description {
     padding: 6px 0;
   }
 
-  /* EVENTS SECTION STACKING */
+  /* STACK EVENTS CORRECTLY */
   body.page-community .events-container {
     display: flex;
     flex-direction: column;
     gap: 20px;
     align-items: center;
+    width: 100%;
   }
 
+  /* FILTER FIX */
   body.page-community .filter-form {
     flex-direction: column;
-    width: 90%;
+    width: 100%;
     padding: 10px;
     box-sizing: border-box;
-    margin: 0 auto;
+    background-color: var(--accent-color2);
+    margin-bottom: 15px;
   }
 
-  body.page-community .events-carousel {
+  body.page-community .filter-section {
     width: 100%;
-    height: auto;
+    text-align: center;
+  }
+
+  body.page-community .filter-group {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* CAROUSEL FIX */
+  body.page-community .events-carousel {
+    width: 95%;
+    margin: 0 auto;
     position: relative;
+    z-index: 2;
   }
 
   body.page-community .event-card {
     position: absolute;
-    width: 90%;
-    left: 5%;
+    width: 100%;
     opacity: 0;
     transition: opacity 1s ease-in-out;
   }
@@ -4136,7 +4132,7 @@ textarea#event-description {
 
   body.page-community .carousel-rsvp-button {
     width: 80%;
-    font-size: 15px;
+    font-size: 14px;
   }
 
   body.page-community .carousel-progress {
@@ -4145,41 +4141,41 @@ textarea#event-description {
 
   body.page-community .see-more-button {
     width: 80%;
-    margin: 15px auto;
+    margin: 20px auto 10px auto;
     display: block;
+    z-index: 2;
+    position: relative;
   }
 
-  /* TRAINERS SECTION: IMAGE HIDDEN */
+  /* TRAINERS SECTION: CLEAN CENTERED CARDS */
   body.page-community .trainers-container {
+    display: flex;
     flex-direction: column;
-    height: auto;
-    max-width: 100%;
     align-items: center;
+    width: 100%;
+    max-width: 100%;
   }
 
   body.page-community .trainers-img-column {
+    width: 0;
     display: none;
   }
 
   body.page-community .trainers-column {
-    width: 90%;
+    width: 95%;
     gap: 15px;
     padding: 10px;
+    align-items: center;
   }
 
   body.page-community .trainer-card {
     flex-direction: column;
     text-align: center;
     width: 100%;
-  }
-
-  body.page-community .trainer-details {
-    padding-right: 0;
-    margin-bottom: 10px;
+    max-width: 500px;
   }
 
   body.page-community .trainer-details h2 {
-    text-align: center;
     font-size: 1rem;
   }
 
@@ -4188,11 +4184,11 @@ textarea#event-description {
   }
 
   .trainers-section h1 {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     text-align: center;
   }
 
-  /* COURT SECTION: CENTERING CARDS */
+  /* COURTS SECTION */
   body.page-community .courts-grid {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -4216,7 +4212,7 @@ textarea#event-description {
     padding: 3%;
   }
 
-  /* MISC SECTION STACKING */
+  /* GENERAL STACK CLEANUP */
   body.page-community .community-container {
     display: flex;
     flex-direction: column;
