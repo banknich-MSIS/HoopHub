@@ -691,6 +691,7 @@ unset($court); // Break the reference
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             // ========== GLOBAL VARIABLE DECLARATIONS ==========
+            const hamburger = document.querySelector(".hamburger");
             const popupOverlay = document.getElementById("popupOverlay");
             const loginPopup = document.getElementById("loginPopup");
             const signupPopup = document.getElementById("signupPopup");
@@ -699,6 +700,8 @@ unset($court); // Break the reference
             const rsvpButton = document.getElementById("eventDetailsRsvpButton");
             const deleteButton = document.getElementById("eventDetailsDeleteButton");
             const createEvent = document.getElementById("event-popup");
+
+
 
             loadUpcomingEvents();
 
