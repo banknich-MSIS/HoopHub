@@ -4692,7 +4692,8 @@ button.icon-button {
 
   body.page-friends main.main-content {
     width: 100%;
-    display: block;
+    display: flex; /* CHANGED: Needed for order to work */
+    flex-direction: column;
     padding: 10px;
     box-sizing: border-box;
   }
@@ -4788,15 +4789,15 @@ button.icon-button {
     font-size: 0.65rem;
   }
 
+  /* NEW: mobile order override */
   body.page-friends .main {
-    order: 1; /* show first */
-  }
-  
-  body.page-friends .sidebar {
-    order: 2; /* show second */
+    order: 1; /* Show main section first */
   }
 
-} 
+  body.page-friends .sidebar {
+    order: 2; /* Show sidebar second */
+  }
+}
 
 /*///////////////////////////////////// VIEW MY PROFILE PAGE /////////////////////////////////////////*/
 
