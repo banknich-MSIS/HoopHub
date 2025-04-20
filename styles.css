@@ -4046,20 +4046,25 @@ textarea#event-description {
 }
 
 @media (max-width: 768px) {
-  /* ==== GENERAL LAYOUT ==== */
-  body.page-community .events-container,
-  body.page-community .trainers-container,
-  body.page-community .courts-section {
+  /* CALENDAR AREA */
+  body.page-community .events-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
     width: 100%;
-    max-width: none;
+  }
+
+  body.page-community .events-calendar {
+    width: 90%;
     margin: 0 auto;
   }
 
-  body.page-community .main-content {
-    overflow-x: hidden;
+  body.page-community .events-content {
+    width: 100%;
+    margin-top: 10px;
   }
 
-  /* ==== CALENDAR ==== */
   body.page-community #calendar {
     height: 500px;
     padding: 10px;
@@ -4070,6 +4075,7 @@ textarea#event-description {
     flex-direction: column;
     align-items: center;
     gap: 10px;
+    padding: 10px 0;
   }
 
   body.page-community .fc-toolbar-title {
@@ -4078,7 +4084,7 @@ textarea#event-description {
   }
 
   body.page-community .fc-button {
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     padding: 4px 8px;
   }
 
@@ -4091,33 +4097,30 @@ textarea#event-description {
     font-size: 0.8rem;
   }
 
-  /* ==== FILTER SECTION ==== */
-  body.page-community .filter-section {
-    width: 100%;
-    text-align: center;
-  }
-
+  /* FILTER SECTION */
   body.page-community .filter-form {
-    display: flex;
     flex-direction: column;
     width: 100%;
-    padding: 12px;
+    padding: 10px;
     margin-bottom: 15px;
     background-color: var(--accent-color2);
+    box-sizing: border-box;
   }
 
   body.page-community .filter-group {
     width: 90%;
-    margin: 8px auto;
+    justify-content: center;
+    margin: 5px auto;
   }
 
-  /* ==== EVENTS CAROUSEL (normal flow) ==== */
+  /* CAROUSEL */
   body.page-community .events-carousel {
     width: 95%;
     margin: 0 auto;
   }
 
   body.page-community .event-card {
+    position: relative;
     width: 100%;
     margin-bottom: 20px;
   }
@@ -4136,45 +4139,50 @@ textarea#event-description {
 
   body.page-community .see-more-button {
     width: 80%;
-    margin: 25px auto 10px auto;
+    margin: 20px auto 10px auto;
     display: block;
   }
 
-  /* ==== TRAINERS SECTION (flex row, smaller) ==== */
+  /* TRAINERS SECTION FIX */
+  body.page-community .trainers-section {
+    padding-top: 30px;
+  }
+
   body.page-community .trainers-img-column {
     display: none;
+    width: 0;
   }
 
   body.page-community .trainers-column {
     width: 95%;
-    margin: 0 auto;
     gap: 15px;
+    padding: 10px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
   body.page-community .trainer-card {
     display: flex;
+    flex-direction: row;
     align-items: center;
-    justify-content: space-between;
-    padding: 12px;
     gap: 12px;
-    flex-wrap: wrap;
+    padding: 10px 15px;
+    width: 100%;
+    max-width: 600px;
+    box-sizing: border-box;
   }
 
   body.page-community .trainer-image {
     width: 40px;
     height: 40px;
     min-width: 40px;
-    border-radius: 50%;
-    object-fit: cover;
-  }
-
-  body.page-community .trainer-details {
-    flex-grow: 1;
   }
 
   body.page-community .trainer-details h2 {
     font-size: 1rem;
-    margin: 0 0 5px 0;
+    margin-bottom: 5px;
   }
 
   body.page-community .trainer-details h3 {
@@ -4190,9 +4198,10 @@ textarea#event-description {
   .trainers-section h1 {
     font-size: 1.4rem;
     text-align: center;
+    margin-bottom: 10px;
   }
 
-  /* ==== COURT SECTION (unchanged but centered) ==== */
+  /* COURTS SECTION */
   body.page-community .courts-grid {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -4209,11 +4218,22 @@ textarea#event-description {
     font-size: 16px;
   }
 
-  /* ==== CHECK-IN BUTTON ==== */
+  /* CHECK-IN BUTTON */
   body.page-community .check-btn {
     width: 35vw;
     font-size: 3.5vw;
     padding: 3%;
+  }
+
+  /* SECTION SPACING GUARD */
+  body.page-community .events-section,
+  body.page-community .trainers-section,
+  body.page-community .courts-section {
+    padding-bottom: 30px;
+  }
+
+  body.page-community .main-content {
+    overflow-x: hidden;
   }
 }
 
