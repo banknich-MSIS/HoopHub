@@ -133,7 +133,7 @@ $reviewCount = $avgReviewData['reviewCount'];
             </div>
             <div class="task-item">
                 <img src="Images/Icons/calendarIcon.svg" class="task-icon">
-                <button class="taskSuggBtn" onclick="location.href='newStat.php'">Explore & Schedule Events &rarr;</button>
+                <button class="taskSuggBtn" onclick="location.href='community.php'">Explore & Schedule Events &rarr;</button>
             </div>
         </section>
         <h1 class="home-section3-header">Court of the Week</h1>
