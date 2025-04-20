@@ -4261,6 +4261,16 @@ textarea#event-description {
   body.page-community .calendar-section {
     width: 100%;
   }
+  
+  body.page-community .trainers-container {
+    display: flex;
+    flex-direction: column;
+    height: auto !important;
+    width: 100%;
+    align-items: center;
+    padding: 0 10px;
+    box-sizing: border-box;
+  }
 }
 
 /*////////////////////////////////// GAME INVITE PAGE /////////////////////////////////////////*/
