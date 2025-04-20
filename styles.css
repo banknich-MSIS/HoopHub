@@ -4144,6 +4144,16 @@ textarea#event-description {
     margin-top: 1px;
   }
 
+  .fc-daygrid-event-harness {
+    margin-bottom: 2px;
+  }
+
+  .fc-event-title {
+    line-height: 1.2;
+    overflow-wrap: break-word;
+  }
+
+
 }
 
 /*////////////////////////////////// GAME INVITE PAGE /////////////////////////////////////////*/
