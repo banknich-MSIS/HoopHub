@@ -4138,6 +4138,12 @@ textarea#event-description {
     border-radius: 4px;
   }
 
+  .fc-daygrid-event-dot {
+    width: 6px;
+    height: 6px;
+    margin-top: 1px;
+  }
+
 }
 
 /*////////////////////////////////// GAME INVITE PAGE /////////////////////////////////////////*/
