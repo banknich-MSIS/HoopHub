@@ -4096,6 +4096,13 @@ textarea#event-description {
 }
 
 @media (max-width: 768px) {
+  .community-container {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 768px) {
   #calendar {
     height: auto;
     padding: 10px;
