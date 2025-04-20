@@ -2092,6 +2092,17 @@ unset($court); // Break the reference
             const body = document.body;
             const header = document.querySelector("header");
 
+            function setOverlayTop() {
+                const overlay = document.getElementById("overlay");
+                const header = document.querySelector("header");
+                if (overlay && header) {
+                    overlay.style.top = `${header.offsetHeight}px`;
+                }
+            }
+
+            window.addEventListener("resize", setOverlayTop);
+            setOverlayTop();
+
             if (hamburger && navLinks && overlay && header) {
                 function openNav() {
                     navLinks.classList.add("active");
