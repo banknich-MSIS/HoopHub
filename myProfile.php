@@ -1667,6 +1667,13 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
 
             // Update the top value on window resize (in case the header height changes)
             window.addEventListener("resize", setOverlayTop);
+
+            document.getElementById('userBio').addEventListener('focus', function () {
+                setTimeout(() => {
+                    window.scrollTo({ top: 100, behavior: 'smooth' }); // adjust as needed
+                }, 300);
+            });
+
         });
     </script>
 </body>
