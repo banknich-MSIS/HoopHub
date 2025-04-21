@@ -237,7 +237,7 @@ $defaultImage = 'Images/Courts/basketballBackground.jpg';
 
                 <div class="form-field">
                     <label for="indoorOutdoor" class="popup-label-add-court">Indoor/Outdoor<span style="color:red">*</span></label>
-                    <select id="indoorOutdoor" name="indoorOutdoor" required class="popup-input">
+                    <select id="indoorOutdoor" name="courtType" required class="popup-input">
                         <option value="indoor">Indoor</option>
                         <option value="outdoor">Outdoor</option>
                     </select>
