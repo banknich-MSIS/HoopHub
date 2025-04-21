@@ -55,7 +55,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (!in_array($surfaceType, $allowedSurfaceTypes)) {
         $errors[] = "Invalid surface type.";
     }
-    $allowedcourtType = ['Indoor', 'Outdoor'];
+    $allowedcourtType = ['indoor', 'outdoor'];
     if (!in_array($courtType, $allowedcourtType)) {
         $errors[] = "Invalid indoor/outdoor value.";
     }
