@@ -2085,7 +2085,6 @@ unset($court); // Break the reference
             });
 
             // ========== HAMBURGER MENU FUNCTIONALITY ==========
-        document.addEventListener("DOMContentLoaded", function() {
             const hamburger = document.querySelector(".hamburger");
             const navLinks = document.getElementById("nav-links");
             const overlay = document.getElementById("overlay");
