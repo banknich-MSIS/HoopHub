@@ -489,6 +489,49 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
             margin-left: 10px;
             font-size: 0.9rem;
         }
+
+        @media screen and (max-width: 768px) {
+            .settingsPopup {
+                width: 95vw;
+                height: 90vh;
+                max-height: none;
+                overflow-y: auto;
+                padding: 10px;
+            }
+
+            .settings-container {
+                width: 100%;
+                height: auto;
+            }
+
+            .settings-layout {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .settings-sidebar,
+            .settings-content {
+                width: 100%;
+                height: auto;
+                border: none;
+                padding: 10px;
+            }
+
+            .settings-sidebar {
+                border-bottom: 1px solid #aa3509;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .form-field input,
+            .form-field textarea {
+                width: 100%;
+            }
+        }
+
     </style>
 
     <main class="main-content" id="profile-page">
