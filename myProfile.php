@@ -538,7 +538,7 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
             .settings-content {
                 max-height: 100vh;
                 overflow-y: auto;
-                padding-bottom: 150px; /* give extra space for bottom inputs + keyboard */
+                padding-bottom: 250px; /* give extra space for bottom inputs + keyboard */
                 scroll-behavior: smooth; /* optional but smooths user scroll */
             }
 
