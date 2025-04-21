@@ -742,6 +742,13 @@ unset($court); // Break the reference
                 }
             });
 
+            // Set the initial top value for the overlay
+            setOverlayTop();
+
+            // Update the top value on window resize (in case the header height changes)
+            window.addEventListener("resize", setOverlayTop);
+            });
+
 
 
             loadUpcomingEvents();
