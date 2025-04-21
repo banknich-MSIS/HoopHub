@@ -4799,6 +4799,15 @@ button.icon-button {
   }
 }
 
+@media screen and (max-width: 768px) {
+  .settings-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    box-sizing: border-box;
+  }
+}
 /*///////////////////////////////////// VIEW MY PROFILE PAGE /////////////////////////////////////////*/
 
 .addStatsPopup {
