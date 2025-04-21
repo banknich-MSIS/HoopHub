@@ -540,6 +540,11 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
             #profileForm {
                 padding-bottom: 50px;       /* Adds space under last input (bio/profile image) */
             }
+
+            .settings-content {
+                flex: 1 1 auto;
+                overflow-y: auto;
+            }
         }
 
     </style>
