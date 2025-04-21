@@ -530,6 +530,16 @@ echo "<!-- DEBUG: Final stats data: " . json_encode($stats) . " -->\n";
             .form-field textarea {
                 width: 100%;
             }
+
+            .settings-content {
+                max-height: 100vh;       
+                overflow-y: auto;          
+                padding-bottom: 100px;      
+                box-sizing: border-box;    
+            }
+            #profileForm {
+                padding-bottom: 50px;       /* Adds space under last input (bio/profile image) */
+            }
         }
 
     </style>
