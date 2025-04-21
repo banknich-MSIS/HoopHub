@@ -735,6 +735,13 @@ unset($court); // Break the reference
             // Overlay click event
             overlay.addEventListener("click", closeNav);
 
+            // Close the nav if clicking outside of it
+            document.addEventListener("click", function(event) {
+                if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) {
+                    closeNav();
+                }
+            });
+
 
 
             loadUpcomingEvents();
