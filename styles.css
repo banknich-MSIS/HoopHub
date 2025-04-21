@@ -4807,6 +4807,13 @@ button.icon-button {
     padding: 1rem;
     box-sizing: border-box;
   }
+
+  .sidebar {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 1rem;
+  }
+
 }
 /*///////////////////////////////////// VIEW MY PROFILE PAGE /////////////////////////////////////////*/
 
