@@ -4814,6 +4814,13 @@ button.icon-button {
     margin-bottom: 1rem;
   }
 
+  .settings-content {
+    width: 100%;
+    max-width: 100%;
+    padding: 1rem;
+    box-sizing: border-box;
+  }
+
 }
 /*///////////////////////////////////// VIEW MY PROFILE PAGE /////////////////////////////////////////*/
 
