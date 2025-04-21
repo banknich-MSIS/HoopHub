@@ -1457,7 +1457,6 @@ $userID = $_SESSION['user']['userID'] ?? null;
                 }
             });
 
-        document.addEventListener("DOMContentLoaded", function() {
             const hamburger = document.querySelector(".hamburger");
             const navLinks = document.getElementById("nav-links");
             const overlay = document.getElementById("overlay");
