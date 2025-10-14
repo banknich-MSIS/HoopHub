@@ -1,0 +1,272 @@
+{% extends "layouts/base.html" %} {% block title %}User Search - Hoop Hub{%
+endblock %} {% block content %}
+<div class="search-container">
+  <div class="search-header">
+    <h1>Find Players</h1>
+    <p>Connect with basketball players in your area</p>
+
+    <form class="search-form" method="GET">
+      <div class="search-input-container">
+        <input
+          type="text"
+          name="q"
+          placeholder="Search by name or username..."
+          value="{{ query }}"
+          class="search-input"
+        />
+        <button type="submit" class="btn btn-primary">Search</button>
+      </div>
+    </form>
+  </div>
+
+  {% if users %}
+  <div class="users-grid">
+    {% for user in users %}
+    <div class="user-card">
+      <div class="user-avatar">
+        <a href="{{ url_for('user.view_profile', user_id=user.userID) }}">
+          <img
+            src="{{ user.profilePicture or url_for('static', filename='images/Icons/blackpfp.svg') }}"
+            alt="Profile Picture"
+            class="user-img"
+          />
+        </a>
+      </div>
+
+      <div class="user-info">
+        <h3>
+          <a href="{{ url_for('user.view_profile', user_id=user.userID) }}">
+            {{ user.firstName }} {{ user.lastName }}
+          </a>
+        </h3>
+
+        {% if user.userName %}
+        <p class="user-username">@{{ user.userName }}</p>
+        {% endif %} {% if user.userTypeID == 2 %}
+        <span class="trainer-badge">Trainer</span>
+        {% endif %}
+
+        <p class="member-since">
+          Member since {{ user.accountCreatedDate.year }}
+        </p>
+      </div>
+
+      {% if current_user.is_authenticated and current_user.userID != user.userID
+      %}
+      <div class="user-actions">
+        <button
+          class="btn btn-primary btn-small"
+          onclick="sendFriendRequest({{ user.userID }})"
+        >
+          Add Friend
+        </button>
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% elif query %}
+  <div class="no-results">
+    <h2>No users found</h2>
+    <p>Try searching with a different name or username.</p>
+  </div>
+  {% else %}
+  <div class="search-prompt">
+    <h2>Search for Players</h2>
+    <p>Enter a name or username to find other basketball enthusiasts.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %} {% block scripts %}
+<script>
+  function sendFriendRequest(userID) {
+    fetch("/users/api/friend-action", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        friendID: userID,
+        action: "send",
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.success) {
+          // Update button to show request sent
+          const button = event.target;
+          button.textContent = "Request Sent";
+          button.disabled = true;
+          button.className = "btn btn-secondary btn-small";
+        } else {
+          alert(data.message);
+        }
+      })
+      .catch((error) => {
+        console.error("Error sending friend request:", error);
+        alert("An error occurred");
+      });
+  }
+</script>
+{% endblock %} {% block head %}
+<style>
+  .search-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+
+  .search-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .search-form {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .search-input-container {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .search-input {
+    flex: 1;
+    padding: 1rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+  }
+
+  .users-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .user-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: transform 0.3s ease;
+  }
+
+  .user-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  }
+
+  .user-avatar {
+    flex-shrink: 0;
+  }
+
+  .user-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary-color);
+  }
+
+  .user-info {
+    flex: 1;
+  }
+
+  .user-info h3 {
+    margin: 0 0 0.5rem 0;
+    color: var(--text-primary);
+  }
+
+  .user-info h3 a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .user-info h3 a:hover {
+    color: var(--accent-color);
+  }
+
+  .user-username {
+    color: var(--text-secondary);
+    margin: 0 0 0.5rem 0;
+  }
+
+  .trainer-badge {
+    background: var(--accent-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: inline-block;
+    margin-bottom: 0.5rem;
+  }
+
+  .member-since {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+
+  .user-actions {
+    flex-shrink: 0;
+  }
+
+  .no-results {
+    text-align: center;
+    padding: 3rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .no-results h2 {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+  }
+
+  .search-prompt {
+    text-align: center;
+    padding: 3rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .search-prompt h2 {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .users-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .user-card {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .search-input-container {
+      flex-direction: column;
+    }
+
+    .user-actions {
+      margin-top: 1rem;
+    }
+  }
+</style>
+{% endblock %}

@@ -1,0 +1,134 @@
+{% extends "layouts/base.html" %} {% block title %}FAQ - Hoop Hub{% endblock %}
+{% block content %}
+<div class="faq-container">
+  <div class="faq-header">
+    <h1>Frequently Asked Questions</h1>
+    <p>Find answers to common questions about Hoop Hub</p>
+  </div>
+
+  <div class="faq-content">
+    <div class="faq-item">
+      <h3>How do I find basketball courts near me?</h3>
+      <p>
+        Use our court search feature on the "Find Courts" page. You can search
+        by location, filter by court type (indoor/outdoor), and view detailed
+        information about each court including photos, reviews, and current
+        player count.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h3>How do I join or create events?</h3>
+      <p>
+        Navigate to the "Events" page to view upcoming events. If you're logged
+        in, you can register for events or create your own. Event creation
+        requires a free account.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h3>What does "check in" at a court mean?</h3>
+      <p>
+        When you check in at a court, it shows other users that you're currently
+        playing there. This helps players find active games and connect with
+        others at the same location.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h3>How do I add a new court to the system?</h3>
+      <p>
+        Currently, new courts can only be added by administrators. If you know
+        of a court that should be included, please contact our support team with
+        the court details.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Can I message other players?</h3>
+      <p>
+        Yes! You can send messages to other players through their profiles.
+        Simply visit a user's profile and use the messaging feature.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h3>How do I track my game statistics?</h3>
+      <p>
+        Go to your profile page and click on "Game Stats" to view your playing
+        history, statistics, and achievements.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Is Hoop Hub free to use?</h3>
+      <p>
+        Yes, Hoop Hub is completely free to use for finding courts, connecting
+        with players, and participating in the community.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h3>How do I report an issue or suggest a feature?</h3>
+      <p>
+        Use our support page to submit feedback, report issues, or suggest new
+        features. We value community input!
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %} {% block head %}
+<style>
+  .faq-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+
+  .faq-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .faq-header h1 {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+  }
+
+  .faq-header p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+  }
+
+  .faq-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .faq-item {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .faq-item h3 {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+  }
+
+  .faq-item p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .faq-container {
+      margin: 1rem auto;
+    }
+  }
+</style>
+{% endblock %}

@@ -1,0 +1,184 @@
+{% extends "layouts/base.html" %} {% block title %}About Us - Hoop Hub{%
+endblock %} {% block content %}
+<div class="about-container">
+  <div class="about-header">
+    <h1>About Hoop Hub</h1>
+    <p>Connecting basketball enthusiasts across communities</p>
+  </div>
+
+  <div class="about-content">
+    <section class="about-section">
+      <h2>Our Mission</h2>
+      <p>
+        Hoop Hub was created to bring basketball players together, making it
+        easier to find courts, connect with other players, and organize games
+        and events. Whether you're looking for a pickup game, want to join a
+        league, or just need to find the nearest basketball court, we're here to
+        help.
+      </p>
+    </section>
+
+    <section class="about-section">
+      <h2>What We Offer</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>Find Courts</h3>
+          <p>
+            Discover basketball courts in your area with detailed information
+            about facilities, conditions, and availability.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h3>Connect with Players</h3>
+          <p>
+            Meet other basketball enthusiasts, make friends, and build your
+            network in the basketball community.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h3>Organize Events</h3>
+          <p>
+            Create and join basketball events, from casual pickup games to
+            organized tournaments.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h3>Track Your Game</h3>
+          <p>
+            Keep track of your games, statistics, and progress as a basketball
+            player.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <h2>Our Story</h2>
+      <p>
+        Founded by a group of passionate basketball players who were frustrated
+        with the lack of resources for finding courts and connecting with other
+        players, Hoop Hub started as a simple idea to make basketball more
+        accessible and social.
+      </p>
+      <p>
+        Today, we're proud to serve basketball communities across the country,
+        helping players of all skill levels find their place in the game they
+        love.
+      </p>
+    </section>
+
+    <section class="about-section">
+      <h2>Join Our Community</h2>
+      <p>
+        Whether you're a seasoned veteran or just picking up a basketball for
+        the first time, there's a place for you in the Hoop Hub community. Sign
+        up today and start connecting with players in your area!
+      </p>
+      <div class="cta-buttons">
+        <a href="{{ url_for('auth.signup') }}" class="btn btn-primary"
+          >Join Now</a
+        >
+        <a href="{{ url_for('court.search') }}" class="btn btn-secondary"
+          >Find Courts</a
+        >
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %} {% block head %}
+<style>
+  .about-container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+
+  .about-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .about-header h1 {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+  }
+
+  .about-header p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+  }
+
+  .about-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .about-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .about-section h2 {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+  }
+
+  .about-section p {
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .feature-card {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    border-left: 4px solid var(--accent-color);
+  }
+
+  .feature-card h3 {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+  }
+
+  .feature-card p {
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+
+  .cta-buttons .btn {
+    padding: 1rem 2rem;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .features-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cta-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>
+{% endblock %}

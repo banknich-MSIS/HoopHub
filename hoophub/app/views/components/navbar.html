@@ -1,0 +1,80 @@
+<header>
+  <nav>
+    <!-- Mobile-Specific Elements -->
+    <div class="mobile-nav">
+      <!-- Hamburger Menu Icon -->
+      <div class="hamburger">☰</div>
+
+      <!-- HoopHub Text (Centered) -->
+      <div class="hoop-hub-text">
+        <a href="{{ url_for('static_pages.home') }}">
+          <img
+            src="{{ url_for('static', filename='images/Icons/hoopHubBallLogo.svg') }}"
+            alt="HoopHub Logo"
+          />Hoop Hub
+        </a>
+      </div>
+
+      <!-- User Icon -->
+      <div class="user-icon">
+        {% if current_user.is_authenticated %}
+        <a href="{{ url_for('user.profile') }}">
+          <img
+            src="{{ url_for('static', filename='images/Icons/profileIcon.svg') }}"
+            alt="User Icon"
+          />
+        </a>
+        {% else %}
+        <a href="#" onclick="openPopup(document.getElementById('loginPopup'))">
+          <img
+            src="{{ url_for('static', filename='images/Icons/profileIcon.svg') }}"
+            alt="User Icon"
+          />
+        </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Navbar Links -->
+    <ul id="nav-links">
+      <li>
+        <a href="{{ url_for('static_pages.home') }}" class="hoop-hub-button">
+          <span class="icon"
+            ><img
+              src="{{ url_for('static', filename='images/Icons/hoopHubBallLogo.svg') }}"
+              alt="HoopHub Logo"
+          /></span>
+          <span class="text">Home</span>
+        </a>
+      </li>
+      <li><a href="{{ url_for('court.search') }}">Find Courts</a></li>
+      <li><a href="{{ url_for('static_pages.community') }}">Community</a></li>
+      <li><a href="{{ url_for('event.index') }}">Events</a></li>
+      <li><a href="{{ url_for('user.search') }}">User Search</a></li>
+      <li><a href="{{ url_for('user.friends') }}">Friends List</a></li>
+      <li>
+        {% if current_user.is_authenticated %}
+        <a href="{{ url_for('user.profile') }}" class="user-account-button">
+          <span class="icon"
+            ><img
+              src="{{ url_for('static', filename='images/Icons/profileIcon.svg') }}"
+              alt="Profile Icon"
+          /></span>
+        </a>
+        {% else %}
+        <a
+          href="#"
+          class="user-account-button"
+          onclick="openPopup(document.getElementById('loginPopup'))"
+        >
+          <span class="icon"
+            ><img
+              src="{{ url_for('static', filename='images/Icons/profileIcon.svg') }}"
+              alt="Profile Icon"
+          /></span>
+        </a>
+        {% endif %}
+      </li>
+    </ul>
+  </nav>
+</header>

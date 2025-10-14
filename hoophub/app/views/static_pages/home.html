@@ -1,0 +1,109 @@
+{% extends "layouts/base.html" %} {% include 'components/popups.html' %} {%
+block title %}Home - Hoop Hub{% endblock %} {% block content %}
+<section class="home-intro" id="section1">
+  <img
+    src="{{ url_for('static', filename='images/Icons/hhlogo.png') }}"
+    alt="Logo with text"
+  />
+  <div class="home-text-container">
+    <h2 class="home-text">
+      Find local courts, connect with players, and take your basketball
+      experience to the next level!
+    </h2>
+    <a class="homeExploreLink" href="{{ url_for('static_pages.community') }}"
+      >Explore Now!</a
+    >
+  </div>
+</section>
+
+<section class="taskSuggestions" id="section2">
+  <div class="task-item">
+    <img
+      src="{{ url_for('static', filename='images/Icons/pingIcon.svg') }}"
+      class="task-icon"
+    />
+    <button
+      class="taskSuggBtn"
+      onclick="location.href='{{ url_for('court.search') }}'"
+    >
+      Find Courts Near You &rarr;
+    </button>
+  </div>
+  <div class="task-item">
+    <img
+      src="{{ url_for('static', filename='images/Icons/connectIcon.svg') }}"
+      class="task-icon"
+    />
+    <button
+      class="taskSuggBtn"
+      onclick="location.href='{{ url_for('user.search') }}'"
+    >
+      Connect With Others &rarr;
+    </button>
+  </div>
+  <div class="task-item">
+    <img
+      src="{{ url_for('static', filename='images/Icons/calendarIcon.svg') }}"
+      class="task-icon"
+    />
+    <button
+      class="taskSuggBtn"
+      onclick="location.href='{{ url_for('static_pages.community') }}'"
+    >
+      Explore & Schedule Events &rarr;
+    </button>
+  </div>
+</section>
+
+<h1 class="home-section3-header">Court of the Week</h1>
+<section class="court-of-the-week" id="section3">
+  {% if court_of_the_week %}
+  <div class="court-details-container-home">
+    <div class="court-details-column-left-home">
+      <div class="court-info">
+        <h1 class="court-name-home">{{ court_of_the_week.name }}</h1>
+        <p class="court-address">
+          {{ court_of_the_week.address.full_address }}
+        </p>
+
+        <p class="avgReview">
+          <strong>Average Rating:</strong> {{ avg_rating }} {% if review_count >
+          0 %} ({{ review_count }} Reviews) {% endif %}
+        </p>
+        <p><strong>Details:</strong> {{ court_details }}</p>
+
+        <a
+          href="{{ url_for('court.details', court_id=court_of_the_week.courtID) }}"
+          class="see-court-button"
+          >View Court</a
+        >
+      </div>
+    </div>
+
+    <div class="court-image-column">
+      <img
+        src="{{ court_of_the_week.profilePicture or url_for('static', filename='images/Courts/basketballBackground.jpg') }}"
+        alt="Court Image"
+        class="court-image-home"
+      />
+    </div>
+  </div>
+  {% else %}
+  <div class="court-details-container-home">
+    <div class="court-details-column-left-home">
+      <div class="court-info">
+        <h1 class="court-name-home">No Court of the Week Selected</h1>
+        <p class="court-address">Check back soon for our featured court!</p>
+        <a href="{{ url_for('court.search') }}" class="see-court-button"
+          >Explore Courts</a
+        >
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</section>
+
+<section class="blank-section" id="section4"></section>
+{% endblock %} {% block scripts %}
+<script src="{{ url_for('static', filename='js/popups.js') }}"></script>
+{% endblock %}

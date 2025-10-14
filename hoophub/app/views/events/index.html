@@ -1,0 +1,340 @@
+{% extends "layouts/base.html" %} {% block title %}Events - Hoop Hub{% endblock
+%} {% block head %}
+<!-- FullCalendar CSS -->
+<link
+  href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.css"
+  rel="stylesheet"
+/>
+
+<style>
+  .events-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+
+  .events-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .events-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .calendar-container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+  }
+
+  .upcoming-events {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+  }
+
+  .upcoming-events h2 {
+    margin-top: 0;
+    color: var(--text-primary);
+  }
+
+  .event-card {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--primary-color);
+  }
+
+  .event-card h3 {
+    margin: 0 0 0.5rem 0;
+    color: var(--text-primary);
+  }
+
+  .event-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .event-date {
+    color: var(--text-secondary);
+  }
+
+  .event-location {
+    color: var(--text-secondary);
+  }
+
+  .event-description {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+
+  .event-actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .btn-small {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+    border-radius: 12px;
+    font-weight: 500;
+  }
+
+  .badge-game {
+    background-color: var(--event-game-color);
+    color: white;
+  }
+
+  .badge-practice {
+    background-color: var(--event-practice-color);
+    color: #212529;
+  }
+
+  .badge-tournament {
+    background-color: var(--event-tournament-color);
+    color: white;
+  }
+
+  .event-full {
+    opacity: 0.6;
+  }
+
+  .no-events {
+    text-align: center;
+    color: var(--text-secondary);
+    font-style: italic;
+    padding: 2rem;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .events-grid {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .event-meta {
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .event-actions {
+      flex-direction: column;
+    }
+  }
+</style>
+{% endblock %} {% block content %}
+<div class="events-container">
+  <div class="events-header">
+    <h1>Events</h1>
+    <p>Find and join basketball events in your area</p>
+    {% if current_user.is_authenticated %}
+    <a href="{{ url_for('event.create') }}" class="btn btn-primary"
+      >Create Event</a
+    >
+    {% endif %}
+  </div>
+
+  <div class="events-grid">
+    <!-- Calendar Section -->
+    <div class="calendar-container">
+      <div id="calendar"></div>
+    </div>
+
+    <!-- Upcoming Events Section -->
+    <div class="upcoming-events">
+      <h2>Upcoming Events</h2>
+
+      {% if upcoming_events %} {% for event in upcoming_events %}
+      <div class="event-card {% if event.isFull %}event-full{% endif %}">
+        <h3>{{ event.eventName }}</h3>
+
+        <div class="event-meta">
+          <span class="event-date"
+            >{{ event.eventDate.strftime('%B %d, %Y') }} at {{
+            event.eventTime.strftime('%I:%M %p') if event.eventTime else 'TBD'
+            }}</span
+          >
+          <span class="event-location">{{ event.courtName }}</span>
+        </div>
+
+        <p class="event-description">
+          {{ event.eventDescription[:100] }}{% if event.eventDescription|length
+          > 100 %}...{% endif %}
+        </p>
+
+        <div class="event-actions">
+          <span class="badge badge-{{ event.eventType.lower() }}">
+            {{ event.eventType }}
+          </span>
+
+          {% if event.maxParticipants %}
+          <span
+            class="badge {% if event.isFull %}badge-error{% else %}badge-info{% endif %}"
+          >
+            {{ event.registeredCount }}/{{ event.maxParticipants }} registered
+          </span>
+          {% else %}
+          <span class="badge badge-info">
+            {{ event.registeredCount }} registered
+          </span>
+          {% endif %}
+        </div>
+
+        <div class="event-actions">
+          <a
+            href="{{ url_for('event.details', event_id=event.eventID) }}"
+            class="btn btn-primary btn-small"
+            >View Details</a
+          >
+
+          {% if current_user.is_authenticated %}
+          <button
+            class="btn btn-secondary btn-small"
+            onclick="toggleRegistration({{ event.eventID }})"
+            id="register-btn-{{ event.eventID }}"
+          >
+            {% if event.registered %} Cancel Registration {% else %} {% if
+            event.isFull %} Event Full {% else %} Register {% endif %} {% endif
+            %}
+          </button>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %} {% else %}
+      <div class="no-events">
+        <p>No upcoming events found.</p>
+        {% if current_user.is_authenticated %}
+        <p>
+          <a href="{{ url_for('event.create') }}">Create the first event!</a>
+        </p>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %} {% block scripts %}
+<!-- FullCalendar JS -->
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Initialize FullCalendar
+    const calendarEl = document.getElementById("calendar");
+    const calendar = new FullCalendar.Calendar(calendarEl, {
+      initialView: "dayGridMonth",
+      events: "/events/api/calendar",
+      eventClick: function (info) {
+        // Handle event click - could open event details
+        window.location.href = `/events/${info.event.id}`;
+      },
+      eventDisplay: "block",
+      height: "auto",
+    });
+    calendar.render();
+
+    // Load upcoming events data
+    loadUpcomingEvents();
+  });
+
+  function loadUpcomingEvents() {
+    fetch("/events/api/upcoming")
+      .then((response) => response.json())
+      .then((data) => {
+        // Update registration buttons based on user status
+        data.events.forEach((event) => {
+          const button = document.getElementById(
+            `register-btn-${event.eventID}`
+          );
+          if (button) {
+            // Check if user is registered for this event
+            checkRegistrationStatus(event.eventID, button);
+          }
+        });
+      })
+      .catch((error) => {
+        console.error("Error loading upcoming events:", error);
+      });
+  }
+
+  function checkRegistrationStatus(eventID, button) {
+    fetch(`/events/api/check-registration/${eventID}`)
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.registered) {
+          button.textContent = "Cancel Registration";
+          button.className = "btn btn-error btn-small";
+        } else {
+          button.textContent = "Register";
+          button.className = "btn btn-primary btn-small";
+        }
+      })
+      .catch((error) => {
+        console.error("Error checking registration:", error);
+      });
+  }
+
+  function toggleRegistration(eventID) {
+    const button = document.getElementById(`register-btn-${eventID}`);
+
+    if (button.textContent === "Register") {
+      // Register for event
+      fetch(`/events/${eventID}/register`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.success) {
+            location.reload(); // Refresh to update UI
+          } else {
+            alert(data.message);
+          }
+        })
+        .catch((error) => {
+          console.error("Error registering for event:", error);
+          alert("An error occurred while registering");
+        });
+    } else {
+      // Cancel registration
+      fetch(`/events/${eventID}/cancel`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.success) {
+            location.reload(); // Refresh to update UI
+          } else {
+            alert(data.message);
+          }
+        })
+        .catch((error) => {
+          console.error("Error cancelling registration:", error);
+          alert("An error occurred while cancelling registration");
+        });
+    }
+  }
+</script>
+{% endblock %}

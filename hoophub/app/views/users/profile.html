@@ -1,0 +1,385 @@
+{% extends "layouts/base.html" %} {% block title %}{{ user.firstName }} {{
+user.lastName }} - Profile{% endblock %} {% block content %}
+<div class="profile-container">
+  <div class="profile-header">
+    <div class="profile-avatar">
+      <img
+        src="{{ user.profilePicture or url_for('static', filename='images/Icons/blackpfp.svg') }}"
+        alt="Profile Picture"
+        class="avatar-img"
+      />
+    </div>
+
+    <div class="profile-info">
+      <h1>{{ user.firstName }} {{ user.lastName }}</h1>
+      {% if user.userName %}
+      <p class="username">@{{ user.userName }}</p>
+      {% endif %} {% if user.userBio %}
+      <p class="bio">{{ user.userBio }}</p>
+      {% endif %}
+
+      <div class="profile-meta">
+        <span class="member-since"
+          >Member since {{ user.accountCreatedDate.year }}</span
+        >
+        {% if user.userTypeID == 2 %}
+        <span class="trainer-badge">Trainer</span>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if is_own_profile %}
+    <div class="profile-actions">
+      <a href="{{ url_for('user.update_profile') }}" class="btn btn-primary"
+        >Edit Profile</a
+      >
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="profile-stats">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3>{{ stats.total_games }}</h3>
+        <p>Games Played</p>
+      </div>
+      <div class="stat-card">
+        <h3>{{ stats.total_reviews }}</h3>
+        <p>Reviews Written</p>
+      </div>
+      <div class="stat-card">
+        <h3>{{ stats.friends_count }}</h3>
+        <p>Friends</p>
+      </div>
+      <div class="stat-card">
+        <h3>{{ stats.favorite_courts }}</h3>
+        <p>Favorite Courts</p>
+      </div>
+      <div class="stat-card">
+        <h3>{{ stats.events_attended }}</h3>
+        <p>Events Attended</p>
+      </div>
+      <div class="stat-card">
+        <h3>{{ stats.messages_sent + stats.messages_received }}</h3>
+        <p>Total Messages</p>
+      </div>
+    </div>
+  </div>
+
+  {% if not is_own_profile and current_user.is_authenticated %}
+  <div class="friendship-actions">
+    {% if friendship_status.status == 'none' %}
+    <button
+      class="btn btn-primary"
+      onclick="sendFriendRequest({{ user.userID }})"
+    >
+      Add Friend
+    </button>
+    {% elif friendship_status.status == 'pending' %} {% if
+    friendship_status.requestSender == current_user.userID %}
+    <button class="btn btn-secondary" disabled>Request Sent</button>
+    {% else %}
+    <button
+      class="btn btn-success"
+      onclick="acceptFriendRequest({{ user.userID }})"
+    >
+      Accept Request
+    </button>
+    <button
+      class="btn btn-error"
+      onclick="declineFriendRequest({{ user.userID }})"
+    >
+      Decline
+    </button>
+    {% endif %} {% elif friendship_status.status == 'accepted' %}
+    <button class="btn btn-secondary" disabled>Friends</button>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <div class="profile-sections">
+    <div class="profile-section">
+      <h2>Recent Activity</h2>
+
+      {% if recent_games %}
+      <div class="activity-section">
+        <h3>Recent Games</h3>
+        {% for game in recent_games[:3] %}
+        <div class="activity-item">
+          <span class="activity-date"
+            >{{ game.date.strftime('%B %d, %Y') }}</span
+          >
+          <span class="activity-description">{{ game.gameType }} game</span>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %} {% if recent_reviews %}
+      <div class="activity-section">
+        <h3>Recent Reviews</h3>
+        {% for review in recent_reviews[:3] %}
+        <div class="activity-item">
+          <span class="activity-date"
+            >{{ review.time.strftime('%B %d, %Y') }}</span
+          >
+          <span class="activity-description"
+            >Reviewed a court ({{ review.rating }}/5)</span
+          >
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %} {% block scripts %}
+<script>
+  function sendFriendRequest(userID) {
+    fetch("/users/api/friend-action", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        friendID: userID,
+        action: "send",
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.success) {
+          location.reload();
+        } else {
+          alert(data.message);
+        }
+      })
+      .catch((error) => {
+        console.error("Error sending friend request:", error);
+        alert("An error occurred");
+      });
+  }
+
+  function acceptFriendRequest(userID) {
+    fetch("/users/api/friend-action", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        friendID: userID,
+        action: "accept",
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.success) {
+          location.reload();
+        } else {
+          alert(data.message);
+        }
+      })
+      .catch((error) => {
+        console.error("Error accepting friend request:", error);
+        alert("An error occurred");
+      });
+  }
+
+  function declineFriendRequest(userID) {
+    fetch("/users/api/friend-action", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        friendID: userID,
+        action: "decline",
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.success) {
+          location.reload();
+        } else {
+          alert(data.message);
+        }
+      })
+      .catch((error) => {
+        console.error("Error declining friend request:", error);
+        alert("An error occurred");
+      });
+  }
+</script>
+{% endblock %} {% block head %}
+<style>
+  .profile-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+
+  .profile-header {
+    display: flex;
+    gap: 2rem;
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    align-items: center;
+  }
+
+  .profile-avatar {
+    flex-shrink: 0;
+  }
+
+  .avatar-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--primary-color);
+  }
+
+  .profile-info {
+    flex: 1;
+  }
+
+  .profile-info h1 {
+    margin: 0 0 0.5rem 0;
+    color: var(--text-primary);
+  }
+
+  .username {
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .bio {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+
+  .profile-meta {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .member-since {
+    color: var(--text-secondary);
+  }
+
+  .trainer-badge {
+    background: var(--accent-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .profile-actions {
+    flex-shrink: 0;
+  }
+
+  .profile-stats {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .stat-card {
+    text-align: center;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+  }
+
+  .stat-card h3 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 2rem;
+  }
+
+  .stat-card p {
+    margin: 0.5rem 0 0 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+
+  .friendship-actions {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .profile-sections {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .profile-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .activity-section {
+    margin-top: 1rem;
+  }
+
+  .activity-section h3 {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+  }
+
+  .activity-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  .activity-date {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+
+  .activity-description {
+    color: var(--text-primary);
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .profile-header {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .activity-item {
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+  }
+</style>
+{% endblock %}

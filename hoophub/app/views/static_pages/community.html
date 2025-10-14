@@ -1,0 +1,419 @@
+{% extends "layouts/base.html" %} {% block title %}Community - Hoop Hub{%
+endblock %} {% block head %}
+<!-- FullCalendar CSS -->
+<link
+  href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.css"
+  rel="stylesheet"
+/>
+
+<style>
+  .community-container {
+    max-width: 1400px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+
+  .community-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .community-header h1 {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+  }
+
+  .community-header p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+  }
+
+  .community-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .events-calendar {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+  }
+
+  .events-list {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+  }
+
+  .events-list h2 {
+    margin-top: 0;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+  }
+
+  .event-card {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--primary-color);
+    transition: transform 0.3s ease;
+  }
+
+  .event-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .event-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 1rem;
+  }
+
+  .event-title {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 1.25rem;
+  }
+
+  .event-type {
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  .event-type.game {
+    background-color: var(--event-game-color);
+    color: white;
+  }
+
+  .event-type.practice {
+    background-color: var(--event-practice-color);
+    color: #212529;
+  }
+
+  .event-type.tournament {
+    background-color: var(--event-tournament-color);
+    color: white;
+  }
+
+  .event-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .event-detail {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .event-detail-label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+  }
+
+  .event-detail-value {
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .event-description {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+
+  .event-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .event-status {
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .event-status.public {
+    background-color: var(--success-color);
+    color: white;
+  }
+
+  .event-status.private {
+    background-color: var(--warning-color);
+    color: #212529;
+  }
+
+  .no-events {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-secondary);
+  }
+
+  .no-events h2 {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+  }
+
+  .filter-section {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+  }
+
+  .filter-title {
+    margin: 0 0 1rem 0;
+    color: var(--text-primary);
+  }
+
+  .filter-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .filter-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .filter-group label {
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .filter-group select,
+  .filter-group input {
+    padding: 0.75rem;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+  }
+
+  .filter-group select:focus,
+  .filter-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+  }
+
+  .apply-button {
+    padding: 0.75rem 1.5rem;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+  }
+
+  .apply-button:hover {
+    background-color: var(--button-hover-color-1);
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .community-grid {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .event-details {
+      grid-template-columns: 1fr;
+    }
+
+    .event-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .filter-form {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+{% endblock %} {% block content %}
+<div class="community-container">
+  <div class="community-header">
+    <h1>Community</h1>
+    <p>Connect with basketball players and join events in your area</p>
+  </div>
+
+  <!-- Filter Section -->
+  <div class="filter-section">
+    <h2 class="filter-title">Filter Events</h2>
+    <form id="filterForm" class="filter-form">
+      <div class="filter-group">
+        <label for="eventType">Event Type:</label>
+        <select id="eventType" name="eventType">
+          <option value="">All Events</option>
+          <option value="Game">Games</option>
+          <option value="Practice">Practices</option>
+          <option value="Tournament">Tournaments</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="zipCode">Location (ZIP Code):</label>
+        <input
+          type="text"
+          id="zipCode"
+          name="zipCode"
+          placeholder="Enter ZIP code"
+        />
+      </div>
+
+      <div class="filter-group">
+        <button type="submit" class="apply-button">Apply Filters</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="community-grid">
+    <!-- Calendar Section -->
+    <div class="events-calendar">
+      <div id="calendar"></div>
+    </div>
+
+    <!-- Events List Section -->
+    <div class="events-list">
+      <h2>Upcoming Events</h2>
+
+      <div id="eventsContainer">
+        <!-- Events will be loaded here -->
+        <div class="loading">Loading events...</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %} {% block scripts %}
+<!-- FullCalendar JS -->
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Initialize FullCalendar
+    const calendarEl = document.getElementById("calendar");
+    const calendar = new FullCalendar.Calendar(calendarEl, {
+      initialView: "dayGridMonth",
+      events: "/events/api/calendar",
+      eventClick: function (info) {
+        // Handle event click - could open event details
+        showEventDetails(info.event.id);
+      },
+      eventDisplay: "block",
+      height: "auto",
+    });
+    calendar.render();
+
+    // Load initial events
+    loadEvents();
+
+    // Setup filter form
+    document
+      .getElementById("filterForm")
+      .addEventListener("submit", function (event) {
+        event.preventDefault();
+        loadEvents();
+      });
+  });
+
+  function loadEvents() {
+    const eventType = document.getElementById("eventType").value;
+    const zipCode = document.getElementById("zipCode").value;
+
+    const params = new URLSearchParams();
+    if (eventType) params.append("eventType", eventType);
+    if (zipCode) params.append("zipCode", zipCode);
+
+    fetch(`/events/api/calendar?${params}`)
+      .then((response) => response.json())
+      .then((data) => {
+        // Update events list
+        updateEventsList(data.events || []);
+      })
+      .catch((error) => {
+        console.error("Error loading events:", error);
+        document.getElementById("eventsContainer").innerHTML =
+          '<div class="no-events"><h2>Error loading events</h2><p>Please try again later.</p></div>';
+      });
+  }
+
+  function updateEventsList(events) {
+    const container = document.getElementById("eventsContainer");
+
+    if (events.length === 0) {
+      container.innerHTML =
+        '<div class="no-events"><h2>No events found</h2><p>Try adjusting your filters or check back later.</p></div>';
+      return;
+    }
+
+    container.innerHTML = "";
+
+    events.forEach((event) => {
+      const eventCard = document.createElement("div");
+      eventCard.className = "event-card";
+      eventCard.innerHTML = `
+            <div class="event-header">
+                <h3 class="event-title">${event.title}</h3>
+                <span class="event-type ${event.type.toLowerCase()}">${
+        event.type
+      }</span>
+            </div>
+
+            <div class="event-details">
+                <div class="event-detail">
+                    <span class="event-detail-label">Date & Time</span>
+                    <span class="event-detail-value">${new Date(
+                      event.start
+                    ).toLocaleDateString()} ${new Date(
+        event.start
+      ).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
+                </div>
+                <div class="event-detail">
+                    <span class="event-detail-label">Location</span>
+                    <span class="event-detail-value">${
+                      event.location || "TBD"
+                    }</span>
+                </div>
+            </div>
+
+            <div class="event-actions">
+                <span class="event-status ${
+                  event.public ? "public" : "private"
+                }">
+                    ${event.public ? "Public" : "Private"}
+                </span>
+                <button class="btn btn-primary btn-small" onclick="showEventDetails(${
+                  event.id
+                })">
+                    View Details
+                </button>
+            </div>
+        `;
+
+      container.appendChild(eventCard);
+    });
+  }
+
+  function showEventDetails(eventID) {
+    // Redirect to event details page
+    window.location.href = `/events/${eventID}`;
+  }
+</script>
+{% endblock %}

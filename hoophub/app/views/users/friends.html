@@ -1,0 +1,183 @@
+{% extends "layouts/base.html" %} {% block title %}Friends - Hoop Hub{% endblock
+%} {% block content %}
+<div class="friends-container">
+  <div class="friends-header">
+    <h1>My Friends</h1>
+    <p>Connect with other basketball enthusiasts</p>
+  </div>
+
+  {% if friends %}
+  <div class="friends-grid">
+    {% for friend in friends %}
+    <div class="friend-card">
+      <div class="friend-avatar">
+        <a href="{{ url_for('user.view_profile', user_id=friend.userID) }}">
+          <img
+            src="{{ friend.profilePicture or url_for('static', filename='images/Icons/blackpfp.svg') }}"
+            alt="Profile Picture"
+            class="friend-img"
+          />
+        </a>
+      </div>
+
+      <div class="friend-info">
+        <h3>
+          <a href="{{ url_for('user.view_profile', user_id=friend.userID) }}">
+            {{ friend.firstName }} {{ friend.lastName }}
+          </a>
+        </h3>
+
+        {% if friend.userName %}
+        <p class="friend-username">@{{ friend.userName }}</p>
+        {% endif %} {% if friend.userTypeID == 2 %}
+        <span class="trainer-badge">Trainer</span>
+        {% endif %}
+      </div>
+
+      <div class="friend-actions">
+        <button
+          class="btn btn-primary btn-small"
+          onclick="sendMessage({{ friend.userID }})"
+        >
+          Message
+        </button>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="no-friends">
+    <h2>No friends yet</h2>
+    <p>Start connecting with other players!</p>
+    <a href="{{ url_for('user.search') }}" class="btn btn-primary"
+      >Find Friends</a
+    >
+  </div>
+  {% endif %}
+</div>
+{% endblock %} {% block scripts %}
+<script>
+  function sendMessage(userID) {
+    // In a real implementation, this would open a messaging interface
+    alert(`Messaging feature coming soon! (User ID: ${userID})`);
+  }
+</script>
+{% endblock %} {% block head %}
+<style>
+  .friends-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+
+  .friends-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .friends-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .friend-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: transform 0.3s ease;
+  }
+
+  .friend-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  }
+
+  .friend-avatar {
+    flex-shrink: 0;
+  }
+
+  .friend-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary-color);
+  }
+
+  .friend-info {
+    flex: 1;
+  }
+
+  .friend-info h3 {
+    margin: 0 0 0.5rem 0;
+    color: var(--text-primary);
+  }
+
+  .friend-info h3 a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .friend-info h3 a:hover {
+    color: var(--accent-color);
+  }
+
+  .friend-username {
+    color: var(--text-secondary);
+    margin: 0 0 0.5rem 0;
+  }
+
+  .trainer-badge {
+    background: var(--accent-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: inline-block;
+  }
+
+  .friend-actions {
+    flex-shrink: 0;
+  }
+
+  .no-friends {
+    text-align: center;
+    padding: 3rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .no-friends h2 {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+  }
+
+  .no-friends p {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .friends-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .friend-card {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .friend-actions {
+      margin-top: 1rem;
+    }
+  }
+</style>
+{% endblock %}

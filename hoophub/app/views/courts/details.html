@@ -1,0 +1,490 @@
+{% extends "layouts/base.html" %} {% block title %}{{ court.name }} - Court
+Details{% endblock %} {% block head %}
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<style>
+  .court-details-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin: 2rem auto;
+    max-width: 1200px;
+    padding: 0 1rem;
+  }
+
+  .court-details-column-left {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .court-details-column-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .court-info {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .court-name {
+    color: var(--text-primary);
+    margin: 0 0 1rem 0;
+    font-size: 2rem;
+  }
+
+  .court-address {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  .avgReview {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+  }
+
+  .player-count {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  #map {
+    height: 400px;
+    width: 100%;
+    border-radius: 8px;
+    border: 2px solid var(--accent-color);
+  }
+
+  .court-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .under-img-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .check-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+  }
+
+  .check-btn:hover {
+    background-color: var(--button-hover-color-1);
+  }
+
+  .edit-photo-container {
+    margin-top: 1rem;
+  }
+
+  .edit-photo-btn {
+    background: var(--accent-color);
+  }
+
+  .edit-photo-btn:hover {
+    background-color: var(--button-hover-color-2);
+  }
+
+  /* Players Section */
+  .players-section {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .player-card {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .profile-pic-user-search {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .user-card-right {
+    flex: 1;
+  }
+
+  .username-search {
+    font-weight: bold;
+    color: var(--text-primary);
+  }
+
+  .user-info-search {
+    margin-top: 0.5rem;
+  }
+
+  .specialty-search {
+    color: var(--accent-color);
+    font-weight: 500;
+  }
+
+  .member-since {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+
+  .user-search-request {
+    margin-left: auto;
+  }
+
+  .user-search-request button {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+
+  /* Reviews Section */
+  .reviews-section {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin: 2rem auto;
+    max-width: 1200px;
+  }
+
+  .review-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .review-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+
+  .review-btn:hover {
+    background-color: var(--button-hover-color-1);
+  }
+
+  .reviews-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .review-box {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-color);
+  }
+
+  .review-text {
+    margin-top: 0.5rem;
+    line-height: 1.5;
+  }
+
+  .no-reviews {
+    text-align: center;
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .court-details-container {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .players-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .player-card {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .under-img-buttons {
+      flex-direction: column;
+    }
+
+    .review-buttons {
+      flex-direction: column;
+    }
+  }
+</style>
+{% endblock %} {% block content %}
+<!-- Players Section -->
+<div class="players-section">
+  <h2>Players Currently Here</h2>
+  {% if players %}
+  <div class="players-grid">
+    {% for player in players %}
+    <div class="player-card">
+      <div class="user-card-left">
+        <a href="{{ url_for('user.profile', user_id=player.userID) }}">
+          <img
+            src="{{ player.profilePicture or url_for('static', filename='images/Icons/blackpfp.svg') }}"
+            alt="Profile"
+            class="profile-pic-user-search"
+          />
+        </a>
+      </div>
+
+      <div class="user-card-right">
+        <a
+          href="{{ url_for('user.profile', user_id=player.userID) }}"
+          class="user-card-link"
+        >
+          <div class="username-search-wrapper">
+            <div class="username-search">{{ player.userName }}</div>
+          </div>
+
+          <div class="user-info-search">
+            <h4 class="user-type-search">
+              {% if player.userTypeID == 1 %} {{ player.firstName }} {{
+              player.lastName }} {% if player.accountCreatedDate %}
+              <span class="member-since"
+                >Member since {{ player.accountCreatedDate.year }}</span
+              >
+              {% endif %} {% elif player.userTypeID == 2 %} {% if
+              player.specialty %}
+              <span class="specialty-search">{{ player.specialty }}</span>
+              {% else %}
+              <span class="specialty-search">No Specialty Listed</span>
+              {% endif %} {% endif %}
+            </h4>
+          </div>
+        </a>
+      </div>
+
+      {% if current_user.is_authenticated and current_user.userID !=
+      player.userID and player.userTypeID != 2 %}
+      <form
+        class="user-search-request"
+        method="POST"
+        action="{{ url_for('user.friend_action') }}"
+      >
+        <input type="hidden" name="friendID" value="{{ player.userID }}" />
+        <input
+          type="hidden"
+          name="action"
+          value="{{ player.friendshipStatus == 'pending' and player.requestSender == current_user.userID ? 'accept' : 'send' }}"
+        />
+        <button
+          type="submit"
+          class="btn btn-sm {% if player.friendshipStatus == 'pending' %}btn-warning{% elif player.friendshipStatus == 'accepted' %}btn-secondary{% else %}btn-primary{% endif %}"
+        >
+          {% if player.friendshipStatus == 'pending' %} {% if
+          player.requestSender == current_user.userID %} Request Sent {% else %}
+          Accept Request {% endif %} {% elif player.friendshipStatus ==
+          'accepted' %} Friends {% else %} Add Friend {% endif %}
+        </button>
+      </form>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>No players currently at this court.</p>
+  {% endif %}
+</div>
+
+<div class="court-details-container">
+  <div class="court-details-column-left">
+    <div class="court-info">
+      <h1 class="court-name">{{ court.name }}</h1>
+      <p class="court-address">{{ address.full_address }}</p>
+
+      <p class="avgReview">
+        <strong>Average Rating:</strong> {{ avg_rating }} {% if review_count > 0
+        %} ({{ review_count }} Reviews) {% endif %}
+      </p>
+
+      <p>
+        <strong>Details:</strong>
+        {% set details = [] %} {% if court.courtType == 'indoor' %} {% set _ =
+        details.append('Indoors') %} {% else %} {% set _ =
+        details.append('Outdoors') %} {% endif %} {% if court.courtSize ==
+        'full' %} {% set _ = details.append('Full Court') %} {% elif
+        court.courtSize == 'half' %} {% set _ = details.append('Half Court') %}
+        {% else %} {% set _ = details.append(court.courtSize) %} {% endif %} {%
+        if court.surfaceType == 'wooden' %} {% set _ = details.append('Wood
+        Floors') %} {% else %} {% set _ = details.append(court.surfaceType) %}
+        {% endif %} {% if court.courtType == 'outdoor' and
+        court.lightingAvailable and court.lightingAvailable != 'none' %} {% set
+        _ = details.append('Lighting Available') %} {% endif %} {{
+        details|join(' - ') }}
+      </p>
+
+      <p class="player-count">
+        <strong>Players Currently Here:</strong> {{ active_count }}
+      </p>
+    </div>
+
+    <div id="map"></div>
+  </div>
+
+  <div class="court-details-column-right">
+    <img
+      src="{{ court.profilePicture or url_for('static', filename='images/Courts/basketballBackground.jpg') }}"
+      alt="{{ court.name }} Court Image"
+      class="court-image"
+    />
+
+    <div class="under-img-buttons">
+      <button
+        type="button"
+        id="checkinButton-{{ court.courtID }}"
+        class="check-btn"
+        data-court-id="{{ court.courtID }}"
+        data-action="{{ 'checkout' if is_checked_in else 'checkin' }}"
+      >
+        {{ 'Check Out' if is_checked_in else 'Check In' }}
+      </button>
+
+      <button
+        type="button"
+        id="viewPlayers-{{ court.courtID }}"
+        class="check-btn view-players-btn"
+        data-court-id="{{ court.courtID }}"
+      >
+        View Players
+      </button>
+    </div>
+
+    {% if current_user.is_authenticated and current_user.userTypeID == 3 %}
+    <div class="edit-photo-container">
+      <button
+        type="button"
+        class="check-btn edit-photo-btn"
+        onclick="toggleEditPhotoForm()"
+      >
+        Edit Photo
+      </button>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Reviews Section -->
+<section class="reviews-section">
+  <div class="review-buttons">
+    <button id="addReview" class="review-btn">Add a Review</button>
+    <button id="seeAllReviews" class="review-btn">View All Reviews</button>
+  </div>
+
+  <div class="reviews-container">
+    {% if reviews %} {% for review in reviews[:3] %}
+    <div class="review-box">
+      <p>
+        <strong>{{ review.firstName }} {{ review.lastName }}</strong> - {{
+        review.rating }}/5
+      </p>
+      <p class="review-text">{{ review.description }}</p>
+    </div>
+    {% endfor %} {% else %}
+    <h2 class="no-reviews">No reviews currently</h2>
+    {% endif %}
+  </div>
+
+  <!-- Add Review Popup -->
+  <div id="reviewPopup" class="popup" style="display: none">
+    <div class="popup-content">
+      <span class="close">&times;</span>
+      <h2 class="review-popup-h2">Add a Review</h2>
+      <form id="reviewForm">
+        <input
+          type="hidden"
+          id="courtID"
+          name="courtID"
+          value="{{ court.courtID }}"
+        />
+
+        <div class="form-group">
+          <label for="rating">Rating (1.0 - 5.0):</label>
+          <input
+            type="number"
+            id="rating"
+            name="rating"
+            min="1.0"
+            max="5.0"
+            step="0.1"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <textarea
+            id="reviewDescription"
+            name="description"
+            placeholder="Write your review here..."
+            required
+          ></textarea>
+        </div>
+
+        <button id="submitReview" type="submit" class="btn">
+          Submit Review
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- See All Reviews Popup -->
+  <div id="seeAllReviewsPopup" class="popup" style="display: none">
+    <div class="popup-content">
+      <span class="close">&times;</span>
+      <h2 class="review-popup-h2">All Reviews</h2>
+      <div id="reviewsContainer" class="reviews-container">
+        <!-- Reviews will be dynamically loaded here -->
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %} {% block scripts %}
+<script src="{{ url_for('static', filename='js/court_details.js') }}"></script>
+<script>
+  // Initialize court data for JavaScript
+  window.courtData = {
+      courtID: {{ court.courtID }},
+      name: "{{ court.name }}",
+      latitude: {{ court.latitude or 'null' }},
+      longitude: {{ court.longitude or 'null' }},
+      address: "{{ address.full_address }}"
+  };
+</script>
+{% endblock %}
